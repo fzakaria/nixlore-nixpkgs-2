@@ -1,41 +1,23 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.homeassistant-stubs: 2023.7.0 -> 2023.7.1
-Date: Fri, 07 Jul 2023 09:44:47 +0000
-Message-ID: <242030.patch.d7bc4617172e@nixpkgs.nixlore.dev>
-In-Reply-To: <242030@nixpkgs.nixlore.dev>
-References: <242030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Upstream basic worker support from `dali99/nixos-matrix-modules`
+Date: Fri, 07 Jul 2023 09:49:08 +0000
+Message-ID: <242026.c1625154347@nixpkgs.nixlore.dev>
+In-Reply-To: <242026@nixpkgs.nixlore.dev>
+References: <242026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242030/commits/d7bc4617172e068fe624556b7964d75fe5f048cb
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242026#issuecomment-1625154347
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.7.1
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>considering this
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index eeb1d18f7c17..8c492c347094 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.7.0";
-+  version = "2023.7.1";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-N/3Gja6WPNdRsWl4XYMo9skCTJiHFkhr9y+T0MFrUTc=";
-+    hash = "sha256-RRfORjC1YC9z9oYY1GGCnWUlK1N0EaG89hlrMn8Qmh8=";
-   };
- 
-   nativeBuildInputs = [
+Considering what?
+
+>and the deprecations in the meantime, I think it is the most time efficient if we continue in the other PR and lift anything missed there from here.
+
+The deprecations and changes are fairly small. The main point of this PR is the alternative api layout, which would be more effort to change.
+
+And my ulterior motive here is obviously to keep the nixos module looking close to the rest of the external module to save time when porting the rest of the it in the future.
