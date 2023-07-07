@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/x11/display-managers: don't touch graphical-session.target in xsession-wrapper
-Date: Fri, 07 Jul 2023 07:34:52 +0000
-Message-ID: <233981.c1624905955@nixpkgs.nixlore.dev>
-In-Reply-To: <233981@nixpkgs.nixlore.dev>
-References: <233981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/librenms: init at 23.9.1
+Date: Fri, 07 Jul 2023 11:02:44 +0000
+Message-ID: <233991.r1518572710@nixpkgs.nixlore.dev>
+In-Reply-To: <233991@nixpkgs.nixlore.dev>
+References: <233991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233981#issuecomment-1624905955
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233991#pullrequestreview-1518572710
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I can personally vouch for this working fine on Plasma, but Plasma is the odd one out here, as it actually uses systemd correctly.
+Looks good.
+
+- Please separate the changes into two commits for package and module: `librenms: init at [...]` and `nixos/librenms: init`
+- New module should be mentioned in release notes
+
+I would prefer if someone who has actually tested this on a real setup can report back on any potential issues, before I merge this.
