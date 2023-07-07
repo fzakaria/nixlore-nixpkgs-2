@@ -1,13 +1,13 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: don't bind tcp socket for local redis
-Date: Thu, 06 Jul 2023 22:54:30 +0000
-Message-ID: <241308.closed.1688684070@nixpkgs.nixlore.dev>
-In-Reply-To: <241308@nixpkgs.nixlore.dev>
-References: <241308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.118.2 -> 0.118.3
+Date: Fri, 07 Jul 2023 00:52:49 +0000
+Message-ID: <241161.closed.1688691169@nixpkgs.nixlore.dev>
+In-Reply-To: <241161@nixpkgs.nixlore.dev>
+References: <241161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241308
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241161
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
