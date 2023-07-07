@@ -1,109 +1,103 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] solana-validator: adapt update script to new nix-prefetch-github
-Date: Fri, 07 Jul 2023 16:22:31 +0000
-Message-ID: <242092.patch.8353d2943555@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] emacsPackages.tsc: adapt update script to new nix-prefetch-github
+Date: Fri, 07 Jul 2023 16:22:32 +0000
+Message-ID: <242092.patch.2218fb2b0ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <242092@nixpkgs.nixlore.dev>
 References: <242092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242092/commits/8353d29435550fca8f009c8ee4d55e517d95d72b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242092/commits/2218fb2b0ae2a140aa415a97b066750c51ad0485
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script is also already broken and needs:
-
-1. Add missing packages to the shebang.
-2. Retrieve cargo hash from the proper package.
-
-We also take the opportunity to switch ot using the newer "hash" and
-"cargoHash" properties.
+The update script seems to have been broken already. More work needs to
+be done to fix it. In the meantime, this PR also takes the opportunity
+to switch to using newer "hash" and "cargoHash" attributes.
 ---
- .../blockchains/solana-validator/default.nix       |  8 ++++----
- .../blockchains/solana-validator/pin.json          |  4 ++--
- .../blockchains/solana-validator/update.sh         | 14 +++++++-------
- 3 files changed, 13 insertions(+), 13 deletions(-)
- mode change 100644 => 100755 pkgs/applications/blockchains/solana-validator/update.sh
+ .../elisp-packages/manual-packages/tsc/default.nix   |  2 +-
+ .../elisp-packages/manual-packages/tsc/src.json      |  4 ++--
+ .../elisp-packages/manual-packages/tsc/update.py     | 12 ++++++------
+ 3 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/solana-validator/default.nix b/pkgs/applications/blockchains/solana-validator/default.nix
-index 897968e25063..d91da1db8fe2 100644
---- a/pkgs/applications/blockchains/solana-validator/default.nix
-+++ b/pkgs/applications/blockchains/solana-validator/default.nix
-@@ -42,8 +42,8 @@
- let
-   pinData = lib.importJSON ./pin.json;
-   version = pinData.version;
--  sha256 = pinData.sha256;
--  cargoSha256 = pinData.cargoSha256;
-+  hash = pinData.hash;
-+  cargoHash = pinData.cargoHash;
- in
- rustPlatform.buildRustPackage rec {
-   pname = "solana-validator";
-@@ -53,11 +53,11 @@ rustPlatform.buildRustPackage rec {
-     owner = "solana-labs";
-     repo = "solana";
-     rev = "v${version}";
--    inherit sha256;
-+    inherit hash;
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/default.nix
+index 9825ed0834a2..3fa9f1b4f974 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/default.nix
+@@ -55,7 +55,7 @@ let
+       rm -r $out/lib
+     '';
+ 
+-    inherit (srcMeta) cargoSha256;
++    inherit (srcMeta) cargoHash;
    };
  
-   # partly inspired by https://github.com/obsidiansystems/solana-bridges/blob/develop/default.nix#L29
--  inherit cargoSha256;
-+  inherit cargoHash;
- 
-   cargoBuildFlags = builtins.map (n: "--bin=${n}") solanaPkgs;
- 
-diff --git a/pkgs/applications/blockchains/solana-validator/pin.json b/pkgs/applications/blockchains/solana-validator/pin.json
-index 175cd79ad1bc..4747c3e93434 100644
---- a/pkgs/applications/blockchains/solana-validator/pin.json
-+++ b/pkgs/applications/blockchains/solana-validator/pin.json
-@@ -1,5 +1,5 @@
- {
-   "version": "1.10.35",
--  "sha256": "sha256-y7+ogMJ5E9E/+ZaTCHWOQWG7iR+BGuVqvlNUDT++Ghc=",
--  "cargoSha256": "sha256-idlu9qkh2mrF6MxstRcvemKrtTGNY/InBnIDqRvDQPs"
-+  "hash": "sha256-y7+ogMJ5E9E/+ZaTCHWOQWG7iR+BGuVqvlNUDT++Ghc=",
-+  "cargoHash": "sha256-idlu9qkh2mrF6MxstRcvemKrtTGNY/InBnIDqRvDQPs"
+ in symlinkJoin {
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/src.json b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/src.json
+index 6aa6fee1830a..b3ac6a030644 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/src.json
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/src.json
+@@ -3,8 +3,8 @@
+     "owner": "emacs-tree-sitter",
+     "repo": "elisp-tree-sitter",
+     "rev": "909717c685ff5a2327fa2ca8fb8a25216129361c",
+-    "sha256": "LrakDpP3ZhRQqz47dPcyoQnu5lROdaNlxGaQfQT6u+k="
++    "hash": "sha256-LrakDpP3ZhRQqz47dPcyoQnu5lROdaNlxGaQfQT6u+k="
+   },
+   "version": "0.18.0",
+-  "cargoSha256": "sha256-IRCZqszBkGF8anF/kpcPOzHdOP4lAtJBAp6FS5tAOx8="
++  "cargoHash": "sha256-IRCZqszBkGF8anF/kpcPOzHdOP4lAtJBAp6FS5tAOx8="
  }
-diff --git a/pkgs/applications/blockchains/solana-validator/update.sh b/pkgs/applications/blockchains/solana-validator/update.sh
-old mode 100644
-new mode 100755
-index ffd8b0010cc2..bae37a94738f
---- a/pkgs/applications/blockchains/solana-validator/update.sh
-+++ b/pkgs/applications/blockchains/solana-validator/update.sh
-@@ -1,9 +1,9 @@
- #!/usr/bin/env nix-shell
--#! nix-shell -i oil -p jq sd nix-prefetch-github ripgrep
-+#! nix-shell -i oil -p jq moreutils nix-prefetch-github sd
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/update.py b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/update.py
+index 082602fcc4fd..a144cb77be92 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/update.py
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/update.py
+@@ -51,12 +51,12 @@ def get_src(tag_name: str) -> Dict[str, str]:
+     )
+     src = json.loads(p.stdout)
  
- # TODO set to `verbose` or `extdebug` once implemented in oil
- shopt --set xtrace
--# we need failures inside of command subs to get the correct cargoSha256
-+# we need failures inside of command subs to get the correct cargoHash
- shopt --unset inherit_errexit
+-    fields = ["owner", "repo", "rev", "sha256"]
++    fields = ["owner", "repo", "rev", "hash"]
  
- const directory = $(dirname $0 | xargs realpath)
-@@ -18,16 +18,16 @@ if ("$latest_version" === "$current_version") {
-   return 0
- } else {
-   const tarball_meta = $(nix-prefetch-github $owner $repo --rev "$latest_rev")
--  const tarball_hash = "sha256-$(echo $tarball_meta | jq -r '.sha256')"
-+  const tarball_hash = $(echo $tarball_meta | jq -r '.hash')
+     return {f: src[f] for f in fields}
  
-   jq ".version = \"$latest_version\" | \
--      .\"sha256\" = \"$tarball_hash\" | \
--      .\"cargoSha256\" = \"\"" $directory/pin.json | sponge $directory/pin.json
-+      .\"hash\" = \"$tarball_hash\" | \
-+      .\"cargoHash\" = \"\"" $directory/pin.json | sponge $directory/pin.json
  
--  const new_cargo_sha256 = $(nix-build -A solana-testnet 2>&1 | \
-+  const new_cargo_hash = $(nix-build -A solana-validator 2>&1 | \
-     tail -n 2 | \
-     head -n 1 | \
-     sd '\s+got:\s+' '')
+-def get_cargo_sha256(drv_path: str):
++def get_cargo_hash(drv_path: str):
+     # Note: No check=True since we expect this command to fail
+     p = subprocess.run(["nix-store", "-r", drv_path], stderr=subprocess.PIPE)
  
--  jq ".cargoSha256 = \"$new_cargo_sha256\"" $directory/pin.json | sponge $directory/pin.json
-+  jq ".cargoHash = \"$new_cargo_hash\"" $directory/pin.json | sponge $directory/pin.json
- }
+@@ -74,7 +74,7 @@ def get_cargo_sha256(drv_path: str):
+         if m:
+             return m.group(1)
+ 
+-    raise ValueError("Could not extract actual sha256 hash: ", stderr)
++    raise ValueError("Could not extract actual hash: ", stderr)
+ 
+ 
+ if __name__ == "__main__":
+@@ -102,20 +102,20 @@ if __name__ == "__main__":
+           nativeBuildInputs = [ clang ];
+           src = fetchFromGitHub (lib.importJSON %s);
+           sourceRoot = "source/core";
+-          cargoSha256 = lib.fakeSha256;
++          cargoHash = lib.fakeHash;
+         }
+         """
+             % (tag_name, f.name),
+         )
+ 
+-    cargo_sha256 = get_cargo_sha256(drv_path)
++    cargo_hash = get_cargo_hash(drv_path)
+ 
+     with open(join(cwd, "src.json"), mode="w") as f:
+         json.dump(
+             {
+                 "src": src,
+                 "version": tag_name,
+-                "cargoSha256": cargo_sha256,
++                "cargoHash": cargo_hash,
+             },
+             f,
+             indent=2,
