@@ -1,29 +1,15 @@
-From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: virter
-Date: Fri, 07 Jul 2023 05:19:03 +0000
-Message-ID: <242008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform-providers: update 2023-07-07
+Date: Fri, 07 Jul 2023 05:37:30 +0000
+Message-ID: <242005.merged.1688708250@nixpkgs.nixlore.dev>
+In-Reply-To: <242005@nixpkgs.nixlore.dev>
+References: <242005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242008
-X-GitHub-Login: bashfulrobot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242005
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Virter is a command line tool for simple creation and cloning of virtual machines based on libvirt
-
-**Metadata**
-
-* homepage URL: https://github.com/LINBIT/virter
-* source URL: https://github.com/LINBIT/virter
-* Blogs: [virter-cloud-image-virtual-machines-on-your-workstation](https://linbit.com/blog/virter-cloud-image-virtual-machines-on-your-workstation/) , [automated-testing-at-linbit-with-virter](https://linbit.com/blog/automated-testing-at-linbit-with-virter/)
-* license: Apache v2
-* platforms: Linux only
-* written in: go
-
-Thanks a ton!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/242008
+Merged into master as 6968383d96d56ab8339b0dcbd6fc278db720a4d2.
