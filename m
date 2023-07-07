@@ -1,27 +1,27 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Fri, 07 Jul 2023 00:22:48 +0000
-Message-ID: <241741.rc1255057339@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.rc1255056129@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.rc1255056129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bloodhound-py: init at 1.6.1
+Date: Fri, 07 Jul 2023 00:30:55 +0000
+Message-ID: <241851.rc1255061894@nixpkgs.nixlore.dev>
+In-Reply-To: <241851.rc1254495727@nixpkgs.nixlore.dev>
+References: <241851@nixpkgs.nixlore.dev> <241851.rc1254495727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1255057339
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241851#discussion_r1255061894
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
-> @@ -18,10 +17,11 @@
+> diff --git a/pkgs/tools/security/bloodhound-py/default.nix b/pkgs/tools/security/bloodhound-py/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +zig.buildZigPackage rec {
->    pname = "river";
->    version = "0.2.4";
->  
 > +
+> +  propagatedBuildInputs = with python3.pkgs; [
+> +    impacket
+> +    ldap3
+> +    dnspython
+> +  ];
+> +
+> +  doCheck = false;
 
-Done
+I think this package does not provide tests in the first place.
