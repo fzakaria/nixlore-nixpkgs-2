@@ -1,131 +1,40 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] db: make patches and autoreconfHook unconditional
-Date: Fri, 07 Jul 2023 13:05:02 +0000
-Message-ID: <242060.patch.a76023f25608@nixpkgs.nixlore.dev>
-In-Reply-To: <242060@nixpkgs.nixlore.dev>
-References: <242060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tyson: init at 0.1.1
+Date: Fri, 07 Jul 2023 13:11:44 +0000
+Message-ID: <242061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242060/commits/a76023f25608951bd0e4a5193e959976d0bc05ee
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242061
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/db/db-4.8.nix  |  7 +++++--
- pkgs/development/libraries/db/db-5.3.nix  |  7 +++++--
- pkgs/development/libraries/db/db-6.0.nix  |  7 +++++--
- pkgs/development/libraries/db/db-6.2.nix  |  7 +++++--
- pkgs/development/libraries/db/generic.nix | 11 ++++-------
- 5 files changed, 24 insertions(+), 15 deletions(-)
+https://github.com/jetpack-io/tyson
 
-diff --git a/pkgs/development/libraries/db/db-4.8.nix b/pkgs/development/libraries/db/db-4.8.nix
-index 9f2a916317e4..81705374381e 100644
---- a/pkgs/development/libraries/db/db-4.8.nix
-+++ b/pkgs/development/libraries/db/db-4.8.nix
-@@ -3,8 +3,11 @@
- import ./generic.nix (args // {
-   version = "4.8.30";
-   sha256 = "0ampbl2f0hb1nix195kz1syrqqxpmvnvnfvphambj7xjrl3iljg0";
--  extraPatches = [ ./clang-4.8.patch ./CVE-2017-10140-4.8-cwd-db_config.patch ]
--    ++ lib.optionals stdenv.isDarwin [ ./darwin-mutexes-4.8.patch ];
-+  extraPatches = [
-+    ./clang-4.8.patch
-+    ./CVE-2017-10140-4.8-cwd-db_config.patch
-+    ./darwin-mutexes-4.8.patch
-+  ];
- 
-   drvArgs.hardeningDisable = [ "format" ];
-   drvArgs.doCheck = false;
-diff --git a/pkgs/development/libraries/db/db-5.3.nix b/pkgs/development/libraries/db/db-5.3.nix
-index 3fd08c510c27..2362cc9eecb0 100644
---- a/pkgs/development/libraries/db/db-5.3.nix
-+++ b/pkgs/development/libraries/db/db-5.3.nix
-@@ -3,6 +3,9 @@
- import ./generic.nix (args // {
-   version = "5.3.28";
-   sha256 = "0a1n5hbl7027fbz5lm0vp0zzfp1hmxnz14wx3zl9563h83br5ag0";
--  extraPatches = [ ./clang-5.3.patch ./CVE-2017-10140-cwd-db_config.patch ]
--    ++ lib.optionals stdenv.isDarwin [ ./darwin-mutexes.patch ];
-+  extraPatches = [
-+    ./clang-5.3.patch
-+    ./CVE-2017-10140-cwd-db_config.patch
-+    ./darwin-mutexes.patch
-+  ];
- })
-diff --git a/pkgs/development/libraries/db/db-6.0.nix b/pkgs/development/libraries/db/db-6.0.nix
-index a9b748e34905..94c8d8976131 100644
---- a/pkgs/development/libraries/db/db-6.0.nix
-+++ b/pkgs/development/libraries/db/db-6.0.nix
-@@ -4,6 +4,9 @@ import ./generic.nix (args // {
-   version = "6.0.20";
-   sha256 = "00r2aaglq625y8r9xd5vw2y070plp88f1mb2gbq3kqsl7128lsl0";
-   license = lib.licenses.agpl3;
--  extraPatches = [ ./clang-6.0.patch ./CVE-2017-10140-cwd-db_config.patch ]
--    ++ lib.optionals stdenv.isDarwin [ ./darwin-mutexes.patch ];
-+  extraPatches = [
-+    ./clang-6.0.patch
-+    ./CVE-2017-10140-cwd-db_config.patch
-+    ./darwin-mutexes.patch
-+  ];
- })
-diff --git a/pkgs/development/libraries/db/db-6.2.nix b/pkgs/development/libraries/db/db-6.2.nix
-index 4b3a3c6129a7..e526555b06e1 100644
---- a/pkgs/development/libraries/db/db-6.2.nix
-+++ b/pkgs/development/libraries/db/db-6.2.nix
-@@ -4,6 +4,9 @@ import ./generic.nix (args // {
-   version = "6.2.23";
-   sha256 = "1isxx4jfmnh913jzhp8hhfngbk6dsg46f4kjpvvc56maj64jqqa7";
-   license = lib.licenses.agpl3;
--  extraPatches = [ ./clang-6.0.patch ./CVE-2017-10140-cwd-db_config.patch ]
--    ++ lib.optionals stdenv.isDarwin [ ./darwin-mutexes.patch ];
-+  extraPatches = [
-+    ./clang-6.0.patch
-+    ./CVE-2017-10140-cwd-db_config.patch
-+    ./darwin-mutexes.patch
-+  ];
- })
-diff --git a/pkgs/development/libraries/db/generic.nix b/pkgs/development/libraries/db/generic.nix
-index 5bd5ed44b343..d715c1ffc8b1 100644
---- a/pkgs/development/libraries/db/generic.nix
-+++ b/pkgs/development/libraries/db/generic.nix
-@@ -10,9 +10,6 @@
- , drvArgs ? {}
- }:
- 
--let
--  shouldReconfigure = stdenv.cc.isClang;
--in
- stdenv.mkDerivation (rec {
-   pname = "db";
-   inherit version;
-@@ -24,16 +21,16 @@ stdenv.mkDerivation (rec {
- 
-   # The provided configure script features `main` returning implicit `int`, which causes
-   # configure checks to work incorrectly with clang 16.
--  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook ];
- 
-   patches = extraPatches;
- 
-   outputs = [ "bin" "out" "dev" ];
- 
-   # Required when regenerated the configure script to make sure the vendored macros are found.
--  autoreconfFlags = lib.optionalString shouldReconfigure [ "-fi" "-Iaclocal" "-Iaclocal_java" ];
-+  autoreconfFlags = [ "-fi" "-Iaclocal" "-Iaclocal_java" ];
- 
--  preAutoreconf = lib.optionalString shouldReconfigure ''
-+  preAutoreconf = ''
-     pushd dist
-     # Upstream’s `dist/s_config` cats everything into `aclocal.m4`, but that doesn’t work with
-     # autoreconfHook, so cat `config.m4` to another file. Otherwise, it won’t be found by `aclocal`.
-@@ -43,7 +40,7 @@ stdenv.mkDerivation (rec {
-   # This isn’t pretty. The version information is kept separate from the configure script.
-   # After the configure script is regenerated, the version information has to be replaced with the
-   # contents of `dist/RELEASE`.
--  postAutoreconf = lib.optionalString shouldReconfigure ''
-+  postAutoreconf = ''
-     (
-       declare -a vars=(
-         "DB_VERSION_FAMILY"
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242061
+base-commit: 0e87bc6ff60d5a116ab907febc8ff02b3081a932
