@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] writeShellApplication: use shellcheck only where supported
-Date: Fri, 07 Jul 2023 20:23:50 +0000
-Message-ID: <240348.rc1256427004@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2023 21:26:58 +0000
+Message-ID: <240348.rc1256498912@nixpkgs.nixlore.dev>
 In-Reply-To: <240348.patch.2c5990f03aac@nixpkgs.nixlore.dev>
 References: <240348@nixpkgs.nixlore.dev> <240348.patch.2c5990f03aac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240348#discussion_r1256427004
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240348#discussion_r1256498912
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,11 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        let
 > +          shellcheckSupported = (builtins.tryEval ghc.bootPkgs.ghc).success;
 
-something like this
-```suggestion
-          shellcheckSupported = lib.meta.availableOn stdenv.hostPlatform ghc;
-```
-or
-```suggestion
-          shellcheckSupported = lib.meta.availableOn stdenv.hostPlatform shellcheck;
-```
+Wouldn't it make more sense to `tryEval` shellcheck itself?
