@@ -1,19 +1,17 @@
-From: "bbenne10" <bbenne10@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: init
-Date: Fri, 07 Jul 2023 12:38:33 +0000
-Message-ID: <241528.r1518753598@nixpkgs.nixlore.dev>
-In-Reply-To: <241528@nixpkgs.nixlore.dev>
-References: <241528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mautrix-telegram: 0.14.0 -> 0.14.1, python3Packages.mautrix: 0.19.16 -> 0.20.0
+Date: Fri, 07 Jul 2023 12:40:59 +0000
+Message-ID: <241134.r1518766250@nixpkgs.nixlore.dev>
+In-Reply-To: <241134@nixpkgs.nixlore.dev>
+References: <241134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528#pullrequestreview-1518753598
-X-GitHub-Login: bbenne10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241134#pullrequestreview-1518766250
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Other than one (admittedly rather nitpicky) concern re a comment: this looks like a very good approach that addresses every problem I have with #192667!
-
-Reviewed-by: bbenne10 <bbenne10@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
