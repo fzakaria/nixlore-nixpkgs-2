@@ -1,60 +1,53 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "aabccd021" <aabccd021@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.utop: 2.12.1 -> 2.13.0
-Date: Fri, 07 Jul 2023 03:45:09 +0000
-Message-ID: <242003.patch.db1e75513fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <242003@nixpkgs.nixlore.dev>
-References: <242003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tree-sitter-grammars-wasm: init at 0.20.8
+Date: Fri, 07 Jul 2023 03:46:16 +0000
+Message-ID: <242004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242003/commits/db1e75513fb3f5254a35f2f2cce1f8174067d85a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242004
+X-GitHub-Login: aabccd021
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ocaml-community/utop/compare/2.12.1...2.13.0
+Accidentally closed previous PR #241981
 
-Changelog: https://github.com/ocaml-community/utop/blob/2.13.0/CHANGES.md
+###### Description of changes
+
+[tree-sitter](https://github.com/tree-sitter/tree-sitter) is a code parsing tool and tree-sitter grammars (e.g. ) are the parser grammar for each language.
+
+The tree-sitter grammars can be built into native build (used in native platform such as neovim) or wasm build (mainly used in browser / server-side javascript).
+Nix packages for native build is already available on `tree-sitter-grammars.tree-sitter-*`.
+
+This PR adds ones for wasm build on `tree-sitter-grammars-wasm.tree-sitter-*`.
+
+Additional notes:
+- [Build instruction for tree-sitter grammar wasm](https://github.com/tree-sitter/tree-sitter/blob/master/lib/binding_web/README.md#generate-wasm-language-files)
+- LLVM grammar failed to build on my machine, hence omitted
+- Some grammar has irregular wasm output file name (e.g `tree-sitter-ql-dbscheme` on PR), so it needs to be overrided manually via `wasmName` variable
+- The new file [grammar-wasm.nix](https://github.com/NixOS/nixpkgs/blob/746b9b094f724e1669a2f2121c80b6e2c1cd48c9/pkgs/development/tools/parsing/tree-sitter/grammar-wasm.nix) was made based on similarly behaving [grammar.nix](https://github.com/NixOS/nixpkgs/blob/746b9b094f724e1669a2f2121c80b6e2c1cd48c9/pkgs/development/tools/parsing/tree-sitter/grammar.nix) for easier review
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/ocaml/utop/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
-index e1a739e999e0..a06c5fca6381 100644
---- a/pkgs/development/tools/ocaml/utop/default.nix
-+++ b/pkgs/development/tools/ocaml/utop/default.nix
-@@ -1,19 +1,19 @@
- { lib, stdenv, fetchurl, ocaml, findlib
- , lambda-term, cppo, makeWrapper, buildDunePackage
--, zed, logs, lwt, react, lwt_react
-+, xdg, zed, logs, lwt, react, lwt_react
- }:
- 
- buildDunePackage rec {
-   pname = "utop";
- 
--  version = "2.12.1";
--  propagatedBuildInputs = [ findlib lambda-term zed logs ];
-+  version = "2.13.0";
-+  propagatedBuildInputs = [ findlib lambda-term xdg zed logs ];
- 
--  minimalOCamlVersion = "4.08";
-+  minimalOCamlVersion = "4.11";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-community/utop/releases/download/${version}/utop-${version}.tbz";
--    sha256 = "sha256-Z6S3pUE4RY5Q7keRUVSQuzkikewWgM+sRLgcR+8bIlM=";
-+    sha256 = "sha256-iEUPIABsLRB4Gr6YQbrSpX5ymLXs8b4zu/Hq3r0Shtg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper cppo ];
-@@ -65,7 +65,8 @@ buildDunePackage rec {
- 
-     It integrates with the tuareg mode in Emacs.
-     '';
--    homepage = "https://github.com/diml/utop";
-+    homepage = "https://github.com/ocaml-community/utop";
-+    changelog = "https://github.com/ocaml-community/utop/blob/${version}/CHANGES.md";
-     license = lib.licenses.bsd3;
-     platforms = ocaml.meta.platforms or [];
-     maintainers = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/242004
+base-commit: d4d822f526f1f72a450da88bf35abe132181170f
