@@ -1,32 +1,15 @@
-From: "bromine1" <70975324+bromine1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Mark Distrobox as Linux Only
-Date: Fri, 07 Jul 2023 21:48:18 +0000
-Message-ID: <242143.patch.eeb7345a2d22@nixpkgs.nixlore.dev>
-In-Reply-To: <242143@nixpkgs.nixlore.dev>
-References: <242143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.1.3 -> 4.1.4
+Date: Fri, 07 Jul 2023 21:54:59 +0000
+Message-ID: <242130.c1626223693@nixpkgs.nixlore.dev>
+In-Reply-To: <242130@nixpkgs.nixlore.dev>
+References: <242130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242143/commits/eeb7345a2d22184eaab3c768d6308081ee43a567
-X-GitHub-Login: nixith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242130#issuecomment-1626223693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Distrobox is currently marked as compatible for Darwin systems. However, upstream currently contains an [unresolved issue](https://github.com/89luca89/distrobox/issues/36) static macOS as currently unsupported, and attempts to run distrobox fail.
----
- pkgs/applications/virtualization/distrobox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
-index fd9e00cb7cb4..a26fb0ecf531 100644
---- a/pkgs/applications/virtualization/distrobox/default.nix
-+++ b/pkgs/applications/virtualization/distrobox/default.nix
-@@ -41,7 +41,7 @@ stdenvNoCC.mkDerivation rec {
-     '';
-     homepage = "https://distrobox.privatedns.org/";
-     license = licenses.gpl3Only;
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ atila ];
-   };
- }
+Deployed on a live mastodon instance and works as expected.
