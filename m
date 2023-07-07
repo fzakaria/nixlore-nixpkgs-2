@@ -1,35 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "goatchurchprime" <goatchurchprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes-helmPlugins.helm-s3: 0.10.0 -> 0.14.0
-Date: Thu, 06 Jul 2023 22:26:45 +0000
-Message-ID: <239838.rc1254984121@nixpkgs.nixlore.dev>
-In-Reply-To: <239838.patch.30dc27d6bc86@nixpkgs.nixlore.dev>
-References: <239838@nixpkgs.nixlore.dev> <239838.patch.30dc27d6bc86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tunnelx: init at 2023-07-nix
+Date: Fri, 07 Jul 2023 10:08:29 +0000
+Message-ID: <239739.c1625179707@nixpkgs.nixlore.dev>
+In-Reply-To: <239739@nixpkgs.nixlore.dev>
+References: <239739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239838#discussion_r1254984121
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239739#issuecomment-1625179707
+X-GitHub-Login: goatchurchprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix
-> @@ -2,25 +2,25 @@
-> [...]
->    postPatch = ''
->      sed -i '/^hooks:/,+2 d' plugin.yaml
->    '';
->  
-> -  checkPhase = ''
-> -    make test-unit
-> -  '';
-> +  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+> When starting tunnelx it throws a few warnings ![image](https://user-images.githubusercontent.com/80165193/251581494-614a9515-2338-421c-a880-0a31c2f96554.png)
 
-Thanks for adding the version. Is there any particular reason to remove the `checkPhase`?
-
-```suggestion
-  checkPhase = ''
-    make test-unit
-  '';
-
-  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
-```
+Those startup warnings don't mean anything and have been there for years.  I am going to give this app some love once it gets through this nixos process.
