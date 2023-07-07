@@ -1,74 +1,40 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] disk-inventory-x: init at 1.3
-Date: Fri, 07 Jul 2023 13:55:54 +0000
-Message-ID: <242069.patch.10df97fcdabf@nixpkgs.nixlore.dev>
-In-Reply-To: <242069@nixpkgs.nixlore.dev>
-References: <242069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iina: clarify license as gpl3Plus
+Date: Fri, 07 Jul 2023 14:00:57 +0000
+Message-ID: <242070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242069/commits/10df97fcdabf2d486a068c1920f216d64355bbdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242070
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../filesystems/disk-inventory-x/default.nix  | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/filesystems/disk-inventory-x/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/filesystems/disk-inventory-x/default.nix b/pkgs/tools/filesystems/disk-inventory-x/default.nix
-new file mode 100644
-index 000000000000..008781d4cd45
---- /dev/null
-+++ b/pkgs/tools/filesystems/disk-inventory-x/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, undmg
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "disk-inventory-x";
-+  version = "1.3";
-+
-+  src = fetchurl {
-+    url = "https://www.derlien.com/diskinventoryx/downloads/Disk%20Inventory%20X%20${finalAttrs.version}.dmg";
-+    sha256 = "1rfqp8ia6ficvqxynn43f1pba4rfmhf61kn2ihysbnjs8c33bbvq";
-+  };
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    cp -r *.app $out/Applications
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Disk usage utility for Mac OS X";
-+    homepage = "https://www.derlien.com";
-+    license = licenses.gpl3Plus;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with maintainers; [ emilytrau Enzime ];
-+    platforms = [ "x86_64-darwin" ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6fac932b641..6b34dd97fba0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4786,6 +4786,8 @@ with pkgs;
- 
-   disk-filltest = callPackage ../tools/system/disk-filltest { };
- 
-+  disk-inventory-x = callPackage ../tools/filesystems/disk-inventory-x { };
-+
-   diskscan = callPackage ../tools/misc/diskscan { };
- 
-   disorderfs = callPackage ../tools/filesystems/disorderfs {
+[License](https://github.com/iina/iina/blob/16d275c4b73f4c783f3fa3c09e8231b87bd7c9a4/LICENSE#L640)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242070
+base-commit: 73d174c62ba412c79358895282b6ecee9497469a
