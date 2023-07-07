@@ -1,40 +1,156 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: factor meta
-Date: Fri, 07 Jul 2023 03:30:12 +0000
-Message-ID: <242001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: factor meta
+Date: Fri, 07 Jul 2023 03:30:13 +0000
+Message-ID: <242001.patch.a062bf3d8e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <242001@nixpkgs.nixlore.dev>
+References: <242001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242001/commits/a062bf3d8e3f16b30c10e6ee499b24613408dacb
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Because metadata pertains to the source code variants, not to the build logic.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242001
-base-commit: 70904d0cc04588b41c33cda09a0aa80eac44f8b5
+ pkgs/applications/editors/emacs/generic.nix | 40 +-----------------
+ pkgs/applications/editors/emacs/sources.nix | 47 +++++++++++++++++++++
+ 2 files changed, 49 insertions(+), 38 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index 3d3b88e14c3d..1ae3d5c79252 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -3,6 +3,7 @@
+ , variant
+ , src
+ , patches ? _: [ ]
++, meta
+ }:
+ 
+ { lib
+@@ -391,44 +392,7 @@ mkDerivation (finalAttrs: (lib.optionalAttrs withNativeCompilation {
+     treeSitter = builtins.trace "emacs.passthru: treeSitter was renamed to withTreeSitter and will be removed in 23.11" withTreeSitter;
+   };
+ 
+-  meta = {
+-    homepage = if variant == "macport"
+-               then "https://bitbucket.org/mituharu/emacs-mac/"
+-               else "https://www.gnu.org/software/emacs/";
+-    description = "The extensible, customizable GNU text editor"
+-                  + lib.optionalString (variant == "macport") " - with macport patches";
+-    longDescription = ''
+-      GNU Emacs is an extensible, customizable text editor—and more. At its
+-      core is an interpreter for Emacs Lisp, a dialect of the Lisp programming
+-      language with extensions to support text editing.
+-
+-      The features of GNU Emacs include: content-sensitive editing modes,
+-      including syntax coloring, for a wide variety of file types including
+-      plain text, source code, and HTML; complete built-in documentation,
+-      including a tutorial for new users; full Unicode support for nearly all
+-      human languages and their scripts; highly customizable, using Emacs Lisp
+-      code or a graphical interface; a large number of extensions that add other
+-      functionality, including a project planner, mail and news reader, debugger
+-      interface, calendar, and more. Many of these extensions are distributed
+-      with GNU Emacs; others are available separately.
+-    ''
+-    + lib.optionalString (variant == "macport") ''
+-
+-      This release is built from Mitsuharu Yamamoto's patched, MacOS X-specific
+-      source code.
+-    '';
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      AndersonTorres
+-      adisbladis
+-      atemu
+-      jwiegley
+-      lovek323
+-      matthewbauer
+-    ];
+-    platforms = if variant == "macport"
+-                then lib.platforms.darwin
+-                else lib.platforms.all;
++  meta = meta // {
+     broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+   };
+ }))
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index 995ba9c48ec9..9eaa4d119e53 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -3,6 +3,37 @@
+ , fetchFromSavannah
+ }:
+ 
++let
++  mainlineMeta = {
++    homepage = "https://www.gnu.org/software/emacs/";
++    description = "The extensible, customizable GNU text editor";
++    longDescription = ''
++      GNU Emacs is an extensible, customizable text editor—and more. At its core
++      is an interpreter for Emacs Lisp, a dialect of the Lisp programming
++      language with extensions to support text editing.
++
++      The features of GNU Emacs include: content-sensitive editing modes,
++      including syntax coloring, for a wide variety of file types including
++      plain text, source code, and HTML; complete built-in documentation,
++      including a tutorial for new users; full Unicode support for nearly all
++      human languages and their scripts; highly customizable, using Emacs Lisp
++      code or a graphical interface; a large number of extensions that add other
++      functionality, including a project planner, mail and news reader, debugger
++      interface, calendar, and more. Many of these extensions are distributed
++      with GNU Emacs; others are available separately.
++    '';
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      AndersonTorres
++      adisbladis
++      atemu
++      jwiegley
++      lovek323
++      matthewbauer
++    ];
++    platforms = lib.platforms.all;
++  };
++in
+ {
+   emacs28 = import ./generic.nix {
+     pname = "emacs";
+@@ -13,6 +44,8 @@
+       rev = "28.2";
+       hash = "sha256-4oSLcUDR0MOEt53QOiZSVU8kPJ67GwugmBxdX3F15Ag=";
+     };
++
++    meta = mainlineMeta;
+   };
+ 
+   emacs29 = import ./generic.nix {
+@@ -24,6 +57,8 @@
+       rev = "29.0.92";
+       hash = "sha256-Vkry+2zYejZVwZKQlmQiAJnbjsj87DiIZ1ungooYd8A=";
+     };
++
++    meta = mainlineMeta;
+   };
+ 
+   emacs-macport = import ./generic.nix {
+@@ -36,5 +71,17 @@
+       rev = "emacs-28.2-mac-9.1";
+       hash = "sha256-Ne2jQ2nVLNiQmnkkOXVc5AkLVkTpm8pFC7VNY2gQjPE=";
+     };
++
++    meta = {
++      homepage = "https://bitbucket.org/mituharu/emacs-mac/";
++      description = mainlineMeta.description + " - with macport patches";
++      longDescription = mainlineMeta.longDescription + ''
++
++        This release is built from Mitsuharu Yamamoto's patched source code
++        tailoired for MacOS X.
++      '';
++      inherit (mainlineMeta) license maintainers;
++      platforms = lib.platforms.darwin;
++    };
+   };
+ }
