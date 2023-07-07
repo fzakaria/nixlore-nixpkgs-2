@@ -1,74 +1,40 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-companion: init at 2023.4,2023.460
-Date: Fri, 07 Jul 2023 11:55:59 +0000
-Message-ID: <242047.patch.d7982f96785d@nixpkgs.nixlore.dev>
-In-Reply-To: <242047@nixpkgs.nixlore.dev>
-References: <242047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperwm: fix broken source hash
+Date: Fri, 07 Jul 2023 11:56:57 +0000
+Message-ID: <242048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242047/commits/d7982f96785dd927648b44b468e148673bf08c26
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242048
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/companion.nix | 35 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/companion.nix
+###### Description of changes
 
-diff --git a/pkgs/servers/home-assistant/companion.nix b/pkgs/servers/home-assistant/companion.nix
-new file mode 100644
-index 000000000000..6094ba74cdf8
---- /dev/null
-+++ b/pkgs/servers/home-assistant/companion.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, unzip
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "home-assistant-companion";
-+  version = "2023.4-2023.460";
-+
-+  src = fetchurl {
-+    url = "https://github.com/home-assistant/iOS/releases/download/release%2F${lib.replaceStrings ["-"] ["%2F"] finalAttrs.version}/home-assistant-mac.zip";
-+    sha256 = "1byxpjg9b06anl1wv8kl4rdnzzzhiisfcv1fpm54r70wwlls194n";
-+  };
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    unzip -d $out/Applications $src
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Companion app for Home Assistant";
-+    homepage = "https://companion.home-assistant.io";
-+    license = licenses.asl20;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with maintainers; [ emilytrau Enzime ];
-+    platforms = platforms.darwin;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6fac932b641..35a2dc0e3891 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25940,6 +25940,8 @@ with pkgs;
- 
-   home-assistant-cli = callPackage ../servers/home-assistant/cli.nix { };
- 
-+  home-assistant-companion = callPackage ../servers/home-assistant/companion.nix { };
-+
-   home-assistant-component-tests = recurseIntoAttrs home-assistant.tests.components;
- 
-   honk = callPackage ../servers/honk { };
+no idea but the hash changed
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242048
+base-commit: e389943a24e924f2be34de19a3fcea73bb1674ef
