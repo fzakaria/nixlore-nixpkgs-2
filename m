@@ -1,15 +1,29 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findup: 1.1 -> 1.1.1
-Date: Fri, 07 Jul 2023 18:47:21 +0000
-Message-ID: <241985.merged.1688755641@nixpkgs.nixlore.dev>
-In-Reply-To: <241985@nixpkgs.nixlore.dev>
-References: <241985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: init at 1.22
+Date: Fri, 07 Jul 2023 20:09:36 +0000
+Message-ID: <242000.rc1256407134@nixpkgs.nixlore.dev>
+In-Reply-To: <242000.patch.f810e968e56c@nixpkgs.nixlore.dev>
+References: <242000@nixpkgs.nixlore.dev> <242000.patch.f810e968e56c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241985
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242000#discussion_r1256407134
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e6ad28b4b9a79dbdac0276211d83986107fb971.
+> diff --git a/pkgs/os-specific/darwin/aldente/default.nix b/pkgs/os-specific/darwin/aldente/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    trap finish EXIT
+> +
+> +    echo "Attaching $mnt"
+> +    /usr/bin/hdiutil attach -nobrowse -readonly $src -mountpoint $mnt
+> +
+> +    echo "What's in the mount dir"?
+> +    ls -la $mnt/
+> +
+
+```suggestion
+```
+debugging code should be removed
