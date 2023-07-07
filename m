@@ -1,15 +1,15 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/n8n: correct configuration, webhookUrl type
-Date: Fri, 07 Jul 2023 07:53:08 +0000
-Message-ID: <241783.c1624942562@nixpkgs.nixlore.dev>
-In-Reply-To: <241783@nixpkgs.nixlore.dev>
-References: <241783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jitterentropy: 3.3.1 -> 3.4.1
+Date: Fri, 07 Jul 2023 08:19:41 +0000
+Message-ID: <241671.c1625005854@nixpkgs.nixlore.dev>
+In-Reply-To: <241671@nixpkgs.nixlore.dev>
+References: <241671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241783#issuecomment-1624942562
-X-GitHub-Login: gmemstr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#issuecomment-1625005854
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Janik-Haag How would you recommend testing for something like this? I've gone through a few of the existing test files but I'm unsure how to test that the environment variable is correctly set in the systemd unit.
+The message of [3dcb2bb](https://github.com/NixOS/nixpkgs/pull/241671/commits/3dcb2bb7578c938f4cceb646a481b9706ce1589d) should also start with the component, e.g.: `jitterentropy: disable upstream install strip`
