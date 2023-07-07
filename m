@@ -1,38 +1,94 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Refactor zig
-Date: Fri, 07 Jul 2023 23:42:46 +0000
-Message-ID: <242153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zig_0_9: refactor
+Date: Fri, 07 Jul 2023 23:42:47 +0000
+Message-ID: <242153.patch.8581303f6d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <242153@nixpkgs.nixlore.dev>
+References: <242153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242153/commits/8581303f6d0df1c0bfe51f0f9cc2ce54be3844e2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Move zig_0_10_0 to prePatch
+- Use rec-less, overlay-style overridable recursive attributes (in effect since
+NixOS#119942);
+- Add meta.changelog
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242153
-base-commit: 668824ae86b0b76fc77560a329b07240b5b2bf4d
+ pkgs/development/compilers/zig/0.9.1.nix | 35 ++++++++++++------------
+ 1 file changed, 18 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/compilers/zig/0.9.1.nix b/pkgs/development/compilers/zig/0.9.1.nix
+index 637186f686e9..908d9a49cd6c 100644
+--- a/pkgs/development/compilers/zig/0.9.1.nix
++++ b/pkgs/development/compilers/zig/0.9.1.nix
+@@ -7,22 +7,14 @@
+ , zlib
+ }:
+ 
+-let
+-  zig_0_10_0 = fetchFromGitHub {
+-    owner = "ziglang";
+-    repo = "zig";
+-    rev = "0.10.0";
+-    hash = "sha256-DNs937N7PLQimuM2anya4npYXcj6cyH+dRS7AiOX7tw=";
+-  };
+-in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "zig";
+   version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ziglang";
+-    repo = pname;
+-    rev = version;
++    repo = "zig";
++    rev = finalAttrs.version;
+     hash = "sha256-x2c4c9RSrNWGqEngio4ArW7dJjW0gg+8nqBwPcR721k=";
+   };
+ 
+@@ -34,7 +26,14 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # TODO: remove on next upgrade
+-  prePatch = ''
++  prePatch = let
++    zig_0_10_0 = fetchFromGitHub {
++      owner = "ziglang";
++      repo = "zig";
++      rev = "0.10.0";
++      hash = "sha256-DNs937N7PLQimuM2anya4npYXcj6cyH+dRS7AiOX7tw=";
++    };
++  in ''
+     cp -R ${zig_0_10_0}/lib/libc/include/any-macos.13-any lib/libc/include/any-macos.13-any
+     cp -R ${zig_0_10_0}/lib/libc/include/aarch64-macos.13-none lib/libc/include/aarch64-macos.13-gnu
+     cp -R ${zig_0_10_0}/lib/libc/include/x86_64-macos.13-none lib/libc/include/x86_64-macos.13-gnu
+@@ -68,18 +67,20 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   doCheck = true;
++
+   checkPhase = ''
+     runHook preCheck
+     ./zig test --cache-dir "$TMPDIR" -I $src/test $src/test/behavior.zig
+     runHook postCheck
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://ziglang.org/";
+     description =
+       "General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ aiotter andrewrk AndersonTorres ];
+-    platforms = platforms.unix;
++    license = lib.licenses.mit;
++    changelog = "https://ziglang.org/download/${finalAttrs.version}/release-notes.html";
++    maintainers = with lib.maintainers; [ aiotter andrewrk AndersonTorres ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})
