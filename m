@@ -1,44 +1,45 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jami: add patch for opendht 2.5
-Date: Fri, 07 Jul 2023 12:47:27 +0000
-Message-ID: <242058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jami: add patch for opendht 2.5
+Date: Fri, 07 Jul 2023 12:47:28 +0000
+Message-ID: <242058.patch.8df3683112f9@nixpkgs.nixlore.dev>
+In-Reply-To: <242058@nixpkgs.nixlore.dev>
+References: <242058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242058/commits/8df3683112f97fe11d0b40d2b7cd47914504d897
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Depends on https://github.com/NixOS/nixpkgs/pull/224766.
-
-https://git.jami.net/savoirfairelinux/jami-daemon/-/commit/315b5fbf546712f22a7b03ca750257bc92263a91
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@wegank
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242058
-base-commit: b119b38cc1131551f4fbfd32ab77d153f0185728
+ .../networking/instant-messengers/jami/default.nix       | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
+index d7b0a675bb52..ee14657bed1c 100644
+--- a/pkgs/applications/networking/instant-messengers/jami/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , pkg-config
+ , fetchFromGitLab
++, fetchpatch
+ , gitUpdater
+ , ffmpeg_5
+ 
+@@ -106,7 +107,13 @@ stdenv.mkDerivation rec {
+     inherit src version meta;
+     sourceRoot = "source/daemon";
+ 
+-    patches = [ ./0001-fix-annotations-in-bin-dbus-cx.ring.Ring.CallManager.patch ];
++    patches = [
++      ./0001-fix-annotations-in-bin-dbus-cx.ring.Ring.CallManager.patch
++      (fetchpatch {
++        url = "https://git.jami.net/savoirfairelinux/jami-daemon/-/commit/315b5fbf546712f22a7b03ca750257bc92263a91.patch";
++        hash = "sha256-GNUhFWvYpihAVe1gkVkZARpQmN+Cgv97hRQ4VFiEoKI=";
++      })
++    ];
+ 
+     nativeBuildInputs = [
+       autoreconfHook
