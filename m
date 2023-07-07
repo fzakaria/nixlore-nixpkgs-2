@@ -1,40 +1,63 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i2p: 2.2.1 -> 2.3.0
-Date: Fri, 07 Jul 2023 13:52:14 +0000
-Message-ID: <242067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i2p: 2.2.1 -> 2.3.0
+Date: Fri, 07 Jul 2023 13:52:15 +0000
+Message-ID: <242067.patch.a0837c8e55ed@nixpkgs.nixlore.dev>
+In-Reply-To: <242067@nixpkgs.nixlore.dev>
+References: <242067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242067/commits/a0837c8e55ed5da791a387af34f773a83d2a5cda
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I tried my best to recognize licenses in https://github.com/i2p/i2p.i2p/tree/master/licenses.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242067
-base-commit: fcadcd9535f194ce04959a8bdee4989a6c389f6a
+ pkgs/tools/networking/i2p/default.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/i2p/default.nix b/pkgs/tools/networking/i2p/default.nix
+index dc2f588393fc..2444a12fc52b 100644
+--- a/pkgs/tools/networking/i2p/default.nix
++++ b/pkgs/tools/networking/i2p/default.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "i2p";
+-  version = "2.2.1";
++  version = "2.3.0";
+ 
+   src = fetchurl {
+     urls = map (mirror: "${mirror}/${finalAttrs.version}/i2psource_${finalAttrs.version}.tar.bz2") [
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "https://files.i2p-projekt.de"
+       "https://download.i2p2.no/releases"
+     ];
+-    sha256 = "sha256-9T80++I6h2LjeGVydRswG++ygojvtrEELU/GTGYQeE8=";
++    sha256 = "sha256-oKj7COnHLq7yLxVbnJqg6pD7Mx0rvPdvgmSfC57+X1s=";
+   };
+ 
+   buildInputs = [ jdk ant gettext which ];
+@@ -64,7 +64,21 @@ stdenv.mkDerivation (finalAttrs: {
+       fromSource
+       binaryBytecode # source bundles dependencies as jars
+     ];
+-    license = licenses.gpl2;
++    license = with licenses; [
++      asl20
++      boost
++      bsd2
++      bsd3
++      cc-by-30
++      cc0
++      epl10
++      gpl2
++      gpl3
++      lgpl21Only
++      lgpl3Only
++      mit
++      publicDomain
++    ];
+     platforms = [ "x86_64-linux" "i686-linux" ];
+     maintainers = with maintainers; [ joelmo ];
+   };
