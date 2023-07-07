@@ -1,22 +1,40 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Wi-Fi bridging solutions
-Date: Fri, 07 Jul 2023 00:18:14 +0000
-Message-ID: <241991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beeper: init at 3.71.16
+Date: Fri, 07 Jul 2023 00:19:55 +0000
+Message-ID: <241992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241991
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241992
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-There are multiple relevant projects I'm aware of:
-1. [trelay](https://github.com/openwrt/openwrt/tree/main/package/kernel/trelay/src) is a one file kernel module whose usage is [as simple as](https://github.com/openwrt/openwrt/blob/main/package/kernel/trelay/files/trelay.init) `echo "eth0-wlan0,eth0,wlan0" > /sys/kernel/debug/trelay/add`
-2. [relayd](https://git.openwrt.org/project/relayd.git) which is mainly documented at [OpenWrt wiki](https://openwrt.org/docs/guide-user/network/wifi/relay_configuration) but it's easy to use it standalone as it's just [running the service with defined arguments](https://github.com/openwrt/openwrt/blob/c22931b653633f368569f638258b41df7943f14a/package/network/services/relayd/files/relay.init#L61-L96) under the abstraction.
-3. [parprouted](https://www.hazard.maks.net/parprouted/) which is documented at [Debian wiki](https://wiki.debian.org/BridgeNetworkConnectionsProxyArp)
+###### Description of changes
 
-Would be nice to have all of those but having some of those would a big improvement as well.
+adding beeper application
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/241991
+GitHub: https://github.com/NixOS/nixpkgs/pull/241992
+base-commit: e2b42410ec851dca5891981b2a52b9b7fcec72b0
