@@ -1,26 +1,29 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lemmy: Add release candidates
-Date: Fri, 07 Jul 2023 10:33:28 +0000
-Message-ID: <241858.c1625209380@nixpkgs.nixlore.dev>
-In-Reply-To: <241858@nixpkgs.nixlore.dev>
-References: <241858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pystardict: init at 0.8
+Date: Fri, 07 Jul 2023 11:25:18 +0000
+Message-ID: <241711.rc1255678785@nixpkgs.nixlore.dev>
+In-Reply-To: <241711.patch.4e68e8af0867@nixpkgs.nixlore.dev>
+References: <241711@nixpkgs.nixlore.dev> <241711.patch.4e68e8af0867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241858#issuecomment-1625209380
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241711#discussion_r1255678785
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you want to do about the new RC versions coming in, are you happy to test them ?
+> diff --git a/pkgs/development/python-modules/pystardict/default.nix b/pkgs/development/python-modules/pystardict/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "pystardict";
+> +  version = "0.8";
+> +  format = "setuptools";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "lig";
+> +    repo = pname;
 
-In the immediate term I have show stopper bugs in deploying an instance that are solved by using a release candidate.
-I will be testing them on my personal instance.
-
-> I'm personally not a fan of the one letter variable names
-
-Good point. I've refactored the script so the only one-letter variable is now an iteration counter.
-
-> Would you like to become a maintainer ?
-
-Yes! I added myself.
+```suggestion
+    repo = "pystardict";
+```
