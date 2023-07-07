@@ -1,40 +1,54 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/sddm: enable Wayland support
-Date: Fri, 07 Jul 2023 05:44:29 +0000
-Message-ID: <242009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sddm: backport a bunch of Wayland fixes
+Date: Fri, 07 Jul 2023 05:44:30 +0000
+Message-ID: <242009.patch.d6537416aa75@nixpkgs.nixlore.dev>
+In-Reply-To: <242009@nixpkgs.nixlore.dev>
+References: <242009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242009/commits/d6537416aa7533e3138dae0e712f0ca4190116f8
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Split off from #239389.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242009
-base-commit: e2b8feae8470705c3f331901ae057da3095cea10
+ .../display-managers/sddm/default.nix         | 21 ++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+index 04826274bb69..94550f69d941 100644
+--- a/pkgs/applications/display-managers/sddm/default.nix
++++ b/pkgs/applications/display-managers/sddm/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchFromGitHub
++{ mkDerivation, lib, fetchFromGitHub, fetchpatch
+ , cmake, extra-cmake-modules, pkg-config, qttools
+ , libxcb, libXau, pam, qtbase, qtdeclarative, qtquickcontrols2, systemd, xkeyboardconfig
+ }:
+@@ -16,6 +16,25 @@ mkDerivation rec {
+   patches = [
+     ./sddm-ignore-config-mtime.patch
+     ./sddm-default-session.patch
++
++    # FIXME: all of the following are Wayland related backports, drop in next release
++    # Don't use Qt virtual keyboard on Wayland
++    (fetchpatch {
++      url = "https://github.com/sddm/sddm/commit/07631f2ef00a52d883d0fd47ff7d1e1a6bc6358f.patch";
++      hash = "sha256-HTSw3YeT4z9ldr4sLmsnrPQ+LA8/a6XxrF+KUFqXUlM=";
++    })
++
++    # Fix running sddm-greeter manually in Wayland sessions
++    (fetchpatch {
++      url = "https://github.com/sddm/sddm/commit/e27b70957505dc7b986ab2fa68219af546c63344.patch";
++      hash = "sha256-6hzrFeS2epL9vzLOA29ZA/dD3Jd4rPMBHhNp+FBq1bA=";
++    })
++
++    # Prefer GreeterEnvironment over PAM environment
++    (fetchpatch {
++      url = "https://github.com/sddm/sddm/commit/9e7791d5fb375933d20f590daba9947195515b26.patch";
++      hash = "sha256-JNsVTJNZV6T+SPqPkaFf3wg8NDqXGx8NZ4qQfZWOli4=";
++    })
+   ];
+ 
+   postPatch = ''
