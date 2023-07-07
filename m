@@ -1,27 +1,24 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Upstream basic worker support from `dali99/nixos-matrix-modules`
-Date: Fri, 07 Jul 2023 09:25:48 +0000
-Message-ID: <242026.rc1255532901@nixpkgs.nixlore.dev>
-In-Reply-To: <242026.rc1255512571@nixpkgs.nixlore.dev>
-References: <242026@nixpkgs.nixlore.dev> <242026.rc1255512571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.12.6 -> 2.12.7
+Date: Fri, 07 Jul 2023 09:27:01 +0000
+Message-ID: <241984.c1625126218@nixpkgs.nixlore.dev>
+In-Reply-To: <241984@nixpkgs.nixlore.dev>
+References: <241984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242026#discussion_r1255532901
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241984#issuecomment-1625126218
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/synapse/workers.nix b/nixos/modules/services/matrix/synapse/workers.nix
-> @@ -0,0 +1,198 @@
-> [...]
-> +            Group = "matrix-synapse";
-> +            Slice = "system-matrix-synapse.slice";
-> +            WorkingDirectory = cfg.dataDir;
-> +            ExecStartPre = pkgs.writers.writeBash "wait-for-synapse" ''
-> +              while ! systemctl is-active -q matrix-synapse.service; do
-> +                  sleep 1
-> +              done
-> +            '';
+Result of `nixpkgs-review pr 241984` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-See https://github.com/NixOS/nixpkgs/pull/242026#discussion_r1255509340
+  1 package marked as broken and skipped:
+
+- liquidsoap
+
+  2 packages built:
+
+- awscli2
+- awscli2.dist
