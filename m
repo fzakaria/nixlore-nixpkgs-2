@@ -1,38 +1,75 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-fzf-history-search: init at unstable-23-03-08
-Date: Fri, 07 Jul 2023 19:27:05 +0000
-Message-ID: <242122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-fzf-history-search: init at unstable-23-03-08
+Date: Fri, 07 Jul 2023 19:27:06 +0000
+Message-ID: <242122.patch.b05435b738f2@nixpkgs.nixlore.dev>
+In-Reply-To: <242122@nixpkgs.nixlore.dev>
+References: <242122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242122/commits/b05435b738f2a46c28f43bdd95581f4ec6131078
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242122
-base-commit: b9ebd80c7dbcdec2240c5baae334365eaf3d7230
+ .../zsh/zsh-fzf-history-search/default.nix    | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/shells/zsh/zsh-fzf-history-search/default.nix
+
+diff --git a/pkgs/shells/zsh/zsh-fzf-history-search/default.nix b/pkgs/shells/zsh/zsh-fzf-history-search/default.nix
+new file mode 100644
+index 000000000000..c6d32f8d7612
+--- /dev/null
++++ b/pkgs/shells/zsh/zsh-fzf-history-search/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "zsh-fzf-history-search";
++  version = "unstable-2023-03-08";
++
++  src = fetchFromGitHub {
++    owner = "joshskidmore";
++    repo = "zsh-fzf-history-search";
++    rev = "d1aae98ccd6ce153c97a5401d79fd36418cd2958";
++    hash = "sha256-4Dp2ehZLO83NhdBOKV0BhYFIvieaZPqiZZZtxsXWRaQ=";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++  strictDeps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D zsh-fzf-history-search*.zsh  --target-directory=$out/share/zsh-fzf-history-search
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A simple zsh plugin that replaces Ctrl+R with an fzf-driven select which includes date/times";
++    homepage = "https://github.com/joshskidmore/zsh-fzf-history-search";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ janik ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0da3f340ba5..3b4209f89d99 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14661,6 +14661,8 @@ with pkgs;
+ 
+   zsh-command-time = callPackage ../shells/zsh/zsh-command-time { };
+ 
++  zsh-fzf-history-search = callPackage ../shells/zsh/zsh-fzf-history-search { };
++
+   zsh-vi-mode = callPackage ../shells/zsh/zsh-vi-mode { };
+ 
+   zsh-you-should-use = callPackage ../shells/zsh/zsh-you-should-use { };
