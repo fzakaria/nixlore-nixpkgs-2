@@ -1,19 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jitterentropy: 3.3.1 -> 3.4.1
-Date: Fri, 07 Jul 2023 09:07:44 +0000
-Message-ID: <241671.r1518401347@nixpkgs.nixlore.dev>
-In-Reply-To: <241671@nixpkgs.nixlore.dev>
-References: <241671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armTrustedFirmwareTools: 2.8 -> 2.9.0
+Date: Fri, 07 Jul 2023 09:08:42 +0000
+Message-ID: <241820.merged.1688720922@nixpkgs.nixlore.dev>
+In-Reply-To: <241820@nixpkgs.nixlore.dev>
+References: <241820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#pullrequestreview-1518401347
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241820
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Merged into master as 26ef4a4a332eac04a1fc9975cb4c4331b33bcd78.
