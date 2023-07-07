@@ -1,65 +1,40 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Gobidev" <Gobidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vlc: reenable libcaca
-Date: Fri, 07 Jul 2023 14:56:55 +0000
-Message-ID: <242080.patch.ccf2b3426742@nixpkgs.nixlore.dev>
-In-Reply-To: <242080@nixpkgs.nixlore.dev>
-References: <242080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pfetch-rs: 2.7.0 -> 2.8.0
+Date: Fri, 07 Jul 2023 15:08:56 +0000
+Message-ID: <242081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242080/commits/ccf2b34267427e98edf3b6a9884e483930813df9
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242081
+X-GitHub-Login: Gobidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vlc/default.nix | 3 +--
- pkgs/top-level/all-packages.nix         | 7 +------
- 2 files changed, 2 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index 40c39c79cbc3..c9c09cc07b2d 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -90,7 +90,6 @@
- , skins2Support ? !onlyLibVLC
- , waylandSupport ? true
- , withQt5 ? true
--, withLibcaca ? true
- }:
- 
- # chromecastSupport requires TCP port 8010 to be open for it to work.
-@@ -146,6 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libarchive
-     libass
-     libbluray
-+    libcaca
-     libcddb
-     libdc1394
-     libdvbpsi
-@@ -188,7 +188,6 @@ stdenv.mkDerivation (finalAttrs: {
-     xcbutilkeysyms
-     zlib
-   ]
--  ++ optional withLibcaca libcaca
-   ++ optional (!stdenv.hostPlatform.isAarch && !onlyLibVLC) live555
-   ++ optional jackSupport libjack2
-   ++ optionals chromecastSupport [ libmicrodns protobuf ]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8c8806f3ef37..9e48e6fcffa7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35588,12 +35588,7 @@ with pkgs;
- 
-   vkeybd = callPackage ../applications/audio/vkeybd { };
- 
--  vlc = libsForQt5.callPackage ../applications/video/vlc {
--    # Newest libcaca changed the API, and libvlc didn't catch it. Until next
--    # version arrives, it is safer to disable it.
--    # Upstream thread: https://code.videolan.org/videolan/vlc/-/issues/26389
--    withLibcaca = false;
--  };
-+  vlc = libsForQt5.callPackage ../applications/video/vlc { };
- 
-   libvlc = vlc.override {
-     withQt5 = false;
+Changelog: https://github.com/Gobidev/pfetch-rs/releases/tag/v2.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242081
+base-commit: 73d174c62ba412c79358895282b6ecee9497469a
