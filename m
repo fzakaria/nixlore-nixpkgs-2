@@ -1,64 +1,40 @@
-From: "Robert Hensing" <roberth@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/nix-channel: Apply suggestions from code review
-Date: Fri, 07 Jul 2023 17:05:17 +0000
-Message-ID: <242098.patch.a1d0ee8c5054@nixpkgs.nixlore.dev>
-In-Reply-To: <242098@nixpkgs.nixlore.dev>
-References: <242098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] runCommand: don't set meta.position if meta is given
+Date: Fri, 07 Jul 2023 17:14:11 +0000
+Message-ID: <242099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242098/commits/a1d0ee8c505472625e1c48a73843447269878bf0
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242099
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- nixos/modules/config/nix-channel.nix |  2 +-
- nixos/tests/installer.nix            | 13 +++++--------
- 2 files changed, 6 insertions(+), 9 deletions(-)
+Fixes #242093 without breaking #237589
 
-diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index f90da62ec834..8f6caaabde86 100644
---- a/nixos/modules/config/nix-channel.nix
-+++ b/nixos/modules/config/nix-channel.nix
-@@ -85,7 +85,7 @@ in
-         fi
-       '';
- 
--    environment.extraSetup = mkIf (! cfg.channel.enable) ''
-+    environment.extraSetup = mkIf (!cfg.channel.enable) ''
-       rm $out/bin/nix-channel
-     '';
- 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 5c6b70732fea..4941eb9a6eba 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -300,13 +300,11 @@ let
-           rm /etc/nixos/configuration.nix
-         """)
-         machine.copy_from_host_via_shell(
--          "${ makeConfig {
--                inherit bootLoader grubDevice grubIdentifier
--                        grubUseEfi extraConfig;
--                forceGrubReinstallCount = 1;
--                flake = true;
--              }
--          }",
-+          "${makeConfig {
-+               inherit bootLoader grubDevice grubIdentifier grubUseEfi extraConfig;
-+               forceGrubReinstallCount = 1;
-+               flake = true;
-+            }}",
-           "/root/my-config/configuration.nix",
-         )
-         machine.copy_from_host_via_shell(
-@@ -366,7 +364,6 @@ let
- 
-       ${postBootCommands}
-       machine.shutdown()
--
-     '';
- 
- 
+If `meta` is given we probably already have position information, so no need to get it from the arguments.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242099
+base-commit: 93d6f73da121e49bafe04dc1be5e6cf04b18a8d5
