@@ -1,18 +1,20 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
-Date: Fri, 07 Jul 2023 22:29:38 +0000
-Message-ID: <242084.r1520071239@nixpkgs.nixlore.dev>
-In-Reply-To: <242084@nixpkgs.nixlore.dev>
-References: <242084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] element-{desktop,web}: 1.11.34 -> 1.11.35
+Date: Fri, 07 Jul 2023 22:30:26 +0000
+Message-ID: <242148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#pullrequestreview-1520071239
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242148
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-23.05`, triggered by a label in #241567.
 
-[Here are fixups](https://github.com/erikarvstedt/nixpkgs/commits/paperless-fixup-env-vars) for your first commit, which should definitely be merged. 
-Maybe add a dedicated PR because these changes are orthogonal to backups and entirely uncontroversial.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242148
+base-commit: d8bb6c681cf86265fdcf3cc3119f757bbb085835
