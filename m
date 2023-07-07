@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.40.0 -> 1.44.0
-Date: Fri, 07 Jul 2023 00:47:17 +0000
-Message-ID: <241654.c1624481301@nixpkgs.nixlore.dev>
-In-Reply-To: <241654@nixpkgs.nixlore.dev>
-References: <241654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.118.2 -> 0.118.6
+Date: Fri, 07 Jul 2023 00:52:57 +0000
+Message-ID: <241705.merged.1688691177@nixpkgs.nixlore.dev>
+In-Reply-To: <241705@nixpkgs.nixlore.dev>
+References: <241705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241654#issuecomment-1624481301
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241705
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the commits, also the build is failing on darwin.
+Merged into master as 0a671c3ae4cd26aadd4c8da1524ee6225799e273.
