@@ -1,38 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pontos: 23.7.2 -> 23.7.4
-Date: Fri, 07 Jul 2023 08:43:33 +0000
-Message-ID: <242025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pontos: 23.7.2 -> 23.7.3
+Date: Fri, 07 Jul 2023 08:43:34 +0000
+Message-ID: <242025.patch.009ab7fd3056@nixpkgs.nixlore.dev>
+In-Reply-To: <242025@nixpkgs.nixlore.dev>
+References: <242025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242025/commits/009ab7fd3056f8dbabc0e32c7e4347b7ab510323
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Diff: https://github.com/greenbone/pontos/compare/refs/tags/v23.7.2...23.7.3
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/greenbone/pontos/releases/tag/v23.7.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242025
-base-commit: 54303b65ef01f701d3a727b0df9feba5ce0a0495
+ pkgs/development/python-modules/pontos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
+index bc4fddea73e9..282b097df68f 100644
+--- a/pkgs/development/python-modules/pontos/default.nix
++++ b/pkgs/development/python-modules/pontos/default.nix
+@@ -18,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pontos";
+-  version = "23.7.2";
++  version = "23.7.3";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "greenbone";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-wdnYHpIrSGEOBC1mw8aHXCcSney0IDc1MKSFsbGNjq0=";
++    hash = "sha256-c4arZrALpvJG7HJhH+nuE8bb5BB7CAUcdcDQdGi4X1M=";
+   };
+ 
+   nativeBuildInputs = [
