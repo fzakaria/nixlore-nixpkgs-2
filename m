@@ -1,27 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Upstream basic worker support from `dali99/nixos-matrix-modules`
-Date: Fri, 07 Jul 2023 09:38:24 +0000
-Message-ID: <242026.rc1255551213@nixpkgs.nixlore.dev>
-In-Reply-To: <242026.rc1255501849@nixpkgs.nixlore.dev>
-References: <242026@nixpkgs.nixlore.dev> <242026.rc1255501849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.inotify: disable on darwin
+Date: Fri, 07 Jul 2023 09:38:39 +0000
+Message-ID: <242015.merged.1688722719@nixpkgs.nixlore.dev>
+In-Reply-To: <242015@nixpkgs.nixlore.dev>
+References: <242015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242026#discussion_r1255551213
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242015
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/synapse/workers.nix b/nixos/modules/services/matrix/synapse/workers.nix
-> @@ -0,0 +1,198 @@
-> [...]
-> +                  "federation"
-> +                  "keys"
-> +                  "media"
-> +                  "metrics"
-> +                  "openid"
-> +                  "replication"
-> +                  "static"
-> +                  "webclient" # TODO: wtf?
-
-It's very old and is what is served on `/client` I believe.  But it should be removed yep. Thanks for pointing out health
+Merged into master as 5cbff28ae66e5a98386bcbea29f5a7252c33c808.
