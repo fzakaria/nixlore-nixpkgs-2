@@ -1,19 +1,22 @@
-From: "aabccd021" <aabccd021@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter-grammars-wasm: init at 0.20.8
-Date: Fri, 07 Jul 2023 00:05:58 +0000
-Message-ID: <241981.c1624455548@nixpkgs.nixlore.dev>
-In-Reply-To: <241981@nixpkgs.nixlore.dev>
-References: <241981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liquibase: add update script
+Date: Fri, 07 Jul 2023 00:13:41 +0000
+Message-ID: <241960.rc1255052146@nixpkgs.nixlore.dev>
+In-Reply-To: <241960.rc1255009166@nixpkgs.nixlore.dev>
+References: <241960@nixpkgs.nixlore.dev> <241960.rc1255009166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241981#issuecomment-1624455548
-X-GitHub-Login: aabccd021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241960#discussion_r1255052146
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additional notes:
-- [Build instruction for tree-sitter grammar wasm](https://github.com/tree-sitter/tree-sitter/blob/master/lib/binding_web/README.md#generate-wasm-language-files)
-- LLVM grammar failed to build on my machine, hence omitted
-- Some grammar has irregular wasm output file name (e.g `tree-sitter-ql-dbscheme` on PR), so it needs to be overrided manually via `wasmName` variable
-- The new file [grammar-wasm.nix](https://github.com/NixOS/nixpkgs/blob/746b9b094f724e1669a2f2121c80b6e2c1cd48c9/pkgs/development/tools/parsing/tree-sitter/grammar-wasm.nix) was made based on similarly behaving [grammar.nix](https://github.com/NixOS/nixpkgs/blob/746b9b094f724e1669a2f2121c80b6e2c1cd48c9/pkgs/development/tools/parsing/tree-sitter/grammar.nix) for easier review
+> diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
+> @@ -13,6 +14,8 @@
+>  }:
+>  
+>  let
+> +  repoUrl = "https://github.com/liquibase/liquibase";
+
+This is required because it uses `fetchurl` to get the release artifacts instead of `fetchFromGitHub`.
