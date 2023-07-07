@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: 18746 -> 18772
-Date: Fri, 07 Jul 2023 18:04:15 +0000
-Message-ID: <242045.r1519432536@nixpkgs.nixlore.dev>
-In-Reply-To: <242045@nixpkgs.nixlore.dev>
-References: <242045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] pythonPackages.pythonefl: broken only with python 3.11
+Date: Fri, 07 Jul 2023 18:11:24 +0000
+Message-ID: <241979.c1625790511@nixpkgs.nixlore.dev>
+In-Reply-To: <241979@nixpkgs.nixlore.dev>
+References: <241979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242045#pullrequestreview-1519432536
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241979#issuecomment-1625790511
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+https://discourse.nixos.org/t/package-python3-10-python-efl-1-26-0-is-broken-and-thats-stopping-me-from-installing-enlightenment/29863/9
