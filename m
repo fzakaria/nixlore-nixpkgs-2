@@ -1,17 +1,19 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findup: 1.1 -> 1.1.1
-Date: Fri, 07 Jul 2023 18:14:01 +0000
-Message-ID: <241985.c1625795628@nixpkgs.nixlore.dev>
-In-Reply-To: <241985@nixpkgs.nixlore.dev>
-References: <241985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] josm: 18746 -> 18772
+Date: Fri, 07 Jul 2023 18:16:16 +0000
+Message-ID: <242045.c1625800259@nixpkgs.nixlore.dev>
+In-Reply-To: <242045@nixpkgs.nixlore.dev>
+References: <242045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241985#issuecomment-1625795628
-X-GitHub-Login: booniepepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242045#issuecomment-1625800259
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Result of `nixpkgs-review pr 242045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I updated this PR to only be the `findup` change, and opened a separate PR for the maintainer name change https://github.com/NixOS/nixpkgs/pull/242106
+  1 package built:
+
+- josm
