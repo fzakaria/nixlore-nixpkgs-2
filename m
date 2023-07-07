@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.39.3 -> 1.40.0
-Date: Fri, 07 Jul 2023 09:30:37 +0000
-Message-ID: <241975.merged.1688722237@nixpkgs.nixlore.dev>
-In-Reply-To: <241975@nixpkgs.nixlore.dev>
-References: <241975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Upstream basic worker support from `dali99/nixos-matrix-modules`
+Date: Fri, 07 Jul 2023 09:35:34 +0000
+Message-ID: <242026.rc1255546664@nixpkgs.nixlore.dev>
+In-Reply-To: <242026.rc1255513233@nixpkgs.nixlore.dev>
+References: <242026@nixpkgs.nixlore.dev> <242026.rc1255513233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241975
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242026#discussion_r1255546664
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f7e60511a931548b8f905779c329303fe73d52.
+> diff --git a/nixos/modules/services/matrix/synapse/workers.nix b/nixos/modules/services/matrix/synapse/workers.nix
+> @@ -0,0 +1,198 @@
+> [...]
+> +
+> +          options = {
+> +            worker_app = mkOption {
+> +              type = types.enum [
+> +                "synapse.app.generic_worker"
+> +                "synapse.app.appservice"
+> +                "synapse.app.media_repository"
+> +                "synapse.app.user_dir"
+
+Thanks! There's a little bit of cleaning up to do for sure.
