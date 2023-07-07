@@ -1,31 +1,46 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] docs/contributing: fix "ha256" -> "sha256" typo
-Date: Fri, 07 Jul 2023 16:22:28 +0000
-Message-ID: <242092.patch.e87794ff191e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] psst: adapt update script to new nix-prefetch-github
+Date: Fri, 07 Jul 2023 16:22:29 +0000
+Message-ID: <242092.patch.52302407dc62@nixpkgs.nixlore.dev>
 In-Reply-To: <242092@nixpkgs.nixlore.dev>
 References: <242092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242092/commits/e87794ff191e7e3d4d748a0d5a4d0030a6f77b8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242092/commits/52302407dc62f26d79c4e51cf0bb3d41bb82d07a
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/contributing/coding-conventions.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/audio/psst/update.sh | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-index 03cd3dd458c8..eb9932d48b68 100644
---- a/doc/contributing/coding-conventions.chapter.md
-+++ b/doc/contributing/coding-conventions.chapter.md
-@@ -456,7 +456,7 @@ In the file `pkgs/top-level/all-packages.nix` you can find fetch helpers, these
-     owner = "NixOS";
-     repo = "nix";
-     rev = "1f795f9f44607cc5bec70d1300150bfefcef2aae";
--    hash = "ha256-7D4m+saJjbSFP5hOwpQq2FGR2rr+psQMTcyb1ZvtXsQ=";
-+    hash = "sha256-7D4m+saJjbSFP5hOwpQq2FGR2rr+psQMTcyb1ZvtXsQ=";
-   }
-   ```
+diff --git a/pkgs/applications/audio/psst/update.sh b/pkgs/applications/audio/psst/update.sh
+index 9671ccab0262..470068755df0 100755
+--- a/pkgs/applications/audio/psst/update.sh
++++ b/pkgs/applications/audio/psst/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p nix wget nix-prefetch-github jq coreutils
++#!nix-shell -i bash -p wget nix-prefetch-github jq coreutils
  
+ # shellcheck shell=bash
+ 
+@@ -27,15 +27,12 @@ fi
+ version="unstable-$(date +%F)"
+ 
+ # Sources
+-src_hash=$(nix-prefetch-github jpochyla psst --rev "$rev" | jq -r .sha256)
++src_hash=$(nix-prefetch-github jpochyla psst --rev "$rev" | jq -r .hash)
+ 
+ # Cargo.lock
+ src="https://raw.githubusercontent.com/jpochyla/psst/$rev"
+ wget "${TOKEN_ARGS[@]}" "$src/Cargo.lock" -O Cargo.lock
+ 
+-# Use friendlier hashes
+-src_hash=$(nix hash to-sri --type sha256 "$src_hash")
+-
+ sed -i -E -e "s#version = \".*\"#version = \"$version\"#" default.nix
+ sed -i -E -e "s#rev = \".*\"#rev = \"$rev\"#" default.nix
+ sed -i -E -e "s#hash = \".*\"#hash = \"$src_hash\"#" default.nix
