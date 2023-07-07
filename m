@@ -1,16 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "msm-code" <msm-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: heroic: GStreamer fails under Heroic with Wine-GE
-Date: Mon, 03 Jul 2023 19:46:29 +0000
-Message-ID: <215213.c1619061984@nixpkgs.nixlore.dev>
-In-Reply-To: <215213@nixpkgs.nixlore.dev>
-References: <215213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mistune: 2.0.4 -> 2.0.5
+Date: Fri, 07 Jul 2023 13:00:30 +0000
+Message-ID: <215225.c1625382384@nixpkgs.nixlore.dev>
+In-Reply-To: <215225@nixpkgs.nixlore.dev>
+References: <215225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215213#issuecomment-1619061984
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215225#issuecomment-1625382384
+X-GitHub-Login: msm-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note, GStreamer still doesn't work in Heroic if you set the option "Prefer system libraries". Both on 32 bit and 64 bit games.
-Setting `GST_PLUGIN_PATH` or similar doesn't fix the problem.
+The issue in upstream was not really clear (no description provided) and was probably ignored for that reason.'
+
+We don't pin minor in karton-dashboard, just major (`<3.0.0`), so no problems with this bump from our side.
