@@ -1,15 +1,27 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "thornycrackers" <thornycrackers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/n8n: correct configuration, webhookUrl type
-Date: Fri, 07 Jul 2023 15:22:19 +0000
-Message-ID: <241783.c1625575395@nixpkgs.nixlore.dev>
-In-Reply-To: <241783@nixpkgs.nixlore.dev>
-References: <241783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pystardict: init at 0.8
+Date: Fri, 07 Jul 2023 15:45:33 +0000
+Message-ID: <241711.rc1256032728@nixpkgs.nixlore.dev>
+In-Reply-To: <241711.rc1255049234@nixpkgs.nixlore.dev>
+References: <241711@nixpkgs.nixlore.dev> <241711.rc1255049234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241783#issuecomment-1625575395
-X-GitHub-Login: gmemstr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241711#discussion_r1256032728
+X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gave it my best shot :D Fairly straightforward
+> diff --git a/pkgs/development/python-modules/pystardict/default.nix b/pkgs/development/python-modules/pystardict/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "lig";
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-YrZpIhyxfA3G7rP0SJ+EvzGwAXlne80AYilkj6cIDnA=";
+> +  };
+> +
+> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+
+Good catch
