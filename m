@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] kde/gear: 24.03.2 -> 24.03.3
-Date: Fri, 07 Jul 2023 05:06:00 +0000
-Message-ID: <242007.merged.1688706360@nixpkgs.nixlore.dev>
-In-Reply-To: <242007@nixpkgs.nixlore.dev>
-References: <242007@nixpkgs.nixlore.dev>
+Subject: Package request: virter
+Date: Fri, 07 Jul 2023 05:19:03 +0000
+Message-ID: <242008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242007
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242008
+X-GitHub-Login: bashfulrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as bffe22b42a8c145c08be13b049ff5586468ed4de.
+**Project description**
+
+Virter is a command line tool for simple creation and cloning of virtual machines based on libvirt
+
+**Metadata**
+
+* homepage URL: https://github.com/LINBIT/virter
+* source URL: https://github.com/LINBIT/virter
+* Blogs: [virter-cloud-image-virtual-machines-on-your-workstation](https://linbit.com/blog/virter-cloud-image-virtual-machines-on-your-workstation/) , [automated-testing-at-linbit-with-virter](https://linbit.com/blog/automated-testing-at-linbit-with-virter/)
+* license: Apache v2
+* platforms: Linux only
+* written in: go
+
+Thanks a ton!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242008
