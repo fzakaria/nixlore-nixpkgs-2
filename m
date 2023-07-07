@@ -1,40 +1,77 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keka: init at 1.3.2
-Date: Fri, 07 Jul 2023 15:10:34 +0000
-Message-ID: <242082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keka: init at 1.3.2
+Date: Fri, 07 Jul 2023 15:10:35 +0000
+Message-ID: <242082.patch.7e34e3aaf9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <242082@nixpkgs.nixlore.dev>
+References: <242082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242082/commits/7e34e3aaf9c4d93de80f27c54c6a20c4f19e36fb
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-macOS file archiver https://www.keka.io
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242082
-base-commit: 73d174c62ba412c79358895282b6ecee9497469a
+ pkgs/tools/compression/keka/default.nix | 38 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/compression/keka/default.nix
+
+diff --git a/pkgs/tools/compression/keka/default.nix b/pkgs/tools/compression/keka/default.nix
+new file mode 100644
+index 000000000000..71e979fa0c20
+--- /dev/null
++++ b/pkgs/tools/compression/keka/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, unzip
++, makeWrapper
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "keka";
++  version = "1.3.2";
++
++  src = fetchurl {
++    url = "https://github.com/aonez/Keka/releases/download/v${finalAttrs.version}/Keka-${finalAttrs.version}.zip";
++    sha256 = "0id8j639kba5yc0z34lgvadzgv9z9s2573nn6dx9m6gd8qpnk2x7";
++  };
++  dontUnpack = true;
++
++  nativeBuildInputs = [ unzip makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications $out/bin
++    unzip -d $out/Applications $src
++    makeWrapper $out/Applications/Keka.app/Contents/MacOS/Keka $out/bin/keka \
++      --add-flags "--cli"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "macOS file archiver";
++    homepage = "https://www.keka.io";
++    license = licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ emilytrau Enzime ];
++    platforms = platforms.darwin;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e6fac932b641..fdb962e772a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3706,6 +3706,8 @@ with pkgs;
+ 
+   kavita = callPackage ../servers/web-apps/kavita { };
+ 
++  keka = callPackage ../tools/compression/keka { };
++
+   kord = callPackage ../applications/misc/kord { };
+ 
+   lastpass-cli = callPackage ../tools/security/lastpass-cli { };
