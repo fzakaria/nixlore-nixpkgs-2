@@ -1,74 +1,40 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] airflow: init at 3.3.5
-Date: Fri, 07 Jul 2023 13:40:29 +0000
-Message-ID: <242064.patch.a600aa9680fb@nixpkgs.nixlore.dev>
-In-Reply-To: <242064@nixpkgs.nixlore.dev>
-References: <242064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alt-tab-macos: init at 6.61.0
+Date: Fri, 07 Jul 2023 13:47:28 +0000
+Message-ID: <242065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242064/commits/a600aa9680fbccd82b009a37bdf3ba6827a6cdef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242065
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/airflow/default.nix | 35 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/video/airflow/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/video/airflow/default.nix b/pkgs/applications/video/airflow/default.nix
-new file mode 100644
-index 000000000000..8bd2aaafc4c4
---- /dev/null
-+++ b/pkgs/applications/video/airflow/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, unzip
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "airflow";
-+  version = "3.3.5";
-+
-+  src = fetchurl {
-+    url = "https://cdn.downloads.iocave.net/Airflow/Airflow%20${finalAttrs.version}.zip";
-+    sha256 = "0nr7023x81v8k71nm1a169a83qllcqvzs525h8vha9cvh2s0q64f";
-+  };
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    unzip -d $out/Applications $src
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Watch videos on Chromecast, Apple TV and AirPlay 2 enabled TVs";
-+    homepage = "https://airflow.app";
-+    license = licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with maintainers; [ emilytrau Enzime ];
-+    platforms = platforms.darwin;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6fac932b641..c05acf234434 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20029,6 +20029,8 @@ with pkgs;
- 
-   aften = callPackage ../development/libraries/aften { };
- 
-+  airflow = callPackage ../applications/video/airflow { };
-+
-   alure = callPackage ../development/libraries/alure { };
- 
-   alure2 = callPackage ../development/libraries/alure2 { };
+Windows alt-tab on macOS https://alt-tab-macos.netlify.app
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242065
+base-commit: 867613c2321fe9d0ecf5d421f28617f2393acb1e
