@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome.mutter43:_43.6_=E2=86=92_43.7,_pantheon.g?= =?utf-8?q?ala:_7.1.0_=E2=86=92_7.1.1?=
-Date: Fri, 07 Jul 2023 07:33:17 +0000
-Message-ID: <242011.merged.1688715197@nixpkgs.nixlore.dev>
-In-Reply-To: <242011@nixpkgs.nixlore.dev>
-References: <242011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] slurm: 23.02.2.1 -> 23.02.3.1
+Date: Fri, 07 Jul 2023 07:43:29 +0000
+Message-ID: <241964.merged.1688715809@nixpkgs.nixlore.dev>
+In-Reply-To: <241964@nixpkgs.nixlore.dev>
+References: <241964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242011
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241964
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 457beb8d79b2127aa84154f26bf2a76b762e9927.
+Merged into release-23.05 as 68c3e1527394094d56ee92d45ca5a59aa2f42f71.
