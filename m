@@ -1,40 +1,62 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rectangle-pro: init at 3.0.9
-Date: Fri, 07 Jul 2023 12:05:22 +0000
-Message-ID: <242051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rectangle-pro: init at 3.0.9
+Date: Fri, 07 Jul 2023 12:05:23 +0000
+Message-ID: <242051.patch.4b8e81713458@nixpkgs.nixlore.dev>
+In-Reply-To: <242051@nixpkgs.nixlore.dev>
+References: <242051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242051/commits/4b8e8171345893f0b2d80511f8b95d665caa6856
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Move and resize windows in macOS using keyboard shortcuts or snap areas https://rectangleapp.com/pro
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242051
-base-commit: 68a7cc9b47fbb9d700cabc97f3a1069c25ed6832
+ pkgs/by-name/re/rectangle-pro/package.nix | 37 +++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/re/rectangle-pro/package.nix
+
+diff --git a/pkgs/by-name/re/rectangle-pro/package.nix b/pkgs/by-name/re/rectangle-pro/package.nix
+new file mode 100644
+index 000000000000..26b39da655ee
+--- /dev/null
++++ b/pkgs/by-name/re/rectangle-pro/package.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, undmg
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "rectangle-pro";
++  version = "3.0.9";
++
++  src = fetchurl {
++    url = "https://rectangleapp.com/pro/downloads/Rectangle%20Pro%20${finalAttrs.version}.dmg";
++    hash = "sha256-wD8yi2Pbgrn1fW/xrocepDcpzSMsQH5yjB/Jv90PuGQ=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ undmg ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    cp -r *.app $out/Applications
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Move and resize windows in macOS using keyboard shortcuts or snap areas";
++    homepage = "https://rectangleapp.com/pro";
++    license = licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ emilytrau Enzime ];
++    platforms = platforms.darwin;
++  };
++})
