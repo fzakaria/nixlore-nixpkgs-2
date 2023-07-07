@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs manual: separate sources into subdir
-Date: Fri, 07 Jul 2023 13:33:58 +0000
-Message-ID: <242039.c1625424495@nixpkgs.nixlore.dev>
-In-Reply-To: <242039@nixpkgs.nixlore.dev>
-References: <242039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prowlarr: add options for package
+Date: Fri, 07 Jul 2023 13:34:52 +0000
+Message-ID: <242036.c1625425670@nixpkgs.nixlore.dev>
+In-Reply-To: <242036@nixpkgs.nixlore.dev>
+References: <242036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242039#issuecomment-1625424495
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242036#issuecomment-1625425670
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this breaks the build without more adjustments. also not sure it's even worth doing considering that we will not have a `target` directory besides `src` for outputs or anything like that. the worst you'll get right now is a `result` symlink.
+Previous work:
+- user and group: https://github.com/NixOS/nixpkgs/pull/236428
+- dataDir: https://github.com/NixOS/nixpkgs/pull/215817
