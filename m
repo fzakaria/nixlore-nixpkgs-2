@@ -1,40 +1,76 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hiddenbar: init at 1.9
-Date: Fri, 07 Jul 2023 10:26:11 +0000
-Message-ID: <242033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hiddenbar: init at 1.9
+Date: Fri, 07 Jul 2023 10:26:12 +0000
+Message-ID: <242033.patch.b2dfefb24ac6@nixpkgs.nixlore.dev>
+In-Reply-To: <242033@nixpkgs.nixlore.dev>
+References: <242033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242033/commits/b2dfefb24ac6e3e6f179e94d2fe2b88cd8b57c23
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-macOS utility that helps hide menu bar icons https://github.com/dwarvesf/hidden
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242033
-base-commit: 5cbff28ae66e5a98386bcbea29f5a7252c33c808
+ pkgs/applications/misc/hiddenbar/default.nix | 37 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/misc/hiddenbar/default.nix
+
+diff --git a/pkgs/applications/misc/hiddenbar/default.nix b/pkgs/applications/misc/hiddenbar/default.nix
+new file mode 100644
+index 000000000000..c60c81bf99e4
+--- /dev/null
++++ b/pkgs/applications/misc/hiddenbar/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, undmg
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "hiddenbar";
++  version = "1.9";
++
++  src = fetchurl {
++    url = "https://github.com/dwarvesf/hidden/releases/download/v${finalAttrs.version}/Hidden.Bar.${finalAttrs.version}.dmg";
++    sha256 = "00kdnb5639i2mqgmcwby2izb9282f4a91qzbib0hpi61yljb0m1z";
++  };
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    undmg
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    cp -r *.app $out/Applications
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "macOS utility that helps hide menu bar icons";
++    homepage = "https://github.com/dwarvesf/hidden";
++    license = licenses.mit;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = platforms.darwin;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e6fac932b641..fd784df75e95 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31743,6 +31743,8 @@ with pkgs;
+ 
+   hexedit = callPackage ../applications/editors/hexedit { };
+ 
++  hiddenbar = callPackage ../applications/misc/hiddenbar { };
++
+   himalaya = callPackage ../applications/networking/mailreaders/himalaya { };
+ 
+   hipchat = callPackage ../applications/networking/instant-messengers/hipchat { };
