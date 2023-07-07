@@ -1,13 +1,13 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grub2: 2.06 -> unstable-2023-07-03
-Date: Fri, 07 Jul 2023 09:21:04 +0000
-Message-ID: <240887.rc1255526701@nixpkgs.nixlore.dev>
-In-Reply-To: <240887.patch.163b243c2a1c@nixpkgs.nixlore.dev>
-References: <240887@nixpkgs.nixlore.dev> <240887.patch.163b243c2a1c@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2023 10:23:00 +0000
+Message-ID: <240887.rc1255607695@nixpkgs.nixlore.dev>
+In-Reply-To: <240887.rc1255526701@nixpkgs.nixlore.dev>
+References: <240887@nixpkgs.nixlore.dev> <240887.rc1255526701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240887#discussion_r1255526701
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240887#discussion_r1255607695
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # and hope they don't change often
 > +  locales = runCommand "grub-locales" {
 
-would this work with runCommandNoCC?
+There is no `runCommandNoCC` anymore, `runCommand` is always `NoCC`.
