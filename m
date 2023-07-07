@@ -1,46 +1,91 @@
-From: "bossley9" <bossley9@users.noreply.github.com>
+From: "Sam Bossley" <bossley.samuel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wlay: init at ed31606
-Date: Fri, 07 Jul 2023 23:17:39 +0000
-Message-ID: <242151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wlay: init at ed31606
+Date: Fri, 07 Jul 2023 23:17:40 +0000
+Message-ID: <242151.patch.90f428885156@nixpkgs.nixlore.dev>
+In-Reply-To: <242151@nixpkgs.nixlore.dev>
+References: <242151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242151/commits/90f42888515650653896a6e1478dc6d0ad75de6f
 X-GitHub-Login: bossley9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adding a Wayland display output manager.
-
-https://github.com/atx/wlay
-
-Works with [kanshi](https://github.com/NixOS/nixpkgs/commit/0958787ca489dd743925f32152e8c1de97aba1a0)
-
-Also resolves https://github.com/NixOS/nixpkgs/issues/134944
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242151
-base-commit: a0f00c2d62ea4227940bee06f6c61a15709e7c24
+ pkgs/tools/wayland/wlay/default.nix | 52 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/tools/wayland/wlay/default.nix
+
+diff --git a/pkgs/tools/wayland/wlay/default.nix b/pkgs/tools/wayland/wlay/default.nix
+new file mode 100644
+index 000000000000..50237d6dc3d0
+--- /dev/null
++++ b/pkgs/tools/wayland/wlay/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, cmake
++, libepoxy
++, extra-cmake-modules
++, fetchFromGitHub
++, glfw3
++, wayland
++, xorg
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wlay";
++  version = "ed316060ac3ac122c0d3d8918293e19dfe9a6c90";
++
++  src = fetchFromGitHub {
++    owner = "atx";
++    repo = "wlay";
++    rev = version;
++    hash = "sha256-Lu+EyoDHiXK9QzD4jdwbllCOCl2aEU+uK6/KxC2AUGQ=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    libepoxy
++    extra-cmake-modules
++    glfw3
++    wayland
++    xorg.libX11
++  ];
++
++  buildPhase = ''
++    cd $TMPDIR
++    cmake $src
++    make
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp $TMPDIR/wlay $out/bin/wlay
++    chmod 555 $out/bin/wlay
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/atx/wlay";
++    description = "Graphical output management for Wayland";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c9847af05129..829e6c9848d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4532,6 +4532,8 @@ with pkgs;
+ 
+   wl-screenrec = callPackage ../tools/wayland/wl-screenrec { };
+ 
++  wlay = callPackage ../tools/wayland/wlay { };
++
+   wlogout = callPackage ../tools/wayland/wlogout { };
+ 
+   wlopm = callPackage ../tools/wayland/wlopm { };
