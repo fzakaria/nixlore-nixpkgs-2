@@ -1,13 +1,13 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/direnv: init
-Date: Fri, 07 Jul 2023 13:30:22 +0000
-Message-ID: <241528.rc1255828033@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2023 13:32:22 +0000
+Message-ID: <241528.rc1255830748@nixpkgs.nixlore.dev>
 In-Reply-To: <241528.rc1255800367@nixpkgs.nixlore.dev>
 References: <241528@nixpkgs.nixlore.dev> <241528.rc1255800367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528#discussion_r1255828033
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528#discussion_r1255830748
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    enable = lib.mkOption {
 > +
 
-Should be good now
+Definitely, thanks !
