@@ -1,17 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.python-barcode: 0.14.0 -> 0.15.1
-Date: Fri, 07 Jul 2023 13:12:25 +0000
-Message-ID: <242042.r1518847692@nixpkgs.nixlore.dev>
-In-Reply-To: <242042@nixpkgs.nixlore.dev>
-References: <242042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rm Profpatsch from stuff without interest/capacity of maintaining
+Date: Fri, 07 Jul 2023 13:21:20 +0000
+Message-ID: <242037.r1518871546@nixpkgs.nixlore.dev>
+In-Reply-To: <242037@nixpkgs.nixlore.dev>
+References: <242037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242042#pullrequestreview-1518847692
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242037#pullrequestreview-1518871546
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
