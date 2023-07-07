@@ -1,40 +1,31 @@
-From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] python3Packages.nix-prefetch-github: 6.0.1 -> 7.0.0
-Date: Fri, 07 Jul 2023 16:22:27 +0000
-Message-ID: <242092.patch.129c38f7feed@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] docs/contributing: fix "ha256" -> "sha256" typo
+Date: Fri, 07 Jul 2023 16:22:28 +0000
+Message-ID: <242092.patch.e87794ff191e@nixpkgs.nixlore.dev>
 In-Reply-To: <242092@nixpkgs.nixlore.dev>
 References: <242092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242092/commits/129c38f7feeddec358eced1f76cd3030360d1729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242092/commits/e87794ff191e7e3d4d748a0d5a4d0030a6f77b8d
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nix-prefetch-github/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/contributing/coding-conventions.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
-index 7746444fd30e..ec967493d080 100644
---- a/pkgs/development/python-modules/nix-prefetch-github/default.nix
-+++ b/pkgs/development/python-modules/nix-prefetch-github/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+index 03cd3dd458c8..eb9932d48b68 100644
+--- a/doc/contributing/coding-conventions.chapter.md
++++ b/doc/contributing/coding-conventions.chapter.md
+@@ -456,7 +456,7 @@ In the file `pkgs/top-level/all-packages.nix` you can find fetch helpers, these
+     owner = "NixOS";
+     repo = "nix";
+     rev = "1f795f9f44607cc5bec70d1300150bfefcef2aae";
+-    hash = "ha256-7D4m+saJjbSFP5hOwpQq2FGR2rr+psQMTcyb1ZvtXsQ=";
++    hash = "sha256-7D4m+saJjbSFP5hOwpQq2FGR2rr+psQMTcyb1ZvtXsQ=";
+   }
+   ```
  
- buildPythonPackage rec {
-   pname = "nix-prefetch-github";
--  version = "6.0.1";
-+  version = "7.0.0";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "seppeljordan";
-     repo = "nix-prefetch-github";
-     rev = "v${version}";
--    sha256 = "tvoDSqg4g517c1w0VcsVm3r4mBFG3RHaOTAJAv1ooc4=";
-+    hash = "sha256-oIR2iEiOBQ1VKouJTLqEiWWNzrMSJcnxK+m/j9Ia/m8=";
-   };
- 
-   nativeCheckInputs = [ unittestCheckHook git which ];
