@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: 13.2.1 -> 13.3.0
-Date: Fri, 07 Jul 2023 21:44:26 +0000
-Message-ID: <241919.merged.1688766266@nixpkgs.nixlore.dev>
-In-Reply-To: <241919@nixpkgs.nixlore.dev>
-References: <241919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.34 -> 1.11.35
+Date: Fri, 07 Jul 2023 21:58:18 +0000
+Message-ID: <241567.c1626232006@nixpkgs.nixlore.dev>
+In-Reply-To: <241567@nixpkgs.nixlore.dev>
+References: <241567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241919
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241567#issuecomment-1626232006
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 412e47d656a64c5f54e38dce905dd092e0c549dd.
+@ofborg build element-web element-desktop
