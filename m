@@ -1,25 +1,19 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: use shellcheck only where supported
-Date: Fri, 07 Jul 2023 21:26:58 +0000
-Message-ID: <240348.rc1256498912@nixpkgs.nixlore.dev>
-In-Reply-To: <240348.patch.2c5990f03aac@nixpkgs.nixlore.dev>
-References: <240348@nixpkgs.nixlore.dev> <240348.patch.2c5990f03aac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.diagrams-{pandoc,builder,gtk,cairo}: Fix some packages in the diagrams family
+Date: Fri, 07 Jul 2023 23:23:02 +0000
+Message-ID: <240399.c1626355455@nixpkgs.nixlore.dev>
+In-Reply-To: <240399@nixpkgs.nixlore.dev>
+References: <240399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240348#discussion_r1256498912
-X-GitHub-Login: neilmayhew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240399#issuecomment-1626355455
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -347,12 +347,20 @@ rec {
->        '';
->  
->        checkPhase =
-> +        # GHC (=> shellcheck) isn't supported on some platforms (such as risc-v)
-> +        # but we still want to use writeShellApplication on those platforms
-> +        let
-> +          shellcheckSupported = (builtins.tryEval ghc.bootPkgs.ghc).success;
+@ozkutuk It looks like at least `diagrams-builder` doesn't build because a transitive dependency `diagrams-cairo` is broken when this PR is cherry-picked to the top of `haskell-updates`.
 
-Wouldn't it make more sense to `tryEval` shellcheck itself?
+Likely because https://github.com/NixOS/nixpkgs/pull/240387 bumps to LTS-21 / GHC-9.4.
+
+Could you rebase this PR to the top of `haskell-updates` and fix this build problem as well?
