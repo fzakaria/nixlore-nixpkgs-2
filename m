@@ -1,38 +1,40 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logesq: pass a function to mkDerivation for easier overrides
-Date: Fri, 07 Jul 2023 07:56:28 +0000
-Message-ID: <242018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logesq: pass a function to mkDerivation for easier overrides
+Date: Fri, 07 Jul 2023 07:56:29 +0000
+Message-ID: <242018.patch.1a50f524094a@nixpkgs.nixlore.dev>
+In-Reply-To: <242018@nixpkgs.nixlore.dev>
+References: <242018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242018/commits/1a50f524094a4001c64537f4bbccb393ea9edf61
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242018
-base-commit: 457beb8d79b2127aa84154f26bf2a76b762e9927
+ pkgs/applications/misc/logseq/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+index 6d827cc3e5fa..407745492bec 100644
+--- a/pkgs/applications/misc/logseq/default.nix
++++ b/pkgs/applications/misc/logseq/default.nix
+@@ -8,7 +8,10 @@
+ , nix-update-script
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: let
++  inherit (finalAttrs) pname version src appimageContents;
++
++in {
+   pname = "logseq";
+   version = "0.9.10";
+ 
+@@ -69,4 +72,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ ];
+     platforms = [ "x86_64-linux" ];
+   };
+-}
++})
