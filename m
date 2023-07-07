@@ -1,40 +1,74 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mountain-duck: init at 4.14.1.21330
-Date: Fri, 07 Jul 2023 15:47:28 +0000
-Message-ID: <242087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mountain-duck: init at 4.14.1.21330
+Date: Fri, 07 Jul 2023 15:47:29 +0000
+Message-ID: <242087.patch.abcb4d0fbc50@nixpkgs.nixlore.dev>
+In-Reply-To: <242087@nixpkgs.nixlore.dev>
+References: <242087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242087/commits/abcb4d0fbc50fee855b491fdde1846ba931a8e9b
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mount server and cloud storage as a disk on macOS and Windows https://mountainduck.io
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242087
-base-commit: 73d174c62ba412c79358895282b6ecee9497469a
+ .../filesystems/mountain-duck/default.nix     | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/mountain-duck/default.nix
+
+diff --git a/pkgs/tools/filesystems/mountain-duck/default.nix b/pkgs/tools/filesystems/mountain-duck/default.nix
+new file mode 100644
+index 000000000000..a881eb4f998f
+--- /dev/null
++++ b/pkgs/tools/filesystems/mountain-duck/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, unzip
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "mountain-duck";
++  version = "4.14.1.21330";
++
++  src = fetchurl {
++    url = "https://dist.mountainduck.io/Mountain%20Duck-${finalAttrs.version}.zip";
++    sha256 = "0wcnqwzrhzgjpm7pqzbn4fbnwc5rnmw56gma0a1961d5j9vqcs49";
++  };
++  dontUnpack = true;
++
++  nativeBuildInputs = [ unzip ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    unzip -d $out/Applications $src
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Mount server and cloud storage as a disk on macOS and Windows";
++    homepage = "https://mountainduck.io";
++    license = licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ emilytrau Enzime ];
++    platforms = platforms.darwin;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e6fac932b641..f74c5b980570 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6153,6 +6153,8 @@ with pkgs;
+ 
+   moosefs = callPackage ../tools/filesystems/moosefs { };
+ 
++  mountain-duck = callPackage ../tools/filesystems/mountain-duck { };
++
+   mozlz4a = callPackage ../tools/compression/mozlz4a { };
+ 
+   msr-tools = callPackage ../os-specific/linux/msr-tools { };
