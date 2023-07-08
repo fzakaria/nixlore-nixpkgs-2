@@ -1,39 +1,61 @@
-From: "ozkutuk" <ozkutuk@users.noreply.github.com>
+From: "Berk Ozkutuk" <ozkutuk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.pandoc-emphasize-code: Disable tests, allow text == 2.0.*
-Date: Sat, 08 Jul 2023 21:19:06 +0000
-Message-ID: <242342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.pandoc-emphasize-code: Disable tests, allow text == 2.0.*
+Date: Sat, 08 Jul 2023 21:19:07 +0000
+Message-ID: <242342.patch.e6088690a1db@nixpkgs.nixlore.dev>
+In-Reply-To: <242342@nixpkgs.nixlore.dev>
+References: <242342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242342/commits/e6088690a1dba93242c66fc7394ba4486e75bb54
 X-GitHub-Login: ozkutuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242342
-base-commit: 7b60b7ebf739f4d02fde1a9f453467c108ce0cb3
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
+ 3 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4389b148e4ad..beb1d7e5d9d5 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1786,6 +1786,10 @@ self: super: {
+   # 2020-12-06: Restrictive upper bounds w.r.t. pandoc-types (https://github.com/owickstrom/pandoc-include-code/issues/27)
+   pandoc-include-code = doJailbreak super.pandoc-include-code;
+ 
++  # 2023-07-08: Restrictive upper bounds on text: https://github.com/owickstrom/pandoc-emphasize-code/pull/14
++  # 2023-07-08: Missing test dependency: https://github.com/owickstrom/pandoc-emphasize-code/pull/13
++  pandoc-emphasize-code = dontCheck (doJailbreak super.pandoc-emphasize-code);
++
+   # DerivingVia is not allowed in safe Haskell
+   # https://github.com/strake/util.hs/issues/1
+   util = appendConfigureFlags [
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index e3821947cd24..86f6972c23c1 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3853,7 +3853,6 @@ broken-packages:
+   - pagure-hook-receiver
+   - PandocAgda
+   - pandoc-citeproc
+-  - pandoc-emphasize-code
+   - pandoc-filter-graphviz
+   - pandoc-filter-indent
+   - pandoc-include
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 8dcbce80d008..adc786f1edc5 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -216340,9 +216340,7 @@ self: {
+        testToolDepends = [ tasty-discover ];
+        description = "A Pandoc filter for emphasizing code in fenced blocks";
+        license = lib.licenses.mpl20;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "pandoc-emphasize-code";
+-       broken = true;
+      }) {};
+ 
+   "pandoc-filter-graphviz" = callPackage
