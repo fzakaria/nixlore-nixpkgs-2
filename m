@@ -1,44 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
-Date: Sat, 08 Jul 2023 18:47:57 +0000
-Message-ID: <241537.c1627464296@nixpkgs.nixlore.dev>
-In-Reply-To: <241537@nixpkgs.nixlore.dev>
-References: <241537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prettierd: init at 0.23.4
+Date: Sat, 08 Jul 2023 18:50:14 +0000
+Message-ID: <241339.c1627464958@nixpkgs.nixlore.dev>
+In-Reply-To: <241339@nixpkgs.nixlore.dev>
+References: <241339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#issuecomment-1627464296
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241339#issuecomment-1627464958
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> As far as I am aware, that's just a limitation of `mkYarnPackage` when `import-from-derivation` is disabled :(
 
-  26 packages built:
-
-- python310Packages.anyqt
-- python310Packages.anyqt.dist
-- python310Packages.baycomp
-- python310Packages.baycomp.dist
-- python310Packages.opentsne
-- python310Packages.opentsne.dist
-- python310Packages.orange-canvas-core
-- python310Packages.orange-canvas-core.dist
-- python310Packages.orange-widget-base
-- python310Packages.orange-widget-base.dist
-- python310Packages.orange3
-- python310Packages.orange3.dist
-- python310Packages.qasync
-- python310Packages.qasync.dist
-- python310Packages.serverfiles
-- python310Packages.serverfiles.dist
-- python311Packages.anyqt
-- python311Packages.anyqt.dist
-- python311Packages.baycomp
-- python311Packages.baycomp.dist
-- python311Packages.opentsne
-- python311Packages.opentsne.dist
-- python311Packages.qasync
-- python311Packages.qasync.dist
-- python311Packages.serverfiles
-- python311Packages.serverfiles.dist
+Yeah, unfortunately yarn2nix stuff requires that. We will hopefully have better yarn tooling soon (`buildYarnPackage` is next or so on our list), but for now it's either not use yarn2nix or vendor package.json iirc. I'm not at a computer to double check if there's a workaround
