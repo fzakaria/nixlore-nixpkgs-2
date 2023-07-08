@@ -1,73 +1,38 @@
-From: "Mostly Void" <7rat13@gmail.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] requestly: init at 1.5.6
-Date: Sat, 08 Jul 2023 12:58:12 +0000
-Message-ID: <242276.patch.35fc25f05ef0@nixpkgs.nixlore.dev>
-In-Reply-To: <242276@nixpkgs.nixlore.dev>
-References: <242276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kaf: 0.2.3 -> 0.2.6
+Date: Sat, 08 Jul 2023 12:58:57 +0000
+Message-ID: <242277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242276/commits/35fc25f05ef0a281a50973d472327a3c7b8a18c0
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242277
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/requestly/default.nix | 34 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/networking/requestly/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/requestly/default.nix b/pkgs/tools/networking/requestly/default.nix
-new file mode 100644
-index 000000000000..33d03140c398
---- /dev/null
-+++ b/pkgs/tools/networking/requestly/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, appimageTools
-+, fetchurl
-+}:
-+
-+let
-+  pname = "requestly";
-+  version = "1.5.6";
-+
-+  src = fetchurl {
-+    url = "https://github.com/requestly/requestly-desktop-app/releases/download/v${version}/Requestly-${version}.AppImage";
-+    hash = "sha256-Yb90OGIIvExfNPoJPmuZSvtU5OQVuGqh4EmyKltE+is=";
-+  };
-+
-+  appimageContents = appimageTools.extractType2 { inherit pname version src; };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraInstallCommands = ''
-+    mv $out/bin/${pname}-${version} $out/bin/${pname}
-+
-+    install -Dm 444 ${appimageContents}/${pname}.desktop -t $out/share/applications
-+    cp -r ${appimageContents}/usr/share/icons $out/share
-+  '';
-+
-+  meta = with lib; {
-+    description = "Intercept & Modify HTTP Requests";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    homepage = "https://requestly.io";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ dit7ya ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bbd930189032..56dad002bcef 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19228,6 +19228,8 @@ with pkgs;
-   inherit (callPackage ../development/tools/replay-io { })
-     replay-io replay-node-cli;
- 
-+  requestly = callPackage ../tools/networking/requestly { };
-+
-   reshape = callPackage ../development/tools/reshape { } ;
- 
-   retdec = callPackage ../development/tools/analysis/retdec {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242277
+base-commit: 7926b022431613ac6976d389110a0796eb26552d
