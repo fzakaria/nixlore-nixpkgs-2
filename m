@@ -1,43 +1,42 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 24.1.4 -> 25.0.0
-Date: Sat, 08 Jul 2023 22:23:47 +0000
-Message-ID: <242353.patch.826f5f465b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <242353@nixpkgs.nixlore.dev>
-References: <242353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] VictoriaMetrics: 1.91.0 -> 1.91.3
+Date: Sat, 08 Jul 2023 22:25:28 +0000
+Message-ID: <242354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242353/commits/826f5f465b5ac64c8f9bd730fee6a2a2b182b9b3
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242354
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/be5invis/iosevka/compare/v24.1.4...v25.0.0
----
- pkgs/data/fonts/iosevka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index 1e92a49a96ba..50157ad54d0a 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
- 
- buildNpmPackage rec {
-   pname = if set != null then "iosevka-${set}" else "iosevka";
--  version = "24.1.4";
-+  version = "25.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
-     rev = "v${version}";
--    hash = "sha256-+b+13D6dKHx9kvAKeN/ePcWGtDPpFB/dVwHTTprw7Co=";
-+    hash = "sha256-S70bPyn3i3nBtr9X4ywA9Sr/8FOwfMxfLmPeb0Ca5M8=";
-   };
- 
--  npmDepsHash = "sha256-+LZQY64SdcEx+Mqb5qGelC7zbXdStJkDvcFWgUVTDnE=";
-+  npmDepsHash = "sha256-AcvjBgyIsUTUfYbbqQOLIIfBlHmial9WUK7G92/cte4=";
- 
-   nativeBuildInputs = [
-     remarshal
+https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.91.1
+https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.91.2
+https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.91.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242354
+base-commit: 05d57a6866de0a11148cf4b6bc459360cdd3d2a2
