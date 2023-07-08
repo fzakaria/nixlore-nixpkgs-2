@@ -1,22 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.canals: init at 0.2.2
-Date: Sat, 08 Jul 2023 08:16:48 +0000
-Message-ID: <242175.r1520669608@nixpkgs.nixlore.dev>
-In-Reply-To: <242175@nixpkgs.nixlore.dev>
-References: <242175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] gamescope: 3.11.52-beta6 -> 3.12.0-beta9
+Date: Sat, 08 Jul 2023 08:18:25 +0000
+Message-ID: <242214.r1520671481@nixpkgs.nixlore.dev>
+In-Reply-To: <242214@nixpkgs.nixlore.dev>
+References: <242214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242175#pullrequestreview-1520669608
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242214#pullrequestreview-1520671481
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we run the tests? Adding the following works on my aarch64-darwin machine:
+Approved.
 
-```
-  nativeCheckInputs = [
-    pytestCheckHook
-  ] ++ passthru.optional-dependencies.mermaid;
-```
-(also need to add `rec` if taking this approach)
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
