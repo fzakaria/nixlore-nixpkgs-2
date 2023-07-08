@@ -1,33 +1,38 @@
-From: "3442" <3442@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GCC runtime library exception?
-Date: Sat, 08 Jul 2023 06:57:40 +0000
-Message-ID: <242204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] out-of-tree: 2.0.4 -> 2.1.0
+Date: Sat, 08 Jul 2023 07:02:00 +0000
+Message-ID: <242205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242204
-X-GitHub-Login: 3442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242205
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Packages licensed under the [GCC runtime library exception](https://www.gnu.org/licenses/gcc-exception-3.1.html) are not properly marked as such in their meta-attributes. It is also missing from `lib.licenses` altogether.
+###### Description of changes
 
-### Steps To Reproduce
-Evaluate `gcc.cc.libgcc.meta.license`, this is currently `lib.licenses.gpl3Plus`.
+###### Things done
 
-### Expected behavior
-`gcc.cc.libgcc.meta.license` should correspond to SPDX id `GPL-3.0-with-GCC-exception`.
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.20230607.edeacb7`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `""`
- - channels(user): `""`
- - nixpkgs: `not found`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/242204
+GitHub: https://github.com/NixOS/nixpkgs/pull/242205
+base-commit: 6906dc6e5dc791f883848c607b58a6121b4aed80
