@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librclone: fix build
-Date: Sat, 08 Jul 2023 04:49:05 +0000
-Message-ID: <242040.c1626855154@nixpkgs.nixlore.dev>
-In-Reply-To: <242040@nixpkgs.nixlore.dev>
-References: <242040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter-grammars-wasm: init at 0.20.8
+Date: Sat, 08 Jul 2023 05:24:51 +0000
+Message-ID: <242004.c1626865804@nixpkgs.nixlore.dev>
+In-Reply-To: <242004@nixpkgs.nixlore.dev>
+References: <242004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242040#issuecomment-1626855154
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242004#issuecomment-1626865804
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you add librclone to passthru.tests of rclone so that we catch such things the next time?
-
-Oops, forgot to push that commit.
+@aabccd021 can you swap order of commits. This way all commits are evaluatable, which helps automatic bisects
