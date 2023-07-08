@@ -1,28 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cudaPackages: add jetson support
-Date: Sat, 08 Jul 2023 19:05:54 +0000
-Message-ID: <242050.c1627468754@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 19:26:11 +0000
+Message-ID: <242050.c1627472722@nixpkgs.nixlore.dev>
 In-Reply-To: <242050@nixpkgs.nixlore.dev>
 References: <242050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242050#issuecomment-1627468754
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242050#issuecomment-1627472722
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> jetson capabilities are tied to aarch64-linux
+> Is it that we need this, or is it something "nice to have"?
 
-Oh, I see. So we might want to
+If we continue to use only a single `cudaPackages` package set and choose the redistributable based on selected capabilities, I'm of the opinion that it is something that we need to have. Consider the case where we have mixed capabilities and
 
-- introduce a separate package set, e.g. `cudaPackages_jetson`, where `cudaFlags` only contain `sm_62`, `sm_72`, and `sm_87`,
-- and have the `cudaPackages` attribute default to linux-sbsa for aarch64 devices
+- the `hostPlatform.system` is `aarch64-linux`:
+  - We'll be using the Jetson redistributables, which do not support other capabilities
+- the `hostPlatform.system` is not `aarch64-linux`:
+  - We'll be using non-Jetson redistributables, which do not support Jetson capabilities
 
-> we need to ... Ensure cudaFlags verifies that capabilities for Jetson and non-Jetson devices are not mixed
+If we introduce a `cudaPackages_jetson` package, what would you envision happening with `cudaFlags`? Would it be the same as `cudaPackages.cudaFlags`, but only allow `config.cudaCapabilities` to contain capabilities for Jetson devices? If so, my understand is that using packages from `cudaPackages_jetson` would trigger a check to make sure only Jetson capabilities are requested by `config.cudaCapabilities`.
 
-Is it that we need this, or is it something "nice to have"?
+> I think I finally get it, thanks! SBSA binaries are for when we wire a pci-e gpu to a generic aarch64 host?
 
-> Unlike other GPUs which can be slotted into both x86_64 or SBSA (ARM) servers
-
-I think I finally get it, thanks! SBSA binaries are for when we wire a pci-e gpu to a generic aarch64 host?
+Yes -- apparently SBSA is the name of a specification for ARM-based servers <https://en.wikipedia.org/wiki/Server_Base_System_Architecture>.
