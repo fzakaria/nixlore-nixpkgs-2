@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacparser: 1.4.1 -> 1.4.2
-Date: Sat, 08 Jul 2023 09:25:10 +0000
-Message-ID: <234938.c1626970391@nixpkgs.nixlore.dev>
-In-Reply-To: <234938@nixpkgs.nixlore.dev>
-References: <234938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cp210x-program: init at 0.4.1
+Date: Sat, 08 Jul 2023 16:51:02 +0000
+Message-ID: <234881.c1627405525@nixpkgs.nixlore.dev>
+In-Reply-To: <234881@nixpkgs.nixlore.dev>
+References: <234881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234938#issuecomment-1626970391
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234881#issuecomment-1627405525
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #242233
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2411
