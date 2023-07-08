@@ -1,25 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: restore 'Configured with:' output on 'gcc -v' output
-Date: Sat, 08 Jul 2023 13:19:22 +0000
-Message-ID: <241980.rc1257266179@nixpkgs.nixlore.dev>
-In-Reply-To: <241980.rc1257259345@nixpkgs.nixlore.dev>
-References: <241980@nixpkgs.nixlore.dev> <241980.rc1257259345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-07-06
+Date: Sat, 08 Jul 2023 13:29:47 +0000
+Message-ID: <241951.c1627280049@nixpkgs.nixlore.dev>
+In-Reply-To: <241951@nixpkgs.nixlore.dev>
+References: <241951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241980#discussion_r1257266179
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241951#issuecomment-1627280049
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-> @@ -185,8 +185,9 @@ preConfigure() {
-> 
->  postConfigure() {
-> -    # Don't store the configure flags in the resulting executables.
-> -    sed -e '/TOPLEVEL_CONFIGURE_ARGUMENTS=/d' -i Makefile
-> +    # Avoid store paths when embedding ./configure flags into gcc.
-> +    # Mangled arguments are still useful when reporting bugs upstream.
-> +    sed -e '/TOPLEVEL_CONFIGURE_ARGUMENTS=/ s@'$NIX_STORE'/[a-z0-9]\{32\}-@/<<NIX>>/@g' -i Makefile
-
-Sounds reasonable. Changed to `/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-` stubs.
+Rust is also failing on Darwin. It needs `-lc++abi`. I was actually working on a PR to do some Darwin cleanup for Rust. I’ll get that out later today to fix the Rust failures.
