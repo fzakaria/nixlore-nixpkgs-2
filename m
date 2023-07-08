@@ -1,55 +1,40 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vencord: set standalone build mode
-Date: Sat, 08 Jul 2023 10:04:55 +0000
-Message-ID: <242242.patch.58dfa31e8fda@nixpkgs.nixlore.dev>
-In-Reply-To: <242242@nixpkgs.nixlore.dev>
-References: <242242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.iopath: init at 0.1.9
+Date: Sat, 08 Jul 2023 10:05:46 +0000
+Message-ID: <242243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242242/commits/58dfa31e8fdab9552a47ab132416f5080109d859
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242243
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tells Vencord that it is not installed using its Git installation
-method. Currently this doesn't do anything, as the only consumer of this
-value is the updater code, that has been effectively disabled using a
-patch.
+###### Description of changes
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 1410783ff5df4169b2a1fe468905e6c9488c688a)
+needed for layout parser
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/misc/vencord/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
-index f06b9af56936..38dbc1fa8f81 100644
---- a/pkgs/misc/vencord/default.nix
-+++ b/pkgs/misc/vencord/default.nix
-@@ -36,6 +36,7 @@ buildNpmPackage rec {
-   npmDepsHash = "sha256-m+hczXog03Gz81CP/blkRJPaTrEhmLQFvVtOfWKYQL4=";
-   npmFlags = [ "--legacy-peer-deps" ];
-   npmBuildScript = if buildWebExtension then "buildWeb" else "build";
-+  npmBuildFlags = [ "--" "--standalone" ];
- 
-   prePatch = ''
-     cp ${./package-lock.json} ./package-lock.json
-@@ -49,11 +50,12 @@ buildNpmPackage rec {
-     ./disable-updater-ui.patch
-   ];
- 
--  installPhase = if buildWebExtension then ''
--    cp -r dist/chromium-unpacked/ $out
--  '' else ''
--    cp -r dist/ $out
--  '';
-+  installPhase =
-+    if buildWebExtension then ''
-+      cp -r dist/chromium-unpacked/ $out
-+    '' else ''
-+      cp -r dist/ $out
-+    '';
- 
-   meta = with lib; {
-     description = "Vencord web extension";
+GitHub: https://github.com/NixOS/nixpkgs/pull/242243
+base-commit: 664c30f76bdb5a5cb739675bf1b513a7a8ed5677
