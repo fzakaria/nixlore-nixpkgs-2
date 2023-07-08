@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wineWow64Packages.unstable: 8.10 -> 8.12
-Date: Sat, 08 Jul 2023 00:46:53 +0000
-Message-ID: <242157.patch.db2439e2ff5d@nixpkgs.nixlore.dev>
-In-Reply-To: <242157@nixpkgs.nixlore.dev>
-References: <242157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/networkd: add networkd-global useDHCP option
+Date: Sat, 08 Jul 2023 00:50:33 +0000
+Message-ID: <242158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242157/commits/db2439e2ff5d34e68a91c06542051d5edd1c1ec3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242158
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index e35428a5a0d8..5fe398952c80 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -69,9 +69,9 @@ in rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the hash for staging as well.
--    version = "8.10";
-+    version = "8.12";
-     url = "https://dl.winehq.org/wine/source/8.x/wine-${version}.tar.xz";
--    hash = "sha256-xPNt1zwXbO+OcBbKQTnudvW0mKSv1+21F+FMDVOUc28=";
-+    hash = "sha256-kW/BzF96Ny5aMaQ7Q1vR9pc2HaXLYaHIZiK0AWJq5WI=";
-     inherit (stable) patches;
- 
-     ## see http://wiki.winehq.org/Gecko
-@@ -117,7 +117,7 @@ in rec {
-   staging = fetchFromGitHub rec {
-     # https://github.com/wine-staging/wine-staging/releases
-     inherit (unstable) version;
--    hash = "sha256-4EHzverfPu4PoRvbeH/iaGqNoXk6XgneDpKOuMf9P1g=";
-+    hash = "";
-     owner = "wine-staging";
-     repo = "wine-staging";
-     rev = "v${version}";
+This PR allows a NixOS system's stage-2 to be configured with something like NetworkManager, while also using systemd-networkd in the stage-1 systemd-initrd.
+
+Previously, systemd-initrd didn't autoconfigure the network when using NetworkManager.
+
+Additionally, this PR hurt my brain *a lot*, but here it is. It comes with a NixOS test to verify correctness.
+
+[matrix chat ref](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$_WIefLVRUETZXsFip3gbnY0LXYQFeIh2MTO7AKvraEQ?via=nixos.org&via=matrix.org&via=nixos.dev)
+
+- [x] Test changes on my live NixOS system — works!!
+- [ ] Contemplate a more nuanced default for `boot.initrd.systemd.network.useDHCP` (check for `NetworkManager`)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242158
+base-commit: 571bb44da2b030b846b33b32e075cb9bb1fef233
