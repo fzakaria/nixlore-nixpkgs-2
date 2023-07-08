@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ca5ua1" <ca5ua1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Suggested Ceph package improvements
-Date: Sat, 08 Jul 2023 17:18:17 +0000
-Message-ID: <147801.c1627431715@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 19:25:33 +0000
+Message-ID: <147801.c1627472620@nixpkgs.nixlore.dev>
 In-Reply-To: <147801@nixpkgs.nixlore.dev>
 References: <147801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147801#issuecomment-1627431715
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147801#issuecomment-1627472620
+X-GitHub-Login: ca5ua1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 There currently isn't any active maintainer for the package since srhb dropped maintainership. I'm somewhat willing to review bits and pieces, so feel free to get started with all your ideas. If we considered to use ceph as a long-term solution, it would likely need to be in a better shape than today.
+I'm pretty new to nix but I can help since I have working ceph and cephfs
+Any safe operations on me.
+
+Mounting with `mount.ceph` works as expected (thou no tests. Only successful remote files reading)
+
+`sudo mount.ceph shared@.cephfs=/services/shared /mnt/cephtest  -o conf=/tmp/ceph.conf`
