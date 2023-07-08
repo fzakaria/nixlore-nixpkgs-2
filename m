@@ -1,50 +1,41 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] h2: 2.1.210 -> 2.2.220
-Date: Sat, 08 Jul 2023 10:00:19 +0000
-Message-ID: <242239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] h2: 2.1.210 -> 2.2.220
+Date: Sat, 08 Jul 2023 10:00:20 +0000
+Message-ID: <242239.patch.ed04798c4b41@nixpkgs.nixlore.dev>
+In-Reply-To: <242239@nixpkgs.nixlore.dev>
+References: <242239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242239/commits/ed04798c4b41cf1e5d7899cc2129869a38903148
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Release notes:
 https://github.com/h2database/h2database/releases/tag/version-2.2.220
 https://github.com/h2database/h2database/releases/tag/version-2.1.214
 https://github.com/h2database/h2database/releases/tag/version-2.1.212
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- h2
-- h2.doc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242239
-base-commit: 664c30f76bdb5a5cb739675bf1b513a7a8ed5677
+ pkgs/servers/h2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/h2/default.nix b/pkgs/servers/h2/default.nix
+index 62e1e22992f6..3ec3c396a7e8 100644
+--- a/pkgs/servers/h2/default.nix
++++ b/pkgs/servers/h2/default.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchzip, jre, makeWrapper }:
+ stdenv.mkDerivation rec {
+   pname = "h2";
+-  version = "2.1.210";
++  version = "2.2.220";
+ 
+   src = fetchzip {
+-    url = "https://github.com/h2database/h2database/releases/download/version-${version}/h2-2022-01-17.zip";
+-    sha256 = "0zcjblhjj98dsj954ia3by9vx5w7mix1dzi85jnvp18kxmbldmf4";
++    url = "https://github.com/h2database/h2database/releases/download/version-${version}/h2-2023-07-04.zip";
++    hash = "sha256-nSOkCZuHcy0GR4SRjx524+MLqxJyO1PRkImPOFR1yts=";
+   };
+ 
+   outputs = [ "out" "doc" ];
