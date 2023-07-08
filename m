@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 8.16.0 -> 8.17.0
-Date: Sat, 08 Jul 2023 08:54:07 +0000
-Message-ID: <242144.merged.1688806447@nixpkgs.nixlore.dev>
-In-Reply-To: <242144@nixpkgs.nixlore.dev>
-References: <242144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.1.3 -> 4.1.4
+Date: Sat, 08 Jul 2023 09:13:50 +0000
+Message-ID: <242130.r1520676968@nixpkgs.nixlore.dev>
+In-Reply-To: <242130@nixpkgs.nixlore.dev>
+References: <242130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242144
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242130#pullrequestreview-1520676968
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95999e777aed1d7839962b36f148a4ea97051090.
+Approved.
+
+Tested on my instance.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
