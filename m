@@ -1,21 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yas: init at 7.1.0
-Date: Sat, 08 Jul 2023 23:11:50 +0000
-Message-ID: <242230.rc1257384592@nixpkgs.nixlore.dev>
-In-Reply-To: <242230.rc1257381815@nixpkgs.nixlore.dev>
-References: <242230@nixpkgs.nixlore.dev> <242230.rc1257381815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cctools-llvm: match binutils targetPrefix definition
+Date: Sat, 08 Jul 2023 23:14:12 +0000
+Message-ID: <242316.rc1257384728@nixpkgs.nixlore.dev>
+In-Reply-To: <242316.rc1257384200@nixpkgs.nixlore.dev>
+References: <242316@nixpkgs.nixlore.dev> <242316.rc1257384200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242230#discussion_r1257384592
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242316#discussion_r1257384728
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/yas/default.nix b/pkgs/development/libraries/yas/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, stdenv, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/os-specific/darwin/cctools/llvm.nix b/pkgs/os-specific/darwin/cctools/llvm.nix
+> @@ -77,13 +87,16 @@ stdenv.mkDerivation {
+> [...]
+> +  '' + lib.optionalString useClangAssembler ''
+>      # Use the clang-integrated assembler instead of using `as` from cctools.
+>      makeWrapper "${lib.getBin llvmPackages.clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
+>        --add-flags "-x assembler -integrated-as -c"
+>  
+> +  '' + lib.optionalString useLLVMArchiver ''
+>      ln -s "${lib.getBin llvmPackages.bintools-unwrapped}/bin/llvm-ar" "$out/bin/${targetPrefix}ar"
+>      ${linkManPages llvmPackages.llvm-manpages "llvm-ar" "ar"}
 
-OK, I have used `stdenvNoCC` now.
+Done. Thank you!
