@@ -1,67 +1,38 @@
-From: "wackbyte" <wackbyte@pm.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.2.8 -> 1.3.4
-Date: Sat, 08 Jul 2023 03:21:10 +0000
-Message-ID: <242178.patch.79ceb03e0316@nixpkgs.nixlore.dev>
-In-Reply-To: <242178@nixpkgs.nixlore.dev>
-References: <242178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Updates
+Date: Sat, 08 Jul 2023 03:22:36 +0000
+Message-ID: <242179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242178/commits/79ceb03e0316d69eeb19833f994f0a5f678a7a59
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242179
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vencord/default.nix       | 6 +++---
- pkgs/misc/vencord/package-lock.json | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
-index 38dbc1fa8f81..99d11b06976f 100644
---- a/pkgs/misc/vencord/default.nix
-+++ b/pkgs/misc/vencord/default.nix
-@@ -8,13 +8,13 @@
- }:
- buildNpmPackage rec {
-   pname = "vencord";
--  version = "1.2.8";
-+  version = "1.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     rev = "v${version}";
--    sha256 = "sha256-l3h4LrpMQ944i4QivKeL3dhZxZCr5uG29pQMY1XNbqc=";
-+    sha256 = "sha256-r+VgxXwsBOfMggcVlr5q1/ONfp13CpX4ssrLQtmdLe8=";
-   };
- 
-   ESBUILD_BINARY_PATH = lib.getExe (esbuild.override {
-@@ -33,7 +33,7 @@ buildNpmPackage rec {
-   # Supresses an error about esbuild's version.
-   npmRebuildFlags = [ "|| true" ];
- 
--  npmDepsHash = "sha256-m+hczXog03Gz81CP/blkRJPaTrEhmLQFvVtOfWKYQL4=";
-+  npmDepsHash = "sha256-HJK88z4Gs8mqd28zKrsTtk34VcRqIyb6aURbvRZLN0I=";
-   npmFlags = [ "--legacy-peer-deps" ];
-   npmBuildScript = if buildWebExtension then "buildWeb" else "build";
-   npmBuildFlags = [ "--" "--standalone" ];
-diff --git a/pkgs/misc/vencord/package-lock.json b/pkgs/misc/vencord/package-lock.json
-index 50bdbd220f6a..c75130a7e6fa 100644
---- a/pkgs/misc/vencord/package-lock.json
-+++ b/pkgs/misc/vencord/package-lock.json
-@@ -1,12 +1,12 @@
- {
-     "name": "vencord",
--    "version": "1.2.8",
-+    "version": "1.3.4",
-     "lockfileVersion": 3,
-     "requires": true,
-     "packages": {
-         "": {
-             "name": "vencord",
--            "version": "1.2.8",
-+            "version": "1.3.4",
-             "license": "GPL-3.0",
-             "dependencies": {
-                 "@vap/core": "0.0.12",
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242179
+base-commit: 69900c583893fcc764ff26171de22307f0729c1c
