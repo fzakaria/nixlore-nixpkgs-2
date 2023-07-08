@@ -1,24 +1,19 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc: fix build on x86_64-darwin
-Date: Sat, 08 Jul 2023 06:24:19 +0000
-Message-ID: <242108.rc1257081974@nixpkgs.nixlore.dev>
-In-Reply-To: <242108.rc1257031976@nixpkgs.nixlore.dev>
-References: <242108@nixpkgs.nixlore.dev> <242108.rc1257031976@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 06:38:53 +0000
+Message-ID: <242108.r1520661271@nixpkgs.nixlore.dev>
+In-Reply-To: <242108@nixpkgs.nixlore.dev>
+References: <242108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242108#discussion_r1257081974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242108#pullrequestreview-1520661271
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-> @@ -244,6 +244,9 @@ let
->      ++ lib.optionals (langD) [
->        "--with-target-system-zlib=yes"
->      ]
-> +    ++ lib.optionals (targetPlatform.system == "x86_64-darwin") [
+Approved.
 
-I’ve opened #242202 with some cctools-llvm fixes including one for this issue. I targeted staging-next due to the GCC build failure, but I can retarget staging instead if it would be preferred to use this in the interim.
+I should also add this LGTM as an interim fix. If it gets merged to unstick the GCC build on Hydra, I include a commit to revert this hotfix in favor of the general fix.
 
-The fix in that PR is intended to be more general since the problem only affects LLVM 11. Once #241692 is merged, Darwin will use LLVM 16 and not have this issue with the integrated assembler.
+Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
