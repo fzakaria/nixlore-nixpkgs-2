@@ -1,17 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lemmy-{ui,server}: 0.18.0 -> 0.18.1
-Date: Sat, 08 Jul 2023 09:46:20 +0000
-Message-ID: <242155.c1626996180@nixpkgs.nixlore.dev>
-In-Reply-To: <242155@nixpkgs.nixlore.dev>
-References: <242155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caffeine: init at 1.1.3
+Date: Sat, 08 Jul 2023 10:17:37 +0000
+Message-ID: <242089.rc1257213787@nixpkgs.nixlore.dev>
+In-Reply-To: <242089.patch.51e063780d8f@nixpkgs.nixlore.dev>
+References: <242089@nixpkgs.nixlore.dev> <242089.patch.51e063780d8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242155#issuecomment-1626996180
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242089#discussion_r1257213787
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for this.
-Just want to let you know that if you don't hear back from me on a PR within 24 hours, feel free to merge it. I recently had a kid and I can't get to everything. If I'm going to comment on something it's usually within 24 hours, if not, it's fair game to merge.
-Cheers!
+> diff --git a/pkgs/tools/misc/caffeine/default.nix b/pkgs/tools/misc/caffeine/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Don't let your Mac fall asleep";
+> +    homepage = "https://intelliscapesolutions.com/apps/caffeine";
+> +    license = licenses.mit;
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    maintainers = with maintainers; [ emilytrau Enzime ];
+> +    platforms = platforms.darwin;
+
+Only runs on `x86_64-darwin`
