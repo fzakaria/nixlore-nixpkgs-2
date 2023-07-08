@@ -1,34 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Sat, 08 Jul 2023 17:18:04 +0000
-Message-ID: <241741.rc1257313816@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.rc1257253142@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.rc1257253142@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 17:35:42 +0000
+Message-ID: <241741.c1627436640@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1257313816
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1627436640
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/zig/build-zig-package/default.nix b/pkgs/build-support/zig/build-zig-package/default.nix
-> @@ -0,0 +1,44 @@
-> +{ lib, stdenv, zig }:
-> +argsFun:
-> +
-> +let
-> +  wrapDerivation = f:
-> +    stdenv.mkDerivation (finalAttrs:
-> +      f (lib.toFunction argsFun finalAttrs)
+@roberth torres wants me to remove finalattrs support because if this pr is merged it would conflict with his own.
 
-> I think we could use a helper for this.
-
-Actually just `lib.extends`.
-Change `f` to take `finalAttrs: prevAttrs:` and then:
-
-```diff
--    stdenv.mkDerivation (finalAttrs:
--      f (lib.toFunction argsFun finalAttrs)
-+    stdenv.mkDerivation (lib.extends f (lib.toFunction argsFun))
-```
+So I will wait and refactor my pr after his is merged.
