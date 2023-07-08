@@ -1,106 +1,42 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python310Packages.omegaconf failure to build on darwwin
-Date: Sat, 08 Jul 2023 10:12:18 +0000
-Message-ID: <242249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aioairzone-cloud: 0.2.0 -> 0.2.1
+Date: Sat, 08 Jul 2023 10:17:09 +0000
+Message-ID: <242250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242249
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/Noltari/aioairzone-cloud/compare/refs/tags/0.2.0...0.2.1
 
-build on darwin x86_64
+Changelog: https://github.com/Noltari/aioairzone-cloud/releases/tag/0.2.1
 
-### Build log
-```
-Removing setuptoolsCheckPhase
-omegaconf> unpacking sources
-omegaconf> unpacking source archive /nix/store/1whwzdq40b2xyjraxwmzvx21n1wp1s04-source
-omegaconf> source root is source
-omegaconf> setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tests/test_utils.py
-omegaconf> patching sources
-omegaconf> applying patch /nix/store/rlhz6zhcbx5ha5ln8b9x9g4xq40cna9a-antlr4.patch
-omegaconf> patching file build_helpers/build_helpers.py
-omegaconf> removed 'build_helpers/bin/antlr-4.9.3-complete.jar'
-omegaconf> configuring
-omegaconf> no configure script, doing nothing
-omegaconf> building
-omegaconf> Executing setuptoolsBuildPhase
-omegaconf> running bdist_wheel
-omegaconf> running build
-omegaconf> running build_py
-omegaconf> running clean
-omegaconf> Generating parsers with antlr4
-omegaconf> running antlr
-omegaconf> Generating parser for Python3: ['java', '-jar', '/nix/store/l5pz0hwfazxhj838qfpxbc8wq9bbg5kd-an
-omegaconf> Traceback (most recent call last):
-omegaconf>   File "/private/tmp/nix-build-python3.10-omegaconf-2.3.0.drv-0/source/nix_run_setup", line 8,
-omegaconf>     exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __f
-omegaconf>   File "setup.py", line 34, in <module>
-omegaconf>     setuptools.setup(
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     return distutils.core.setup(**attrs)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     return run_commands(dist)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     dist.run_commands()
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     self.run_command(cmd)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     super().run_command(command)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     cmd_obj.run()
-omegaconf>   File "/nix/store/i8zqi02dpc0sljnsn6azgb73jig7bnj8-python3.10-wheel-0.38.4/lib/python3.10/site
-omegaconf>     self.run_command("build")
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     self.distribution.run_command(command)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     super().run_command(command)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     cmd_obj.run()
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     self.run_command(cmd_name)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     self.distribution.run_command(command)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     super().run_command(command)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10
-omegaconf>     cmd_obj.run()
-omegaconf>   File "/private/tmp/nix-build-python3.10-omegaconf-2.3.0.drv-0/source/build_helpers/build_helpers.py", line 60, in run
-omegaconf>     run_antlr(self)
-omegaconf>   File "/private/tmp/nix-build-python3.10-omegaconf-2.3.0.drv-0/source/build_helpers/build_helpers.py", line 185, in run_antlr
-omegaconf>     cmd.run_command("antlr")
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10/site-packages/setuptools/_distutils/cmd.py", line 318, in run_command
-omegaconf>     self.distribution.run_command(command)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10/site-packages/setuptools/dist.py", line 1221, in run_command
-omegaconf>     super().run_command(command)
-omegaconf>   File "/nix/store/90vgvw70vlqj933grw0qvpad2ac9rhq7-python3.10-setuptools-67.4.0/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 988, in run_command
-omegaconf>     cmd_obj.run()
-omegaconf>   File "/private/tmp/nix-build-python3.10-omegaconf-2.3.0.drv-0/source/build_helpers/build_helpers.py", line 47, in run
-omegaconf>     subprocess.check_call(command)
-omegaconf>   File "/nix/store/5cxanhipcbfxnrqgw2qsr3zqr4z711bj-python3-3.10.12/lib/python3.10/subprocess.py", line 369, in check_call
-omegaconf>     raise CalledProcessError(retcode, cmd)
-omegaconf> subprocess.CalledProcessError: Command '['java', '-jar', '/nix/store/l5pz0hwfazxhj838qfpxbc8wq9bbg5kd-antlr-4.12.0/share/java/antlr-4.12.0-complete.jar', '-Dlanguage=Python3', '-o', '/private/tmp/nix-build-python3.10-omegaconf-2.3.0.drv-0/source/omegaconf/grammar/gen', '-Xexact-output-dir', '-visitor', '/private/tmp/nix-build-python3.10-omegaconf-2.3.0.drv-0/source/omegaconf/grammar/OmegaConfGrammarLexer.g4']' died with <Signals.SIGKILL: 9>.
-```
-### Additional context
+###### Description of changes
 
-Add any other context about the problem here.
+###### Things done
 
-### Notify maintainers
-
-@bcdarwin should we just mark it broken for darwin ?
-(not sure if this is supposed to work, I was just surprised by the build failure).
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/242249
+GitHub: https://github.com/NixOS/nixpkgs/pull/242250
+base-commit: 1b77a22fadee9f4713713f34278b27175a0de469
