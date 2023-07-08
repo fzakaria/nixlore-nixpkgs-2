@@ -1,55 +1,42 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Linux kernel cannot be linked with the wrapped lld
-Date: Sat, 08 Jul 2023 10:07:18 +0000
-Message-ID: <242244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.sentry-sdk: 1.27.0 -> 1.27.1
+Date: Sat, 08 Jul 2023 10:07:36 +0000
+Message-ID: <242245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242244
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242245
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Since upstream kernel already support built with llvm toolchains(clang, lld, ...), I also expect this will work on NixOS. However, It seems that link the kernel with wrapped lld would fail:
-```
-ld.lld: error: section .bsdata file range overlaps with .header
->>> .bsdata range is [0x1092, 0x122B]
->>> .header range is [0x11EF, 0x126B]
+Diff: https://github.com/getsentry/sentry-python/compare/refs/tags/1.27.0...1.27.1
 
-ld.lld: error: section .bsdata virtual address range overlaps with .header
->>> .bsdata range is [0x92, 0x22B]
->>> .header range is [0x1EF, 0x26B]
+Changelog: https://github.com/getsentry/sentry-python/blob/1.27.1/CHANGELOG.md
 
-ld.lld: error: section .bsdata load address range overlaps with .header
->>> .bsdata range is [0x92, 0x22B]
->>> .header range is [0x1EF, 0x26B]
-make[1]: *** [/nix/store/rrs90d2s51c5wmpj613l88ghvm1mf478-linux-6.4.2-dev/lib/modules/6.4.2/source/arch/x86/boot/Makefile:109: arch/x86/boot/setup.elf] Error 1
-make: *** [/nix/store/rrs90d2s51c5wmpj613l88ghvm1mf478-linux-6.4.2-dev/lib/modules/6.4.2/source/arch/x86/Makefile:283: bzImage] Error 2
-make: *** Waiting for unfinished jobs....
-```
-### Steps To Reproduce
-[This](https://gist.github.com/SaltyKitkat/e1bf2b1a637a688a302dbf047f9aa576) is my kernel config to reproduce this error.
+###### Description of changes
 
-### Expected behavior
-kernel built and linked successfully with llvm toolchains.
+###### Things done
 
-### Notify maintainers
-
-I don't know who is the maintainer of bintools wrapper and lld wrapper.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.2, NixOS, 23.11 (Tapir), 23.11.20230706.3c74875`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/store/b6028bvfc4fvg8qvlqvvj4ldqwalc9cs-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/242244
+GitHub: https://github.com/NixOS/nixpkgs/pull/242245
+base-commit: 664c30f76bdb5a5cb739675bf1b513a7a8ed5677
