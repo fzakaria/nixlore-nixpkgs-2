@@ -1,834 +1,93 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cudaPackages.setupCudaHook: init
-Date: Sat, 08 Jul 2023 09:08:37 +0000
-Message-ID: <233581.c1626951837@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 13:37:27 +0000
+Message-ID: <233581.c1627288125@nixpkgs.nixlore.dev>
 In-Reply-To: <233581@nixpkgs.nixlore.dev>
 References: <233581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233581#issuecomment-1626951837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233581#issuecomment-1627288125
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 233581 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; cudaSupport = true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  59 packages marked as broken and skipped:
+###### Failed derivations
 
-- cntk
-- cudaPackages.nvidia_driver
-- mxnet
-- obs-studio-plugins.obs-hyperion
-- python310Packages.caffe
-- python310Packages.caffe.bin
-- python310Packages.caffeWithCuda
-- python310Packages.caffeWithCuda.bin
-- python310Packages.cntk
-- python310Packages.cntk.dist
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.distrax
-- python310Packages.distrax.dist
-- python310Packages.elegy
-- python310Packages.elegy.dist
-- python310Packages.flax
-- python310Packages.flax.dist
-- python310Packages.graspologic
-- python310Packages.graspologic.dist
-- python310Packages.imgaug
-- python310Packages.imgaug.dist
-- python310Packages.mask-rcnn
-- python310Packages.mask-rcnn.dist
-- python310Packages.mxnet
-- python310Packages.mxnet.dist
-- python310Packages.optuna
-- python310Packages.optuna.dist
-- python310Packages.pymanopt
-- python310Packages.pymanopt.dist
-- python310Packages.qiskit
-- python310Packages.qiskit-machine-learning
-- python310Packages.qiskit-machine-learning.dist
-- python310Packages.qiskit.dist
-- python310Packages.rlax
-- python310Packages.rlax.dist
-- python310Packages.scikit-tda
-- python310Packages.scikit-tda.dist
-- python310Packages.shap
-- python310Packages.shap.dist
-- python310Packages.theano
-- python310Packages.theano.dist
-- python310Packages.theanoWithCuda
-- python310Packages.theanoWithCuda.dist
-- python310Packages.treex
-- python310Packages.treex.dist
-- python310Packages.vqgan-jax
-- python310Packages.vqgan-jax.dist
-- python311Packages.cntk
-- python311Packages.cntk.dist
-- python311Packages.imgaug
-- python311Packages.imgaug.dist
-- python311Packages.mxnet
-- python311Packages.mxnet.dist
-- python311Packages.theano
-- python311Packages.theano.dist
-- python311Packages.theanoWithCuda
-- python311Packages.theanoWithCuda.dist
-- truecrack-cuda
-
-  79 packages failed to build:
-
-- caffe (caffeWithCuda)
-- caffe.bin (caffeWithCuda.bin)
-- cctag
-- cctag.dev
-- cctag.lib
-- cudaPackages.tensorrt
-- cudaPackages.tensorrt.dev
-- cudaPackages.tensorrt_8_5_1
-- cudaPackages.tensorrt_8_5_1.dev
-- cudaPackages.tensorrt_8_5_2
-- cudaPackages.tensorrt_8_5_2.dev
-- cudaPackages.tensorrt_8_6_0
-- cudaPackages.tensorrt_8_6_0.dev
-- deepin.dde-gsettings-schemas
-- deepin.deepin-album
-- deepin.deepin-camera
-- deepin.deepin-image-viewer
-- deepin.deepin-screen-recorder
-- deepin.image-editor
-- frigate
-- gpu-screen-recorder
-- gpu-screen-recorder-gtk
-- ib-controller
-- katagoTensorRT
-- libsForQt5.mauikit-imagetools
-- libsForQt5.pix
-- lightgbm
-- mathematica (mathematica-cuda)
-- monado
-- nomacs
-- obs-studio-plugins.advanced-scene-switcher
-- obs-studio-plugins.obs-backgroundremoval
-- obs-studio-plugins.obs-ndi
-- openmvs
-- opentrack
-- openvino
-- openvino.python
-- pixinsight
-- python310Packages.flammkuchen
-- python310Packages.flammkuchen.dist
-- python310Packages.gpt-2-simple
-- python310Packages.gpt-2-simple.dist
-- python310Packages.gumath
-- python310Packages.gumath.dist
-- python310Packages.opensfm
-- python310Packages.opensfm.dist
-- python310Packages.openvino
-- python310Packages.pytorch-metric-learning
-- python310Packages.pytorch-metric-learning.dist
-- python310Packages.skrl
-- python310Packages.skrl.dist
-- python310Packages.slicer
-- python310Packages.slicer.dist
-- python310Packages.stytra
-- python310Packages.stytra.dist
-- python310Packages.tensorrt
-- python310Packages.tensorrt.dist
-- python310Packages.torchaudio
-- python310Packages.torchaudio.dist
-- python311Packages.caffe (python311Packages.caffeWithCuda)
-- python311Packages.caffe.bin (python311Packages.caffeWithCuda.bin)
-- python311Packages.camelot
-- python311Packages.camelot.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.dm-haiku.testsout
-- python311Packages.jmp
-- python311Packages.jmp.dist
-- python311Packages.opensfm
-- python311Packages.opensfm.dist
-- python311Packages.openvino
-- python311Packages.tensorrt
-- python311Packages.tensorrt.dist
-- rtabmap
-- saga
-- ueberzugpp
-- wolfram-engine
-- wolfram-notebook
-- ytfzf
-
-  672 packages built:
-
-- MIDIVisualizer
-- aitrack
-- arcanPackages.all-wrapped
-- arcanPackages.arcan
-- arcanPackages.arcan-wrapped
-- arcanPackages.cat9-wrapped
-- arcanPackages.durden-wrapped
-- arcanPackages.ffmpeg
-- arcanPackages.ffmpeg.bin
-- arcanPackages.ffmpeg.data
-- arcanPackages.ffmpeg.dev
-- arcanPackages.ffmpeg.doc
-- arcanPackages.ffmpeg.lib
-- arcanPackages.ffmpeg.man
-- arcanPackages.pipeworld-wrapped
-- arcanPackages.prio-wrapped
-- arcanPackages.xarcan
-- audiobookshelf
-- auto-multiple-choice
-- blender
-- blender-hip
-- colmap (colmapWithCuda)
-- corrscope
-- corrscope.dist
-- cudaPackages.cuda-samples
-- cudaPackages.cuda_cccl
-- cudaPackages.cuda_cudart
-- cudaPackages.cuda_cuobjdump
-- cudaPackages.cuda_cupti
-- cudaPackages.cuda_cuxxfilt
-- cudaPackages.cuda_demo_suite
-- cudaPackages.cuda_documentation
-- cudaPackages.cuda_gdb
-- cudaPackages.cuda_memcheck
-- cudaPackages.cuda_nsight
-- cudaPackages.cuda_nvcc
-- cudaPackages.cuda_nvdisasm
-- cudaPackages.cuda_nvml_dev
-- cudaPackages.cuda_nvprof
-- cudaPackages.cuda_nvprune
-- cudaPackages.cuda_nvrtc
-- cudaPackages.cuda_nvtx
-- cudaPackages.cuda_nvvp
-- cudaPackages.cuda_profiler_api
-- cudaPackages.cuda_sanitizer_api
-- cudaPackages.cudatoolkit
-- cudaPackages.cudatoolkit.doc
-- cudaPackages.cudatoolkit.lib
-- cudaPackages.cudnn
-- cudaPackages.cudnn_8_6
-- cudaPackages.cudnn_8_7
-- cudaPackages.cudnn_8_8
-- cudaPackages.cutensor
-- cudaPackages.cutensor.dev
-- cudaPackages.fabricmanager
-- cudaPackages.libcublas
-- cudaPackages.libcufft
-- cudaPackages.libcufile
-- cudaPackages.libcurand
-- cudaPackages.libcusolver
-- cudaPackages.libcusparse
-- cudaPackages.libnpp
-- cudaPackages.libnvidia_nscq
-- cudaPackages.libnvjpeg
-- cudaPackages.markForCudatoolkitRootHook
-- cudaPackages.nccl
-- cudaPackages.nccl.dev
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_systems
-- cudaPackages.nvidia_fs
-- cudaPackages.setupCudaPathsHook
-- darktable
-- digikam
-- easyocr (python310Packages.easyocr)
-- easyocr.dist (python310Packages.easyocr.dist)
-- facedetect
-- faiss (faissWithCuda ,python310Packages.faiss)
-- faiss.demos (faissWithCuda.demos ,python310Packages.faiss.demos)
-- faust2jack
-- ffcast
-- ffmpeg_4-full
-- ffmpeg_4-full.bin
-- ffmpeg_4-full.data
-- ffmpeg_4-full.dev
-- ffmpeg_4-full.doc
-- ffmpeg_4-full.lib
-- ffmpeg_4-full.man
-- ffmpeg_6-full
-- ffmpeg_6-full.bin
-- ffmpeg_6-full.data
-- ffmpeg_6-full.dev
-- ffmpeg_6-full.doc
-- ffmpeg_6-full.lib
-- ffmpeg_6-full.man
-- fgallery
-- flowblade
-- focus-stack
-- forge
-- frei0r
-- gimp-with-plugins
-- gimpPlugins.gmic
-- glaxnimate
-- gmic
-- gmic-qt
-- gmic.dev
-- gmic.lib
-- gmic.man
-- gpt2tc
-- gpu-burn
-- gromacsCudaMpi
-- gwe
-- handbrake
-- haruna
-- hashcat
-- hikounomizu
-- hip-nvidia
-- hip-nvidia.doc
-- home-assistant-component-tests.dremel_3d_printer
-- hydrus
-- hydrus.doc
-- imagination
-- jellyfin
-- jellyfin-ffmpeg
-- jellyfin-ffmpeg.bin
-- jellyfin-ffmpeg.data
-- jellyfin-ffmpeg.dev
-- jellyfin-ffmpeg.doc
-- jellyfin-ffmpeg.lib
-- jellyfin-ffmpeg.man
-- katagoWithCuda
-- khoj
-- khoj.dist
-- librealsense
-- librealsense-gui
-- librealsense-gui.dev
-- librealsense.dev
-- librealsenseWithCuda
-- librealsenseWithCuda.dev
-- libretranslate (python310Packages.libretranslate)
-- libretranslate.dist (python310Packages.libretranslate.dist)
-- libsForQt5.kdenlive
-- libsForQt5.mlt
-- libsForQt5.mlt.dev
-- libsForQt5.soundkonverter
-- libtensorflow (libtensorflow.python)
-- libyafaray
-- liquidsoap
-- magma (magma-cuda ,magma_2_7_1)
-- magma-cuda-static
-- magma_2_6_2
-- magnetophonDSP.VoiceOfFaust
-- manim
-- manim.dist
-- mavproxy
-- mavproxy.dist
-- meerk40t
-- meerk40t-camera
-- meerk40t-camera.dist
-- meerk40t.dist
-- mlt
-- mlt.dev
-- monero-gui
-- ncnn
-- nvidia-thrust (nvidia-thrust-cuda)
-- nvidia-thrust-intel
-- nvtop
-- nvtop-nvidia
-- obs-studio
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-3d-effect
-- obs-studio-plugins.obs-command-source
-- obs-studio-plugins.obs-gradient-source
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-mute-filter
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-rgb-levels-filter
-- obs-studio-plugins.obs-scale-to-sound
-- obs-studio-plugins.obs-shaderfilter
-- obs-studio-plugins.obs-source-clone
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-source-switcher
-- obs-studio-plugins.obs-teleport
-- obs-studio-plugins.obs-text-pthread
-- obs-studio-plugins.obs-transition-table
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vertical-canvas
-- obs-studio-plugins.obs-vintage-filter
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.obs-websocket
-- obs-studio-plugins.wlrobs
-- ocamlPackages.frei0r
-- ocamlPackages.torch
-- olive-editor
-- openai-full
-- openai-full.dist
-- openai-whisper (python310Packages.openai-whisper)
-- openai-whisper.dist (python310Packages.openai-whisper.dist)
-- opencv
-- opencv.package_tests
-- opencv3
-- opensubdiv
-- opensubdiv.dev
-- peek
-- pentestgpt
-- pentestgpt.dist
-- photoprism
-- pianotrans
-- pianotrans.dist
-- piper-train (python310Packages.piper-train)
-- piper-train.dist (python310Packages.piper-train.dist)
-- pitivi
-- printrun
-- printrun.dist
-- python310Packages.accelerate
-- python310Packages.accelerate.dist
-- python310Packages.aeppl
-- python310Packages.aeppl.dist
-- python310Packages.aesara
-- python310Packages.aesara.dist
-- python310Packages.aigpy
-- python310Packages.aigpy.dist
-- python310Packages.apptools
-- python310Packages.apptools.dist
-- python310Packages.argos-translate-files
-- python310Packages.argos-translate-files.dist
-- python310Packages.argostranslate
-- python310Packages.argostranslate.dist
-- python310Packages.arviz
-- python310Packages.arviz.dist
-- python310Packages.augmax
-- python310Packages.augmax.dist
-- python310Packages.autofaiss
-- python310Packages.autofaiss.dist
-- python310Packages.awkward
-- python310Packages.awkward.dist
-- python310Packages.ax
-- python310Packages.ax.dist
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.baselines
-- python310Packages.baselines.dist
-- python310Packages.bitsandbytes
-- python310Packages.bitsandbytes.dist
-- python310Packages.blackjax
-- python310Packages.blackjax.dist
-- python310Packages.blosc2
-- python310Packages.blosc2.dist
-- python310Packages.botorch
-- python310Packages.botorch.dist
-- python310Packages.boxx
-- python310Packages.boxx.dist
-- python310Packages.bpycv
-- python310Packages.bpycv.dist
-- python310Packages.camelot
-- python310Packages.camelot.dist
-- python310Packages.chainer
-- python310Packages.chainer.dist
-- python310Packages.chex
-- python310Packages.chex.dist
-- python310Packages.clean-fid
-- python310Packages.clean-fid.dist
-- python310Packages.cleanlab
-- python310Packages.cleanlab.dist
-- python310Packages.clifford
-- python310Packages.clifford.dist
-- python310Packages.clip
-- python310Packages.clip-anytorch
-- python310Packages.clip-anytorch.dist
-- python310Packages.clip.dist
-- python310Packages.cppe
-- python310Packages.cppe.dist
-- python310Packages.ctranslate2
-- python310Packages.ctranslate2.dist
-- python310Packages.cupy
-- python310Packages.cupy.dist
-- python310Packages.dask-awkward
-- python310Packages.dask-awkward.dist
-- python310Packages.dask-glm
-- python310Packages.dask-glm.dist
-- python310Packages.dask-ml
-- python310Packages.dask-ml.dist
-- python310Packages.datashader
-- python310Packages.datashader.dist
-- python310Packages.deepdish
-- python310Packages.deepdish.dist
-- python310Packages.deepwave
-- python310Packages.deepwave.dist
-- python310Packages.dm-haiku
-- python310Packages.dm-haiku.dist
-- python310Packages.dm-haiku.testsout
-- python310Packages.dm-sonnet
-- python310Packages.dm-sonnet.dist
-- python310Packages.dremel3dpy
-- python310Packages.dremel3dpy.dist
-- python310Packages.edward
-- python310Packages.edward.dist
-- python310Packages.einops
-- python310Packages.einops.dist
-- python310Packages.encodec
-- python310Packages.encodec.dist
-- python310Packages.envisage
-- python310Packages.envisage.dist
-- python310Packages.ezyrb
-- python310Packages.ezyrb.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.faster-whisper
-- python310Packages.faster-whisper.dist
-- python310Packages.ffcv
-- python310Packages.ffcv.dist
-- python310Packages.galois
-- python310Packages.galois.dist
-- python310Packages.gpytorch
-- python310Packages.gpytorch.dist
-- python310Packages.grad-cam
-- python310Packages.grad-cam.dist
-- python310Packages.hyppo
-- python310Packages.hyppo.dist
-- python310Packages.ignite
-- python310Packages.ignite.dist
-- python310Packages.imagecorruptions
-- python310Packages.imagecorruptions.dist
-- python310Packages.imantics
-- python310Packages.imantics.dist
-- python310Packages.imutils
-- python310Packages.imutils.dist
-- python310Packages.invisible-watermark
-- python310Packages.invisible-watermark.dist
-- python310Packages.jax
-- python310Packages.jax.dist
-- python310Packages.jaxlib (python310Packages.jaxlib-build ,python310Packages.jaxlibWithCuda)
-- python310Packages.jaxlib-bin
-- python310Packages.jaxlib-bin.dist
-- python310Packages.jaxlib.dist (python310Packages.jaxlib-build.dist ,python310Packages.jaxlibWithCuda.dist)
-- python310Packages.jaxopt
-- python310Packages.jaxopt.dist
-- python310Packages.jmp
-- python310Packages.jmp.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.kornia
-- python310Packages.kornia.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.libgpuarray
-- python310Packages.libgpuarray.dist
-- python310Packages.librosa
-- python310Packages.librosa.dist
-- python310Packages.linear_operator
-- python310Packages.linear_operator.dist
-- python310Packages.lion-pytorch
-- python310Packages.lion-pytorch.dist
-- python310Packages.manifest-ml
-- python310Packages.manifest-ml.dist
-- python310Packages.mayavi
-- python310Packages.mayavi.dist
-- python310Packages.mlt
-- python310Packages.mlt.dev
-- python310Packages.mmcv
-- python310Packages.mmcv.dist
-- python310Packages.mmengine
-- python310Packages.mmengine.dist
-- python310Packages.moderngl-window
-- python310Packages.moderngl-window.dist
-- python310Packages.monai
-- python310Packages.monai.dist
-- python310Packages.mplhep
-- python310Packages.mplhep.dist
-- python310Packages.n3fit
-- python310Packages.n3fit.dist
-- python310Packages.nianet
-- python310Packages.nianet.dist
-- python310Packages.numba (python310Packages.numbaWithCuda)
-- python310Packages.numba-scipy
-- python310Packages.numba-scipy.dist
-- python310Packages.numba.dist (python310Packages.numbaWithCuda.dist)
-- python310Packages.numpyro
-- python310Packages.numpyro.dist
-- python310Packages.objax
-- python310Packages.objax.dist
-- python310Packages.openai-triton
-- python310Packages.openai-triton-bin
-- python310Packages.openai-triton-bin.dist
-- python310Packages.openai-triton.dist
-- python310Packages.opencv3
-- python310Packages.opencv4
-- python310Packages.opencv4.package_tests
-- python310Packages.optax
-- python310Packages.optax.dist
-- python310Packages.optax.testsout
-- python310Packages.pandas-stubs
-- python310Packages.pandas-stubs.dist
-- python310Packages.peft
-- python310Packages.peft.dist
-- python310Packages.phik
-- python310Packages.phik.dist
-- python310Packages.piano-transcription-inference
-- python310Packages.piano-transcription-inference.dist
-- python310Packages.pot
-- python310Packages.pot.dist
-- python310Packages.pycuda
-- python310Packages.pycuda.dist
-- python310Packages.pydmd
-- python310Packages.pydmd.dist
-- python310Packages.pydub
-- python310Packages.pydub.dist
-- python310Packages.pyfakewebcam
-- python310Packages.pyfakewebcam.dist
-- python310Packages.pyglet
-- python310Packages.pyglet.dist
-- python310Packages.pygmo
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python310Packages.pymoo
-- python310Packages.pymoo.dist
-- python310Packages.pynndescent
-- python310Packages.pynndescent.dist
-- python310Packages.pynvml
-- python310Packages.pynvml.dist
-- python310Packages.pyrealsense2
-- python310Packages.pyrealsense2.dev
-- python310Packages.pyrealsense2WithCuda
-- python310Packages.pyrealsense2WithCuda.dev
-- python310Packages.pyro-ppl
-- python310Packages.pyro-ppl.dist
-- python310Packages.pyscf
-- python310Packages.pyscf.dist
-- python310Packages.pytensor
-- python310Packages.pytensor.dist
-- python310Packages.pytmx
-- python310Packages.pytmx.dist
-- python310Packages.pytorch-lightning
-- python310Packages.pytorch-lightning.dist
-- python310Packages.pytorch-pfn-extras
-- python310Packages.pytorch-pfn-extras.dist
-- python310Packages.remi
-- python310Packages.remi.dist
-- python310Packages.resampy
-- python310Packages.resampy.dist
-- python310Packages.resize-right
-- python310Packages.resize-right.dist
-- python310Packages.rising
-- python310Packages.rising.dist
-- python310Packages.safetensors
-- python310Packages.safetensors.dist
-- python310Packages.sentence-transformers
-- python310Packages.sentence-transformers.dist
-- python310Packages.sfepy
-- python310Packages.sfepy.dist
-- python310Packages.skorch
-- python310Packages.skorch.dist
-- python310Packages.snorkel
-- python310Packages.snorkel.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.sparse
-- python310Packages.sparse.dist
-- python310Packages.stanza
-- python310Packages.stanza.dist
-- python310Packages.stumpy
-- python310Packages.stumpy.dist
-- python310Packages.tables
-- python310Packages.tables.dist
-- python310Packages.tensorboardx
-- python310Packages.tensorboardx.dist
-- python310Packages.tensorflow (python310Packages.tensorflow-build ,python310Packages.tensorflowWithCuda)
-- python310Packages.tensorflow-bin
-- python310Packages.tensorflow-bin.dist
-- python310Packages.tensorflow.dist (python310Packages.tensorflow-build.dist ,python310Packages.tensorflowWithCuda.dist)
-- python310Packages.tensorflow-datasets
-- python310Packages.tensorflow-datasets.dist
-- python310Packages.tensorflow-probability
-- python310Packages.tensorflow-probability.dist
-- python310Packages.test-tube
-- python310Packages.test-tube.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.tflearn
-- python310Packages.tflearn.dist
-- python310Packages.timezonefinder
-- python310Packages.timezonefinder.dist
-- python310Packages.timm
-- python310Packages.timm.dist
-- python310Packages.tiny-cuda-nn
-- python310Packages.torch (python310Packages.torchWithCuda ,python310Packages.torchWithoutRocm)
-- python310Packages.torch-bin
-- python310Packages.torch-bin.dist
-- python310Packages.torch-tb-profiler
-- python310Packages.torch-tb-profiler.dist
-- python310Packages.torch.dev (python310Packages.torchWithCuda.dev ,python310Packages.torchWithoutRocm.dev)
-- python310Packages.torch.dist (python310Packages.torchWithCuda.dist ,python310Packages.torchWithoutRocm.dist)
-- python310Packages.torch.lib (python310Packages.torchWithCuda.lib ,python310Packages.torchWithoutRocm.lib)
-- python310Packages.torchWithRocm
-- python310Packages.torchWithRocm.dev
-- python310Packages.torchWithRocm.dist
-- python310Packages.torchWithRocm.lib
-- python310Packages.torchaudio-bin
-- python310Packages.torchaudio-bin.dist
-- python310Packages.torchdiffeq
-- python310Packages.torchdiffeq.dist
-- python310Packages.torchgpipe
-- python310Packages.torchgpipe.dist
-- python310Packages.torchinfo
-- python310Packages.torchinfo.dist
-- python310Packages.torchio
-- python310Packages.torchio.dist
-- python310Packages.torchlibrosa
-- python310Packages.torchlibrosa.dist
-- python310Packages.torchmetrics
-- python310Packages.torchmetrics.dist
-- python310Packages.torchsde
-- python310Packages.torchsde.dist
-- python310Packages.torchvision
-- python310Packages.torchvision-bin
-- python310Packages.torchvision-bin.dist
-- python310Packages.torchvision.dist
-- python310Packages.trackpy
-- python310Packages.trackpy.dist
-- python310Packages.trainer
-- python310Packages.trainer.dist
-- python310Packages.translatehtml
-- python310Packages.translatehtml.dist
-- python310Packages.treeo
-- python310Packages.treeo.dist
-- python310Packages.trfl
-- python310Packages.trfl.dist
-- python310Packages.ttach
-- python310Packages.ttach.dist
-- python310Packages.umap-learn
-- python310Packages.umap-learn.dist
-- python310Packages.uproot
-- python310Packages.uproot.dist
-- python310Packages.vector
-- python310Packages.vector.dist
-- python310Packages.videocr
-- python310Packages.videocr.dist
-- python310Packages.vidstab
-- python310Packages.vidstab.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python310Packages.xarray-einstats
-- python310Packages.xarray-einstats.dist
-- python310Packages.xgboost
-- python310Packages.xgboost.dist
-- python310Packages.zcs
-- python310Packages.zcs.dist
-- python311Packages.aigpy
-- python311Packages.aigpy.dist
-- python311Packages.augmax
-- python311Packages.augmax.dist
-- python311Packages.autofaiss
-- python311Packages.autofaiss.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.chainer
-- python311Packages.chainer.dist
-- python311Packages.chex
-- python311Packages.chex.dist
-- python311Packages.cupy
-- python311Packages.cupy.dist
-- python311Packages.dremel3dpy
-- python311Packages.dremel3dpy.dist
-- python311Packages.einops
-- python311Packages.einops.dist
-- python311Packages.encodec
-- python311Packages.encodec.dist
-- python311Packages.faiss
-- python311Packages.faiss.demos
-- python311Packages.imagecorruptions
-- python311Packages.imagecorruptions.dist
-- python311Packages.imantics
-- python311Packages.imantics.dist
-- python311Packages.imutils
-- python311Packages.imutils.dist
-- python311Packages.jax
-- python311Packages.jax.dist
-- python311Packages.jaxlib (python311Packages.jaxlib-build ,python311Packages.jaxlibWithCuda)
-- python311Packages.jaxlib.dist (python311Packages.jaxlib-build.dist ,python311Packages.jaxlibWithCuda.dist)
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.libgpuarray
-- python311Packages.libgpuarray.dist
-- python311Packages.mlt
-- python311Packages.mlt.dev
-- python311Packages.moderngl-window
-- python311Packages.moderngl-window.dist
-- python311Packages.openai-triton
-- python311Packages.openai-triton-bin
-- python311Packages.openai-triton-bin.dist
-- python311Packages.openai-triton.dist
-- python311Packages.opencv3
-- python311Packages.opencv4
-- python311Packages.opencv4.package_tests
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.pycuda
-- python311Packages.pycuda.dist
-- python311Packages.pydub
-- python311Packages.pydub.dist
-- python311Packages.pyfakewebcam
-- python311Packages.pyfakewebcam.dist
-- python311Packages.pyglet
-- python311Packages.pyglet.dist
-- python311Packages.pynvml
-- python311Packages.pynvml.dist
-- python311Packages.pyrealsense2
-- python311Packages.pyrealsense2.dev
-- python311Packages.pyrealsense2WithCuda
-- python311Packages.pyrealsense2WithCuda.dev
-- python311Packages.pytmx
-- python311Packages.pytmx.dist
-- python311Packages.remi
-- python311Packages.remi.dist
-- python311Packages.torch-bin
-- python311Packages.torch-bin.dist
-- python311Packages.torchaudio-bin
-- python311Packages.torchaudio-bin.dist
-- python311Packages.torchvision-bin
-- python311Packages.torchvision-bin.dist
-- python311Packages.treeo
-- python311Packages.treeo.dist
-- python311Packages.videocr
-- python311Packages.videocr.dist
-- python311Packages.vidstab
-- python311Packages.vidstab.dist
-- python311Packages.xgboost
-- python311Packages.xgboost.dist
-- qimgv
-- quirc
-- realesrgan-ncnn-vulkan
-- restream
-- run-scaled
-- sdrangel
-- shotcut
-- siril
-- sitespeed-io
-- sunshine
-- synfigstudio
-- tidal-dl
-- tidal-dl.dist
-- tiny-cuda-nn
-- tone
-- tts
-- tts.dist
-- video-trimmer
-- video2midi
-- vokoscreen
-- waifu2x-converter-cpp
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wifite2
-- wifite2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
-- xgboost (xgboostWithCuda)
-- xpra
-- xpra.dist
-- xpraWithNvenc
-- xpraWithNvenc.dist
+- [ ] cctag-1.0.3.drv (derivation hash: jqw2b4g3xv9r6skk1nygxdc1cm81vzn6)
+  - https://gist.github.com/SomeoneSerge/b0f3d7f8893c342f84cd8a447676f827
+- [ ] python3.11-camelot-py-0.11.0.drv (derivation hash: bzm65c0dllh8072r6ybv40yadjwbi4xf)
+  - https://gist.github.com/SomeoneSerge/3e01376bde3573f16c15015ae2e4b272
+- [ ] image-editor-1.0.24.drv (derivation hash: lk641bm3qwmhjmz8xcdh9bqbjdd0y4j3)
+  - https://gist.github.com/SomeoneSerge/d628376ad71e009b990a4d00840a8d5f
+- [ ] monado-unstable-2023-01-14.drv (derivation hash: 16rrq8ld6b7nz0c3g2lr8narlgcs9kc9)
+  - https://gist.github.com/SomeoneSerge/359f2070b1cccb8c8c6f1d21c9509fb8
+- [ ] nomacs-3.17.2206.drv (derivation hash: l94yif5mr7zimhr047fwilyig4w9gi4z)
+  - https://gist.github.com/SomeoneSerge/818e5606514c7a273ee83a4483038411
+- [ ] python3.10-gpt-2-simple-0.8.1.drv (derivation hash: 0dkcx1z0hiypkby6s4k8mc2d9fibqc4p)
+  - https://gist.github.com/SomeoneSerge/1324a505645136a08393ac2655158388
+- [ ] Install_NDI_SDK_v5_Linux.tar.gz.drv (derivation hash: qn6qcvy6qd9lrsmal1aq2ghzir9acml1)
+  - https://gist.github.com/SomeoneSerge/79c3504b6b749b02885659b54605adc3
+- [ ] mauikit-imagetools-3.0.0.drv (derivation hash: 2xcwd9crbpw9dqvdk9zp8qk0ax4jyldv)
+  - https://gist.github.com/SomeoneSerge/d7eddd0cce3bb4a2e742ea4beb0acd10
+- [ ] python3.10-OpenSfM-unstable-2022-03-10.drv (derivation hash: iqx7878cb29rdmpqlfp6z7vlvs1phf4r)
+  - https://gist.github.com/SomeoneSerge/2a80c92d933725ab6b2e9653b952e565
+- [ ] python3.11-OpenSfM-unstable-2022-03-10.drv (derivation hash: jf3yf3jsxbs6irfrl7v1pgsmp5ssmcza)
+  - https://gist.github.com/SomeoneSerge/3b6e01118301fbf8a77f4cfb66ce0556
+- [ ] python3.11-jmp-unstable-2021-10-03.drv (derivation hash: 71d13pkf8rgnfa8r2h9mmp6k99f5bxsc)
+  - https://gist.github.com/SomeoneSerge/ed5fd1ab51b49521a3c958f6379a2e65
+- [ ] PI-linux-x64-1.8.9-1-20220518-c.tar.xz.drv (derivation hash: ab4q5ypy606mwg3waiq69cvfgg4fg82w)
+  - https://gist.github.com/SomeoneSerge/7addefd6331917b12bc1fde3c8dfd2b5
+- [ ] TensorRT-8.5.1.7.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv (derivation hash: yqls6l8c794j18c84bsadz9imgql3395)
+  - https://gist.github.com/SomeoneSerge/227b5604744737974090f0460a181c24
+- [ ] TensorRT-8.5.2.2.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv (derivation hash: v3vhr64mq64g4ycvss885hg9k3lz9aix)
+  - https://gist.github.com/SomeoneSerge/4ade2564a810959e2d5dfe77b69aa9ce
+- [ ] TensorRT-8.5.3.1.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv (derivation hash: a7m583717hxn3gsaqnj5cbwx0kz5181p)
+  - https://gist.github.com/SomeoneSerge/9b93f79222c07f18e794d979e4ffb591
+- [ ] TensorRT-8.6.0.12.Linux.x86_64-gnu.cuda-11.8.tar.gz.drv (derivation hash: r7sac5f0lm73i5hhkmnvyj0gbabyjg18)
+  - https://gist.github.com/SomeoneSerge/51936e120e4fbdb8f12518c09234b327
+- [ ] WolframEngine_13.2.0_LINUX.sh.drv (derivation hash: yripk9zz5g78mp2f0fkr48lgzcky04n7)
+  - https://gist.github.com/SomeoneSerge/6be7a9affadc5ba2aed8adf197ad8c01
+- [ ] ibtws_9542.jar.drv (derivation hash: dg93595hlwsdhk20zbyzn2mwxk6ckf7w)
+  - https://gist.github.com/SomeoneSerge/d64377372e1913fac5c1ae3e336ebc88
+- [ ] jdk-8u281-linux-x64.tar.gz.drv (derivation hash: 2jfp0b5kh6bxqjbpgajm4ylasnxrrrgw)
+  - https://gist.github.com/SomeoneSerge/ba26f71c3ad8cd7d7ead7d0fa47ff79c
+- [ ] python3.10-gumath-unstable-2019-08-01.drv (derivation hash: q4401yn1ixk45nckd5k2gc4bx4y2ivyr)
+  - https://gist.github.com/SomeoneSerge/50537244ce4d3501acab6a9302e5710e
+- [ ] opentrack-aruco-unstable-20190303.drv (derivation hash: cvqzsfzyxy7afg9vl4iccvpv40ijvpd1)
+  - https://gist.github.com/SomeoneSerge/3012a5b4937b835edc3b3de7ce7813bd
+- [ ] Mathematica_13.3.0_BNDL_LINUX.sh.drv (derivation hash: mx4sljg616bzzy649sb3kgrv9f55a7ap)
+  - https://gist.github.com/SomeoneSerge/72516843d214f9bbb37011a2345f2c08
+- [ ] ueberzugpp-2.8.8.drv (derivation hash: cmanldf0q8r3ky16p4xph65xrzi0lycs)
+  - https://gist.github.com/SomeoneSerge/36dc0c0171432446e4875d69812d9dbe
+- [ ] openmvs-2.1.0.drv (derivation hash: 5xwnrwzgjpyn6wlz9249ail42w6vb1lg)
+  - https://gist.github.com/SomeoneSerge/9031e92a73e6ecf970339a8bf0cc205d
+- [ ] rtabmap-0.21.0.drv (derivation hash: bbs697jmjslqz0cc2my17righ1ym3wzg)
+  - https://gist.github.com/SomeoneSerge/3c6a6557e293f92286e8b53cdb596aa3
+- [ ] saga-9.0.2.drv (derivation hash: bvbzl2hjdmadkg3br3fzc331rkmbp1ih)
+  - https://gist.github.com/SomeoneSerge/dfc142f39bb4eb1cfe4960f412bb924b
+- [ ] openvino-2022.3.0.drv (derivation hash: cd2ikj6zkfjlmg7gc0qzq1825y1vgq8w)
+  - https://gist.github.com/SomeoneSerge/fd15b9f49197433ae73b8411e4599cf0
+- [ ] openvino-2022.3.0.drv (derivation hash: y9kznksk91ryj8glfwnglplvc944vkz3)
+  - https://gist.github.com/SomeoneSerge/13f4babf800cb6974f86a8b480113f84
+- [ ] lightgbm-3.3.5.drv (derivation hash: s5v8r9ydrfrxn777rb5ajqfxpznwv2c7)
+  - https://gist.github.com/SomeoneSerge/fa86fe6388c731f7930133d65eb3b921
+- [ ] cudatoolkit-10.1.243.drv (derivation hash: 4acqadd1xd5292h8rv42sn4szj4lqw1v)
+  - https://gist.github.com/SomeoneSerge/0eb43dc42cb5f5dc7aca040f908faab9
+- [ ] cudatoolkit-10.2.89.drv (derivation hash: sy69hbndgasnhllgcn6psvcj5fa5pszg)
+  - https://gist.github.com/SomeoneSerge/bef78b8b7e03cf5bd30998697e0c78c8
+- [ ] obs-backgroundremoval-0.5.16.drv (derivation hash: xn7w6p3dnj5g5vq833c74ifj0vc3ppcg)
+  - https://gist.github.com/SomeoneSerge/9503c3f2fa7b25933925775955cce7ed
+- [ ] advanced-scene-switcher-1.22.1.drv (derivation hash: j513cwa55a8cvq3p254w7k0q3g9hs54k)
+  - https://gist.github.com/SomeoneSerge/b1185c88c153507edf3713cc403885af
+- [ ] python3.10-slicer-0.0.7.drv (derivation hash: r8yq8qjrmhrly43pcpjvhlnsrr4d0kz0)
+  - https://gist.github.com/SomeoneSerge/3f5fd66ca0ee267a2efe638cfc6ccaa6
+- [ ] python3.10-torchaudio-2.0.2.drv (derivation hash: 9sml52nlncgapcqamkcydcd34kwczkfk)
+  - https://gist.github.com/SomeoneSerge/6b0fb76c9c59f40da9e700977dd944dc
+- [ ] python3.10-skrl-0.10.2.drv (derivation hash: 29imgzyp7pdka9fx65nivd98nlr564jq)
+  - https://gist.github.com/SomeoneSerge/d28f922b844100981ccd94fe04ae4731
+- [ ] python3.10-flammkuchen-1.0.2.drv (derivation hash: 4rgl89dyyqf130hn55xyiyafmph0rc12)
+  - https://gist.github.com/SomeoneSerge/40e984828ef6580ac151c04ca23e3ed7
+- [ ] python3.10-pytorch-metric-learning-2.2.0.drv (derivation hash: ii5gxqgy3dhbyj3frly6b2l88yx25lax)
+  - https://gist.github.com/SomeoneSerge/0b3acfdc1333b051709e37ee727b1d51
