@@ -1,40 +1,107 @@
-From: "jboynyc" <jboynyc@users.noreply.github.com>
+From: "John D. Boy" <2187261+jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] croodle: init at 0.6.2
-Date: Sat, 08 Jul 2023 14:09:41 +0000
-Message-ID: <242287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] croodle: init at 0.6.2
+Date: Sat, 08 Jul 2023 14:09:42 +0000
+Message-ID: <242287.patch.8dcb741e56c0@nixpkgs.nixlore.dev>
+In-Reply-To: <242287@nixpkgs.nixlore.dev>
+References: <242287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242287/commits/8dcb741e56c04a2fde5367c96c2f3442988dd2e9
 X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add package for the [croodle](https://github.com/jelhan/croodle) web app, a privacy-respecting scheduling and polling app.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242287
-base-commit: c96b386640b0c11bbb6d878d86ec39629ab92997
+ pkgs/servers/web-apps/croodle/default.nix | 68 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/croodle/default.nix
+
+diff --git a/pkgs/servers/web-apps/croodle/default.nix b/pkgs/servers/web-apps/croodle/default.nix
+new file mode 100644
+index 000000000000..a188e3217fcc
+--- /dev/null
++++ b/pkgs/servers/web-apps/croodle/default.nix
+@@ -0,0 +1,68 @@
++{ lib
++, fetchurl
++, nixosTests
++, stdenvNoCC
++, writeText
++, dataDir ? "/var/lib/croodle"
++, debug ? false
++}:
++
++let
++  configFile = writeText "croodle-config.php" ''
++    <?php
++
++    return array(
++      /*
++       * dataDir (String)
++       * relative or absolute path to folder where polls are stored
++       */
++      'dataDir' => getenv('CROODLE__DATA_DIR') ?: '${dataDir}/',
++
++      /*
++       * debug (Boolean)
++       * controls Slim debug mode
++       */
++      'debug' => getenv('CROODLE__DEBUG') ?: ${lib.boolToString debug}
++    );
++  '';
++
++in
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "croodle";
++  version = "0.6.2";
++
++  src = fetchurl {
++    url = "https://github.com/jelhan/croodle/releases/download/v${finalAttrs.version}/croodle-v${finalAttrs.version}.tar.gz";
++    hash = "sha256-uqFrXO0GhR9Ph7Y8OtlJONC/TjFZ4laXFYQaic31UxQ=";
++  };
++
++  sourceRoot = ".";
++
++  postPatch = ''
++    rm -rf data
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    rm env-vars
++    mkdir -p $out/share/croodle
++    cp -r * $out/share/croodle
++    cp ${configFile} $out/share/croodle/api/config.php
++
++    runHook postInstall
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) croodle;
++  };
++
++  meta = with lib; {
++    description = "A web application to schedule a date or to do a poll on a general topics.";
++    homepage = "https://github.com/jelhan/croodle";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jboy ];
++    platforms = platforms.all;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f1902bf5f38e..6c4ff10cbe8b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18414,6 +18414,8 @@ with pkgs;
+ 
+   confluent-platform = callPackage ../servers/confluent-platform { };
+ 
++  croodle = callPackage ../servers/web-apps/croodle { };
++
+   ctags = callPackage ../development/tools/misc/ctags { };
+ 
+   ctagsWrapped = callPackage ../development/tools/misc/ctags/wrapped.nix { };
