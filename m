@@ -1,15 +1,15 @@
-From: "j0lol" <j0lol@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shipwright: 7.0.2 -> 7.1.0
-Date: Sat, 08 Jul 2023 12:00:59 +0000
-Message-ID: <242259.c1627183355@nixpkgs.nixlore.dev>
-In-Reply-To: <242259@nixpkgs.nixlore.dev>
-References: <242259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.adafruit-platformdetect: 3.46.0 -> 3.47.0
+Date: Sat, 08 Jul 2023 12:05:12 +0000
+Message-ID: <242235.merged.1688817912@nixpkgs.nixlore.dev>
+In-Reply-To: <242235@nixpkgs.nixlore.dev>
+References: <242235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242259#issuecomment-1627183355
-X-GitHub-Login: j0lol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242235
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New patches are from https://aur.archlinux.org/packages/soh
+Merged into master as fc08a517f9e900918ac95706c2130850ac9f180a.
