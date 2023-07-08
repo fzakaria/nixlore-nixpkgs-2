@@ -1,19 +1,27 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/networkd: add networkd-global useDHCP option
-Date: Sat, 08 Jul 2023 16:59:02 +0000
-Message-ID: <242158.c1627423444@nixpkgs.nixlore.dev>
-In-Reply-To: <242158@nixpkgs.nixlore.dev>
-References: <242158@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 17:08:28 +0000
+Message-ID: <242158.rc1257312821@nixpkgs.nixlore.dev>
+In-Reply-To: <242158.rc1257311355@nixpkgs.nixlore.dev>
+References: <242158@nixpkgs.nixlore.dev> <242158.rc1257311355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242158#issuecomment-1627423444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242158#discussion_r1257312821
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess I'm a bit confused. Why not just set `networking.useDHCP = true;` and be done with it?
+> diff --git a/nixos/tests/systemd-networkd-dhcpserver.nix b/nixos/tests/systemd-networkd-dhcpserver.nix
+> @@ -98,12 +103,40 @@ import ./make-test-python.nix ({pkgs, ...}: {
+> [...]
+> +      };
+> +      # This is what we're testing here with client2, and as
+> +      # per this option's description this test doesn't make sense
+> +      # as this option is only meant to be used in the initrd, as
+> +      # `boot.initrd.systemd.network.useDHCP`.
+> +      #
+> +      # Unfortunately, testing the initrd here would be quite messy,
+> +      # so testing in stage2 will do:
 
-1) I can :purple_heart: 
-2) I occasionally play with weird network setups, my machines have a variable amount of ethernet adapters and NetworkManager is great with all of that.
-3) It's good practice for holding lots of complex system details.
+Oh, it seems we already have ~this in nixos/tests/systemd-initrd-networkd.nix. Going to move there.
