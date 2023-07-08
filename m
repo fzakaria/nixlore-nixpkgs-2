@@ -1,58 +1,129 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/modules: Report a good error when option tree has bare type
-Date: Sat, 08 Jul 2023 20:30:49 +0000
-Message-ID: <242339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/modules: Report a good error when option tree has bare type
+Date: Sat, 08 Jul 2023 20:30:50 +0000
+Message-ID: <242339.patch.0d472a620123@nixpkgs.nixlore.dev>
+In-Reply-To: <242339@nixpkgs.nixlore.dev>
+References: <242339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242339/commits/0d472a62012364d064f0b75f1da491242c6ae9c6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Catch a common mistake.
-
-Example message
-```
-       error: Expected an option declaration for option `services.foo.extraConfig` but got an attribute set with type option-type
-
-       When declaring an option, you must wrap the type in a `mkOption` call. It should look somewhat like:
-
-           # services.foo.extraConfig
-           extraConfig = lib.mkOption {
-             description = ...;
-             type = <the type you wrote for here>;
-             ...
-           };
-
-```
-This removes the possibility of creating an option named `_type`.
-
-Excuse my clever use of `&&` and `||`. It's performance critical code, so I prefer to avoid unnecessary function calls, and to a degree unnecessary AST nodes. Speaking of, this code should be an ever so slight improvement, for avoiding the `isType` function call with its associated `Env` allocation (and other complexity).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that this removes the possibility of declaring an option
+named `_type`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242339
-base-commit: 450d6437aeda4c90bb948f6f1f7d25a005ab9bb2
+ lib/modules.nix                               | 34 ++++++++++++++++++-
+ lib/tests/modules.sh                          |  5 +++
+ .../options-type-error-configuration.nix      |  6 ++++
+ .../options-type-error-typical-nested.nix     |  5 +++
+ .../modules/options-type-error-typical.nix    |  5 +++
+ 5 files changed, 54 insertions(+), 1 deletion(-)
+ create mode 100644 lib/tests/modules/options-type-error-configuration.nix
+ create mode 100644 lib/tests/modules/options-type-error-typical-nested.nix
+ create mode 100644 lib/tests/modules/options-type-error-typical.nix
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 4966619f6630..9371ba4b27a4 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -630,7 +630,13 @@ let
+           loc = prefix ++ [name];
+           defns = pushedDownDefinitionsByName.${name} or [];
+           defns' = rawDefinitionsByName.${name} or [];
+-          optionDecls = filter (m: isOption m.options) decls;
++          optionDecls = filter
++            (m: m.options?_type
++                && (m.options._type == "option"
++                    || throwDeclarationTypeError loc m.options._type
++                )
++            )
++            decls;
+         in
+           if length optionDecls == length decls then
+             let opt = fixupOptionType loc (mergeOptionDecls loc decls);
+@@ -692,6 +698,32 @@ let
+           ) unmatchedDefnsByName);
+     };
+ 
++  throwDeclarationTypeError = loc: actualTag:
++    let
++      name = lib.strings.escapeNixIdentifier (lib.lists.last loc);
++      path = showOption loc;
++      depth = length loc;
++
++      paragraphs = [
++        "Expected an option declaration at option path `${path}` but got an attribute set with type ${actualTag}"
++      ] ++ optional (actualTag == "option-type") ''
++          When declaring an option, you must wrap the type in a `mkOption` call. It should look somewhat like:
++              ${comment}
++              ${name} = lib.mkOption {
++                description = ...;
++                type = <the type you wrote for ${name}>;
++                ...
++              };
++        '';
++
++      # Ideally we'd know the exact syntax they used, but short of that,
++      # we can only reliably repeat the last. However, we repeat the
++      # full path in a non-misleading way here, in case they overlook
++      # the start of the message. Examples attract attention.
++      comment = optionalString (depth > 1) "\n    # ${showOption loc}";
++    in
++    throw (concatStringsSep "\n\n" paragraphs);
++
+   /* Merge multiple option declarations into a single declaration.  In
+      general, there should be only one declaration of each option.
+      The exception is the ‘options’ attribute, which specifies
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index b933a24a57a1..5f2e3f2a3114 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -393,6 +393,11 @@ checkConfigError \
+   config.set \
+   ./declare-set.nix ./declare-enable-nested.nix
+ 
++# Options: accidental use of an option-type instead of option (or other tagged type; unlikely)
++checkConfigError 'Expected an option declaration at option path .result. but got an attribute set with type option-type' config.result ./options-type-error-typical.nix
++checkConfigError 'Expected an option declaration at option path .result.here. but got an attribute set with type option-type' config.result.here ./options-type-error-typical-nested.nix
++checkConfigError 'Expected an option declaration at option path .result. but got an attribute set with type configuration' config.result ./options-type-error-configuration.nix
++
+ # Check that that merging of option collisions doesn't depend on type being set
+ checkConfigError 'The option .group..*would be a parent of the following options, but its type .<no description>. does not support nested options.\n\s*- option.s. with prefix .group.enable..*' config.group.enable ./merge-typeless-option.nix
+ 
+diff --git a/lib/tests/modules/options-type-error-configuration.nix b/lib/tests/modules/options-type-error-configuration.nix
+new file mode 100644
+index 000000000000..bcd6db89487a
+--- /dev/null
++++ b/lib/tests/modules/options-type-error-configuration.nix
+@@ -0,0 +1,6 @@
++{ lib, ... }: {
++  options = {
++    # unlikely mistake, but we can catch any attrset with _type
++    result = lib.evalModules { modules = []; };
++  };
++}
+diff --git a/lib/tests/modules/options-type-error-typical-nested.nix b/lib/tests/modules/options-type-error-typical-nested.nix
+new file mode 100644
+index 000000000000..2c07e19fb8ae
+--- /dev/null
++++ b/lib/tests/modules/options-type-error-typical-nested.nix
+@@ -0,0 +1,5 @@
++{ lib, ... }: {
++  options = {
++    result.here = lib.types.str;
++  };
++}
+diff --git a/lib/tests/modules/options-type-error-typical.nix b/lib/tests/modules/options-type-error-typical.nix
+new file mode 100644
+index 000000000000..416f436e0ad7
+--- /dev/null
++++ b/lib/tests/modules/options-type-error-typical.nix
+@@ -0,0 +1,5 @@
++{ lib, ... }: {
++  options = {
++    result = lib.types.str;
++  };
++}
