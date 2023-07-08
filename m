@@ -1,12 +1,12 @@
 From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Sat, 08 Jul 2023 03:24:16 +0000
-Message-ID: <241741.rc1256856580@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.patch.a31e2342b4fe@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.patch.a31e2342b4fe@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 03:24:56 +0000
+Message-ID: <241741.rc1256857295@nixpkgs.nixlore.dev>
+In-Reply-To: <241741.rc1256856580@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev> <241741.rc1256856580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1256856580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1256857295
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passthru.buildZigPackage = import ../../../build-support/zig/build-zig-package/default.nix {
 
-@AndersonTorres so remove this?
+Nevermind I was out of date lol!
