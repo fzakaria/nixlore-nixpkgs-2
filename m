@@ -1,19 +1,15 @@
-From: "wkordalski" <wkordalski@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keyd: keyboard specific configuration
-Date: Sat, 08 Jul 2023 10:55:39 +0000
-Message-ID: <241867.c1627108719@nixpkgs.nixlore.dev>
-In-Reply-To: <241867@nixpkgs.nixlore.dev>
-References: <241867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jitterentropy: 3.3.1 -> 3.4.1
+Date: Sat, 08 Jul 2023 11:15:54 +0000
+Message-ID: <241671.c1627131801@nixpkgs.nixlore.dev>
+In-Reply-To: <241671@nixpkgs.nixlore.dev>
+References: <241671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241867#issuecomment-1627108719
-X-GitHub-Login: wkordalski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#issuecomment-1627131801
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks very much!
-
-> Is it the same as "default.conf" but with a different "id" section?
-
-Exactly. The format of all conf files is the same. Each file specifies different `ids` to match different keyboards.
+Now ofborg failed as well :/
