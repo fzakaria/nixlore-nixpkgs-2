@@ -1,71 +1,67 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ananicy-cpp-rules: init at unstable-2023-06-28
-Date: Sat, 08 Jul 2023 16:44:03 +0000
-Message-ID: <242309.patch.7b0df0c04225@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ananicy: unstable-2021-11-05 -> unstable-2023-03-21
+Date: Sat, 08 Jul 2023 16:44:04 +0000
+Message-ID: <242309.patch.1b1f25312dea@nixpkgs.nixlore.dev>
 In-Reply-To: <242309@nixpkgs.nixlore.dev>
 References: <242309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242309/commits/7b0df0c04225a107e283a210cbee95f462d8ad7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242309/commits/1b1f25312dea83efcea0307e6407af5d9adc93aa
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+type's were renamed so this will break some user rules
 ---
- pkgs/misc/ananicy-rules-cachyos/default.nix | 32 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/misc/ananicy-rules-cachyos/default.nix
+ nixos/modules/services/misc/ananicy.nix |  2 +-
+ pkgs/misc/ananicy/default.nix           | 12 +++---------
+ 2 files changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/misc/ananicy-rules-cachyos/default.nix b/pkgs/misc/ananicy-rules-cachyos/default.nix
-new file mode 100644
-index 000000000000..575f582d2c9f
---- /dev/null
-+++ b/pkgs/misc/ananicy-rules-cachyos/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ananicy";
-+  version = "unstable-2023-06-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "CachyOS";
-+    repo = "ananicy-rules";
-+    rev = "b2b4342d769bc3c6abc4ce77bd53d6ca06d659e5";
-+    sha256 = "sha256-TGX7GlfSeKu68mVM71/kdJH31gzMmhzCAqA390aEq8U=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preBuild
-+    mkdir -p $out
-+    cp -r * $out
-+    rm $out/README.md
-+    runHook postBuild
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/CachyOS/ananicy-rules";
-+    description = "ananicy-cpp-rules for CachyOS ";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ artturin ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8dc19e94c7fa..71e8e4edde54 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28456,6 +28456,8 @@ with pkgs;
+diff --git a/nixos/modules/services/misc/ananicy.nix b/nixos/modules/services/misc/ananicy.nix
+index a15e72e70163..809eee033696 100644
+--- a/nixos/modules/services/misc/ananicy.nix
++++ b/nixos/modules/services/misc/ananicy.nix
+@@ -56,7 +56,7 @@ in
+         '';
+         example = literalExpression ''
+           '''
+-            { "name": "eog", "type": "Image-View" }
++            { "name": "eog", "type": "Image-Viewer" }
+             { "name": "fdupes", "type": "BG_CPUIO" }
+           '''
+         '';
+diff --git a/pkgs/misc/ananicy/default.nix b/pkgs/misc/ananicy/default.nix
+index 3c2392df731d..62daaad2c604 100644
+--- a/pkgs/misc/ananicy/default.nix
++++ b/pkgs/misc/ananicy/default.nix
+@@ -2,13 +2,13 @@
  
-   ananicy-cpp = callPackage ../misc/ananicy-cpp { };
+ stdenv.mkDerivation rec {
+   pname = "ananicy";
+-  version = "unstable-2021-11-05";
++  version = "unstable-2023-03-21";
  
-+  ananicy-rules-cachyos = callPackage ../misc/ananicy-rules-cachyos { };
-+
-   andagii = callPackage ../data/fonts/andagii { };
+   src = fetchFromGitHub {
+     owner = "nefelim4ag";
+     repo = "ananicy";
+-    rev = "b8968e9b32b0e4e6a01dc2314e43de8fee9da691";
+-    sha256 = "sha256-tlPY81xdUpZrDYdApXooZ0Mst0n7ARVHyUrmymqg0rk=";
++    rev = "1e2cc9a62ba3b6793e59da66aa0039f89e1ad49f";
++    sha256 = "sha256-nHp47eYI36edka+cBMzayPHEflAzpgLx0VehhsyYpwI=";
+   };
  
-   andika = callPackage ../data/fonts/andika { };
+   patches = [
+@@ -20,12 +20,6 @@ stdenv.mkDerivation rec {
+       # only used for debian packaging. lets exclude it so the patch applies even when that file is changed
+       excludes = [ "package.sh" ];
+     })
+-    # https://github.com/Nefelim4ag/Ananicy/pull/439
+-    # fix syntax error
+-    (fetchpatch {
+-      url = "https://github.com/Nefelim4ag/Ananicy/commit/0f8b809298ccfd88d0e2ab952d6e4131865246da.patch";
+-      sha256 = "sha256-PWE4F0G97gecgc9HnG7ScA78+QVc8u8aF9u74qVChX0=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
