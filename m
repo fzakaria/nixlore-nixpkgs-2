@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: fix build on x86_64-darwin
-Date: Sat, 08 Jul 2023 04:11:24 +0000
-Message-ID: <242108.c1626766768@nixpkgs.nixlore.dev>
-In-Reply-To: <242108@nixpkgs.nixlore.dev>
-References: <242108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor zig
+Date: Sat, 08 Jul 2023 04:19:00 +0000
+Message-ID: <242153.c1626780421@nixpkgs.nixlore.dev>
+In-Reply-To: <242153@nixpkgs.nixlore.dev>
+References: <242153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242108#issuecomment-1626766768
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242153#issuecomment-1626780421
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a hunch what it might be. I’m testing a build with a clang 13 stdenv (and thus a clang 13 integrated assembler in cctools-llvm) to see if it also fails.
+You should finish this pr then I will change https://github.com/NixOS/nixpkgs/pull/241741 to work with it.
