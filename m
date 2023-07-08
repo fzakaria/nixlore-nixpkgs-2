@@ -1,40 +1,64 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cctools-llvm: use cctools assembler on LLVM 11 and x86_64-darwin
-Date: Sat, 08 Jul 2023 06:20:41 +0000
-Message-ID: <242202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cctools-llvm: use cctools assembler on x86_64-darwin and LLVM 11
+Date: Sat, 08 Jul 2023 06:20:42 +0000
+Message-ID: <242202.patch.c810782ee6e9@nixpkgs.nixlore.dev>
+In-Reply-To: <242202@nixpkgs.nixlore.dev>
+References: <242202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242202/commits/c810782ee6e95b1a860459f64bd4bb5935039c72
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Clang 11 performs an optimization on x86_64 that is sensitive to the
+presence of debug information. This results in GCC’s bootstrap failing
+because it builds stage 2 with debug information and stage 3 without,
+and the resulting objects do not match.
 
-This PR addresses the build failure in https://github.com/NixOS/nixpkgs/pull/241951#issuecomment-1625726447 more generally by using the cctools assembler with LLVM 11 on x86_64-darwin (in case there are other packages that are sensitive to the differences in output it can produce depending on debug information).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch uses the cctools assembler on LLVM 11 and x86_64-darwin while
+using the integrated assembler on newer versions, which matches the
+platform tools (Apple has uses the integrated assembler since Xcode 12).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242202
-base-commit: a61c7c58e4bbfa5bce895d505aa2eaed6dc40176
+ pkgs/os-specific/darwin/cctools/llvm.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/darwin/cctools/llvm.nix b/pkgs/os-specific/darwin/cctools/llvm.nix
+index dcaca355af5e..f2986bf872f7 100644
+--- a/pkgs/os-specific/darwin/cctools/llvm.nix
++++ b/pkgs/os-specific/darwin/cctools/llvm.nix
+@@ -20,6 +20,10 @@ let
+   # not appear to have issues, but the source is not available yet (as of June 2023).
+   useLLVMStrip = lib.versionAtLeast llvmVersion "15" || lib.versionAtLeast cctoolsVersion "1005.2";
+ 
++  # Clang 11 performs an optimization on x86_64 that is sensitive to the presence of debug info.
++  # This causes GCC to fail to bootstrap due to object file differences between stages 2 and 3.
++  useClangAssembler = lib.versionAtLeast llvmVersion "12" || !stdenv.isx86_64;
++
+   llvm_bins = [
+     "dwarfdump"
+     "nm"
+@@ -52,7 +56,8 @@ let
+   ]
+   ++ lib.optional (!useLLVMBitcodeStrip) "bitcode_strip"
+   ++ lib.optional (!useLLVMOtool) "otool"
+-  ++ lib.optional (!useLLVMStrip) "strip";
++  ++ lib.optional (!useLLVMStrip) "strip"
++  ++ lib.optional (!useClangAssembler) "as";
+ 
+   targetPrefix = lib.optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-";
+ 
+@@ -79,10 +84,12 @@ stdenv.mkDerivation {
+     mkdir -p "$out/bin" "$man"
+     ln -s ${lib.getDev cctools-port} "$dev"
+ 
++  '' + lib.optionalString useClangAssembler ''
+     # Use the clang-integrated assembler instead of using `as` from cctools.
+     makeWrapper "${lib.getBin llvmPackages.clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
+       --add-flags "-x assembler -integrated-as -c"
+ 
++  '' + ''
+     ln -s "${lib.getBin llvmPackages.bintools-unwrapped}/bin/${targetPrefix}llvm-ar" "$out/bin/${targetPrefix}ar"
+     ${linkManPages llvmPackages.llvm-manpages "llvm-ar" "ar"}
+ 
