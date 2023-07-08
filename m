@@ -1,35 +1,38 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "gcc: fix build on x86_64-darwin"
-Date: Sat, 08 Jul 2023 06:20:43 +0000
-Message-ID: <242202.patch.937f472e92ac@nixpkgs.nixlore.dev>
-In-Reply-To: <242202@nixpkgs.nixlore.dev>
-References: <242202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird*: update to 102.13.0
+Date: Sat, 08 Jul 2023 06:22:54 +0000
+Message-ID: <242203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242202/commits/937f472e92ac60d2a7e155ef61c7f86eb7b4ef2b
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242203
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit b39481bc09a6bede802f0bb7b805694ea9cf7f2d.
----
- pkgs/development/compilers/gcc/common/configure-flags.nix | 5 -----
- 1 file changed, 5 deletions(-)
+https://www.thunderbird.net/en-US/thunderbird/102.13.0/releasenotes/
 
-diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-index accd08088c28..aa8ecc62e55a 100644
---- a/pkgs/development/compilers/gcc/common/configure-flags.nix
-+++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
-@@ -244,11 +244,6 @@ let
-     ++ lib.optionals (langD) [
-       "--with-target-system-zlib=yes"
-     ]
--    # Clang 11 performs an optimization on x86_64 that is sensitive to the presence of debug info.
--    # This causes GCC to fail to bootstrap due to object file differences between stages 2 and 3.
--    ++ lib.optionals (targetPlatform.isDarwin && targetPlatform.isx86_64) [
--      "--with-as=${targetPackages.darwin.cctools-port}/bin/${targetPrefix}as"
--    ]
-   ;
- 
- in configureFlags
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242203
+base-commit: 687ed41b532af50e440258159b4360e783bad87e
