@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
-Date: Sat, 08 Jul 2023 18:03:55 +0000
-Message-ID: <241537.c1627448245@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 18:47:57 +0000
+Message-ID: <241537.c1627464296@nixpkgs.nixlore.dev>
 In-Reply-To: <241537@nixpkgs.nixlore.dev>
 References: <241537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#issuecomment-1627448245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#issuecomment-1627464296
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 241537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages failed to build:
-
-- python310Packages.orange-canvas-core
-- python310Packages.orange-canvas-core.dist
-- python310Packages.orange-widget-base
-- python310Packages.orange-widget-base.dist
-- python310Packages.orange3
-- python310Packages.orange3.dist
-
-  20 packages built:
+  26 packages built:
 
 - python310Packages.anyqt
 - python310Packages.anyqt.dist
@@ -31,6 +22,12 @@ Result of `nixpkgs-review pr 241537` run on x86_64-linux [1](https://github.com/
 - python310Packages.baycomp.dist
 - python310Packages.opentsne
 - python310Packages.opentsne.dist
+- python310Packages.orange-canvas-core
+- python310Packages.orange-canvas-core.dist
+- python310Packages.orange-widget-base
+- python310Packages.orange-widget-base.dist
+- python310Packages.orange3
+- python310Packages.orange3.dist
 - python310Packages.qasync
 - python310Packages.qasync.dist
 - python310Packages.serverfiles
