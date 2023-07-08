@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
-Date: Sat, 08 Jul 2023 15:19:36 +0000
-Message-ID: <231989.c1627377292@nixpkgs.nixlore.dev>
-In-Reply-To: <231989@nixpkgs.nixlore.dev>
-References: <231989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
+Date: Sat, 08 Jul 2023 16:21:12 +0000
+Message-ID: <231951.rc1257305757@nixpkgs.nixlore.dev>
+In-Reply-To: <231951.rc1245546282@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev> <231951.rc1245546282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#issuecomment-1627377292
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1257305757
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay actually I checked back with some other people, if you want to get this merged you have to package the other stuff as well so there are no imperative steps to the install.
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -66,6 +66,30 @@ let
+> [...]
+> +
+> +  finalLanzabooteBuilder = pkgs.writeShellScript "install-lanzaboote.sh" ''
+> +    ${cfg.secureBoot.package}/bin/lzbt install \
+> +      --systemd ${config.systemd.package} \
+> +      --systemd-boot-loader-config ${loaderConfigFile} \
+> +      --public-key ${cfg.secureBoot.publicKeyFile} \
+> +      --private-key ${cfg.secureBoot.privateKeyFile} \
+> +      --configuration-limit ${toString (if cfg.configurationLimit == null then 0 else cfg.configurationLimit)} \
+
+Out of scope, feel free to do the cleanup after this PR.
