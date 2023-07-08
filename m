@@ -1,16 +1,15 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module request: inadyn
-Date: Sat, 08 Jul 2023 19:22:47 +0000
-Message-ID: <242330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] standardnotes: use nixpkgs electron
+Date: Sat, 08 Jul 2023 19:27:24 +0000
+Message-ID: <242328.c1627472954@nixpkgs.nixlore.dev>
+In-Reply-To: <242328@nixpkgs.nixlore.dev>
+References: <242328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242330
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242328#issuecomment-1627472954
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ddclient was removed in #241462, with inadyn being the closest suggested replacement. inadyn is packaged in Nixpkgs, but does not have a NixOS module. An inadyn NixOS module would be useful as a replacement.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/242330
+cc @NickCao
