@@ -1,41 +1,77 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "SamLukeYes" <samlukeyes123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pyalpm, namcap: init
-Date: Sat, 08 Jul 2023 18:21:52 +0000
-Message-ID: <242319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pyalpm: init at 0.10.6
+Date: Sat, 08 Jul 2023 18:21:53 +0000
+Message-ID: <242319.patch.afaa4411e0db@nixpkgs.nixlore.dev>
+In-Reply-To: <242319@nixpkgs.nixlore.dev>
+References: <242319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242319/commits/afaa4411e0db764f09a7471719bd3b1aecefb38e
 X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Resolves https://github.com/NixOS/nixpkgs/issues/241910
-Resolves https://github.com/NixOS/nixpkgs/issues/241911
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242319
-base-commit: 9c914054eb0dfa2ba8d31e55ff9be88c73b0bf8f
+ .../python-modules/pyalpm/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyalpm/default.nix
+
+diff --git a/pkgs/development/python-modules/pyalpm/default.nix b/pkgs/development/python-modules/pyalpm/default.nix
+new file mode 100644
+index 000000000000..b103c285a1f8
+--- /dev/null
++++ b/pkgs/development/python-modules/pyalpm/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, libarchive
++, pacman
++, pkgconfig
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "pyalpm";
++  version = "0.10.6";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-mebsc7jEa7EkZgE/Io+DHuDRjoq2ZLkaAcKjxA3gfH8=";
++  };
++
++  nativeBuildInputs = [
++    pkgconfig
++    setuptools
++  ];
++
++  buildInputs = [
++    libarchive
++    pacman
++  ];
++
++  pythonImportsCheck = [ "pyalpm" "pycman" ];
++
++  meta = with lib; {
++    description = "Libalpm bindings for Python 3";
++    homepage = "https://gitlab.archlinux.org/archlinux/pyalpm/";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ samlukeyes123 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 919ef010c48f..82a5f7aa5f11 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8409,6 +8409,8 @@ self: super: with self; {
+ 
+   pyalgotrade = callPackage ../development/python-modules/pyalgotrade { };
+ 
++  pyalpm = callPackage ../development/python-modules/pyalpm { };
++
+   pyamg = callPackage ../development/python-modules/pyamg { };
+ 
+   pyaml = callPackage ../development/python-modules/pyaml { };
