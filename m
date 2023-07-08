@@ -1,40 +1,47 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] f3d: 2.0.0 -> 2.1.0
-Date: Sat, 08 Jul 2023 02:53:43 +0000
-Message-ID: <242171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] f3d: 2.0.0 -> 2.1.0
+Date: Sat, 08 Jul 2023 02:53:44 +0000
+Message-ID: <242171.patch.d615ce6c71cd@nixpkgs.nixlore.dev>
+In-Reply-To: <242171@nixpkgs.nixlore.dev>
+References: <242171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242171/commits/d615ce6c71cda43cdcb82f57ad103f21513818e2
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Routine update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [NA] (Module updates) Added a release notes entry if the change is significant
-  - [NA] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242171
-base-commit: 906b35cffa661df6d019a6422161859bde67ad7c
+ pkgs/applications/graphics/f3d/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
+index 67938d9d1535..918350b3fcb5 100644
+--- a/pkgs/applications/graphics/f3d/default.nix
++++ b/pkgs/applications/graphics/f3d/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "f3d";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "f3d-app";
+     repo = "f3d";
+-    rev = "v${version}";
+-    hash = "sha256-od8Wu8+HyQb8qTA6C4kiw5hNI2WPBs/EMt321BJDZoc=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-2LDHIeKgLUS2ujJUx2ZerXmZYB9rrT3PYvrtzV4vcHM=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Fast and minimalist 3D viewer using VTK";
+     homepage = "https://f3d-app.github.io/f3d";
++    changelog = "https://github.com/f3d-app/f3d/releases/tag/v${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ bcdarwin ];
+     platforms = with platforms; unix;
