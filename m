@@ -1,46 +1,37 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [23.05] suricata: 6.0.11 -> 6.0.13
-Date: Sat, 08 Jul 2023 09:22:01 +0000
-Message-ID: <242231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] suricata: 6.0.11 -> 6.0.12
+Date: Sat, 08 Jul 2023 09:22:02 +0000
+Message-ID: <242231.patch.fc8583a105f1@nixpkgs.nixlore.dev>
+In-Reply-To: <242231@nixpkgs.nixlore.dev>
+References: <242231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242231/commits/fc8583a105f13d90b674137f91221ebb884ed455
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Include fixes for CVE-2023-35852 and CVE-2023-35853.
-
-Release announcements:
-https://suricata.io/2023/06/15/suricata-6-0-13-released/
-https://suricata.io/2023/05/09/suricata-6-0-12-released/
-
-Backport of #238468 and #233747
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 3d98b7bf0e0347bdd26c7eea316330f5bd177f77)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242231
-base-commit: 120ca5af8a256371e6656f4f9495031b146f70da
+ pkgs/applications/networking/ids/suricata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
+index f1131cd7e39c..b19d2033f144 100644
+--- a/pkgs/applications/networking/ids/suricata/default.nix
++++ b/pkgs/applications/networking/ids/suricata/default.nix
+@@ -34,11 +34,11 @@
+ in
+ stdenv.mkDerivation rec {
+   pname = "suricata";
+-  version = "6.0.11";
++  version = "6.0.12";
+ 
+   src = fetchurl {
+     url = "https://www.openinfosecfoundation.org/download/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-TaXk6R5JmSYzpgJM4Qr+ZEElWyd1qPIPHvGIvREprGY=";
++    sha256 = "sha256-BLIxYJNbAxl7CFwszJ2Ah1oz8RVYMFTRRgqw+2bYNLM=";
+   };
+ 
+   nativeBuildInputs = [
