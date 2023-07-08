@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "danielpza" <danielpza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maptool: 1.13.1 -> 1.13.2
-Date: Sat, 08 Jul 2023 21:26:43 +0000
-Message-ID: <242344.patch.4d1cc452b6ea@nixpkgs.nixlore.dev>
-In-Reply-To: <242344@nixpkgs.nixlore.dev>
-References: <242344@nixpkgs.nixlore.dev>
+Subject: Re: volta node installed version not working
+Date: Sat, 08 Jul 2023 21:27:41 +0000
+Message-ID: <242338.c1627507290@nixpkgs.nixlore.dev>
+In-Reply-To: <242338@nixpkgs.nixlore.dev>
+References: <242338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242344/commits/4d1cc452b6eacd102173bd5a1b3dcd3efbf7641b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242338#issuecomment-1627507290
+X-GitHub-Login: danielpza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/maptool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I also tried using nixos-unstable and installing volta at system level, to no avail:
+```nix
+  environment.systemPackages = with pkgs; [ volta ];
+```
+```
+❯ echo $VOLTA_HOME
+/home/daniel/.volta
 
-diff --git a/pkgs/games/maptool/default.nix b/pkgs/games/maptool/default.nix
-index 5cba8c224704..eed8bac656be 100644
---- a/pkgs/games/maptool/default.nix
-+++ b/pkgs/games/maptool/default.nix
-@@ -12,11 +12,11 @@
- }:
- let
-   pname = "maptool";
--  version = "1.13.1";
-+  version = "1.13.2";
-   repoBase = "https://github.com/RPTools/${pname}";
-   src = fetchurl {
-     url = "${repoBase}/releases/download/${version}/MapTool-${version}.jar";
--    hash = "sha256-EHisFvLaqi8VqIdygf0nxohKLL3c/yE5Y6jAcT0B2q0=";
-+    hash = "sha256-14ULI1OAk0V4DqiL5IF7DK6pw0NRfmU+omrFP72PblA=";
-   };
+❯ volta install node
+success: installed and set node@18.16.1 (with npm@9.5.1) as default
+
+❯ which node
+/home/daniel/.volta/bin/node
+
+❯ node --version
+Volta error: Node is not available.
+
+To run any Node command, first set a default version using `volta install node`
+Error details written to /home/daniel/.volta/log/volta-error-2023-07-08_17_26_40.331.log
+
+❯ volta which node
+/home/daniel/.volta/tools/image/node/18.16.1/bin/node
  
-   icon = fetchurl {
+❯ /home/daniel/.volta/tools/image/node/18.16.1/bin/node --version
+bash: /home/daniel/.volta/tools/image/node/18.16.1/bin/node: cannot execute: required file not found
+```
+ cat /home/daniel/.volta/log/volta-error-2023-07-08_17_26_40.331.log
+<pre>
+"node" "--version"
+Volta v1.1.1
+
+Node is not available.
+
+To run any Node command, first set a default version using `volta install node`
+
+Error cause: No such file or directory (os error 2)
+</pre>
