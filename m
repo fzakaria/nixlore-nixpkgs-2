@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.faraday-plugins: 1.12.0 -> 1.12.1
-Date: Sat, 08 Jul 2023 04:12:20 +0000
-Message-ID: <242188.patch.beda55d9bc9f@nixpkgs.nixlore.dev>
-In-Reply-To: <242188@nixpkgs.nixlore.dev>
-References: <242188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Pakages.quantulum3: init at 0.9.0
+Date: Sat, 08 Jul 2023 04:16:00 +0000
+Message-ID: <242189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242188/commits/beda55d9bc9f43ddf84960fe78f70da491ffc689
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242189
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/faraday-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
-index 4da7851a147f..71c700bdfe0a 100644
---- a/pkgs/development/python-modules/faraday-plugins/default.nix
-+++ b/pkgs/development/python-modules/faraday-plugins/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "faraday-plugins";
--  version = "1.12.0";
-+  version = "1.12.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "infobyte";
-     repo = "faraday_plugins";
-     rev = "refs/tags/${version}";
--    hash = "sha256-dtSGNLQUG4Co+p/sPBgKxMhB7drZAMxUas+eH6g/cS8=";
-+    hash = "sha256-sDHqBGRJQuAj2zB7hcIy3u5iNCxBHO1ub0eHxfgd7kI=";
-   };
- 
-   postPatch = ''
+needed for haystack
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242189
+base-commit: d4d822f526f1f72a450da88bf35abe132181170f
