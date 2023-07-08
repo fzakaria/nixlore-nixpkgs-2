@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AtnNn" <AtnNn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add pkgsCross.emscripten, replacing hand-crafted emscriptenPackages
-Date: Sat, 08 Jul 2023 21:21:07 +0000
-Message-ID: <217428.rc1257364927@nixpkgs.nixlore.dev>
-In-Reply-To: <217428.patch.de01f1579dee@nixpkgs.nixlore.dev>
-References: <217428@nixpkgs.nixlore.dev> <217428.patch.de01f1579dee@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 21:55:16 +0000
+Message-ID: <217428.rc1257377881@nixpkgs.nixlore.dev>
+In-Reply-To: <217428.rc1257364927@nixpkgs.nixlore.dev>
+References: <217428@nixpkgs.nixlore.dev> <217428.rc1257364927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217428#discussion_r1257364927
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217428#discussion_r1257377881
+X-GitHub-Login: AtnNn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    if stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isEmscripten
 > +    then null
 
-should throw or something
-
-should break early
-
-comment why it doesn't work on emscripten
-
-can't be changed to makeBinaryWrapper globally on windows https://github.com/NixOS/nixpkgs/issues/120726#issuecomment-1518984250
+My intent here is to allow packages to conditionally use `makeWrapper` if it is available by checking for `makeWrapper == null`. Changing this to a throw wouldn't work for that. Is there a better way to do that? Maybe something like `lib.elem stdenv.hostPlatform makeWrapper.meta.platforms`?
