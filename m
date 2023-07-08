@@ -1,15 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
-Date: Sat, 08 Jul 2023 12:16:27 +0000
-Message-ID: <241534.merged.1688818587@nixpkgs.nixlore.dev>
-In-Reply-To: <241534@nixpkgs.nixlore.dev>
-References: <241534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] diffoscope: cleanup, improve lint-missing-tool
+Date: Sat, 08 Jul 2023 12:18:56 +0000
+Message-ID: <241538.rc1257252772@nixpkgs.nixlore.dev>
+In-Reply-To: <241538.patch.77777723cf3d@nixpkgs.nixlore.dev>
+References: <241538@nixpkgs.nixlore.dev> <241538.patch.77777723cf3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241538#discussion_r1257252772
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 828633d36a7942e6d2ba5341c69737465c633a3c.
+> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+> @@ -169,55 +168,50 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -      androguard
+> -      binwalk
+> -      guestfs
+> -      h5py
+> -      pdfminer-six
+> -    ])
+> -    # oggvideotools is broken on Darwin, please put it back when it will be fixed?
+> -    ++ lib.optionals stdenv.isLinux [ oggvideotools ]
+
+What's the deal with removing all of those? Have you tested them?
