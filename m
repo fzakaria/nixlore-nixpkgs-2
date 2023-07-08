@@ -1,121 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bluetooth-sensor-state-data: 1.6.1 -> 1.6.2
-Date: Sat, 08 Jul 2023 11:38:32 +0000
-Message-ID: <242246.c1627158131@nixpkgs.nixlore.dev>
-In-Reply-To: <242246@nixpkgs.nixlore.dev>
-References: <242246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pycfmodel: 0.20.2 -> 0.20.3
+Date: Sat, 08 Jul 2023 11:39:00 +0000
+Message-ID: <242238.c1627158646@nixpkgs.nixlore.dev>
+In-Reply-To: <242238@nixpkgs.nixlore.dev>
+References: <242238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242246#issuecomment-1627158131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242238#issuecomment-1627158646
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 242238` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  103 packages built:
+  2 packages failed to build:
 
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.rapt_ble
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensirion_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- python310Packages.atc-ble
-- python310Packages.atc-ble.dist
-- python310Packages.bluemaestro-ble
-- python310Packages.bluemaestro-ble.dist
-- python310Packages.bluetooth-sensor-state-data
-- python310Packages.bluetooth-sensor-state-data.dist
-- python310Packages.bthome-ble
-- python310Packages.bthome-ble.dist
-- python310Packages.govee-ble
-- python310Packages.govee-ble.dist
-- python310Packages.inkbird-ble
-- python310Packages.inkbird-ble.dist
-- python310Packages.kegtron-ble
-- python310Packages.kegtron-ble.dist
-- python310Packages.moat-ble
-- python310Packages.moat-ble.dist
-- python310Packages.mopeka-iot-ble
-- python310Packages.mopeka-iot-ble.dist
-- python310Packages.oralb-ble
-- python310Packages.oralb-ble.dist
-- python310Packages.pysnooz
-- python310Packages.pysnooz.dist
-- python310Packages.qingping-ble
-- python310Packages.qingping-ble.dist
-- python310Packages.rapt-ble
-- python310Packages.rapt-ble.dist
-- python310Packages.ruuvitag-ble
-- python310Packages.ruuvitag-ble.dist
-- python310Packages.sensirion-ble
-- python310Packages.sensirion-ble.dist
-- python310Packages.sensorpro-ble
-- python310Packages.sensorpro-ble.dist
-- python310Packages.sensorpush-ble
-- python310Packages.sensorpush-ble.dist
-- python310Packages.thermobeacon-ble
-- python310Packages.thermobeacon-ble.dist
-- python310Packages.thermopro-ble
-- python310Packages.thermopro-ble.dist
-- python310Packages.tilt-ble
-- python310Packages.tilt-ble.dist
-- python310Packages.xiaomi-ble
-- python310Packages.xiaomi-ble.dist
-- python311Packages.atc-ble
-- python311Packages.atc-ble.dist
-- python311Packages.bluemaestro-ble
-- python311Packages.bluemaestro-ble.dist
-- python311Packages.bluetooth-sensor-state-data
-- python311Packages.bluetooth-sensor-state-data.dist
-- python311Packages.bthome-ble
-- python311Packages.bthome-ble.dist
-- python311Packages.govee-ble
-- python311Packages.govee-ble.dist
-- python311Packages.inkbird-ble
-- python311Packages.inkbird-ble.dist
-- python311Packages.kegtron-ble
-- python311Packages.kegtron-ble.dist
-- python311Packages.moat-ble
-- python311Packages.moat-ble.dist
-- python311Packages.mopeka-iot-ble
-- python311Packages.mopeka-iot-ble.dist
-- python311Packages.oralb-ble
-- python311Packages.oralb-ble.dist
-- python311Packages.pysnooz
-- python311Packages.pysnooz.dist
-- python311Packages.qingping-ble
-- python311Packages.qingping-ble.dist
-- python311Packages.rapt-ble
-- python311Packages.rapt-ble.dist
-- python311Packages.ruuvitag-ble
-- python311Packages.ruuvitag-ble.dist
-- python311Packages.sensirion-ble
-- python311Packages.sensirion-ble.dist
-- python311Packages.sensorpro-ble
-- python311Packages.sensorpro-ble.dist
-- python311Packages.sensorpush-ble
-- python311Packages.sensorpush-ble.dist
-- python311Packages.thermobeacon-ble
-- python311Packages.thermobeacon-ble.dist
-- python311Packages.thermopro-ble
-- python311Packages.thermopro-ble.dist
-- python311Packages.tilt-ble
-- python311Packages.tilt-ble.dist
-- python311Packages.xiaomi-ble
-- python311Packages.xiaomi-ble.dist
+- cfripper
+- cfripper.dist
+
+  4 packages built:
+
+- python310Packages.pycfmodel
+- python310Packages.pycfmodel.dist
+- python311Packages.pycfmodel
+- python311Packages.pycfmodel.dist
