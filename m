@@ -1,44 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grub: revert commit that broke reading (some) files on (some) XFS filesystems
-Date: Sat, 08 Jul 2023 13:29:48 +0000
-Message-ID: <242282.patch.dca45ca8ea07@nixpkgs.nixlore.dev>
-In-Reply-To: <242282@nixpkgs.nixlore.dev>
-References: <242282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: link libc++abi on Darwin
+Date: Sat, 08 Jul 2023 13:34:47 +0000
+Message-ID: <242283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242282/commits/dca45ca8ea07425dca73441c959e303b730e5f55
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242283
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes LVM installer test.
----
- pkgs/tools/misc/grub/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
-index d350add3b1c3..cd1e2b989d53 100644
---- a/pkgs/tools/misc/grub/default.nix
-+++ b/pkgs/tools/misc/grub/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, runCommand, fetchFromSavannah, flex, bison, python3, autoconf, automake, libtool, bash
-+{ lib, stdenv, runCommand, fetchFromSavannah, fetchpatch, flex, bison, python3, autoconf, automake, libtool, bash
- , rsync, gettext, ncurses, libusb-compat-0_1, freetype, qemu, lvm2, unifont, pkg-config
- , buildPackages
- , nixosTests
-@@ -83,6 +83,14 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./fix-bash-completion.patch
-     ./add-hidden-menu-entries.patch
-+
-+    # Revert upstream commit that breaks reading XFS filesystems
-+    # FIXME: remove when fixed upstream
-+    (fetchpatch {
-+      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=ef7850c757fb3dd2462a512cfa0ff19c89fcc0b1";
-+      revert = true;
-+      hash = "sha256-p8Kcv9d7ri4eJU6Fgqyzdj0hV5MHSe50AF02FPDJx2Y=";
-+    })
-   ];
- 
-   postPatch = if kbdcompSupport then ''
+Fixes the build failure on staging-next. See https://github.com/NixOS/nixpkgs/pull/241951#issuecomment-1627280049.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242283
+base-commit: 3ab86b3cfac7bcecf031f1e9b8ef312a7540a2c1
