@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hsqldb: 2.7.1 -> 2.7.2
-Date: Sat, 08 Jul 2023 19:19:15 +0000
-Message-ID: <242329.patch.5a31759c5424@nixpkgs.nixlore.dev>
-In-Reply-To: <242329@nixpkgs.nixlore.dev>
-References: <242329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: Fix build instructions
+Date: Sat, 08 Jul 2023 19:21:27 +0000
+Message-ID: <242326.rc1257340072@nixpkgs.nixlore.dev>
+In-Reply-To: <242326.patch.e3b1dff2124c@nixpkgs.nixlore.dev>
+References: <242326@nixpkgs.nixlore.dev> <242326.patch.e3b1dff2124c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242329/commits/5a31759c54243040d19e8dff4dac2005c11ad624
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242326#discussion_r1257340072
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/java/hsqldb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+> @@ -2,26 +2,13 @@
+> [...]
+> -You can quickly check your edits with `make`:
+> +You can check your edits with `nix-build`:
+>  
+>  ```ShellSession
+> -$ cd /path/to/nixpkgs/doc
+> -$ nix-shell
+> -[nix-shell]$ make
+> +[nixpkgs]$ nix-build ./doc
 
-diff --git a/pkgs/development/libraries/java/hsqldb/default.nix b/pkgs/development/libraries/java/hsqldb/default.nix
-index deb895da7d9c..a2484ce83077 100644
---- a/pkgs/development/libraries/java/hsqldb/default.nix
-+++ b/pkgs/development/libraries/java/hsqldb/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hsqldb";
--  version = "2.7.1";
-+  version = "2.7.2";
-   underscoreMajMin = lib.replaceStrings ["."] ["_"] (lib.versions.majorMinor version);
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/hsqldb/hsqldb/hsqldb_${underscoreMajMin}/hsqldb-${version}.zip";
--    sha256 = "sha256-d0FruJXNnwme1gPHWcIXpD2LO0fL8CzZOn8H14Quo50=";
-+    sha256 = "sha256-/7NZy+ZroxeTF7av22LNJ0dlMzvTAWfOMypLLYWXWBI=";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper ];
+The square bracket prompt is nix-shell thing.
