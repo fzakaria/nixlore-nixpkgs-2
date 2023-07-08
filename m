@@ -1,27 +1,22 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.fix: Improve doc
+Subject: our gcc-unwrapped expression is illegible
 Date: Sat, 08 Jul 2023 20:17:53 +0000
-Message-ID: <242318.rc1257348791@nixpkgs.nixlore.dev>
-In-Reply-To: <242318.patch.b82c1c7b5c47@nixpkgs.nixlore.dev>
-References: <242318@nixpkgs.nixlore.dev> <242318.patch.b82c1c7b5c47@nixpkgs.nixlore.dev>
+Message-ID: <242336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242318#discussion_r1257348791
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242336
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-> @@ -1,26 +1,66 @@
-> [...]
-> +      foobar = self.foo + self.bar;
-> +    }; in self
-> +    { bar = "bar"; foo = "foo"; foobar = "foobar"; }
->      ```
->  
-> -    Nix evaluates this recursion until all references to `self` have been
-> -    resolved. At that point, the final result is returned and `f x = x` holds:
-> +    `let` bindings are nice, but as it is with `let` bindings in general, we may get more reuse out of the code by defining a function.
+@trofi [recently blogged](https://trofi.github.io/posts/289-building-vanilla-gcc-on-nixos.html) (yay rss) about the fact that our gcc expression is... *extremely complex*.  That article gave me more perspective on [this comment](https://github.com/NixOS/nixpkgs/pull/238154#issuecomment-1616444736).
 
-This is a very handwavy motivation. It does not explain at all why we would go down that path.
+I'd like to start a discussion about trying to get our gcc expression into a state where people can actually understand wtf it is doing.  Since we sadly do not have a mailing list anymore, I guess a github issue is the right venue for
+long-form discussion.
+
+I'd like to try to keep this focused on simplifying the *unwrapped* gcc (`pkgs/development/compilers/gcc`).
+Our `cc-wrapper` is extremely complex as well, but there are things it needs to do (like [`NIX_CFLAGS_COMPILE`](https://github.com/NixOS/nixpkgs/issues/79303#issuecomment-720647170)) that look ugly but exist for reasons that took the Nix project a long time to learn.  It could use simplification too, but I think the issues there are different and more challenging.  However moving things out of `pkgs/development/compilers/gcc` and into the `cc-wrapper` might be part of simplifying `gcc-unwrapped`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242336
