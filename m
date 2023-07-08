@@ -1,100 +1,121 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.nbexec: init at 0.2.0
-Date: Sat, 08 Jul 2023 10:09:57 +0000
-Message-ID: <242247.patch.4006f3da32fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.pdfplumber: init at 0.9.0
+Date: Sat, 08 Jul 2023 10:09:58 +0000
+Message-ID: <242247.patch.a4479a5dafe2@nixpkgs.nixlore.dev>
 In-Reply-To: <242247@nixpkgs.nixlore.dev>
 References: <242247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242247/commits/4006f3da32fed0dbcfb9f4a0513a272b68d07d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242247/commits/a4479a5dafe20b9f97b0e6a3012db2d651568a8b
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nbexec/default.nix         | 61 +++++++++++++++++++
+ .../python-modules/pdfplumber/default.nix     | 82 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/nbexec/default.nix
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pdfplumber/default.nix
 
-diff --git a/pkgs/development/python-modules/nbexec/default.nix b/pkgs/development/python-modules/nbexec/default.nix
+diff --git a/pkgs/development/python-modules/pdfplumber/default.nix b/pkgs/development/python-modules/pdfplumber/default.nix
 new file mode 100644
-index 000000000000..5eec122cdc59
+index 000000000000..a4dbe9dfb184
 --- /dev/null
-+++ b/pkgs/development/python-modules/nbexec/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/pdfplumber/default.nix
+@@ -0,0 +1,82 @@
 +{ lib
++, stdenv
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
 +# build inputs
-+, jupyter-client
-+, nbformat
-+, nbconvert
++, pdfminer-six
++, pillow
++, wand
 +# check inputs
-+, unittestCheckHook
-+, ipykernel
++, pytestCheckHook
++, pytest-cov
++, pytest-parallel
++, flake8
++, black
++, isort
++, pandas
++, mypy
++, pandas-stubs
++, types-pillow
++, jupyterlab
++, nbexec
 +}:
 +let
-+  pname = "nbexec";
-+  version = "0.2.0";
++  pname = "pdfplumber";
++  version = "0.9.0";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "jsvine";
-+    repo = "nbexec";
++    repo = "pdfplumber";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-Vv6EHX6WlnSmzQAYlO1mHnz5t078z3RQfVfte1+X2pw=";
++    hash = "sha256-cGTn1JTSp1YvksemjlvvToZcVauZ7GKINiNmG5f4zKg=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    jupyter-client
-+    nbformat
-+    nbconvert
-+  ];
-+
-+  # TODO there is a warning about debugpy_stream missing
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+    ipykernel
++    pdfminer-six
++    pillow
++    wand
 +  ];
 +
 +  preCheck = ''
 +    export HOME=$(mktemp -d)
 +  '';
 +
-+  unittestFlagsArray = [
-+    "-s" "test" "-v"
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov
++    pytest-parallel
++    flake8
++    black
++    isort
++    pandas
++    mypy
++    pandas-stubs
++    types-pillow
++    jupyterlab
++    nbexec
 +  ];
 +
 +  pythonImportsCheck = [
-+    "nbexec"
++    "pdfplumber"
++  ];
++
++  disabledTests = [
++    # flaky
++    "test__repr_png_"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A dead-simple tool for executing Jupyter notebooks from the command line.";
-+    homepage = "https://github.com/jsvine/nbexec";
-+    changelog = "https://github.com/jsvine/nbexec/releases/tag/v${version}";
++    description = "Plumb a PDF for detailed information about each char, rectangle, line, et cetera — and easily extract text and tables.";
++    homepage = "https://github.com/jsvine/pdfplumber";
++    changelog = "https://github.com/jsvine/pdfplumber/releases/tag/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ happysalada ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c4d6fed9fa3d..9ae513f6a43c 100644
+index 9ae513f6a43c..8d16baf35354 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6762,6 +6762,8 @@ self: super: with self; {
+@@ -7578,6 +7578,8 @@ self: super: with self; {
  
-   nbdime = callPackage ../development/python-modules/nbdime { };
+   pdfminer-six = callPackage ../development/python-modules/pdfminer-six { };
  
-+  nbexec = callPackage ../development/python-modules/nbexec { };
++  pdfplumber = callPackage ../development/python-modules/pdfplumber { };
 +
-   nbformat = callPackage ../development/python-modules/nbformat { };
+   pdfrw = callPackage ../development/python-modules/pdfrw { };
  
-   nbmerge = callPackage ../development/python-modules/nbmerge { };
+   pdftotext = callPackage ../development/python-modules/pdftotext { };
