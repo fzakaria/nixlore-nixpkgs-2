@@ -1,15 +1,91 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sddm: enable Wayland support
-Date: Sat, 08 Jul 2023 14:55:04 +0000
-Message-ID: <242009.c1627369283@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 15:12:54 +0000
+Message-ID: <242009.c1627374727@nixpkgs.nixlore.dev>
 In-Reply-To: <242009@nixpkgs.nixlore.dev>
 References: <242009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242009#issuecomment-1627369283
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242009#issuecomment-1627374727
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...now that I think about it, `sddm.extraPackages` doesn't sound particularly insane?
+I checked the patch theory
+```
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index 56ae3193895b..2fa2975548db 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -33,6 +33,10 @@ let
+ 
+       # Implementation is done via pkgs/applications/display-managers/sddm/sddm-default-session.patch
+       DefaultSession = optionalString (dmcfg.defaultSession != null) "${dmcfg.defaultSession}.desktop";
++    } // lib.optionalAttrs cfg.enableKwinWayland {
++      GreeterEnvironment = "QT_PLUGIN_PATH=${pkgs.plasma5Packages.layer-shell-qt}/${pkgs.plasma5Packages.qtbase.qtPluginPrefix},QT_WAYLAND_SHELL_INTEGRATION=layer-shell";
++      DisplayServer = "wayland";
++      InputMethod = "";
+     };
+ 
+     Theme = {
+@@ -62,6 +66,8 @@ let
+     Wayland = {
+       EnableHiDPI = cfg.enableHidpi;
+       SessionDir = "${dmcfg.sessionData.desktops}/share/wayland-sessions";
++    } // lib.optionalAttrs cfg.enableKwinWayland {
++      CompositorCommand = "${pkgs.kwin}/bin/kwin_wayland --no-global-shortcuts --no-lockscreen --locale1";
+     };
+   } // lib.optionalAttrs dmcfg.autoLogin.enable {
+     Autologin = {
+@@ -69,13 +75,6 @@ let
+       Session = autoLoginSessionName;
+       Relogin = cfg.autoLogin.relogin;
+     };
+-  } // lib.optionalAttrs cfg.enableKwinWayland {
+-    General = {
+-      GreeterEnvironment = "QT_PLUGIN_PATH=${pkgs.plasma5Packages.layer-shell-qt}/${pkgs.plasma5Packages.qtbase.qtPluginPrefix},QT_WAYLAND_SHELL_INTEGRATION=layer-shell";
+-      DisplayServer = "wayland";
+-      InputMethod = "";
+-    };
+-    Wayland.CompositorCommand = "${pkgs.kwin}/bin/kwin_wayland --no-global-shortcuts --no-lockscreen --locale1";
+   };
+ 
+   cfgFile =
+diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+index 04826274bb69..669fd9f692fd 100644
+--- a/pkgs/applications/display-managers/sddm/default.nix
++++ b/pkgs/applications/display-managers/sddm/default.nix
+@@ -16,6 +16,7 @@ mkDerivation rec {
+   patches = [
+     ./sddm-ignore-config-mtime.patch
+     ./sddm-default-session.patch
++    ./sddm-greeter-environment.patch
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/applications/display-managers/sddm/sddm-greeter-environment.patch b/pkgs/applications/display-managers/sddm/sddm-greeter-environment.patch
+new file mode 100644
+index 000000000000..bf13e0cf5b17
+--- /dev/null
++++ b/pkgs/applications/display-managers/sddm/sddm-greeter-environment.patch
+@@ -0,0 +1,16 @@
++diff --git a/src/helper/backend/PamBackend.cpp b/src/helper/backend/PamBackend.cpp
++index 8ffa24a..5895011 100644
++--- a/src/helper/backend/PamBackend.cpp
+++++ b/src/helper/backend/PamBackend.cpp
++@@ -273,8 +273,9 @@ namespace SDDM {
++             m_app->error(m_pam->errorString(), Auth::ERROR_INTERNAL);
++             return false;
++         }
++-        sessionEnv.insert(m_pam->getEnv());
++-        m_app->session()->setProcessEnvironment(sessionEnv);
+++        QProcessEnvironment newSessionEnv = m_pam->getEnv();
+++        newSessionEnv.insert(sessionEnv);
+++        m_app->session()->setProcessEnvironment(newSessionEnv);
++         return Backend::openSession();
++     }
++ 
+
+```
+Result: the greeter launches but it has no icons. My guess is it's because [this](https://github.com/sddm/sddm/blob/07631f2ef00a52d883d0fd47ff7d1e1a6bc6358f/src/daemon/Greeter.cpp#L183-L191) code started to actually work and the greeter gets XDG_DATA_DIRS from sddm process rather than from PAM.
