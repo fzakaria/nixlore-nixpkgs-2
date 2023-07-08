@@ -1,27 +1,15 @@
-From: "nrabulinski" <nrabulinski@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support: Add fetchpijul function.
-Date: Sat, 08 Jul 2023 07:05:05 +0000
-Message-ID: <240808.rc1257108617@nixpkgs.nixlore.dev>
-In-Reply-To: <240808.rc1248335243@nixpkgs.nixlore.dev>
-References: <240808@nixpkgs.nixlore.dev> <240808.rc1248335243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifsicle: 1.93 -> 1.94
+Date: Sat, 08 Jul 2023 07:26:36 +0000
+Message-ID: <240801.c1626895247@nixpkgs.nixlore.dev>
+In-Reply-To: <240801@nixpkgs.nixlore.dev>
+References: <240801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240808#discussion_r1257108617
-X-GitHub-Login: nrabulinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240801#issuecomment-1626895247
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchpijul/default.nix b/pkgs/build-support/fetchpijul/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +, name ? "fetchpijul"
-> +}:
-> +if change != null && state != null then
-> +  throw "Only one of change or state can be set"
-> +else
-> +  stdenvNoCC.mkDerivation {
-> +    inherit name;
-> +    builder = ./builder.sh;
-
-I see, so I suspected correctly. Is there any benefit for doing that? I wanted to stay as consistent with the fetchers we already have as I can, but maybe that's not the consensus.
+Marking as security related, this upgrade contains the fix for CVE-2023-36193 (https://github.com/kohler/gifsicle/issues/191)
