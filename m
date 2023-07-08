@@ -1,21 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Slabity" <Slabity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
-Date: Sat, 08 Jul 2023 10:05:24 +0000
-Message-ID: <160923.c1627038186@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 17:47:10 +0000
+Message-ID: <160923.c1627438735@nixpkgs.nixlore.dev>
 In-Reply-To: <160923@nixpkgs.nixlore.dev>
 References: <160923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1627038186
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1627438735
+X-GitHub-Login: Slabity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though neither the `dbus-sway-environment` or `configure-gtk` parts affected the behavior, so I no longer have them.
+Thanks @Atemu and @lilyinstarlight. Calling `dbus-update-activation-environment --systemd --all` does seem to fix everything with `xdgOpenUsePortal` enabled.
 
-You do need something like `dbus-sway-environment` (or at least have sway run `dbus-update-activation-environment --systemd --all`) but make sure it includes all environment variables from your sway config, not just `WAYLAND_DISPLAY` (some like `XDG_DATA_DIRS` and `PATH` are also needed for the portal xdg-open to work correctly)
+I'm not certain, but I *think* there might be an underlying issue in the home-manager sway module. From what I can tell, the NixOS module creates `/etc/sway/config.d/nixos.conf` that contains `exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP`, but since my configuration is part of home-manager this config never actually gets executed.
 
-Ideally we make the NixOS module automatically handle all that, but sway is kinda a diy sort of thing, so portals are not quite functional out-of-the-box in your NixOS config
+On the other hand, home-manager *does* automatically include the following at the end of the config:
 
-You can use the command `systemd-run --user -t gio mime x-scheme-handler/https` to test whether it'll work in a portal or not, since it should roughly emulate the environment the portal runs in
+```
+exec "/nix/store/29n5vxmqjfy4qips1x66hq6y2m9q0qlp-dbus-1.14.8/bin/dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE NIXOS_OZONE_WL; systemctl --user start sway-session.target"
+```
+
+So it sounds like both the NixOS and home-manager sway modules might not be adding all the necessary environment variables to this list? Presumably the `XDG_DATA_DIRS` and `PATH` ones?
+
+Out of curiosity, is there any issue with just using `--all` instead of listing each variable? Would it be worth updating the NixOS module to use that instead?
