@@ -1,13 +1,13 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unnaturalscrollwheels: init at 1.3.0
-Date: Sat, 08 Jul 2023 11:23:40 +0000
-Message-ID: <242073.rc1257235211@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 11:26:38 +0000
+Message-ID: <242073.rc1257236202@nixpkgs.nixlore.dev>
 In-Reply-To: <242073.rc1257234611@nixpkgs.nixlore.dev>
 References: <242073@nixpkgs.nixlore.dev> <242073.rc1257234611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242073#discussion_r1257235211
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242073#discussion_r1257236202
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/ther0n/UnnaturalScrollWheels";
 > +    license = licenses.gpl3Plus;
 
-I'm going off this line as the source https://github.com/ther0n/UnnaturalScrollWheels/blob/c0a1e2f52e12cb6b961aa888447acf4b827b6d12/LICENSE#L640
+That's just the default text of the licence, but as the author didn't add licence notices to their files, I think GPL3-only is a safer assumption
