@@ -1,22 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: fix build on x86_64-darwin
-Date: Sat, 08 Jul 2023 05:24:02 +0000
-Message-ID: <242108.rc1257031976@nixpkgs.nixlore.dev>
-In-Reply-To: <242108.patch.b39481bc09a6@nixpkgs.nixlore.dev>
-References: <242108@nixpkgs.nixlore.dev> <242108.patch.b39481bc09a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-ls: 0.30.1 -> 0.31.3
+Date: Sat, 08 Jul 2023 05:37:24 +0000
+Message-ID: <242162.merged.1688794644@nixpkgs.nixlore.dev>
+In-Reply-To: <242162@nixpkgs.nixlore.dev>
+References: <242162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242108#discussion_r1257031976
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242162
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-> @@ -244,6 +244,9 @@ let
->      ++ lib.optionals (langD) [
->        "--with-target-system-zlib=yes"
->      ]
-> +    ++ lib.optionals (targetPlatform.system == "x86_64-darwin") [
-
-That condition should probably be phrased as `targetPlatform.isDarwin && targetPlatform.isx86_64`. Why is it `x86_64`-specific? Shouldn't aarch64 have the same problem?
+Merged into master as 9ae20ca43d0ab63091d3a64a3096267f0fbfaf2b.
