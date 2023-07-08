@@ -1,27 +1,27 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/networkd: add networkd-global useDHCP option
-Date: Sat, 08 Jul 2023 17:08:28 +0000
-Message-ID: <242158.rc1257312821@nixpkgs.nixlore.dev>
-In-Reply-To: <242158.rc1257311355@nixpkgs.nixlore.dev>
-References: <242158@nixpkgs.nixlore.dev> <242158.rc1257311355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] python3Packages.nix-prefetch-github: 6.0.1 -> 7.0.0
+Date: Sat, 08 Jul 2023 17:09:35 +0000
+Message-ID: <242092.rc1257312916@nixpkgs.nixlore.dev>
+In-Reply-To: <242092.patch.b79c1471b858@nixpkgs.nixlore.dev>
+References: <242092@nixpkgs.nixlore.dev> <242092.patch.b79c1471b858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242158#discussion_r1257312821
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242092#discussion_r1257312916
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-networkd-dhcpserver.nix b/nixos/tests/systemd-networkd-dhcpserver.nix
-> @@ -98,12 +103,40 @@ import ./make-test-python.nix ({pkgs, ...}: {
+> diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
+> @@ -1,7 +1,7 @@
 > [...]
-> +      };
-> +      # This is what we're testing here with client2, and as
-> +      # per this option's description this test doesn't make sense
-> +      # as this option is only meant to be used in the initrd, as
-> +      # `boot.initrd.systemd.network.useDHCP`.
-> +      #
-> +      # Unfortunately, testing the initrd here would be quite messy,
-> +      # so testing in stage2 will do:
+> -  "serverSha256": "sha256-jYbrbIRyXo2G113ReG32oZ56ed2FEB/ZBcqYAxoxzGQ=",
+> -  "serverCargoSha256": "sha256-7DNMNPSjzYY45DlR6Eo2q6QdwrMrRb51cFOnXfOuub0=",
+> -  "uiSha256": "sha256-tc7fGA4okIv+3kq5t6I+EN+owdekCgAdk0EtkDgodIU=",
+> -  "uiYarnDepsSha256": "sha256-/T1PQ0XsGY82/RlLq94hJgv8Yx1bIf2gcklhgtPu1RM="
+> +  "serverHash": "sha256-jYbrbIRyXo2G113ReG32oZ56ed2FEB/ZBcqYAxoxzGQ=",
+> +  "serverCargoHash": "sha256-7DNMNPSjzYY45DlR6Eo2q6QdwrMrRb51cFOnXfOuub0=",
+> +  "uiHash": "sha256-tc7fGA4okIv+3kq5t6I+EN+owdekCgAdk0EtkDgodIU=",
+> +  "uiYarnDepshash": "sha256-/T1PQ0XsGY82/RlLq94hJgv8Yx1bIf2gcklhgtPu1RM="
 
-Oh, it seems we already have ~this in nixos/tests/systemd-initrd-networkd.nix. Going to move there.
+Just a small typo here: `uiYarnDepshash` => `uiYarnDepsHash`.
