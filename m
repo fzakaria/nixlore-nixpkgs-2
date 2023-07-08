@@ -1,38 +1,79 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.semaphore-bot: init at 0.16.0
-Date: Sat, 08 Jul 2023 20:08:28 +0000
-Message-ID: <242335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.semaphore-bot: init at 0.16.0
+Date: Sat, 08 Jul 2023 20:08:29 +0000
+Message-ID: <242335.patch.d70459bd36d7@nixpkgs.nixlore.dev>
+In-Reply-To: <242335@nixpkgs.nixlore.dev>
+References: <242335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242335/commits/d70459bd36d7c64c73b3898d55e7831bc4253278
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242335
-base-commit: fbb315c0c73f1fe0ad3bdc10fcfe11b796e2945d
+ .../python-modules/semaphore-bot/default.nix  | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/semaphore-bot/default.nix
+
+diff --git a/pkgs/development/python-modules/semaphore-bot/default.nix b/pkgs/development/python-modules/semaphore-bot/default.nix
+new file mode 100644
+index 000000000000..7725b48adac4
+--- /dev/null
++++ b/pkgs/development/python-modules/semaphore-bot/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, python-dateutil
++, attrs
++, anyio
++}:
++
++buildPythonPackage rec {
++  pname = "semaphore-bot";
++  version = "0.16.0";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit version pname;
++    hash = "sha256-EOUvzW4a8CgyQSxb2fXnIWfOYs5Xe0v794vDIruSHmI=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py --replace "anyio>=3.5.0,<=3.6.2" "anyio"
++  '';
++
++  propagatedBuildInputs = [
++    anyio
++    attrs
++    python-dateutil
++  ];
++
++  # Upstream has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "semaphore" ];
++
++  meta = with lib; {
++    description = "Simple rule-based bot library for Signal Private Messenger";
++    homepage = "https://github.com/lwesterhof/semaphore";
++    license = with licenses; [ agpl3Plus ];
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b2fe97d01705..67b32499c3f1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11231,6 +11231,8 @@ self: super: with self; {
+ 
+   semantic-version = callPackage ../development/python-modules/semantic-version { };
+ 
++  semaphore-bot = callPackage ../development/python-modules/semaphore-bot { };
++
+   semver = callPackage ../development/python-modules/semver { };
+ 
+   send2trash = callPackage ../development/python-modules/send2trash { };
