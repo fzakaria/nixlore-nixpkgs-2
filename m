@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.dagger-io: init at 0.6.1
-Date: Fri, 07 Jul 2023 20:55:52 +0000
-Message-ID: <236916.rc1256463434@nixpkgs.nixlore.dev>
-In-Reply-To: <236916.patch.6096314f9cab@nixpkgs.nixlore.dev>
-References: <236916@nixpkgs.nixlore.dev> <236916.patch.6096314f9cab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/system: Support pre-activated images
+Date: Sat, 08 Jul 2023 13:51:49 +0000
+Message-ID: <237040.r1520709952@nixpkgs.nixlore.dev>
+In-Reply-To: <237040@nixpkgs.nixlore.dev>
+References: <237040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236916#discussion_r1256463434
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237040#pullrequestreview-1520709952
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dagger-io/default.nix b/pkgs/development/python-modules/dagger-io/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    beartype
-> +    cattrs
-> +    colorama
-> +    gql
-> +    graphql-core
-> +    httpx
-> +    platformdirs
-> +    poetry-core
+Approved.
 
-You are sure poetry-core is not only used to build the package? Then it should go to nativeBuildInputs
+Awesome, this looks good to me. (first read)
+I will take it for a walk later on actual systems.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
