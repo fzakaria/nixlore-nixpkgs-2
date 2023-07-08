@@ -1,21 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.hercules-ci-agent: nixPackage 2.14 -> 2.16, haskellPackages.{cachix,hercules-ci-agent}: fix build
-Date: Fri, 07 Jul 2023 23:43:04 +0000
-Message-ID: <240532.c1626365907@nixpkgs.nixlore.dev>
-In-Reply-To: <240532@nixpkgs.nixlore.dev>
-References: <240532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: default GHC 9.2 -> 9.4, Stackage 21 and hackage update
+Date: Sat, 08 Jul 2023 05:36:06 +0000
+Message-ID: <240387.c1626869425@nixpkgs.nixlore.dev>
+In-Reply-To: <240387@nixpkgs.nixlore.dev>
+References: <240387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240532#issuecomment-1626365907
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387#issuecomment-1626869425
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `haskellPackages.hercules-ci-agent` doesn't appear to build because it depends on `cachix`, which is currently broken. Would you be able to fix `cachix`?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I don't have prior experience with that, but I can give it a try!
-
-update: looks like it's an error with the Haskell code? If so then I can't really do much about it as I don't know Haskell.
-
-cc. @domenkozar
+https://discourse.nixos.org/t/bump-haskellpackages-to-ghc-9-4-lts-21-in-nixpkgs/30146/1
