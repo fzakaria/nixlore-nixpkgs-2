@@ -1,88 +1,32 @@
-From: "Rampoina" <Rampoina@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: boswars
-Date: Sat, 08 Jul 2023 22:16:39 +0000
-Message-ID: <241255.c1627530251@nixpkgs.nixlore.dev>
-In-Reply-To: <241255@nixpkgs.nixlore.dev>
-References: <241255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
+Date: Sat, 08 Jul 2023 23:56:43 +0000
+Message-ID: <241537.rc1257388061@nixpkgs.nixlore.dev>
+In-Reply-To: <241537.patch.6e14c963974f@nixpkgs.nixlore.dev>
+References: <241537@nixpkgs.nixlore.dev> <241537.patch.6e14c963974f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241255#issuecomment-1627530251
-X-GitHub-Login: Rampoina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1257388061
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial working package:
+> diff --git a/pkgs/development/python-modules/anyqt/default.nix b/pkgs/development/python-modules/anyqt/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "ales-erjavec";
+> +    repo = "anyqt";
+> +    rev = version;
+> +    hash = "sha256-dL2EUAMzWKq/oN3rXiEC6emDJddmg4KclT5ONKA0jfk=";
+> +  };
+> +
+> +  checkInputs = [ pyqt5 pytestCheckHook ];
 
-```nix
-{ lib
-, stdenv
-, makeWrapper
-, fetchpatch
-, fetchFromGitea
-, python3
-, zlib
-, libGLU
-, SDL
-, pkg-config
-, lua5_1
-, libpng
-}:
-
-stdenv.mkDerivation rec {
-  pname = "boswars";
-  version = "2.8";
-
-  src = fetchFromGitea {
-    domain = "codeberg.org";
-    owner = pname;
-    repo = pname;
-    rev = "${pname}-${version}";
-    hash = "sha256-UXPHDwuAoBK862slmQdWWXuu8odlpfGwe40HvUzm42c=";
-  };
-
-  patches = [
-    # This patch is needed in order to build, it should be unneeded after a new release
-    #
-    # Since Python 2.5, stat times use floats and we require at least
-    # Python 2.7. os.stat_float_times() is deprecated since Python
-    # 3.1 and has been completely removed in Python 3.7.
-    (fetchpatch {
-    url = "https://codeberg.org/boswars/boswars/commit/5cb645f8c55b536f0027314aac9216a200315708.patch";
-    hash = "sha256-FdKwH3njaZh89T7lGALx+r2yfygC1lnC1SDPJBPNAKk=";
-    })
-  ];
-
-  nativeBuildInputs =
-    [ makeWrapper python3 pkg-config zlib libGLU SDL lua5_1 libpng ];
-
-  buildPhase = ''
-    python make.py release
-  '';
-
-  installPhase = ''
-    mkdir -p $out/bin
-    mkdir -p $out/share
-
-    # data
-    install -d "$out"/share/${pname}/languages
-    python make.py install_data datadir=$out/share/${pname}
-
-    # binary
-    install -Dm755 fbuild/release/${pname} $out/bin/${pname}
-    wrapProgram $out/bin/${pname} --add-flags "-d $out/share/${pname}"
-  '';
-
-  meta = {
-    description =
-      "A futuristic real-time strategy game featuring a dynamic rate-based economy.";
-    longDescription = ''
-      Bos Wars is a futuristic real-time strategy game featuring a dynamic rate-based economy. Resources are continuously produced while also being consumed by creating buildings and training new units. Bos Wars aims to create a completely original and fun open source RTS game.
-    '';
-    homepage = "www.boswars.com";
-    license = lib.licenses.gpl2;
-    maintainers = with lib.maintainers; [ rampoina ];
-    platforms = lib.platforms.linux;
-  };
-}
+```suggestion
+  nativeCheckInputs = [ pyqt5 pytestCheckHook ];
 ```
+Please use `nativeCheckInputs` here.
+
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#handling-dependencies-handling-dependencies
