@@ -1,53 +1,71 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/ananicy-cpp: add rulesProvider
-Date: Sat, 08 Jul 2023 16:44:02 +0000
-Message-ID: <242309.patch.aae2268e0a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] ananicy-cpp-rules: init at unstable-2023-06-28
+Date: Sat, 08 Jul 2023 16:44:03 +0000
+Message-ID: <242309.patch.7b0df0c04225@nixpkgs.nixlore.dev>
 In-Reply-To: <242309@nixpkgs.nixlore.dev>
 References: <242309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242309/commits/aae2268e0a451c16570962945fffa8876df883d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242309/commits/7b0df0c04225a107e283a210cbee95f462d8ad7d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/ananicy.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/misc/ananicy-rules-cachyos/default.nix | 32 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/misc/ananicy-rules-cachyos/default.nix
 
-diff --git a/nixos/modules/services/misc/ananicy.nix b/nixos/modules/services/misc/ananicy.nix
-index fde3dfc6492f..a15e72e70163 100644
---- a/nixos/modules/services/misc/ananicy.nix
-+++ b/nixos/modules/services/misc/ananicy.nix
-@@ -25,6 +25,16 @@ in
-         '';
-       };
+diff --git a/pkgs/misc/ananicy-rules-cachyos/default.nix b/pkgs/misc/ananicy-rules-cachyos/default.nix
+new file mode 100644
+index 000000000000..575f582d2c9f
+--- /dev/null
++++ b/pkgs/misc/ananicy-rules-cachyos/default.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "ananicy";
++  version = "unstable-2023-06-28";
++
++  src = fetchFromGitHub {
++    owner = "CachyOS";
++    repo = "ananicy-rules";
++    rev = "b2b4342d769bc3c6abc4ce77bd53d6ca06d659e5";
++    sha256 = "sha256-TGX7GlfSeKu68mVM71/kdJH31gzMmhzCAqA390aEq8U=";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preBuild
++    mkdir -p $out
++    cp -r * $out
++    rm $out/README.md
++    runHook postBuild
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/CachyOS/ananicy-rules";
++    description = "ananicy-cpp-rules for CachyOS ";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ artturin ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8dc19e94c7fa..71e8e4edde54 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28456,6 +28456,8 @@ with pkgs;
  
-+      rulesProvider = mkOption {
-+        type = types.package;
-+        default = pkgs.ananicy;
-+        defaultText = literalExpression "pkgs.ananicy";
-+        example = literalExpression "pkgs.ananicy-cpp";
-+        description = lib.mdDoc ''
-+          Which package to copy default rules,types,cgroups from.
-+        '';
-+      };
+   ananicy-cpp = callPackage ../misc/ananicy-cpp { };
+ 
++  ananicy-rules-cachyos = callPackage ../misc/ananicy-rules-cachyos { };
 +
-       settings = mkOption {
-         type = with types; attrsOf (oneOf [ int bool str ]);
-         default = { };
-@@ -87,7 +97,12 @@ in
-       etc."ananicy.d".source = pkgs.runCommandLocal "ananicyfiles" { } ''
-         mkdir -p $out
-         # ananicy-cpp does not include rules or settings on purpose
--        cp -r ${pkgs.ananicy}/etc/ananicy.d/* $out
-+        if [[ -d "${cfg.rulesProvider}/etc/ananicy.d/00-default" ]]; then
-+          cp -r ${cfg.rulesProvider}/etc/ananicy.d/* $out
-+        else
-+          cp -r ${cfg.rulesProvider}/* $out
-+        fi
-+
-         # configured through .setings
-         rm -f $out/ananicy.conf
-         cp ${configFile} $out/ananicy.conf
+   andagii = callPackage ../data/fonts/andagii { };
+ 
+   andika = callPackage ../data/fonts/andika { };
