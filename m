@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.{ghc962,ghcHEAD}: minify files in doc output
-Date: Sat, 08 Jul 2023 16:16:34 +0000
-Message-ID: <242291.c1627392216@nixpkgs.nixlore.dev>
-In-Reply-To: <242291@nixpkgs.nixlore.dev>
-References: <242291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpg_query: 15-4.2.1 -> 15-4.2.2
+Date: Sat, 08 Jul 2023 16:17:44 +0000
+Message-ID: <242165.merged.1688833064@nixpkgs.nixlore.dev>
+In-Reply-To: <242165@nixpkgs.nixlore.dev>
+References: <242165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242291#issuecomment-1627392216
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242165
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe disable the docs and see if anyone complains? or make a separate package which builds the docs separately from the rest
+Merged into master as 4429be18066958dcd058bbfa1e8e947d1baa4fe3.
