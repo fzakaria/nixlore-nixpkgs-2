@@ -1,40 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/labeler.yml: Add lib label
-Date: Sat, 08 Jul 2023 13:05:00 +0000
-Message-ID: <242279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/labeler.yml: Add lib label
+Date: Sat, 08 Jul 2023 13:05:01 +0000
+Message-ID: <242279.patch.6ac252c041f6@nixpkgs.nixlore.dev>
+In-Reply-To: <242279@nixpkgs.nixlore.dev>
+References: <242279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242279/commits/6ac252c041f6cb38d7ad9f93a2714db09d20f04c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Was looking for lib documentation PRs, but they seem impossible to find without a label like this.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242279
-base-commit: 7926b022431613ac6976d389110a0796eb26552d
+ .github/labeler.yml | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index 6a60f23cfcd6..b62df03b3659 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -64,6 +64,9 @@
+   - pkgs/build-support/kernel/**/*
+   - pkgs/os-specific/linux/kernel/**/*
+ 
++"6.topic: lib":
++  - lib/**
++
+ "6.topic: lua":
+   - pkgs/development/interpreters/lua-5/**/*
+   - pkgs/development/interpreters/luajit/**/*
