@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Linux kernel updates 2023-07-05
-Date: Sat, 08 Jul 2023 03:35:38 +0000
-Message-ID: <241759.c1626686492@nixpkgs.nixlore.dev>
-In-Reply-To: <241759@nixpkgs.nixlore.dev>
-References: <241759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Sat, 08 Jul 2023 03:41:53 +0000
+Message-ID: <241741.c1626705466@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241759#issuecomment-1626686492
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1626705466
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushing seems to be related to the fork being on an org instead of my personal account; seems like the only workaround would be to give push permission to NixOS maintainers.
+Being more precise:
+
+My PR deals with Zig . You can keep only the bits that call your new function `buildZigPackage`.
