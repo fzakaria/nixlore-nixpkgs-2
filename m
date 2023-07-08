@@ -1,42 +1,61 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: allow state ranges in RequiredForOnline
-Date: Sat, 08 Jul 2023 04:39:55 +0000
-Message-ID: <242191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: allow state ranges in RequiredForOnline
+Date: Sat, 08 Jul 2023 04:39:56 +0000
+Message-ID: <242191.patch.bc644aee70ff@nixpkgs.nixlore.dev>
+In-Reply-To: <242191@nixpkgs.nixlore.dev>
+References: <242191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242191/commits/bc644aee70ff319d98ee1a75c8faf4767d6cdca6
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-RequiredForOnline takes a boolean or a minimum operational state and an optional maximum operational state. In the latter case, range values are separated with colon.
-
-See https://www.freedesktop.org/software/systemd/man/systemd.network.html#RequiredForOnline=
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+RequiredForOnline takes a boolean or a minimum operational state and an
+optional maximum operational state. In the latter case, range values are
+separated with colon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242191
-base-commit: a9fea43703c233740cd6200f1acd6af06e160bd0
+ nixos/modules/system/boot/networkd.nix | 29 ++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 463e2b8d90b0..cc70f971acaf 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -514,17 +514,24 @@ let
+         (assertValueOneOf "Unmanaged" boolValues)
+         (assertInt "Group")
+         (assertRange "Group" 0 2147483647)
+-        (assertValueOneOf "RequiredForOnline" (boolValues ++ [
+-          "missing"
+-          "off"
+-          "no-carrier"
+-          "dormant"
+-          "degraded-carrier"
+-          "carrier"
+-          "degraded"
+-          "enslaved"
+-          "routable"
+-        ]))
++        (assertValueOneOf "RequiredForOnline" (boolValues ++ (
++          let
++            # https://freedesktop.org/software/systemd/man/networkctl.html#missing
++            operationalStates = [
++              "missing"
++              "off"
++              "no-carrier"
++              "dormant"
++              "degraded-carrier"
++              "carrier"
++              "degraded"
++              "enslaved"
++              "routable"
++            ];
++            operationalStateRanges = concatLists (imap0 (i: min: map (max: "${min}:${max}") (drop i operationalStates)) operationalStates);
++          in
++          operationalStates ++ operationalStateRanges
++        )))
+         (assertValueOneOf "RequiredFamilyForOnline" [
+           "ipv4"
+           "ipv6"
