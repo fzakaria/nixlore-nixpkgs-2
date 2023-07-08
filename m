@@ -1,43 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pontos: 23.7.4 -> 23.7.5
-Date: Sat, 08 Jul 2023 09:01:24 +0000
-Message-ID: <242226.patch.687cbbacc9a7@nixpkgs.nixlore.dev>
-In-Reply-To: <242226@nixpkgs.nixlore.dev>
-References: <242226@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] linux/hardened/patches/4.14: 4.14.319-hardened1 -> 4.14.320-hardened1
+Date: Sat, 08 Jul 2023 09:01:25 +0000
+Message-ID: <242225.patch.57cd91bda3c5@nixpkgs.nixlore.dev>
+In-Reply-To: <242225@nixpkgs.nixlore.dev>
+References: <242225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242226/commits/687cbbacc9a7bcf700384d55ac77036e9b47ee34
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242225/commits/57cd91bda3c5a17a3095a5e374b3e6c318c74337
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/greenbone/pontos/compare/refs/tags/v23.7.4...v23.7.5
-
-Changelog: https://github.com/greenbone/pontos/releases/tag/v23.7.5
+(cherry picked from commit bce930c33860157d3e1dd5b1764e249f4a9e7cb3)
 ---
- pkgs/development/python-modules/pontos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index 65318d92864f..8ef4b30c7fe7 100644
---- a/pkgs/development/python-modules/pontos/default.nix
-+++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pontos";
--  version = "23.7.4";
-+  version = "23.7.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gYb3sTu0/HNakV2dCjo+YUT5JJu7IX4GhT3187HqTB0=";
-+    hash = "sha256-DYlJ/xI/V+T/Am4SASVg/L7/uTAeUVM63aqxyMG6o+4=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index cc093f220046..4abcb38ad296 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -2,12 +2,12 @@
+     "4.14": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-4.14.319-hardened1.patch",
+-            "sha256": "1dz59az2k1lg5csx70p4nb634cv57b7ij554hkvln7bp6m9cm1ga",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.319-hardened1/linux-hardened-4.14.319-hardened1.patch"
++            "name": "linux-hardened-4.14.320-hardened1.patch",
++            "sha256": "1j457mfkxqzv996brwzxaib43s8fdpd5ngrnj61vs3vf8xcwk186",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.320-hardened1/linux-hardened-4.14.320-hardened1.patch"
+         },
+-        "sha256": "1y8zp9jkyid4g857nfm7xhsya3d9vx2dni8l7ishn2gl087pb95c",
+-        "version": "4.14.319"
++        "sha256": "09bn18jvazkc55bqdjbxy8fbca7vjhi9xl2h02w0sq3f1jf6g0pd",
++        "version": "4.14.320"
+     },
+     "4.19": {
+         "patch": {
