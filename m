@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] vimPlugins.chadtree: add python dependencies
-Date: Sat, 08 Jul 2023 18:56:44 +0000
-Message-ID: <241834.rc1257336563@nixpkgs.nixlore.dev>
-In-Reply-To: <241834.patch.cdd03a70d836@nixpkgs.nixlore.dev>
-References: <241834@nixpkgs.nixlore.dev> <241834.patch.cdd03a70d836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Sat, 08 Jul 2023 19:01:50 +0000
+Message-ID: <241741.c1627467997@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241834#discussion_r1257336563
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1627467997
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/std2/default.nix b/pkgs/development/python-modules/std2/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    owner = "ms-jpq";
-> +    repo = "std2";
-> +    rev = "1080b7b657f75352481808a906939d16b6d956a1";
-> +    fetchSubmodules = false;
-> +    hash = "sha256-shAuCZvyFGrW26uTnNeyvlAIABb1d9oeKpk9hQbtuEQ=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ setuptools ];
-
-is this required?
+Not too happy about another `buildXYZ` when it causes more pain in the long run (see `rustPlatform`) with respect to many subsystems of Nixpkgs (cross-compilation, etc.), I would rather see this implementation at least use more properly hooks so it's possible to do `buildZigPackage` with `mkDerivation` just by using hooks.
