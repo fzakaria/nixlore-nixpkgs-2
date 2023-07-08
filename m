@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodiAddons.steam-launcher: No such file or directory 'which'
-Date: Sat, 08 Jul 2023 07:04:46 +0000
-Message-ID: <241746.c1626891388@nixpkgs.nixlore.dev>
-In-Reply-To: <241746@nixpkgs.nixlore.dev>
-References: <241746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 7.0.5 -> 7.0.6
+Date: Sat, 08 Jul 2023 07:28:18 +0000
+Message-ID: <241824.c1626895532@nixpkgs.nixlore.dev>
+In-Reply-To: <241824@nixpkgs.nixlore.dev>
+References: <241824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241746#issuecomment-1626891388
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241824#issuecomment-1626895532
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you want to report a bug against the `steam-library` or the `steam-launcher` plugin? You have installed `steam-launcher` but the issue mentions `steam-library`.
+@ofborg build kicad
