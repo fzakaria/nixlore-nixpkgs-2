@@ -1,42 +1,38 @@
-From: "j0lol" <j0lol@users.noreply.github.com>
+From: "jo!" <me@j0.lol>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shipwright: 7.0.2 -> 7.1.0
-Date: Sat, 08 Jul 2023 11:57:12 +0000
-Message-ID: <242259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wip sulu alfa
+Date: Sat, 08 Jul 2023 11:57:13 +0000
+Message-ID: <242259.patch.e0bb083cf053@nixpkgs.nixlore.dev>
+In-Reply-To: <242259@nixpkgs.nixlore.dev>
+References: <242259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242259/commits/e0bb083cf053c34cf3ef323cb189f4eedc25d466
 X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- bump to 7.1.0
-    - https://www.shipofharkinian.com/changelog#sulu-alfa-7-1-0
-- add pal n64 1.1 rom
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242259
-base-commit: 67eec418ab1bb44ce222944caaf62aeda5efa145
+ pkgs/games/shipwright/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/games/shipwright/default.nix b/pkgs/games/shipwright/default.nix
+index 182e2cf654ae..7f5702ad82bc 100644
+--- a/pkgs/games/shipwright/default.nix
++++ b/pkgs/games/shipwright/default.nix
+@@ -38,6 +38,7 @@
+         The supported variants are:
+          - debug: Ocarina of Time Debug PAL GC (not Master Quest)
+          - pal-gc: Ocarina of Time PAL GameCube (may lead to crashes and instability)
++         - pal-n64-11: Ocarina of Time PAL GameCube
+ 
+         This is optional if you have imported an Ocarina of Time Master Quest ROM.
+         If so, please set oot.enable to false and ootMq.enable to true.
+@@ -48,6 +49,7 @@
+       sha1 = {
+         debug = "cee6bc3c2a634b41728f2af8da54d9bf8cc14099";
+         pal-gc = "0227d7c0074f2d0ac935631990da8ec5914597b4";
++        pal-n64-11 = "cfbb98d392e4a9d39da8285d10cbef3974c2f012";
+       }.${variant} or (throw "Unsupported romVariant ${variant}. Valid options are 'debug' and 'pal-gc'.");
+     };
+   }
