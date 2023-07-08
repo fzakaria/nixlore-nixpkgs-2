@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] vimPlugins.chadtree: add python dependencies
-Date: Sat, 08 Jul 2023 18:56:28 +0000
-Message-ID: <241834.rc1257336532@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 18:56:44 +0000
+Message-ID: <241834.rc1257336563@nixpkgs.nixlore.dev>
 In-Reply-To: <241834.patch.cdd03a70d836@nixpkgs.nixlore.dev>
 References: <241834@nixpkgs.nixlore.dev> <241834.patch.cdd03a70d836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241834#discussion_r1257336532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241834#discussion_r1257336563
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/std2/default.nix b/pkgs/development/python-modules/std2/default.nix
 > @@ -0,0 +1,31 @@
 > [...]
+> +    owner = "ms-jpq";
+> +    repo = "std2";
+> +    rev = "1080b7b657f75352481808a906939d16b6d956a1";
 > +    fetchSubmodules = false;
 > +    hash = "sha256-shAuCZvyFGrW26uTnNeyvlAIABb1d9oeKpk9hQbtuEQ=";
 > +  };
 > +
 > +  propagatedBuildInputs = [ setuptools ];
-> +
-> +  doCheck = true;
-> +
 
-```suggestion
-```
+is this required?
