@@ -1,40 +1,78 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.lazy_imports: ini at 0.3.1
-Date: Sat, 08 Jul 2023 07:34:44 +0000
-Message-ID: <242210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.lazy_imports: ini at 0.3.1
+Date: Sat, 08 Jul 2023 07:34:45 +0000
+Message-ID: <242210.patch.b8f1ce1fc771@nixpkgs.nixlore.dev>
+In-Reply-To: <242210@nixpkgs.nixlore.dev>
+References: <242210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242210/commits/b8f1ce1fc7714b13be27f3d6f7c69554691a3769
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-needed for haystack
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242210
-base-commit: ec27e62ce8b4524839ec9a1ebc80588abc8fefc7
+ .../python-modules/lazy_imports/default.nix   | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lazy_imports/default.nix
+
+diff --git a/pkgs/development/python-modules/lazy_imports/default.nix b/pkgs/development/python-modules/lazy_imports/default.nix
+new file mode 100644
+index 000000000000..31aabf305ca7
+--- /dev/null
++++ b/pkgs/development/python-modules/lazy_imports/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, packaging
++}:
++let
++  pname = "lazy_imports";
++  version = "0.3.1";
++in
++buildPythonPackage {
++  inherit pname version;
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "telekom";
++    repo = "lazy-imports";
++    rev = "refs/tags/${version}";
++    hash = "sha256-i+VPlBoxNqk56U4oiEgS1Ayhi1t2O8PtLZ/bzEurUY8=";
++  };
++
++  pythonImportsCheck = [
++    "lazy_imports"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    packaging
++  ];
++
++  meta = with lib; {
++    description = "Python tool to support lazy imports.";
++    homepage = "https://github.com/telekom/lazy-imports";
++    changelog = "https://github.com/telekom/lazy-imports/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 919ef010c48f..8a4f56f7cebf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5642,6 +5642,8 @@ self: super: with self; {
+ 
+   lazy_import = callPackage ../development/python-modules/lazy_import { };
+ 
++  lazy_imports = callPackage ../development/python-modules/lazy_imports { };
++
+   lazy-loader = callPackage ../development/python-modules/lazy-loader { };
+ 
+   lazy-object-proxy = callPackage ../development/python-modules/lazy-object-proxy { };
