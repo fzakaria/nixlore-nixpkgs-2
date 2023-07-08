@@ -1,15 +1,19 @@
-From: "j0lol" <j0lol@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notesnook: init at 2.5.7
-Date: Sat, 08 Jul 2023 10:29:28 +0000
-Message-ID: <209203.c1627077761@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 10:35:17 +0000
+Message-ID: <209203.r1520689945@nixpkgs.nixlore.dev>
 In-Reply-To: <209203@nixpkgs.nixlore.dev>
 References: <209203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209203#issuecomment-1627077761
-X-GitHub-Login: j0lol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209203#pullrequestreview-1520689945
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for all the mess with that review, been working on this for a while haha, all good now. addressed review & bumped version
+Approved.
+
+This looks good enough to me pending ofborg builds succeeding. Do you have any more comments @SuperSandro2000 or is this good for merge?
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
