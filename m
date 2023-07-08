@@ -1,23 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prettierd: init at 0.23.4
-Date: Sat, 08 Jul 2023 11:51:30 +0000
-Message-ID: <241339.c1627172818@nixpkgs.nixlore.dev>
-In-Reply-To: <241339@nixpkgs.nixlore.dev>
-References: <241339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.20.0 -> 0.21.0
+Date: Sat, 08 Jul 2023 11:54:22 +0000
+Message-ID: <241481.c1627176072@nixpkgs.nixlore.dev>
+In-Reply-To: <241481@nixpkgs.nixlore.dev>
+References: <241481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241339#issuecomment-1627172818
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241481#issuecomment-1627176072
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, sorry.
-This PR isn't ready to merge (because it uses import-from-derivation [IFD], which aren't allowed in nixpkgs).
-See the ofborg eval error.
-
-I intended to send you a patch yesterday, but ran out of time.
-
-I marked this as draft, so no one accidentally merges this.
-
-Will try to finish that patch later.
+I think I managed to fix it, take a look at https://github.com/NixOS/nixpkgs/pull/241931. But I don't know why this works or even what the problem was.
+Who can I ping who has some knowledge about how the module system works? Maybe @roberth?
