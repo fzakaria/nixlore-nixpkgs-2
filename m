@@ -1,38 +1,96 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wlay: init at unstable-2022-01-26
-Date: Sat, 08 Jul 2023 22:29:40 +0000
-Message-ID: <242356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wlay: init at unstable-2022-01-26
+Date: Sat, 08 Jul 2023 22:29:41 +0000
+Message-ID: <242356.patch.b490ff6746a0@nixpkgs.nixlore.dev>
+In-Reply-To: <242356@nixpkgs.nixlore.dev>
+References: <242356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242356/commits/b490ff6746a092eceb1f7d448c392e40477e29df
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242356
-base-commit: 69900c583893fcc764ff26171de22307f0729c1c
+ pkgs/tools/wayland/wlay/default.nix | 57 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/tools/wayland/wlay/default.nix
+
+diff --git a/pkgs/tools/wayland/wlay/default.nix b/pkgs/tools/wayland/wlay/default.nix
+new file mode 100644
+index 000000000000..a766a49d25d9
+--- /dev/null
++++ b/pkgs/tools/wayland/wlay/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, extra-cmake-modules
++, glfw3
++, libX11
++, libXau
++, libXdmcp
++, libepoxy
++, libffi
++, libxcb
++, pkg-config
++, wayland
++, wayland-scanner
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "wlay";
++  version = "unstable-2022-01-26";
++
++  src = fetchFromGitHub {
++    owner = "atx";
++    repo = "wlay";
++    rev = "ed316060ac3ac122c0d3d8918293e19dfe9a6c90";
++    hash = "sha256-Lu+EyoDHiXK9QzD4jdwbllCOCl2aEU+uK6/KxC2AUGQ=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wayland-scanner
++  ];
++
++  buildInputs = [
++    extra-cmake-modules
++    glfw3
++    libX11
++    libXau
++    libXdmcp
++    libepoxy
++    libffi
++    libxcb
++    wayland
++  ];
++
++  strictDeps = true;
++
++  meta = {
++    homepage = "https://github.com/atx/wlay";
++    description = "Graphical output management for Wayland";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    inherit (wayland.meta) platforms;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d17dadf9647..685585c54cc2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4520,6 +4520,8 @@ with pkgs;
+ 
+   wdt = callPackage ../applications/networking/sync/wdt { };
+ 
++  wlay = callPackage ../tools/wayland/wlay { };
++
+   wl-clip-persist = callPackage ../tools/wayland/wl-clip-persist { };
+ 
+   wl-clipboard = callPackage ../tools/wayland/wl-clipboard { };
