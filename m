@@ -1,49 +1,70 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.importlib-metadata: 6.6.0 -> 6.8.0
-Date: Sat, 08 Jul 2023 20:33:36 +0000
-Message-ID: <242340.patch.1fdba6744ec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] yapf: 0.32.0 -> 0.40.1
+Date: Sat, 08 Jul 2023 20:33:37 +0000
+Message-ID: <242340.patch.9eb9acdf6b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <242340@nixpkgs.nixlore.dev>
 References: <242340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242340/commits/1fdba6744ec12090574be92e1ad52277f578313a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242340/commits/9eb9acdf6b4de595ddccc2cf2959a6252729980c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, add myself as maintainer.
 ---
- .../python-modules/importlib-metadata/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/yapf/default.nix           | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
-index a1c61a69b6f5..b4c20163cb7a 100644
---- a/pkgs/development/python-modules/importlib-metadata/default.nix
-+++ b/pkgs/development/python-modules/importlib-metadata/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
+index f5cba78a2026..6e402627245b 100644
+--- a/pkgs/development/python-modules/yapf/default.nix
++++ b/pkgs/development/python-modules/yapf/default.nix
+@@ -3,25 +3,34 @@
+ , fetchPypi
+ , isPyPy
+ , nose
++, importlib-metadata
++, platformdirs
++, tomli
+ }:
  
  buildPythonPackage rec {
-   pname = "importlib-metadata";
--  version = "6.6.0";
-+  version = "6.8.0";
-   format = "pyproject";
+   pname = "yapf";
+-  version = "0.32.0";
++  version = "0.40.1";
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "importlib_metadata";
-     inherit version;
--    hash = "sha256-klAc35zGbr0+YS8bTwwHZd+kLw+jj/sxm2vYTdZ11wU=";
-+    hash = "sha256-26zniS2MDErBrQlmYiMvgx1OZPTEVFvVMBaj6dRlR0M=";
+     inherit pname version;
+-    hash = "sha256-o/UIXTfvfj4ATEup+bPkDFT/GQHNER8FFFrjE6fGfRs=";
++    hash = "sha256-lYWH61yOxshgEZqcJdAq3fMKRPdaoVKkIg0w5WqYA3w=";
    };
  
-   nativeBuildInputs = [
-@@ -45,6 +45,6 @@ buildPythonPackage rec {
-     description = "Read metadata from Python packages";
-     homepage = "https://importlib-metadata.readthedocs.io/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ fab ];
-+    maintainers = with maintainers; [ fab AndersonTorres ];
+   # nose is unavailable on pypy
+   doCheck = !isPyPy;
+ 
++  propagatedBuildInputs = [
++    importlib-metadata
++    platformdirs
++    tomli
++  ];
++
+   nativeCheckInputs = [
+     nose
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/google/yapf";
+     description = "Yet Another Python Formatter";
+     longDescription = ''
+@@ -44,7 +53,7 @@ buildPythonPackage rec {
+       that a programmer would write if they were following the style guide. It
+       takes away some of the drudgery of maintaining your code.
+     '';
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ AndersonTorres siddharthist ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ AndersonTorres siddharthist ];
    };
  }
