@@ -1,23 +1,40 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python311Packages.hap-python: incorrect hash and cached source, package ends up building wrong version
-Date: Sat, 08 Jul 2023 09:57:48 +0000
-Message-ID: <242236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.faraday-agent-parameters-types: 1.2.0 -> 1.3.0
+Date: Sat, 08 Jul 2023 09:59:15 +0000
+Message-ID: <242237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242236
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242237
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The package `python311Packages.hap-python` was updated from 4.6.0 to 4.7.0 in #238611, but as can be seen from the diff, the hash didn't change. I suspect the upstream repo published an incorrect tag, the PR was merged, and then the upstream repo deleted and retagged, as the upstream tag now points at the correct source. However, the incorrect source seems to have been cached, meaning `nix build nixpkgs#python311Packages.hap-python.src` gives me the source to 4.6.0, and `nix build nixpkgs#python311Packages.hap-python.src --rebuild` fails with a hash mismatch.
+Changelog: https://github.com/infobyte/faraday_agent_parameters_types/blob/1.3.0/CHANGELOG.md
 
-This issue breaks home assistant's HomeKit support.
+###### Description of changes
 
-### Notify maintainers
+###### Things done
 
-@fabaff @Oro
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/242236
+GitHub: https://github.com/NixOS/nixpkgs/pull/242237
+base-commit: 664c30f76bdb5a5cb739675bf1b513a7a8ed5677
