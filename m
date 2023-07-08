@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] cinnamon.folder-color-switcher: 1.5.8 -> 1.5.9
-Date: Sat, 08 Jul 2023 03:55:17 +0000
-Message-ID: <242184.patch.d84251b62575@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] cinnamon.bulky: 2.9 -> 2.10
+Date: Sat, 08 Jul 2023 03:55:18 +0000
+Message-ID: <242184.patch.9d8f13a0da43@nixpkgs.nixlore.dev>
 In-Reply-To: <242184@nixpkgs.nixlore.dev>
 References: <242184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242184/commits/d84251b62575b967083635eaf36616191284f9db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242184/commits/9d8f13a0da4374fce01d0f4b67e98e40ee0b9aaa
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/folder-color-switcher/compare/f167627c...b735ed90
+https://github.com/linuxmint/bulky/compare/2.9...2.10
 ---
- pkgs/desktops/cinnamon/folder-color-switcher/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/cinnamon/bulky/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/folder-color-switcher/default.nix b/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
-index b889d7ff6a70..8f75fb2b6145 100644
---- a/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
-+++ b/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/desktops/cinnamon/bulky/default.nix b/pkgs/desktops/cinnamon/bulky/default.nix
+index 9b4a7bf6b5f8..8077e29316a8 100644
+--- a/pkgs/desktops/cinnamon/bulky/default.nix
++++ b/pkgs/desktops/cinnamon/bulky/default.nix
+@@ -13,13 +13,13 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "folder-color-switcher";
--  version = "1.5.8";
-+  version = "1.5.9";
+ stdenv.mkDerivation rec {
+   pname = "bulky";
+-  version = "2.9";
++  version = "2.10";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
-     # They don't really do tags, this is just a named commit.
--    rev = "f167627cffaf8b34e27b0515153b669b980fd62e";
--    sha256 = "sha256-u8Lv0OTxKgjIp1q5WR0NXULhnwFfEDYGRlBpFMVHCBY=";
-+    rev = "b735ed90b798eda541885735368930d045430e6e";
-+    sha256 = "sha256-acbBghi3LWpGH1dBF8icuTGgliA+NM+pE8YDN3WxOic=";
+     repo = "bulky";
+     rev = version;
+-    hash = "sha256-eCu7AgL4bzstu8vsqBJImRZm1qMVnnycuOShY5fB+C4=";
++    hash = "sha256-3hpg9a5HU7mSSlMOWvmB/p0Mlyla5PDiS0J9iYJLr6Q=";
    };
  
    nativeBuildInputs = [
