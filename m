@@ -1,39 +1,54 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] cinnamon.cinnamon-control-center: 5.8.1 -> 5.8.2
-Date: Sat, 08 Jul 2023 03:55:23 +0000
-Message-ID: <242184.patch.c268815f1cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] xdg-desktop-portal-xapp: 1.0.2 -> 1.0.3
+Date: Sat, 08 Jul 2023 03:55:24 +0000
+Message-ID: <242184.patch.b22d5daefe76@nixpkgs.nixlore.dev>
 In-Reply-To: <242184@nixpkgs.nixlore.dev>
 References: <242184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242184/commits/c268815f1cdfa25bbe9592d0ce38531722e5dd17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242184/commits/b22d5daefe76425ed77ba53e3c0625c9663eb2c6
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon-control-center/compare/5.8.1...5.8.2
+https://github.com/linuxmint/xdg-desktop-portal-xapp/compare/1.0.2...1.0.3
 ---
- pkgs/desktops/cinnamon/cinnamon-control-center/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/xdg-desktop-portal-xapp/default.nix           | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
-index fa282f0937ae..775ab979ad8c 100644
---- a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
-@@ -35,13 +35,13 @@
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+index ce25bd9519a8..bb1569b3a258 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+@@ -8,20 +8,19 @@
+ , cinnamon
+ , glib
+ , gsettings-desktop-schemas
+-, gtk3
+ , mate
+ , xdg-desktop-portal
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "cinnamon-control-center";
--  version = "5.8.1";
-+  version = "5.8.2";
+   pname = "xdg-desktop-portal-xapp";
+-  version = "1.0.2";
++  version = "1.0.3";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "xdg-desktop-portal-xapp";
      rev = version;
--    hash = "sha256-tRLUdwEptLNngVq+qOPilGQipVXNeDlzohgu3VlVciI=";
-+    hash = "sha256-7AXm4ZTpI/4Xa2lwDmEvomNdwmgVoXSKqojpFZMuoVQ=";
+-    hash = "sha256-0qZUSo3m63kSFYbfn8GUU8JLdgBimlqfEWWrsK/k+Aw=";
++    hash = "sha256-sPpRDoQuzyjqB+kwz0U2WFm/Byx7SueM3aCtpgy38JM=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [
+@@ -35,7 +34,6 @@ stdenv.mkDerivation rec {
+     cinnamon.cinnamon-desktop # org.cinnamon.desktop.background
+     glib
+     gsettings-desktop-schemas # org.gnome.system.location
+-    gtk3
+     mate.mate-desktop # org.mate.background
+     xdg-desktop-portal
+   ];
