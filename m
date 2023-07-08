@@ -1,40 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twspace-crawler: 1.12.2 -> 1.12.3
-Date: Sat, 08 Jul 2023 05:25:52 +0000
-Message-ID: <242199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twspace-crawler: 1.12.2 -> 1.12.3
+Date: Sat, 08 Jul 2023 05:25:53 +0000
+Message-ID: <242199.patch.a1e6048cfbdf@nixpkgs.nixlore.dev>
+In-Reply-To: <242199@nixpkgs.nixlore.dev>
+References: <242199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242199/commits/a1e6048cfbdfc21aae6badc65c35625328fd8db7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/HitomaruKonpaku/twspace-crawler/compare/8d325a1c8b811c62d971bc3d43cc1553d621f836...d78caf0da5eb9c493e3d4d8b4ca47d434f4764bb
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242199
-base-commit: d4d822f526f1f72a450da88bf35abe132181170f
+ pkgs/tools/misc/twspace-crawler/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/twspace-crawler/default.nix b/pkgs/tools/misc/twspace-crawler/default.nix
+index 0330388128f2..2f11b5c5c2c5 100644
+--- a/pkgs/tools/misc/twspace-crawler/default.nix
++++ b/pkgs/tools/misc/twspace-crawler/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "twspace-crawler";
+-  version = "1.12.2";
++  version = "1.12.3";
+ 
+   src = fetchFromGitHub {
+     owner = "HitomaruKonpaku";
+     repo = "twspace-crawler";
+-    rev = "8d325a1c8b811c62d971bc3d43cc1553d621f836"; # version not tagged
+-    hash = "sha256-iV+M+x81j+djlCsAGDIG1V+Psrl1dYIv/ZL1EHfcXVs=";
++    rev = "d78caf0da5eb9c493e3d4d8b4ca47d434f4764bb"; # version not tagged
++    hash = "sha256-ONgPGlLRi0z2V1hB15w75GUt2Asc3hrRjuEjNSZc7Bc=";
+   };
+ 
+-  npmDepsHash = "sha256-vzSjcsxsEXyPjPAjJWckrKS6/wi17ZOZkDk5FDY7ZeI=";
++  npmDepsHash = "sha256-Gq1OWJlIIIOHoP0TMscaPXaVpmfexax2EjdTCDPmeQQ=";
+ 
+   meta = with lib; {
+     description = "Script to monitor & download Twitter Spaces 24/7";
