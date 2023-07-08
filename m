@@ -1,21 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jool: add service for setting up SIIT/NAT64
-Date: Sat, 08 Jul 2023 01:46:00 +0000
-Message-ID: <240982.c1626421175@nixpkgs.nixlore.dev>
-In-Reply-To: <240982@nixpkgs.nixlore.dev>
-References: <240982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcord: 4.2.0 -> 4.3.0, add updateScript
+Date: Sat, 08 Jul 2023 02:38:09 +0000
+Message-ID: <240974.rc1256777565@nixpkgs.nixlore.dev>
+In-Reply-To: <240974.patch.49e2fb7aaefe@nixpkgs.nixlore.dev>
+References: <240974@nixpkgs.nixlore.dev> <240974.patch.49e2fb7aaefe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#issuecomment-1626421175
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240974#discussion_r1256777565
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There should be an assert to prevent multi-instances to share the same name, i.e. siit.default / nat64.default should not be possible because of the state problem.
+> diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+> @@ -1,18 +1,29 @@
+> -{ lib, stdenv, buildNpmPackage, fetchFromGitHub, copyDesktopItems
+> -, python3, pipewire, libpulseaudio, xdg-utils, electron_24, makeDesktopItem }:
+> +{ lib
+> +, stdenv
 
-I feel like Jool has some strange bugs wrt to debug logging & race conditions or whatever.
-
-Maybe documentation should make it clear that Jool will never make NAT64 work locally because of the usage of `dst_output` for sending packets, preventing to act on packets before POSTROUTING chain.
-
-Also, it's not clear what is the compatibility with `nftables`.
+`, stdenv` isn't used please remove
