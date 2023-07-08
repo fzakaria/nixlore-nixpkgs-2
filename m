@@ -1,42 +1,42 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-23.05] prefetch-npm-deps: use isahc instead of ureq
-Date: Sat, 08 Jul 2023 12:34:57 +0000
-Message-ID: <242267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] prefetch-npm-deps: support NIX_BUILD_CORES
+Date: Sat, 08 Jul 2023 12:34:58 +0000
+Message-ID: <242267.patch.25ccf4015027@nixpkgs.nixlore.dev>
+In-Reply-To: <242267@nixpkgs.nixlore.dev>
+References: <242267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242267/commits/25ccf401502705e97f0fbd6a033c5763c249ebca
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Manual backport of #240419
-
-This is a backwards-compatible change, but I'm going to let #240419 cook on master a bit to ensure there's no trouble from it before marking this as ready
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 9af0383296227450889a6d41107d892c29eb0c21)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242267
-base-commit: 3480280ad564f81589be9266b3942826927baa97
+ pkgs/build-support/node/fetch-npm-deps/src/main.rs | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/main.rs b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
+index e6e44fc9d92e..d664cfca4a14 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/src/main.rs
++++ b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
+@@ -182,6 +182,18 @@ fn main() -> anyhow::Result<()> {
+         process::exit(1);
+     }
+ 
++    if let Ok(jobs) = env::var("NIX_BUILD_CORES") {
++        if !jobs.is_empty() {
++            rayon::ThreadPoolBuilder::new()
++                .num_threads(
++                    jobs.parse()
++                        .expect("NIX_BUILD_CORES must be a whole number"),
++                )
++                .build_global()
++                .unwrap();
++        }
++    }
++
+     if args[1] == "--fixup-lockfile" {
+         let lock = serde_json::from_str(&fs::read_to_string(&args[2])?)?;
+ 
