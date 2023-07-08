@@ -1,27 +1,27 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/networkd: add networkd-global useDHCP option
-Date: Sat, 08 Jul 2023 16:48:17 +0000
-Message-ID: <242158.rc1257310653@nixpkgs.nixlore.dev>
-In-Reply-To: <242158.patch.2a51da1edcbf@nixpkgs.nixlore.dev>
-References: <242158@nixpkgs.nixlore.dev> <242158.patch.2a51da1edcbf@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 16:55:00 +0000
+Message-ID: <242158.rc1257311355@nixpkgs.nixlore.dev>
+In-Reply-To: <242158.r1520738241@nixpkgs.nixlore.dev>
+References: <242158@nixpkgs.nixlore.dev> <242158.r1520738241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242158#discussion_r1257310653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242158#discussion_r1257311355
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-> @@ -44,47 +44,53 @@ let
+> diff --git a/nixos/tests/systemd-networkd-dhcpserver.nix b/nixos/tests/systemd-networkd-dhcpserver.nix
+> @@ -98,12 +103,40 @@ import ./make-test-python.nix ({pkgs, ...}: {
 > [...]
-> +        networkConfig.IPv6PrivacyExtensions = "kernel";
 > +      };
-> +      networks."99-wireless-client-dhcp" = {
-> +        # Like above, but this is much more likely to be correct.
-> +        matchConfig.WLANInterfaceType = "station";
-> +        DHCP = "yes";
-> +        linkConfig.RequiredForOnline =
-> +          lib.mkDefault config.systemd.network.wait-online.anyInterface;
+> +      # This is what we're testing here with client2, and as
+> +      # per this option's description this test doesn't make sense
+> +      # as this option is only meant to be used in the initrd, as
+> +      # `boot.initrd.systemd.network.useDHCP`.
+> +      #
+> +      # Unfortunately, testing the initrd here would be quite messy,
+> +      # so testing in stage2 will do:
 
-While you're here, it seems like a bug that this uses `config.systemd.network.wait-online.anyInterface` instead of `networkCfg.wait-online.anyInterface`.
+Could simply create an initrd service that's ordered after `network-online.target` that checks if the IP is configured and fails otherwise. Failure of services that `initrd.target` has a `Requires` dependency on should trigger emergency mode and cause a nixos test to fail.
