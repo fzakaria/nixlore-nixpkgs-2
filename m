@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pontos: 23.7.4 -> 23.7.5
-Date: Sat, 08 Jul 2023 09:15:38 +0000
-Message-ID: <242226.c1626959721@nixpkgs.nixlore.dev>
-In-Reply-To: <242226@nixpkgs.nixlore.dev>
-References: <242226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] mastodon: 4.1.3 -> 4.1.4
+Date: Sat, 08 Jul 2023 09:17:17 +0000
+Message-ID: <242229.merged.1688807837@nixpkgs.nixlore.dev>
+In-Reply-To: <242229@nixpkgs.nixlore.dev>
+References: <242229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242226#issuecomment-1626959721
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242229
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gvm-tools (python310Packages.gvm-tools)
-- gvm-tools.dist (python310Packages.gvm-tools.dist)
-- python310Packages.pontos
-- python310Packages.pontos.dist
-- python310Packages.python-gvm
-- python310Packages.python-gvm.dist
-- python311Packages.gvm-tools
-- python311Packages.gvm-tools.dist
-- python311Packages.pontos
-- python311Packages.pontos.dist
-- python311Packages.python-gvm
-- python311Packages.python-gvm.dist
+Merged into release-23.05 as eddf7d3e7c1055e8c363f0916c2e149c1bd204e3.
