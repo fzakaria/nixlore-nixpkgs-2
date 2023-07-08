@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] element-{desktop,web}: 1.11.34 -> 1.11.35
-Date: Sat, 08 Jul 2023 08:06:21 +0000
-Message-ID: <242148.merged.1688803581@nixpkgs.nixlore.dev>
-In-Reply-To: <242148@nixpkgs.nixlore.dev>
-References: <242148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: fix build on x86_64-darwin
+Date: Sat, 08 Jul 2023 08:06:56 +0000
+Message-ID: <242108.rc1257149661@nixpkgs.nixlore.dev>
+In-Reply-To: <242108.rc1257145630@nixpkgs.nixlore.dev>
+References: <242108@nixpkgs.nixlore.dev> <242108.rc1257145630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242148
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242108#discussion_r1257149661
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 5bd5f35b2142bd89b9f528e7e662456ac39e8548.
+> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+> @@ -244,6 +244,9 @@ let
+>      ++ lib.optionals (langD) [
+>        "--with-target-system-zlib=yes"
+>      ]
+> +    ++ lib.optionals (targetPlatform.isDarwin && targetPlatform.isx86_64) [
+
+Thank you!
