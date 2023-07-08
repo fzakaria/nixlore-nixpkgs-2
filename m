@@ -1,33 +1,39 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor zig
-Date: Sat, 08 Jul 2023 01:40:01 +0000
-Message-ID: <242153.rc1256732484@nixpkgs.nixlore.dev>
-In-Reply-To: <242153.rc1256726736@nixpkgs.nixlore.dev>
-References: <242153@nixpkgs.nixlore.dev> <242153.rc1256726736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openlens: 6.5.2-356 -> 6.5.2-366
+Date: Sat, 08 Jul 2023 01:42:22 +0000
+Message-ID: <242159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242153#discussion_r1256732484
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242159
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/0.10.nix b/pkgs/development/compilers/zig/0.10.nix
-> @@ -60,9 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
->      "-DZIG_TARGET_MCPU=baseline"
->    ];
->  
-> -  preBuild = ''
-> -    export HOME=$TMPDIR;
-> -  '';
-> +  env.ZIG_GLOBAL_CACHE_DIR = "$NIX_BUILD_TOP/zig-cache";
+###### Description of changes
+Update to latest release
 
-It is an obscure environment variable, documented in Nix the evaluator:
+###### Things done
 
-https://github.com/NixOS/nix/blob/84050709ea18f3285a85d729f40c8f8eddf5008e/doc/manual/src/language/derivations.md?plain=1#L105
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Basically it points to the root of where build will happen.
-
-https://github.com/search?q=repo%3ANixOS%2Fnix%20NIX_BUILD_TOP&type=code
-
-Edit: I will change this to TMPDIR
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242159
+base-commit: 94c52940c4275d62d2609ae2cb16b165549d2882
