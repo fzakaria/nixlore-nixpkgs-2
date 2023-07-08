@@ -1,21 +1,21 @@
 From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sddm: enable Wayland support
-Date: Sat, 08 Jul 2023 15:34:58 +0000
-Message-ID: <242009.c1627381592@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 15:53:15 +0000
+Message-ID: <242009.c1627386958@nixpkgs.nixlore.dev>
 In-Reply-To: <242009@nixpkgs.nixlore.dev>
 References: <242009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242009#issuecomment-1627381592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242009#issuecomment-1627386958
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one works just fine
+Another variant of sddm patch: priortize only the GreeterEnvironment option. Works just fine, too.
 ```
 diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-index 56ae3193895b..7be3e4f02caf 100644
+index 56ae3193895b..2fa2975548db 100644
 --- a/nixos/modules/services/x11/display-managers/sddm.nix
 +++ b/nixos/modules/services/x11/display-managers/sddm.nix
 @@ -33,6 +33,10 @@ let
@@ -52,14 +52,6 @@ index 56ae3193895b..7be3e4f02caf 100644
    };
  
    cfgFile =
-@@ -224,6 +223,7 @@ in
-         # Load themes from system environment
-         QT_PLUGIN_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtPluginPrefix;
-         QML2_IMPORT_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtQmlPrefix;
-+        XDG_DATA_DIRS = "/run/current-system/sw/share";
-       };
- 
-       execCmd = "exec /run/current-system/sw/bin/sddm";
 diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
 index 04826274bb69..669fd9f692fd 100644
 --- a/pkgs/applications/display-managers/sddm/default.nix
@@ -74,24 +66,73 @@ index 04826274bb69..669fd9f692fd 100644
    postPatch = ''
 diff --git a/pkgs/applications/display-managers/sddm/sddm-greeter-environment.patch b/pkgs/applications/display-managers/sddm/sddm-greeter-environment.patch
 new file mode 100644
-index 000000000000..bf13e0cf5b17
+index 000000000000..0c738e5241bd
 --- /dev/null
 +++ b/pkgs/applications/display-managers/sddm/sddm-greeter-environment.patch
-@@ -0,0 +1,16 @@
-+diff --git a/src/helper/backend/PamBackend.cpp b/src/helper/backend/PamBackend.cpp
-+index 8ffa24a..5895011 100644
-+--- a/src/helper/backend/PamBackend.cpp
-++++ b/src/helper/backend/PamBackend.cpp
-+@@ -273,8 +273,9 @@ namespace SDDM {
-+             m_app->error(m_pam->errorString(), Auth::ERROR_INTERNAL);
-+             return false;
-+         }
-+-        sessionEnv.insert(m_pam->getEnv());
-+-        m_app->session()->setProcessEnvironment(sessionEnv);
-++        QProcessEnvironment newSessionEnv = m_pam->getEnv();
-++        newSessionEnv.insert(sessionEnv);
-++        m_app->session()->setProcessEnvironment(newSessionEnv);
-+         return Backend::openSession();
+@@ -0,0 +1,64 @@
++diff --git a/src/helper/Backend.cpp b/src/helper/Backend.cpp
++index 47b6938..5a1dd60 100644
++--- a/src/helper/Backend.cpp
+++++ b/src/helper/Backend.cpp
++@@ -59,10 +59,10 @@ namespace SDDM {
 +     }
 + 
++     bool Backend::openSession() {
+++        QProcessEnvironment env = m_app->session()->processEnvironment();
++         struct passwd *pw;
++         pw = getpwnam(qPrintable(qobject_cast<HelperApp*>(parent())->user()));
++         if (pw) {
++-            QProcessEnvironment env = m_app->session()->processEnvironment();
++             env.insert(QStringLiteral("HOME"), QString::fromLocal8Bit(pw->pw_dir));
++             env.insert(QStringLiteral("PWD"), QString::fromLocal8Bit(pw->pw_dir));
++             env.insert(QStringLiteral("SHELL"), QString::fromLocal8Bit(pw->pw_shell));
++@@ -104,9 +104,21 @@ namespace SDDM {
++             QProcessEnvironment::systemEnvironment().insert(savedEnv);
++         }
++ #endif
++-            // TODO: I'm fairly sure this shouldn't be done for PAM sessions, investigate!
++-            m_app->session()->setProcessEnvironment(env);
++         }
+++        if (env.value(QStringLiteral("XDG_SESSION_CLASS")) == QLatin1String("greeter")) {
+++            // Qt internally may load the xdg portal system early on, prevent this, we do not have a functional session running.
+++            env.insert(QStringLiteral("QT_NO_XDG_DESKTOP_PORTAL"), QStringLiteral("1"));
+++            for (const auto &entry : mainConfig.GreeterEnvironment.get()) {
+++                const int index = entry.indexOf(QLatin1Char('='));
+++                if (index < 0) {
+++                    qWarning() << "Malformed environment variable" << entry;
+++                    continue;
+++                }
+++                env.insert(entry.left(index), entry.mid(index + 1));
+++            }
+++        }
+++        // TODO: I'm fairly sure this shouldn't be done for PAM sessions, investigate!
+++        m_app->session()->setProcessEnvironment(env);
++         return m_app->session()->start();
++     }
++ 
++diff --git a/src/helper/HelperApp.cpp b/src/helper/HelperApp.cpp
++index 9951e46..14cf276 100644
++--- a/src/helper/HelperApp.cpp
+++++ b/src/helper/HelperApp.cpp
++@@ -167,19 +167,6 @@ namespace SDDM {
++         m_user = m_backend->userName();
++         QProcessEnvironment env = authenticated(m_user);
++ 
++-        if (env.value(QStringLiteral("XDG_SESSION_CLASS")) == QLatin1String("greeter")) {
++-            // Qt internally may load the xdg portal system early on, prevent this, we do not have a functional session running.
++-            env.insert(QStringLiteral("QT_NO_XDG_DESKTOP_PORTAL"), QStringLiteral("1"));
++-            for (const auto &entry : mainConfig.GreeterEnvironment.get()) {
++-                const int index = entry.indexOf(QLatin1Char('='));
++-                if (index < 0) {
++-                    qWarning() << "Malformed environment variable" << entry;
++-                    continue;
++-                }
++-                env.insert(entry.left(index), entry.mid(index + 1));
++-            }
++-        }
++-
++         if (!m_session->path().isEmpty()) {
++             env.insert(m_session->processEnvironment());
++             m_session->setProcessEnvironment(env);
+
 ```
