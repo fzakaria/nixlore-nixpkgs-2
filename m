@@ -1,67 +1,32 @@
-From: "Earth Engine" <earthengine@skiff.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yas: init at 7.1.0
-Date: Sat, 08 Jul 2023 09:15:21 +0000
-Message-ID: <242230.patch.0af40b8ad7d0@nixpkgs.nixlore.dev>
-In-Reply-To: <242230@nixpkgs.nixlore.dev>
-References: <242230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pontos: 23.7.4 -> 23.7.5
+Date: Sat, 08 Jul 2023 09:15:38 +0000
+Message-ID: <242226.c1626959721@nixpkgs.nixlore.dev>
+In-Reply-To: <242226@nixpkgs.nixlore.dev>
+References: <242226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242230/commits/0af40b8ad7d0b9572bbf95a488075ebdd0f8f920
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242226#issuecomment-1626959721
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/yas/default.nix | 28 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/libraries/yas/default.nix
+Result of `nixpkgs-review pr 242226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/yas/default.nix b/pkgs/development/libraries/yas/default.nix
-new file mode 100644
-index 000000000000..137693401eba
---- /dev/null
-+++ b/pkgs/development/libraries/yas/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, stdenvNoCC, fetchFromGitHub }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "yas";
-+  version = "7.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "niXman";
-+    repo = "yas";
-+    rev = version;
-+    hash = "sha256-2+CpftWOEnntYBCc1IoR5eySbmhrMVunpUTZRdQ5I+A=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/include/yas
-+    cp -r include/yas/* $out/include/yas
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/niXman/yas";
-+    description = "Yet Another Serialization";
-+    license = licenses.boost;
-+    maintainers = with maintainers; [ ee2500 ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 146c63597b6d..f7b83d3ee48f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23252,6 +23252,8 @@ with pkgs;
- 
-   yaml-cpp_0_3 = callPackage ../development/libraries/yaml-cpp/0.3.0.nix { };
- 
-+  yas = callPackage ../development/libraries/yas { };
-+
-   libyang = callPackage ../development/libraries/libyang { };
- 
-   libcyaml = callPackage ../development/libraries/libcyaml { };
+  14 packages built:
+
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- gvm-tools (python310Packages.gvm-tools)
+- gvm-tools.dist (python310Packages.gvm-tools.dist)
+- python310Packages.pontos
+- python310Packages.pontos.dist
+- python310Packages.python-gvm
+- python310Packages.python-gvm.dist
+- python311Packages.gvm-tools
+- python311Packages.gvm-tools.dist
+- python311Packages.pontos
+- python311Packages.pontos.dist
+- python311Packages.python-gvm
+- python311Packages.python-gvm.dist
