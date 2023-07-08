@@ -1,74 +1,87 @@
-From: "Evan Richter" <evanjrichter@gmail.com>
+From: "Philipp Jungkamp" <p.jungkamp@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] oneVPL-intel-gpu: init at 23.2.4
-Date: Sat, 08 Jul 2023 22:52:42 +0000
-Message-ID: <242359.patch.24ea809b7be4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ffmpeg: use oneVPL instead of intel-media-sdk
+Date: Sat, 08 Jul 2023 22:52:43 +0000
+Message-ID: <242359.patch.54439670f5e4@nixpkgs.nixlore.dev>
 In-Reply-To: <242359@nixpkgs.nixlore.dev>
 References: <242359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242359/commits/24ea809b7be40341a479b01a6e1aa9dac50749d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242359/commits/54439670f5e4ccb3a34667881ad639165e38f858
 X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Evan Richter <evanjrichter@gmail.com>
 ---
- .../libraries/oneVPL-intel-gpu/default.nix    | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/oneVPL-intel-gpu/default.nix
+ pkgs/development/libraries/ffmpeg/generic.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/oneVPL-intel-gpu/default.nix b/pkgs/development/libraries/oneVPL-intel-gpu/default.nix
-new file mode 100644
-index 000000000000..88b604733840
---- /dev/null
-+++ b/pkgs/development/libraries/oneVPL-intel-gpu/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, libdrm
-+, libva
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "onevpl-intel-gpu";
-+  version = "23.2.4";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "oneapi-src";
-+    repo = "oneVPL-intel-gpu";
-+    rev = "intel-onevpl-${version}";
-+    sha256 = "sha256-v6SMAFI2bYmn0jz5Tb9fjg+/KXpaEXqur+2FoCa7pAk=";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkg-config ];
-+
-+  buildInputs = [ libdrm libva ];
-+
-+  meta = {
-+    description = "oneAPI Video Processing Library Intel GPU implementation";
-+    homepage = "https://github.com/oneapi-src/oneVPL-intel-gpu";
-+    changelog = "";
-+    license = [ lib.licenses.mit ];
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.evanrichter ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d66e3a71f99c..90dfd857bab7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24302,6 +24302,8 @@ with pkgs;
- 
-   oneVPL = callPackage ../development/libraries/oneVPL { };
- 
-+  oneVPL-intel-gpu = callPackage ../development/libraries/oneVPL-intel-gpu { };
-+
-   oniguruma = callPackage ../development/libraries/oniguruma { };
- 
-   oobicpl = callPackage ../development/libraries/science/biology/oobicpl { };
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index cd02c6bba15c..ce391ccfd2bd 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -52,7 +52,6 @@
+ , withLadspa ? withFullDeps # LADSPA audio filtering
+ , withLibplacebo ? withFullDeps && !stdenv.isDarwin # libplacebo video processing library
+ , withLzma ? withHeadlessDeps # xz-utils
+-, withMfx ? withFullDeps && (with stdenv.targetPlatform; isLinux && !isAarch) # Hardware acceleration via intel-media-sdk/libmfx
+ , withModplug ? withFullDeps && !stdenv.isDarwin # ModPlug support
+ , withMp3lame ? withHeadlessDeps # LAME MP3 encoder
+ , withMysofa ? withFullDeps # HRTF support via SOFAlizer
+@@ -88,6 +87,7 @@
+ , withVmaf ? withFullDeps && withGPLv3 && !stdenv.isAarch64 # Netflix's VMAF (Video Multi-Method Assessment Fusion)
+ , withVoAmrwbenc ? withFullDeps # AMR-WB encoder
+ , withVorbis ? withHeadlessDeps # Vorbis de/encoding, native encoder exists
++, withVpl ? withFullDeps && (with stdenv.targetPlatform; isLinux) # Hardware acceleration via intel-media-sdk/libvpl
+ , withVpx ? withHeadlessDeps && stdenv.buildPlatform == stdenv.hostPlatform # VP8 & VP9 de/encoding
+ , withVulkan ? withFullDeps && !stdenv.isDarwin
+ , withWebp ? withFullDeps # WebP encoder
+@@ -202,7 +202,6 @@
+ , libraw1394
+ , libdrm
+ , libiconv
+-, intel-media-sdk
+ , libmodplug
+ , libmysofa
+ , libogg
+@@ -229,6 +228,7 @@
+ , xz
+ , nv-codec-headers
+ , nv-codec-headers-11
++, oneVPL
+ , openal
+ , ocl-icd # OpenCL ICD
+ , opencl-headers  # OpenCL headers
+@@ -465,7 +465,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature withDrm "libdrm")
+     (enableFeature withIconv "iconv")
+     (enableFeature withJack "libjack")
+-    (enableFeature withMfx "libmfx")
+     (enableFeature withModplug "libmodplug")
+     (enableFeature withMysofa "libmysofa")
+     (enableFeature withOpus "libopus")
+@@ -482,6 +481,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature withVorbis "libvorbis")
+     (enableFeature withVmaf "libvmaf")
+     (enableFeature withVpx "libvpx")
++    (optionalString withVpl "--enable-libvpl")
+     (enableFeature withWebp "libwebp")
+     (enableFeature withXlib "xlib")
+     (enableFeature withXcb "libxcb")
+@@ -578,7 +578,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withLadspa [ ladspaH ]
+   ++ optionals withLibplacebo [ libplacebo vulkan-headers ]
+   ++ optionals withLzma [ xz ]
+-  ++ optionals withMfx [ intel-media-sdk ]
+   ++ optionals withModplug [ libmodplug ]
+   ++ optionals withMp3lame [ lame ]
+   ++ optionals withMysofa [ libmysofa ]
+@@ -610,6 +609,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withVmaf [ libvmaf ]
+   ++ optionals withVoAmrwbenc [ vo-amrwbenc ]
+   ++ optionals withVorbis [ libvorbis ]
++  ++ optionals withVpl [ oneVPL ]
+   ++ optionals withVpx [ libvpx ]
+   ++ optionals withV4l2 [ libv4l ]
+   ++ optionals withVulkan [ vulkan-headers vulkan-loader ]
