@@ -1,50 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cfripper: 1.13.1 -> 1.13.2
-Date: Sat, 08 Jul 2023 09:59:32 +0000
-Message-ID: <242238.patch.d4ea9d17a781@nixpkgs.nixlore.dev>
-In-Reply-To: <242238@nixpkgs.nixlore.dev>
-References: <242238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] h2: 2.1.210 -> 2.2.220
+Date: Sat, 08 Jul 2023 10:00:19 +0000
+Message-ID: <242239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242238/commits/d4ea9d17a7819710b4625f31c51048cccbe9f4ed
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242239
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cfripper/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/cfripper/default.nix b/pkgs/tools/security/cfripper/default.nix
-index da6c865dac60..7f83fe7873e6 100644
---- a/pkgs/tools/security/cfripper/default.nix
-+++ b/pkgs/tools/security/cfripper/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cfripper";
--  version = "1.13.1";
-+  version = "1.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "Skyscanner";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-V27eZoeg5r+h8W1H66eNauGOvV8tT/oo4fRfSLhz1MY=";
-+    hash = "sha256-wcOtj56l2bUYE+WdbDwtB3aWlP2zEAFaaqw4THcHxbY=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -43,6 +43,11 @@ python3.pkgs.buildPythonApplication rec {
-     "tests/config/test_pluggy.py"
-   ];
- 
-+  disabledTests = [
-+    # Assertion fails
-+    "test_multiple_resources_with_wildcard_resources_are_detected"
-+  ];
-+
-   pythonImportsCheck = [
-     "cfripper"
-   ];
+Release notes:
+https://github.com/h2database/h2database/releases/tag/version-2.2.220
+https://github.com/h2database/h2database/releases/tag/version-2.1.214
+https://github.com/h2database/h2database/releases/tag/version-2.1.212
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- h2
+- h2.doc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242239
+base-commit: 664c30f76bdb5a5cb739675bf1b513a7a8ed5677
