@@ -1,42 +1,57 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] VictoriaMetrics: 1.91.0 -> 1.91.3
-Date: Sat, 08 Jul 2023 22:25:28 +0000
-Message-ID: <242354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] victoriametrics: 1.91.0 -> 1.91.3
+Date: Sat, 08 Jul 2023 22:25:29 +0000
+Message-ID: <242354.patch.988602e329d9@nixpkgs.nixlore.dev>
+In-Reply-To: <242354@nixpkgs.nixlore.dev>
+References: <242354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242354/commits/988602e329d9b80ec40e74f37f696258b23fb1a3
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.91.1
-https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.91.2
-https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.91.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242354
-base-commit: 05d57a6866de0a11148cf4b6bc459360cdd3d2a2
+ .../servers/nosql/victoriametrics/default.nix | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/servers/nosql/victoriametrics/default.nix b/pkgs/servers/nosql/victoriametrics/default.nix
+index c7a93f8d2476..5b3d8295c192 100644
+--- a/pkgs/servers/nosql/victoriametrics/default.nix
++++ b/pkgs/servers/nosql/victoriametrics/default.nix
+@@ -1,31 +1,18 @@
+-{ lib, buildGoModule, fetchFromGitHub, fetchpatch, nixosTests }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+ 
+ buildGoModule rec {
+   pname = "VictoriaMetrics";
+-  version = "1.91.0";
++  version = "1.91.3";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ZGUJfziqQCCv/9p+z8UJpvHkg6fKOIMv1tJ679f9NTo=";
++    hash = "sha256-xW31Lm+WiJ1quMaIDa7tbZuKhILTMdUviIDTRJT1Cqg=";
+   };
+ 
+   vendorHash = null;
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "vmctl-fix-tests.patch";
+-      url = "https://github.com/VictoriaMetrics/VictoriaMetrics/commit/4060f3f261cb41d97df719e6c60b71be19829301.patch";
+-      hash = "sha256-SCeSdSLzZZodMiL7Kts0L8R5XD7TbOc5+/oidmithCY=";
+-    })
+-    (fetchpatch {
+-      name = "graphite-fixes-tests-for-arm.patch";
+-      url = "https://github.com/VictoriaMetrics/VictoriaMetrics/commit/228ea03bda0eda3507d782cb627d946843f29c30.patch";
+-      hash = "sha256-FnN5O9H1tNtBs5Fr4tXrnyted8SZwX82ZdBmeHlIQ2Y=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # main module (github.com/VictoriaMetrics/VictoriaMetrics) does not contain package
+     # github.com/VictoriaMetrics/VictoriaMetrics/app/vmui/packages/vmui/web
