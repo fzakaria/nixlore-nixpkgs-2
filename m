@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] frr: add patch for CVE-2023-31490
-Date: Sat, 08 Jul 2023 06:30:59 +0000
-Message-ID: <241516.merged.1688797859@nixpkgs.nixlore.dev>
-In-Reply-To: <241516@nixpkgs.nixlore.dev>
-References: <241516@nixpkgs.nixlore.dev>
+Subject: Re: eigen: Header files should be in $out/include not $out/include/eigen3
+Date: Sat, 08 Jul 2023 07:38:00 +0000
+Message-ID: <241517.c1626897575@nixpkgs.nixlore.dev>
+In-Reply-To: <241517@nixpkgs.nixlore.dev>
+References: <241517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241516
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241517#issuecomment-1626897575
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as dd8c61272f90e72e4f6ba8f491184a3045794f3c.
+Isn't using the subdir an upstream decision? I don't think we should aim for never needing to get compiler flags from pkg-config, as that would duplicate info between nixpkgs and upstream.
+
+Now that I think of it, could/should we make a setup hook that copies pkg-config flags to the nixpkgs compiler wrappers? That would be DRY and fix this general issue. Not sure if/what downsides there are.
