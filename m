@@ -1,49 +1,51 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/networkd: add networkd-global useDHCP option
-Date: Sat, 08 Jul 2023 00:50:33 +0000
-Message-ID: <242158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/networkd: clarify genericDhcpNetworks argument
+Date: Sat, 08 Jul 2023 00:50:34 +0000
+Message-ID: <242158.patch.42cb9b81cb41@nixpkgs.nixlore.dev>
+In-Reply-To: <242158@nixpkgs.nixlore.dev>
+References: <242158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242158/commits/42cb9b81cb41bc12e67e00d591f8ece23ea75b41
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR allows a NixOS system's stage-2 to be configured with something like NetworkManager, while also using systemd-networkd in the stage-1 systemd-initrd.
-
-Previously, systemd-initrd didn't autoconfigure the network when using NetworkManager.
-
-Additionally, this PR hurt my brain *a lot*, but here it is. It comes with a NixOS test to verify correctness.
-
-[matrix chat ref](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$_WIefLVRUETZXsFip3gbnY0LXYQFeIh2MTO7AKvraEQ?via=nixos.org&via=matrix.org&via=nixos.dev)
-
-- [x] Test changes on my live NixOS system — works!!
-- [ ] Contemplate a more nuanced default for `boot.initrd.systemd.network.useDHCP` (check for `NetworkManager`)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I was reading through this code and it was not apparent what this
+mysterious boolean argument was.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242158
-base-commit: 571bb44da2b030b846b33b32e075cb9bb1fef233
+ nixos/modules/tasks/network-interfaces-systemd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index dfa883a2c336..1b799cd407c4 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -44,7 +44,7 @@ let
+       domains = override domains;
+     };
+ 
+-  genericDhcpNetworks = initrd: mkIf cfg.useDHCP {
++  genericDhcpNetworks = { initrd }: mkIf cfg.useDHCP {
+     networks."99-ethernet-default-dhcp" = {
+       # We want to match physical ethernet interfaces as commonly
+       # found on laptops, desktops and servers, to provide an
+@@ -182,7 +182,7 @@ in
+     # Note this is if initrd.network.enable, not if
+     # initrd.systemd.network.enable. By setting the latter and not the
+     # former, the user retains full control over the configuration.
+-    boot.initrd.systemd.network = mkMerge [(genericDhcpNetworks true) interfaceNetworks];
++    boot.initrd.systemd.network = mkMerge [(genericDhcpNetworks { initrd = true; }) interfaceNetworks];
+   })
+ 
+   (mkIf cfg.useNetworkd {
+@@ -210,7 +210,7 @@ in
+       mkMerge [ {
+         enable = true;
+       }
+-      (genericDhcpNetworks false)
++      (genericDhcpNetworks { initrd = false; })
+       interfaceNetworks
+       (mkMerge (flip mapAttrsToList cfg.bridges (name: bridge: {
+         netdevs."40-${name}" = {
