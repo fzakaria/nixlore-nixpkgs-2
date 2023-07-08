@@ -1,17 +1,29 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bup: 0.32 -> 0.33.2
-Date: Sat, 08 Jul 2023 10:53:59 +0000
-Message-ID: <242049.r1520691644@nixpkgs.nixlore.dev>
-In-Reply-To: <242049@nixpkgs.nixlore.dev>
-References: <242049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virter: init at 0.25.0
+Date: Sat, 08 Jul 2023 11:31:40 +0000
+Message-ID: <242010.rc1257237693@nixpkgs.nixlore.dev>
+In-Reply-To: <242010.patch.8dea8eeed97c@nixpkgs.nixlore.dev>
+References: <242010@nixpkgs.nixlore.dev> <242010.patch.8dea8eeed97c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242049#pullrequestreview-1520691644
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242010#discussion_r1257237693
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/virter/default.nix b/pkgs/applications/virtualization/virter/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  ];
+> +
+> +  # requires network access
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "A command line tool for simple creation and cloning of virtual machines based on libvirt";
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+```suggestion
+    description = "A command line tool for simple creation and cloning of virtual machines based on libvirt";
+```
