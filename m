@@ -1,92 +1,40 @@
-From: "happysalada" <raphael@megzari.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.quantulum3: init at 0.9.0
-Date: Sat, 08 Jul 2023 04:16:02 +0000
-Message-ID: <242189.patch.03f132601abe@nixpkgs.nixlore.dev>
-In-Reply-To: <242189@nixpkgs.nixlore.dev>
-References: <242189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.rank_bm25: init at 0.2.2
+Date: Sat, 08 Jul 2023 04:30:08 +0000
+Message-ID: <242190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242189/commits/03f132601abea0b783589ad30de34ea7bfda6ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242190
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/quantulum3/default.nix     | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/quantulum3/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/quantulum3/default.nix b/pkgs/development/python-modules/quantulum3/default.nix
-new file mode 100644
-index 000000000000..364a5e6098a1
---- /dev/null
-+++ b/pkgs/development/python-modules/quantulum3/default.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, pythonAtLeast
-+, fetchFromGitHub
-+  # build inputs
-+, inflect
-+, num2words
-+, numpy
-+, scipy
-+, scikit-learn
-+, joblib
-+, wikipedia
-+, stemming
-+}:
-+let
-+  pname = "quantulum3";
-+  version = "0.9.0";
-+in
-+buildPythonPackage {
-+  inherit version pname;
-+  format = "pyproject";
-+
-+  # Pypi source package doesn't contain tests
-+  src = fetchFromGitHub {
-+    owner = "nielstron";
-+    repo = pname;
-+    rev = "9dafd76d3586aa5ea1b96164d86c73037e827294";
-+    hash = "sha256-fHztPeTbMp1aYsj+STYWzHgwdY0Q9078qXpXxtA8pPs=";
-+  };
-+
-+  disabled = pythonOlder "3.7";
-+
-+  propagatedBuildInputs = [
-+    inflect
-+    num2words
-+    numpy
-+    scipy
-+    scikit-learn
-+    joblib
-+    wikipedia
-+    stemming
-+  ];
-+
-+  pythonImportsCheck = [ "quantulum3" ];
-+
-+  meta = with lib; {
-+    description = "Library for unit extraction - fork of quantulum for python3";
-+    homepage = "https://github.com/nielstron/quantulum3";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ happysalada ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2aa15b3d2fc..ca44e5af2c7b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10552,6 +10552,8 @@ self: super: with self; {
- 
-   quantum-gateway = callPackage ../development/python-modules/quantum-gateway { };
- 
-+  quantulum3 = callPackage ../development/python-modules/quantulum3 { };
-+
-   quart = callPackage ../development/python-modules/quart { };
- 
-   quart-cors = callPackage ../development/python-modules/quart-cors { };
+package used in haystack
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242190
+base-commit: d4d822f526f1f72a450da88bf35abe132181170f
