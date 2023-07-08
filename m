@@ -1,32 +1,15 @@
-From: "Robert Hensing" <roberth@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/labeler.yml: Add lib label
-Date: Sat, 08 Jul 2023 13:05:01 +0000
-Message-ID: <242279.patch.6ac252c041f6@nixpkgs.nixlore.dev>
-In-Reply-To: <242279@nixpkgs.nixlore.dev>
-References: <242279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-nuke: 0.31.2 -> 0.32.0
+Date: Sat, 08 Jul 2023 13:05:52 +0000
+Message-ID: <242258.merged.1688821552@nixpkgs.nixlore.dev>
+In-Reply-To: <242258@nixpkgs.nixlore.dev>
+References: <242258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242279/commits/6ac252c041f6cb38d7ad9f93a2714db09d20f04c
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242258
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/labeler.yml | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index 6a60f23cfcd6..b62df03b3659 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -64,6 +64,9 @@
-   - pkgs/build-support/kernel/**/*
-   - pkgs/os-specific/linux/kernel/**/*
- 
-+"6.topic: lib":
-+  - lib/**
-+
- "6.topic: lua":
-   - pkgs/development/interpreters/lua-5/**/*
-   - pkgs/development/interpreters/luajit/**/*
+Merged into master as 36dc9c765af6357c2faa5893bc1b3b354cb04683.
