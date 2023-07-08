@@ -1,19 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "rgrunbla" <rgrunbla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: fix build on x86_64-darwin
-Date: Sat, 08 Jul 2023 06:38:53 +0000
-Message-ID: <242108.r1520661271@nixpkgs.nixlore.dev>
-In-Reply-To: <242108@nixpkgs.nixlore.dev>
-References: <242108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ns-3: v35 -> v39
+Date: Sat, 08 Jul 2023 06:52:38 +0000
+Message-ID: <242131.rc1257100237@nixpkgs.nixlore.dev>
+In-Reply-To: <242131.patch.bf9706450b12@nixpkgs.nixlore.dev>
+References: <242131@nixpkgs.nixlore.dev> <242131.patch.bf9706450b12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242108#pullrequestreview-1520661271
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242131#discussion_r1257100237
+X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/science/networking/ns-3/default.nix b/pkgs/development/libraries/science/networking/ns-3/default.nix
+> @@ -1,76 +1,104 @@
+> [...]
+>  
+> -# e.g. "optimized" or "debug". If not set, use default one
+> +  # e.g. "optimized" or "debug". If not set, use default one
+>  , build_profile ? null
+>  
+> -# --enable-examples
+> +  # --enable-examples
+>  , withExamples ? false
 
-I should also add this LGTM as an interim fix. If it gets merged to unstick the GCC build on Hydra, I include a commit to revert this hotfix in favor of the general fix.
-
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+This flag seems unused.
