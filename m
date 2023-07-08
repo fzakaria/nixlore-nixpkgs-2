@@ -1,42 +1,47 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/paperless: use toShellVars for paperless-manage
-Date: Sat, 08 Jul 2023 12:57:19 +0000
-Message-ID: <242275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/paperless: use toShellVars for paperless-manage
+Date: Sat, 08 Jul 2023 12:57:20 +0000
+Message-ID: <242275.patch.44f637aa8d93@nixpkgs.nixlore.dev>
+In-Reply-To: <242275@nixpkgs.nixlore.dev>
+References: <242275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242275/commits/44f637aa8d933ec682b461877f12125d5857657c
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The homebrewed snippet didn't escape vars properly which is an issue because PAPERLESS_OCR_USER_ARGS requires a JSON string. This also meant a discrepancy between the services' env vars and paperless-manage's.
+The homebrewed snippet didn't escape vars properly which is an issue because
+PAPERLESS_OCR_USER_ARGS requires a JSON string. This also meant a discrepancy
+between the services' env vars and paperless-manage's.
 
 Just use the correctly functioning library function for this instead.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242275
-base-commit: faafd35583566f626edb6b41dc38fba23381fea2
+ nixos/modules/services/misc/paperless.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 8fe628a40880..313d18d72bd3 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -26,14 +26,11 @@ let
+     lib.mapAttrs (_: toString) cfg.extraConfig
+   );
+ 
+-  manage =
+-    let
+-      setupEnv = lib.concatStringsSep "\n" (mapAttrsToList (name: val: "export ${name}=\"${val}\"") env);
+-    in
+-    pkgs.writeShellScript "manage" ''
+-      ${setupEnv}
+-      exec ${pkg}/bin/paperless-ngx "$@"
+-    '';
++  manage = pkgs.writeShellScript "manage" ''
++    set -o allexport # Export the following env vars
++    ${lib.toShellVars env}
++    exec ${pkg}/bin/paperless-ngx "$@"
++  '';
+ 
+   # Secure the services
+   defaultServiceConfig = {
