@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf3d: init at 1.0.0
-Date: Sat, 08 Jul 2023 20:07:50 +0000
-Message-ID: <241947.merged.1688846870@nixpkgs.nixlore.dev>
-In-Reply-To: <241947@nixpkgs.nixlore.dev>
-References: <241947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Sat, 08 Jul 2023 20:37:54 +0000
+Message-ID: <241741.c1627484877@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241947
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1627484877
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 701495af10ccf96fa8debdad1fc5f11ed24f25f7.
+> I think I've read most of the conversation, but and found no reason why. What happened?
+
+Basically he tried to implement the finalAttrs support, however it is not working. So I am suggesting to implement this later.
