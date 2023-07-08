@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vencord: Disable Updater
-Date: Sat, 08 Jul 2023 10:04:53 +0000
-Message-ID: <239578.c1627035781@nixpkgs.nixlore.dev>
-In-Reply-To: <239578@nixpkgs.nixlore.dev>
-References: <239578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: enable EFI_ZBOOT for generic compression support
+Date: Sat, 08 Jul 2023 12:55:45 +0000
+Message-ID: <239721.c1627244737@nixpkgs.nixlore.dev>
+In-Reply-To: <239721@nixpkgs.nixlore.dev>
+References: <239721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239578#issuecomment-1627035781
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239721#issuecomment-1627244737
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #242242
+> I think we also need to change the `target` here to `bzImage` (or `zImage` ?):
+> 
+> https://github.com/NixOS/nixpkgs/blob/df708463c90db17e8e5984b4ff98094f791622eb/lib/systems/platforms.nix#L379
+
+Yeah, actually, I am planning for a bigger refactor of that.
