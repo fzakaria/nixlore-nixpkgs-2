@@ -1,22 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: fix build on x86_64-darwin
-Date: Sat, 08 Jul 2023 08:06:56 +0000
-Message-ID: <242108.rc1257149661@nixpkgs.nixlore.dev>
-In-Reply-To: <242108.rc1257145630@nixpkgs.nixlore.dev>
-References: <242108@nixpkgs.nixlore.dev> <242108.rc1257145630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: 1.14.9 -> 1.14.10
+Date: Sat, 08 Jul 2023 08:07:07 +0000
+Message-ID: <242146.r1520669803@nixpkgs.nixlore.dev>
+In-Reply-To: <242146@nixpkgs.nixlore.dev>
+References: <242146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242108#discussion_r1257149661
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242146#pullrequestreview-1520669803
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-> @@ -244,6 +244,9 @@ let
->      ++ lib.optionals (langD) [
->        "--with-target-system-zlib=yes"
->      ]
-> +    ++ lib.optionals (targetPlatform.isDarwin && targetPlatform.isx86_64) [
+Approved.
 
-Thank you!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
