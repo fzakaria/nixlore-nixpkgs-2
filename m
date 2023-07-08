@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.27.0 -> 1.27.1
-Date: Sat, 08 Jul 2023 15:10:18 +0000
-Message-ID: <242245.merged.1688829018@nixpkgs.nixlore.dev>
-In-Reply-To: <242245@nixpkgs.nixlore.dev>
-References: <242245@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python310Packages.omegaconf failure to build on darwwin
+Date: Sat, 08 Jul 2023 15:11:08 +0000
+Message-ID: <242249.c1627373891@nixpkgs.nixlore.dev>
+In-Reply-To: <242249@nixpkgs.nixlore.dev>
+References: <242249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242245
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242249#issuecomment-1627373891
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d4559ff9f363c1277baaf432119a09557711f84.
+This does seem a bit strange -- is it possible the build is getting OOM-killed?  Unfortunately I don't have a Mac to test on currently -- maybe we want to let Hydra take this up once `pydevd` is building on OS X again?
