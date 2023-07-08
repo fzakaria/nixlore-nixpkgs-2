@@ -1,34 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plasma-framework: propagate kirigami2
-Date: Sat, 08 Jul 2023 08:54:45 +0000
-Message-ID: <242224.patch.74480733913b@nixpkgs.nixlore.dev>
-In-Reply-To: <242224@nixpkgs.nixlore.dev>
-References: <242224@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] [Backport release-23.05] Linux kernel updates 2023-07-05
+Date: Sat, 08 Jul 2023 09:01:18 +0000
+Message-ID: <242225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242224/commits/74480733913ba7e1fc2b738ed1a772ae4a93dea9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242225
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a dependency for all the QML bits.
----
- .../development/libraries/kde-frameworks/plasma-framework.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #241759.
 
-diff --git a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
-index cf118beaabce..3d1e6bfb23d4 100644
---- a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
-+++ b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
-@@ -13,8 +13,8 @@ mkDerivation {
-   buildInputs = [
-     kactivities karchive kconfig kconfigwidgets kcoreaddons kdbusaddons
-     kdeclarative kglobalaccel kguiaddons ki18n kiconthemes kio knotifications
--    kwayland kwindowsystem kxmlgui qtdeclarative qtscript qtx11extras kirigami2
-+    kwayland kwindowsystem kxmlgui qtdeclarative qtscript qtx11extras
-     qtquickcontrols2
-   ];
--  propagatedBuildInputs = [ kpackage kservice qtbase ];
-+  propagatedBuildInputs = [ kpackage kservice qtbase kirigami2 ];
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242225
+base-commit: 231228802ed1627d2991a1dcd6a0d8a625a2106a
