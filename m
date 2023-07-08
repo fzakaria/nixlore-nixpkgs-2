@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird*: update to 102.13.0
-Date: Sat, 08 Jul 2023 12:43:08 +0000
-Message-ID: <242203.merged.1688820188@nixpkgs.nixlore.dev>
-In-Reply-To: <242203@nixpkgs.nixlore.dev>
-References: <242203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] thunderbird*: update to 102.13.0
+Date: Sat, 08 Jul 2023 12:43:48 +0000
+Message-ID: <242270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242203
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242270
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f6d1b66d5a39e2200da5ce602eaf3a55cccaae7.
+Bot-based backport to `release-23.05`, triggered by a label in #242203.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242270
+base-commit: 3480280ad564f81589be9266b3942826927baa97
