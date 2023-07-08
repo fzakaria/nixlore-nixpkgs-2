@@ -1,24 +1,40 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jboynyc" <jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document non-interaction of `mkRenamedOptionModule` and `freeformType` or `attrsOf`
-Date: Sat, 08 Jul 2023 14:15:27 +0000
-Message-ID: <242288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/croodle: init
+Date: Sat, 08 Jul 2023 14:17:30 +0000
+Message-ID: <242289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242288
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242289
+X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-              I would guess that `mkRenamedOptionModule` doesn't work because the paths involved aren't actually options. Are you referring to this?
+###### Description of changes
 
-``error: evaluation aborted with the following error message: 'cannot find attribute `services.kubo.settings.Experimental.AcceleratedDHTClient''``
+Add service module for [croodle](https://github.com/jelhan/croodle) web app to NixOS.
 
-If it's not a true option, it's not guaranteed to exist, and `mkRenamedOptionModule` wouldn't be designed to deal with such a situation. Maybe we should have a `mkRenamedSettingModule` that works for attributes that may not exist? It won't be able to remove the attribute at the old location though (something `mkRenamedOptionModule` can't do either). So then it may have to be `mkRemovedSettingModule`? That way we force the user to remove or rename it. It'd be little more than an assertion though.
+###### Things done
 
-cc @infinisil
-
-_Originally posted by @roberth in https://github.com/NixOS/nixpkgs/issues/241481#issuecomment-1627233672_
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/242288
+GitHub: https://github.com/NixOS/nixpkgs/pull/242289
+base-commit: c96b386640b0c11bbb6d878d86ec39629ab92997
