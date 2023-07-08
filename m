@@ -1,19 +1,23 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-lnd-exporter: unstable-2021-03-26 -> 0.2.7
-Date: Sat, 08 Jul 2023 22:46:17 +0000
-Message-ID: <242176.r1520822267@nixpkgs.nixlore.dev>
-In-Reply-To: <242176@nixpkgs.nixlore.dev>
-References: <242176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse-archive: init at 0.1.14
+Date: Sat, 08 Jul 2023 22:51:04 +0000
+Message-ID: <242304.rc1257383047@nixpkgs.nixlore.dev>
+In-Reply-To: <242304.patch.2f456dc31c0b@nixpkgs.nixlore.dev>
+References: <242304@nixpkgs.nixlore.dev> <242304.patch.2f456dc31c0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242176#pullrequestreview-1520822267
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242304#discussion_r1257383047
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/filesystems/fuse-archive/default.nix b/pkgs/tools/filesystems/fuse-archive/default.nix
+> @@ -0,0 +1,45 @@
+> +{ lib
+> +, pkgs
 
-lgtm, thanks!
+**Do not use** `pkgs` as a parameter.
 
-Reviewed-by: mmilata <mmilata@users.noreply.github.com>
+```suggestion
+```
