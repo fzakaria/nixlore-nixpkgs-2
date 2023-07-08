@@ -1,64 +1,39 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `qt5 now uses makeScopeWithSplicing which does not have "overrideScope'"` warning during `nix search`
-Date: Sat, 08 Jul 2023 18:41:15 +0000
-Message-ID: <242320@nixpkgs.nixlore.dev>
+Subject: NixOS GNOME Installation Bug
+Date: Sat, 08 Jul 2023 18:56:01 +0000
+Message-ID: <242321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242320
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242321
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-
-When doing an uncached `nix search nixpkgs-flake-name keyword`,
-```
-trace: warning: qt5 now uses makeScopeWithSplicing which does not have "overrideScope'", use "overrideScope".
-```
-will pop up between the search results.
+I am experiencing a bug when installing NixOS (GNOME). All of my previous installations were perfect, but when I try to install nixos-gnome-23.05.1784.d8bb6c681cf-x86_64-linux.iso, the GNOME desktop environment (DE) starts glitching. I even tried the second option from the boot menu, but it only helped temporarily. After the installer finishes and the PC reboots, I am unable to use it because the GNOME DE continues to glitch.
+Thanks for your time!
 
 ### Steps To Reproduce
-
-Note that warning won't shows up again after the search is cached.
-
-Steps to reproduce the behavior:
-1. Use experimental features nix-command and flakes.
-2. `nix search github:NixOS/nixpkgs/nixos-unstable foo`.
-3. See error.
+Steps to reproduce the behavior
+1    Download the NixOS (GNOME) ISO image.
+2    Boot from the ISO image.
+3    Select the "Install NixOS" option. (It starts glitching the moment the GNOME DE shows up.)
+4    Follow the on-screen instructions to install NixOS. (That is the second option from the boot menu installer.)
+5    After the installation is complete, reboot the PC.
+6    The GNOME DE will start glitching.
 
 ### Expected behavior
+The GNOME DE should start up and run smoothly.
 
-The warning not popping up during `nix search`.
-
-### Screenshots
-```
- legacyPackages.x86_64-linux.home-assistant-component-tests.foobot (2023.7.1)
-  Open source home automation that puts local control and privacy first
-
-* legacyPackages.x86_64-linux.jimtcl (0.82)
-  An open source small-footprint implementation of the Tcl programming language
-trace: warning: qt5 now uses makeScopeWithSplicing which does not have "overrideScope'", use "overrideScope".
-
-* legacyPackages.x86_64-linux.mympd (10.3.3)
-  A standalone and mobile friendly web mpd client with a tiny footprint and advanced features
-```
 ### Additional context
-Add any other context about the problem here.
+The GNOME DE starts glitching and is unusable.
 
-### Notify maintainers
+Version:
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.20230604.e7603eb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0`
- - nixpkgs: `/nix/store/yd0l7092ykql0k60fn1jxlqxl16wp4vn-source`
-```
+NixOS 23.05
+
+Thank you for your time!
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/242320
+GitHub: https://github.com/NixOS/nixpkgs/issues/242321
