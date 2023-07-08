@@ -1,42 +1,71 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gegl:_0.4.44_=E2=86=92_0.4.46?=
-Date: Sat, 08 Jul 2023 19:50:36 +0000
-Message-ID: <242333@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gegl:_0.4.44_=E2=86=92_0.4.46?=
+Date: Sat, 08 Jul 2023 19:50:37 +0000
+Message-ID: <242333.patch.542ba582df4c@nixpkgs.nixlore.dev>
+In-Reply-To: <242333@nixpkgs.nixlore.dev>
+References: <242333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242333/commits/542ba582df4c53df3a300a701c78c72b25ea161f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Waiting on upstream: https://gitlab.gnome.org/GNOME/gegl/-/merge_requests/136
-
 https://gitlab.gnome.org/GNOME/gegl/-/compare/GEGL_0_4_44...GEGL_0_4_46
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242333
-base-commit: 1a6da131563b2134cf21d56471880d28d89d978d
+ pkgs/development/libraries/gegl/default.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+index bd4aea3210f2..914d72a7fe8a 100644
+--- a/pkgs/development/libraries/gegl/default.nix
++++ b/pkgs/development/libraries/gegl/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch2
+ , pkg-config
+ , vala
+ , gobject-introspection
+@@ -37,16 +38,25 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gegl";
+-  version = "0.4.44";
++  version = "0.4.46";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "dev";
+ 
+   src = fetchurl {
+-    url = "https://download.gimp.org/pub/gegl/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "CkzbQWNeQGoISc0NPwPK99l8q4qhPShwfVMtAInVYSY=";
++    url = "https://download.gimp.org/pub/gegl/${lib.versions.majorMinor version}/gegl-${version}.tar.xz";
++    hash = "sha256-0LOySBvId0xfPQpIdhGRAWbRju+COoWfuR54Grex6JI=";
+   };
+ 
++  patches = [
++    # https://gitlab.gnome.org/GNOME/gegl/-/merge_requests/136
++    # Fix missing libm dependency.
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/gegl/-/commit/ee970f10f4fe442cbf8a4f5cb94049deab33e786.patch";
++      hash = "sha256-0LLKH+Gg+1H83kN7hJGK2u+oLrw7Hxed7R4tTwT3C5s=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     gettext
+@@ -104,10 +114,6 @@ stdenv.mkDerivation rec {
+     "-Djasper=disabled"
+   ];
+ 
+-  # TODO: Fix missing math symbols in gegl seamless clone.
+-  # It only appears when we use packaged poly2tri-c instead of vendored one.
+-  env.NIX_CFLAGS_COMPILE = "-lm";
+-
+   postPatch = ''
+     chmod +x tests/opencl/opencl_test.sh
+     patchShebangs tests/ff-load-save/tests_ff_load_save.sh tests/opencl/opencl_test.sh tools/xml_insert.sh
