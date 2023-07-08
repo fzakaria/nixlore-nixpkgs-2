@@ -1,42 +1,60 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shairport-sync: fix cross compilation
-Date: Sat, 08 Jul 2023 22:05:28 +0000
-Message-ID: <242350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shairport-sync: fix cross compilation
+Date: Sat, 08 Jul 2023 22:05:29 +0000
+Message-ID: <242350.patch.79a6b47f7002@nixpkgs.nixlore.dev>
+In-Reply-To: <242350@nixpkgs.nixlore.dev>
+References: <242350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242350/commits/79a6b47f7002a5fa8736a3ffae10e913ef4133bd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Tools from the glib.dev output need to be in PATH for cross compilation to work. Not sure if there is a cleaner way than my string trick to do it…
+- Tools from the glib.dev output need to be in PATH for cross
+  compilation to work. Not sure if there is a cleaner way than my string
+  trick to do it…
 
-- The upstream configure script neglects to check for $AR properly, so we need to pass it explicitly.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- The upstream configure script neglects to check for $AR properly, so
+  we need to pass it explicitly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242350
-base-commit: 12b153bba917a9d8fa18fa259f99dbc7760d3390
+ pkgs/servers/shairport-sync/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
+index 40a02c3ce084..e7f83db00940 100644
+--- a/pkgs/servers/shairport-sync/default.nix
++++ b/pkgs/servers/shairport-sync/default.nix
+@@ -49,7 +49,21 @@ stdenv.mkDerivation rec {
+     hash = "sha256-EKt5mH9GmzeR4zdPDFOt26T9STpG1khVrY4DFIv5Maw=";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    # For glib we want the `dev` output for the same library we are
++    # also linking against, since pkgsHostTarget.glib.dev exposes
++    # some extra tools that are built for build->host execution.
++    # To achieve this, we coerce the output to a string to prevent
++    # mkDerivation's splicing logic from kicking in.
++    "${glib.dev}"
++  ];
++
++  makeFlags = [
++    # Workaround for https://github.com/mikebrady/shairport-sync/issues/1705
++    "AR=${stdenv.cc.bintools.targetPrefix}ar"
++  ];
+ 
+   buildInputs = [
+     openssl
+@@ -100,6 +114,8 @@ stdenv.mkDerivation rec {
+   ++ optional enableLibdaemon "--with-libdaemon"
+   ++ optional enableAirplay2 "--with-airplay-2";
+ 
++  strictDeps = true;
++
+   meta = with lib; {
+     homepage = "https://github.com/mikebrady/shairport-sync";
+     description = "Airtunes server and emulator with multi-room capabilities";
