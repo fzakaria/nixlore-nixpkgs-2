@@ -1,19 +1,27 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/networkd: add networkd-global useDHCP option
-Date: Sat, 08 Jul 2023 18:24:59 +0000
-Message-ID: <242158.c1627452343@nixpkgs.nixlore.dev>
-In-Reply-To: <242158@nixpkgs.nixlore.dev>
-References: <242158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos: Disable nix-channel
+Date: Sat, 08 Jul 2023 18:50:13 +0000
+Message-ID: <242098.rc1257335607@nixpkgs.nixlore.dev>
+In-Reply-To: <242098.rc1256550693@nixpkgs.nixlore.dev>
+References: <242098@nixpkgs.nixlore.dev> <242098.rc1256550693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242158#issuecomment-1627452343
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242098#discussion_r1257335607
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->
-> You can use NetworkManager and have `networking.useDHCP` set.
-> 
+> diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
+> @@ -21,13 +22,42 @@ in
+> [...]
+> +        default =
+> +          if cfg.channel.enable
+> +          then [
+> +            "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
+> +            "nixos-config=/etc/nixos/configuration.nix"
+> +            "/nix/var/nix/profiles/per-user/root/channels"
+> +          ]
+> +          else [];
 
-Oh I so desperately wish I knew that earlier. That option wouldn't try to manage any of my interfaces?
+This is not exactly equal to the documented default. Let's keep them in sync, and see other comment.
