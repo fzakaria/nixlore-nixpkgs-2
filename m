@@ -1,82 +1,42 @@
-From: "happysalada" <raphael@megzari.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.rank_bm25: init at 0.2.2
-Date: Sat, 08 Jul 2023 04:30:09 +0000
-Message-ID: <242190.patch.0c24d83d69f4@nixpkgs.nixlore.dev>
-In-Reply-To: <242190@nixpkgs.nixlore.dev>
-References: <242190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkd: allow state ranges in RequiredForOnline
+Date: Sat, 08 Jul 2023 04:39:55 +0000
+Message-ID: <242191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242190/commits/0c24d83d69f42864d2f3883a25b2120e6a78a8aa
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242191
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rank_bm25/default.nix      | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/rank_bm25/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/rank_bm25/default.nix b/pkgs/development/python-modules/rank_bm25/default.nix
-new file mode 100644
-index 000000000000..4019864f27d6
---- /dev/null
-+++ b/pkgs/development/python-modules/rank_bm25/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, numpy
-+}:
-+let
-+  pname = "rank_bm25";
-+  version = "0.2.2";
-+in
-+buildPythonPackage {
-+  inherit version pname;
-+  format = "setuptools";
-+
-+  # Pypi source package doesn't contain tests
-+  src = fetchFromGitHub {
-+    owner = "dorianbrown";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-+BxQBflMm2AvCLAFFj52Jpkqn+KErwYXU1wztintgOg=";
-+  };
-+
-+  disabled = pythonOlder "3.7";
-+
-+  postPatch = ''
-+    # Upstream doesn't provide a PKG-INFO file
-+    substituteInPlace setup.py --replace "get_version()" "'${version}'"
-+  '';
-+
-+  propagatedBuildInputs = [
-+    numpy
-+  ];
-+
-+  pythonImportsCheck = [ "rank_bm25" ];
-+
-+  meta = with lib; {
-+    description = "A Collection of BM25 Algorithms in Python";
-+    homepage = "https://github.com/dorianbrown/rank_bm25";
-+    changelog = "https://github.com/dorianbrown/rank_bm25/releases/tag/${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ happysalada ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 919ef010c48f..1b7d7c3bc871 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10598,6 +10598,8 @@ self: super: with self; {
- 
-   rangehttpserver = callPackage ../development/python-modules/rangehttpserver { };
- 
-+  rank_bm25 = callPackage ../development/python-modules/rank_bm25 { };
-+
-   rapidfuzz = callPackage ../development/python-modules/rapidfuzz { };
- 
-   rapidfuzz-capi = callPackage ../development/python-modules/rapidfuzz-capi { };
+RequiredForOnline takes a boolean or a minimum operational state and an optional maximum operational state. In the latter case, range values are separated with colon.
+
+See https://www.freedesktop.org/software/systemd/man/systemd.network.html#RequiredForOnline=
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242191
+base-commit: a9fea43703c233740cd6200f1acd6af06e160bd0
