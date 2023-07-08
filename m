@@ -2,16 +2,14 @@ From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: add tzdata as dependency and set tzdir env var
 Date: Sat, 08 Jul 2023 02:58:52 +0000
-Message-ID: <199163.c1626587265@nixpkgs.nixlore.dev>
+Message-ID: <199163.closed.1688785132@nixpkgs.nixlore.dev>
 In-Reply-To: <199163@nixpkgs.nixlore.dev>
 References: <199163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199163#issuecomment-1626587265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199163
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm closing this as:
-- It's stale
-- The env var approach will possibly break other software
+Closed without merging.
