@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] GNOME updates 2023-07-04
-Date: Sat, 08 Jul 2023 19:52:52 +0000
-Message-ID: <241586.c1627477320@nixpkgs.nixlore.dev>
-In-Reply-To: <241586@nixpkgs.nixlore.dev>
-References: <241586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iperf3d: init at 1.0.0
+Date: Sat, 08 Jul 2023 20:07:50 +0000
+Message-ID: <241947.merged.1688846870@nixpkgs.nixlore.dev>
+In-Reply-To: <241947@nixpkgs.nixlore.dev>
+References: <241947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241586#issuecomment-1627477320
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241947
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened an [upstream fix for the GEGL issue](https://gitlab.gnome.org/GNOME/gegl/-/merge_requests/136) and moved the update to https://github.com/NixOS/nixpkgs/pull/242333 until we get a response from upstream.
+Merged into master as 701495af10ccf96fa8debdad1fc5f11ed24f25f7.
