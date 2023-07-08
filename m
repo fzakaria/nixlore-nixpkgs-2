@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.3.4-zen1 -> 6.4.1-zen1; linuxKernel.kernels.linux_lqx: 6.3.4-lqx1 -> 6.3.11-lqx2
-Date: Sat, 08 Jul 2023 12:12:27 +0000
-Message-ID: <240977.c1627197014@nixpkgs.nixlore.dev>
-In-Reply-To: <240977@nixpkgs.nixlore.dev>
-References: <240977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lkl: Let `mount` find `lklfuse` mount helper
+Date: Sat, 08 Jul 2023 12:45:35 +0000
+Message-ID: <240820.merged.1688820335@nixpkgs.nixlore.dev>
+In-Reply-To: <240820@nixpkgs.nixlore.dev>
+References: <240820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240977#issuecomment-1627197014
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240820
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this be backported to stable, due to CVE-2023-3269?
-
-Manually done here: https://github.com/NixOS/nixpkgs/pull/242262
+Merged into master as 141f167f1430b4c712b73321c4f182261e88329c.
