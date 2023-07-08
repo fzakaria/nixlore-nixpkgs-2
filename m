@@ -1,42 +1,89 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] buildNpmPackage: add npmWorkspace and npmPruneFlags args
-Date: Sat, 08 Jul 2023 12:30:51 +0000
-Message-ID: <242266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildNpmPackage: add npmWorkspace and npmPruneFlags args
+Date: Sat, 08 Jul 2023 12:30:52 +0000
+Message-ID: <242266.patch.6ee937b739c7@nixpkgs.nixlore.dev>
+In-Reply-To: <242266@nixpkgs.nixlore.dev>
+References: <242266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242266/commits/6ee937b739c7cb229943f4a07ffadaaf36177da4
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Manual backport of #233804 and #230157
-
-This is a backwards-compatible change, but I'm going to let #233804 cook on master a bit to ensure there's no trouble from it before marking this as ready
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 19e48f0da9d62be9b936ca4a33f6df23a7a123b2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242266
-base-commit: 3480280ad564f81589be9266b3942826927baa97
+ pkgs/build-support/node/build-npm-package/default.nix     | 6 +++++-
+ .../node/build-npm-package/hooks/npm-build-hook.sh        | 2 +-
+ .../node/build-npm-package/hooks/npm-install-hook.sh      | 8 ++++----
+ 3 files changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+index 1c3fb6a74efc..357a0bd07322 100644
+--- a/pkgs/build-support/node/build-npm-package/default.nix
++++ b/pkgs/build-support/node/build-npm-package/default.nix
+@@ -22,7 +22,7 @@
+ , npmBuildScript ? "build"
+   # Flags to pass to all npm commands.
+ , npmFlags ? [ ]
+-  # Flags to pass to `npm ci` and `npm prune`.
++  # Flags to pass to `npm ci`.
+ , npmInstallFlags ? [ ]
+   # Flags to pass to `npm rebuild`.
+ , npmRebuildFlags ? [ ]
+@@ -30,6 +30,10 @@
+ , npmBuildFlags ? [ ]
+   # Flags to pass to `npm pack`.
+ , npmPackFlags ? [ ]
++  # Flags to pass to `npm prune`.
++, npmPruneFlags ? npmInstallFlags
++  # Value for npm `--workspace` flag and directory in which the files to be installed are found.
++, npmWorkspace ? null
+ , ...
+ } @ args:
+ 
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+index b712e3a0543a..c341f672363a 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+@@ -14,7 +14,7 @@ npmBuildHook() {
+         exit 1
+     fi
+ 
+-    if ! npm run "$npmBuildScript" $npmBuildFlags "${npmBuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
++    if ! npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" $npmBuildFlags "${npmBuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
+         echo
+         echo 'ERROR: `npm build` failed'
+         echo
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+index 4282419d5d6b..b17fb552cc6b 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+@@ -13,8 +13,8 @@ npmInstallHook() {
+     while IFS= read -r file; do
+         local dest="$packageOut/$(dirname "$file")"
+         mkdir -p "$dest"
+-        cp "$file" "$dest"
+-    done < <(@jq@ --raw-output '.[0].files | map(.path) | join("\n")' <<< "$(npm pack --json --dry-run $npmPackFlags "${npmPackFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}")")
++        cp "${npmWorkspace-.}/$file" "$dest"
++    done < <(@jq@ --raw-output '.[0].files | map(.path) | join("\n")' <<< "$(npm pack --json --dry-run ${npmWorkspace+--workspace=$npmWorkspace} $npmPackFlags "${npmPackFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}")")
+ 
+     while IFS=" " read -ra bin; do
+         mkdir -p "$out/bin"
+@@ -22,13 +22,13 @@ npmInstallHook() {
+     done < <(@jq@ --raw-output '(.bin | type) as $typ | if $typ == "string" then
+         .name + " " + .bin
+         elif $typ == "object" then .bin | to_entries | map(.key + " " + .value) | join("\n")
+-        else "invalid type " + $typ | halt_error end' package.json)
++        else "invalid type " + $typ | halt_error end' "${npmWorkspace-.}/package.json")
+ 
+     local -r nodeModulesPath="$packageOut/node_modules"
+ 
+     if [ ! -d "$nodeModulesPath" ]; then
+         if [ -z "${dontNpmPrune-}" ]; then
+-            npm prune --omit dev --no-save $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
++            npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} $npmPruneFlags "${npmPruneFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
+         fi
+ 
+         find node_modules -maxdepth 1 -type d -empty -delete
