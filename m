@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Refactor zig
-Date: Sat, 08 Jul 2023 00:54:28 +0000
-Message-ID: <242153.rc1256687627@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2023 00:58:14 +0000
+Message-ID: <242153.rc1256691461@nixpkgs.nixlore.dev>
 In-Reply-To: <242153.rc1256635587@nixpkgs.nixlore.dev>
 References: <242153@nixpkgs.nixlore.dev> <242153.rc1256635587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242153#discussion_r1256687627
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242153#discussion_r1256691461
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,17 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    export HOME=$TMPDIR;
 > +  '';
 
-Well, if I am undertstanding your point, the Zig compiler writes and reads cache files, even as part of its own bootstrapping.
-
-Given this, the options I can envise are
-- disabling cache (via env vars or cmdline params)
-- setting cache directory (via env vars or cmdline params)
-
-If I understood the code, `ZIG_GLOBAL_CACHE_DIR` is the variable created in order to hold this cache. Therefore, in a first sight, I would use something like
-
-```nix
-env.ZIG_GLOBAL_CACHE_DIR = "$NIX_BUILD_TOP/zig-cache";
-```
-
-or something similar.
-However I do not remember if this is allowed.
+I think the code to set `HOME` (or even better would be `XDG_CACHE_HOME`) is fine. My offer is to make an upstream change that simplifies the nix package. However, I do not see any possible improvement. Perhaps it is fine as-is, and it is expected for nix to override the cache directory as part of the package.
