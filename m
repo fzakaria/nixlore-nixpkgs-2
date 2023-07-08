@@ -1,25 +1,27 @@
-From: "6hD77QdX" <6hD77QdX@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Moosync
-Date: Sat, 08 Jul 2023 23:10:00 +0000
-Message-ID: <242361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cctools-llvm: match binutils targetPrefix definition
+Date: Sat, 08 Jul 2023 23:11:23 +0000
+Message-ID: <242316.rc1257384582@nixpkgs.nixlore.dev>
+In-Reply-To: <242316.rc1257384200@nixpkgs.nixlore.dev>
+References: <242316@nixpkgs.nixlore.dev> <242316.rc1257384200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242361
-X-GitHub-Login: 6hD77QdX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242316#discussion_r1257384582
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/os-specific/darwin/cctools/llvm.nix b/pkgs/os-specific/darwin/cctools/llvm.nix
+> @@ -77,13 +87,16 @@ stdenv.mkDerivation {
+> [...]
+> +  '' + lib.optionalString useClangAssembler ''
+>      # Use the clang-integrated assembler instead of using `as` from cctools.
+>      makeWrapper "${lib.getBin llvmPackages.clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
+>        --add-flags "-x assembler -integrated-as -c"
+>  
+> +  '' + lib.optionalString useLLVMArchiver ''
+>      ln -s "${lib.getBin llvmPackages.bintools-unwrapped}/bin/llvm-ar" "$out/bin/${targetPrefix}ar"
+>      ${linkManPages llvmPackages.llvm-manpages "llvm-ar" "ar"}
 
-Music player capable of playing local audio or from Youtube, Spotify and many more
-
-**Metadata**
-
-* homepage URL: https://moosync.app/
-* source URL: https://github.com/Moosync/Moosync
-* license: GPL-3.0
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/242361
+The other changes can be dropped since they’re not necessary with this fix. The `enableClangAssembler` can also stay with #242202 since there’s a fix already for the GCC failure.
