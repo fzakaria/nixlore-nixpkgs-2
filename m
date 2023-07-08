@@ -1,45 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustypaste-cli: 0.5.0 -> 0.6.0
-Date: Sat, 08 Jul 2023 20:44:43 +0000
-Message-ID: <242341.patch.e2ccfa8d8145@nixpkgs.nixlore.dev>
-In-Reply-To: <242341@nixpkgs.nixlore.dev>
-References: <242341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: Fix build instructions
+Date: Sat, 08 Jul 2023 20:49:36 +0000
+Message-ID: <242326.rc1257354476@nixpkgs.nixlore.dev>
+In-Reply-To: <242326.rc1257340072@nixpkgs.nixlore.dev>
+References: <242326@nixpkgs.nixlore.dev> <242326.rc1257340072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242341/commits/e2ccfa8d8145d91fa8124e511ef7a57d8163a129
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242326#discussion_r1257354476
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/orhun/rustypaste-cli/compare/v0.5.0...v0.6.0
+> diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+> @@ -2,26 +2,13 @@
+> [...]
+> -You can quickly check your edits with `make`:
+> +You can check your edits with `nix-build`:
+>  
+>  ```ShellSession
+> -$ cd /path/to/nixpkgs/doc
+> -$ nix-shell
+> -[nix-shell]$ make
+> +[nixpkgs]$ nix-build ./doc
 
-Changelog: https://github.com/orhun/rustypaste-cli/blob/v0.6.0/CHANGELOG.md
----
- pkgs/tools/misc/rustypaste-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/rustypaste-cli/default.nix b/pkgs/tools/misc/rustypaste-cli/default.nix
-index dc0c03fdc819..807db491a51d 100644
---- a/pkgs/tools/misc/rustypaste-cli/default.nix
-+++ b/pkgs/tools/misc/rustypaste-cli/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustypaste-cli";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "rustypaste-cli";
-     rev = "v${version}";
--    hash = "sha256-lMXd/wllk/67W3dJr/ps36s/p+tMCyu2HU9gWYubejw=";
-+    hash = "sha256-wAaicErRqQcOlxjTpG7sL4Fx8mZgfqVPFoaHdTlHLew=";
-   };
- 
--  cargoHash = "sha256-6ddjSP072+jYjPVcTZcQndM1pElUE30hU3M/sf5Lnsk=";
-+  cargoHash = "sha256-lON5BpV85lnTyYy0TXERkfLd84cBhte0F6EwHTMON/A=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+`nix-build ./doc` wouldn't work where the file is located, so there's some ambiguity, but none that isn't easily resolved by inference. I guess that's where we draw the line then?
