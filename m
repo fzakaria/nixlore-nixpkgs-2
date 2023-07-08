@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
-Date: Fri, 07 Jul 2023 23:21:06 +0000
-Message-ID: <237838.c1626354642@nixpkgs.nixlore.dev>
-In-Reply-To: <237838@nixpkgs.nixlore.dev>
-References: <237838@nixpkgs.nixlore.dev>
+Subject: Re: firefox gets wrong timezone on NixOS
+Date: Sat, 08 Jul 2023 08:03:20 +0000
+Message-ID: <238025.c1626903392@nixpkgs.nixlore.dev>
+In-Reply-To: <238025@nixpkgs.nixlore.dev>
+References: <238025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#issuecomment-1626354642
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238025#issuecomment-1626903392
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2407
+with firefox 115 timezone issue is back ... I guess until we hear back from upstream workaround is to set TZ
