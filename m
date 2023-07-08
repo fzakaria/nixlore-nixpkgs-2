@@ -1,49 +1,43 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] linux-rt_5_4: 5.4.242-rt81 -> 5.4.248-rt83
+Subject: [PATCH 1/1] python311Packages.pontos: 23.7.4 -> 23.7.5
 Date: Sat, 08 Jul 2023 09:01:24 +0000
-Message-ID: <242225.patch.c0f2421e390b@nixpkgs.nixlore.dev>
-In-Reply-To: <242225@nixpkgs.nixlore.dev>
-References: <242225@nixpkgs.nixlore.dev>
+Message-ID: <242226.patch.687cbbacc9a7@nixpkgs.nixlore.dev>
+In-Reply-To: <242226@nixpkgs.nixlore.dev>
+References: <242226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242225/commits/c0f2421e390b08478e1e8cde14f718dd9dcee1b6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242226/commits/687cbbacc9a7bcf700384d55ac77036e9b47ee34
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 76910c64d5afe368135eb720816f79c56ae3e880)
----
- pkgs/os-specific/linux/kernel/linux-rt-5.4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/greenbone/pontos/compare/refs/tags/v23.7.4...v23.7.5
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-index 821e11802e50..064922fb3550 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
+Changelog: https://github.com/greenbone/pontos/releases/tag/v23.7.5
+---
+ pkgs/development/python-modules/pontos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
+index 65318d92864f..8ef4b30c7fe7 100644
+--- a/pkgs/development/python-modules/pontos/default.nix
++++ b/pkgs/development/python-modules/pontos/default.nix
+@@ -18,7 +18,7 @@
  
- let
--  version = "5.4.242-rt81"; # updated by ./update-rt.sh
-+  version = "5.4.248-rt83"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -14,14 +14,14 @@ in buildLinux (args // {
+ buildPythonPackage rec {
+   pname = "pontos";
+-  version = "23.7.4";
++  version = "23.7.5";
+   format = "pyproject";
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "0a7wfi84p74qsnbj1vamz4qxzp94v054jp1csyfl0blz3knrlbql";
-+    sha256 = "0d9yn51rg59k39h0w6wmvjqz9n7najm9x8yb79rparbcwwrd3gis";
+   disabled = pythonOlder "3.9";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "greenbone";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-gYb3sTu0/HNakV2dCjo+YUT5JJu7IX4GhT3187HqTB0=";
++    hash = "sha256-DYlJ/xI/V+T/Am4SASVg/L7/uTAeUVM63aqxyMG6o+4=";
    };
  
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "1wszhzw9ic018x3jiz8x1ffxxg30wpy4db7hja44b661p9fjm1dc";
-+      sha256 = "1rr4vnynxwmlgnm5xq1m0xhykh72lkv2lsginbh5nk60k3qwizh2";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+   nativeBuildInputs = [
