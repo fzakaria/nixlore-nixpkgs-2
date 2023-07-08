@@ -1,40 +1,74 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appcleaner: init at 3.6.8
-Date: Sat, 08 Jul 2023 13:52:07 +0000
-Message-ID: <242285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appcleaner: init at 3.6.8
+Date: Sat, 08 Jul 2023 13:52:08 +0000
+Message-ID: <242285.patch.296682e70cc2@nixpkgs.nixlore.dev>
+In-Reply-To: <242285@nixpkgs.nixlore.dev>
+References: <242285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242285/commits/296682e70cc2dff231cde3b9cfde8e32634a9cfa
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Uninstall unwanted apps https://freemacsoft.net/appcleaner
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242285
-base-commit: 235fde44a5a18d1e3a0c264f27904a920958cc18
+ pkgs/applications/misc/appcleaner/default.nix | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/misc/appcleaner/default.nix
+
+diff --git a/pkgs/applications/misc/appcleaner/default.nix b/pkgs/applications/misc/appcleaner/default.nix
+new file mode 100644
+index 000000000000..eff32c76f988
+--- /dev/null
++++ b/pkgs/applications/misc/appcleaner/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, unzip
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "appcleaner";
++  version = "3.6.8";
++
++  src = fetchurl {
++    url = "https://freemacsoft.net/downloads/AppCleaner_${finalAttrs.version}.zip";
++    hash = "sha256-4BL3KUQkc8IOfM4zSwAYJSHktmcupoGzSTGxgP6z1r4=";
++  };
++  dontUnpack = true;
++
++  nativeBuildInputs = [ unzip ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    unzip -d $out/Applications $src
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Uninstall unwanted apps";
++    homepage = "https://freemacsoft.net/appcleaner";
++    license = licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ emilytrau Enzime ];
++    platforms = platforms.darwin;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc40bf8e3653..d3819cef974b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29798,6 +29798,8 @@ with pkgs;
+   apngasm = callPackage ../applications/graphics/apngasm { };
+   apngasm_2 = callPackage ../applications/graphics/apngasm/2.nix { };
+ 
++  appcleaner = callPackage ../applications/misc/appcleaner { };
++
+   appeditor = callPackage ../applications/misc/appeditor { };
+ 
+   appgate-sdp = callPackage ../applications/networking/appgate-sdp { };
