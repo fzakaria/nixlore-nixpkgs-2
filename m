@@ -1,38 +1,44 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spruce: unstable-2022-02-10 -> 1.30.2
-Date: Sat, 08 Jul 2023 02:18:57 +0000
-Message-ID: <242163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spruce: unstable-2022-02-10 -> 1.30.2
+Date: Sat, 08 Jul 2023 02:18:58 +0000
+Message-ID: <242163.patch.fe83b72f7d77@nixpkgs.nixlore.dev>
+In-Reply-To: <242163@nixpkgs.nixlore.dev>
+References: <242163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242163/commits/fe83b72f7d775662a8ddc4d2581fe1554fccbc3e
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242163
-base-commit: 0ed682c3841137f3d613c084832edfadf852e1df
+ pkgs/development/tools/misc/spruce/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/spruce/default.nix b/pkgs/development/tools/misc/spruce/default.nix
+index 7c10a6ee0ca7..9db1c5613dda 100644
+--- a/pkgs/development/tools/misc/spruce/default.nix
++++ b/pkgs/development/tools/misc/spruce/default.nix
+@@ -2,17 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "spruce";
+-  version = "unstable-2022-02-10";
++  version = "1.30.2";
+ 
+   src = fetchFromGitHub {
+     owner = "geofffranks";
+     repo = pname;
+-    rev = "473931f33fceae90b3f5cfb7616c296343a9559b";
+-    sha256 = "sha256-TFyWkoAKmj3KH2pqhVKMtP6QKTtu0s7H5gNP+fotUzg=";
++    rev = "v${version}";
++    hash = "sha256-flY81xiUfOyfdavhF0AyIwrB2G8N6BWltdGMT2uf9Co=";
+   };
+ 
+-  deleteVendor = true;
+-  vendorSha256 = "sha256-VeC5c/BgcxK3Qawb2QOhqtfTIgbQbrQj546zX6yPD+s=";
++  vendorHash = null;
+ 
+   meta = with lib; {
+     description = "A BOSH template merge tool";
