@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsegfault: fix darwin build
-Date: Sat, 08 Jul 2023 05:28:36 +0000
-Message-ID: <233706.merged.1688794116@nixpkgs.nixlore.dev>
-In-Reply-To: <233706@nixpkgs.nixlore.dev>
-References: <233706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11/display-managers: don't touch graphical-session.target in xsession-wrapper
+Date: Sat, 08 Jul 2023 05:59:52 +0000
+Message-ID: <233981.c1626878999@nixpkgs.nixlore.dev>
+In-Reply-To: <233981@nixpkgs.nixlore.dev>
+References: <233981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233706
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233981#issuecomment-1626878999
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aab4597102a14ffaef6be6504c77e00c97f4aad3.
+The tests do pass, but this may have unexpected side effects that are not caught by the test.
