@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] groff: 1.22.4 -> 1.23.0
-Date: Sun, 09 Jul 2023 07:59:43 +0000
-Message-ID: <241870.c1627640527@nixpkgs.nixlore.dev>
-In-Reply-To: <241870@nixpkgs.nixlore.dev>
-References: <241870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cf-terraforming: 0.12.0 -> 0.13.0
+Date: Sun, 09 Jul 2023 09:07:09 +0000
+Message-ID: <241813.merged.1688893629@nixpkgs.nixlore.dev>
+In-Reply-To: <241813@nixpkgs.nixlore.dev>
+References: <241813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241870#issuecomment-1627640527
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241813
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the update @trofi! Seems like GitHub did not show me your recent comment until after I posted mine. Let me look into this.
+Merged into master as 19667964db8573d3db063111d545c9bf577818e1.
