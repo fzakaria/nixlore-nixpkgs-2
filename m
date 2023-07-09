@@ -1,44 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
-Date: Sun, 09 Jul 2023 20:52:07 +0000
-Message-ID: <241537.c1627821562@nixpkgs.nixlore.dev>
-In-Reply-To: <241537@nixpkgs.nixlore.dev>
-References: <241537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] diffoscope: cleanup, improve lint-missing-tool
+Date: Sun, 09 Jul 2023 21:14:05 +0000
+Message-ID: <241538.rc1257542847@nixpkgs.nixlore.dev>
+In-Reply-To: <241538.rc1257252772@nixpkgs.nixlore.dev>
+References: <241538@nixpkgs.nixlore.dev> <241538.rc1257252772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#issuecomment-1627821562
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241538#discussion_r1257542847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+> @@ -169,55 +168,50 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -      androguard
+> -      binwalk
+> -      guestfs
+> -      h5py
+> -      pdfminer-six
+> -    ])
+> -    # oggvideotools is broken on Darwin, please put it back when it will be fixed?
+> -    ++ lib.optionals stdenv.isLinux [ oggvideotools ]
 
-  26 packages built:
-
-- python310Packages.anyqt
-- python310Packages.anyqt.dist
-- python310Packages.baycomp
-- python310Packages.baycomp.dist
-- python310Packages.opentsne
-- python310Packages.opentsne.dist
-- python310Packages.orange-canvas-core
-- python310Packages.orange-canvas-core.dist
-- python310Packages.orange-widget-base
-- python310Packages.orange-widget-base.dist
-- python310Packages.orange3
-- python310Packages.orange3.dist
-- python310Packages.qasync
-- python310Packages.qasync.dist
-- python310Packages.serverfiles
-- python310Packages.serverfiles.dist
-- python311Packages.anyqt
-- python311Packages.anyqt.dist
-- python311Packages.baycomp
-- python311Packages.baycomp.dist
-- python311Packages.opentsne
-- python311Packages.opentsne.dist
-- python311Packages.qasync
-- python311Packages.qasync.dist
-- python311Packages.serverfiles
-- python311Packages.serverfiles.dist
+I got tripped by the comment at the beginning of pythonPath which only filters by platform, not by broken.
