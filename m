@@ -1,40 +1,180 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python310Packages.fairseq: init at 0.12.3
-Date: Sun, 09 Jul 2023 03:22:23 +0000
-Message-ID: <242398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.fairseq: init at 0.12.3
+Date: Sun, 09 Jul 2023 03:22:24 +0000
+Message-ID: <242398.patch.43329b95e2e4@nixpkgs.nixlore.dev>
+In-Reply-To: <242398@nixpkgs.nixlore.dev>
+References: <242398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242398/commits/43329b95e2e4fbbf106fc00a860bf43f269f4454
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Update pkgs/development/python-modules/fairseq/default.nix
 
-I'm opening this PR without a linux machine. I'm leaving this open to get ofborg to build this for me so I can move forward until I get my linux machine back.
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 
-###### Things done
+Update pkgs/development/python-modules/fairseq/default.nix
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 
+Update pkgs/development/python-modules/fairseq/default.nix
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/development/python-modules/fairseq/default.nix
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/development/python-modules/fairseq/default.nix
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/development/python-modules/fairseq/default.nix
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/development/python-modules/fairseq/default.nix
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+Update pkgs/development/python-modules/fairseq/default.nix
+
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+
+fairseq: formatting fix
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242398
-base-commit: ab7b093937035ec80899c35955d37d6b46f68af9
+ .../python-modules/fairseq/default.nix        | 108 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 110 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fairseq/default.nix
+
+diff --git a/pkgs/development/python-modules/fairseq/default.nix b/pkgs/development/python-modules/fairseq/default.nix
+new file mode 100644
+index 000000000000..6f294d6656d8
+--- /dev/null
++++ b/pkgs/development/python-modules/fairseq/default.nix
+@@ -0,0 +1,108 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++
++# Native build inputs
++, cython
++, pythonRelaxDepsHook
++, which
++
++# Propagated build inputs
++, cffi
++, hydra-core
++, omegaconf
++, sacrebleu
++, numpy
++, regex
++, torch
++, tqdm
++, bitarray
++, torchaudio
++, scikit-learn
++, packaging
++
++# Check inputs
++, expecttest
++, hypothesis
++, pytestCheckHook
++#, apex
++}:
++let
++  pname = "fairseq";
++  version = "0.12.3";
++in
++buildPythonPackage rec {
++  inherit version pname;
++
++  # Pypi source package doesn't contain tests
++  src = fetchFromGitHub {
++    owner = "pytorch";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-XX/grU5ljQCwx33miGoFc/7Uj9fZDtmhm4Fz7L4U+Bc=";
++  };
++
++  disabled = pythonOlder "3.7";
++
++  nativeBuildInputs = [
++    cython
++    pythonRelaxDepsHook
++    which
++  ];
++  pythonRelaxDeps = [
++    "hydra-core"
++    "omegaconf"
++  ];
++  propagatedBuildInputs = [
++    cffi
++    hydra-core
++    omegaconf
++    sacrebleu
++    numpy
++    regex
++    torch
++    tqdm
++    bitarray
++    torchaudio
++    scikit-learn
++    packaging
++  ];
++
++  nativeCheckInputs = [
++    expecttest
++    hypothesis
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "fairseq" ];
++  preCheck = ''
++    export HOME=$TMPDIR
++    cd tests
++  '';
++
++  pytestFlagsArray = [
++    "--import-mode append"
++  ];
++  disabledTests = [
++    # this test requires xformers
++    "test_xformers_single_forward_parity"
++    # this test requires iopath
++    "test_file_io_async"
++    # these tests require network access
++    "test_s2s_transformer_checkpoint"
++    "test_librispeech_s2t_transformer_s_checkpoint"
++    "test_s2s_transformer_checkpoint"
++    "test_waitk_checkpoint"
++    "test_sotasty_es_en_600m_checkpoint"
++    "test_librispeech_s2t_conformer_s_checkpoint"
++  ];
++
++  meta = with lib; {
++    description = "Facebook AI Research Sequence-to-Sequence Toolkit";
++    homepage = "https://github.com/pytorch/fairseq";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 919ef010c48f..151021768361 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3503,6 +3503,8 @@ self: super: with self; {
+ 
+   factory_boy = callPackage ../development/python-modules/factory_boy { };
+ 
++  fairseq = callPackage ../development/python-modules/fairseq { };
++
+   faiss = toPythonModule (pkgs.faiss.override {
+     pythonSupport = true;
+     pythonPackages = self;
