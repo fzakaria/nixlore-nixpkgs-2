@@ -1,17 +1,15 @@
-From: "kciredor" <kciredor@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: neomutt
-Date: Sun, 09 Jul 2023 19:01:15 +0000
-Message-ID: <232074.c1627797559@nixpkgs.nixlore.dev>
-In-Reply-To: <232074@nixpkgs.nixlore.dev>
-References: <232074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: make --use-substitutes/-s/--substitute-on-destination work with flakes
+Date: Sun, 09 Jul 2023 20:09:47 +0000
+Message-ID: <232459.merged.1688933387@nixpkgs.nixlore.dev>
+In-Reply-To: <232459@nixpkgs.nixlore.dev>
+References: <232459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232074#issuecomment-1627797559
-X-GitHub-Login: kciredor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232459
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the latest comment on the already closed issue here: https://github.com/NixOS/nixpkgs/issues/233347#issuecomment-1597549766
-
-This issue could use some love. Neomutt is broken on MacOS and it looks like it's the derivation, not upstream.
+Merged into master as 3e92ad30a8e246b39a8d5737dcea3bfaa2eab81b.
