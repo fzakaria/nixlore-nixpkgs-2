@@ -1,32 +1,32 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] gvm-libs: disable fortify3 hardening flag
-Date: Sun, 09 Jul 2023 11:57:08 +0000
-Message-ID: <242466.patch.7d687c1d642e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] libevdevc: disable fortify3 hardening flag
+Date: Sun, 09 Jul 2023 11:57:09 +0000
+Message-ID: <242466.patch.c3217f1f80e8@nixpkgs.nixlore.dev>
 In-Reply-To: <242466@nixpkgs.nixlore.dev>
 References: <242466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242466/commits/7d687c1d642e50f9c7cec73f38e5631f916945af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242466/commits/c3217f1f80e8165b0fb38f296c3ce28e252e2abe
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gvm-libs/default.nix | 3 +++
+ pkgs/os-specific/linux/libevdevc/default.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/gvm-libs/default.nix b/pkgs/development/libraries/gvm-libs/default.nix
-index 6d0978442702..5d676de5c481 100644
---- a/pkgs/development/libraries/gvm-libs/default.nix
-+++ b/pkgs/development/libraries/gvm-libs/default.nix
-@@ -60,6 +60,9 @@ stdenv.mkDerivation rec {
-     "-DGVM_RUN_DIR=${placeholder "out"}/run/gvm"
-   ];
+diff --git a/pkgs/os-specific/linux/libevdevc/default.nix b/pkgs/os-specific/linux/libevdevc/default.nix
+index 4998ee3e6b57..5e6b7cd47815 100644
+--- a/pkgs/os-specific/linux/libevdevc/default.nix
++++ b/pkgs/os-specific/linux/libevdevc/default.nix
+@@ -19,6 +19,9 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "DESTDIR=$(out)" "LIBDIR=/lib" ];
  
 +  # causes redefinition of _FORTIFY_SOURCE
 +  hardeningDisable = [ "fortify3" ];
 +
    meta = with lib; {
-     description = "Libraries module for the Greenbone Vulnerability Management Solution";
-     homepage = "https://github.com/greenbone/gvm-libs";
+     description = "ChromiumOS libevdev. Renamed to avoid conflicts with the standard libevdev found in Linux distros";
+     license = licenses.bsd3;
