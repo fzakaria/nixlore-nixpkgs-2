@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.effdet: init at 0.4.1
-Date: Sun, 09 Jul 2023 02:44:54 +0000
-Message-ID: <242386.r1520834116@nixpkgs.nixlore.dev>
-In-Reply-To: <242386@nixpkgs.nixlore.dev>
-References: <242386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: pin cachecontrol to 0.12.14
+Date: Sun, 09 Jul 2023 02:48:47 +0000
+Message-ID: <242377.merged.1688870927@nixpkgs.nixlore.dev>
+In-Reply-To: <242377@nixpkgs.nixlore.dev>
+References: <242377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242386#pullrequestreview-1520834116
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242377
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build on aarch64-linux. FYI: Noticed that python311Packages.effdet will not build because tensorboard currently is marked as not supporting Python 3.11.
+Merged into master as 6d398316c773de00d830dc65143296aca1ba11a0.
