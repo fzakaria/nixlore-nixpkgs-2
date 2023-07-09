@@ -1,97 +1,40 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doc/hooks/index.md: add zig.section.md
-Date: Sun, 09 Jul 2023 03:20:55 +0000
-Message-ID: <242397.patch.ae753b969c04@nixpkgs.nixlore.dev>
-In-Reply-To: <242397@nixpkgs.nixlore.dev>
-References: <242397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python310Packages.fairseq: init at 0.12.3
+Date: Sun, 09 Jul 2023 03:22:23 +0000
+Message-ID: <242398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242397/commits/ae753b969c0410a2f93e11e7496ffa66a41cd4d0
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242398
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A somewhat short documentation about zigHook.
----
- doc/hooks/index.md       |  1 +
- doc/hooks/zig.section.md | 59 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 60 insertions(+)
- create mode 100644 doc/hooks/zig.section.md
+###### Description of changes
 
-diff --git a/doc/hooks/index.md b/doc/hooks/index.md
-index c1e86a303307..602febaf9d9b 100644
---- a/doc/hooks/index.md
-+++ b/doc/hooks/index.md
-@@ -29,5 +29,6 @@ tetex-tex-live.section.md
- unzip.section.md
- validatePkgConfig.section.md
- waf.section.md
-+zig.section.md
- xcbuild.section.md
- ```
-diff --git a/doc/hooks/zig.section.md b/doc/hooks/zig.section.md
-new file mode 100644
-index 000000000000..78b8262f4749
---- /dev/null
-+++ b/doc/hooks/zig.section.md
-@@ -0,0 +1,59 @@
-+# zigHook {#zighook}
-+
-+[Zig](https://ziglang.org/) is a general-purpose programming language and toolchain for maintaining robust, optimal and reusable software.
-+
-+In Nixpkgs, `zigHook` overrides the default build, check and install phases.
-+
-+## Example code snippet {#example-code-snippet}
-+
-+```nix
-+{ lib
-+, stdenv
-+, zigHook
-+}:
-+
-+stdenv.mkDerivation {
-+  # . . .
-+
-+  nativeBuildInputs = [
-+    zigHook
-+  ];
-+
-+  zigBuildFlags = [ "-Dman-pages=true" ];
-+
-+  dontUseZigCheck = true;
-+
-+  # . . .
-+}
-+```
-+
-+## Variables controlling zigHook {#variables-controlling-zighook}
-+
-+### `dontUseZigBuild` {#dontUseZigBuild}
-+
-+Disables using `zigBuildPhase`.
-+
-+### `zigBuildFlags` {#zigBuildFlags}
-+
-+Controls the flags passed to the build phase.
-+
-+### `dontUseZigCheck` {#dontUseZigCheck}
-+
-+Disables using `zigCheckPhase`.
-+
-+### `zigCheckFlags` {#zigCheckFlags}
-+
-+Controls the flags passed to the check phase.
-+
-+### `dontUseZigInstall` {#dontUseZigInstall}
-+
-+Disables using `zigInstallPhase`.
-+
-+### `zigInstallFlags` {#zigInstallFlags}
-+
-+Controls the flags passed to the install phase.
-+
-+### Variables honored by zigHook {#variablesHonoredByZigHook}
-+
-+- `prefixKey`
-+- `dontAddPrefix`
+I'm opening this PR without a linux machine. I'm leaving this open to get ofborg to build this for me so I can move forward until I get my linux machine back.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242398
+base-commit: ab7b093937035ec80899c35955d37d6b46f68af9
