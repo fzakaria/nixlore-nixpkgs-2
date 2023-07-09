@@ -1,38 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python310Packages.Cython: 0.29.34 -> 0.29.36
-Date: Sun, 09 Jul 2023 23:03:47 +0000
-Message-ID: <242543.patch.1faabed23a59@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] Merge pull request #241571 from SuperSandro2000/cython
+Date: Sun, 09 Jul 2023 23:03:48 +0000
+Message-ID: <242543.patch.fee05179f305@nixpkgs.nixlore.dev>
 In-Reply-To: <242543@nixpkgs.nixlore.dev>
 References: <242543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242543/commits/1faabed23a59dddc10549d5fe0585ed55bafbff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242543/commits/fee05179f30513c88d7996c4ab664a6ddad0fa02
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cython/cython/blob/0.29.36/CHANGES.rst
----
- pkgs/development/python-modules/Cython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
-index 4f4cfea37c34..c2bb5811336d 100644
---- a/pkgs/development/python-modules/Cython/default.nix
-+++ b/pkgs/development/python-modules/Cython/default.nix
-@@ -24,12 +24,12 @@ let
- 
- in buildPythonPackage rec {
-   pname = "cython";
--  version = "0.29.34";
-+  version = "0.29.36";
- 
-   src = fetchPypi {
-     pname = "Cython";
-     inherit version;
--    hash = "sha256-GQloj117Uhpgw5bSC7qeR6Gy0nhL+whUAeHh59KaKag=";
-+    hash = "sha256-QcDP0tdU44PJ7rle/8mqSrhH0Ml0cHfd18Dctow7wB8=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit fee05179f30513c88d7996c4ab664a6ddad0fa02 is a merge and has no patch of its own.]
