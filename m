@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bossley9" <bossley9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] purism-ectool: init at 0.3.5
-Date: Sat, 27 May 2023 14:48:33 +0000
-Message-ID: <134999.closed.1685198913@nixpkgs.nixlore.dev>
-In-Reply-To: <134999@nixpkgs.nixlore.dev>
-References: <134999@nixpkgs.nixlore.dev>
+Subject: Re: Adding wlay
+Date: Sun, 09 Jul 2023 03:02:48 +0000
+Message-ID: <134944.c1627584269@nixpkgs.nixlore.dev>
+In-Reply-To: <134944@nixpkgs.nixlore.dev>
+References: <134944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134999
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134944#issuecomment-1627584269
+X-GitHub-Login: bossley9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue can be closed: https://github.com/NixOS/nixpkgs/pull/242356
