@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Sun, 09 Jul 2023 15:23:51 +0000
-Message-ID: <224881.rc1257501187@nixpkgs.nixlore.dev>
-In-Reply-To: <224881@nixpkgs.nixlore.dev>
-References: <224881@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 15:24:29 +0000
+Message-ID: <224881.rc1257501289@nixpkgs.nixlore.dev>
+In-Reply-To: <224881.rc1159097172@nixpkgs.nixlore.dev>
+References: <224881@nixpkgs.nixlore.dev> <224881.rc1159097172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881#discussion_r1257501187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881#discussion_r1257501289
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pihole-adminlte.md b/nixos/modules/services/web-apps/pihole-adminlte.md
-> @@ -0,0 +1,22 @@
+> diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
+> @@ -0,0 +1,330 @@
 > [...]
-> +AdminLTE requires little configuration, because it is largely is largely parsed
-> +from [the Dnsmasq configuration](https://search.nixos.org/options?from=0&size=50&sort=relevance&type=packages&query=services.dnsmasq).
 > +
-> +Note that most settings on the *Settings* page are Dnsmasq options. Since the
-> +configuration is immutable and comes from NixOS options, most settings cannot be
-> +changed.
+> +    services.logrotate.settings.pihole-ftl = {
+> +      enable = true;
+> +      files = [ "/var/log/pihole/FTL.log" ];
+> +    };
 > +
-> +Example configuration:
+> +    # Required by gravity script
+> +    networking.hosts."127.0.0.1" = [ "pi.hole" ];
 
-This should contain at least a little bit more or we might as well remove it.
+I am not sure, we should try to avoid to patch to much.
