@@ -1,38 +1,36 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "dalpd" <denalp@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.espial: Fix build by patching with upstream commit
-Date: Sun, 09 Jul 2023 08:24:29 +0000
-Message-ID: <242437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.espial: Fix build by patching with upstream commit
+Date: Sun, 09 Jul 2023 08:24:30 +0000
+Message-ID: <242437.patch.7542fb7cbc3e@nixpkgs.nixlore.dev>
+In-Reply-To: <242437@nixpkgs.nixlore.dev>
+References: <242437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242437/commits/7542fb7cbc3eee8e7a58b4934253a7dd29ff340a
 X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242437
-base-commit: a5c6661e35ff4c6e13caf6006dffaeebb3d8ba49
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index beb1d7e5d9d5..30f382eadaf5 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -267,6 +267,13 @@ self: super: {
+   ghc-datasize = disableLibraryProfiling super.ghc-datasize;
+   ghc-vis = disableLibraryProfiling super.ghc-vis;
+ 
++  # Waiting for the commit being fetched as a patch to get a release.
++  espial = appendPatch (fetchpatch {
++    url = "https://github.com/jonschoning/espial/commit/70375db7e245207b3572779288eade3252c4d9e3.patch";
++    sha256 = "sha256-fto8fdFbZkzn7dwCCsGw+j+5HSvEvyvU5VzYDn4F2G8=";
++    excludes = ["*.yaml" "*.lock" "*.json"];
++  }) super.espial;
++
+   # 2023-06-10: Too strict version bound on https://github.com/haskell/ThreadScope/issues/118
+   threadscope = doJailbreak super.threadscope;
+ 
