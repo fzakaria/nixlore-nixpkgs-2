@@ -1,20 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctools-llvm: match binutils targetPrefix definition
-Date: Sun, 09 Jul 2023 03:29:13 +0000
-Message-ID: <242316.c1627589795@nixpkgs.nixlore.dev>
-In-Reply-To: <242316@nixpkgs.nixlore.dev>
-References: <242316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoctor: fix build
+Date: Sun, 09 Jul 2023 03:30:21 +0000
+Message-ID: <242389.merged.1688873421@nixpkgs.nixlore.dev>
+In-Reply-To: <242389@nixpkgs.nixlore.dev>
+References: <242389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242316#issuecomment-1627589795
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242389
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242316` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- nixStatic
-- nixStatic.dev
+Merged into master as 9c914054eb0dfa2ba8d31e55ff9be88c73b0bf8f.
