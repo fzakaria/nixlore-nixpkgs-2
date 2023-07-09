@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose-language-service: 0.1.3 -> 0.2.0
-Date: Sun, 09 Jul 2023 11:14:16 +0000
-Message-ID: <241944.merged.1688901256@nixpkgs.nixlore.dev>
-In-Reply-To: <241944@nixpkgs.nixlore.dev>
-References: <241944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jitterentropy: 3.3.1 -> 3.4.1
+Date: Sun, 09 Jul 2023 11:45:02 +0000
+Message-ID: <241671.c1627691367@nixpkgs.nixlore.dev>
+In-Reply-To: <241671@nixpkgs.nixlore.dev>
+References: <241671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241944
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#issuecomment-1627691367
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c7843e3e6bcb878e2c6195121a09510e39eef2d.
+I rebased to master again.
