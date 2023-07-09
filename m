@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.urllib3: 1.26.14 -> 2.0.3
-Date: Sun, 09 Jul 2023 14:08:23 +0000
-Message-ID: <241825.rc1257489382@nixpkgs.nixlore.dev>
-In-Reply-To: <241825.patch.015c8d21aaaa@nixpkgs.nixlore.dev>
-References: <241825@nixpkgs.nixlore.dev> <241825.patch.015c8d21aaaa@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 14:11:03 +0000
+Message-ID: <241825.rc1257489868@nixpkgs.nixlore.dev>
+In-Reply-To: <241825.rc1257489382@nixpkgs.nixlore.dev>
+References: <241825@nixpkgs.nixlore.dev> <241825.rc1257489382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241825#discussion_r1257489382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241825#discussion_r1257489868
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    # FIXME: remove backwards compatbility hack
 
-If we are doing a major update which most likely requires extra fixups, we can also remove this.
+Below we should replace pytest-freezegun with freezegun https://github.com/urllib3/urllib3/blob/2.0.3/dev-requirements.txt
