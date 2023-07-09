@@ -1,25 +1,20 @@
-From: "Froztmuffins" <Froztmuffins@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Komorebi
-Date: Sun, 09 Jul 2023 04:12:51 +0000
-Message-ID: <242410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.stdenv: clean up portable libsystem hook
+Date: Sun, 09 Jul 2023 04:16:38 +0000
+Message-ID: <242399.c1627599124@nixpkgs.nixlore.dev>
+In-Reply-To: <242399@nixpkgs.nixlore.dev>
+References: <242399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242410
-X-GitHub-Login: Froztmuffins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242399#issuecomment-1627599124
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Komorebi is an awesome animated wallpapers manager for all Linux platforms
+Result of `nixpkgs-review pr 242399` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Komorebi is an awesome animated wallpapers manager for all Linux platforms
-**Metadata**
+  2 packages built:
 
-* homepage URL:
-* source URL:https://github.com/cheesecakeufo/komorebi
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/242410
+- nixStatic
+- nixStatic.dev
