@@ -1,46 +1,75 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] xemu: 0.7.96 -> 0.7.97
-Date: Sun, 09 Jul 2023 23:12:37 +0000
-Message-ID: <242545.patch.8c9b8e9fcf02@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] dialog: 1.3-20220728 -> 1.3-20230209
+Date: Sun, 09 Jul 2023 23:12:38 +0000
+Message-ID: <242545.patch.9f12140ca197@nixpkgs.nixlore.dev>
 In-Reply-To: <242545@nixpkgs.nixlore.dev>
 References: <242545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242545/commits/8c9b8e9fcf02ac215d045e2dbf2bf115f1b6cc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242545/commits/9f12140ca197e5aab3ae1285731e9278148c55a4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/xemu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/dialog/default.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
-index 7850ae6909f6..28e7829a9c49 100644
---- a/pkgs/applications/emulators/xemu/default.nix
-+++ b/pkgs/applications/emulators/xemu/default.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/tools/misc/dialog/default.nix b/pkgs/tools/misc/dialog/default.nix
+index 0abc2206b01c..825caa903763 100644
+--- a/pkgs/tools/misc/dialog/default.nix
++++ b/pkgs/tools/misc/dialog/default.nix
+@@ -3,25 +3,30 @@
+ , fetchurl
+ , libtool
+ , ncurses
+-, withLibrary ? false
+-, unicodeSupport ? true
+ , enableShared ? !stdenv.isDarwin
++, unicodeSupport ? true
++, withLibrary ? false
+ }:
+ 
+-assert withLibrary -> libtool != null;
+-assert unicodeSupport -> ncurses != null && ncurses.unicodeSupport;
++assert unicodeSupport -> ncurses.unicodeSupport;
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xemu";
--  version = "0.7.96";
-+  version = "0.7.97";
+   pname = "dialog";
+-  version = "1.3-20220728";
++  version = "1.3-20230209";
  
-   src = fetchFromGitHub {
-     owner = "xemu-project";
-     repo = "xemu";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6lEQotqVrfK+A67nTEKeqY70LrQRdH9dUGlzOt5CWZ0=";
-+    hash = "sha256-Doyn+EHZ9nlYjufHnHARLXbyDjYIEGIHuLOXFHU5f3w=";
-     fetchSubmodules = true;
+   src = fetchurl {
+-    url = "ftp://ftp.invisible-island.net/dialog/dialog-${finalAttrs.version}.tgz";
+-    hash = "sha256-VEGJc9VZpGGwBpX6/mjfYvK8c9UGtDaCHXfKPfRUGQs=";
++    urls = [
++      "https://invisible-island.net/archives/dialog/dialog-${finalAttrs.version}.tgz"
++      "ftp://ftp.invisible-island.net/dialog/dialog-${finalAttrs.version}.tgz"
++    ];
++    hash = "sha256-DCYoIwUmS+IhfzNfN5j0ix3OPPEsWgdr8jHK33em1qg=";
    };
  
-@@ -130,6 +130,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/xemu-project/xemu/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ AndersonTorres genericnerdyusername ];
--    platforms = with lib.platforms; linux;
-+    platforms = lib.platforms.linux;
+   buildInputs = [
+     ncurses
++  ]
++  ++ lib.optionals withLibrary [
++    libtool
+   ];
+ 
+   configureFlags = [
+@@ -35,11 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "install${lib.optionalString withLibrary "-full"}"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://invisible-island.net/dialog/dialog.html";
+     description = "Display dialog boxes from shell";
+-    license = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ AndersonTorres spacefrogg ];
++    license = lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres spacefrogg ];
+     inherit (ncurses.meta) platforms;
    };
  })
