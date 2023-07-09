@@ -1,31 +1,43 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] darwin.stdenv: only run `install_name_tool` on files
-Date: Sun, 09 Jul 2023 03:32:50 +0000
-Message-ID: <242399.patch.6f6687ee24a2@nixpkgs.nixlore.dev>
-In-Reply-To: <242399@nixpkgs.nixlore.dev>
-References: <242399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Cinnamon updates 2023-07-09
+Date: Sun, 09 Jul 2023 03:39:34 +0000
+Message-ID: <242400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242399/commits/6f6687ee24a26ef33b47aec23d804e998ca00964
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242400
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/darwin/portable-libsystem.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/stdenv/darwin/portable-libsystem.sh b/pkgs/stdenv/darwin/portable-libsystem.sh
-index 1fb80c0e5ce9..7608c0a0de26 100644
---- a/pkgs/stdenv/darwin/portable-libsystem.sh
-+++ b/pkgs/stdenv/darwin/portable-libsystem.sh
-@@ -6,7 +6,7 @@ fixupOutputHooks+=('fixLibsystemRefs $prefix')
- 
- fixLibsystemRefs() {
-   if [ -d "$1/bin" ]; then
--      find "$1/bin" -exec \
-+      find "$1/bin" -type f -exec \
-         @targetPrefix@install_name_tool -change @libsystem@ /usr/lib/libSystem.B.dylib {} \;
-   fi
- }
+- I upstreamed some of the timeshift changes
+- After this bump the window-close icon [will be inherited](//github.com/linuxmint/mint21.2-beta/issues/76) from Adwaita/gnome
+
+cc  #228728
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242400
+base-commit: 9c914054eb0dfa2ba8d31e55ff9be88c73b0bf8f
