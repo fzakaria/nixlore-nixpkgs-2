@@ -1,42 +1,43 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "dadada" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/soft-serve: init
-Date: Sun, 09 Jul 2023 12:08:23 +0000
-Message-ID: <242467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] soft-serve: fix shell hook
+Date: Sun, 09 Jul 2023 12:08:24 +0000
+Message-ID: <242467.patch.63ecebe2a3ff@nixpkgs.nixlore.dev>
+In-Reply-To: <242467@nixpkgs.nixlore.dev>
+References: <242467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242467/commits/63ecebe2a3ffe0aaa2c9b371d1bb52aee0aa6496
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds a NixOS module for Soft Serve, a tasty, self-hostable Git server for the command line.
-
-The module has a test that checks some basic things like creating users, creating a repo and cloning it. Bash is required for running the hook scripts (e.g., on push), so I added it to the path of the wrapper.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This adds bash to the PATH of soft-serve. This is
+required for the hooks to work, since they
+are implemented in bash.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242467
-base-commit: 2caca43de3d3e678a0d2873fa12abdb845eae585
+ pkgs/servers/soft-serve/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/soft-serve/default.nix b/pkgs/servers/soft-serve/default.nix
+index 5072869c39b6..01a5ea9d6dd0 100644
+--- a/pkgs/servers/soft-serve/default.nix
++++ b/pkgs/servers/soft-serve/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub, makeWrapper, git }:
++{ lib, buildGoModule, fetchFromGitHub, makeWrapper, git, bash }:
+ 
+ buildGoModule rec {
+   pname = "soft-serve";
+@@ -20,8 +20,10 @@ buildGoModule rec {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postInstall = ''
++    # Soft-serve generates git-hooks at run-time.
++    # The scripts require git and bash inside the path.
+     wrapProgram $out/bin/soft \
+-      --prefix PATH : "${lib.makeBinPath [ git ]}"
++      --prefix PATH : "${lib.makeBinPath [ git bash ]}"
+   '';
+ 
+   meta = with lib; {
