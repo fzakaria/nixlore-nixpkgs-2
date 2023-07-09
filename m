@@ -1,83 +1,76 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] jove: 4.17.4.9 -> 4.17.5.3
-Date: Sun, 09 Jul 2023 23:12:33 +0000
-Message-ID: <242545.patch.4a9df4cfc116@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] vnote: 3.13.0 -> 3.15.1
+Date: Sun, 09 Jul 2023 23:12:34 +0000
+Message-ID: <242545.patch.ce0ec809ec9e@nixpkgs.nixlore.dev>
 In-Reply-To: <242545@nixpkgs.nixlore.dev>
 References: <242545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242545/commits/4a9df4cfc1168589031831c955cdddf3500c6539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242545/commits/ce0ec809ec9e333d1c074c827f688e1fe657a231
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jove/default.nix | 24 +++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ pkgs/applications/office/vnote/default.nix | 27 +++++++++++++---------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/editors/jove/default.nix b/pkgs/applications/editors/jove/default.nix
-index fc8026fb5caf..df7d2b362f25 100644
---- a/pkgs/applications/editors/jove/default.nix
-+++ b/pkgs/applications/editors/jove/default.nix
-@@ -4,17 +4,18 @@
- , groff
- , makeWrapper
- , ncurses
-+, runtimeShell
+diff --git a/pkgs/applications/office/vnote/default.nix b/pkgs/applications/office/vnote/default.nix
+index 53fd1f07b6e6..64f190758d81 100644
+--- a/pkgs/applications/office/vnote/default.nix
++++ b/pkgs/applications/office/vnote/default.nix
+@@ -1,37 +1,42 @@
+ { lib
+-, mkDerivation
++, stdenv
+ , fetchFromGitHub
+ , qmake
+ , qtbase
+ , qtwebengine
++, qtx11extras
++, wrapQtAppsHook
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jove";
--  version = "4.17.4.9";
-+  version = "4.17.5.3";
+-mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "vnote";
+-  version = "3.13.0";
++  version = "3.15.1";
  
    src = fetchFromGitHub {
-     owner = "jonmacs";
-     repo = "jove";
-     rev = finalAttrs.version;
--    sha256 = "sha256-Lo5S3t4vewkpoihVdxa3yRrEzNWeNLHCZHXiLCxOH5o=";
-+    hash = "sha256-ZBq2zCml637p9VgedpOrUn2jSc5L0pthdgRS7YsB3zs=";
+     owner = "vnotex";
+-    repo = pname;
++    repo = "vnote";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-A0OJzhvHP+muPI8N23zD4RTiyK0m3JGr/3uJ0Tqz97c=";
+     fetchSubmodules = true;
+-    rev = "v${version}";
+-    sha256 = "sha256-osJvoi7oyZupJ/bnqpm0TdZ5cMYEeOw9DHOIAzONKLg=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
-@@ -24,11 +25,20 @@ stdenv.mkDerivation (finalAttrs: {
-     ncurses
+   nativeBuildInputs = [
+     qmake
++    wrapQtAppsHook
    ];
  
-+  postPatch = ''
-+    patchShebangs testbuild.sh testmailer.sh teachjove jmake.sh
-+    # substituteInPlace paths.h --replace "/bin/sh" "${runtimeShell}"
-+  '';
-+
-   dontConfigure = true;
- 
-   preBuild = ''
-     makeFlagsArray+=(SYSDEFS="-DSYSVR4 -D_XOPEN_SOURCE=500" \
--      TERMCAPLIB=-lncurses JOVEHOME=${placeholder "out"})
-+      JTMPDIR=$TMPDIR
-+      TERMCAPLIB=-lncurses \
-+      SHELL=${runtimeShell} \
-+      DFLTSHELL=${runtimeShell} \
-+      JOVEHOME=${placeholder "out"})
-   '';
- 
-   postInstall = ''
-@@ -36,13 +46,13 @@ stdenv.mkDerivation (finalAttrs: {
-       --prefix PATH ":" "$out/bin"
-   '';
+   buildInputs = [
+     qtbase
+     qtwebengine
++    qtx11extras
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/jonmacs/jove";
-     description = "Jonathan's Own Version of Emacs";
-     changelog = "https://github.com/jonmacs/jove/releases/tag/${finalAttrs.version}";
--    license = licenses.bsd2;
+     homepage = "https://vnotex.github.io/vnote";
+     description = "A pleasant note-taking platform";
+-    license = licenses.mit;
 -    maintainers = with maintainers; [ AndersonTorres ];
--    platforms = platforms.unix;
-+    license = lib.licenses.bsd2;
+-    platforms = platforms.linux;
++    changelog = "https://github.com/vnotex/vnote/releases/tag/v${finalAttrs.src.rev}";
++    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.unix;
-     # never built on Hydra: https://hydra.nixos.org/job/nixpkgs/trunk/jove.x86_64-darwin
-     broken = stdenv.isDarwin;
++    platforms = lib.platforms.linux;
    };
+-}
++})
