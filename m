@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmedge: 0.12.1 -> 0.13.0
-Date: Sun, 09 Jul 2023 12:18:33 +0000
-Message-ID: <242469.patch.12b8cf53e453@nixpkgs.nixlore.dev>
-In-Reply-To: <242469@nixpkgs.nixlore.dev>
-References: <242469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libopus: increase test timeouts
+Date: Sun, 09 Jul 2023 12:21:49 +0000
+Message-ID: <242470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242469/commits/12b8cf53e453ef4130c4f8936d1240659db9ff28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242470
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wasmedge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
-index d0ad7cf8a947..43ff3318d79e 100644
---- a/pkgs/development/tools/wasmedge/default.nix
-+++ b/pkgs/development/tools/wasmedge/default.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wasmedge";
--  version = "0.12.1";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "WasmEdge";
-     repo = "WasmEdge";
-     rev = finalAttrs.version;
--    sha256 = "sha256-pBaa90jvR4tLgVOBZEJOEUY2+VnBmdSN5kkJMB8wdUA=";
-+    sha256 = "sha256-NbjjfK6qMKl6PRNSOmAYKB2prPEo9WCZuVWN1hLdGbU=";
-   };
- 
-   nativeBuildInputs = [
+Some tests time out easily on slower machines.
+Tested on a pine64 star64.
+
+(I accidentally mass-pinged in #242454)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] riscv64-linux
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242470
+base-commit: 381f0e0c9a1cbabb01850e37fadf5271e6efe28e
