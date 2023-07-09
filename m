@@ -1,46 +1,36 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "Craig Younkins" <cyounkins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nut: 2.7.4 -> 2.8.0"
-Date: Sun, 09 Jul 2023 01:49:35 +0000
-Message-ID: <242384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nut: 2.7.4 -> 2.8.0"
+Date: Sun, 09 Jul 2023 01:49:36 +0000
+Message-ID: <242384.patch.919caf590309@nixpkgs.nixlore.dev>
+In-Reply-To: <242384@nixpkgs.nixlore.dev>
+References: <242384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242384/commits/919caf590309b7c1c682b7b7aeb7858de7f6cd19
 X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The change in #215890 didn't change the sha256 so the version and hash do not match. While I'm excited to land version 2.8.0, we should revert the version number until we can get a solid PR for it.
-
-Ofborg issue asking if we can detect this condition: https://github.com/NixOS/ofborg/issues/647
-
-This should be backported to the 23.05 branch, but I'm unsure how to do that.
-
-@markuskowa
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 47cfb7f0906f3cb877aa9a9c348ca8709deec141.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242384
-base-commit: c3e258d51989cf1c055be128ef2279d3ceca6022
+ pkgs/applications/misc/nut/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
+index 45db4d479775..31adb54ac71f 100644
+--- a/pkgs/applications/misc/nut/default.nix
++++ b/pkgs/applications/misc/nut/default.nix
+@@ -4,10 +4,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nut";
+-  version = "2.8.0";
++  version = "2.7.4";
+ 
+   src = fetchurl {
+-    url = "https://networkupstools.org/source/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz";
++    url = "https://networkupstools.org/source/2.7/${pname}-${version}.tar.gz";
+     sha256 = "19r5dm07sfz495ckcgbfy0pasx0zy3faa0q7bih69lsjij8q43lq";
+   };
+ 
