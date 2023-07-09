@@ -1,17 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photofield: 0.10.3 -> 0.10.4
-Date: Sun, 09 Jul 2023 09:04:16 +0000
-Message-ID: <242352.r1520871253@nixpkgs.nixlore.dev>
-In-Reply-To: <242352@nixpkgs.nixlore.dev>
-References: <242352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entwine: 2022-08-03 -> 2023-04-27 and fix build
+Date: Sun, 09 Jul 2023 09:05:21 +0000
+Message-ID: <242360.merged.1688893521@nixpkgs.nixlore.dev>
+In-Reply-To: <242360@nixpkgs.nixlore.dev>
+References: <242360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242352#pullrequestreview-1520871253
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242360
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+Merged into master as db573db75a04b9cfa921c77c5a68dbccbf888908.
