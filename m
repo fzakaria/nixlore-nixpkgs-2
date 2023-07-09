@@ -1,16 +1,16 @@
 From: "zmitchell" <zmitchell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Migrate "Nix-representable formats" to Nixpkgs manual
-Date: Sun, 09 Jul 2023 17:09:18 +0000
-Message-ID: <251040@nixpkgs.nixlore.dev>
+Subject: Clearly differentiate between trivial builders
+Date: Sun, 09 Jul 2023 17:11:46 +0000
+Message-ID: <251038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251038
 X-GitHub-Login: zmitchell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [Nix-representable formats](https://nixos.org/manual/nixos/stable/#sec-settings-nix-representable) section in the NixOS manual is not NixOS specific, and it's surprising to find it in the NixOS manual rather than the Nixpkgs manual. This section should be migrated to the Nixpkgs manual, perhaps near the [Generators](https://nixos.org/manual/nixpkgs/unstable/#sec-generators) section since it is also related to building files in particular formats.
+The "Trivial Builders" section of the Nixpkgs manual is relatively sparse, to the point that the explanations and examples for `writeScriptBin` and `writeShellScriptBin` are identical (see [here](https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeText)). At the bare minimum, these two functions should be clearly differentiated.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/251040
+GitHub: https://github.com/NixOS/nixpkgs/issues/251038
