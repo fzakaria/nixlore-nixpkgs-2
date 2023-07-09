@@ -1,15 +1,25 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: fix minor doc rendering issue
-Date: Sun, 09 Jul 2023 08:37:19 +0000
-Message-ID: <242420.merged.1688891839@nixpkgs.nixlore.dev>
-In-Reply-To: <242420@nixpkgs.nixlore.dev>
-References: <242420@nixpkgs.nixlore.dev>
+Subject: Package request: RedisInsight
+Date: Sun, 09 Jul 2023 08:39:35 +0000
+Message-ID: <242438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242420
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242438
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d66dba8b2a61035c205cacf52820cbe4baf4879d.
+**Project description**
+
+Redis GUI by Redis.
+
+**Metadata**
+
+* homepage URL: https://redis.com/redis-enterprise/redis-insight/
+* source URL: https://github.com/RedisInsight/RedisInsight
+* license: SSPL
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242438
