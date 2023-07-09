@@ -1,25 +1,17 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makeDBusConf: fail if xsltproc generates empty files
-Date: Sun, 09 Jul 2023 23:53:44 +0000
-Message-ID: <242548.rc1257570874@nixpkgs.nixlore.dev>
-In-Reply-To: <242548.patch.a6138b750e29@nixpkgs.nixlore.dev>
-References: <242548@nixpkgs.nixlore.dev> <242548.patch.a6138b750e29@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 23:54:01 +0000
+Message-ID: <242548.r1520996033@nixpkgs.nixlore.dev>
+In-Reply-To: <242548@nixpkgs.nixlore.dev>
+References: <242548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242548#discussion_r1257570874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242548#pullrequestreview-1520996033
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus/make-dbus-conf.nix b/pkgs/development/libraries/dbus/make-dbus-conf.nix
-> @@ -42,4 +42,8 @@ runCommand "dbus-1"
->        --stringparam apparmor "$apparmor" \
->        ${./make-session-conf.xsl} ${dbus}/share/dbus-1/session.conf \
->        > $out/session.conf
-> +
-> +    # check if files are empty or only contain space characters
-> +    grep -q '[^[:space:]]' "$out/system.conf" || (echo "\"$out/system.conf\" was generated incorrectly and is empty, try building again." && false)
-> +    grep -q '[^[:space:]]' "$out/session.conf" || (echo "\"$out/session.conf\" was generated incorrectly and is empty, try building again." && false)
+Approved.
 
-It's horrible that this would happen at all, but better to fail early than to let the user boot into a non-deterministically incorrect configuration.
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>
