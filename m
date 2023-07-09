@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlcmd: 1.1.0 -> 1.2.0
-Date: Sun, 09 Jul 2023 16:38:43 +0000
-Message-ID: <242500.patch.1701fdcfbc3b@nixpkgs.nixlore.dev>
-In-Reply-To: <242500@nixpkgs.nixlore.dev>
-References: <242500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.{ghc962,ghcHEAD}: no rendered src on aarch64-linux
+Date: Sun, 09 Jul 2023 16:40:01 +0000
+Message-ID: <242501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242500/commits/1701fdcfbc3baa1a2b0b9d4981acb79a43df0d00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242501
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqlcmd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This saves just enough space on aarch64-linux so that the hadrian built GHCs are under the 3GB Hydra output limit:
 
-diff --git a/pkgs/development/tools/database/sqlcmd/default.nix b/pkgs/development/tools/database/sqlcmd/default.nix
-index 86e85279fea4..b29efd0b15e4 100644
---- a/pkgs/development/tools/database/sqlcmd/default.nix
-+++ b/pkgs/development/tools/database/sqlcmd/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "sqlcmd";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     repo = "go-sqlcmd";
-     owner = "microsoft";
-     rev = "v${version}";
--    sha256 = "sha256-sBOCUlhqXShcF+KA7NXaUEC6c5+Rz9zutGOw6i2FSsQ=";
-+    sha256 = "sha256-nMTC4bOv2Mgmt0GFXoBkbSayJ85i1mS/mcCsP8/x00A=";
-   };
- 
--  vendorHash = "sha256-1KnMFTadgTmHan2E/9+iHRPgakXi9F3tEOnuwGR+FXw=";
-+  vendorHash = "sha256-+buoX9etR34p1N2G8+48ZvF6cg/y4uKb89sSIwkoeuY=";
-   proxyVendor = true;
- 
-   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+| compiler | before     | after      | Δ          |
+|----------|------------|------------|------------|
+| ghc962   | 3241234736 | 2810740560 | -430494176 |
+| ghcHEAD  | 3341288328 | 2902760872 | -438527456 |
+
+The total output size can be calculated using (don't forget to use aarch64-linux):
+```
+nix-build -A <compiler> | xargs nix path-info -s | awk '{ s += $2 }; END { print s }'
+```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242501
+base-commit: 4de985c624eaffde1fd81a2582f066e06191ed4c
