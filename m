@@ -1,19 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] VictoriaMetrics: 1.91.0 -> 1.91.3
-Date: Sun, 09 Jul 2023 08:30:01 +0000
-Message-ID: <242354.c1627646451@nixpkgs.nixlore.dev>
-In-Reply-To: <242354@nixpkgs.nixlore.dev>
-References: <242354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pdfplumber: init at 0.9.0
+Date: Sun, 09 Jul 2023 08:30:09 +0000
+Message-ID: <242247.c1627646474@nixpkgs.nixlore.dev>
+In-Reply-To: <242247@nixpkgs.nixlore.dev>
+References: <242247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242354#issuecomment-1627646451
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242247#issuecomment-1627646474
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242354` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- victoriametrics
+@ofborg build python310Packages.pdfplumber
