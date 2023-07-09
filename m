@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cf-terraforming: 0.12.0 -> 0.13.0
-Date: Sun, 09 Jul 2023 09:07:09 +0000
-Message-ID: <241813.merged.1688893629@nixpkgs.nixlore.dev>
-In-Reply-To: <241813@nixpkgs.nixlore.dev>
-References: <241813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose-language-service: 0.1.3 -> 0.2.0
+Date: Sun, 09 Jul 2023 11:14:16 +0000
+Message-ID: <241944.merged.1688901256@nixpkgs.nixlore.dev>
+In-Reply-To: <241944@nixpkgs.nixlore.dev>
+References: <241944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241944
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19667964db8573d3db063111d545c9bf577818e1.
+Merged into master as 6c7843e3e6bcb878e2c6195121a09510e39eef2d.
