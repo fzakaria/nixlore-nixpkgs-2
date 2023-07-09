@@ -1,15 +1,15 @@
 From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge pull request #240236 from mweinelt/curl-8.1.2
-Date: Sun, 09 Jul 2023 23:04:01 +0000
-Message-ID: <242543.patch.a4d705fa5976@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] Merge staging-next into staging
+Date: Sun, 09 Jul 2023 23:04:02 +0000
+Message-ID: <242543.patch.daf025e9156e@nixpkgs.nixlore.dev>
 In-Reply-To: <242543@nixpkgs.nixlore.dev>
 References: <242543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242543/commits/a4d705fa5976d3be913963b4af313e960cdbb86f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242543/commits/daf025e9156e0e32a02ec81f16e0f18f7b8ea700
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a4d705fa5976d3be913963b4af313e960cdbb86f is a merge and has no patch of its own.]
+[nixlore: commit daf025e9156e0e32a02ec81f16e0f18f7b8ea700 is a merge and has no patch of its own.]
