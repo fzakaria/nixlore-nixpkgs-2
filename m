@@ -1,45 +1,46 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kube-score: add version test
-Date: Sun, 09 Jul 2023 14:28:03 +0000
-Message-ID: <242483.patch.a112a598a3cd@nixpkgs.nixlore.dev>
-In-Reply-To: <242483@nixpkgs.nixlore.dev>
-References: <242483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rustdesk: 1.1.9 -> 1.2.2
+Date: Sun, 09 Jul 2023 14:30:11 +0000
+Message-ID: <242484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242483/commits/a112a598a3cd0dd65399486287201705c2ee16c0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242484
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kube-score/default.nix            | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/kube-score/default.nix b/pkgs/applications/networking/cluster/kube-score/default.nix
-index 720bf00ff6b3..3caa17c2a5e2 100644
---- a/pkgs/applications/networking/cluster/kube-score/default.nix
-+++ b/pkgs/applications/networking/cluster/kube-score/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, testers
-+, kube-score
- }:
- 
- buildGoModule rec {
-@@ -23,6 +25,13 @@ buildGoModule rec {
-     "-X=main.commit=${src.rev}"
-   ];
- 
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = kube-score;
-+      command = "kube-score version";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Kubernetes object analysis with recommendations for improved reliability and security";
-     homepage = "https://github.com/zegl/kube-score";
+https://github.com/rustdesk/rustdesk/releases/tag/1.2.2
+
+Note: This still uses `libsciter` GUI, which upstream will eventually deprecate in favor of flutter.
+
+TODO:
+
+~- [ ] #211751~ (see comment below)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242484
+base-commit: 19cb4d5174593bc54da7cc4fd3d552bdfc8b6692
