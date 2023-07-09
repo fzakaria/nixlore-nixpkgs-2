@@ -1,40 +1,111 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: avoid merge conflicts on updates
-Date: Sun, 09 Jul 2023 02:13:39 +0000
-Message-ID: <242390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: avoid merge conflicts on updates
+Date: Sun, 09 Jul 2023 02:13:40 +0000
+Message-ID: <242390.patch.0579006852ec@nixpkgs.nixlore.dev>
+In-Reply-To: <242390@nixpkgs.nixlore.dev>
+References: <242390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242390/commits/0579006852ecebaddbf629a76c58ade7a237ffd1
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just an idea
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242390
-base-commit: a247b436167f0e175a6428620c8058a819ca1520
+ .../instant-messengers/discord/default.nix    | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 2bf96fcb4691..dec1a0d6a19f 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -2,13 +2,34 @@
+ let
+   versions = if stdenv.isLinux then {
+     stable = "0.0.27";
++    #
++    #
++    #
+     ptb = "0.0.44";
++    #
++    #
++    #
+     canary = "0.0.162";
++    #
++    #
++    #
+     development = "0.0.217";
++    #
++    #
++    #
+   } else {
+     stable = "0.0.273";
++    #
++    #
++    #
+     ptb = "0.0.59";
++    #
++    #
++    #
+     canary = "0.0.283";
++    #
++    #
++    #
+     development = "0.0.8778";
+   };
+   version = versions.${branch};
+@@ -18,32 +39,53 @@ let
+         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+         sha256 = "sha256-6fHaiPBcv7TQVh+TatIEYXZ/LwPmnCmU/QWXKFgUR7U=";
+       };
++      #
++      #
++      #
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+         sha256 = "lehrB2jTvMKIDt7QWK/UAkrzYnW5pAP4LRHfIvGpnzA=";
+       };
++      #
++      #
++      #
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+         sha256 = "sha256-eSWcwSw46hKJmDLxHtolBZgKrIS2QnTbVoYe0EI4Njs=";
+       };
++      #
++      #
++      #
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+         sha256 = "sha256-fzNFKrYo5qckrWZAkkiK337czCt6nOM1O8FeG18Q8Y0=";
+       };
++      #
++      #
++      #
+     };
+     x86_64-darwin = {
+       stable = fetchurl {
+         url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
+         sha256 = "1vz2g83gz9ks9mxwx7gl7kys2xaw8ksnywwadrpsbj999fzlyyal";
+       };
++      #
++      #
++      #
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
+         sha256 = "sha256-LS7KExVXkOv8O/GrisPMbBxg/pwoDXIOo1dK9wk1yB8=";
+       };
++      #
++      #
++      #
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
+         sha256 = "0mqpk1szp46mih95x42ld32rrspc6jx1j7qdaxf01whzb3d4pi9l";
+       };
++      #
++      #
++      #
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+         sha256 = "sha256-K4rlShYhmsjT2QHjb6+IbCXJFK+9REIx/gW68bcVSVc=";
