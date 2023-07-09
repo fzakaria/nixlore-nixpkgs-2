@@ -1,42 +1,92 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "esthromeris" <esthromeris@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blackvoxel: init at 2.5
-Date: Sun, 09 Jul 2023 09:14:03 +0000
-Message-ID: <242445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackvoxel: init at 2.5
+Date: Sun, 09 Jul 2023 09:14:04 +0000
+Message-ID: <242445.patch.2e47793acbf4@nixpkgs.nixlore.dev>
+In-Reply-To: <242445@nixpkgs.nixlore.dev>
+References: <242445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242445/commits/2e47793acbf453aa9e2662e7332f6c87a4e5161c
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://blackvoxel.com
-
-Blackvoxel, a Sci-Fi game with industry and automation
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242445
-base-commit: 7cbc8215fdaa0bee878327f8edebbef2c19e62a9
+ pkgs/games/blackvoxel/default.nix | 53 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/games/blackvoxel/default.nix
+
+diff --git a/pkgs/games/blackvoxel/default.nix b/pkgs/games/blackvoxel/default.nix
+new file mode 100644
+index 000000000000..cb8125781137
+--- /dev/null
++++ b/pkgs/games/blackvoxel/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, makeDesktopItem
++, imagemagick # for icon for desktop item
++, glew110
++, SDL
++}:
++
++stdenv.mkDerivation rec {
++  pname = "blackvoxel";
++  version = "2.5";
++
++  src = fetchFromGitHub {
++    owner = "Blackvoxel";
++    repo = "Blackvoxel";
++    rev = version;
++    hash = "sha256-Uj3TfxAsLddsPiWDcLKjpduqvgVjnESZM4YPHT90YYY=";
++  };
++
++  buildFlags = [ "BV_DATA_LOCATION_DIR=$(out)/data" ];
++
++  nativeBuildInputs = [ imagemagick ];
++
++  buildInputs = [ glew110 SDL ];
++
++  installFlags = [ "doinstall=true BV_DATA_INSTALL_DIR=$(out)/data BV_BINARY_INSTALL_DIR=$(out)/bin" ];
++
++  # data/gui/gametype_back.bmp isn't exactly the official icon but since
++  # there is no official icon I chose that one
++  postInstall = ''
++    convert gui/gametype_back.bmp blackvoxel.png
++    install -Dm644 blackvoxel.png $out/share/icons/hicolor/1024x1024/apps/blackvoxel.png
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = "Blackvoxel";
++      exec = pname;
++      icon = pname;
++      categories = [ "Game" ];
++    })
++  ];
++
++  meta = with lib; {
++    description = "A Sci-Fi game with industry and automation";
++    homepage = "https://www.blackvoxel.com";
++    license = with licenses; [ gpl3Plus ];
++    maintainers = with maintainers; [ TheBrainScrambler ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 146c63597b6d..0cb47e01894c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36856,6 +36856,8 @@ with pkgs;
+     zig = buildPackages.zig_0_9;
+   };
+ 
++  blackvoxel = callPackage ../games/blackvoxel { };
++
+   blobby = callPackage ../games/blobby { };
+ 
+   blobwars = callPackage ../games/blobwars { };
