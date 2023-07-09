@@ -1,27 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.requests-mock: 1.10.0 -> 1.11.0
-Date: Sun, 09 Jul 2023 17:10:16 +0000
-Message-ID: <241075.rc1257514919@nixpkgs.nixlore.dev>
-In-Reply-To: <241075.rc1257497156@nixpkgs.nixlore.dev>
-References: <241075@nixpkgs.nixlore.dev> <241075.rc1257497156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flood-for-transmission: init at 2023-11-17T12-46-13
+Date: Sun, 09 Jul 2023 17:48:42 +0000
+Message-ID: <241247.rc1257519321@nixpkgs.nixlore.dev>
+In-Reply-To: <241247.rc1257509078@nixpkgs.nixlore.dev>
+References: <241247@nixpkgs.nixlore.dev> <241247.rc1257509078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241075#discussion_r1257514919
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241247#discussion_r1257519321
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/requests-mock/default.nix b/pkgs/development/python-modules/requests-mock/default.nix
-> @@ -1,33 +1,52 @@
+> diff --git a/pkgs/applications/networking/p2p/flood-for-transmission/default.nix b/pkgs/applications/networking/p2p/flood-for-transmission/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +    # Test Testtools
-> +    ${python.interpreter} -m testtools.run discover
+> +, commonPaths ? [ ]
+> +}:
 > +
-> +    # Test PyTest
-> +    pytest tests/pytest
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "flood-for-transmission";
+> +  version = "2023-04-18T18-03-53";
 > +
-> +    runHook postCheck
-> +  '';
+> +  src = fetchzip {
 
-Looks like that works, thank you for the suggestion.
+I'm using `fetchzip` to download the compiled release. My understanding is that `fetchfromGitHub` fetches the source tarball.
