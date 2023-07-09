@@ -1,38 +1,36 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kube-score: fix version
-Date: Sun, 09 Jul 2023 14:28:01 +0000
-Message-ID: <242483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kube-score: fix version
+Date: Sun, 09 Jul 2023 14:28:02 +0000
+Message-ID: <242483.patch.b9fb0b5d60be@nixpkgs.nixlore.dev>
+In-Reply-To: <242483@nixpkgs.nixlore.dev>
+References: <242483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242483/commits/b9fb0b5d60be3fa46b391c1f29940aed18ba0b4b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242483
-base-commit: 44bbe9201067120fdd53e9422f261855fac2b63d
+ .../applications/networking/cluster/kube-score/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/kube-score/default.nix b/pkgs/applications/networking/cluster/kube-score/default.nix
+index f8b75cd73329..720bf00ff6b3 100644
+--- a/pkgs/applications/networking/cluster/kube-score/default.nix
++++ b/pkgs/applications/networking/cluster/kube-score/default.nix
+@@ -16,6 +16,13 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-UpuwkQHcNg3rohr+AdALakIdHroIySlTnXHgoUdY+EQ=";
+ 
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.version=${version}"
++    "-X=main.commit=${src.rev}"
++  ];
++
+   meta = with lib; {
+     description = "Kubernetes object analysis with recommendations for improved reliability and security";
+     homepage = "https://github.com/zegl/kube-score";
