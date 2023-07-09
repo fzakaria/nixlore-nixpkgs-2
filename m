@@ -1,27 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Add `nixos-rebuild repl`
-Date: Sun, 09 Jul 2023 23:53:30 +0000
-Message-ID: <242539.rc1257570846@nixpkgs.nixlore.dev>
-In-Reply-To: <242539.patch.0e062cb692c3@nixpkgs.nixlore.dev>
-References: <242539@nixpkgs.nixlore.dev> <242539.patch.0e062cb692c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeDBusConf: fail if xsltproc generates empty files
+Date: Sun, 09 Jul 2023 23:53:44 +0000
+Message-ID: <242548.rc1257570874@nixpkgs.nixlore.dev>
+In-Reply-To: <242548.patch.a6138b750e29@nixpkgs.nixlore.dev>
+References: <242548@nixpkgs.nixlore.dev> <242548.patch.a6138b750e29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242539#discussion_r1257570846
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242548#discussion_r1257570874
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/changing-config.chapter.md b/nixos/doc/manual/installation/changing-config.chapter.md
-> @@ -55,6 +55,14 @@ which causes the new configuration (and previous ones created using
-> [...]
->  
-> +A repl, or read-eval-print loop, is also available. You can inspect your configuration and use the Nix language with
+> diff --git a/pkgs/development/libraries/dbus/make-dbus-conf.nix b/pkgs/development/libraries/dbus/make-dbus-conf.nix
+> @@ -42,4 +42,8 @@ runCommand "dbus-1"
+>        --stringparam apparmor "$apparmor" \
+>        ${./make-session-conf.xsl} ${dbus}/share/dbus-1/session.conf \
+>        > $out/session.conf
 > +
-> +```ShellSession
-> +# nixos-rebuild repl
-> +```
-> +
-> +Your configuration is loaded into the `config` variable. Use tab for autocompletion, use the `:r` command to reload the configuration files. See `:?` or [`nix repl` in the Nix manual](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-repl.html) to learn more.
+> +    # check if files are empty or only contain space characters
+> +    grep -q '[^[:space:]]' "$out/system.conf" || (echo "\"$out/system.conf\" was generated incorrectly and is empty, try building again." && false)
+> +    grep -q '[^[:space:]]' "$out/session.conf" || (echo "\"$out/session.conf\" was generated incorrectly and is empty, try building again." && false)
 
-Either I do not understand how ``:r`` is supposed to work or it is broken. For me it just clears the loaded variables and loads --file again and totally ignored ``:lf``.
+It's horrible that this would happen at all, but better to fail early than to let the user boot into a non-deterministically incorrect configuration.
