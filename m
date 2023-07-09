@@ -1,36 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "league" <league@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdivecomputer: 0.7.0 -> 0.8.0
-Date: Sun, 09 Jul 2023 02:44:02 +0000
-Message-ID: <242393.patch.0690545f05ff@nixpkgs.nixlore.dev>
-In-Reply-To: <242393@nixpkgs.nixlore.dev>
-References: <242393@nixpkgs.nixlore.dev>
+Subject: Emacs dired-x.info is not symlinked in profile
+Date: Sun, 09 Jul 2023 02:44:05 +0000
+Message-ID: <242394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242393/commits/0690545f05ffc007f70ec0a77c92b0c8a7534d9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242394
+X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdivecomputer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The emacs package installs about 66 info files into `$out/share/info`. All of them are then symlinked into the system (or home) profile at, e.g., `/run/current-system/sw/share/info` **except** for `dired-x.info`. The Emacs manual (`emacs.info`) and the source file both reference this manual, but it's not to be found in the info directory.
 
-diff --git a/pkgs/development/libraries/libdivecomputer/default.nix b/pkgs/development/libraries/libdivecomputer/default.nix
-index 4a9a4b0980e3..8e37bd773cb3 100644
---- a/pkgs/development/libraries/libdivecomputer/default.nix
-+++ b/pkgs/development/libraries/libdivecomputer/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdivecomputer";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchurl {
-     url = "https://www.libdivecomputer.org/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-gNnxlOokUCA535hZhILgr8aw4zPeeds0wpstaJNNJbk=";
-+    sha256 = "sha256-J17M55I2RO1YH6q53LTxpprSUbzrByHE5fhftjFheg4=";
-   };
- 
-   enableParallelBuilding = true;
+### Steps To Reproduce
+Something like this, I guess…
+
+1. `environment.systemPackages = [ pkgs.emacs29 ];`
+2. `nixos-rebuild build`
+3. `ls result/sw/share/info | grep dir` shows only `dir`
+4. `ls $(dirname $(readlink result/sw/share/info/emacs.info.gz)) | grep dir` shows `dir` and `dired-x.info.gz`
+
+### Expected behavior
+
+The output of step 3 should also contain `dired-x.info.gz`.
+
+### Additional context
+It occurred to me that the filename beginning with the letters `dir` may not be a coincidence. We exclude the dir file from the profile, generating it instead. Indeed, the relevant part of [`builder.pl`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/buildenv/builder.pl#L125)  seems to be:
+```pl
+    # Urgh, hacky...
+    return if
+        $relName eq "/propagated-build-inputs" ||
+        $relName eq "/nix-support" ||
+        $relName =~ /info\/dir/ ||                # <---------- HERE ----------
+        ( $relName =~ /^\/share\/mime\// && !( $relName =~ /^\/share\/mime\/packages/ ) ) ||
+        $baseName eq "perllocal.pod" ||
+        $baseName eq "log" ||
+        ! (hasPathsToLink($relName) || isInPathsToLink($relName));
+```
+The commented line is intended to exclude `info/dir` but also ends up excluding `info/dired-x.info.gz`. I'm not sure, is something like `$relName =~ /info\/dir$/` appropriate?
+
+### Notify maintainers
+
+@edolstra wrote that part of `builder.pl`
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.20230605.1e13eca`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `""`
+ - channels(league): `""`
+ - nixpkgs: `not found`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242394
