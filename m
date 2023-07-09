@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pydantic-core: init at 2.1.3
-Date: Sun, 09 Jul 2023 23:47:14 +0000
-Message-ID: <242543.rc1257569860@nixpkgs.nixlore.dev>
-In-Reply-To: <242543@nixpkgs.nixlore.dev>
-References: <242543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] betterbird: 102.8.0-bb30 -> 102.12.0-bb37
+Date: Sun, 09 Jul 2023 23:47:20 +0000
+Message-ID: <242547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242543#discussion_r1257569860
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242547
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +, rustPlatform
-> +, rustc
-> +, typing-extensions
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pydantic-core";
-> +  version = "2.1.3";
+Bot-based backport to `release-23.05`, triggered by a label in #241560.
 
-The commit for this contains an extra v in the version number
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242547
+base-commit: 8df7a67abaf8aefc8a2839e0b48f92fdcf69a38b
