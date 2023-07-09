@@ -1,15 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 114.0.2-1 -> 115.0-1
-Date: Sun, 09 Jul 2023 05:54:11 +0000
-Message-ID: <242347.c1627614632@nixpkgs.nixlore.dev>
-In-Reply-To: <242347@nixpkgs.nixlore.dev>
-References: <242347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cpp-utilities: 5.23.0 -> 5.24.0
+Date: Sun, 09 Jul 2023 06:17:58 +0000
+Message-ID: <242269.merged.1688883478@nixpkgs.nixlore.dev>
+In-Reply-To: <242269@nixpkgs.nixlore.dev>
+References: <242269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242347#issuecomment-1627614632
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242269
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mweinelt
+Merged into master as dc99434f4f17f718ef70f6e5fbfa3145ccd285fe.
