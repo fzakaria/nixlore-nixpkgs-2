@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.diagrams-{pandoc,builder,gtk,cairo}: Fix some packages in the diagrams family
-Date: Sun, 09 Jul 2023 10:53:52 +0000
-Message-ID: <240399.rc1257459364@nixpkgs.nixlore.dev>
-In-Reply-To: <240399.rc1257386618@nixpkgs.nixlore.dev>
-References: <240399@nixpkgs.nixlore.dev> <240399.rc1257386618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: add plugin support
+Date: Sun, 09 Jul 2023 11:37:05 +0000
+Message-ID: <240521.c1627689765@nixpkgs.nixlore.dev>
+In-Reply-To: <240521@nixpkgs.nixlore.dev>
+References: <240521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240399#discussion_r1257459364
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240521#issuecomment-1627689765
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2697,8 +2697,27 @@ self: super: {
-> [...]
->    sfnt2woff = doJailbreak super.sfnt2woff;
->  
-> -  # 2023-03-05: restrictive bounds on base https://github.com/diagrams/diagrams-gtk/issues/11
-> -  diagrams-gtk = doJailbreak super.diagrams-gtk;
-> +  # 2023-06-28: https://github.com/diagrams/diagrams-builder/pull/36
-> +  diagrams-builder =
-> +    overrideCabal (drv: assert drv.version == "0.8.0.5" && drv.revision == "5"; {
-> +      patches = [ ./patches/diagrams-builder-fix-ps.patch ];
-
-I generally dislike carrying patches for bug fixes (beyond more or less trivial compilation failures) that don't affect nixpkgs itself. Can we just disable the `ps` flag instead?
+There was a jetbrains update #239257 maybe that broke it. It also already is in unstable https://nixpk.gs/pr-tracker.html?pr=239257
