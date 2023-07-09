@@ -1,30 +1,20 @@
-From: "dalpd" <denalp@proton.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc94.gtk3: add __CabalEagerPkgConfigWorkaround
-Date: Sun, 09 Jul 2023 09:37:05 +0000
-Message-ID: <242449.patch.64e29561f405@nixpkgs.nixlore.dev>
-In-Reply-To: <242449@nixpkgs.nixlore.dev>
-References: <242449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] shattered-pixel-dungeon: include XDG desktop and icon files
+Date: Sun, 09 Jul 2023 09:45:57 +0000
+Message-ID: <242450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242449/commits/64e29561f405dd4c9ce60af74f507edd984ac167
-X-GitHub-Login: dalpd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242450
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-23.05`, triggered by a label in #240958.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 194c7d5db942..4f2d2bfa9864 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -182,6 +182,7 @@ in {
-   gi-vte = __CabalEagerPkgConfigWorkaround super.gi-vte;
-   haskell-gi = __CabalEagerPkgConfigWorkaround super.haskell-gi;
-   haskell-gi-base = __CabalEagerPkgConfigWorkaround super.haskell-gi-base;
-+  gtk3 = __CabalEagerPkgConfigWorkaround super.gtk3;
- 
-   # Cabal 3.8 bug workaround for applications using haskell-gi family of libraries
-   termonad = __CabalEagerPkgConfigWorkaround super.termonad;
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242450
+base-commit: f7561c31f5677d1cc1aed5b2f27641152bff2061
