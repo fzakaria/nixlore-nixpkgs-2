@@ -1,23 +1,19 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pyload-ng: init at 0.5.0b3.dev72
-Date: Sun, 09 Jul 2023 15:06:53 +0000
-Message-ID: <242260.rc1257498681@nixpkgs.nixlore.dev>
-In-Reply-To: <242260.rc1257383718@nixpkgs.nixlore.dev>
-References: <242260@nixpkgs.nixlore.dev> <242260.rc1257383718@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 15:08:12 +0000
+Message-ID: <242260.r1520922120@nixpkgs.nixlore.dev>
+In-Reply-To: <242260@nixpkgs.nixlore.dev>
+References: <242260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242260#discussion_r1257498681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242260#pullrequestreview-1520922120
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1419,7 +1419,7 @@ mapAliases ({
->    pybitmessage = throw "pybitmessage was removed from nixpkgs as it is stuck on python2"; # Added 2022-01-01
->    pyext = throw "pyext was removed because it does not support python 3.11, is upstream unmaintained and was unused"; # Added 2022-11-21
->    pygmentex = texlive.bin.pygmentex; # Added 2019-12-15
-> -  pyload = throw "pyload has been removed from nixpkgs, as it was unmaintained"; # Added 2021-03-21
-> +  pyload = throw "pyload has been removed from nixpkgs. Use pyload-ng instead."; # Added 2021-03-21
+Approved.
 
-Better.
+When ofborg builds, ping me.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
