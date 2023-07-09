@@ -1,40 +1,147 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: adjust everything I missed for sddm update
-Date: Sun, 09 Jul 2023 15:50:05 +0000
-Message-ID: <242495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: adjust everything I missed for sddm update
+Date: Sun, 09 Jul 2023 15:50:06 +0000
+Message-ID: <242495.patch.2fc57ae6702b@nixpkgs.nixlore.dev>
+In-Reply-To: <242495@nixpkgs.nixlore.dev>
+References: <242495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242495/commits/2fc57ae6702b9f74d18a8cd94746962816984904
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also clean up a few warnings while we're at it.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242495
-base-commit: c5450f0b3c7890c860216cd3f56a4e5d53a04134
+ nixos/tests/maestral.nix              |  5 +++--
+ nixos/tests/plasma-bigscreen.nix      |  9 +++------
+ nixos/tests/plasma5-systemd-start.nix |  8 +++-----
+ nixos/tests/plasma5.nix               | 14 +++++++-------
+ nixos/tests/retroarch.nix             |  4 ++--
+ 5 files changed, 18 insertions(+), 22 deletions(-)
+
+diff --git a/nixos/tests/maestral.nix b/nixos/tests/maestral.nix
+index ba2e0b2f3baa..67a265926187 100644
+--- a/nixos/tests/maestral.nix
++++ b/nixos/tests/maestral.nix
+@@ -52,7 +52,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+ 
+   testScript = { nodes, ... }:
+     let
+-      user = nodes.cli.config.users.users.alice;
++      user = nodes.cli.users.users.alice;
+     in
+     ''
+       start_all()
+@@ -65,7 +65,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+ 
+       with subtest("GUI"):
+         gui.wait_for_x()
+-        gui.succeed("xauth merge ${user.home}/.Xauthority")
++        gui.wait_for_file("/tmp/xauth_*")
++        gui.succeed("xauth merge /tmp/xauth_*")
+         gui.wait_for_window("^Desktop ")
+         gui.wait_for_unit("maestral.service", "${user.name}")
+     '';
+diff --git a/nixos/tests/plasma-bigscreen.nix b/nixos/tests/plasma-bigscreen.nix
+index 1c61cafcbff3..2fe90fa9b539 100644
+--- a/nixos/tests/plasma-bigscreen.nix
++++ b/nixos/tests/plasma-bigscreen.nix
+@@ -22,14 +22,11 @@ import ./make-test-python.nix ({ pkgs, ...} :
+     users.users.alice.extraGroups = ["uinput"];
+   };
+ 
+-  testScript = { nodes, ... }: let
+-    user = nodes.machine.users.users.alice;
+-    xdo = "${pkgs.xdotool}/bin/xdotool";
+-  in ''
++  testScript = { nodes, ... }: ''
+     with subtest("Wait for login"):
+         start_all()
+-        machine.wait_for_file("${user.home}/.Xauthority")
+-        machine.succeed("xauth merge ${user.home}/.Xauthority")
++        machine.wait_for_file("/tmp/xauth_*")
++        machine.succeed("xauth merge /tmp/xauth_*")
+ 
+     with subtest("Check plasmashell started"):
+         machine.wait_until_succeeds("pgrep plasmashell")
+diff --git a/nixos/tests/plasma5-systemd-start.nix b/nixos/tests/plasma5-systemd-start.nix
+index f584c1ec137a..31a313af308b 100644
+--- a/nixos/tests/plasma5-systemd-start.nix
++++ b/nixos/tests/plasma5-systemd-start.nix
+@@ -23,13 +23,11 @@ import ./make-test-python.nix ({ pkgs, ...} :
+     };
+   };
+ 
+-  testScript = { nodes, ... }: let
+-    user = nodes.machine.config.users.users.alice;
+-  in ''
++  testScript = { nodes, ... }: ''
+     with subtest("Wait for login"):
+         start_all()
+-        machine.wait_for_file("${user.home}/.Xauthority")
+-        machine.succeed("xauth merge ${user.home}/.Xauthority")
++        machine.wait_for_file("/tmp/xauth_*")
++        machine.succeed("xauth merge /tmp/xauth_*")
+ 
+     with subtest("Check plasmashell started"):
+         machine.wait_until_succeeds("pgrep plasmashell")
+diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
+index b3836cf641d4..fb8a5b73832e 100644
+--- a/nixos/tests/plasma5.nix
++++ b/nixos/tests/plasma5.nix
+@@ -13,10 +13,8 @@ import ./make-test-python.nix ({ pkgs, ...} :
+     services.xserver.enable = true;
+     services.xserver.displayManager.sddm.enable = true;
+     services.xserver.displayManager.defaultSession = "plasma";
+-    services.xserver.desktopManager.plasma5 = {
+-      enable = true;
+-      excludePackages = [ pkgs.plasma5Packages.elisa ];
+-    };
++    services.xserver.desktopManager.plasma5.enable = true;
++    environment.plasma5.excludePackages = [ pkgs.plasma5Packages.elisa ];
+     services.xserver.displayManager.autoLogin = {
+       enable = true;
+       user = "alice";
+@@ -25,13 +23,13 @@ import ./make-test-python.nix ({ pkgs, ...} :
+   };
+ 
+   testScript = { nodes, ... }: let
+-    user = nodes.machine.config.users.users.alice;
++    user = nodes.machine.users.users.alice;
+     xdo = "${pkgs.xdotool}/bin/xdotool";
+   in ''
+     with subtest("Wait for login"):
+         start_all()
+-        machine.wait_for_file("${user.home}/.Xauthority")
+-        machine.succeed("xauth merge ${user.home}/.Xauthority")
++        machine.wait_for_file("/tmp/xauth_*")
++        machine.succeed("xauth merge /tmp/xauth_*")
+ 
+     with subtest("Check plasmashell started"):
+         machine.wait_until_succeeds("pgrep plasmashell")
+@@ -46,6 +44,8 @@ import ./make-test-python.nix ({ pkgs, ...} :
+     with subtest("Ensure Elisa is not installed"):
+         machine.fail("which elisa")
+ 
++    machine.succeed("su - ${user.name} -c 'xauth merge /tmp/xauth_*'")
++
+     with subtest("Run Dolphin"):
+         machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 dolphin >&2 &'")
+         machine.wait_for_window(" Dolphin")
+diff --git a/nixos/tests/retroarch.nix b/nixos/tests/retroarch.nix
+index f4bf232ea725..0e5f60aa8be2 100644
+--- a/nixos/tests/retroarch.nix
++++ b/nixos/tests/retroarch.nix
+@@ -30,8 +30,8 @@ import ./make-test-python.nix ({ pkgs, ... }:
+       in ''
+         with subtest("Wait for login"):
+             start_all()
+-            machine.wait_for_file("${user.home}/.Xauthority")
+-            machine.succeed("xauth merge ${user.home}/.Xauthority")
++            machine.wait_for_file("/tmp/xauth_*")
++            machine.succeed("xauth merge /tmp/xauth_*")
+ 
+         with subtest("Check RetroArch started"):
+             machine.wait_until_succeeds("pgrep retroarch")
