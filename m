@@ -1,40 +1,56 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawterm: enable strict deps and parallel builds
-Date: Sun, 09 Jul 2023 19:28:16 +0000
-Message-ID: <242524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawterm: enable strict deps and parallel builds
+Date: Sun, 09 Jul 2023 19:28:17 +0000
+Message-ID: <242524.patch.1f55fe367875@nixpkgs.nixlore.dev>
+In-Reply-To: <242524@nixpkgs.nixlore.dev>
+References: <242524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242524/commits/1f55fe36787515a05a061cb50b753cf4fd01f5e1
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Turn on strictDeps and enableParallelBuilding. This ends up being quite a large speedup for building drawterm specifically.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242524
-base-commit: c3e258d51989cf1c055be128ef2279d3ceca6022
+ pkgs/tools/admin/drawterm/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
+index 4955fc8f6613..8451d8b687ff 100644
+--- a/pkgs/tools/admin/drawterm/default.nix
++++ b/pkgs/tools/admin/drawterm/default.nix
+@@ -15,7 +15,7 @@
+ , config
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "drawterm";
+   version = "unstable-2023-06-27";
+ 
+@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
+     sha256 = "ebqw1jqeRC0FWeUIO/HaEovuwzU6+B48TjZbVJXByvA=";
+   };
+ 
++  enableParallelBuilding = true;
++  strictDeps = true;
+   nativeBuildInputs = [ installShellFiles ] ++ {
+     linux = [ pkg-config wayland-scanner ];
+     unix = [ makeWrapper ];
+@@ -47,12 +49,11 @@ stdenv.mkDerivation rec {
+       mv drawterm drawterm.bin
+       install -Dm755 -t $out/bin/ drawterm.bin
+       makeWrapper ${pulseaudio}/bin/padsp $out/bin/drawterm --add-flags $out/bin/drawterm.bin
+-     '';
+-  }."${config}" or (throw "unsupported CONF")  + ''
+-      installManPage drawterm.1
++    '';
++  }."${config}" or (throw "unsupported CONF") + ''
++    installManPage drawterm.1
+   '';
+ 
+-
+   meta = with lib; {
+     description = "Connect to Plan 9 CPU servers from other operating systems.";
+     homepage = "https://drawterm.9front.org/";
