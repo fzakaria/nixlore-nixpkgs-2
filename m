@@ -1,37 +1,40 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: llvmPackages_rocm.llvm explore splitting the output
-Date: Sun, 09 Jul 2023 03:40:27 +0000
-Message-ID: <242401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.filelock: 3.12.0 -> 3.12.2
+Date: Sun, 09 Jul 2023 03:44:16 +0000
+Message-ID: <242402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242401
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242402
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Description of changes
+Changelog: https://github.com/tox-dev/py-filelock/releases/tag/3.12.1
+           https://github.com/tox-dev/py-filelock/releases/tag/3.12.2
 
-on my system many of the largest include dirs are from rocm packages
+###### Things done
 
-```
-6.0M    /nix/store/l1w0j967cmbwwvs1hiwwgkr0zw88jc4y-rocm-llvm-clang-5.4.4/lib/clang/15.0.0/include/
-6.1M    /nix/store/ai03g6yimz2rfid2b983nh7ksw5db06q-rocm-llvm-llvm-5.4.4/include/
-7.8M    /nix/store/gcf2fgvjxvq59ailnm5lfhwpf5i9q9n2-gcc-12.3.0/lib/gcc/i686-unknown-linux-gnu/12.3.0/plugin/include/
-12M     /nix/store/gcf2fgvjxvq59ailnm5lfhwpf5i9q9n2-gcc-12.3.0/include/
-14M     /nix/store/jfkg8g29kgnx8im1dpb9hnjxza3gb9jf-qtbase-6.5.1/include/
-18M     /nix/store/7yf7slxfqshljr89mcg7ywmj0g4fhldi-clang-14.0.6-lib/lib/clang/14.0.6/include/
-18M     /nix/store/bfxhrxlbabg79z85mlyai9favwvjiqgf-qtbase-5.15.9-dev/include/
-18M     /nix/store/l1w0j967cmbwwvs1hiwwgkr0zw88jc4y-rocm-llvm-clang-5.4.4/include/
-19M     /nix/store/sf2x7k9jxn20dwr5vdch0y3gf42s2g45-llvm-16.0.6-dev/include/
-22M     /nix/store/bxrhq6050zdaq5ldvlwhx3045y5dqlfw-rocm-llvm-llvm-5.4.4/include/
-```
-
-
-
-### Steps to reproduce
-
-`nix path-info -r /run/current-system | xargs -i fd --type d --glob 'include' {} 2>/dev/null | xargs du -shc --apparent-size | sort -hk1`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/242401
+GitHub: https://github.com/NixOS/nixpkgs/pull/242402
+base-commit: a3477a0edaabf391d0021a47d12d24cb1f8e2c70
