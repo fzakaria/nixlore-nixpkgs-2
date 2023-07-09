@@ -1,25 +1,23 @@
-From: "ruby0b" <ruby0b@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyload-ng: init at 0.5.0b3.dev72
-Date: Sun, 09 Jul 2023 20:33:28 +0000
-Message-ID: <242260.rc1257538272@nixpkgs.nixlore.dev>
-In-Reply-To: <242260.rc1257536420@nixpkgs.nixlore.dev>
-References: <242260@nixpkgs.nixlore.dev> <242260.rc1257536420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyipp: 0.14.1 -> 0.14.2
+Date: Sun, 09 Jul 2023 20:34:19 +0000
+Message-ID: <242530.c1627818351@nixpkgs.nixlore.dev>
+In-Reply-To: <242530@nixpkgs.nixlore.dev>
+References: <242530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242260#discussion_r1257538272
-X-GitHub-Login: ruby0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242530#issuecomment-1627818351
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1419,7 +1419,7 @@ mapAliases ({
->    pybitmessage = throw "pybitmessage was removed from nixpkgs as it is stuck on python2"; # Added 2022-01-01
->    pyext = throw "pyext was removed because it does not support python 3.11, is upstream unmaintained and was unused"; # Added 2022-11-21
->    pygmentex = texlive.bin.pygmentex; # Added 2019-12-15
-> -  pyload = throw "pyload has been removed from nixpkgs, as it was unmaintained"; # Added 2021-03-21
-> +  pyload = throw "pyload has been removed from nixpkgs. Use pyload-ng instead."; # Added 2021-03-21; Edited 2023-07-09
+Result of `nixpkgs-review pr 242530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-:confounded: https://github.com/NixOS/nixpkgs/pull/242260#discussion_r1257383718
+  5 packages built:
 
-@AndersonTorres
+- home-assistant-component-tests.ipp
+- python310Packages.pyipp
+- python310Packages.pyipp.dist
+- python311Packages.pyipp
+- python311Packages.pyipp.dist
