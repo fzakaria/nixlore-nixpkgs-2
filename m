@@ -1,32 +1,32 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] nanomq: disable fortify3 hardening flag for idl_serial build
-Date: Sun, 09 Jul 2023 11:57:07 +0000
-Message-ID: <242466.patch.f6a103dc3819@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] gvm-libs: disable fortify3 hardening flag
+Date: Sun, 09 Jul 2023 11:57:08 +0000
+Message-ID: <242466.patch.7d687c1d642e@nixpkgs.nixlore.dev>
 In-Reply-To: <242466@nixpkgs.nixlore.dev>
 References: <242466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242466/commits/f6a103dc3819ee7ce8cf7b20a8f279ad82ea2c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242466/commits/7d687c1d642e50f9c7cec73f38e5631f916945af
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mqtt/nanomq/default.nix | 3 +++
+ pkgs/development/libraries/gvm-libs/default.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/servers/mqtt/nanomq/default.nix b/pkgs/servers/mqtt/nanomq/default.nix
-index 06fec792f32a..902b5369df07 100644
---- a/pkgs/servers/mqtt/nanomq/default.nix
-+++ b/pkgs/servers/mqtt/nanomq/default.nix
-@@ -35,6 +35,9 @@ let
-     };
+diff --git a/pkgs/development/libraries/gvm-libs/default.nix b/pkgs/development/libraries/gvm-libs/default.nix
+index 6d0978442702..5d676de5c481 100644
+--- a/pkgs/development/libraries/gvm-libs/default.nix
++++ b/pkgs/development/libraries/gvm-libs/default.nix
+@@ -60,6 +60,9 @@ stdenv.mkDerivation rec {
+     "-DGVM_RUN_DIR=${placeholder "out"}/run/gvm"
+   ];
  
-     nativeBuildInputs = [ cmake ninja flex bison ];
++  # causes redefinition of _FORTIFY_SOURCE
++  hardeningDisable = [ "fortify3" ];
 +
-+    # https://github.com/nanomq/idl-serial/issues/36
-+    hardeningDisable = [ "fortify3" ];
-   };
- 
- in stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "Libraries module for the Greenbone Vulnerability Management Solution";
+     homepage = "https://github.com/greenbone/gvm-libs";
