@@ -1,15 +1,17 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] librewolf: 114.0.2-1 -> 115.0-1
-Date: Sun, 09 Jul 2023 20:50:08 +0000
-Message-ID: <242462.c1627821209@nixpkgs.nixlore.dev>
-In-Reply-To: <242462@nixpkgs.nixlore.dev>
-References: <242462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrca: init at unstable-2023-07-08
+Date: Sun, 09 Jul 2023 20:56:49 +0000
+Message-ID: <242535.r1520956725@nixpkgs.nixlore.dev>
+In-Reply-To: <242535@nixpkgs.nixlore.dev>
+References: <242535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242462#issuecomment-1627821209
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242535#pullrequestreview-1520956725
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mweinelt @NickCao
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
