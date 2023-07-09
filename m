@@ -1,49 +1,91 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.{ghc962,ghcHEAD}: no rendered src on aarch64-linux
-Date: Sun, 09 Jul 2023 16:40:01 +0000
-Message-ID: <242501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.{ghc962,ghcHEAD}: no rendered src on aarch64-linux
+Date: Sun, 09 Jul 2023 16:40:02 +0000
+Message-ID: <242501.patch.024faedf736a@nixpkgs.nixlore.dev>
+In-Reply-To: <242501@nixpkgs.nixlore.dev>
+References: <242501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242501/commits/024faedf736a1b69e66dbb5c496185b7358bb4d1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This saves just enough space on aarch64-linux so that the hadrian built GHCs are under the 3GB Hydra output limit:
+This saves just enough space on aarch64-linux so that the hadrian built
+GHCs are under the 3GB Hydra output limit:
 
 | compiler | before     | after      | Δ          |
 |----------|------------|------------|------------|
 | ghc962   | 3241234736 | 2810740560 | -430494176 |
 | ghcHEAD  | 3341288328 | 2902760872 | -438527456 |
 
-The total output size can be calculated using (don't forget to use aarch64-linux):
+The total output size can be calculated using (don't forget to use
+aarch64-linux):
+
 ```
 nix-build -A <compiler> | xargs nix path-info -s | awk '{ s += $2 }; END { print s }'
 ```
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242501
-base-commit: 4de985c624eaffde1fd81a2582f066e06191ed4c
+ pkgs/development/compilers/ghc/common-hadrian.nix    |  2 ++
+ pkgs/development/tools/haskell/hadrian/default.nix   |  7 +++++++
+ .../haskell/hadrian/disable-hyperlinked-source.patch | 12 ++++++++++++
+ 3 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
+
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 60d54e791a60..dd47b146c455 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -154,6 +154,8 @@
+     ghcSrc = ghcSrc;
+     ghcVersion = version;
+     userSettings = hadrianUserSettings;
++    # Disable haddock generating pretty source listings to stay under 3GB on aarch64-linux
++    enableHyperlinkedSource = !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux);
+   }
+ 
+ , #  Whether to build sphinx documentation.
+diff --git a/pkgs/development/tools/haskell/hadrian/default.nix b/pkgs/development/tools/haskell/hadrian/default.nix
+index 5911c34982b0..1801d63cf8b9 100644
+--- a/pkgs/development/tools/haskell/hadrian/default.nix
++++ b/pkgs/development/tools/haskell/hadrian/default.nix
+@@ -4,6 +4,10 @@
+ , extra, filepath, lib, mtl, parsec, shake, text, transformers
+ , unordered-containers, cryptohash-sha256, base16-bytestring
+ , userSettings ? null
++# Whether to pass --hyperlinked-source to haddock or not. This is a custom
++# workaround as we wait for this to be configurable via userSettings or similar.
++# https://gitlab.haskell.org/ghc/ghc/-/issues/23625
++, enableHyperlinkedSource ? true
+ , writeText
+ }:
+ 
+@@ -18,6 +22,9 @@ mkDerivation {
+   postUnpack = ''
+     sourceRoot="$sourceRoot/hadrian"
+   '';
++  patches = lib.optionals (!enableHyperlinkedSource) [
++    ./disable-hyperlinked-source.patch
++  ];
+   # Overwrite UserSettings.hs with a provided custom one
+   postPatch = lib.optionalString (userSettings != null) ''
+     install -m644 "${writeText "UserSettings.hs" userSettings}" src/UserSettings.hs
+diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
+new file mode 100644
+index 000000000000..72010f85cddc
+--- /dev/null
++++ b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
+@@ -0,0 +1,12 @@
++diff --git a/hadrian/src/Settings/Builders/Haddock.hs b/hadrian/src/Settings/Builders/Haddock.hs
++index 902b2f85e2..429a441c3b 100644
++--- a/src/Settings/Builders/Haddock.hs
+++++ b/src/Settings/Builders/Haddock.hs
++@@ -57,7 +57,6 @@ haddockBuilderArgs = mconcat
++             , arg $ "--odir=" ++ takeDirectory output
++             , arg $ "--dump-interface=" ++ output
++             , arg "--html"
++-            , arg "--hyperlinked-source"
++             , arg "--hoogle"
++             , arg "--quickjump"
++             , arg $ "--title=" ++ pkgName pkg ++ "-" ++ version
