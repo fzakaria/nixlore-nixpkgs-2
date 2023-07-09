@@ -1,38 +1,86 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hexstring: unbreak
-Date: Sun, 09 Jul 2023 20:03:40 +0000
-Message-ID: <242528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.basement: mark broken on i686-linux
+Date: Sun, 09 Jul 2023 20:03:41 +0000
+Message-ID: <242528.patch.c63e4b5b8e89@nixpkgs.nixlore.dev>
+In-Reply-To: <242528@nixpkgs.nixlore.dev>
+References: <242528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242528/commits/c63e4b5b8e89e4fb8a7c21581f08f1a4be2c571e
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242528
-base-commit: 3ba086a64b3997ee82e331abaf3af7049e3fc742
+ .../haskell-modules/configuration-common.nix  |  4 +++
+ .../haskell-modules/hackage-packages.nix      |  2 --
+ ...-fix-base16-bytestring-compatibility.patch | 31 +++++++++++++++++++
+ 3 files changed, 35 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/haskell-modules/patches/hexstring-fix-base16-bytestring-compatibility.patch
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2328d3214593..e229de8ccc65 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -258,6 +258,10 @@ self: super: {
+   # 2023-06-10: Too strict version bound on https://github.com/haskell/ThreadScope/issues/118
+   threadscope = doJailbreak super.threadscope;
+ 
++  # hexstring is not compatible with newer versions of base16-bytestring
++  # See https://github.com/solatis/haskell-hexstring/issues/3
++  hexstring = appendPatch ./patches/hexstring-fix-base16-bytestring-compatibility.patch super.hexstring;
++
+   # patat main branch has an unreleased commit that fixes the build by
+   # relaxing restrictive upper boundaries. This can be removed once there's a
+   # new release following version 0.8.8.0.
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index b2ca017da498..476bd32bd667 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -140464,8 +140464,6 @@ self: {
+        testHaskellDepends = [ base binary bytestring hspec text ];
+        description = "Fast and safe representation of a hex string";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "hext" = callPackage
+diff --git a/pkgs/development/haskell-modules/patches/hexstring-fix-base16-bytestring-compatibility.patch b/pkgs/development/haskell-modules/patches/hexstring-fix-base16-bytestring-compatibility.patch
+new file mode 100644
+index 000000000000..3a2082839b7c
+--- /dev/null
++++ b/pkgs/development/haskell-modules/patches/hexstring-fix-base16-bytestring-compatibility.patch
+@@ -0,0 +1,31 @@
++diff --git a/src/Data/HexString.hs b/src/Data/HexString.hs
++index 7ac9a4c..2888292 100644
++--- a/src/Data/HexString.hs
+++++ b/src/Data/HexString.hs
++@@ -12,7 +12,7 @@ import           Data.Aeson
++ import           Data.Word              (Word8)
++ 
++ import qualified Data.ByteString        as BS
++-import qualified Data.ByteString.Base16 as BS16 (decode, encode)
+++import qualified Data.ByteString.Base16 as BS16 (decodeLenient, encode)
++ import qualified Data.ByteString.Lazy   as BSL
++ 
++ import qualified Data.Text              as T
++@@ -52,7 +52,7 @@ fromBinary = hexString . BS16.encode . BSL.toStrict . B.encode
++ 
++ -- | Converts a 'HexString' to a 'B.Binary' value
++ toBinary :: B.Binary a => HexString -> a
++-toBinary (HexString bs) = B.decode . BSL.fromStrict . fst . BS16.decode $ bs
+++toBinary (HexString bs) = B.decode . BSL.fromStrict . BS16.decodeLenient $ bs
++ 
++ -- | Reads a 'BS.ByteString' as raw bytes and converts to hex representation. We
++ --   cannot use the instance Binary of 'BS.ByteString' because it provides
++@@ -62,7 +62,7 @@ fromBytes = hexString . BS16.encode
++ 
++ -- | Access to the raw bytes in a 'BS.ByteString' format.
++ toBytes :: HexString -> BS.ByteString
++-toBytes (HexString bs) = (fst . BS16.decode) bs
+++toBytes (HexString bs) = BS16.decodeLenient bs
++ 
++ -- | Access to a 'T.Text' representation of the 'HexString'
++ toText :: HexString -> T.Text
