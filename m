@@ -1,41 +1,101 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.nuitka: 1.1.5 -> 1.7
-Date: Sun, 09 Jul 2023 07:41:51 +0000
-Message-ID: <242426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.nuitka: 1.1.5 -> 1.7
+Date: Sun, 09 Jul 2023 07:41:52 +0000
+Message-ID: <242426.patch.77ee34650e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <242426@nixpkgs.nixlore.dev>
+References: <242426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242426/commits/77ee34650e8f3fe00c821a7ae4dc54d115c4aa64
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Diff: https://github.com/Nuitka/Nuitka/compare/1.1.5...1.7
-Changelog: https://github.com/Nuitka/Nuitka/blob/1.7/Changelog.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242426
-base-commit: dc99434f4f17f718ef70f6e5fbfa3145ccd285fe
+ .../python-modules/nuitka/default.nix         | 52 ++++++++++++-------
+ 1 file changed, 32 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
+index 9eb5faa6064e..58e957d54939 100644
+--- a/pkgs/development/python-modules/nuitka/default.nix
++++ b/pkgs/development/python-modules/nuitka/default.nix
+@@ -1,45 +1,57 @@
+-{ lib, stdenv
++{ lib
+ , buildPythonPackage
++, ccache
+ , fetchFromGitHub
+-, vmprof
+-, pyqt4
+ , isPyPy
+-, pkgs
+-, scons
+-, chrpath
++, ordered-set
++, python
++, setuptools
++, zstandard
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "nuitka";
+-  version = "1.1.5";
+-  format = "setuptools";
++  version = "1.7";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "Nuitka";
+     repo = "Nuitka";
+     rev = version;
+-    hash = "sha256-8eWOcxATVS866nlN39b2VU1CuXAfcn0yQsDweHS2yDU=";
++    hash = "sha256-2meOFL2agQn9eBPy3pN6VoNmzUkYZen4XLYO5cnD2kQ=";
+   };
+ 
+-  nativeCheckInputs = [ vmprof pyqt4 ];
+-  nativeBuildInputs = [ scons ];
+-  propagatedBuildInputs = [ chrpath ];
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    ordered-set
++    zstandard
++  ];
++
++  nativeCheckInputs = [
++    ccache
++  ];
+ 
+   postPatch = ''
+     patchShebangs tests/run-tests
+-  '' + lib.optionalString stdenv.isLinux ''
+-    substituteInPlace nuitka/plugins/standard/ImplicitImports.py --replace 'locateDLL("uuid")' '"${lib.getLib pkgs.util-linux}/lib/libuuid.so"'
+   '';
+ 
+-  # We do not want any wrappers here.
+-  postFixup = "";
+-
+   checkPhase = ''
+-    tests/run-tests
++    runHook preCheck
++
++    # ./tests/run-tests takes too long to run
++    # basic test gives sufficient coverage to assume that a change is correct
++    # https://nuitka.net/doc/developer-manual.html#basic-tests
++    ${python.interpreter} tests/basics/run_all.py search
++
++    runHook postCheck
+   '';
+ 
+-  # Problem with a subprocess (parts)
+-  doCheck = false;
++  pythonImportsCheck = [
++    "nuitka"
++  ];
+ 
+   # Requires CPython
+   disabled = isPyPy;
