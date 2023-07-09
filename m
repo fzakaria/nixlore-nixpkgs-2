@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 1.0.107 -> 1.0.108
-Date: Sun, 09 Jul 2023 14:10:49 +0000
-Message-ID: <242468.merged.1688911849@nixpkgs.nixlore.dev>
-In-Reply-To: <242468@nixpkgs.nixlore.dev>
-References: <242468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmedge: 0.12.1 -> 0.13.0
+Date: Sun, 09 Jul 2023 14:12:50 +0000
+Message-ID: <242469.c1627727445@nixpkgs.nixlore.dev>
+In-Reply-To: <242469@nixpkgs.nixlore.dev>
+References: <242469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242468
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242469#issuecomment-1627727445
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f43b56f16c475f9571aa2aea204582b3c0648a50.
+Result of `nixpkgs-review pr 242469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wasmedge
