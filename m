@@ -1,42 +1,30 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "teamspeak_client: use llvmPackages_10"
-Date: Sun, 09 Jul 2023 20:23:30 +0000
-Message-ID: <242531.patch.6543a56a0e77@nixpkgs.nixlore.dev>
-In-Reply-To: <242531@nixpkgs.nixlore.dev>
-References: <242531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rns: 0.5.5 -> 0.5.6
+Date: Sun, 09 Jul 2023 20:24:43 +0000
+Message-ID: <242525.c1627816790@nixpkgs.nixlore.dev>
+In-Reply-To: <242525@nixpkgs.nixlore.dev>
+References: <242525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242531/commits/6543a56a0e77d2da8f610cd5cfe3bc6c4adf307b
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242525#issuecomment-1627816790
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works with the default llvm again now.
+Result of `nixpkgs-review pr 242525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This reverts commit 7ded73412a61ad0ffc57332daa73505acaa3f953.
----
- .../networking/instant-messengers/teamspeak/client.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  12 packages built:
 
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-index c6284145607b..8735870e106d 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, zlib, glib, libpng, freetype, openssl
- , xorg, fontconfig, qtbase, qtwebengine, qtwebchannel, qtsvg, qtwebsockets, xkeyboard_config
--, alsa-lib, libpulseaudio ? null, libredirect, quazip, which, unzip, perl, llvmPackages_10
-+, alsa-lib, libpulseaudio ? null, libredirect, quazip, which, unzip, perl, llvmPackages
- }:
- 
- let
-@@ -13,7 +13,7 @@ let
-     [ zlib glib libpng freetype xorg.libSM xorg.libICE xorg.libXrender openssl
-       xorg.libXrandr xorg.libXfixes xorg.libXcursor xorg.libXinerama
-       xorg.libxcb fontconfig xorg.libXext xorg.libX11 alsa-lib qtbase qtwebengine qtwebchannel qtsvg
--      qtwebsockets libpulseaudio quazip llvmPackages_10.libcxx llvmPackages_10.libcxxabi # llvmPackages_11 and higher crash https://github.com/NixOS/nixpkgs/issues/161395
-+      qtwebsockets libpulseaudio quazip llvmPackages.libcxx llvmPackages.libcxxabi
-     ];
- 
-   desktopItem = makeDesktopItem {
+- python310Packages.lxmf
+- python310Packages.lxmf.dist
+- python310Packages.nomadnet
+- python310Packages.nomadnet.dist
+- python310Packages.rns
+- python310Packages.rns.dist
+- python311Packages.lxmf
+- python311Packages.lxmf.dist
+- python311Packages.nomadnet
+- python311Packages.nomadnet.dist
+- python311Packages.rns
+- python311Packages.rns.dist
