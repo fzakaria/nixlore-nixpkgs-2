@@ -1,40 +1,46 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin.stdenv: clean up portable libsystem hook
-Date: Sun, 09 Jul 2023 03:32:48 +0000
-Message-ID: <242399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin.stdenv: fix portable libsystem hook with sandboxing
+Date: Sun, 09 Jul 2023 03:32:49 +0000
+Message-ID: <242399.patch.feb89eed00eb@nixpkgs.nixlore.dev>
+In-Reply-To: <242399@nixpkgs.nixlore.dev>
+References: <242399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242399/commits/feb89eed00eb848da8c9eb56f5dad9fa1e79d536
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I noticed this while building #242316. The hook fails to find `install_name_tool` when sandboxing is enabled. I also cleaned up an `install_name_tool` failure due to trying to run it on `$out/bin` itself.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When sandboxing is enabled, the hook tries to run `install_name_tool`
+and fails because the system one is inaccessible. Having it use
+`targetPrefix` allows it to find and use the cross-install_name_tool.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242399
-base-commit: 9c914054eb0dfa2ba8d31e55ff9be88c73b0bf8f
+ pkgs/stdenv/adapters.nix                 | 1 +
+ pkgs/stdenv/darwin/portable-libsystem.sh | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 3e66de48b4df..22da13f5d1eb 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -105,6 +105,7 @@ rec {
+             name = "darwin-portable-libSystem-hook";
+             substitutions = {
+               libsystem = "${stdenv.cc.libc}/lib/libSystem.B.dylib";
++              targetPrefix = stdenv.cc.bintools.targetPrefix;
+             };
+           } ./darwin/portable-libsystem.sh)
+         ];
+diff --git a/pkgs/stdenv/darwin/portable-libsystem.sh b/pkgs/stdenv/darwin/portable-libsystem.sh
+index f50ccc8d32ee..1fb80c0e5ce9 100644
+--- a/pkgs/stdenv/darwin/portable-libsystem.sh
++++ b/pkgs/stdenv/darwin/portable-libsystem.sh
+@@ -7,6 +7,6 @@ fixupOutputHooks+=('fixLibsystemRefs $prefix')
+ fixLibsystemRefs() {
+   if [ -d "$1/bin" ]; then
+       find "$1/bin" -exec \
+-        install_name_tool -change @libsystem@ /usr/lib/libSystem.B.dylib {} \;
++        @targetPrefix@install_name_tool -change @libsystem@ /usr/lib/libSystem.B.dylib {} \;
+   fi
+ }
