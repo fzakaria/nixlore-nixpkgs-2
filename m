@@ -1,57 +1,42 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libopus: increase test timeouts
-Date: Sun, 09 Jul 2023 09:58:56 +0000
-Message-ID: <242454.patch.7ba01765aca5@nixpkgs.nixlore.dev>
-In-Reply-To: <242454@nixpkgs.nixlore.dev>
-References: <242454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trivy: 0.43.0 -> 0.43.1
+Date: Sun, 09 Jul 2023 09:59:19 +0000
+Message-ID: <242455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242454/commits/7ba01765aca525dfc64f751663850144c0a17528
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242455
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tests time out easily on slower machines.
-Tested on a pine64 star64.
----
- pkgs/development/libraries/libopus/default.nix   |  2 ++
- .../libraries/libopus/test-timeout.patch         | 16 ++++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/libraries/libopus/test-timeout.patch
+Diff: https://github.com/aquasecurity/trivy/compare/v0.43.0...v0.43.1
 
-diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
-index 679de601aa79..b2b095f5607e 100644
---- a/pkgs/development/libraries/libopus/default.nix
-+++ b/pkgs/development/libraries/libopus/default.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./fix-pkg-config-paths.patch
-+    # Some tests time out easily on slower machines
-+    ./test-timeout.patch
-     # Fix meson build for arm64. Remove with next release
-     # https://gitlab.xiph.org/xiph/opus/-/merge_requests/59
-     (fetchpatch {
-diff --git a/pkgs/development/libraries/libopus/test-timeout.patch b/pkgs/development/libraries/libopus/test-timeout.patch
-new file mode 100644
-index 000000000000..e20f12cc1d54
---- /dev/null
-+++ b/pkgs/development/libraries/libopus/test-timeout.patch
-@@ -0,0 +1,16 @@
-+diff --git a/tests/meson.build b/tests/meson.build
-+index 5f3ac9d..74b2de7 100644
-+--- a/tests/meson.build
-++++ b/tests/meson.build
-+@@ -1,8 +1,8 @@
-+ # Tests that link to libopus
-+ opus_tests = [
-+-  ['test_opus_api'],
-+-  ['test_opus_decode', [], 60],
-+-  ['test_opus_encode', 'opus_encode_regressions.c', 120],
-++  ['test_opus_api', [], 60],
-++  ['test_opus_decode', [], 120],
-++  ['test_opus_encode', 'opus_encode_regressions.c', 240],
-+   ['test_opus_padding'],
-+   ['test_opus_projection'],
-+ ]
+Changelog: https://github.com/aquasecurity/trivy/releases/tag/v0.43.1
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242455
+base-commit: 45acd9039f5cc7451dfe539fd86a5980c5c88569
