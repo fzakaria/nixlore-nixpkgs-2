@@ -1,40 +1,86 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-espflash: 1.7.0 -> 2.0.0
-Date: Sun, 09 Jul 2023 01:39:17 +0000
-Message-ID: <242381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-espflash: 1.7.0 -> 2.0.0
+Date: Sun, 09 Jul 2023 01:39:18 +0000
+Message-ID: <242381.patch.5d832dc8e54b@nixpkgs.nixlore.dev>
+In-Reply-To: <242381@nixpkgs.nixlore.dev>
+References: <242381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242381/commits/5d832dc8e54b22297c445664a3bf377d955ae9d7
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I noticed the package was out of date and missing an update script.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242381
-base-commit: 529d5e2835217bfa8275612c837ecde879a3fc8d
+ .../tools/rust/cargo-espflash/default.nix     | 27 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-espflash/default.nix b/pkgs/development/tools/rust/cargo-espflash/default.nix
+index 26f935c58725..1439e9598783 100644
+--- a/pkgs/development/tools/rust/cargo-espflash/default.nix
++++ b/pkgs/development/tools/rust/cargo-espflash/default.nix
+@@ -1,27 +1,44 @@
+-{ lib, rustPlatform, fetchFromGitHub, pkg-config, udev, stdenv, Security }:
++{
++  lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, udev
++, stdenv
++, Security
++, nix-update-script
++, openssl
++, SystemConfiguration
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-espflash";
+-  version = "1.7.0";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "esp-rs";
+     repo = "espflash";
+     rev = "v${version}";
+-    sha256 = "sha256-AauIneSnacnY4mulD/qUgfN4K9tLzZXFug0oEsDuj18=";
++    hash = "sha256-3E0OC8DVP2muLyoN4DQfrdnK+idQEm7IpaA/CUIyYnU=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.isLinux [
++  # Needed to get openssl-sys to use pkg-config.
++  OPENSSL_NO_VENDOR = 1;
++
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [
+     udev
+   ] ++ lib.optionals stdenv.isDarwin [
+     Security
++    SystemConfiguration
+   ];
+ 
+-  cargoSha256 = "sha256-82o3B6qmBVPpBVAogClmTbxrBRXY8Lmd2sHmonP5/s8=";
++  cargoHash = "sha256-8VIAmmtaQoIvD7wN+W3yUM0CEDadOQrv1wnJ4/AWKFA=";
++
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {
+     description = "Serial flasher utility for Espressif SoCs and modules based on esptool.py";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 146c63597b6d..ec0a13f86db9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16661,7 +16661,7 @@ with pkgs;
+   cargo2junit = callPackage ../development/tools/rust/cargo2junit { };
+ 
+   cargo-espflash = callPackage ../development/tools/rust/cargo-espflash {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
+ 
+   cargo-web = callPackage ../development/tools/rust/cargo-web {
