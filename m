@@ -1,34 +1,15 @@
-From: "Christopher League" <league@contrapunctus.net>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildenv: Limit exclusion of info/dir
-Date: Sun, 09 Jul 2023 20:25:29 +0000
-Message-ID: <242532.patch.ef2d657a01cc@nixpkgs.nixlore.dev>
-In-Reply-To: <242532@nixpkgs.nixlore.dev>
-References: <242532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.prl-tools: 18.3.1-53614 -> 18.3.2-53621
+Date: Sun, 09 Jul 2023 20:25:31 +0000
+Message-ID: <242490.merged.1688934331@nixpkgs.nixlore.dev>
+In-Reply-To: <242490@nixpkgs.nixlore.dev>
+References: <242490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242532/commits/ef2d657a01ccb6d217d3d1699586046825628ebf
-X-GitHub-Login: league
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242490
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While trying to exclude a generated `/share/info/dir` in a package
-from symlinking into a profile, we also ended up excluding the Emacs
-info manual for `dired-x`.  This change excludes only the dir file.
----
- pkgs/build-support/buildenv/builder.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
-index ebd6026b2597..975e76df05c0 100755
---- a/pkgs/build-support/buildenv/builder.pl
-+++ b/pkgs/build-support/buildenv/builder.pl
-@@ -126,7 +126,7 @@ sub findFiles {
-     return if
-         $relName eq "/propagated-build-inputs" ||
-         $relName eq "/nix-support" ||
--        $relName =~ /info\/dir/ ||
-+        $relName =~ /info\/dir$/ ||
-         ( $relName =~ /^\/share\/mime\// && !( $relName =~ /^\/share\/mime\/packages/ ) ) ||
-         $baseName eq "perllocal.pod" ||
-         $baseName eq "log" ||
+Merged into master as 599b8acc198595d0be7aee04560c0aff850995fa.
