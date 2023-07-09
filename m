@@ -1,40 +1,39 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plymouth: fix minor doc rendering issue
-Date: Sun, 09 Jul 2023 06:37:52 +0000
-Message-ID: <242420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plymouth: fix minor doc rendering issue
+Date: Sun, 09 Jul 2023 06:37:53 +0000
+Message-ID: <242420.patch.5c1583bfd754@nixpkgs.nixlore.dev>
+In-Reply-To: <242420@nixpkgs.nixlore.dev>
+References: <242420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242420/commits/5c1583bfd754ea6a668d2b76efef855201aa3ea8
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changed per https://github.com/NixOS/nixpkgs/pull/237908#discussion_r1257366741
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242420
-base-commit: dc99434f4f17f718ef70f6e5fbfa3145ccd285fe
+ nixos/modules/system/boot/plymouth.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index a63f34938995..b041b8951fa3 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -99,10 +99,12 @@ in
+         # Dimensions are 48x48 to match GDM logo
+         default = "${nixos-icons}/share/icons/hicolor/48x48/apps/nix-snowflake-white.png";
+         defaultText = literalExpression ''"''${nixos-icons}/share/icons/hicolor/48x48/apps/nix-snowflake-white.png"'';
+-        example = literalExpression ''pkgs.fetchurl {
+-          url = "https://nixos.org/logo/nixos-hires.png";
+-          sha256 = "1ivzgd7iz0i06y36p8m5w48fd8pjqwxhdaavc0pxs7w1g7mcy5si";
+-        }'';
++        example = literalExpression ''
++          pkgs.fetchurl {
++            url = "https://nixos.org/logo/nixos-hires.png";
++            sha256 = "1ivzgd7iz0i06y36p8m5w48fd8pjqwxhdaavc0pxs7w1g7mcy5si";
++          }
++        '';
+         description = lib.mdDoc ''
+           Logo which is displayed on the splash screen.
+         '';
