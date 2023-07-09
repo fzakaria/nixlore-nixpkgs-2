@@ -1,82 +1,56 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/murmur: add apparmor policy
-Date: Sun, 09 Jul 2023 21:18:37 +0000
-Message-ID: <242538.patch.30ad9053abdd@nixpkgs.nixlore.dev>
-In-Reply-To: <242538@nixpkgs.nixlore.dev>
-References: <242538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: Add `nixos-rebuild repl`
+Date: Sun, 09 Jul 2023 21:24:59 +0000
+Message-ID: <242539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242538/commits/30ad9053abddb3128e90c023faf64e0bdd4fce1a
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242539
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/murmur.nix | 32 ++++++++++++++++++++
- nixos/tests/mumble.nix                       |  4 +++
- 2 files changed, 36 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
-index ebade7aa8e40..fe3eb3787e91 100644
---- a/nixos/modules/services/networking/murmur.nix
-+++ b/nixos/modules/services/networking/murmur.nix
-@@ -355,5 +355,37 @@ in
-       '';
-       destination = "/share/dbus-1/system.d/murmur.conf";
-     })];
-+
-+    security.apparmor.policies."bin.mumble-server".profile = ''
-+      include <tunables/global>
-+
-+      ${cfg.package}/bin/{mumble-server,.mumble-server-wrapped} {
-+        include <abstractions/base>
-+        include <abstractions/nameservice>
-+        include <abstractions/ssl_certs>
-+        include "${pkgs.apparmorRulesFromClosure { name = "mumble-server"; } cfg.package}"
-+        pix ${cfg.package}/bin/.mumble-server-wrapped,
-+
-+        r ${config.environment.etc."os-release".source},
-+        r ${config.environment.etc."lsb-release".source},
-+        owner rwk /var/lib/murmur/murmur.sqlite,
-+        owner rw /var/lib/murmur/murmur.sqlite-journal,
-+        owner r /var/lib/murmur/,
-+        r /run/murmur/murmurd.pid,
-+        r /run/murmur/murmurd.ini,
-+        r ${configFile},
-+      '' + optionalString (cfg.logFile != null) ''
-+        rw ${cfg.logFile},
-+      '' + optionalString (cfg.sslCert != "") ''
-+        r ${cfg.sslCert},
-+      '' + optionalString (cfg.sslKey != "") ''
-+        r ${cfg.sslKey},
-+      '' + optionalString (cfg.sslCa != "") ''
-+        r ${cfg.sslCa},
-+      '' + optionalString (cfg.dbus != null) ''
-+        dbus bus=${cfg.dbus}
-+      '' + ''
-+      }
-+    '';
-   };
- }
-diff --git a/nixos/tests/mumble.nix b/nixos/tests/mumble.nix
-index 2b5cc20163bc..8eee454721a1 100644
---- a/nixos/tests/mumble.nix
-+++ b/nixos/tests/mumble.nix
-@@ -20,6 +20,7 @@ in
- 
-   nodes = {
-     server = { config, ... }: {
-+      security.apparmor.enable = true;
-       services.murmur.enable = true;
-       services.murmur.registerName = "NixOS tests";
-       services.murmur.password = "$MURMURD_PASSWORD";
-@@ -81,5 +82,8 @@ in
-     server.sleep(5)  # wait to get screenshot
-     client1.screenshot("screen1")
-     client2.screenshot("screen2")
-+
-+    # check if apparmor denied anything
-+    server.fail('journalctl -b --no-pager --grep "^audit: .*apparmor=\\"DENIED\\""')
-   '';
- })
+Add `nixos-rebuild repl`, which loads a `nix repl` for you.
+
+If you use flakes, brings the flake itself into scope as well.
+
+Apologies to the non-flake users; your repl isn't quite as fancy, but at least evaluates your config exactly as you would expect, unlike flakes which are only evaluated impurely for now.
+
+Tested by hand, as evaluating in the sandbox is tricky.
+
+**Try it**
+
+Flake in `~/config`
+```console
+nix run github:hercules-ci/nixpkgs/nixos-rebuild-repl#nixos-rebuild -- repl --flake ~/config
+```
+Non-flake
+```console
+nix --extra-experimental-features flakes\ nix-command run github:hercules-ci/nixpkgs/nixos-rebuild-repl#nixos-rebuild -- repl
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242539
+base-commit: 584463c7449a116f095eb456116f728c2b31497b
