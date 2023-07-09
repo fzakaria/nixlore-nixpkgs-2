@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python311Packages.hap-python: incorrect hash and cached source, package ends up building wrong version
-Date: Sun, 09 Jul 2023 09:27:51 +0000
-Message-ID: <242236.closed.1688894871@nixpkgs.nixlore.dev>
-In-Reply-To: <242236@nixpkgs.nixlore.dev>
-References: <242236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minesweep-rs: 6.0.11 -> 6.0.13
+Date: Sun, 09 Jul 2023 09:28:28 +0000
+Message-ID: <242424.merged.1688894908@nixpkgs.nixlore.dev>
+In-Reply-To: <242424@nixpkgs.nixlore.dev>
+References: <242424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242424
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 4ddf98349c793377c76806ebfbdfb2b96dd4ef5d.
