@@ -1,27 +1,25 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Integration Test Driver: Improve documentation, Sync Docs with Code docstrings
-Date: Sun, 09 Jul 2023 17:23:33 +0000
-Message-ID: <242135.rc1257516451@nixpkgs.nixlore.dev>
-In-Reply-To: <242135.rc1257467462@nixpkgs.nixlore.dev>
-References: <242135@nixpkgs.nixlore.dev> <242135.rc1257467462@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 17:36:15 +0000
+Message-ID: <242135.rc1257517912@nixpkgs.nixlore.dev>
+In-Reply-To: <242135.rc1257473737@nixpkgs.nixlore.dev>
+References: <242135@nixpkgs.nixlore.dev> <242135.rc1257473737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242135#discussion_r1257516451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242135#discussion_r1257517912
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/machine-docstrings.nix b/nixos/lib/test-driver/machine-docstrings.nix
-> @@ -0,0 +1,11 @@
-> [...]
+> diff --git a/nixos/lib/test-driver/doc.py b/nixos/lib/test-driver/doc.py
+> @@ -0,0 +1,63 @@
+> +import ast
+> +import sys
 > +
-> +let
-> +  env = { nativeBuildInputs = [ python3 ]; };
-> +in
-> +
-> +runCommand "machine-docstrings.md" env ''
-> +  python3 ${./doc.py} ${./test_driver/machine.py} > $out
-> +''
+> +"""
+> +This program takes all the Machine class methods and prints its methods in
+> +markdown-style. These can then be included in the NixOS test driver
+> +documentation, which is then always in sync with the code.
 
-I incorporate all the things of this comment, but i don't understand how the renaming of things reduced the per derivation overhead - did i miss anything?
+Oh, i get it... you mean in the event of more stuff being extracted, having one deriv with multiple output files in the same output folder. yes.
