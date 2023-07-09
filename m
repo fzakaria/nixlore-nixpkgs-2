@@ -1,24 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmalltalk-vm: flatten at the top-level, use meta.platforms
-Date: Sun, 09 Jul 2023 08:39:40 +0000
-Message-ID: <238117.rc1257440126@nixpkgs.nixlore.dev>
-In-Reply-To: <238117.rc1232873289@nixpkgs.nixlore.dev>
-References: <238117@nixpkgs.nixlore.dev> <238117.rc1232873289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud: add licensing information for plugins
+Date: Sun, 09 Jul 2023 09:11:57 +0000
+Message-ID: <238407.c1627656260@nixpkgs.nixlore.dev>
+In-Reply-To: <238407@nixpkgs.nixlore.dev>
+References: <238407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238117#discussion_r1257440126
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238407#issuecomment-1627656260
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16678,7 +16678,8 @@ with pkgs;
->  
->    ograc = callPackage ../development/tools/rust/ograc { };
->  
-> -  opensmalltalk-vm = callPackage ../development/compilers/opensmalltalk-vm { };
-> +  inherit (callPackages ../development/compilers/opensmalltalk-vm { })
-> +    squeak-cog-spur squeak-stack-spur newspeak-cog-spur;
-
-@SuperSandro2000 do we have a policy on attrsets of packages in all-packages.nix?
+@RaitoBezarius I'll do my best, two issues though: first, time is slightly limited, so it may take a moment. Second, I'll need some input on the licensing topic because I don't feel qualified to decide if your suggested approach is correct or not.
