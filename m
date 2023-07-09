@@ -1,41 +1,25 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] requestly: init at 1.5.6
-Date: Sun, 09 Jul 2023 15:15:12 +0000
-Message-ID: <242276.rc1257499894@nixpkgs.nixlore.dev>
-In-Reply-To: <242276.rc1257486236@nixpkgs.nixlore.dev>
-References: <242276@nixpkgs.nixlore.dev> <242276.rc1257486236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapcache: fix build on linux
+Date: Sun, 09 Jul 2023 15:16:51 +0000
+Message-ID: <242411.rc1257500207@nixpkgs.nixlore.dev>
+In-Reply-To: <242411.patch.a1ea146f5b58@nixpkgs.nixlore.dev>
+References: <242411@nixpkgs.nixlore.dev> <242411.patch.a1ea146f5b58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242276#discussion_r1257499894
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242411#discussion_r1257500207
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/requestly/default.nix b/pkgs/tools/networking/requestly/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +in
-> +appimageTools.wrapType2 {
-> +  inherit pname version src;
-> +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/${pname}-${version} $out/bin/${pname}
-> +
-> +    install -Dm 444 ${appimageContents}/${pname}.desktop -t $out/share/applications
+> diff --git a/pkgs/servers/geospatial/mapcache/default.nix b/pkgs/servers/geospatial/mapcache/default.nix
+> @@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+>      "-DAPACHE_MODULE_DIR=${placeholder "out"}/modules"
+>    ];
+>  
+> -  env.NIX_CFLAGS_COMPILE = "-std=c99";
+> +  env.NIX_CFLAGS_COMPILE = if stdenv.isDarwin then "-std=c99" else "";
 
-Does it? Since there is no `Exec=AppRun` line in the .desktop file at all ->
-
-```
-[Desktop Entry]
-Name=Requestly
-Exec=requestly --no-sandbox %U
-Terminal=false
-Type=Application
-Icon=requestly
-StartupWMClass=Requestly
-X-AppImage-Version=1.5.6
-Comment=Intercept & Modify HTTP Requests
-MimeType=x-scheme-handler/requestly;
-Categories=Development;
+```suggestion
+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-std=c99";
 ```
