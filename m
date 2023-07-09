@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] givaro: backport gcc-13 build fix
-Date: Sun, 09 Jul 2023 09:17:38 +0000
-Message-ID: <242446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] givaro: backport gcc-13 build fix
+Date: Sun, 09 Jul 2023 09:17:39 +0000
+Message-ID: <242446.patch.de5233cf6126@nixpkgs.nixlore.dev>
+In-Reply-To: <242446@nixpkgs.nixlore.dev>
+References: <242446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242446/commits/de5233cf6126d0e8973ae1443a482bace34a5173
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,30 +20,42 @@ Without the change `givaro` build on `gcc-13` fails as:
     /givaro/givdegree.h:23:1: note: 'uint64_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
       22 | #include <iostream>
      +++ |+#include <cstdint>
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242446
-base-commit: bc2a7654132475d5519b217ab6467cc1dddab47d
+ pkgs/development/libraries/givaro/default.nix | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/givaro/default.nix b/pkgs/development/libraries/givaro/default.nix
+index 5f9f49f239d9..c38419bed52b 100644
+--- a/pkgs/development/libraries/givaro/default.nix
++++ b/pkgs/development/libraries/givaro/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, stdenv, fetchFromGitHub, automake, autoconf, libtool, autoreconfHook, gmpxx }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, automake
++, autoconf
++, libtool
++, autoreconfHook
++, gmpxx
++}:
+ stdenv.mkDerivation rec {
+   pname = "givaro";
+   version = "4.2.0";
+@@ -8,6 +17,15 @@ stdenv.mkDerivation rec {
+     rev = "v${version}";
+     sha256 = "sha256-KR0WJc0CSvaBnPRott4hQJhWNBb/Wi6MIhcTExtVobQ=";
+   };
++  patches = [
++    # Pull upstream fix for gcc-13:
++    #   https://github.com/linbox-team/givaro/pull/218
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/linbox-team/givaro/commit/c7744bb133496cd7ac04688f345646d505e1bf52.patch";
++      hash = "sha256-aAA5o8Va10v0Pqgcpx7qM0TAZiNQgXoR6N9xecj7tDA=";
++    })
++  ];
+ 
+   enableParallelBuilding = true;
+ 
