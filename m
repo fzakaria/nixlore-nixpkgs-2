@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.10.4_=E2=86=92_2.11.4?=
-Date: Sun, 09 Jul 2023 20:55:47 +0000
-Message-ID: <241700.c1627822389@nixpkgs.nixlore.dev>
-In-Reply-To: <241700@nixpkgs.nixlore.dev>
-References: <241700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] vimPlugins.chadtree: add python dependencies
+Date: Sun, 09 Jul 2023 21:38:52 +0000
+Message-ID: <241834.rc1257545907@nixpkgs.nixlore.dev>
+In-Reply-To: <241834.rc1257336459@nixpkgs.nixlore.dev>
+References: <241834@nixpkgs.nixlore.dev> <241834.rc1257336459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241700#issuecomment-1627822389
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241834#discussion_r1257545907
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have that in #241751
+> diff --git a/pkgs/development/python-modules/pynvim-pp/default.nix b/pkgs/development/python-modules/pynvim-pp/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    rev = "e9ac3171c7edcc0be020d63840d6af4222b69540";
+> +    fetchSubmodules = false;
+> +    hash = "sha256-H1sCwU2wl9HO92LNkvkCb1iLbZrTNMmYA/8qy9uCgyU=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    pynvim
+> +    setuptools
+
+Yes, I tried without. Adding `setuptools` to `propagatedBuildInputs` seems to be common for `format = pyproject` packages.
