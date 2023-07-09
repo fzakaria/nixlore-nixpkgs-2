@@ -1,20 +1,17 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.effdet: init at 0.4.1
-Date: Sun, 09 Jul 2023 03:07:47 +0000
-Message-ID: <242386.c1627585156@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 03:08:07 +0000
+Message-ID: <242386.r1520835450@nixpkgs.nixlore.dev>
 In-Reply-To: <242386@nixpkgs.nixlore.dev>
 References: <242386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242386#issuecomment-1627585156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242386#pullrequestreview-1520835450
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242386` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.effdet
-- python310Packages.effdet.dist
+Reviewed-by: tjni <tjni@users.noreply.github.com>
