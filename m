@@ -1,30 +1,29 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
-Date: Sun, 09 Jul 2023 00:01:53 +0000
-Message-ID: <241537.rc1257388478@nixpkgs.nixlore.dev>
-In-Reply-To: <241537.patch.6e14c963974f@nixpkgs.nixlore.dev>
-References: <241537@nixpkgs.nixlore.dev> <241537.patch.6e14c963974f@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 00:02:11 +0000
+Message-ID: <241537.rc1257388498@nixpkgs.nixlore.dev>
+In-Reply-To: <241537.patch.c7e99a323ba8@nixpkgs.nixlore.dev>
+References: <241537@nixpkgs.nixlore.dev> <241537.patch.c7e99a323ba8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1257388478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1257388498
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/anyqt/default.nix b/pkgs/development/python-modules/anyqt/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/baycomp/default.nix b/pkgs/development/python-modules/baycomp/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +  ];
 > +
-> +  passthru.updateScript = nix-update-script { };
+> +buildPythonPackage rec {
+> +  pname = "baycomp";
+> +  version = "1.0.2";
 > +
-> +  meta = {
-> +    description = "PyQt/PySide compatibility layer";
-> +    homepage = "https://github.com/ales-erjavec/anyqt";
-> +    license = [ lib.licenses.gpl3 ];
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-xDRywWvXzfSITdTHPdMH5KPacJf+Scg81eiNdRQpI7A=";
 
 ```suggestion
-    license = lib.licenses.gpl3Only;
+    hash = "sha256-xDRywWvXzfSITdTHPdMH5KPacJf+Scg81eiNdRQpI7A=";
 ```
-Since the upstream license is not strictly noted, it would be safe to set it to "Only".
