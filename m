@@ -1,40 +1,54 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "Scott Olson" <scott@solson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] capnproto-rust: 0.17.1 -> 0.17.2
-Date: Sun, 09 Jul 2023 02:30:30 +0000
-Message-ID: <242392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] capnproto-rust: 0.17.1 -> 0.17.2
+Date: Sun, 09 Jul 2023 02:30:31 +0000
+Message-ID: <242392.patch.4d462ed57210@nixpkgs.nixlore.dev>
+In-Reply-To: <242392@nixpkgs.nixlore.dev>
+References: <242392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242392/commits/4d462ed57210b63a147574668e2116e14c720701
 X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I've also installed the `rust.capnp` schema file which contains annotations specific to the Rust code generator, to be imported in other schemas.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242392
-base-commit: add33939fe15039e8975fb3b50917f4fd3a6800d
+ pkgs/development/tools/capnproto-rust/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/capnproto-rust/default.nix b/pkgs/development/tools/capnproto-rust/default.nix
+index f3015427add7..e63cca6a5e90 100644
+--- a/pkgs/development/tools/capnproto-rust/default.nix
++++ b/pkgs/development/tools/capnproto-rust/default.nix
+@@ -6,15 +6,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "capnproto-rust";
+-  version = "0.17.1";
++  version = "0.17.2";
+ 
+   src = fetchCrate {
+     crateName = "capnpc";
+     inherit version;
+-    sha256 = "sha256-7RfJUYV3X9w0FALP3pbhmeIqrWLqlgr4oNvPnBc+RY8=";
++    hash = "sha256-WVjXVLVoTCAtA8a6+zaX4itAaPCWb2c0trtSsxBopO4=";
+   };
+ 
+-  cargoHash = "sha256-wmoXdukXWagW61jbFBODnIjlBrV6Q+wgvuFG/TqkvVk=";
++  cargoHash = "sha256-h9YArxHnY14T8eQCS4JVItjaCjv+2dorcOVBir7r6SY=";
++
++  postInstall = ''
++    mkdir -p $out/include/capnp
++    cp rust.capnp $out/include/capnp
++  '';
+ 
+   nativeCheckInputs = [
+     capnproto
+@@ -24,6 +29,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Cap'n Proto codegen plugin for Rust";
+     homepage = "https://github.com/capnproto/capnproto-rust";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mikroskeem ];
++    maintainers = with maintainers; [ mikroskeem solson ];
+   };
+ }
