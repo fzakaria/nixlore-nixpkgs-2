@@ -1,17 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "gerolf-vent" <gerolf-vent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix cross compilation for armv7l
-Date: Sat, 08 Jul 2023 10:09:26 +0000
-Message-ID: <220204.c1627046745@nixpkgs.nixlore.dev>
-In-Reply-To: <220204@nixpkgs.nixlore.dev>
-References: <220204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Resolved conflict of reserved delimiter ':' in device names when booting
+Date: Sun, 09 Jul 2023 19:47:54 +0000
+Message-ID: <220147.closed.1688932074@nixpkgs.nixlore.dev>
+In-Reply-To: <220147@nixpkgs.nixlore.dev>
+References: <220147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220204#issuecomment-1627046745
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220147
+X-GitHub-Login: gerolf-vent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Cynerd Could you rebase and resolve merge conflicts on this?
-
-If this is what we have to do, I'm mostly alright with this, but it is rather unfortunate
+Closed without merging.
