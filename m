@@ -1,23 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapcache: fix build on linux
-Date: Sun, 09 Jul 2023 20:06:55 +0000
-Message-ID: <242411.rc1257535207@nixpkgs.nixlore.dev>
-In-Reply-To: <242411.rc1257500207@nixpkgs.nixlore.dev>
-References: <242411@nixpkgs.nixlore.dev> <242411.rc1257500207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.prl-tools: 18.3.1-53614 -> 18.3.2-53621
+Date: Sun, 09 Jul 2023 20:10:50 +0000
+Message-ID: <242490.r1520952615@nixpkgs.nixlore.dev>
+In-Reply-To: <242490@nixpkgs.nixlore.dev>
+References: <242490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242411#discussion_r1257535207
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242490#pullrequestreview-1520952615
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/geospatial/mapcache/default.nix b/pkgs/servers/geospatial/mapcache/default.nix
-> @@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
->      "-DAPACHE_MODULE_DIR=${placeholder "out"}/modules"
->    ];
->  
-> -  env.NIX_CFLAGS_COMPILE = "-std=c99";
-> +  env.NIX_CFLAGS_COMPILE = if stdenv.isDarwin then "-std=c99" else "";
+Approved.
 
-done
+Reviewed-by: catap <catap@users.noreply.github.com>
