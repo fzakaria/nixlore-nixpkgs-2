@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord-ptb: 0.0.43 -> 0.0.44
-Date: Sun, 09 Jul 2023 02:19:04 +0000
-Message-ID: <242046.c1627576162@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 02:19:06 +0000
+Message-ID: <242046.c1627576171@nixpkgs.nixlore.dev>
 In-Reply-To: <242046@nixpkgs.nixlore.dev>
 References: <242046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242046#issuecomment-1627576162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242046#issuecomment-1627576171
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
