@@ -1,15 +1,37 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry: 1.4.2 -> 1.5.1
-Date: Sun, 09 Jul 2023 04:51:26 +0000
-Message-ID: <241458.closed.1688878286@nixpkgs.nixlore.dev>
-In-Reply-To: <241458@nixpkgs.nixlore.dev>
-References: <241458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-cachalot: init at 2.5.3
+Date: Sun, 09 Jul 2023 05:54:11 +0000
+Message-ID: <241299.c1627614633@nixpkgs.nixlore.dev>
+In-Reply-To: <241299@nixpkgs.nixlore.dev>
+References: <241299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241458
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241299#issuecomment-1627614633
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+| Moving forwards towards what? This PR has no user, no usecase except easing the upstream of Baserow and dealing with such things is clearly not going to make the upstream faster.
+this is a python package. Maybe the OP needed this package for someone else he wanted to contribute. Any package made available to everyone is a win IMO. it reduces the chance that people come to nixpkgs and leave because stuff is just not ready.
+
+| For example, here's OP have been asked to pick up and finish the work https://github.com/NixOS/nixpkgs/pull/238407 which was asked long time ago and was ignored. It has been 3 weeks, what do we do about this?
+Something not finish is not ideal, I can't disagree on that. But isn't it better to have something working than nothing at all ? I understand your frustration with having sub-par code, but on the other side is the frustration of the end user with having things that are missing. I don't think there is a perfect situation here, we have to balance speed with code cleanliness.
+
+| I will repeat it again. Formal approval is necessary in almost all the cases. The frustration concern and "slowness" concern are all orthogonal, collaborating with so many people cannot happen at the speed of light, it has to have rules and let time do its things.
+I don't think this is practical in the current state of things. There aren't enough people to review everything. You could end up waiting for months before having someone review. This is just not a good contributor experience. People end up not contributing because of not being able to find someone for review.
+What I suggest is
+- Open a PR and wait for a reasonable amount of time. If no one comes to review then just merge it.
+- If someone has come then try to get their approval. If there isn't a response within a particular timeframe then merge.
+The cases of people coming and never having time to circle back are too many. I don't think the case of people self merging is a minority at this point. If you are working on something no one is interested then it's a necessary.
+Unless we define a better rule than the strict ideal, I don't think we can have everyone on board.
+
+People loosing motivation because things don't move forward is a very real concern, and It's my opinion that we can't ignore this.
+
+I would love a future where you can't merge without an approval and you get a review in 24h, I very much believe we can create this.
+
+@onny please be careful in the future, when someone comments on a PR you have to be mindful of their opinion. I hope this doesn't reduce your enthusiasm for nixpkgs, thank you for all the work you have done.
+
+@RaitoBezarius I thank you for all the time energy and effort you have put into nixpkgs. I'm afraid the ideal future we all have in mind is still a little further away. I hope you can have patience with everything that isn't ideal yet. Thank you as well for everything you have done so far. 
+
+We are all in this together, we all have the best interest of nixpkgs at heart, just different ways of expressing it. Let's go toward a great nixpkgs!
