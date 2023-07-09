@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sq: 0.39.1 -> 0.40.0
-Date: Sun, 09 Jul 2023 14:01:50 +0000
-Message-ID: <242429.merged.1688911310@nixpkgs.nixlore.dev>
-In-Reply-To: <242429@nixpkgs.nixlore.dev>
-References: <242429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moar: 1.15.2 -> 1.15.3
+Date: Sun, 09 Jul 2023 14:03:16 +0000
+Message-ID: <242395.r1520912806@nixpkgs.nixlore.dev>
+In-Reply-To: <242395@nixpkgs.nixlore.dev>
+References: <242395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242395#pullrequestreview-1520912806
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee020e6bf9b07be4923b2eacae02f2ac199db6b5.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
