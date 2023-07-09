@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "np" <np@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-5_0: 5.0.7 -> 5.0.18
-Date: Fri, 07 Jul 2023 22:03:54 +0000
-Message-ID: <232301.merged.1688767434@nixpkgs.nixlore.dev>
-In-Reply-To: <232301@nixpkgs.nixlore.dev>
-References: <232301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.41.2 -> 3.42.0
+Date: Sun, 09 Jul 2023 07:12:39 +0000
+Message-ID: <232333.r1520856310@nixpkgs.nixlore.dev>
+In-Reply-To: <232333@nixpkgs.nixlore.dev>
+References: <232333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232301
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232333#pullrequestreview-1520856310
+X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 648d4fea313c464ce96dcfc476cf390e517627eb.
+LGTM
