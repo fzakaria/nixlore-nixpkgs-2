@@ -1,25 +1,17 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: iVentoy
-Date: Sun, 09 Jul 2023 09:09:29 +0000
-Message-ID: <242443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaf: 0.2.3 -> 0.2.6
+Date: Sun, 09 Jul 2023 09:10:23 +0000
+Message-ID: <242277.r1520872081@nixpkgs.nixlore.dev>
+In-Reply-To: <242277@nixpkgs.nixlore.dev>
+References: <242277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242443
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242277#pullrequestreview-1520872081
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Ventoy, but over PXE! Lets you boot generic ISO's over the network, Windows and Linux.
-
-**Metadata**
-
-* homepage URL: https://www.iventoy.com/en/index.html
-* source URL: https://github.com/ventoy/PXE
-* license: GPL2/UBDL? The open source part is based on iPXE.
-* platforms: Linux for the host at least.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/242443
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
