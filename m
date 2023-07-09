@@ -1,40 +1,275 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: fix mismerge of #240969 and #241362
-Date: Sun, 09 Jul 2023 04:35:35 +0000
-Message-ID: <242414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: fix mismerge of #240969 and #241362
+Date: Sun, 09 Jul 2023 04:35:36 +0000
+Message-ID: <242414.patch.8533b2315990@nixpkgs.nixlore.dev>
+In-Reply-To: <242414@nixpkgs.nixlore.dev>
+References: <242414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242414/commits/8533b231599034d223a80b1799d219e093ac3a93
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#240969 moved the `networkToUnit` function and #241362 added it back to the old location instead of changing the now-moved copy.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242414
-base-commit: 399a7533c8e6c2df052b4568a05054d2e89a74d6
+ nixos/lib/systemd-network-units.nix    |   2 +
+ nixos/modules/system/boot/networkd.nix | 232 -------------------------
+ 2 files changed, 2 insertions(+), 232 deletions(-)
+
+diff --git a/nixos/lib/systemd-network-units.nix b/nixos/lib/systemd-network-units.nix
+index 20a526b9d4af..14ff0b3742ea 100644
+--- a/nixos/lib/systemd-network-units.nix
++++ b/nixos/lib/systemd-network-units.nix
+@@ -95,6 +95,8 @@ in {
+       ${concatStringsSep "\n" (map (s: "VLAN=${s}") def.vlan)}
+     '' + optionalString (def.macvlan != [ ]) ''
+       ${concatStringsSep "\n" (map (s: "MACVLAN=${s}") def.macvlan)}
++    '' + optionalString (def.macvtap != [ ]) ''
++      ${concatStringsSep "\n" (map (s: "MACVTAP=${s}") def.macvtap)}
+     '' + optionalString (def.vxlan != [ ]) ''
+       ${concatStringsSep "\n" (map (s: "VXLAN=${s}") def.vxlan)}
+     '' + optionalString (def.tunnel != [ ]) ''
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 9950f2156a18..c5fc259e2680 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -2629,238 +2629,6 @@ let
+         ${attrsToSection def.dhcpV6Config}
+       ''; };
+ 
+-  networkToUnit = name: def:
+-    { inherit (def) enable;
+-      text = commonMatchText def
+-        + optionalString (def.linkConfig != { }) ''
+-          [Link]
+-          ${attrsToSection def.linkConfig}
+-        ''
+-        + ''
+-          [Network]
+-        ''
+-        + attrsToSection def.networkConfig
+-        + optionalString (def.address != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "Address=${s}") def.address)}
+-        ''
+-        + optionalString (def.gateway != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "Gateway=${s}") def.gateway)}
+-        ''
+-        + optionalString (def.dns != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "DNS=${s}") def.dns)}
+-        ''
+-        + optionalString (def.ntp != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "NTP=${s}") def.ntp)}
+-        ''
+-        + optionalString (def.bridge != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "Bridge=${s}") def.bridge)}
+-        ''
+-        + optionalString (def.bond != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "Bond=${s}") def.bond)}
+-        ''
+-        + optionalString (def.vrf != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "VRF=${s}") def.vrf)}
+-        ''
+-        + optionalString (def.vlan != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "VLAN=${s}") def.vlan)}
+-        ''
+-        + optionalString (def.macvlan != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "MACVLAN=${s}") def.macvlan)}
+-        ''
+-        + optionalString (def.macvtap != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "MACVTAP=${s}") def.macvtap)}
+-        ''
+-        + optionalString (def.vxlan != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "VXLAN=${s}") def.vxlan)}
+-        ''
+-        + optionalString (def.tunnel != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "Tunnel=${s}") def.tunnel)}
+-        ''
+-        + optionalString (def.xfrm != [ ]) ''
+-          ${concatStringsSep "\n" (map (s: "Xfrm=${s}") def.xfrm)}
+-        ''
+-        + ''
+-
+-        ''
+-        + flip concatMapStrings def.addresses (x: ''
+-          [Address]
+-          ${attrsToSection x.addressConfig}
+-        '')
+-        + flip concatMapStrings def.routingPolicyRules (x: ''
+-          [RoutingPolicyRule]
+-          ${attrsToSection x.routingPolicyRuleConfig}
+-        '')
+-        + flip concatMapStrings def.routes (x: ''
+-          [Route]
+-          ${attrsToSection x.routeConfig}
+-        '')
+-        + optionalString (def.dhcpV4Config != { }) ''
+-          [DHCPv4]
+-          ${attrsToSection def.dhcpV4Config}
+-        ''
+-        + optionalString (def.dhcpV6Config != { }) ''
+-          [DHCPv6]
+-          ${attrsToSection def.dhcpV6Config}
+-        ''
+-        + optionalString (def.dhcpPrefixDelegationConfig != { }) ''
+-          [DHCPPrefixDelegation]
+-          ${attrsToSection def.dhcpPrefixDelegationConfig}
+-        ''
+-        + optionalString (def.ipv6AcceptRAConfig != { }) ''
+-          [IPv6AcceptRA]
+-          ${attrsToSection def.ipv6AcceptRAConfig}
+-        ''
+-        + optionalString (def.dhcpServerConfig != { }) ''
+-          [DHCPServer]
+-          ${attrsToSection def.dhcpServerConfig}
+-        ''
+-        + optionalString (def.ipv6SendRAConfig != { }) ''
+-          [IPv6SendRA]
+-          ${attrsToSection def.ipv6SendRAConfig}
+-        ''
+-        + flip concatMapStrings def.ipv6Prefixes (x: ''
+-          [IPv6Prefix]
+-          ${attrsToSection x.ipv6PrefixConfig}
+-        '')
+-        + flip concatMapStrings def.ipv6RoutePrefixes (x: ''
+-          [IPv6RoutePrefix]
+-          ${attrsToSection x.ipv6RoutePrefixConfig}
+-        '')
+-        + flip concatMapStrings def.dhcpServerStaticLeases (x: ''
+-          [DHCPServerStaticLease]
+-          ${attrsToSection x.dhcpServerStaticLeaseConfig}
+-        '')
+-        + optionalString (def.bridgeConfig != { }) ''
+-          [Bridge]
+-          ${attrsToSection def.bridgeConfig}
+-        ''
+-        + flip concatMapStrings def.bridgeFDBs (x: ''
+-          [BridgeFDB]
+-          ${attrsToSection x.bridgeFDBConfig}
+-        '')
+-        + flip concatMapStrings def.bridgeMDBs (x: ''
+-          [BridgeMDB]
+-          ${attrsToSection x.bridgeMDBConfig}
+-        '')
+-        + optionalString (def.lldpConfig != { }) ''
+-          [LLDP]
+-          ${attrsToSection def.lldpConfig}
+-        ''
+-        + optionalString (def.canConfig != { }) ''
+-          [CAN]
+-          ${attrsToSection def.canConfig}
+-        ''
+-        + optionalString (def.ipoIBConfig != { }) ''
+-          [IPoIB]
+-          ${attrsToSection def.ipoIBConfig}
+-        ''
+-        + optionalString (def.qdiscConfig != { }) ''
+-          [QDisc]
+-          ${attrsToSection def.qdiscConfig}
+-        ''
+-        + optionalString (def.networkEmulatorConfig != { }) ''
+-          [NetworkEmulator]
+-          ${attrsToSection def.networkEmulatorConfig}
+-        ''
+-        + optionalString (def.tokenBucketFilterConfig != { }) ''
+-          [TokenBucketFilter]
+-          ${attrsToSection def.tokenBucketFilterConfig}
+-        ''
+-        + optionalString (def.pieConfig != { }) ''
+-          [PIE]
+-          ${attrsToSection def.pieConfig}
+-        ''
+-        + optionalString (def.flowQueuePIEConfig != { }) ''
+-          [FlowQueuePIE]
+-          ${attrsToSection def.flowQueuePIEConfig}
+-        ''
+-        + optionalString (def.stochasticFairBlueConfig != { }) ''
+-          [StochasticFairBlue]
+-          ${attrsToSection def.stochasticFairBlueConfig}
+-        ''
+-        + optionalString (def.stochasticFairnessQueueingConfig != { }) ''
+-          [StochasticFairnessQueueing]
+-          ${attrsToSection def.stochasticFairnessQueueingConfig}
+-        ''
+-        + optionalString (def.bfifoConfig != { }) ''
+-          [BFIFO]
+-          ${attrsToSection def.bfifoConfig}
+-        ''
+-        + optionalString (def.pfifoConfig != { }) ''
+-          [PFIFO]
+-          ${attrsToSection def.pfifoConfig}
+-        ''
+-        + optionalString (def.pfifoHeadDropConfig != { }) ''
+-          [PFIFOHeadDrop]
+-          ${attrsToSection def.pfifoHeadDropConfig}
+-        ''
+-        + optionalString (def.pfifoFastConfig != { }) ''
+-          [PFIFOFast]
+-          ${attrsToSection def.pfifoFastConfig}
+-        ''
+-        + optionalString (def.cakeConfig != { }) ''
+-          [CAKE]
+-          ${attrsToSection def.cakeConfig}
+-        ''
+-        + optionalString (def.controlledDelayConfig != { }) ''
+-          [ControlledDelay]
+-          ${attrsToSection def.controlledDelayConfig}
+-        ''
+-        + optionalString (def.deficitRoundRobinSchedulerConfig != { }) ''
+-          [DeficitRoundRobinScheduler]
+-          ${attrsToSection def.deficitRoundRobinSchedulerConfig}
+-        ''
+-        + optionalString (def.deficitRoundRobinSchedulerClassConfig != { }) ''
+-          [DeficitRoundRobinSchedulerClass]
+-          ${attrsToSection def.deficitRoundRobinSchedulerClassConfig}
+-        ''
+-        + optionalString (def.enhancedTransmissionSelectionConfig != { }) ''
+-          [EnhancedTransmissionSelection]
+-          ${attrsToSection def.enhancedTransmissionSelectionConfig}
+-        ''
+-        + optionalString (def.genericRandomEarlyDetectionConfig != { }) ''
+-          [GenericRandomEarlyDetection]
+-          ${attrsToSection def.genericRandomEarlyDetectionConfig}
+-        ''
+-        + optionalString (def.fairQueueingControlledDelayConfig != { }) ''
+-          [FairQueueingControlledDelay]
+-          ${attrsToSection def.fairQueueingControlledDelayConfig}
+-        ''
+-        + optionalString (def.fairQueueingConfig != { }) ''
+-          [FairQueueing]
+-          ${attrsToSection def.fairQueueingConfig}
+-        ''
+-        + optionalString (def.trivialLinkEqualizerConfig != { }) ''
+-          [TrivialLinkEqualizer]
+-          ${attrsToSection def.trivialLinkEqualizerConfig}
+-        ''
+-        + optionalString (def.hierarchyTokenBucketConfig != { }) ''
+-          [HierarchyTokenBucket]
+-          ${attrsToSection def.hierarchyTokenBucketConfig}
+-        ''
+-        + optionalString (def.hierarchyTokenBucketClassConfig != { }) ''
+-          [HierarchyTokenBucketClass]
+-          ${attrsToSection def.hierarchyTokenBucketClassConfig}
+-        ''
+-        + optionalString (def.heavyHitterFilterConfig != { }) ''
+-          [HeavyHitterFilter]
+-          ${attrsToSection def.heavyHitterFilterConfig}
+-        ''
+-        + optionalString (def.quickFairQueueingConfig != { }) ''
+-          [QuickFairQueueing]
+-          ${attrsToSection def.quickFairQueueingConfig}
+-        ''
+-        + optionalString (def.quickFairQueueingConfigClass != { }) ''
+-          [QuickFairQueueingClass]
+-          ${attrsToSection def.quickFairQueueingConfigClass}
+-        ''
+-        + flip concatMapStrings def.bridgeVLANs (x: ''
+-          [BridgeVLAN]
+-          ${attrsToSection x.bridgeVLANConfig}
+-        '')
+-        + def.extraConfig;
+-    };
+-
+   mkUnitFiles = prefix: cfg: listToAttrs (map (name: {
+     name = "${prefix}systemd/network/${name}";
+     value.source = "${cfg.units.${name}.unit}/${name}";
