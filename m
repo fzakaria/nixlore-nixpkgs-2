@@ -1,46 +1,59 @@
-From: "Leixb" <Leixb@users.noreply.github.com>
+From: "LeixB" <abone9999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustdesk: 1.1.9 -> 1.2.2
-Date: Sun, 09 Jul 2023 14:30:11 +0000
-Message-ID: <242484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libyuv: add pkg-config .pc file
+Date: Sun, 09 Jul 2023 14:30:12 +0000
+Message-ID: <242484.patch.4f348cd724fe@nixpkgs.nixlore.dev>
+In-Reply-To: <242484@nixpkgs.nixlore.dev>
+References: <242484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242484/commits/4f348cd724fe69bab111c6d169b7a1a54bb6b763
 X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/rustdesk/rustdesk/releases/tag/1.2.2
-
-Note: This still uses `libsciter` GUI, which upstream will eventually deprecate in favor of flutter.
-
-TODO:
-
-~- [ ] #211751~ (see comment below)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242484
-base-commit: 19cb4d5174593bc54da7cc4fd3d552bdfc8b6692
+ pkgs/development/libraries/libyuv/default.nix |  9 +++++++++
+ pkgs/development/libraries/libyuv/yuv.pc      | 13 +++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/libyuv/yuv.pc
+
+diff --git a/pkgs/development/libraries/libyuv/default.nix b/pkgs/development/libraries/libyuv/default.nix
+index f4415b51f810..cc9f78ccae6f 100644
+--- a/pkgs/development/libraries/libyuv/default.nix
++++ b/pkgs/development/libraries/libyuv/default.nix
+@@ -28,6 +28,15 @@ stdenv.mkDerivation rec {
+     ./link-library-against-libjpeg.patch
+   ];
+ 
++  postPatch = ''
++    mkdir -p $out/lib/pkgconfig
++    cp ${./yuv.pc} $out/lib/pkgconfig/libyuv.pc
++
++    substituteInPlace $out/lib/pkgconfig/libyuv.pc \
++      --replace "@PREFIX@" "$out" \
++      --replace "@VERSION@" "$version"
++  '';
++
+   meta = with lib; {
+     homepage = "https://chromium.googlesource.com/libyuv/libyuv";
+     description = "Open source project that includes YUV scaling and conversion functionality";
+diff --git a/pkgs/development/libraries/libyuv/yuv.pc b/pkgs/development/libraries/libyuv/yuv.pc
+new file mode 100644
+index 000000000000..ecce62ed0efd
+--- /dev/null
++++ b/pkgs/development/libraries/libyuv/yuv.pc
+@@ -0,0 +1,13 @@
++prefix=@PREFIX@
++exec_prefix=${prefix}
++libdir=${prefix}/lib
++includedir=${prefix}/include
++
++Name: yuv
++Description: WebM Project Yuv codec implementation
++Version: @VERSION@
++Requires:
++Conflicts:
++Libs: -L${libdir} -lyuv -lm
++Libs.private: -lm -lpthread
++Cflags: -I${includedir}
