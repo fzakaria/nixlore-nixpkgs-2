@@ -1,27 +1,17 @@
 From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tpm2: fix unconfigured fapi-config.json
-Date: Sun, 09 Jul 2023 07:32:21 +0000
-Message-ID: <240800.rc1257430119@nixpkgs.nixlore.dev>
-In-Reply-To: <240800.patch.6b23b47ea239@nixpkgs.nixlore.dev>
-References: <240800@nixpkgs.nixlore.dev> <240800.patch.6b23b47ea239@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 08:28:58 +0000
+Message-ID: <240800.c1627646257@nixpkgs.nixlore.dev>
+In-Reply-To: <240800@nixpkgs.nixlore.dev>
+References: <240800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240800#discussion_r1257430119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240800#issuecomment-1627646257
 X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
-> @@ -139,17 +140,21 @@ in {
-> [...]
-> +        tctiStr = "${cfg.tctiEnvironment.interface}:${tctiOption}";
-> +      in lib.mkIf cfg.tctiEnvironment.enable {
-> +        TPM2TOOLS_TCTI = tctiStr;
-> +        TPM2_PKCS11_TCTI = tctiStr;
-> +        TSS2_FAPICONF = pkgs.runCommand "fapi-config.json" { } ''
-> +          cp ${pkgs.tpm2-tss}/etc/tpm2-tss/fapi-config.json $out
-> +          sed -i 's|/nix/store/[^/]*/var|/var|' $out
-> +          sed -i 's|"tcti":.*$|"tcti": "${tctiStr}",|' $out
+So, looking into it... the profiles shipped with tpm2-tss are meant as examples, meaning we probably should be pointing the config file to `/etc/tpm2-tss/fapi-profiles` and populating it with the example profiles, to make it easy to add to or override them. Might then be better to just create the default `/etc/tpm2-tss/fapi-config.json` file as well, instead of setting `TSS2_FAPICONF`. More generally, we should probably be creating `fapi-config.json` from module config directly, as there are several things in it that may need to be set.
 
-Might be better to use `jq` to edit the `fapi-config.json`? It would make this a little more robust to possible changes in the upstream file, and ensure the output is well-formatted JSON.
+We'll also need equivalent tmpfiles.d rules to the [upstream ones](https://github.com/tpm2-software/tpm2-tss/blob/master/dist/tmpfiles.d/tpm2-tss-fapi.conf.in), to ensure the configured system directories exist and have the correct permissions to be usable by members of `config.security.tpm2.tssGroup`.
