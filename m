@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.datashader: 0.15.0 -> 0.15.1
-Date: Sun, 09 Jul 2023 10:19:11 +0000
-Message-ID: <242167.merged.1688897951@nixpkgs.nixlore.dev>
-In-Reply-To: <242167@nixpkgs.nixlore.dev>
-References: <242167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopus: increase test timeouts
+Date: Sun, 09 Jul 2023 10:40:08 +0000
+Message-ID: <242454.c1627676151@nixpkgs.nixlore.dev>
+In-Reply-To: <242454@nixpkgs.nixlore.dev>
+References: <242454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242167
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242454#issuecomment-1627676151
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3733ebb5187eaf0224a4cefe9d2a1c8892f84d61.
+Sorry for the mass ping!
+
+Is there a way to retarget a pr that avoids this side effect?
