@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Integration Test Driver: Improve documentation, Sync Docs with Code docstrings
-Date: Sun, 09 Jul 2023 12:13:03 +0000
-Message-ID: <242135.rc1257471785@nixpkgs.nixlore.dev>
-In-Reply-To: <242135.patch.846ad444c722@nixpkgs.nixlore.dev>
-References: <242135@nixpkgs.nixlore.dev> <242135.patch.846ad444c722@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2023 12:13:26 +0000
+Message-ID: <242135.rc1257471881@nixpkgs.nixlore.dev>
+In-Reply-To: <242135.rc1257471785@nixpkgs.nixlore.dev>
+References: <242135@nixpkgs.nixlore.dev> <242135.rc1257471785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242135#discussion_r1257471785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242135#discussion_r1257471881
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        accessible while building the nix derivation. The second argument is
 > +        the location of the file on the machine.
 
-```suggestion
-        The first argument is the file on the host. Note that the "host" refers
-        to the environment in which the test driver runs, which is typically the
-        Nix build sandbox.
-        
-        The second argument is the location of the file on the machine that will be written to.
-```
+I wonder about the permissions of the file.
