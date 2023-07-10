@@ -1,17 +1,21 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jitterentropy: 3.3.1 -> 3.4.1
-Date: Mon, 10 Jul 2023 17:23:22 +0000
-Message-ID: <241671.c1629397710@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 18:28:39 +0000
+Message-ID: <241671.c1629485293@nixpkgs.nixlore.dev>
 In-Reply-To: <241671@nixpkgs.nixlore.dev>
 References: <241671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#issuecomment-1629397710
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#issuecomment-1629485293
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At a minimum the patch needs a link to the upstream PR or Issue.
+> patch stuff like paths or other stuff that is **nix specific**
 
-That's not entirely correct there are some cases where we have to patch stuff like paths or other stuff that is nix specific where a comment describing why and what are we doing is enough. In this case a comment with the link to the upstream issue should be enough in my opinion.
+That's the key to me: if something is **nix specific** (i.e. is only relevant for Nixpkgs and NixOS) it should (and also kinda has) to be patched inside Nixpkgs. But this is not the case here.
+
+Every patch we include becomes a maintenance burden for Nixpkgs maintainers, so we should be wary of them and use them very sparingly. That's why, for example, the systemd maintainers in Nixpkgs try to actively reduce the number of patches we need to apply: https://github.com/NixOS/nixpkgs/issues/80038
+
+Anyways, anything becomes bikeshedding at some point, so I'm fine with including the patch as is if we get a comment inside the code.
