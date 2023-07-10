@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: foundationdb java client native library missing
-Date: Mon, 10 Jul 2023 08:16:19 +0000
-Message-ID: <242576.c1628465684@nixpkgs.nixlore.dev>
-In-Reply-To: <242576@nixpkgs.nixlore.dev>
-References: <242576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zigpy-znp: 0.11.2 -> 0.11.3
+Date: Mon, 10 Jul 2023 08:17:12 +0000
+Message-ID: <242589.merged.1688977032@nixpkgs.nixlore.dev>
+In-Reply-To: <242589@nixpkgs.nixlore.dev>
+References: <242589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242576#issuecomment-1628465684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242589
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libfdb_c.so` is located in `${foundationdb.lib}/lib`, you'll probably want to add this path to `LD_LIBRARY_PATH`.
+Merged into master as 2fd351beb286ca7c4284e77cc7c8179434517ad1.
