@@ -1,17 +1,15 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Sun, 09 Jul 2023 21:13:15 +0000
-Message-ID: <222536.c1627826654@nixpkgs.nixlore.dev>
-In-Reply-To: <222536@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cardinal_v22.12_=E2=86=92_v23.02?=
+Date: Mon, 10 Jul 2023 03:16:16 +0000
+Message-ID: <222223.closed.1688958976@nixpkgs.nixlore.dev>
+In-Reply-To: <222223@nixpkgs.nixlore.dev>
+References: <222223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#issuecomment-1627826654
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222223
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow! Thanks for all of the work @oddlama !
-
-This is a huge improvement over the massive string of opaque hostapd options I currently use for multi-ap.
+Closed.
