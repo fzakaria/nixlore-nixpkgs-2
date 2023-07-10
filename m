@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lux: 0.18.0 -> 0.19.0
-Date: Sun, 09 Jul 2023 23:59:56 +0000
-Message-ID: <242549.patch.d6a0a4662788@nixpkgs.nixlore.dev>
-In-Reply-To: <242549@nixpkgs.nixlore.dev>
-References: <242549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeDBusConf: fail if xsltproc generates empty files
+Date: Mon, 10 Jul 2023 00:02:08 +0000
+Message-ID: <242548.rc1257572351@nixpkgs.nixlore.dev>
+In-Reply-To: <242548.patch.a6138b750e29@nixpkgs.nixlore.dev>
+References: <242548@nixpkgs.nixlore.dev> <242548.patch.a6138b750e29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242549/commits/d6a0a4662788044a4e6f0933f56aad04b5f6074e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242548#discussion_r1257572351
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/lux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/dbus/make-dbus-conf.nix b/pkgs/development/libraries/dbus/make-dbus-conf.nix
+> @@ -42,4 +42,8 @@ runCommand "dbus-1"
+>        --stringparam apparmor "$apparmor" \
+>        ${./make-session-conf.xsl} ${dbus}/share/dbus-1/session.conf \
+>        > $out/session.conf
+> +
+> +    # check if files are empty or only contain space characters
+> +    grep -q '[^[:space:]]' "$out/system.conf" || (echo "\"$out/system.conf\" was generated incorrectly and is empty, try building again." && false)
+> +    grep -q '[^[:space:]]' "$out/session.conf" || (echo "\"$out/session.conf\" was generated incorrectly and is empty, try building again." && false)
 
-diff --git a/pkgs/tools/video/lux/default.nix b/pkgs/tools/video/lux/default.nix
-index 128a8a925758..79b3eec9e5be 100644
---- a/pkgs/tools/video/lux/default.nix
-+++ b/pkgs/tools/video/lux/default.nix
-@@ -2,12 +2,12 @@
- 
- buildGoModule rec {
-   pname = "lux";
--  version = "0.18.0";
-+  version = "0.19.0";
-   src = fetchFromGitHub {
-     owner = "iawia002";
-     repo = "lux";
-     rev = "v${version}";
--    sha256 = "sha256-A3DDKpoaZlDUpafAGs5zCknhTeCuwMPnyBHtxke0Bi8=";
-+    sha256 = "sha256-klm1985qBErFfYIWPjr1/n6nYr/jA9dbrDMfw4bf1tM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```suggestion
+    grep -q '[^[:space:]]' "$out/system.conf" || (echo "\"$out/system.conf\" was generated incorrectly and is empty, try building again." && exit 1)
+    grep -q '[^[:space:]]' "$out/session.conf" || (echo "\"$out/session.conf\" was generated incorrectly and is empty, try building again." && exit 1)
+```
