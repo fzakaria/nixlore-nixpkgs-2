@@ -1,17 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.annotated-types: init at 0.5.0
-Date: Mon, 10 Jul 2023 15:35:32 +0000
-Message-ID: <242542.r1522370300@nixpkgs.nixlore.dev>
-In-Reply-To: <242542@nixpkgs.nixlore.dev>
-References: <242542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: 20.1 -> 20.2
+Date: Mon, 10 Jul 2023 15:46:54 +0000
+Message-ID: <242544.r1522391154@nixpkgs.nixlore.dev>
+In-Reply-To: <242544@nixpkgs.nixlore.dev>
+References: <242544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242542#pullrequestreview-1522370300
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242544#pullrequestreview-1522391154
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+I have sucessfully built this PR locally, and so far I found only that the Version info displays: `Build: 1980-01-01` but I guess this is intended to keep the package reproducible.
+
+I tested navigating around for about 30 minutes, no other issue found.
+
+Thanks for the update.
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
