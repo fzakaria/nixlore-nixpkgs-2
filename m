@@ -1,62 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] spotdl: 4.1.10 -> 4.1.11
-Date: Mon, 10 Jul 2023 19:03:41 +0000
-Message-ID: <242691.patch.6f1cd9d87e70@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] Merge pull request #240828 from NixOS/backport-239813-to-release-23.05
+Date: Mon, 10 Jul 2023 19:03:42 +0000
+Message-ID: <242691.patch.0de860591289@nixpkgs.nixlore.dev>
 In-Reply-To: <242691@nixpkgs.nixlore.dev>
 References: <242691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/6f1cd9d87e7015c793d884a07599f226f1c322b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/0de86059128947b2438995450f2c2ca08cc783d5
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/spotDL/spotify-downloader/compare/refs/tags/v4.1.10...v4.1.11
-
-Changelog: https://github.com/spotDL/spotify-downloader/releases/tag/v4.1.10
-(cherry picked from commit 275579cfe76b2d031b8553a1ffd70bf4b6ee314e)
----
- pkgs/tools/audio/spotdl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
-index 43e3b009da3e..4b34593192a0 100644
---- a/pkgs/tools/audio/spotdl/default.nix
-+++ b/pkgs/tools/audio/spotdl/default.nix
-@@ -19,7 +19,7 @@ let
-   };
- in python.pkgs.buildPythonApplication rec {
-   pname = "spotdl";
--  version = "4.1.10";
-+  version = "4.1.11";
- 
-   format = "pyproject";
- 
-@@ -27,7 +27,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "spotDL";
-     repo = "spotify-downloader";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SmyUoMOlBJZTJH19NwTKbz/vo7Oh4tGHCQrW5DVZQWQ=";
-+    hash = "sha256-I/53JapzTo6VXss82/F0qO/Etwd4i6ZP9FPjaFRHwV0=";
-   };
- 
-   nativeBuildInputs = with python.pkgs; [
-@@ -84,8 +84,8 @@ in python.pkgs.buildPythonApplication rec {
-     "test_album_from_string"
-     "test_album_from_url"
-     "test_album_length"
--    "test_artist_from_url"
-     "test_artist_from_string"
-+    "test_artist_from_url"
-     "test_convert"
-     "test_download_ffmpeg"
-     "test_download_song"
-@@ -95,6 +95,7 @@ in python.pkgs.buildPythonApplication rec {
-     "test_preload_song"
-     "test_song_from_search_term"
-     "test_song_from_url"
-+    "test_yt_search"
-   ];
- 
-   makeWrapperArgs = [
+[nixlore: commit 0de86059128947b2438995450f2c2ca08cc783d5 is a merge and has no patch of its own.]
