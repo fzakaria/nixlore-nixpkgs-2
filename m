@@ -1,27 +1,15 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytest-pudb: init at 0.7.0
-Date: Mon, 10 Jul 2023 15:51:50 +0000
-Message-ID: <242136.rc1258466649@nixpkgs.nixlore.dev>
-In-Reply-To: <242136.rc1256579930@nixpkgs.nixlore.dev>
-References: <242136@nixpkgs.nixlore.dev> <242136.rc1256579930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.tdigest: add passthru.updateScript and bump to 2.1.2
+Date: Mon, 10 Jul 2023 20:57:12 +0000
+Message-ID: <242100.merged.1689022632@nixpkgs.nixlore.dev>
+In-Reply-To: <242100@nixpkgs.nixlore.dev>
+References: <242100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242136#discussion_r1258466649
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242100
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-pudb/default.nix b/pkgs/development/python-modules/pytest-pudb/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ pytest ];
-> +
-> +  propagatedBuildInputs = [ pudb ];
-> +
-> +  pythonImportsCheck = [ "pytest_pudb" ];
-> +
-
-Perfect, I've updated to to grab from github and run tests.
+Merged into master as 5a7603fcffec8f7ffde3b9f4fb9869b7285f2ef7.
