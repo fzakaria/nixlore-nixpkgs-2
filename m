@@ -1,39 +1,17 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] liquibase: include all jars from internal/lib instead of just a few
-Date: Mon, 10 Jul 2023 22:52:39 +0000
-Message-ID: <242696.rc1258985989@nixpkgs.nixlore.dev>
-In-Reply-To: <242696.rc1258982933@nixpkgs.nixlore.dev>
-References: <242696@nixpkgs.nixlore.dev> <242696.rc1258982933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxKernel.kernels.linux_zen: 6.4.1-zen1 -> 6.4.2-zen1; linuxKernel.kernels.linux_lqx: 6.3.11-lqx2 -> 6.4.2-lqx1; linuxKernel.kernels.linux_{lqx,zen}: add custom extra config
+Date: Mon, 10 Jul 2023 22:55:16 +0000
+Message-ID: <242722.r1523151062@nixpkgs.nixlore.dev>
+In-Reply-To: <242722@nixpkgs.nixlore.dev>
+References: <242722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242696#discussion_r1258985989
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242722#pullrequestreview-1523151062
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
-> @@ -63,12 +66,12 @@ stdenv.mkDerivation rec {
-> [...]
-> +      ${addJars "$out/internal/lib"}
->        ${addJars "$out/lib"}
->        ${addJars "$out"}
->        ${lib.concatStringsSep "\n" (map (p: addJars "${p}/share/java") extraJars)}
-> -
->        ${lib.getBin jre}/bin/java -cp "\$CP" \$JAVA_OPTS \
-> -        liquibase.integration.commandline.LiquibaseCommandLine \''${1+"\$@"}
-> +      liquibase.integration.commandline.LiquibaseCommandLine \''${1+"\$@"}
+Approved.
 
-The original indentation produced 3 spaces in the run script as opposed to 1.
-
-Before:
-
-```bash
-/nix/store/dvad9y3g9sd4kw3l2i1qk5s7dsg6w009-graalvm11-ce-22.3.1/bin/java -cp "$CP" $JAVA_OPTS   liquibase.integration.commandline.LiquibaseCommandLine ${1+"$@"}
-```
-
-After:
-
-```bash
-/nix/store/dvad9y3g9sd4kw3l2i1qk5s7dsg6w009-graalvm11-ce-22.3.1/bin/java -cp "$CP" $JAVA_OPTS liquibase.integration.commandline.LiquibaseCommandLine ${1+"$@"}
-```
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
