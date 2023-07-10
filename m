@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra release jobs: add haskell-language-servers
-Date: Mon, 10 Jul 2023 02:24:00 +0000
-Message-ID: <238403.c1627977915@nixpkgs.nixlore.dev>
-In-Reply-To: <238403@nixpkgs.nixlore.dev>
-References: <238403@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch on unstable
+Date: Mon, 10 Jul 2023 06:00:28 +0000
+Message-ID: <238101.c1628291317@nixpkgs.nixlore.dev>
+In-Reply-To: <238101@nixpkgs.nixlore.dev>
+References: <238101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238403#issuecomment-1627977915
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1628291317
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hellwolf Any chance to take a look at maralorn's feedback?
+> If you are running an Nvidia graphics card, you can try one of the following workarounds.
+> 
+>     * Delete Nvidia Cache `~/.cache/nvidia/GLCache`.
+
+This worked for me to get steam launched. Currently testing the beta client
