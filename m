@@ -1,27 +1,15 @@
-From: "jboynyc" <jboynyc@users.noreply.github.com>
+From: "Panadestein" <Panadestein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croodle: init at 0.6.2
-Date: Mon, 10 Jul 2023 09:17:32 +0000
-Message-ID: <242287.rc1257966781@nixpkgs.nixlore.dev>
-In-Reply-To: <242287.rc1257943170@nixpkgs.nixlore.dev>
-References: <242287@nixpkgs.nixlore.dev> <242287.rc1257943170@nixpkgs.nixlore.dev>
+Subject: Re: Linux 6.4 memory corruption
+Date: Mon, 10 Jul 2023 09:20:49 +0000
+Message-ID: <242185.c1628569892@nixpkgs.nixlore.dev>
+In-Reply-To: <242185@nixpkgs.nixlore.dev>
+References: <242185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242287#discussion_r1257966781
-X-GitHub-Login: jboynyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242185#issuecomment-1628569892
+X-GitHub-Login: Panadestein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/croodle/default.nix b/pkgs/servers/web-apps/croodle/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +, debug ? false
-> +}:
-> +
-> +let
-> +  configFile = writeText "croodle-config.php" ''
-> +    <?php
-> +
-> +    return array(
-
-I'm just following the upstream style.
+Thanks for reporting this. I can also confirm this crashes, that look very random to me. I suspected that it was something memory related, because when the crash happens my system feels very sluggish, and sometimes I have to reboot. Furthermore, I tried using the beta Firefox, but it also happened there. From the `about:crashes` I could not find any hint on the cause of the problem. In the linked Bugzilla thread there is a [workaround](https://lore.kernel.org/all/20230703182150.2193578-1-surenb%40google.com/), hopefully it will be implemented soon.
