@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 15.1.3 -> 15.1.4
-Date: Mon, 10 Jul 2023 22:02:25 +0000
-Message-ID: <242711.merged.1689026545@nixpkgs.nixlore.dev>
-In-Reply-To: <242711@nixpkgs.nixlore.dev>
-References: <242711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.meshtastic: 2.1.9 -> 2.1.10
+Date: Mon, 10 Jul 2023 22:02:46 +0000
+Message-ID: <242710.c1629792009@nixpkgs.nixlore.dev>
+In-Reply-To: <242710@nixpkgs.nixlore.dev>
+References: <242710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242711
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242710#issuecomment-1629792009
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c184aecc5862101fc4693b1bd16dfb33ab75111e.
+Result of `nixpkgs-review pr 242710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.meshtastic
+- python310Packages.meshtastic.dist
+- python311Packages.meshtastic
+- python311Packages.meshtastic.dist
