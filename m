@@ -1,48 +1,15 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gst_all_1.gst-plugins-bad: enable wildmidi on Darwin
-Date: Mon, 10 Jul 2023 09:05:31 +0000
-Message-ID: <242621.patch.da2c4c3e4f7b@nixpkgs.nixlore.dev>
-In-Reply-To: <242621@nixpkgs.nixlore.dev>
-References: <242621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetagger: unbreak
+Date: Mon, 10 Jul 2023 09:10:03 +0000
+Message-ID: <242610.merged.1688980203@nixpkgs.nixlore.dev>
+In-Reply-To: <242610@nixpkgs.nixlore.dev>
+References: <242610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242621/commits/da2c4c3e4f7bd48bc7eb6f1b175e09fcc8f1fef5
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242610
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/bad/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 3aebf03b8ce0..f10d90a0454b 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -192,6 +192,7 @@ stdenv.mkDerivation rec {
-     libfreeaptx
-     zxing-cpp
-     usrsctp
-+    wildmidi
-   ] ++ lib.optionals opencvSupport [
-     opencv4
-   ] ++ lib.optionals enableZbar [
-@@ -212,9 +213,6 @@ stdenv.mkDerivation rec {
-     wayland
-     wayland-protocols
-   ] ++ lib.optionals (!stdenv.isDarwin) [
--    # wildmidi requires apple's OpenAL
--    # TODO: package apple's OpenAL, fix wildmidi, include on Darwin
--    wildmidi
-     # TODO: mjpegtools uint64_t is not compatible with guint64 on Darwin
-     mjpegtools
- 
-@@ -318,7 +316,6 @@ stdenv.mkDerivation rec {
-     "-Duvch264=disabled" # requires gudev
-     "-Dv4l2codecs=disabled" # requires gudev
-     "-Dladspa=disabled" # requires lrdf
--    "-Dwildmidi=disabled" # see dependencies above
-   ] ++ lib.optionals (!stdenv.isLinux || !stdenv.isx86_64) [
-     "-Dqsv=disabled" # Linux (and Windows) x86 only
-   ] ++ lib.optionals (!gst-plugins-base.glEnabled) [
+Merged into master as bdb4ca81d6deafac4874c259b2738a9878709788.
