@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.mongodb: 1.15.0 -> 1.16.1
-Date: Mon, 10 Jul 2023 11:07:19 +0000
-Message-ID: <242366.rc1258087278@nixpkgs.nixlore.dev>
-In-Reply-To: <242366.patch.5416f26eee04@nixpkgs.nixlore.dev>
-References: <242366@nixpkgs.nixlore.dev> <242366.patch.5416f26eee04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] bup: 0.32 -> 0.33.2
+Date: Mon, 10 Jul 2023 11:18:21 +0000
+Message-ID: <242264.c1628741243@nixpkgs.nixlore.dev>
+In-Reply-To: <242264@nixpkgs.nixlore.dev>
+References: <242264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242366#discussion_r1258087278
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242264#issuecomment-1628741243
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-> @@ -25,12 +35,16 @@ buildPecl {
->      snappy
->      zlib
->      pcre2
-> -  ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    Security
-> +    CommonCrypto
-
-```suggestion
-    Libsystem
-```
+Please wait at least until the regular patch hits unstable before you backport unless it's a very critical patch. This helps prevent backporting breakages which are a much worse fate than not being at the beeding edge on the *stable* channel.
