@@ -1,38 +1,30 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] bashate: add missing testtools dependency
-Date: Mon, 10 Jul 2023 04:15:43 +0000
-Message-ID: <242587.patch.b35b0141350e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pifpaf: add missing testtools dependency
+Date: Mon, 10 Jul 2023 04:15:44 +0000
+Message-ID: <242587.patch.221bebe43cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <242587@nixpkgs.nixlore.dev>
 References: <242587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242587/commits/b35b0141350edfdae39161c9455e5cbdbafbb3d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242587/commits/221bebe43cb2b1e051eb200cc1071833ee637e02
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/bashate/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/pifpaf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/bashate/default.nix b/pkgs/development/tools/bashate/default.nix
-index 31714db5c893..f46e9667cbef 100644
---- a/pkgs/development/tools/bashate/default.nix
-+++ b/pkgs/development/tools/bashate/default.nix
-@@ -8,6 +8,7 @@
- , pytestCheckHook
- , pythonOlder
- , setuptools
-+, testtools
- }:
+diff --git a/pkgs/development/tools/pifpaf/default.nix b/pkgs/development/tools/pifpaf/default.nix
+index fbf281634609..e11baa783ba6 100644
+--- a/pkgs/development/tools/pifpaf/default.nix
++++ b/pkgs/development/tools/pifpaf/default.nix
+@@ -29,6 +29,7 @@ python3.pkgs.buildPythonApplication rec {
  
- buildPythonApplication rec {
-@@ -30,6 +31,7 @@ buildPythonApplication rec {
-     fixtures
-     mock
-     pytestCheckHook
+   nativeCheckInputs = with python3.pkgs; [
+     requests
 +    testtools
    ];
  
-   pythonImportsCheck = [ "bashate" ];
+   pythonImportsCheck = [ "pifpaf" ];
