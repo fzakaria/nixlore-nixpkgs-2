@@ -1,38 +1,79 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] py-spy: make fixes more legal
-Date: Mon, 10 Jul 2023 11:17:15 +0000
-Message-ID: <242633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] py-spy: make fixes more legal
+Date: Mon, 10 Jul 2023 11:17:16 +0000
+Message-ID: <242633.patch.a3092152a22e@nixpkgs.nixlore.dev>
+In-Reply-To: <242633@nixpkgs.nixlore.dev>
+References: <242633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242633/commits/a3092152a22e413bad38de5757510ea8b4e1c44b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242633
-base-commit: b465fc4102fdeda264d320dd8254ee70168ae738
+ pkgs/development/tools/py-spy/default.nix | 17 ++++++-----------
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/py-spy/default.nix b/pkgs/development/tools/py-spy/default.nix
+index 86aceace84e1..3b907c201089 100644
+--- a/pkgs/development/tools/py-spy/default.nix
++++ b/pkgs/development/tools/py-spy/default.nix
+@@ -3,10 +3,7 @@
+ , darwin
+ , fetchFromGitHub
+ , libunwind
+-, pkg-config
+-, pkgsBuildBuild
+ , python3
+-, runCommand
+ , rustPlatform
+ }:
+ 
+@@ -23,6 +20,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-nm+44YWSJOOg9a9d8b3APXW50ThV3iA2C/QsJMttscE=";
+ 
++  # error: linker `arm-linux-gnueabihf-gcc` not found
++  postPatch = ''
++    rm .cargo/config
++  '';
++
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+   ];
+@@ -33,18 +35,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+     # Pull a header that contains a definition of proc_pid_rusage().
+-    (runCommand "${pname}_headers" { } ''
+-      install -Dm444 ${lib.getDev darwin.apple_sdk.sdk}/include/libproc.h $out/include/libproc.h
+-    '')
++    darwin.apple_sdk_11_0.Libsystem
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = "-L${libunwind}/lib";
+ 
+-  # error: linker `arm-linux-gnueabihf-gcc` not found
+-  preConfigure = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+-    export RUSTFLAGS="-Clinker=$CC"
+-  '';
+-
+   checkFlags = [
+     # thread 'python_data_access::tests::test_copy_string' panicked at 'called `Result::unwrap()` on an `Err`
+     "--skip=python_data_access::tests::test_copy_string"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 75f7c262c4da..4ae9a28fcd8e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11844,7 +11844,7 @@ with pkgs;
+     pythonPackages = python27Packages;
+   };
+ 
+-  py-spy = callPackage ../development/tools/py-spy { };
++  py-spy = darwin.apple_sdk_11_0.callPackage ../development/tools/py-spy { };
+ 
+   pydeps = with python3Packages; toPythonApplication pydeps;
+ 
