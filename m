@@ -1,43 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grass-sass: 0.12.4 -> 0.13.0
-Date: Mon, 10 Jul 2023 00:15:17 +0000
-Message-ID: <242553.patch.2d28de89af7a@nixpkgs.nixlore.dev>
-In-Reply-To: <242553@nixpkgs.nixlore.dev>
-References: <242553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.experiment-utilities: init at 0.3.3
+Date: Mon, 10 Jul 2023 00:17:18 +0000
+Message-ID: <242506.rc1257575552@nixpkgs.nixlore.dev>
+In-Reply-To: <242506.rc1257536735@nixpkgs.nixlore.dev>
+References: <242506@nixpkgs.nixlore.dev> <242506.rc1257536735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242553/commits/2d28de89af7a3d87ebccd9a6c4b40787076df443
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242506#discussion_r1257575552
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/grass/0.12.4/0.13.0
+> diff --git a/pkgs/development/python-modules/qgrid/default.nix b/pkgs/development/python-modules/qgrid/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    # See https://github.com/quantopian/qgrid/pull/331
+> +    (fetchpatch {
+> +      url = "https://github.com/quantopian/qgrid/pull/331/commits/8cc50d5117d4208a9dd672418021c59898e2d1b2.patch";
+> +      hash = "sha256-+NLz4yBUGUXKyukPVE4PehenPzjnfljR5RAX7CEtpV4=";
+> +    })
+> +  ];
+> +
+> +  doCheck = false;
 
-Changelog: https://github.com/connorskees/grass/blob/master/CHANGELOG.md#0130
----
- pkgs/tools/misc/grass-sass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/grass-sass/default.nix b/pkgs/tools/misc/grass-sass/default.nix
-index 0ca638e0768e..4b67a1cc3e5c 100644
---- a/pkgs/tools/misc/grass-sass/default.nix
-+++ b/pkgs/tools/misc/grass-sass/default.nix
-@@ -5,14 +5,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "grass";
--  version = "0.12.4";
-+  version = "0.13.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-tp3L8TDIG/92RupRAyRWSiALqE1XBK8jespKcSdSzsM=";
-+    hash = "sha256-TRBbRKNr+/12dk8z7NAxAj/s+cGEQddXXuY2xmguLD8=";
-   };
- 
--  cargoHash = "sha256-hxVcHD5k1YwXCOq1UdiivPLwtY2egGvf/T3NrZTAB/k=";
-+  cargoHash = "sha256-Kr/zTtZWAR0ZinhrlimoEtRMT+BrlO0MvhEJVlheXeM=";
- 
-   # tests require rust nightly
-   doCheck = false;
+Can't we use pytestCheckHook instead?
