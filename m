@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.experiment-utilities: init at 0.3.3
-Date: Mon, 10 Jul 2023 00:17:18 +0000
-Message-ID: <242506.rc1257575552@nixpkgs.nixlore.dev>
-In-Reply-To: <242506.rc1257536735@nixpkgs.nixlore.dev>
-References: <242506@nixpkgs.nixlore.dev> <242506.rc1257536735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pydantic-core: init at 2.1.3
+Date: Mon, 10 Jul 2023 00:26:14 +0000
+Message-ID: <242543.rc1257585254@nixpkgs.nixlore.dev>
+In-Reply-To: <242543.rc1257566245@nixpkgs.nixlore.dev>
+References: <242543@nixpkgs.nixlore.dev> <242543.rc1257566245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242506#discussion_r1257575552
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242543#discussion_r1257585254
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qgrid/default.nix b/pkgs/development/python-modules/qgrid/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    # See https://github.com/quantopian/qgrid/pull/331
-> +    (fetchpatch {
-> +      url = "https://github.com/quantopian/qgrid/pull/331/commits/8cc50d5117d4208a9dd672418021c59898e2d1b2.patch";
-> +      hash = "sha256-+NLz4yBUGUXKyukPVE4PehenPzjnfljR5RAX7CEtpV4=";
-> +    })
-> +  ];
-> +
-> +  doCheck = false;
+> diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
 
-Can't we use pytestCheckHook instead?
+I thin we can: https://github.com/pydantic/pydantic-core/pull/728
+
+How much do we need to care about PyPy `3.{7,8}`?
+
+The lower bound on `4.6.0` was just introduced recently, too. But unfortunately [without any context](https://github.com/pydantic/pydantic-core/pull/716).
