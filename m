@@ -1,16 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.fairseq: init at 0.12.3
-Date: Mon, 10 Jul 2023 10:28:41 +0000
-Message-ID: <242398.c1628667982@nixpkgs.nixlore.dev>
-In-Reply-To: <242398@nixpkgs.nixlore.dev>
-References: <242398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Add `nixos-rebuild repl`
+Date: Mon, 10 Jul 2023 10:28:52 +0000
+Message-ID: <242539.c1628668208@nixpkgs.nixlore.dev>
+In-Reply-To: <242539@nixpkgs.nixlore.dev>
+References: <242539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242398#issuecomment-1628667982
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242539#issuecomment-1628668208
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I will help you.
-I'm leaving the PC now and will come back in a few hours.
+Right. Reminds me of "dropbox is just ftp". The difference is real. It actually solves the problem and makes it nice to use (especially the flakes case, as I left the non-flake case very basic), but you couldn't believe it.
