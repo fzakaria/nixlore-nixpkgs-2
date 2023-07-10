@@ -1,60 +1,28 @@
-From: "jboynyc" <jboynyc@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croodle: init at 0.6.2
-Date: Mon, 10 Jul 2023 19:28:53 +0000
-Message-ID: <242287.rc1258771985@nixpkgs.nixlore.dev>
-In-Reply-To: <242287.rc1257937917@nixpkgs.nixlore.dev>
-References: <242287@nixpkgs.nixlore.dev> <242287.rc1257937917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Report a good error when option tree has bare type
+Date: Mon, 10 Jul 2023 19:33:08 +0000
+Message-ID: <242339.rc1258788371@nixpkgs.nixlore.dev>
+In-Reply-To: <242339.rc1258599252@nixpkgs.nixlore.dev>
+References: <242339@nixpkgs.nixlore.dev> <242339.rc1258599252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242287#discussion_r1258771985
-X-GitHub-Login: jboynyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242339#discussion_r1258788371
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/croodle/default.nix b/pkgs/servers/web-apps/croodle/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +       */
-> +      'debug' => getenv('CROODLE__DEBUG') ?: ${lib.boolToString debug}
-> +    );
-> +  '';
-> +
-> +in
-> +
-> +stdenvNoCC.mkDerivation rec {
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -615,7 +615,13 @@ let
+>            loc = prefix ++ [name];
+>            defns = defnsByName.${name} or [];
+>            defns' = defnsByName'.${name} or [];
+> -          optionDecls = filter (m: isOption m.options) decls;
+> +          optionDecls = filter
+> +            (m: m.options?_type
+> +                && (m.options._type == "option"
+> +                    || throwDeclarationTypeError loc m.options._type
 
-Sure thing. Right now, the `dataDir` and `debug` options can be overridden because they appear in the derivation argument set:  
-```
-{ lib
-, fetchurl
-, nixosTests
-, stdenvNoCC
-, writeText
-, dataDir ? "/var/lib/croodle"
-, debug ? false
-}:
-
-let
-  configFile = ...
-in
-stdenvNoCC.mkDerivation (finalAttrs: { ...
-```
-
-If I'm understanding the finalAttrs pattern, I could also do the following:
-
-```
-{ lib
-, fetchurl
-, nixosTests
-, stdenvNoCC
-}:
-
-stdenvNoCC.mkDerivation (finalAttrs: { ...
-  dataDir = "/var/lib/croodle";
-  debug = false;
-```
-
-Then I could access the values of `finalAttrs.dataDir` and `finalAttrs.debug` during the patch phase to write the configuration file. They would still be overrideable because of how the derivation wrapped in a lambda works.
-
-Is my understanding correct and would you suggest I do so?
+`byName` is also used for definitions, not just declarations, oddly enough. It's an example of DRY gone wrong.
+If anything, we should get rid of it - inline it.
+Why would that place make it less complex?
