@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] master_me: init at 1.2.0
-Date: Mon, 10 Jul 2023 02:51:09 +0000
-Message-ID: <226373.c1627996084@nixpkgs.nixlore.dev>
-In-Reply-To: <226373@nixpkgs.nixlore.dev>
-References: <226373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtool: init at 0.12.0
+Date: Mon, 10 Jul 2023 10:23:04 +0000
+Message-ID: <226460.c1628660711@nixpkgs.nixlore.dev>
+In-Reply-To: <226460@nixpkgs.nixlore.dev>
+References: <226460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226373#issuecomment-1627996084
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226460#issuecomment-1628660711
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/63
+Maybe ask in the nixpkgs matrix channel for help since I have no idea why this happens.
