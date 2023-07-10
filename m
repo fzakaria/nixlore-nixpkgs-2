@@ -1,30 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: Fix CMake config
-Date: Mon, 10 Jul 2023 15:07:28 +0000
-Message-ID: <242657.rc1258411416@nixpkgs.nixlore.dev>
-In-Reply-To: <242657.patch.f43a46f8b8a2@nixpkgs.nixlore.dev>
-References: <242657@nixpkgs.nixlore.dev> <242657.patch.f43a46f8b8a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions: prevent `buildPecl` to always use the same version of PHP
+Date: Mon, 10 Jul 2023 15:08:03 +0000
+Message-ID: <242655.rc1258412164@nixpkgs.nixlore.dev>
+In-Reply-To: <242655.rc1258380449@nixpkgs.nixlore.dev>
+References: <242655@nixpkgs.nixlore.dev> <242655.rc1258380449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242657#discussion_r1258411416
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242655#discussion_r1258412164
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
-> @@ -14,6 +14,16 @@ stdenv.mkDerivation rec {
-> [...]
->    };
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -247,9 +247,9 @@ lib.makeScope pkgs.newScope (self: with self; {
 >  
-> +  patches = [
-> +    # Fixes bad CMAKE_INSTALL_PREFIX + CMAKE_INSTALL_LIBDIR concatenation for Darwin install name dir
-> +    # Remove when PR merged & in release
-> +    (fetchpatch {
-> +      name = "0001-Fix-incorrect-way-of-turning-CMAKE_INSTALL_LIBDIR-absolute.patch";
-> +      url = "https://github.com/FluidSynth/fluidsynth/pull/1261.patch";
+>      memcached = callPackage ../development/php-packages/memcached { };
+>  
+> -    mongodb = pkgs.darwin.apple_sdk_11_0.callPackage ../development/php-packages/mongodb {
+> -      inherit (pkgs.darwin.apple_sdk_11_0.frameworks) Security;
+> -      inherit (pkgs.darwin.apple_sdk_11_0) Libsystem;
+> +    mongodb = callPackage ../development/php-packages/mongodb {
+> +      inherit (pkgs.darwin.apple_sdk_11_0) stdenv;
 
-please use the commit patch, because the pull patch might not be stable
-```suggestion
-      url = "https://github.com/FluidSynth/fluidsynth/commit/03cd38dd909fc24aa39553d869afbb4024416de8.patch";
-```
+I removed it for now, it seems to build properly without it... let's wait and see the CI.
