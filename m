@@ -1,21 +1,45 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: davinci-resolve: > curl: (3) URL rejected: Malformed input to a URL function
-Date: Mon, 10 Jul 2023 02:12:19 +0000
-Message-ID: <242091.c1627970373@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 02:17:52 +0000
+Message-ID: <242091.c1627973913@nixpkgs.nixlore.dev>
 In-Reply-To: <242091@nixpkgs.nixlore.dev>
 References: <242091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242091#issuecomment-1627970373
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242091#issuecomment-1627973913
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the PR tracker (https://nixpk.gs/pr-tracker.html?pr=242043), the PR behind f8043b5 is available in `nixos-unstable-small`
+@bew I just ran your nix build command without error. What version of nix are you using?
 
-But when I try to use it using:
-`NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:nixos/nixpkgs/nixos-unstable-small#davinci-resolve`
-(`nixos-unstable-small` is currently at 986caf51a859110e3adba09ac5e0240e192014cd)
+```bash
+/test nix --version
+nix (Nix) 2.15.1
+~/test NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:nixos/nixpkgs/nixos-unstable-small#davinci-resolve
+~/test tree result
+result
+└── bin
+    └── davinci-resolve -> /nix/store/w9pv3ihj4a9iq5arrnl02ik47k6m2dl6-davinci-resolve-bwrap
 
-I'm getting the same error, do I need something else to try it?
+1 directory, 1 file
+```
+
+### EDIT:
+
+Also can you put more info about the curl error you're seeing? Just want to make sure its the derivation and not nix being the one throwing the error.
+
+I figured I would try `2.16` too but that seems fine also
+```bash
+/test nix shell nixpkgs#nixVersions.nix_2_16
+~/test nix --version
+nix (Nix) 2.16.1
+~/test NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:nixos/nixpkgs/nixos-unstable-small#davinci-resolve
+~/test tree result
+result
+└── bin
+    └── davinci-resolve -> /nix/store/w9pv3ihj4a9iq5arrnl02ik47k6m2dl6-davinci-resolve-bwrap
+
+1 directory, 1 file
+```
