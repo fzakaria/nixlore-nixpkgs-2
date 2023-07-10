@@ -1,27 +1,17 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oddjob: init at 0.34.7
-Date: Mon, 10 Jul 2023 02:54:45 +0000
-Message-ID: <241974.rc1257663518@nixpkgs.nixlore.dev>
-In-Reply-To: <241974.rc1256466737@nixpkgs.nixlore.dev>
-References: <241974@nixpkgs.nixlore.dev> <241974.rc1256466737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-07-06
+Date: Mon, 10 Jul 2023 06:35:41 +0000
+Message-ID: <241951.c1628328851@nixpkgs.nixlore.dev>
+In-Reply-To: <241951@nixpkgs.nixlore.dev>
+References: <241951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241974#discussion_r1257663518
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241951#issuecomment-1628328851
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/oddjob/default.nix b/pkgs/os-specific/linux/oddjob/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  '';
-> +
-> +  configureFlags = [
-> +    "--prefix=${placeholder "out"}"
-> +    "--sysconfdir=${placeholder "out"}/etc"
-> +    "--with-selinux-acls=no"
-> +    "--with-selinux-labels=no"
-> +    "--disable-systemd"
-
-Toggle it in nixos options. I thought by disabling the generated service I can have full control over it in Nix and can set the correct path to the executable and have it tied to the `options.services.oddjobd.enable` option.
+OK, I suppose we'll need to make this `staging-next` cycle longer.  The `icu` problem breaks at least a couple hundred darwin builds and on linux we fail initrd and installer.
+- [x] `util-linux` fallout
+  https://github.com/NixOS/nixpkgs/pull/242647
