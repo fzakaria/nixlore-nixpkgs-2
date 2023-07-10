@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Pakages.quantulum3: init at 0.9.0
-Date: Mon, 10 Jul 2023 07:25:10 +0000
-Message-ID: <242189.merged.1688973910@nixpkgs.nixlore.dev>
-In-Reply-To: <242189@nixpkgs.nixlore.dev>
-References: <242189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latex2html: 2023 -> 2023.2
+Date: Mon, 10 Jul 2023 07:37:51 +0000
+Message-ID: <242334.merged.1688974671@nixpkgs.nixlore.dev>
+In-Reply-To: <242334@nixpkgs.nixlore.dev>
+References: <242334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242189
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242334
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93681ae822f40dbfab43d9b9cd9533a26a557542.
+Merged into master as ad2af572f89529232a6120464d86acc388296675.
