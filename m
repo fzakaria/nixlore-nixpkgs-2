@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sentry-sdk: 1.27.1 -> 1.28.0
-Date: Mon, 10 Jul 2023 20:56:53 +0000
-Message-ID: <242705.patch.65384b45f805@nixpkgs.nixlore.dev>
-In-Reply-To: <242705@nixpkgs.nixlore.dev>
-References: <242705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.rpds-py: 0.8.8 -> 0.8.10
+Date: Mon, 10 Jul 2023 20:57:02 +0000
+Message-ID: <242706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242705/commits/65384b45f805d9c89ea6a48abd69f8c31f6af607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242706
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getsentry/sentry-python/compare/refs/tags/1.27.1...1.28.0
+###### Description of changes
 
-Changelog: https://github.com/getsentry/sentry-python/blob/1.28.0/CHANGELOG.md
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index 6969247daf8c..e00b6408a964 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -40,7 +40,7 @@
- 
- buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "1.27.1";
-+  version = "1.28.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "getsentry";
-     repo = "sentry-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-IXmSQg5I78wwKIzKyuJHypAJeMMGu2vuoo3bqyK1K+c=";
-+    hash = "sha256-HUsCNehkybKfcilON4TqMNFDdyfi48UGAOFEOOnhu6A=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/242706
+base-commit: 248eda968707795e99baada2bc0ae1a339fb0f8b
