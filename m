@@ -1,15 +1,15 @@
-From: "ozkutuk" <ozkutuk@users.noreply.github.com>
+From: "RobbieGM" <RobbieGM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.diagrams-{pandoc,builder,gtk,cairo}: Fix some packages in the diagrams family
-Date: Mon, 10 Jul 2023 20:27:52 +0000
-Message-ID: <240399.closed.1689020872@nixpkgs.nixlore.dev>
-In-Reply-To: <240399@nixpkgs.nixlore.dev>
-References: <240399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio5: init at 5.0
+Date: Mon, 10 Jul 2023 22:08:16 +0000
+Message-ID: <240537.c1629796911@nixpkgs.nixlore.dev>
+In-Reply-To: <240537@nixpkgs.nixlore.dev>
+References: <240537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240399
-X-GitHub-Login: ozkutuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240537#issuecomment-1629796911
+X-GitHub-Login: RobbieGM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The creator of yabridge suggested it might be an issue with the version of nixpkgs where Bitwig is compiled from (your fork) being behind the one where yabridge is from (very recently updated from nixpkgs-unstable). So this problem might go away when you merge. But also, after fiddling around randomly with some packages, stuff started working again, albeit with the same error messages harmlessly in the background.
