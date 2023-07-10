@@ -1,19 +1,26 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch on unstable
-Date: Sun, 09 Jul 2023 23:06:22 +0000
-Message-ID: <238101.c1627855255@nixpkgs.nixlore.dev>
-In-Reply-To: <238101@nixpkgs.nixlore.dev>
-References: <238101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
+Date: Mon, 10 Jul 2023 00:27:40 +0000
+Message-ID: <238378.rc1257585551@nixpkgs.nixlore.dev>
+In-Reply-To: <238378.patch.8d34b31b3179@nixpkgs.nixlore.dev>
+References: <238378@nixpkgs.nixlore.dev> <238378.patch.8d34b31b3179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1627855255
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1257585551
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are running an Nvidia graphics card, you can try one of the following workarounds.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4636,6 +4636,8 @@ self: super: with self; {
+>  
+>    hexdump = callPackage ../development/python-modules/hexdump { };
+>  
+> +  hfst-python = callPackage ../development/python-modules/hfst-python { };
 
-- Delete Nvidia Cache `~/.cache/nvidia/GLCache`.
-- Use Steam Beta as it has a workaround applied for Nvidia.
-- Temporarily disabling `GPU-accelerated web rendering` inside of Steam while using `-vgui` until next steam update.
+```suggestion
+  hfst = callPackage ../development/python-modules/hfst { };
+```
+
+the pypi name is without -python https://pypi.org/project/hfst/
