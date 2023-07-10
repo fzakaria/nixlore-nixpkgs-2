@@ -1,21 +1,26 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.plugins: update
-Date: Mon, 10 Jul 2023 10:34:18 +0000
-Message-ID: <242493.c1628677253@nixpkgs.nixlore.dev>
-In-Reply-To: <242493@nixpkgs.nixlore.dev>
-References: <242493@nixpkgs.nixlore.dev>
+Subject: Re: volta node installed version not working
+Date: Mon, 10 Jul 2023 10:36:18 +0000
+Message-ID: <242338.c1628679935@nixpkgs.nixlore.dev>
+In-Reply-To: <242338@nixpkgs.nixlore.dev>
+References: <242338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242493#issuecomment-1628677253
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242338#issuecomment-1628679935
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Who where want's to / has the time to open the pr for updating the update script?
+I can reproduce this on my NixOS machine, obviously. The problem is that Volta downloads the binaries so there's no good way for us to patch them.
 
-I can prepare a PR in the next days, if noone else wants.
+I don't know how to fix this but one idea I have is to use `buildFHSEnv` to wrap the shim that Volta creates.
 
-> Also I'm not quite sure about the commit name, since usually it's like $versionA -> $versionB but that's not really possible in this case.
+```
+❯ tree ~/.volta/ -L 6
+/home/fbrs/.volta/
+├── bin
+│   ├── node -> /nix/store/yrkbqhv7a9m6mbnz9qn1rvfzzm5kr6kp-volta-1.1.1/bin/volta-shim
+```
 
-I agree. This makes finding a good commit message way harder. The current one is the best I could think of. If you have a different suggestion, I can rephrase it.
+Would it work if we replace the `node` binary here with `buildFHSEnv` so that `~/.volta/bin/node` executes the `volta-shim` in an environment that has `libstdc++.so.6` available?
