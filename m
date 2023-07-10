@@ -1,51 +1,25 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: 3.5.1 -> 3.6.0
-Date: Mon, 10 Jul 2023 15:35:06 +0000
-Message-ID: <242665.patch.db9ff9eb8a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <242665@nixpkgs.nixlore.dev>
-References: <242665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: Fix CMake config
+Date: Mon, 10 Jul 2023 15:35:30 +0000
+Message-ID: <242657.c1629208828@nixpkgs.nixlore.dev>
+In-Reply-To: <242657@nixpkgs.nixlore.dev>
+References: <242657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242665/commits/db9ff9eb8a5a60b9484e7780684bb0e89c471224
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242657#issuecomment-1629208828
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without removing the `rm … FindEmbree`, compilation fails due to various
-macros depending on the version of embree. The nixpkgs history provides
-no indication of why this patch is done (it has been present since the
-addition of embree as a dep in
-6b74f99abd2f4c62e8093cfbdb104f60661d5405), and the build succeeds
-without them, so remove.
----
- pkgs/applications/misc/blender/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+- `FluidSynthTargets.cmake` is back to using an absolute path of `fluidsynth.out`.
+`set(_IMPORT_PREFIX "/nix/store/wz4zq40h5hymr1phfdwg64xliwai7xy0-fluidsynth-2.3.2")`
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index cc1252899b51..81b7a54a754d 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -28,11 +28,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "blender";
--  version = "3.5.1";
-+  version = "3.6.0";
- 
-   src = fetchurl {
-     url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
--    hash = "sha256-vXQox+bLpakAIWJpwyER3/qrrxvbVHLyMZZeYVF0qAk=";
-+    hash = "sha256-SzdWyzdGhsaesv1VX5ZUfUnLHvRvW8buJTlOVxz6yOk=";
-   };
- 
-   patches = lib.optional stdenv.isDarwin ./darwin.patch;
-@@ -80,8 +80,6 @@ stdenv.mkDerivation rec {
-   pythonPath = with python310Packages; [ numpy requests ];
- 
-   postPatch = ''
--    # allow usage of dynamically linked embree
--    rm build_files/cmake/Modules/FindEmbree.cmake
-   '' +
-     (if stdenv.isDarwin then ''
-       : > build_files/cmake/platform/platform_apple_xcode.cmake
+- `install_name` on Darwin looks good
+```
+$ otool -L /nix/store/am19r6l5d1p1dx1955sahd9dncwhq9lk-fluidsynth-2.3.2/lib/libfluidsynth.dylib | head -n2
+/nix/store/am19r6l5d1p1dx1955sahd9dncwhq9lk-fluidsynth-2.3.2/lib/libfluidsynth.dylib:
+        /nix/store/am19r6l5d1p1dx1955sahd9dncwhq9lk-fluidsynth-2.3.2/lib/libfluidsynth.3.dylib (compatibility version 3.0.0, current version 3.2.0)
+```
+
+- building `easyrpg-player` with `fluidsynth` works now
