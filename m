@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vital: init at 1.5.5
-Date: Mon, 10 Jul 2023 19:18:00 +0000
-Message-ID: <242616.merged.1689016680@nixpkgs.nixlore.dev>
-In-Reply-To: <242616@nixpkgs.nixlore.dev>
-References: <242616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 5.0.4 -> 5.0.6
+Date: Mon, 10 Jul 2023 19:18:56 +0000
+Message-ID: <242629.rc1258736965@nixpkgs.nixlore.dev>
+In-Reply-To: <242629.rc1258615003@nixpkgs.nixlore.dev>
+References: <242629@nixpkgs.nixlore.dev> <242629.rc1258615003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242616
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242629#discussion_r1258736965
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8989fa457974739b7842c8432f4d8b156bfdabe4.
+> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+> @@ -52,7 +52,7 @@ in
+>  
+>      src = fetchzip {
+>        url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
+> -      sha256 = "sha256-2PH3Hi9x0323MjKHPybNmFddvNNlsaDb1LdiVcZTNJc=";
+> +      sha256 = "sha256-1szyjcwkhn2wbrcfhh9lh5bnfm1cavxrx6xj4q7521z3zj29a9kf";
+
+How did this pass ofborg?
