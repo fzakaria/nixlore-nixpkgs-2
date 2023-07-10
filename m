@@ -1,31 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_020/100]_coq:_8.17.0_=E2=86=92_8.17.1?=
-Date: Mon, 10 Jul 2023 19:03:29 +0000
-Message-ID: <242691.patch.e2563c1f3675@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] Merge pull request #240693 from NixOS/backport-225725-to-release-23.05
+Date: Mon, 10 Jul 2023 19:03:30 +0000
+Message-ID: <242691.patch.b08157a15ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <242691@nixpkgs.nixlore.dev>
 References: <242691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/e2563c1f36755b68281c3c6555ccf3a022f54ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/b08157a15ec845fa2cbdf37c0991035f89b7d98a
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 002ffb885a6b62e3ee2073145722fe616bf07757)
----
- pkgs/applications/science/logic/coq/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 81fab07ecbf8..2b8d294ed1fd 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -54,6 +54,7 @@ let
-    "8.16.0".sha256   = "sha256-3V6kL9j2rn5FHBxq1mtmWWTZS9X5cAyvtUsS6DaM+is=";
-    "8.16.1".sha256   = "sha256-n7830+zfZeyYHEOGdUo57bH6bb2/SZs8zv8xJhV+iAc=";
-    "8.17.0".sha256   = "sha256-TGwm7S6+vkeZ8cidvp8pkiAd9tk008jvvPvYgfEOXhM=";
-+   "8.17.1".sha256   = "sha256-x+RwkbxMg9aR0L3WSCtpIz8jwA5cJA4tXAtHMZb20y4=";
-   };
-   releaseRev = v: "V${v}";
-   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
+[nixlore: commit b08157a15ec845fa2cbdf37c0991035f89b7d98a is a merge and has no patch of its own.]
