@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] threatest: 1.2.0 -> 1.2.1
-Date: Mon, 10 Jul 2023 01:08:32 +0000
-Message-ID: <242554.merged.1688951312@nixpkgs.nixlore.dev>
-In-Reply-To: <242554@nixpkgs.nixlore.dev>
-References: <242554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srb2kart: 1.3 -> 1.6
+Date: Mon, 10 Jul 2023 01:33:59 +0000
+Message-ID: <242537.rc1257609382@nixpkgs.nixlore.dev>
+In-Reply-To: <242537.rc1257571486@nixpkgs.nixlore.dev>
+References: <242537@nixpkgs.nixlore.dev> <242537.rc1257571486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242554
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242537#discussion_r1257609382
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a5f6cac357616d2596167d0631b4ca729e9a3ea.
+> diff --git a/pkgs/games/srb2kart/default.nix b/pkgs/games/srb2kart/default.nix
+> @@ -50,39 +73,46 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    pushd assets/installer
+> -    unzip ${installer} "*.kart" srb2.srb
+> -    popd
+> -  '';
+> +    mkdir -p $out/bin $out/share/applications $out/share/pixmaps $out/share/icons
+> +
+> +    copyDesktopItems
+> +
+
+Fixed thanks
