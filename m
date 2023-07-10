@@ -1,15 +1,15 @@
-From: "emily-is-my-username" <emily-is-my-username@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit ignore deepClone and does a shallow clone anyway
-Date: Fri, 30 Jun 2023 23:29:00 +0000
-Message-ID: <179788.c1615274053@nixpkgs.nixlore.dev>
-In-Reply-To: <179788@nixpkgs.nixlore.dev>
-References: <179788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openocd-rp2040: init at version 0.12.0
+Date: Mon, 10 Jul 2023 07:45:45 +0000
+Message-ID: <179713.c1628415878@nixpkgs.nixlore.dev>
+In-Reply-To: <179713@nixpkgs.nixlore.dev>
+References: <179713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179788#issuecomment-1615274053
-X-GitHub-Login: emily-is-my-username
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#issuecomment-1628415878
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wcole3 Disabling the optimized shallow clone when `--deepClone` is explicitly requested worked for me [(patch here)](https://github.com/emily-is-my-username/nixpkgs/commit/ad945416620b651dce0857c75377d979e7a8ac71)
+Do you need help with some of the stuff?
