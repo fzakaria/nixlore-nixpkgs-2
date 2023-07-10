@@ -1,45 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.15.10 -> 1.16.0
-Date: Mon, 10 Jul 2023 17:44:01 +0000
-Message-ID: <242685.patch.3ff5271315a2@nixpkgs.nixlore.dev>
-In-Reply-To: <242685@nixpkgs.nixlore.dev>
-References: <242685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230628 -> 20230707
+Date: Mon, 10 Jul 2023 17:46:11 +0000
+Message-ID: <242684.c1629429818@nixpkgs.nixlore.dev>
+In-Reply-To: <242684@nixpkgs.nixlore.dev>
+References: <242684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242685/commits/3ff5271315a29e26f666774b81e888e5f05ad240
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242684#issuecomment-1629429818
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crate-ci/typos/compare/v1.15.10...v1.16.0
+Result of `nixpkgs-review pr 242684` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/crate-ci/typos/blob/v1.16.0/CHANGELOG.md
----
- pkgs/development/tools/typos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
-index 2915e466d03e..042fa4d200b0 100644
---- a/pkgs/development/tools/typos/default.nix
-+++ b/pkgs/development/tools/typos/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.15.10";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-m2AefZ7iNbbguRmXHvstWX8bc17ERiHI+hiYjDM0WNg=";
-+    hash = "sha256-pF4zMHuNwrabIJ2kmnCVUWu7V2aEhROAskSxY8j71fQ=";
-   };
- 
--  cargoHash = "sha256-Lu2FmBRjGmbx28jxN6w3u+eUCC4O5lkv9ve6nCXDaE4=";
-+  cargoHash = "sha256-Bc7+ydHMWRwkhBN+dfaIIx5wwXkENDw2F1tyb/VcDhY=";
- 
-   meta = with lib; {
-     description = "Source code spell checker";
+- signalbackup-tools
