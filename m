@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] zls: use zigHook
-Date: Mon, 10 Jul 2023 02:16:04 +0000
-Message-ID: <242565.patch.c283de6722e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] zf: use zigHook
+Date: Mon, 10 Jul 2023 02:16:05 +0000
+Message-ID: <242565.patch.a43b14ba9c87@nixpkgs.nixlore.dev>
 In-Reply-To: <242565@nixpkgs.nixlore.dev>
 References: <242565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/c283de6722e9ccd519350c6efe422073f989bf3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/a43b14ba9c87d31403d74a302360577bf2c413bf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,82 +20,94 @@ NixOS#119942);
 - Remove nested with (according to
 https://nix.dev/recipes/best-practices#with-scopes)
 ---
- .../tools/language-servers/zls/default.nix    | 40 +++++++++----------
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 21 insertions(+), 23 deletions(-)
+ pkgs/tools/misc/zf/default.nix | 59 +++++++++++++---------------------
+ 1 file changed, 22 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/zls/default.nix b/pkgs/development/tools/language-servers/zls/default.nix
-index ef96258354b2..65f39381c8ca 100644
---- a/pkgs/development/tools/language-servers/zls/default.nix
-+++ b/pkgs/development/tools/language-servers/zls/default.nix
-@@ -1,37 +1,33 @@
--{ stdenv, lib, fetchFromGitHub, zig }:
+diff --git a/pkgs/tools/misc/zf/default.nix b/pkgs/tools/misc/zf/default.nix
+index a34e85def589..691606b52c40 100644
+--- a/pkgs/tools/misc/zf/default.nix
++++ b/pkgs/tools/misc/zf/default.nix
+@@ -1,61 +1,46 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  zig,
+-  testers,
+-  installShellFiles,
+-  zf,
 +{ lib
 +, stdenv
 +, fetchFromGitHub
++, installShellFiles
++, testers
++, zf
 +, zigHook
-+}:
- 
+ }:
 -stdenv.mkDerivation rec {
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "zls";
-   version = "0.10.0";
+   pname = "zf";
+   version = "0.8.0";
  
    src = fetchFromGitHub {
-     owner = "zigtools";
+     owner = "natecraddock";
 -    repo = pname;
--    rev = version;
--    sha256 = "sha256-M0GG4KIMcHN+bEprUv6ISZkWNvWN12S9vqSKP+DRU9M=";
-+    repo = "zls";
-+    rev = finalAttrs.version;
+-    rev = "refs/tags/${version}";
++    repo = "zf";
++    rev = "refs/tags/${finalAttrs.version}";
      fetchSubmodules = true;
-+    hash = "sha256-M0GG4KIMcHN+bEprUv6ISZkWNvWN12S9vqSKP+DRU9M=";
+     hash = "sha256-MzlSU5x2lb6PJZ/iNAi2aebfuClBprlfHMIG/4OPmuc=";
    };
  
--  nativeBuildInputs = [ zig ];
-+  nativeBuildInputs = [
-+    zigHook
-+  ];
- 
-   dontConfigure = true;
- 
+-  nativeBuildInputs = [ zig installShellFiles ];
+-
 -  preBuild = ''
 -    export HOME=$TMPDIR
 -  '';
 -
+-  buildPhase = ''
+-    runHook preBuild
+-    zig build -Drelease-safe -Dcpu=baseline
+-    runHook postBuild
+-  '';
++  nativeBuildInputs = [
++    installShellFiles
++    zigHook
++  ];
+ 
+   doCheck = true;
+-  checkPhase = ''
+-    runHook preCheck
+-    zig build test
+-    runHook postCheck
+-  '';
+ 
 -  installPhase = ''
 -    runHook preInstall
 -    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
++  postInstall = ''
+     installManPage doc/zf.1
+     installShellCompletion \
+       --bash complete/zf \
+       --fish complete/zf.fish \
+       --zsh complete/_zf
 -    runHook postInstall
--  '';
--
+   '';
+ 
+-  passthru.tests.version = testers.testVersion {package = zf;};
++  passthru.tests.version = testers.testVersion { package = finalAttrs.zf; };
+ 
 -  meta = with lib; {
 +  meta = {
-     description = "Zig LSP implementation + Zig Language Server";
--    changelog = "https://github.com/zigtools/zls/releases/tag/${version}";
-+    changelog = "https://github.com/zigtools/zls/releases/tag/${finalAttrs.version}";
-     homepage = "https://github.com/zigtools/zls";
+     homepage = "https://github.com/natecraddock/zf";
+     description = "A commandline fuzzy finder that prioritizes matches on filenames";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ fortuneteller2k ];
 -    platforms = platforms.unix;
+-    maintainers = with maintainers; [ dit7ya mmlb ];
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fortuneteller2k ];
 +    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ dit7ya mmlb ];
    };
 -}
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a93df44fcf97..792700230985 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18253,7 +18253,9 @@ with pkgs;
-   vscode-langservers-extracted = callPackage ../development/tools/language-servers/vscode-langservers-extracted { };
- 
-   zls = callPackage ../development/tools/language-servers/zls {
--    zig = buildPackages.zig_0_10;
-+    zigHook = zigHook.override {
-+      zig = buildPackages.zig_0_10;
-+    };
-   };
- 
-   ansible-later = callPackage ../tools/admin/ansible/later.nix { };
