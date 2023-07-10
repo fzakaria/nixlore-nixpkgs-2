@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] gatling: fix undefined reference to 'crypt'
-Date: Mon, 03 Jul 2023 13:54:23 +0000
-Message-ID: <203751.closed.1688392463@nixpkgs.nixlore.dev>
-In-Reply-To: <203751@nixpkgs.nixlore.dev>
-References: <203751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins: fix eval error
+Date: Mon, 10 Jul 2023 16:52:57 +0000
+Message-ID: <203793.c1629351661@nixpkgs.nixlore.dev>
+In-Reply-To: <203793@nixpkgs.nixlore.dev>
+References: <203793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203751
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203793#issuecomment-1629351661
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by https://github.com/NixOS/nixpkgs/pull/229624 (obs-websocket no longer throws).
