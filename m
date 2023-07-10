@@ -1,15 +1,26 @@
 From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] liquibase: include all jars from internal/lib instead of just a few
-Date: Mon, 10 Jul 2023 22:46:21 +0000
-Message-ID: <242696.c1629830873@nixpkgs.nixlore.dev>
-In-Reply-To: <242696@nixpkgs.nixlore.dev>
-References: <242696@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 22:46:55 +0000
+Message-ID: <242696.rc1258982473@nixpkgs.nixlore.dev>
+In-Reply-To: <242696.patch.86115ca9db03@nixpkgs.nixlore.dev>
+References: <242696@nixpkgs.nixlore.dev> <242696.patch.86115ca9db03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242696#issuecomment-1629830873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242696#discussion_r1258982473
 X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, cc @ptliu-awake
+> diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
+> @@ -48,7 +48,10 @@ stdenv.mkDerivation rec {
+>      in
+>      ''
+>        mkdir -p $out
+> -      mv ./{lib,licenses,internal/lib/liquibase-core.jar,internal/lib/postgresql.jar,internal/lib/picocli.jar} $out/
+> +      mv ./{lib,licenses} $out/
+> +
+> +      mkdir -p $out/internal/lib
+> +      mv ./internal/lib/*.jar $out/internal/lib/
+
+Only jars?
