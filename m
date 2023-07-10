@@ -1,161 +1,66 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] river: use zigHook
-Date: Mon, 10 Jul 2023 02:16:00 +0000
-Message-ID: <242565.patch.75fad6227901@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] river: split man output
+Date: Mon, 10 Jul 2023 02:16:01 +0000
+Message-ID: <242565.patch.1135a802acbe@nixpkgs.nixlore.dev>
 In-Reply-To: <242565@nixpkgs.nixlore.dev>
 References: <242565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/75fad6227901f1499ce63b17a6ed0e9afe8f5b96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/1135a802acbeecdbb242e7fa716d8fd9e2c27cee
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, a cosmetic refactor:
-
-- Reorder parameter listing
-- Use rec-less, overlay-style overridable recursive attributes (in effect since
-NixOS#119942);
-- Remove nested with (according to
-https://nix.dev/recipes/best-practices#with-scopes)
-- Add `meta.longDescription`
 ---
- .../window-managers/river/default.nix         | 95 +++++++++++--------
- 1 file changed, 55 insertions(+), 40 deletions(-)
+ pkgs/applications/window-managers/river/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
-index 439030f34da3..4b19351692f0 100644
+index 4b19351692f0..41b9324db413 100644
 --- a/pkgs/applications/window-managers/river/default.nix
 +++ b/pkgs/applications/window-managers/river/default.nix
-@@ -1,75 +1,90 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, zig
--, wayland
-+, libGL
-+, libX11
-+, libevdev
-+, libinput
-+, libxkbcommon
-+, pixman
- , pkg-config
- , scdoc
--, xwayland
-+, udev
-+, wayland
- , wayland-protocols
+@@ -15,6 +15,7 @@
  , wlroots_0_16
--, libxkbcommon
--, pixman
--, udev
--, libevdev
--, libinput
--, libGL
--, libX11
-+, xwayland
-+, zigHook
+ , xwayland
+ , zigHook
++, withManpages ? true
  , xwaylandSupport ? true
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+@@ -22,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
    pname = "river";
    version = "0.2.4";
  
++  outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
++
    src = fetchFromGitHub {
      owner = "riverwm";
--    repo = pname;
--    rev = "refs/tags/v${version}";
--    hash = "sha256-cIcO6owM6eYn+obYVaBOVQpnBx4++KOqQk5Hzo3GcNs=";
-+    repo = "river";
-+    rev = "refs/tags/v${finalAttrs.version}";
-     fetchSubmodules = true;
-+    hash = "sha256-cIcO6owM6eYn+obYVaBOVQpnBx4++KOqQk5Hzo3GcNs=";
-   };
+     repo = "river";
+@@ -32,11 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
  
--  nativeBuildInputs = [ zig wayland xwayland scdoc pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    scdoc
-+    wayland
-+    xwayland
-+    zigHook
-+  ];
+   nativeBuildInputs = [
+     pkg-config
+-    scdoc
+     wayland
+     xwayland
+     zigHook
+-  ];
++  ]
++  ++ lib.optional withManpages scdoc;
  
    buildInputs = [
--    wayland-protocols
--    wlroots_0_16
-+    libGL
-+    libevdev
-+    libinput
-     libxkbcommon
-     pixman
-     udev
--    libevdev
--    libinput
--    libGL
-+    wayland-protocols
-+    wlroots_0_16
-   ] ++ lib.optional xwaylandSupport libX11;
+     libGL
+@@ -51,10 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
  
    dontConfigure = true;
  
--  preBuild = ''
--    export HOME=$TMPDIR
--  '';
-+  zigBuildFlags = [
-+    "-Dman-pages"
-+  ]
-+  ++ lib.optional xwaylandSupport "-Dxwayland";
+-  zigBuildFlags = [
+-    "-Dman-pages"
+-  ]
+-  ++ lib.optional xwaylandSupport "-Dxwayland";
++  zigBuildFlags = lib.optional withManpages "-Dman-pages"
++                  ++ lib.optional xwaylandSupport "-Dxwayland";
  
--  installPhase = ''
--    runHook preInstall
--    zig build -Drelease-safe -Dcpu=baseline ${lib.optionalString xwaylandSupport "-Dxwayland"} -Dman-pages --prefix $out install
-+  postInstall = ''
+   postInstall = ''
      install contrib/river.desktop -Dt $out/share/wayland-sessions
--    runHook postInstall
-   '';
- 
--  /* Builder patch install dir into river to get default config
--    When installFlags is removed, river becomes half broken.
--    See https://github.com/riverwm/river/blob/7ffa2f4b9e7abf7d152134f555373c2b63ccfc1d/river/main.zig#L56
--  */
--  installFlags = [ "DESTDIR=$(out)" ];
-+  passthru.providedSessions = [ "river" ];
- 
--  passthru.providedSessions = ["river"];
--
--  meta = with lib; {
--    changelog = "https://github.com/ifreund/river/releases/tag/v${version}";
-+  meta = {
-     homepage = "https://github.com/ifreund/river";
-     description = "A dynamic tiling wayland compositor";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ fortuneteller2k adamcstephens rodrgz ];
-+    longDescription = ''
-+      River is a dynamic tiling Wayland compositor with flexible runtime
-+      configuration.
-+
-+      Its design goals are:
-+      - Simple and predictable behavior, river should be easy to use and have a
-+        low cognitive load.
-+      - Window management based on a stack of views and tags.
-+      - Dynamic layouts generated by external, user-written executables. A
-+        default rivertile layout generator is provided.
-+      - Scriptable configuration and control through a custom Wayland protocol
-+        and separate riverctl binary implementing it.
-+    '';
-+    changelog = "https://github.com/ifreund/river/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      adamcstephens
-+      fortuneteller2k
-+      rodrgz
-+    ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
