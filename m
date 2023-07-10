@@ -1,27 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.annotated-types: init at 0.5.0
-Date: Mon, 10 Jul 2023 02:13:54 +0000
-Message-ID: <242542.rc1257646548@nixpkgs.nixlore.dev>
-In-Reply-To: <242542.patch.495b199f8fb3@nixpkgs.nixlore.dev>
-References: <242542@nixpkgs.nixlore.dev> <242542.patch.495b199f8fb3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pforth: allow cross-compile
+Date: Mon, 10 Jul 2023 02:13:58 +0000
+Message-ID: <242507.rc1257646568@nixpkgs.nixlore.dev>
+In-Reply-To: <242507.patch.522f67eeb520@nixpkgs.nixlore.dev>
+References: <242507@nixpkgs.nixlore.dev> <242507.patch.522f67eeb520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242542#discussion_r1257646548
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242507#discussion_r1257646568
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/annotated-types/default.nix b/pkgs/development/python-modules/annotated-types/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/compilers/pforth/default.nix b/pkgs/development/compilers/pforth/default.nix
+> @@ -14,14 +15,25 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  nativeBuildInputs = [
-> +    hatchling
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    typing-extensions
-> +  ];
-> +
+> +  # For that, we perform steps, that the Makefile would otherwise do.
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make -C platforms/unix pfdicapp
+> +    (cd fth/
+> +      ${stdenv.hostPlatform.emulator buildPackages} ../platforms/unix/pforth -i system.fth
+> +      ${stdenv.hostPlatform.emulator buildPackages} ../platforms/unix/pforth -d pforth.dic <<< "include savedicd.fth sdad bye"
+> +      mv pforth.dic pfdicdat.h ../platforms/unix/ )
 
-Would you please add `pytestCheckHook`?
+```suggestion
+      mv pforth.dic pfdicdat.h ../platforms/unix/
+      popd
+```
