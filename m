@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "9p4" <9p4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bup: 0.32 -> 0.33.2
-Date: Mon, 10 Jul 2023 16:28:52 +0000
-Message-ID: <242049.c1629308826@nixpkgs.nixlore.dev>
-In-Reply-To: <242049@nixpkgs.nixlore.dev>
-References: <242049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: init at 3.71.16
+Date: Mon, 10 Jul 2023 16:46:28 +0000
+Message-ID: <241992.c1629342229@nixpkgs.nixlore.dev>
+In-Reply-To: <241992@nixpkgs.nixlore.dev>
+References: <241992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242049#issuecomment-1629308826
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241992#issuecomment-1629342229
+X-GitHub-Login: 9p4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, when there's a new build failure on Darwin for something, feel free to ping me and/or the darwin-maintainers team.
+https://git.sr.ht/~fd/nix-configs/tree/main/item/custompkgs/beeper
