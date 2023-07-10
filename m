@@ -1,31 +1,23 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloodhound: init at 4.3.1
-Date: Mon, 10 Jul 2023 13:16:31 +0000
-Message-ID: <242534.rc1258247985@nixpkgs.nixlore.dev>
-In-Reply-To: <242534.rc1257572740@nixpkgs.nixlore.dev>
-References: <242534@nixpkgs.nixlore.dev> <242534.rc1257572740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.stdenv: allow `patchShebangs` during the bootstrap
+Date: Mon, 10 Jul 2023 13:18:58 +0000
+Message-ID: <242519.c1628943186@nixpkgs.nixlore.dev>
+In-Reply-To: <242519@nixpkgs.nixlore.dev>
+References: <242519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242534#discussion_r1258247985
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242519#issuecomment-1628943186
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bloodhound/default.nix b/pkgs/applications/misc/bloodhound/default.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +
-> +    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
-> +       $out/lib/${binaryName}/${binaryName}
-> +
-> +    makeWrapper $out/lib/${binaryName}/${binaryName} $out/bin/${binaryName} \
-> +      --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
-> +      --prefix PATH : ${lib.makeBinPath [xdg-utils]} \
-> +      --prefix LD_LIBRARY_PATH : ${rpath}
+Sorry about the delayed response. I was asleep at the time these comments were posted.
 
-This is my first time contribution, I'd guess other packages avoid this as well, do you have any reference package to recommend me ?
+> The [failure](https://hydra.nixos.org/build/226934217/nixlog/2/tail) in `texlive.bin.core-big` is fixed by this as well?
 
-I'll start to have a look at others packages to see how it's done, once patchelf is used :  
-- `LD_LIBRARY_PATH` will no longer be needed right ?
-- Will the `PATH` variable for `xdg-utils` won't be needed ?
+If it’s due to icu, then I expect it to be fixed. The `icu-config` script was messed up. This PR also fixes any other scripts (like `xml2-config` from libxml2) that were provided by the derivations built during the bootstrap.
+
+> The failure does happen soon after running icu-config, but the error messages are weird. Could this be cheap for you to run, as you have stuff in cache?
+
+I’m building it now and will report back.
