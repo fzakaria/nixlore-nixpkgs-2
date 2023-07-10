@@ -1,17 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqbit: 2.1.5 -> 2.2.0
-Date: Mon, 10 Jul 2023 14:53:35 +0000
-Message-ID: <242639.c1629135357@nixpkgs.nixlore.dev>
-In-Reply-To: <242639@nixpkgs.nixlore.dev>
-References: <242639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions: prevent `buildPecl` to always use the same version of PHP
+Date: Mon, 10 Jul 2023 14:54:30 +0000
+Message-ID: <242655.rc1258392336@nixpkgs.nixlore.dev>
+In-Reply-To: <242655.rc1258380449@nixpkgs.nixlore.dev>
+References: <242655@nixpkgs.nixlore.dev> <242655.rc1258380449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242639#issuecomment-1629135357
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242655#discussion_r1258392336
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->2.2.0 used for the release tag is newer
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -247,9 +247,9 @@ lib.makeScope pkgs.newScope (self: with self; {
+>  
+>      memcached = callPackage ../development/php-packages/memcached { };
+>  
+> -    mongodb = pkgs.darwin.apple_sdk_11_0.callPackage ../development/php-packages/mongodb {
+> -      inherit (pkgs.darwin.apple_sdk_11_0.frameworks) Security;
+> -      inherit (pkgs.darwin.apple_sdk_11_0) Libsystem;
+> +    mongodb = callPackage ../development/php-packages/mongodb {
+> +      inherit (pkgs.darwin.apple_sdk_11_0) stdenv;
 
-Good catch, thank you!
+I'm sure `darwin.apple_sdk_11_0.stdenv` doesn't evaluate on Linux. So the `stdenv` override seems pretty unused here.
