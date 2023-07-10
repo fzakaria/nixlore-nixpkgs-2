@@ -1,48 +1,100 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] nss_latest: 3.90 -> 3.91
-Date: Mon, 10 Jul 2023 19:03:44 +0000
-Message-ID: <242691.patch.2525e32eb000@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] stdenv: let overrideAttrs accept attrset OR function
+Date: Mon, 10 Jul 2023 19:03:45 +0000
+Message-ID: <242691.patch.dd4a71c9b457@nixpkgs.nixlore.dev>
 In-Reply-To: <242691@nixpkgs.nixlore.dev>
 References: <242691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/2525e32eb00069623cf41c2a9822113d2d8991dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/dd4a71c9b45757f9480e3b23887daa67e8325a5a
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/i-wiqdBIjMI
+Makes overrideAttrs usable in the same way that `override` can be used.
+It allows the first argument of `overrideAttrs` to be either a function
+or an attrset, instead of only a function:
 
-(cherry picked from commit fa93045a5b843395f510e7739197badf9a42004e)
+hello.overrideAttrs (old: { postBuild = "echo hello"; })
+hello.overrideAttrs { postBuild = "echo hello"; }
+
+Previously only the first example was possible.
+
+Co-authored-by: adisbladis <adisbladis@gmail.com>
+Co-authored-by: matthewcroughan <matt@croughan.sh>
+(cherry picked from commit 0fdae315315686d180d924a7c33066fbc5b4c14d)
 ---
- pkgs/development/libraries/nss/generic.nix | 2 +-
- pkgs/development/libraries/nss/latest.nix  | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ doc/using/overrides.chapter.md          | 16 ++++++++++++----
+ pkgs/stdenv/generic/make-derivation.nix |  2 +-
+ pkgs/test/overriding.nix                |  5 +++++
+ 3 files changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index 13ce24f24e59..04f0924bd3a3 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-       ./85_security_load_3.85+.patch
-     )
-     ./fix-cross-compilation.patch
--  ] ++ lib.optionals (lib.versionAtLeast version "3.90") [
-+  ] ++ lib.optionals (lib.versionAtLeast version "3.90" && lib.versionOlder version "3.91") [
-     # https://bugzilla.mozilla.org/show_bug.cgi?id=1836925
-     # https://phabricator.services.mozilla.com/D180068
-     ./remove-c25519-support.patch
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 9434ccf1b3e9..4be20ad1ff77 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+diff --git a/doc/using/overrides.chapter.md b/doc/using/overrides.chapter.md
+index 198b4504197d..b251cce4f4d4 100644
+--- a/doc/using/overrides.chapter.md
++++ b/doc/using/overrides.chapter.md
+@@ -36,15 +36,15 @@ In the first example, `pkgs.foo` is the result of a function call with some defa
  
- import ./generic.nix {
--  version = "3.90";
--  hash = "sha256-ms1lNMQdjq0Z/Kb8s//+0vnwnEN8PXn+5qTuZoqqk7Y=";
-+  version = "3.91";
-+  hash = "sha256-hL1GN23xcRjFX21z0w/ZOgryEpbGbnaQRxVH5YmPxLM=";
- }
+ The function `overrideAttrs` allows overriding the attribute set passed to a `stdenv.mkDerivation` call, producing a new derivation based on the original one. This function is available on all derivations produced by the `stdenv.mkDerivation` function, which is most packages in the nixpkgs expression `pkgs`.
+ 
+-Example usage:
++Example usages:
+ 
+ ```nix
+-helloWithDebug = pkgs.hello.overrideAttrs (finalAttrs: previousAttrs: {
+-  separateDebugInfo = true;
++helloBar = pkgs.hello.overrideAttrs (finalAttrs: previousAttrs: {
++  pname = previousAttrs.pname + "-bar";
+ });
+ ```
+ 
+-In the above example, the `separateDebugInfo` attribute is overridden to be true, thus building debug info for `helloWithDebug`, while all other attributes will be retained from the original `hello` package.
++In the above example, "-bar" is appended to the pname attribute, while all other attributes will be retained from the original `hello` package.
+ 
+ The argument `previousAttrs` is conventionally used to refer to the attr set originally passed to `stdenv.mkDerivation`.
+ 
+@@ -52,6 +52,14 @@ The argument `finalAttrs` refers to the final attributes passed to `mkDerivation
+ 
+ If only a one-argument function is written, the argument has the meaning of `previousAttrs`.
+ 
++```nix
++helloWithDebug = pkgs.hello.overrideAttrs {
++  separateDebugInfo = true;
++};
++```
++
++In the above example, the `separateDebugInfo` attribute is overridden to be true, thus building debug info for `helloWithDebug`. Function arguments can be omitted if there is no need to access previousAttrs or finalAttrs.
++
+ ::: {.note}
+ Note that `separateDebugInfo` is processed only by the `stdenv.mkDerivation` function, not the generated, raw Nix derivation. Thus, using `overrideDerivation` will not work in this case, as it overrides only the attributes of the final derivation. It is for this reason that `overrideAttrs` should be preferred in (almost) all cases to `overrideDerivation`, i.e. to allow using `stdenv.mkDerivation` to process input arguments, as well as the fact that it is easier to use (you can use the same attribute names you see in your Nix code, instead of the ones generated (e.g. `buildInputs` vs `nativeBuildInputs`), and it involves less typing).
+ :::
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 40ad357739b7..d3593b6e8092 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -41,7 +41,7 @@ let
+               else x;
+         in
+           makeDerivationExtensible
+-            (self: let super = rattrs self; in super // f self super);
++            (self: let super = rattrs self; in super // (if builtins.isFunction f0 || f0?__functor then f self super else f0));
+ 
+       finalPackage =
+         mkDerivationSimple overrideAttrs args;
+diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+index edc1b27cf4f1..7838f637f313 100644
+--- a/pkgs/test/overriding.nix
++++ b/pkgs/test/overriding.nix
+@@ -21,6 +21,11 @@ let
+         expr = repeatedOverrides.entangled.pname == "a-better-figlet-with-blackjack";
+         expected = true;
+       })
++      ({
++        name = "overriding-using-only-attrset";
++        expr = (pkgs.hello.overrideAttrs { pname = "hello-overriden"; }).pname == "hello-overriden";
++        expected = true;
++      })
+     ];
+ 
+   addEntangled = origOverrideAttrs: f:
