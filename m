@@ -1,27 +1,27 @@
 From: "luiswirth" <luiswirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openocd-rp2040: init at version 0.12.0
-Date: Mon, 10 Jul 2023 21:04:28 +0000
-Message-ID: <179713.rc1258914230@nixpkgs.nixlore.dev>
-In-Reply-To: <179713.rc1246873433@nixpkgs.nixlore.dev>
-References: <179713@nixpkgs.nixlore.dev> <179713.rc1246873433@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 21:05:33 +0000
+Message-ID: <179713.rc1258915276@nixpkgs.nixlore.dev>
+In-Reply-To: <179713.rc1246876570@nixpkgs.nixlore.dev>
+References: <179713@nixpkgs.nixlore.dev> <179713.rc1246876570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#discussion_r1258914230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#discussion_r1258915276
 X-GitHub-Login: luiswirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14725,4 +14725,10 @@
+> diff --git a/pkgs/development/embedded/openocd-rp2040/default.nix b/pkgs/development/embedded/openocd-rp2040/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
->      githubId = 23001619;
->    };
-> +  lu15w1r7h = {
-> +    email = "lwirth2000@gmail.com";
-> +    name = "Luis Wirth";
-> +    github = "LU15W1R7H";
-> +    githubId = 37505890;
-> +  };
+> +stdenv.mkDerivation rec {
+> +  pname = "openocd-rp2040";
+> +  version = "0.11.0";
+> +  src = fetchgit {
+> +    url = "https://github.com/raspberrypi/openocd";
+> +    rev = "228ede43db3665e470d2e518730de013a8c74411";
+> +    sha256 = "sha256-NrN01BdkLlM9nHilpOSarJvlDWFCVMVInLP/l7GoCIc=";
+> +    leaveDotGit = true;
 
-Done.
+It's been quite a while, since I've written this derivation, but I'm pretty sure that the call to `./bootstrap`  does some git stuff, so it relies on the dotgit folder still being there.
