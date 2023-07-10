@@ -1,41 +1,30 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlx-cli: 0.6.2 -> 0.7.0
-Date: Mon, 10 Jul 2023 07:52:36 +0000
-Message-ID: <242608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sqlx-cli: add xrelkd as maintainer
+Date: Mon, 10 Jul 2023 07:52:37 +0000
+Message-ID: <242608.patch.233a8f00a3d0@nixpkgs.nixlore.dev>
+In-Reply-To: <242608@nixpkgs.nixlore.dev>
+References: <242608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242608/commits/233a8f00a3d01f56b88ee5653aa781a0077092ce
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Update `sqlx-cli` to 0.7.0 [CHANGELOG](https://github.com/launchbadge/sqlx/blob/main/CHANGELOG.md#070---2023-06-30)
-- Add myself as maintainer of `sqlx-cli`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242608
-base-commit: 66fb236fabd92e463fc24744058da81790f76ba6
+ pkgs/development/tools/rust/sqlx-cli/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
+index 7883e8841b0a..3c20226b8ceb 100644
+--- a/pkgs/development/tools/rust/sqlx-cli/default.nix
++++ b/pkgs/development/tools/rust/sqlx-cli/default.nix
+@@ -52,6 +52,6 @@ rustPlatform.buildRustPackage rec {
+       "SQLx's associated command-line utility for managing databases, migrations, and enabling offline mode with sqlx::query!() and friends.";
+     homepage = "https://github.com/launchbadge/sqlx";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ greizgh ];
++    maintainers = with maintainers; [ greizgh xrelkd ];
+   };
+ }
