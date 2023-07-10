@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "danielpza" <danielpza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloodhound: init at 4.3.1
-Date: Mon, 10 Jul 2023 16:00:07 +0000
-Message-ID: <242534.r1522414404@nixpkgs.nixlore.dev>
-In-Reply-To: <242534@nixpkgs.nixlore.dev>
-References: <242534@nixpkgs.nixlore.dev>
+Subject: Re: volta node installed version not working
+Date: Mon, 10 Jul 2023 16:17:51 +0000
+Message-ID: <242338.c1629277649@nixpkgs.nixlore.dev>
+In-Reply-To: <242338@nixpkgs.nixlore.dev>
+References: <242338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242534#pullrequestreview-1522414404
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242338#issuecomment-1629277649
+X-GitHub-Login: danielpza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Long story short, I don't think I can fix this issue. I therefore believe it might be better to mark this as not supported or broken on NixOS
 
-In the meantime, could you please adjust the commit log message, it should be the same as the PR title (I modified it).
+yeah, the nix-ld solution works for me, it was just hard to figure it out. It should be pointed out somewhere, in the package description or perhaps the nixos wiki
