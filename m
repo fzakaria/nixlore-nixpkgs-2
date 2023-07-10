@@ -1,15 +1,17 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/trackpoint: make activateScript recursive
-Date: Sun, 09 Jul 2023 14:10:28 +0000
-Message-ID: <225942.closed.1688911828@nixpkgs.nixlore.dev>
-In-Reply-To: <225942@nixpkgs.nixlore.dev>
-References: <225942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Cardinal: 22.12 -> 23.02
+Date: Mon, 10 Jul 2023 02:51:08 +0000
+Message-ID: <225753.c1627996070@nixpkgs.nixlore.dev>
+In-Reply-To: <225753@nixpkgs.nixlore.dev>
+References: <225753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225942
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225753#issuecomment-1627996070
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/63
