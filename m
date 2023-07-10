@@ -1,23 +1,19 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vital: init at 1.5.5
-Date: Mon, 10 Jul 2023 10:11:35 +0000
-Message-ID: <242616.rc1258026241@nixpkgs.nixlore.dev>
-In-Reply-To: <242616.rc1258013820@nixpkgs.nixlore.dev>
-References: <242616@nixpkgs.nixlore.dev> <242616.rc1258013820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.layoutparser: init at 0.3.4
+Date: Mon, 10 Jul 2023 10:22:16 +0000
+Message-ID: <242620.r1521754355@nixpkgs.nixlore.dev>
+In-Reply-To: <242620@nixpkgs.nixlore.dev>
+References: <242620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242616#discussion_r1258026241
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242620#pullrequestreview-1521754355
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vital/default.nix b/pkgs/applications/audio/vital/default.nix
-> @@ -0,0 +1,75 @@
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, autoPatchelfHook
-> +, makeWrapper
+Approved.
 
-Oh cool! Good to know!
+If ofborg builds it correctly, LGTM.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
