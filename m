@@ -1,93 +1,38 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python310Packages.fixtures: 3.0.0 -> 4.1.0
-Date: Mon, 10 Jul 2023 04:15:42 +0000
-Message-ID: <242587.patch.5217d01ee8e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] bashate: add missing testtools dependency
+Date: Mon, 10 Jul 2023 04:15:43 +0000
+Message-ID: <242587.patch.b35b0141350e@nixpkgs.nixlore.dev>
 In-Reply-To: <242587@nixpkgs.nixlore.dev>
 References: <242587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242587/commits/5217d01ee8e9ef15c025b35f85cffbb5c2f8566b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242587/commits/b35b0141350edfdae39161c9455e5cbdbafbb3d9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fixtures/default.nix       | 40 ++++++++-----------
- 1 file changed, 17 insertions(+), 23 deletions(-)
+ pkgs/development/tools/bashate/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
-index ff246c4a0e98..2570b1a274b6 100644
---- a/pkgs/development/python-modules/fixtures/default.nix
-+++ b/pkgs/development/python-modules/fixtures/default.nix
-@@ -1,53 +1,47 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, fetchpatch
--, pythonAtLeast
- , pbr
-+, setuptools
- , testtools
- , mock
--, python
--, six
-+, pytestCheckHook
+diff --git a/pkgs/development/tools/bashate/default.nix b/pkgs/development/tools/bashate/default.nix
+index 31714db5c893..f46e9667cbef 100644
+--- a/pkgs/development/tools/bashate/default.nix
++++ b/pkgs/development/tools/bashate/default.nix
+@@ -8,6 +8,7 @@
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools
++, testtools
  }:
  
- buildPythonPackage rec {
-   pname = "fixtures";
--  version = "3.0.0";
-+  version = "4.1.0";
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fcf0d60234f1544da717a9738325812de1f42c2fa085e2d9252d8fff5712b2ef";
-+    hash = "sha256-grHF5p9hVSbvbAZxiKHmxgZ99/iDMlCcmfi4/buXdvM=";
-   };
- 
--  patches = lib.optionals (pythonAtLeast "3.9") [
--    # drop tests that try to monkeypatch a classmethod, which fails on python3.9
--    # https://github.com/testing-cabal/fixtures/issues/44
--    (fetchpatch {
--       url = "https://salsa.debian.org/openstack-team/python/python-fixtures/-/raw/debian/victoria/debian/patches/remove-broken-monkey-patch-test.patch";
--       sha256 = "1s3hg2zmqc4shmnf90kscphzj5qlqpxghzw2a59p8f88zrbsj97r";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pbr
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
--    testtools
--    six # not in install_requires, but used in fixture.py
-+    pbr
-   ];
- 
-+  passthru.optional-dependencies = {
-+    streams = [
-+      testtools
-+    ];
-+  };
-+
-   nativeCheckInputs = [
+ buildPythonApplication rec {
+@@ -30,6 +31,7 @@ buildPythonApplication rec {
+     fixtures
      mock
--  ];
--
--  checkPhase = ''
--    ${python.interpreter} -m testtools.run fixtures.test_suite
--  '';
-+    pytestCheckHook
-+  ] ++ passthru.optional-dependencies.streams;
+     pytestCheckHook
++    testtools
+   ];
  
-   meta = {
-     description = "Reusable state for writing clean tests and more";
--    homepage = "https://pypi.python.org/pypi/fixtures";
-+    homepage = "https://pypi.org/project/fixtures/";
-+    changelog = "https://github.com/testing-cabal/fixtures/blob/${version}/NEWS";
-     license = lib.licenses.asl20;
-   };
- }
+   pythonImportsCheck = [ "bashate" ];
