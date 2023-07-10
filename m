@@ -1,23 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 3.12.1 -> 3.12.2
-Date: Mon, 10 Jul 2023 13:42:17 +0000
-Message-ID: <242602.rc1258287894@nixpkgs.nixlore.dev>
-In-Reply-To: <242602.patch.2cc4331f0364@nixpkgs.nixlore.dev>
-References: <242602@nixpkgs.nixlore.dev> <242602.patch.2cc4331f0364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockbench-electron: 4.5.2 -> 4.8.1
+Date: Mon, 10 Jul 2023 13:42:18 +0000
+Message-ID: <242557.c1628996632@nixpkgs.nixlore.dev>
+In-Reply-To: <242557@nixpkgs.nixlore.dev>
+References: <242557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242602#discussion_r1258287894
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242557#issuecomment-1628996632
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
-> @@ -9,15 +9,15 @@
->  , zlib
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
-
-`meta.changelog` also needs to be updated
+:+1: it's all good, take your time!
