@@ -1,26 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Froztmuffins" <Froztmuffins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: Report a good error when option tree has bare type
-Date: Mon, 10 Jul 2023 19:34:53 +0000
-Message-ID: <242339.rc1258794654@nixpkgs.nixlore.dev>
-In-Reply-To: <242339.rc1258599252@nixpkgs.nixlore.dev>
-References: <242339@nixpkgs.nixlore.dev> <242339.rc1258599252@nixpkgs.nixlore.dev>
+Subject: Re: Package request: JDownloader2
+Date: Mon, 10 Jul 2023 19:49:12 +0000
+Message-ID: <242408.closed.1689018552@nixpkgs.nixlore.dev>
+In-Reply-To: <242408@nixpkgs.nixlore.dev>
+References: <242408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242339#discussion_r1258794654
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242408
+X-GitHub-Login: Froztmuffins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -615,7 +615,13 @@ let
->            loc = prefix ++ [name];
->            defns = defnsByName.${name} or [];
->            defns' = defnsByName'.${name} or [];
-> -          optionDecls = filter (m: isOption m.options) decls;
-> +          optionDecls = filter
-> +            (m: m.options?_type
-> +                && (m.options._type == "option"
-> +                    || throwDeclarationTypeError loc m.options._type
-
-Agreed that `byName` is DRY gone wrong btw!
+Closed.
