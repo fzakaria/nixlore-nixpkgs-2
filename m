@@ -1,38 +1,48 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubepug: 1.4.0 -> 1.5.0
-Date: Mon, 10 Jul 2023 02:04:08 +0000
-Message-ID: <242563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubepug: 1.4.0 -> 1.5.0
+Date: Mon, 10 Jul 2023 02:04:09 +0000
+Message-ID: <242563.patch.267caf599d05@nixpkgs.nixlore.dev>
+In-Reply-To: <242563@nixpkgs.nixlore.dev>
+References: <242563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242563/commits/267caf599d053d859e0290d588b617fe407b2cff
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242563
-base-commit: 2a5f6cac357616d2596167d0631b4ca729e9a3ea
+ pkgs/development/tools/kubepug/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/kubepug/default.nix b/pkgs/development/tools/kubepug/default.nix
+index 355e62144788..1e3c63983b04 100644
+--- a/pkgs/development/tools/kubepug/default.nix
++++ b/pkgs/development/tools/kubepug/default.nix
+@@ -2,19 +2,21 @@
+ 
+ buildGoModule rec {
+   pname = "kubepug";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rikatz";
+     repo = "kubepug";
+     rev = "v${version}";
+-    sha256 = "sha256-ySGNEs9PwkpjcLaCZ9M6ewE0/PRdwDksJMJ2GZUUrng=";
++    hash = "sha256-/VkJSZdiU93+GnLxIPPE2ewlm52tp7Wqry0TvjyeqhI=";
+   };
+ 
+-  vendorSha256 = "sha256-faco4/6ldZiD2pkvjFgWDHbpCcNA4dGXxVhuO3PK77k=";
++  vendorHash = "sha256-fPyXOMJ0rRssGzOca54A5l8ZWixOC58Xtb3SOYSibCo=";
+ 
+   ldflags = [
+-    "-s" "-w" "-X=github.com/rikatz/kubepug/version.Version=${src.rev}"
++    "-s"
++    "-w"
++    "-X sigs.k8s.io/release-utils/version.gitVersion=${version}"
+   ];
+ 
+   patches = [
