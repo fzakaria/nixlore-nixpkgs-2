@@ -1,13 +1,13 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bloodhound: init at 4.3.1
-Date: Mon, 10 Jul 2023 15:57:17 +0000
-Message-ID: <242534.rc1258473022@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 15:58:50 +0000
+Message-ID: <242534.rc1258474796@nixpkgs.nixlore.dev>
 In-Reply-To: <242534.rc1258407885@nixpkgs.nixlore.dev>
 References: <242534@nixpkgs.nixlore.dev> <242534.rc1258407885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242534#discussion_r1258473022
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242534#discussion_r1258474796
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  rpath = lib.makeLibraryPath [
 
-About this `rpath` that doesn't seem the recommended way to package binaries in for Nixpkgs, should I just follow this documentation and try and use patchelf instead : https://nixos.wiki/wiki/Packaging/Binaries
+Yes I would definitely follow the documentation, what is the reason not to ?
