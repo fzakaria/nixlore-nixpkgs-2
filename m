@@ -1,45 +1,33 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: init at 3.71.16
-Date: Mon, 10 Jul 2023 22:22:51 +0000
-Message-ID: <241992.c1629811314@nixpkgs.nixlore.dev>
-In-Reply-To: <241992@nixpkgs.nixlore.dev>
-References: <241992@nixpkgs.nixlore.dev>
+Subject: Re: zen kernels have their features disabled via kernel config
+Date: Mon, 10 Jul 2023 22:30:36 +0000
+Message-ID: <241986.c1629817683@nixpkgs.nixlore.dev>
+In-Reply-To: <241986@nixpkgs.nixlore.dev>
+References: <241986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241992#issuecomment-1629811314
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241986#issuecomment-1629817683
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-App does seem to crash occasionally without much error in the busy log stream. Something to keep an eye on.
+> This raises a question: does nixpkgs' zen actually differs from the default kernel or nixpkgs disables all the customizations by applying the same config as to the default kernel?
 
-EDIT:
-Adding libsecret -
-```bash
-nixos/nixpkgs git:(jc/beeper*)./result/bin/beeper --help
-Initializing todesktop runtime
-16:43:06.693 › @todesktop/runtime: AutoUpdater: Setting up UpdaterAgent
-Keytar unexpected error: Error: libsecret-1.so.0: cannot open shared object file: No such file or directory
-    at process.func [as dlopen] (node:electron/js2c/asar_bundle:2:1822)
-    at Module._extensions..node (node:internal/modules/cjs/loader:1326:18)
-    at Object.func [as .node] (node:electron/js2c/asar_bundle:2:2049)
-    at Module.load (node:internal/modules/cjs/loader:1096:32)
-    at Module._load (node:internal/modules/cjs/loader:937:12)
-    at f._load (node:electron/js2c/asar_bundle:2:13330)
-    at Module.require (node:internal/modules/cjs/loader:1120:19)
-    at require (node:internal/modules/cjs/helpers:103:18)
-    at Object.<anonymous> (/nix/store/aaq0m6k6pa5q3rawkp572i6jsihihxp6-beeper-extracted/resources/app.asar/.hak/hakModules/keytar/lib/keytar.js:1:14)
-    at Module._compile (node:internal/modules/cjs/loader:1241:14) {
-  code: 'ERR_DLOPEN_FAILED'
-}
-Options:
-  --profile-dir {path}: Path to where to store the profile.
-  --profile {name}:     Name of alternate profile to use, allows for running multiple accounts.
-  --devtools:           Install and use react-devtools and react-perf.
-  --no-update:          Disable automatic updating.
-  --default-frame:      Use OS-default window decorations.
-  --hidden:             Start the application hidden in the system tray.
-  --help:               Displays this help message.
-And more such as --proxy, see:https://electronjs.org/docs/api/command-line-switches
-```
+I created a PR that should fix this: https://github.com/NixOS/nixpkgs/pull/242722
+
+> Moreover, nixpkgs provides the -lqx variant with the same config but the main difference between -zen and -lqx variants is the config: liquorix provides a pre-defined config with its Debian/Arch packages and when I see lqx in the repos, I expect nixpkgs to use it as well as there's no source code difference.
+
+I took a look at the Arch config for -zen and it looks like it is basically the vanilla kernel with `CONFIG_ZEN_INTERACTIVE=y` and some tweaks to the RCU/Preempt/tick. So this is what I did above. For the -lqx variation, I activated the PDS process scheduler, BBR2 and other tricks that seems to make Liquorix kernel (according to the site: https://liquorix.net/).
+
+> The -lqx variant seem to be poorly maintained in nixpkgs in general, it lags behind -zen variant (6.4.1 vs 6.3.11 in current nixos-unstable).
+
+This is not exactly true, the release of the -lqx variant generally lags between major kernel releases, so while -zen gets to X.Y.Z, -lqx will stay in X.Y-1.Z for some weeks (I imagine for stability purposes, but I am not familiar with upstream).
+
+> the -lqx variant MUST use [the upstream config](https://github.com/damentz/liquorix-package/blob/6.4/master/linux-liquorix/debian/config/kernelarch-x86/config-arch-64)
+
+This will be difficult, because we can't simply take its configuration as-is. If the current approach in the PR above is not acceptable, I would say it is better to just remove the -lqx from nixpkgs.
+
+> Would be nice to have variants with different schedulers like the AUR package allows
+
+We already don't seem to have that many users of the current variants considering you're the first person to note that we are compiling the packages without the customizations. So unless there is really a strong demand I would say let's not do so and just keep 2 variations of this kernel that should be enough for most users.
