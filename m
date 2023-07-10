@@ -1,42 +1,146 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pokefinder: 4.0.1 -> 4.1.1
-Date: Mon, 10 Jul 2023 02:31:08 +0000
-Message-ID: <242569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pokefinder: 4.0.1 -> 4.1.1
+Date: Mon, 10 Jul 2023 02:31:09 +0000
+Message-ID: <242569.patch.0acafaf34a01@nixpkgs.nixlore.dev>
+In-Reply-To: <242569@nixpkgs.nixlore.dev>
+References: <242569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242569/commits/0acafaf34a0165da042a0cc7cfc2d1b77cdda773
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/Admiral-Fish/PokeFinder/releases/tag/v4.1.0, https://github.com/Admiral-Fish/PokeFinder/releases/tag/v4.1.1
-
-I also added a desktop file, as well as a patch to set the `app_id` to avoid issues on Wayland.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242569
-base-commit: 052bd2aaa8139d0b3578bcfd8ba14b47aff8bab3
+ pkgs/tools/games/pokefinder/cstddef.patch     | 12 -----
+ pkgs/tools/games/pokefinder/default.nix       | 47 +++++++++++++++----
+ .../pokefinder/set-desktop-file-name.patch    | 12 +++++
+ 3 files changed, 50 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/tools/games/pokefinder/cstddef.patch
+ create mode 100644 pkgs/tools/games/pokefinder/set-desktop-file-name.patch
+
+diff --git a/pkgs/tools/games/pokefinder/cstddef.patch b/pkgs/tools/games/pokefinder/cstddef.patch
+deleted file mode 100644
+index c74340b0d6df..000000000000
+--- a/pkgs/tools/games/pokefinder/cstddef.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/Source/Core/Util/EncounterSlot.cpp b/Source/Core/Util/EncounterSlot.cpp
+-index adddbdab..71c98e83 100644
+---- a/Source/Core/Util/EncounterSlot.cpp
+-+++ b/Source/Core/Util/EncounterSlot.cpp
+-@@ -20,6 +20,7 @@
+- #include "EncounterSlot.hpp"
+- #include <Core/Enum/Encounter.hpp>
+- #include <array>
+-+#include <cstddef>
+- 
+- namespace
+- {
+diff --git a/pkgs/tools/games/pokefinder/default.nix b/pkgs/tools/games/pokefinder/default.nix
+index fe2c8bdf5608..1ddde132d1a3 100644
+--- a/pkgs/tools/games/pokefinder/default.nix
++++ b/pkgs/tools/games/pokefinder/default.nix
+@@ -1,45 +1,74 @@
+ { lib
+ , stdenv
++, copyDesktopItems
++, makeDesktopItem
+ , fetchFromGitHub
+ , cmake
+ , qtbase
+ , qttools
+ , qtwayland
++, imagemagick
+ , wrapQtAppsHook
+ , gitUpdater
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pokefinder";
+-  version = "4.0.1";
++  version = "4.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Admiral-Fish";
+     repo = "PokeFinder";
+     rev = "v${version}";
+-    sha256 = "j7xgjNF8NWLFVPNItWcFM5WL8yPxgHxVX00x7lt45WI=";
++    sha256 = "fYBeWc9eYLbj4+ku1jwaO5ISL8a7WJnBHJ4qz4W8RHA=";
+     fetchSubmodules = true;
++    # the repo has identical cmake and CMake folders, causing issues on macOS
++    postFetch = if stdenv.isDarwin then ''
++    mv $out/cmake $out/cmake.tmp
++    mv $out/cmake.tmp $out/CMake
++    '' else ''
++    rm -rf $out/cmake
++    '';
+   };
+ 
+-  patches = [ ./cstddef.patch ];
++  patches = [ ./set-desktop-file-name.patch ];
+ 
+   postPatch = ''
+     patchShebangs Source/Core/Resources/
+   '';
+ 
+-  installPhase = lib.optionalString (!stdenv.isDarwin) ''
+-    install -D Source/Forms/PokeFinder $out/bin/PokeFinder
+-  '' + lib.optionalString stdenv.isDarwin ''
++  installPhase = ''
++    runHook preInstall
++  '' + lib.optionalString (stdenv.isDarwin) ''
+     mkdir -p $out/Applications
+-    cp -R Source/Forms/PokeFinder.app $out/Applications
++    cp -R Source/PokeFinder.app $out/Applications
++  '' + lib.optionalString (!stdenv.isDarwin) ''
++    install -D Source/PokeFinder $out/bin/PokeFinder
++    mkdir -p $out/share/pixmaps
++    convert "$src/Source/Form/Images/pokefinder.ico[-1]" $out/share/pixmaps/pokefinder.png
++  '' + ''
++    runHook postInstall
+   '';
+ 
+-  nativeBuildInputs = [ cmake wrapQtAppsHook ];
++  nativeBuildInputs = [ cmake wrapQtAppsHook ] ++ lib.optionals (!stdenv.isDarwin) [ copyDesktopItems imagemagick ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "pokefinder";
++      exec = "PokeFinder";
++      icon = "pokefinder";
++      comment = "Cross platform Pokémon RNG tool";
++      desktopName = "PokéFinder";
++      categories = [ "Utility" ];
++    })
++  ];
+ 
+   buildInputs = [ qtbase qttools ]
+     ++ lib.optionals stdenv.isLinux [ qtwayland ];
+ 
+-  passthru.updateScript = gitUpdater { };
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
+ 
+   meta = with lib; {
+     homepage = "https://github.com/Admiral-Fish/PokeFinder";
+diff --git a/pkgs/tools/games/pokefinder/set-desktop-file-name.patch b/pkgs/tools/games/pokefinder/set-desktop-file-name.patch
+new file mode 100644
+index 000000000000..e22046f6fd0a
+--- /dev/null
++++ b/pkgs/tools/games/pokefinder/set-desktop-file-name.patch
+@@ -0,0 +1,12 @@
++diff --git a/Source/main.cpp b/Source/main.cpp
++index 3e58a381..2e7e4a86 100644
++--- a/Source/main.cpp
+++++ b/Source/main.cpp
++@@ -69,6 +69,7 @@ int main(int argc, char *argv[])
++ {
++     QApplication a(argc, argv);
++     a.setApplicationName("PokeFinder");
+++    a.setDesktopFileName("pokefinder");
++     a.setOrganizationName("PokeFinder Team");
++ 
++     Q_INIT_RESOURCE(resources);
