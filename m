@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] netbird-ui: 0.21.7 -> 0.21.8
-Date: Mon, 10 Jul 2023 19:04:05 +0000
-Message-ID: <242691.patch.f2e6950387b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] nixos/nix-daemon: fix grammatical mistake in description
+Date: Mon, 10 Jul 2023 19:04:06 +0000
+Message-ID: <242691.patch.f44ead2c15e6@nixpkgs.nixlore.dev>
 In-Reply-To: <242691@nixpkgs.nixlore.dev>
 References: <242691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/f2e6950387b0b98cdba03883a150e7390de00fdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/f44ead2c15e6a8e64e8f3d06d15c7fc3b59456ed
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e7dee7b60808fbe265b1e7c5eb0e704c96b9dd35)
+(cherry picked from commit a8999715994568adbbb2a54c823db7aadfbfd10d)
 ---
- pkgs/tools/networking/netbird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/nix-daemon.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 1b370521eb7a..2ca9261f1f25 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,13 +30,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.21.7";
-+  version = "0.21.8";
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 3bc1db429f7e..fa1e26fb1a77 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -649,7 +649,7 @@ in
+           to view the current value. By default it is empty.
  
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-y/1RWywWgDpklG6I58J//6IngdEgAQtsGEAS1z2X/M4=";
-+    sha256 = "sha256-BSLstxiiFUJZLIVqHsAFv20GdXJaq2OucG40+lu5LYU=";
-   };
- 
-   vendorHash = "sha256-R5LhqW6uh7R8/vr60Sy0kVpAaTL3rwh5c4Ix08Rx6Zk=";
+           Nix configurations defined under {option}`nix.*` will be translated and applied to this
+-          option. In addition, configuration specified in {option}`nix.extraOptions` which will be appended
++          option. In addition, configuration specified in {option}`nix.extraOptions` will be appended
+           verbatim to the resulting config file.
+         '';
+       };
