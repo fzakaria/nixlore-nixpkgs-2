@@ -1,27 +1,27 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Sun, 09 Jul 2023 23:25:53 +0000
-Message-ID: <224881.rc1257566458@nixpkgs.nixlore.dev>
-In-Reply-To: <224881.rc1257499452@nixpkgs.nixlore.dev>
-References: <224881@nixpkgs.nixlore.dev> <224881.rc1257499452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] altgraph: init at 0.17.3
+Date: Mon, 10 Jul 2023 08:37:08 +0000
+Message-ID: <224856.rc1257914091@nixpkgs.nixlore.dev>
+In-Reply-To: <224856.rc1160144248@nixpkgs.nixlore.dev>
+References: <224856@nixpkgs.nixlore.dev> <224856.rc1160144248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881#discussion_r1257566458
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224856#discussion_r1257914091
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pihole/default.nix b/pkgs/tools/networking/pihole/default.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/development/python-modules/altgraph/default.nix b/pkgs/development/python-modules/altgraph/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +      substituteInPlace $scriptsDir/advanced/Scripts/gravity.sh \
-> +        --replace 'PIHOLE_COMMAND="/usr/local/bin/''\${basename}"' PIHOLE_COMMAND=$out/bin/pihole
-> +
-> +      wrapProgram $out/bin/pihole \
-> +        --prefix PATH : ${lib.makeBinPath inputs}
-> +
-> +      wrapProgram $scriptsDir/advanced/Scripts/gravity.sh \
-> +        --prefix PATH : ${lib.makeBinPath inputs}
+> +    description = "A fork of graphlib: a graph (network) package for constructing graphs";
+> +    longDescription = ''
+> +      altgraph is a fork of graphlib: a graph (network) package for constructing graphs,
+> +      BFS and DFS traversals, topological sort, shortest paths, etc. with graphviz output.
+> +      altgraph includes some additional usage of Python 2.6+ features and enhancements related to modulegraph and macholib.
+> +    '';
+> +    homepage = "https://altgraph.readthedocs.io/";
+> +    downloadPage = "https://pypi.org/project/altgraph/";
 
-Didn't know it existed, I'll take a look
+I thinks it's fine this way.
