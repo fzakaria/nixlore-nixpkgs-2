@@ -1,15 +1,18 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "LiamKearn" <LiamKearn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqbit: 2.1.5 -> 2.2.0
-Date: Mon, 10 Jul 2023 12:52:45 +0000
-Message-ID: <242639.c1628898619@nixpkgs.nixlore.dev>
-In-Reply-To: <242639@nixpkgs.nixlore.dev>
-References: <242639@nixpkgs.nixlore.dev>
+Subject: system76-firmware doesn't detect systemd's autofs EFI mount
+Date: Mon, 10 Jul 2023 12:57:00 +0000
+Message-ID: <242642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242639#issuecomment-1628898619
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242642
+X-GitHub-Login: LiamKearn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like there is a mistagging in the upstream, and 2.2.0 used for the release tag is newer.
+In 23.05 There is version 1.0.50 of system76-firmware which doesn't detect the automatically setup bootloader as described here: https://github.com/pop-os/system76-firmware/pull/85.
+
+I can't workout how to patch this myself yet.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242642
