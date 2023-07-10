@@ -1,40 +1,31 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Jetbrains: replace jbr (instead of just removing)
-Date: Mon, 10 Jul 2023 22:32:50 +0000
-Message-ID: <242724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jetbrains.clion: remove redundant wrapper
+Date: Mon, 10 Jul 2023 22:32:51 +0000
+Message-ID: <242724.patch.dd4054b93dd7@nixpkgs.nixlore.dev>
+In-Reply-To: <242724@nixpkgs.nixlore.dev>
+References: <242724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242724/commits/dd4054b93dd7653483e3f446ef1269bfe96b643a
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When using the IDE as a remote backend using gateway, it expects the jbr directory to contain the jdk
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242724
-base-commit: 1bea85f8859839cd6ea279b136651639d42dc13e
+ pkgs/applications/editors/jetbrains/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index cb356d67d15f..b78da5da3f1d 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -77,8 +77,6 @@ let
+             --replace-needed libcrypto.so.10 libcrypto.so
+ 
+           autoPatchelf $PWD/bin
+-          wrapProgram $out/bin/clion \
+-            --set CL_JDK "${jdk}"
+         )
+       '';
+     });
