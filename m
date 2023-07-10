@@ -1,60 +1,42 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seafile-{shared/client}: 9.0.2 -> 9.0.3
-Date: Mon, 10 Jul 2023 06:44:59 +0000
-Message-ID: <242601.patch.49148a3f7feb@nixpkgs.nixlore.dev>
-In-Reply-To: <242601@nixpkgs.nixlore.dev>
-References: <242601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ugrep: 3.12.1 -> 3.12.2
+Date: Mon, 10 Jul 2023 06:47:52 +0000
+Message-ID: <242602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242601/commits/49148a3f7feb418da2b1288530441a5998f6eb61
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242602
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/applications/networking/seafile-client/default.nix | 4 ++--
- pkgs/misc/seafile-shared/default.nix                    | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+- Use rec-less, overlay-style overridable recursive attributes (courtesy: NixOS#119942)
 
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index faa6304c38a8..3b0c494bb6f3 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "seafile-client";
--  version = "9.0.2";
-+  version = "9.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile-client";
-     rev = "v${version}";
--    sha256 = "sha256-6AsvqlXDmTr3yBvYlV/0qjH+KnZ03S5TU7yzGt0MqiI=";
-+    sha256 = "sha256-zoo34mhNZTEwxjSy8XgmZfEjkujmWj34OtDJQSCb/zk=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
-index a5bb8835008e..dfbe3998c919 100644
---- a/pkgs/misc/seafile-shared/default.nix
-+++ b/pkgs/misc/seafile-shared/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "seafile-shared";
--  version = "9.0.2";
-+  version = "9.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile";
-     rev = "v${version}";
--    sha256 = "sha256-aJJVrKulZVa1LNOUBIwuPrWqlsjz7kyP/LXWwxO8++A=";
-+    sha256 = "sha256-g8MQFhDBBUuEDGsJ14rHGsaGEznOtCMVOv+5kljXByY=";
-   };
- 
-   nativeBuildInputs = [
+###### Description of changes
+
+https://github.com/Genivia/ugrep/releases/tag/v3.12.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242602
+base-commit: b2beb5cc272cc398c60612c758eaa3f8552b82ef
