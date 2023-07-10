@@ -1,15 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "DekoDX" <DekoDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fluidsynth: CMake config broken
-Date: Mon, 10 Jul 2023 11:41:41 +0000
-Message-ID: <242623.c1628795858@nixpkgs.nixlore.dev>
-In-Reply-To: <242623@nixpkgs.nixlore.dev>
-References: <242623@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_obs-studio_29.0.2_=E2=86=92_29.1?=
+Date: Mon, 10 Jul 2023 11:44:53 +0000
+Message-ID: <242636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242623#issuecomment-1628795858
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242636
+X-GitHub-Login: DekoDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's revert it for now as https://github.com/NixOS/nixpkgs/pull/242635 and check the details meanwhile.
+- Package name: obs-studio
+- Latest released version: 29.1
+- Current version on the unstable channel: 29.0.2
+- Current version on the stable/release channel: 29.0.2
+- [*] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@jb55 
+@MP2E 
+@miangraham 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242636
