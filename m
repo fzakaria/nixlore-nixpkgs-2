@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vital: init at 1.5.5
-Date: Mon, 10 Jul 2023 10:38:12 +0000
-Message-ID: <242616.rc1258058284@nixpkgs.nixlore.dev>
-In-Reply-To: <242616.rc1258025780@nixpkgs.nixlore.dev>
-References: <242616@nixpkgs.nixlore.dev> <242616.rc1258025780@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 10:40:55 +0000
+Message-ID: <242616.c1628688295@nixpkgs.nixlore.dev>
+In-Reply-To: <242616@nixpkgs.nixlore.dev>
+References: <242616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242616#discussion_r1258058284
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242616#issuecomment-1628688295
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vital/default.nix b/pkgs/applications/audio/vital/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +
-> +  passthru.updateScript = ./updater.sh;
-> +
-> +  meta = with lib; {
-> +    description = "Spectral warping wavetable synth.";
-> +    homepage = "https://vital.audio/";
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +    license = licenses.unfree;
+Please squash all your commits into one.
 
-We can inform others that the source code may be available if necessary.
+Thanks for fixing everything so promptly!
