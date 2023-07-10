@@ -1,62 +1,31 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] groff: 1.22.4 -> 1.23.0
-Date: Mon, 10 Jul 2023 21:55:52 +0000
-Message-ID: <241870.c1629784635@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 22:01:24 +0000
+Message-ID: <241870.c1629790580@nixpkgs.nixlore.dev>
 In-Reply-To: <241870@nixpkgs.nixlore.dev>
 References: <241870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241870#issuecomment-1629784635
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241870#issuecomment-1629790580
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @reckenrode can you share more details on the failure on x86_64 and aarch64 linux or is it exactly the `cannot break line` error as reported by [trofi earlier](https://github.com/NixOS/nixpkgs/pull/241870#issuecomment-1627633412)?
+Thanks for the helpful comment and question, @toonn, much appreciated! It made me rethink about my idea. To answer your questions:
 
-It’s the same error.
-```
-==========================================
-   man-db 2.11.2: man/it/test-suite.log
-==========================================
+> Would it have to change configureFlags?
 
-# TOTAL: 9
-# PASS:  8
-# SKIP:  0
-# XFAIL: 0
-# FAIL:  1
-# XPASS: 0
-# ERROR: 0
+There might be other ways, but it's the "easiest" I've found so far.
 
-.. contents:: :depth: 2
+> Won't that cause a rebuild of groff and therefore almost anything with man pages?
 
-FAIL: man1/manpath.1
-====================
+I'm afraid yes, so that approach is very likely highly undesirable.
 
-man -E UTF-8 -l ./man1/manpath.1 produced error output:
-troff:<standard input>:125: warning [p 2, 0.3i]: cannot break line
-troff:<standard input>:125: warning [p 2, 0.5i]: cannot break line
-troff:<standard input>:125: warning [p 2, 0.7i]: cannot break line
-troff:<standard input>:125: warning [p 2, 0.8i]: cannot break line
-troff:<standard input>:125: warning [p 2, 1.0i]: cannot break line
-troff:<standard input>:125: warning [p 2, 1.2i]: cannot break line
-troff:<standard input>:125: warning [p 2, 1.3i]: cannot break line
-troff:<standard input>:125: warning [p 2, 1.5i]: cannot break line
-troff:<standard input>:125: warning [p 2, 1.7i]: cannot break line
-FAIL man1/manpath.1 (exit status: 1)
+> It seems like groff should be respecting locale settings.
 
-============================================================================
-Testsuite summary for man-db 2.11.2
-============================================================================
-# TOTAL: 9
-# PASS:  8
-# SKIP:  0
-# XFAIL: 0
-# FAIL:  1
-# XPASS: 0
-# ERROR: 0
-============================================================================
-See man/it/test-suite.log
-Please report to cjwatson@debian.org
-============================================================================
-```
+There is a whole [email thread over on the groff mailing list](https://lists.gnu.org/archive/html/groff/2023-07/msg00069.html) that does into the detail about selecting the papersize (on the fly), which helped me understand a bit of the history of why things are the way they are.
+
+I'm uncertain whether the locale is a good reference to derive the preferred papersize from. Linux systems seem to offer `/etc/papersize` (and groff does query it in its configure script), yet Darwin and OpenBSD (my two main systems) do not have it. Le sigh.
+
+I'll keep digging for another way to customize the groff default paper format from within the nixpkgs package.
