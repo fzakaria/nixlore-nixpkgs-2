@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] hwloc: 2.9.1 -> 2.9.2
-Date: Mon, 10 Jul 2023 14:58:49 +0000
-Message-ID: <242618.merged.1689001129@nixpkgs.nixlore.dev>
-In-Reply-To: <242618@nixpkgs.nixlore.dev>
-References: <242618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-mysql: 4.10.0 -> 4.11.0
+Date: Mon, 10 Jul 2023 15:00:03 +0000
+Message-ID: <242649.merged.1689001203@nixpkgs.nixlore.dev>
+In-Reply-To: <242649@nixpkgs.nixlore.dev>
+References: <242649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242618
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242649
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as f52b81a0a3be8398047a7bf95f616d59964bf167.
+Merged into master as 875d1541af0e58df36c2c7331633625b6694437e.
