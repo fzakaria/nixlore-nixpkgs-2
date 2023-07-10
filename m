@@ -1,41 +1,44 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocsinventory-agent: init at 2.10.0
-Date: Mon, 10 Jul 2023 15:04:58 +0000
-Message-ID: <242659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perlPackages.ProcDaemon: init at 0.23
+Date: Mon, 10 Jul 2023 15:04:59 +0000
+Message-ID: <242659.patch.3eb1a2891dfa@nixpkgs.nixlore.dev>
+In-Reply-To: <242659@nixpkgs.nixlore.dev>
+References: <242659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242659/commits/3eb1a2891dfa66430756c114a321a1b0fff237d4
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds the OCSInventory Agent (`ocsinventory-agent`), as well as two Perl packages as dependencies:
-- Proc::PID::File (`perlPackages.ProcPIDFile`)
-- Proc::Daemon (`perlPackages.ProcDaemon`)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242659
-base-commit: 875d1541af0e58df36c2c7331633625b6694437e
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 3311de6b9de9..6df1a35d451c 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -20199,6 +20199,21 @@ with self; {
+     };
+   };
+ 
++  ProcDaemon = buildPerlPackage {
++    pname = "Proc-Daemon";
++    version = "0.23";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/A/AK/AKREAL/Proc-Daemon-0.23.tar.gz";
++      hash = "sha256-NMC4W3lItDHLq8l87lgINeUVzPQ7rb2DOesQlHQIm2k=";
++    };
++    propagatedBuildInputs = [ ProcProcessTable ];
++    meta = {
++      description = "Run Perl program(s) as a daemon process";
++      homepage = "https://github.com/akreal/Proc-Daemon";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   ProcFind = buildPerlPackage {
+     pname = "Proc-Find";
+     version = "0.051";
