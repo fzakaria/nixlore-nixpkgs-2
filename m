@@ -1,117 +1,80 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pgmpy: init at 0.1.23
-Date: Mon, 10 Jul 2023 14:39:32 +0000
-Message-ID: <242653.patch.8b5cda888857@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.flyingsquid: init at 0.0.0a0
+Date: Mon, 10 Jul 2023 14:39:33 +0000
+Message-ID: <242653.patch.73a727488226@nixpkgs.nixlore.dev>
 In-Reply-To: <242653@nixpkgs.nixlore.dev>
 References: <242653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242653/commits/8b5cda8888575e4e69f920e68305ed0af15a86ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242653/commits/73a727488226c51c43851ef8dd0f9db390ff11ec
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pgmpy/default.nix          | 78 +++++++++++++++++++
+ .../python-modules/flyingsquid/default.nix    | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/python-modules/pgmpy/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flyingsquid/default.nix
 
-diff --git a/pkgs/development/python-modules/pgmpy/default.nix b/pkgs/development/python-modules/pgmpy/default.nix
+diff --git a/pkgs/development/python-modules/flyingsquid/default.nix b/pkgs/development/python-modules/flyingsquid/default.nix
 new file mode 100644
-index 000000000000..6fef789e9b40
+index 000000000000..dcaf664e4acf
 --- /dev/null
-+++ b/pkgs/development/python-modules/pgmpy/default.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/development/python-modules/flyingsquid/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
-+# build inputs
-+, networkx
-+, numpy
-+, scipy
-+, scikit-learn
-+, pandas
-+, pyparsing
++, pgmpy
 +, torch
-+, statsmodels
-+, tqdm
-+, joblib
-+, opt-einsum
-+# check inputs
-+, pytestCheckHook
-+, pytest-cov
-+, coverage
-+, mock
-+, black
 +}:
 +let
-+  pname = "pgmpy";
-+  version = "0.1.23";
-+  # optional-dependencies = {
-+  #   all = [ daft ];
-+  # };
++  pname = "flyingsquid";
++  version = "0.0.0a0";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "pgmpy";
++    owner = "HazyResearch";
 +    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-4NY37Awhu2mnfZQ/biN1wa9rkGHhTxfZm0+V7D83NR0=";
++    rev = "28a713a9ac501b7597c2489468ae189943d00685";
++    hash = "sha256-DPHTSxDD4EW3nrNk2fk0pKJI/8+pQ7Awywd8nxhBruo=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    networkx
-+    numpy
-+    scipy
-+    scikit-learn
-+    pandas
-+    pyparsing
++    pgmpy
 +    torch
-+    statsmodels
-+    tqdm
-+    joblib
-+    opt-einsum
 +  ];
 +
-+  disabledTests = [
-+    "test_to_daft" # requires optional dependency daft
-+  ];
++  pythonImportsCheck = [ "flyingsquid" ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    # xdoctest
-+    pytest-cov
-+    coverage
-+    mock
-+    black
-+  ];
++  # no tests
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Python Library for learning (Structure and Parameter), inference (Probabilistic and Causal), and simulations in Bayesian Networks";
-+    homepage = "https://github.com/pgmpy/pgmpy";
-+    changelog = "https://github.com/pgmpy/pgmpy/releases/tag/v${version}";
-+    license = licenses.mit;
++    description = "More interactive weak supervision with FlyingSquid";
++    homepage = "https://github.com/HazyResearch/flyingsquid";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ happysalada ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5840c7d3bbef..6ae8fe980f20 100644
+index 6ae8fe980f20..20cdbdeda2b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7726,6 +7726,8 @@ self: super: with self; {
+@@ -3852,6 +3852,8 @@ self: super: with self; {
  
-   pencompy = callPackage ../development/python-modules/pencompy { };
+   flux-led = callPackage ../development/python-modules/flux-led { };
  
-+  pgmpy = callPackage ../development/python-modules/pgmpy { };
++  flyingsquid = callPackage ../development/python-modules/flyingsquid { };
 +
-   phonopy = callPackage ../development/python-modules/phonopy { };
+   flynt = callPackage ../development/python-modules/flynt { };
  
-   pixcat = callPackage ../development/python-modules/pixcat { };
+   fn = callPackage ../development/python-modules/fn { };
