@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] rivercarro: use zigHook
-Date: Mon, 10 Jul 2023 02:16:02 +0000
-Message-ID: <242565.patch.3b02e8b41da4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] waylock: use zigHook
+Date: Mon, 10 Jul 2023 02:16:03 +0000
+Message-ID: <242565.patch.f2d5d8e7becd@nixpkgs.nixlore.dev>
 In-Reply-To: <242565@nixpkgs.nixlore.dev>
 References: <242565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/3b02e8b41da437167df9bc3f8c809df277dd1b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/f2d5d8e7becd8a1fccc39180193b94231b829cb6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,48 +20,59 @@ NixOS#119942);
 - Remove nested with (according to
 https://nix.dev/recipes/best-practices#with-scopes)
 ---
- pkgs/applications/misc/rivercarro/default.nix | 42 +++++++++----------
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 23 insertions(+), 23 deletions(-)
+ pkgs/applications/misc/waylock/default.nix | 46 ++++++++++------------
+ pkgs/top-level/all-packages.nix            |  4 +-
+ 2 files changed, 24 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/applications/misc/rivercarro/default.nix b/pkgs/applications/misc/rivercarro/default.nix
-index 0074a923f417..ff53ba1a769f 100644
---- a/pkgs/applications/misc/rivercarro/default.nix
-+++ b/pkgs/applications/misc/rivercarro/default.nix
-@@ -1,49 +1,47 @@
+diff --git a/pkgs/applications/misc/waylock/default.nix b/pkgs/applications/misc/waylock/default.nix
+index 499f1b44db4f..cfd4afee67b3 100644
+--- a/pkgs/applications/misc/waylock/default.nix
++++ b/pkgs/applications/misc/waylock/default.nix
+@@ -1,27 +1,33 @@
  { lib
  , stdenv
- , fetchFromSourcehut
+ , fetchFromGitHub
 -, zig
-+, pkg-config
- , river
- , wayland
--, pkg-config
+-, wayland
++, libxkbcommon
++, pam
+ , pkg-config
+ , scdoc
++, wayland
+ , wayland-protocols
+-, libxkbcommon
+-, pam
 +, zigHook
  }:
- 
 -stdenv.mkDerivation rec {
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "rivercarro";
-   version = "0.1.4";
+   pname = "waylock";
+   version = "0.6.2";
  
-   src = fetchFromSourcehut {
-     owner = "~novakane";
+   src = fetchFromGitHub {
+     owner = "ifreund";
 -    repo = pname;
-+    repo = "rivercarro";
+-    rev = "v${version}";
+-    hash = "sha256-jl4jSDWvJB6OfBbVXfVQ7gv/aDkN6bBy+/yK+AQDQL0=";
++    repo = "waylock";
 +    rev = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    rev = "v${version}";
--    sha256 = "sha256-eATbbwIt5ytEVLPodyq9vFF9Rs5S1xShpvNYQnfwdV4=";
-+    hash = "sha256-eATbbwIt5ytEVLPodyq9vFF9Rs5S1xShpvNYQnfwdV4=";
++    hash = "sha256-jl4jSDWvJB6OfBbVXfVQ7gv/aDkN6bBy+/yK+AQDQL0=";
    };
  
-   nativeBuildInputs = [
-     pkg-config
-     river
-     wayland
--    zig
+-  nativeBuildInputs = [ zig wayland scdoc pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    scdoc
++    wayland
 +    zigHook
++  ];
+ 
+   buildInputs = [
+     wayland-protocols
+@@ -29,23 +35,13 @@ stdenv.mkDerivation rec {
+     pam
    ];
  
 -  dontConfigure = true;
@@ -72,44 +83,36 @@ index 0074a923f417..ff53ba1a769f 100644
 -
 -  installPhase = ''
 -    runHook preInstall
--    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
+-    zig build -Drelease-safe -Dman-pages -Dcpu=baseline --prefix $out install
 -    runHook postInstall
 -  '';
--
-   meta = with lib; {
-     homepage = "https://git.sr.ht/~novakane/rivercarro";
-     description = "A layout generator for river Wayland compositor, fork of rivertile";
-+    longDescription = ''
-+      A slightly modified version of rivertile layout generator for river.
-+
-+      Compared to rivertile, rivercarro adds:
-+      - Monocle layout, views will takes all the usable area on the screen.
-+      - Gaps instead of padding around views or layout area.
-+      - Modify gaps size at runtime.
-+      - Smart gaps, if there is only one view, gaps will be disable.
-+      - Limit the width of the usable area of the screen.
-+    '';
-+    changelog = "https://git.sr.ht/~novakane/rivercarro/refs/v${finalAttrs.version}";
-     license = licenses.gpl3Plus;
++  zigBuildFlags = [ "-Dman-pages" ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/ifreund/waylock";
+     description = "A small screenlocker for Wayland compositors";
+-    license = licenses.isc;
 -    platforms = platforms.linux;
-     maintainers = with maintainers; [ kraem ];
-+    inherit (zigHook.meta) platforms;
+-    maintainers = with maintainers; [ jordanisaacs ];
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ jordanisaacs ];
++    platforms = lib.platforms.linux;
    };
 -}
--
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca800b22176d..b402858c68fc 100644
+index b402858c68fc..a93df44fcf97 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6112,7 +6112,9 @@ with pkgs;
-   river = callPackage ../applications/window-managers/river { };
+@@ -32330,7 +32330,9 @@ with pkgs;
+   waycorner = callPackage ../applications/misc/waycorner { };
  
-   rivercarro = callPackage ../applications/misc/rivercarro {
--    zig = buildPackages.zig_0_9;
+   waylock = callPackage ../applications/misc/waylock {
+-    zig = buildPackages.zig_0_10;
 +    zigHook = zigHook.override {
-+      zig = buildPackages.zig_0_9;
++      zig = buildPackages.zig_0_10;
 +    };
    };
  
-   river-luatile = callPackage ../applications/misc/river-luatile{ };
+   wayshot = callPackage ../tools/misc/wayshot { };
