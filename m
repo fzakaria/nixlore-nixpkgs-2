@@ -1,13 +1,13 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zsh-fzf-history-search: init at unstable-23-03-08
-Date: Mon, 10 Jul 2023 09:23:28 +0000
-Message-ID: <242122.rc1257973439@nixpkgs.nixlore.dev>
-In-Reply-To: <242122.rc1257962262@nixpkgs.nixlore.dev>
-References: <242122@nixpkgs.nixlore.dev> <242122.rc1257962262@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 09:30:56 +0000
+Message-ID: <242122.rc1257981841@nixpkgs.nixlore.dev>
+In-Reply-To: <242122.rc1257959012@nixpkgs.nixlore.dev>
+References: <242122@nixpkgs.nixlore.dev> <242122.rc1257959012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242122#discussion_r1257973439
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242122#discussion_r1257981841
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/shells/zsh/zsh-fzf-history-search/default.nix b/pkgs/shells/zsh/zsh-fzf-history-search/default.nix
 > @@ -0,0 +1,36 @@
 > [...]
+> +    owner = "joshskidmore";
+> +    repo = "zsh-fzf-history-search";
+> +    rev = "d1aae98ccd6ce153c97a5401d79fd36418cd2958";
+> +    hash = "sha256-4Dp2ehZLO83NhdBOKV0BhYFIvieaZPqiZZZtxsXWRaQ=";
+> +  };
 > +
 > +  strictDeps = true;
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -D zsh-fzf-history-search.zsh  --target-directory=$out/share/zsh-fzf-history-search
-> +    install -D zsh-fzf-history-search.plugin.zsh  --target-directory=$out/share/zsh-fzf-history-search
 
-To be honest I find that not too `{,.plugin}` readable, but I replaced it with a wildcard which works just fine.
+Thanks for adding this, but `dontBuild` is missing.
