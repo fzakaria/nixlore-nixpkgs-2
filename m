@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] blackshades: use zigHook
-Date: Mon, 10 Jul 2023 02:15:56 +0000
-Message-ID: <242565.patch.041980959408@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] clipbuzz: use zigHook
+Date: Mon, 10 Jul 2023 02:15:57 +0000
+Message-ID: <242565.patch.ec4fbc268ed3@nixpkgs.nixlore.dev>
 In-Reply-To: <242565@nixpkgs.nixlore.dev>
 References: <242565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/041980959408fc76f398d618d0d097366ceab6ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/ec4fbc268ed3cea31d3f36784694b5e162399f64
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,85 +20,62 @@ NixOS#119942);
 - Remove nested with (according to
 https://nix.dev/recipes/best-practices#with-scopes)
 ---
- pkgs/games/blackshades/default.nix | 41 +++++++++++++++++-------------
- pkgs/top-level/all-packages.nix    |  4 ++-
- 2 files changed, 27 insertions(+), 18 deletions(-)
+ pkgs/tools/misc/clipbuzz/default.nix | 38 +++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/games/blackshades/default.nix b/pkgs/games/blackshades/default.nix
-index bd21fc080703..c107b068816c 100644
---- a/pkgs/games/blackshades/default.nix
-+++ b/pkgs/games/blackshades/default.nix
-@@ -1,34 +1,41 @@
--{ lib, stdenv, fetchFromSourcehut
--, zig, glfw, libGLU, libGL, openal, libsndfile }:
+diff --git a/pkgs/tools/misc/clipbuzz/default.nix b/pkgs/tools/misc/clipbuzz/default.nix
+index aaa37ad7c18f..9d901f90a205 100644
+--- a/pkgs/tools/misc/clipbuzz/default.nix
++++ b/pkgs/tools/misc/clipbuzz/default.nix
+@@ -1,31 +1,33 @@
+-{ stdenv, lib, fetchFromSourcehut, zig, libX11, libXfixes }:
 +{ lib
 +, stdenv
 +, fetchFromSourcehut
-+, glfw
-+, libGL
-+, libGLU
-+, libsndfile
-+, openal
++, libX11
++, libXfixes
 +, zigHook
 +}:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "blackshades";
-   version = "2.4.9";
+   pname = "clipbuzz";
+   version = "2.0.0";
  
    src = fetchFromSourcehut {
      owner = "~cnx";
 -    repo = pname;
 -    rev = version;
-+    repo = "blackshades";
+-    sha256 = "1qn98bwp7v7blw4v0g4pckgxrky5ggvq9m0kck2kqw8jg9jc15jp";
++    repo = "clipbuzz";
 +    rev = finalAttrs.version;
-     fetchSubmodules = true;
--    sha256 = "sha256-Hg+VcWI28GzY/CPm1lUftP0RGztOnzizrKJQVTmeJ9I=";
-+    hash = "sha256-Hg+VcWI28GzY/CPm1lUftP0RGztOnzizrKJQVTmeJ9I=";
++    hash = "sha256-V5bAZHoScTzFZBPUhPd7xc/c32SXPLAJp+vsc/lCyeI=";
    };
  
 -  nativeBuildInputs = [ zig ];
--  buildInputs = [ glfw libGLU libGL openal libsndfile ];
+-  buildInputs = [ libX11 libXfixes ];
 +  nativeBuildInputs = [ zigHook ];
  
 -  preBuild = ''
 -    export HOME=$TMPDIR
 -  '';
--
--  installPhase = ''
--    zig build -Drelease-fast -Dcpu=baseline --prefix $out install
--  '';
 +  buildInputs = [
-+    glfw
-+    libGLU
-+    libGL
-+    libsndfile
-+    openal
++    libX11
++    libXfixes
 +  ];
  
-   meta = {
-     homepage = "https://sr.ht/~cnx/blackshades";
-     description = "A psychic bodyguard FPS";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ McSinyx viric ];
--    platforms = with lib.platforms; linux;
-+    platforms = lib.platforms.linux;
+-  installPhase = ''
+-    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
+-  '';
+-
+-  meta = with lib; {
++  meta =  {
+     description = "Buzz on new X11 clipboard events";
+     homepage = "https://git.sr.ht/~cnx/clipbuzz";
+-    license = licenses.unlicense;
+-    maintainers = [ maintainers.McSinyx ];
++    license = lib.licenses.unlicense;
++    maintainers = [ lib.maintainers.McSinyx ];
    };
 -}
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20da3dd8e4bd..431787443b8b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37132,7 +37132,9 @@ with pkgs;
-   };
- 
-   blackshades = callPackage ../games/blackshades {
--    zig = buildPackages.zig_0_9;
-+    zigHook = zigHook.override {
-+      zig = buildPackages.zig_0_9;
-+    };
-   };
- 
-   blobby = callPackage ../games/blobby { };
