@@ -1,39 +1,51 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] linux/hardened/patches/6.3: init at 6.3.1-hardened1
-Date: Mon, 10 Jul 2023 19:03:14 +0000
-Message-ID: <242691.patch.384061cd1e8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] linux_5_15: apply patch to fix amdgpu
+Date: Mon, 10 Jul 2023 19:03:15 +0000
+Message-ID: <242691.patch.bbce10106f1b@nixpkgs.nixlore.dev>
 In-Reply-To: <242691@nixpkgs.nixlore.dev>
 References: <242691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/384061cd1e8d453386e3ad3939880d1e34c3f066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/bbce10106f1be853b59bb7dcd017468de8c74e6b
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 325188d713c6a45049e472a9f860ce76f6878358)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Closes #240017
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 81623497aaa1..cc093f220046 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -58,5 +58,15 @@
-         },
-         "sha256": "1b16pk0b45k1q53nzbwv6wh0aqn160b1kip8scywf3axpi1q2dmy",
-         "version": "6.1.35"
-+    },
-+    "6.3": {
-+        "patch": {
-+            "extra": "-hardened1",
-+            "name": "linux-hardened-6.3.1-hardened1.patch",
-+            "sha256": "0wlp6azlkj9xbkwxyari28ixini0jvw2dl653i7ns4l27p0gmayx",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.3.1-hardened1/linux-hardened-6.3.1-hardened1.patch"
-+        },
-+        "sha256": "0aizkgwdmdjrgab67yjfaqcmvfh7wb3b3mdq9qfxpq6mlys0yqkq",
-+        "version": "6.3.1"
-     }
+(cherry picked from commit f193e0b8207e36fb3c6cc647fd441c11c6d22b98)
+---
+ pkgs/os-specific/linux/kernel/patches.nix | 8 ++++++++
+ pkgs/top-level/linux-kernels.nix          | 1 +
+ 2 files changed, 9 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 972235c7f852..2b46be2199a8 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -66,4 +66,12 @@
+       hash = "sha256-DYPWgraXPNeFkjtuDYkFXHnCJ4yDewrukM2CCAqC2BE=";
+     };
+   };
++
++  fix-amdgpu-5_15 = {
++    name = "fix-amdgpu-crash";
++    patch = fetchpatch {
++      url = "https://lore.kernel.org/stable/20230628111636.23300-1-mario.limonciello@amd.com/raw";
++      sha256 = "sha256-eAzy+bMiOJwzssOuvrMu7gmmV3PZezaDuVwwx7zNt6M=";
++    };
++  };
  }
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 217859245c81..38b2e901ed36 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -154,6 +154,7 @@ in {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
++        kernelPatches.fix-amdgpu-5_15
+       ];
+     };
+ 
