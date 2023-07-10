@@ -1,15 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Mayeu" <Mayeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_vala:_0.56.7_=E2=86=92_0.56.9?=
-Date: Mon, 10 Jul 2023 14:30:28 +0000
-Message-ID: <241298.merged.1688999428@nixpkgs.nixlore.dev>
-In-Reply-To: <241298@nixpkgs.nixlore.dev>
-References: <241298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.20.0 -> 0.21.0
+Date: Mon, 10 Jul 2023 14:57:00 +0000
+Message-ID: <241481.rc1258395982@nixpkgs.nixlore.dev>
+In-Reply-To: <241481.rc1252119981@nixpkgs.nixlore.dev>
+References: <241481@nixpkgs.nixlore.dev> <241481.rc1252119981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241298
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241481#discussion_r1258395982
+X-GitHub-Login: Mayeu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 35b538fa3d8fd620a4275f7c3e6f0b070c6a13df.
+> diff --git a/pkgs/applications/networking/kubo/default.nix b/pkgs/applications/networking/kubo/default.nix
+> @@ -2,15 +2,15 @@
+>  
+>  buildGoModule rec {
+>    pname = "kubo";
+> -  version = "0.20.0"; # When updating, also check if the repo version changed and adjust repoVersion below
+> +  version = "0.21.0"; # When updating, also check if the repo version changed and adjust repoVersion below
+>    rev = "v${version}";
+>  
+>    passthru.repoVersion = "13"; # Also update kubo-migrator when changing the repo version
+
+Thank you for the clarification :)
