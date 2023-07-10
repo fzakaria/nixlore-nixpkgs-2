@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nftables: add redirect for /etc/hosts to checkRuleset
-Date: Mon, 10 Jul 2023 13:46:00 +0000
-Message-ID: <241680.c1629003155@nixpkgs.nixlore.dev>
-In-Reply-To: <241680@nixpkgs.nixlore.dev>
-References: <241680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] vimPlugins.chadtree: add python dependencies
+Date: Mon, 10 Jul 2023 14:07:18 +0000
+Message-ID: <241834.c1629044625@nixpkgs.nixlore.dev>
+In-Reply-To: <241834@nixpkgs.nixlore.dev>
+References: <241834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241680#issuecomment-1629003155
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241834#issuecomment-1629044625
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That said, in https://github.com/NixOS/nixpkgs/pull/238846 at least /etc/services should redirect to environment.etc.services.source 
+> ofborg seems to be failing now due to what looks like outdated patches, could you take a look at that?
 
-Done. I would like to hear from one of the nftables maintainers about which approach is better, now.
+Fixed !
