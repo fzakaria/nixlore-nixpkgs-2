@@ -1,75 +1,38 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dialog: 1.3-20220728 -> 1.3-20230209
-Date: Mon, 10 Jul 2023 03:27:59 +0000
-Message-ID: <242580.patch.34ebf5da8f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <242580@nixpkgs.nixlore.dev>
-References: <242580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vnote: 3.13.0 -> 3.15.1
+Date: Mon, 10 Jul 2023 03:28:03 +0000
+Message-ID: <242581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242580/commits/34ebf5da8f0e8704ac85db102502ea7d6a77271f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242581
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dialog/default.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/dialog/default.nix b/pkgs/tools/misc/dialog/default.nix
-index 0abc2206b01c..fc494445e82f 100644
---- a/pkgs/tools/misc/dialog/default.nix
-+++ b/pkgs/tools/misc/dialog/default.nix
-@@ -3,27 +3,30 @@
- , fetchurl
- , libtool
- , ncurses
--, withLibrary ? false
--, unicodeSupport ? true
- , enableShared ? !stdenv.isDarwin
-+, unicodeSupport ? true
-+, withLibrary ? false
- }:
- 
--assert withLibrary -> libtool != null;
--assert unicodeSupport -> ncurses != null && ncurses.unicodeSupport;
-+assert unicodeSupport -> ncurses.unicodeSupport;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dialog";
--  version = "1.3-20220728";
-+  version = "1.3-20230209";
- 
-   src = fetchurl {
--    url = "ftp://ftp.invisible-island.net/dialog/dialog-${finalAttrs.version}.tgz";
--    hash = "sha256-VEGJc9VZpGGwBpX6/mjfYvK8c9UGtDaCHXfKPfRUGQs=";
-+    url = "https://invisible-island.net/archives/dialog/dialog-${finalAttrs.version}.tgz";
-+    hash = "sha256-DCYoIwUmS+IhfzNfN5j0ix3OPPEsWgdr8jHK33em1qg=";
-   };
- 
-+  nativeBuildInputs = lib.optional withLibrary libtool;
-+
-   buildInputs = [
-     ncurses
-   ];
- 
-+  strictDeps = true;
-+
-   configureFlags = [
-     "--disable-rpath-hacks"
-     "--${if withLibrary then "with" else "without"}-libtool"
-@@ -35,11 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "install${lib.optionalString withLibrary "-full"}"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://invisible-island.net/dialog/dialog.html";
-     description = "Display dialog boxes from shell";
--    license = licenses.lgpl21Plus;
--    maintainers = with maintainers; [ AndersonTorres spacefrogg ];
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = with lib.maintainers; [ AndersonTorres spacefrogg ];
-     inherit (ncurses.meta) platforms;
-   };
- })
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242581
+base-commit: 130e30de7d01ea215870c8d2f4d768444ef810d8
