@@ -1,23 +1,32 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: 5.0.4 -> 5.0.6
-Date: Mon, 10 Jul 2023 19:18:56 +0000
-Message-ID: <242629.rc1258736965@nixpkgs.nixlore.dev>
-In-Reply-To: <242629.rc1258615003@nixpkgs.nixlore.dev>
-References: <242629@nixpkgs.nixlore.dev> <242629.rc1258615003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] `lib.path.subpath.components`: init
+Date: Mon, 10 Jul 2023 19:21:03 +0000
+Message-ID: <242695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242629#discussion_r1258736965
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242695
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-> @@ -52,7 +52,7 @@ in
->  
->      src = fetchzip {
->        url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
-> -      sha256 = "sha256-2PH3Hi9x0323MjKHPybNmFddvNNlsaDb1LdiVcZTNJc=";
-> +      sha256 = "sha256-1szyjcwkhn2wbrcfhh9lh5bnfm1cavxrx6xj4q7521z3zj29a9kf";
+###### Description of changes
 
-How did this pass ofborg?
+Adds a new function:
+- `lib.path.subpath.components`: Split a subpath into its path component strings.
+  ```nix
+  subpath.components "./foo//bar/./baz/"
+  -> [ "foo" "bar" "baz" ]
+  ```
+
+Partly motivated by feedback in https://github.com/NixOS/nixpkgs/pull/238013. This is also part of the [path library effort](https://github.com/NixOS/nixpkgs/issues/210426).
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+###### Things done
+- [x] Documentation
+- [x] Tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242695
+base-commit: bd74cdfb2ee4ce159aaddcae4d11d06c89745b18
