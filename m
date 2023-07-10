@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.meshtastic: 2.1.9 -> 2.1.10
-Date: Mon, 10 Jul 2023 22:11:40 +0000
-Message-ID: <242710.merged.1689027100@nixpkgs.nixlore.dev>
-In-Reply-To: <242710@nixpkgs.nixlore.dev>
-References: <242710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymatting: init at 1.1.2
+Date: Mon, 10 Jul 2023 22:13:38 +0000
+Message-ID: <242591.c1629801725@nixpkgs.nixlore.dev>
+In-Reply-To: <242591@nixpkgs.nixlore.dev>
+References: <242591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242710
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242591#issuecomment-1629801725
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d61c981a571ac24f69110be6648b4aca21152b1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/64
