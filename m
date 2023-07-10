@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] mepo: use zigHook
-Date: Mon, 10 Jul 2023 02:15:59 +0000
-Message-ID: <242565.patch.599375194766@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] river: use zigHook
+Date: Mon, 10 Jul 2023 02:16:00 +0000
+Message-ID: <242565.patch.75fad6227901@nixpkgs.nixlore.dev>
 In-Reply-To: <242565@nixpkgs.nixlore.dev>
 References: <242565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/599375194766704563e830109b5b6fd04f51d27e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565/commits/75fad6227901f1499ce63b17a6ed0e9afe8f5b96
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,168 +19,143 @@ Also, a cosmetic refactor:
 NixOS#119942);
 - Remove nested with (according to
 https://nix.dev/recipes/best-practices#with-scopes)
+- Add `meta.longDescription`
 ---
- pkgs/applications/misc/mepo/default.nix | 94 ++++++++++++++-----------
- pkgs/top-level/all-packages.nix         |  5 +-
- 2 files changed, 57 insertions(+), 42 deletions(-)
+ .../window-managers/river/default.nix         | 95 +++++++++++--------
+ 1 file changed, 55 insertions(+), 40 deletions(-)
 
-diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
-index 5a7640c2414f..680bb54a0ee1 100644
---- a/pkgs/applications/misc/mepo/default.nix
-+++ b/pkgs/applications/misc/mepo/default.nix
-@@ -1,66 +1,60 @@
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+index 439030f34da3..4b19351692f0 100644
+--- a/pkgs/applications/window-managers/river/default.nix
++++ b/pkgs/applications/window-managers/river/default.nix
+@@ -1,75 +1,90 @@
  { lib
  , stdenv
- , fetchFromSourcehut
--, pkg-config
+ , fetchFromGitHub
 -, zig
--, makeWrapper
--, busybox
--, curl
- , SDL2
- , SDL2_gfx
- , SDL2_image
- , SDL2_ttf
-+, busybox
-+, curl
- , findutils
-+, geoclue2-with-demo-agent
-+, gpsd
- , jq
-+, makeWrapper
- , ncurses
--, gnome
--, xorg
-+, pkg-config
- , util-linux
--, gpsd
--, geoclue2-with-demo-agent
-+, xwininfo
-+, zenity
+-, wayland
++, libGL
++, libX11
++, libevdev
++, libinput
++, libxkbcommon
++, pixman
+ , pkg-config
+ , scdoc
+-, xwayland
++, udev
++, wayland
+ , wayland-protocols
+ , wlroots_0_16
+-, libxkbcommon
+-, pixman
+-, udev
+-, libevdev
+-, libinput
+-, libGL
+-, libX11
++, xwayland
 +, zigHook
+ , xwaylandSupport ? true
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "mepo";
-   version = "1.1";
+   pname = "river";
+   version = "0.2.4";
  
-   src = fetchFromSourcehut {
-     owner = "~mil";
+   src = fetchFromGitHub {
+     owner = "riverwm";
 -    repo = pname;
--    rev = version;
-+    repo = "mepo";
-+    rev = finalAttrs.version;
-     hash = "sha256-OIZ617QLjiTiDwcsn0DnRussYtjDkVyifr2mdSqA98A=";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-cIcO6owM6eYn+obYVaBOVQpnBx4++KOqQk5Hzo3GcNs=";
++    repo = "river";
++    rev = "refs/tags/v${finalAttrs.version}";
+     fetchSubmodules = true;
++    hash = "sha256-cIcO6owM6eYn+obYVaBOVQpnBx4++KOqQk5Hzo3GcNs=";
    };
  
--  nativeBuildInputs = [ pkg-config zig makeWrapper ];
+-  nativeBuildInputs = [ zig wayland xwayland scdoc pkg-config ];
 +  nativeBuildInputs = [
 +    pkg-config
++    scdoc
++    wayland
++    xwayland
 +    zigHook
-+    makeWrapper
 +  ];
  
    buildInputs = [
--    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf jq ncurses
-+    curl
-+    SDL2
-+    SDL2_gfx
-+    SDL2_image
-+    SDL2_ttf
-+    jq
-+    ncurses
-   ];
+-    wayland-protocols
+-    wlroots_0_16
++    libGL
++    libevdev
++    libinput
+     libxkbcommon
+     pixman
+     udev
+-    libevdev
+-    libinput
+-    libGL
++    wayland-protocols
++    wlroots_0_16
+   ] ++ lib.optional xwaylandSupport libX11;
+ 
+   dontConfigure = true;
  
 -  preBuild = ''
 -    export HOME=$TMPDIR
 -  '';
--
-   doCheck = true;
--  checkPhase = ''
--    runHook preCheck
--
--    zig build test
--
--    runHook postCheck
--  '';
--
++  zigBuildFlags = [
++    "-Dman-pages"
++  ]
++  ++ lib.optional xwaylandSupport "-Dxwayland";
+ 
 -  installPhase = ''
 -    runHook preInstall
- 
--    zig build -Drelease-safe=true -Dcpu=baseline --prefix $out install
+-    zig build -Drelease-safe -Dcpu=baseline ${lib.optionalString xwaylandSupport "-Dxwayland"} -Dman-pages --prefix $out install
 +  postInstall = ''
-     install -d $out/share/man/man1
-     $out/bin/mepo -docman > $out/share/man/man1/mepo.1
--
+     install contrib/river.desktop -Dt $out/share/wayland-sessions
 -    runHook postInstall
    '';
  
--  postInstall = ''
-+  postFixup = ''
-     substituteInPlace $out/bin/mepo_ui_menu_user_pin_updater.sh \
-       --replace /usr/libexec/geoclue-2.0 ${geoclue2-with-demo-agent}/libexec/geoclue-2.0
-     substituteInPlace $out/bin/mepo_ui_central_menu.sh \
-@@ -68,19 +62,37 @@ stdenv.mkDerivation rec {
-       --replace " ls " " ls -a " #circumvent wrapping for script detection
-     for program in $out/bin/* ; do
-       wrapProgram $program \
--        --suffix PATH : $out/bin:${lib.makeBinPath ([ jq ncurses curl busybox findutils util-linux gpsd gnome.zenity xorg.xwininfo ])}
-+        --suffix PATH : $out/bin:${lib.makeBinPath ([
-+          busybox
-+          curl
-+          findutils
-+          gpsd
-+          jq
-+          ncurses
-+          util-linux
-+          xwininfo
-+          zenity
-+        ])}
-     done
-   '';
+-  /* Builder patch install dir into river to get default config
+-    When installFlags is removed, river becomes half broken.
+-    See https://github.com/riverwm/river/blob/7ffa2f4b9e7abf7d152134f555373c2b63ccfc1d/river/main.zig#L56
+-  */
+-  installFlags = [ "DESTDIR=$(out)" ];
++  passthru.providedSessions = [ "river" ];
  
--  meta = with lib; {
-+  meta = {
-+    homepage = "https://mepo.milesalan.com";
-     description = "Fast, simple, and hackable OSM map viewer";
-     longDescription = ''
--      It is recommended to use the corresponding NixOS module.
-+      Mepo is a fast, simple, and hackable OSM map viewer for desktop & mobile
-+      Linux devices (like the PinePhone, Librem 5, postmarketOS devices etc.)
-+      and both environment's various user interfaces (Wayland & X
-+      inclusive). Environments supported include Phosh, Sxmo, Plasma Mobile,
-+      desktop X, and desktop Wayland. Mepo works both offline and online,
-+      features a minimalist both touch/mouse and keyboard compatible interface,
-+      and offers a UNIX-philosophy inspired underlying design, exposing a
-+      powerful command language called Mepolang capable of being scripted to
-+      provide things like custom bounding-box search scripts, bookmarks, and
-+      more.
-     '';
+-  passthru.providedSessions = ["river"];
 -
--    homepage = "https://mepo.milesalan.com";
+-  meta = with lib; {
+-    changelog = "https://github.com/ifreund/river/releases/tag/v${version}";
++  meta = {
+     homepage = "https://github.com/ifreund/river";
+     description = "A dynamic tiling wayland compositor";
 -    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ sikmir McSinyx laalsaas ];
 -    platforms = platforms.linux;
+-    maintainers = with maintainers; [ fortuneteller2k adamcstephens rodrgz ];
++    longDescription = ''
++      River is a dynamic tiling Wayland compositor with flexible runtime
++      configuration.
++
++      Its design goals are:
++      - Simple and predictable behavior, river should be easy to use and have a
++        low cognitive load.
++      - Window management based on a stack of views and tags.
++      - Dynamic layouts generated by external, user-written executables. A
++        default rivertile layout generator is provided.
++      - Scriptable configuration and control through a custom Wayland protocol
++        and separate riverctl binary implementing it.
++    '';
++    changelog = "https://github.com/ifreund/river/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ sikmir McSinyx laalsaas ];
++    maintainers = with lib.maintainers; [
++      adamcstephens
++      fortuneteller2k
++      rodrgz
++    ];
 +    platforms = lib.platforms.linux;
    };
 -}
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 431787443b8b..ca800b22176d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33302,7 +33302,10 @@ with pkgs;
-   merkaartor = libsForQt5.callPackage ../applications/misc/merkaartor { };
- 
-   mepo = callPackage ../applications/misc/mepo {
--    zig = buildPackages.zig_0_9;
-+    inherit (gnome) zenity;
-+    zigHook = zigHook.override {
-+      zig = buildPackages.zig_0_9;
-+    };
-   };
- 
-   meshcentral = callPackage ../tools/admin/meshcentral { };
