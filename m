@@ -1,27 +1,58 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypika: init at 0.48.9
-Date: Mon, 10 Jul 2023 22:00:28 +0000
-Message-ID: <242556.rc1258954698@nixpkgs.nixlore.dev>
-In-Reply-To: <242556.rc1257928853@nixpkgs.nixlore.dev>
-References: <242556@nixpkgs.nixlore.dev> <242556.rc1257928853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 15.1.3 -> 15.1.4
+Date: Mon, 10 Jul 2023 22:01:55 +0000
+Message-ID: <242711.c1629791132@nixpkgs.nixlore.dev>
+In-Reply-To: <242711@nixpkgs.nixlore.dev>
+References: <242711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242556#discussion_r1258954698
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242711#issuecomment-1629791132
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypika/default.nix b/pkgs/development/python-modules/pypika/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  nativeCheckInputs = [
-> +    parameterized
-> +    unittestCheckHook
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "PyPika is a python SQL query builder that exposes the full richness of the SQL language using a syntax that reflects the resulting query. PyPika excels at all sorts of SQL queries but is especially useful for data analysis";
+Result of `nixpkgs-review pr 242711` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Addressed in this [force push](https://github.com/NixOS/nixpkgs/compare/c0b44c5734333fcbf476e9a54470faa4f61a06a9..f2699a0ae5c757b910409141e4e282f2334be37e).
+  40 packages built:
+
+- esphome
+- esphome.dist
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python310Packages.aioesphomeapi.dist
+- python311Packages.aioesphomeapi
+- python311Packages.aioesphomeapi.dist
