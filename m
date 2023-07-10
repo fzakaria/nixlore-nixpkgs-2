@@ -1,15 +1,17 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytest-base-url: allow networking on darwin
-Date: Mon, 10 Jul 2023 02:53:52 +0000
-Message-ID: <242416.closed.1688957632@nixpkgs.nixlore.dev>
-In-Reply-To: <242416@nixpkgs.nixlore.dev>
-References: <242416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.rewrite-tbd: 20201114 -> unstable-2023-03-27
+Date: Mon, 10 Jul 2023 03:20:25 +0000
+Message-ID: <242433.r1521155650@nixpkgs.nixlore.dev>
+In-Reply-To: <242433@nixpkgs.nixlore.dev>
+References: <242433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242433#pullrequestreview-1521155650
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>
