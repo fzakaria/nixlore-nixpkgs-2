@@ -1,44 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python310Packages.django_4: 4.2.2 -> 4.2.3
-Date: Mon, 10 Jul 2023 19:04:12 +0000
-Message-ID: <242691.patch.d71d88e6b00d@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge pull request #241276 from NixOS/backport-241264-to-release-23.05
+Date: Mon, 10 Jul 2023 19:04:13 +0000
+Message-ID: <242691.patch.aed4b19d3125@nixpkgs.nixlore.dev>
 In-Reply-To: <242691@nixpkgs.nixlore.dev>
 References: <242691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/d71d88e6b00dc438551ab66ad0b81e9d49c52517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/aed4b19d312525ae7ca9bceb4e1efe3357d0e2eb
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.djangoproject.com/weblog/2023/jul/03/security-releases/
-https://docs.djangoproject.com/en/4.2/releases/4.2.3/
-
-Fixes: CVE-2023-36053
-(cherry picked from commit 3c2c41462b999c538673e3e737eb39a06581d3c7)
----
- pkgs/development/python-modules/django/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 8359785305ef..4e36523e0cbf 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -42,14 +42,14 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "4.2.2";
-+  version = "4.2.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Kmtvv/W1ndB77xC8sBm+4uqXowsqZW1RNGWWckMkut8=";
-+    hash = "sha256-RadH4cWz1t8bFBsUgeGTsDP9H9vaP/Umd9yBr9qsuu0=";
-   };
- 
-   patches = [
+[nixlore: commit aed4b19d312525ae7ca9bceb4e1efe3357d0e2eb is a merge and has no patch of its own.]
