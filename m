@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zsh-fzf-history-search: init at unstable-23-03-08
-Date: Mon, 10 Jul 2023 09:09:00 +0000
-Message-ID: <242122.rc1257957020@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 09:10:44 +0000
+Message-ID: <242122.rc1257959012@nixpkgs.nixlore.dev>
 In-Reply-To: <242122.patch.b05435b738f2@nixpkgs.nixlore.dev>
 References: <242122@nixpkgs.nixlore.dev> <242122.patch.b05435b738f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242122#discussion_r1257957020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242122#discussion_r1257959012
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/shells/zsh/zsh-fzf-history-search/default.nix b/pkgs/shells/zsh/zsh-fzf-history-search/default.nix
 > @@ -0,0 +1,36 @@
-> +{ lib
-> +, stdenvNoCC
-> +, fetchFromGitHub
-> +, substituteAll
-> +}:
+> [...]
+> +    owner = "joshskidmore";
+> +    repo = "zsh-fzf-history-search";
+> +    rev = "d1aae98ccd6ce153c97a5401d79fd36418cd2958";
+> +    hash = "sha256-4Dp2ehZLO83NhdBOKV0BhYFIvieaZPqiZZZtxsXWRaQ=";
+> +  };
 > +
-> +stdenvNoCC.mkDerivation rec {
+> +  strictDeps = true;
+> +
 
 ```suggestion
-stdenvNoCC.mkDerivation {
+  dontConfigure = true;
+  dontBuild = true;
 ```
