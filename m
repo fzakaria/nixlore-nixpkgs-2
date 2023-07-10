@@ -1,13 +1,13 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Congee" <Congee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubernetes-helmPlugins.helm-s3: 0.10.0 -> 0.14.0
-Date: Mon, 10 Jul 2023 11:47:26 +0000
-Message-ID: <239838.rc1258128480@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 14:13:01 +0000
+Message-ID: <239838.rc1258334536@nixpkgs.nixlore.dev>
 In-Reply-To: <239838.rc1254984121@nixpkgs.nixlore.dev>
 References: <239838@nixpkgs.nixlore.dev> <239838.rc1254984121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239838#discussion_r1258128480
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239838#discussion_r1258334536
+X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > +  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
 
-Here's my hackish approach...
-
-```suggestion
-  # NOTE: make test-unit, but skip awsutil, which needs internet access
-  checkPhase = ''
-    go test $(go list ./... | grep -vE '(awsutil|e2e)')
-  '';
-
-  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
-```
+thanks
