@@ -1,15 +1,16 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: volta node installed version not working
-Date: Mon, 10 Jul 2023 08:59:58 +0000
-Message-ID: <242338.c1628536638@nixpkgs.nixlore.dev>
-In-Reply-To: <242338@nixpkgs.nixlore.dev>
-References: <242338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.305.0 -> 2.306.0
+Date: Mon, 10 Jul 2023 09:00:18 +0000
+Message-ID: <242515.c1628537139@nixpkgs.nixlore.dev>
+In-Reply-To: <242515@nixpkgs.nixlore.dev>
+References: <242515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242338#issuecomment-1628536638
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242515#issuecomment-1628537139
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll take a look on my NixOS machine later. Possibly just needs that runtime dep on NixOS, I was only able to test this on my Darwin machine when I submitted it.
+Successfully created backport PR for `release-23.05`:
+- #242619
