@@ -1,68 +1,33 @@
-From: "Joscha Loos" <j.loos@posteo.net>
+From: "jooooscha" <57965027+jooooscha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] nixos/gollum: <add option for user and group options>
-Date: Mon, 10 Jul 2023 19:03:19 +0000
-Message-ID: <242691.patch.4dc7a7137bef@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] Update nixos/modules/services/misc/gollum.nix
+Date: Mon, 10 Jul 2023 19:03:20 +0000
+Message-ID: <242691.patch.bfa2098f677b@nixpkgs.nixlore.dev>
 In-Reply-To: <242691@nixpkgs.nixlore.dev>
 References: <242691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/4dc7a7137bef9a4a5b79bb0df8ea3ce3cd10a870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/bfa2098f677bb8234a955b5c3c9e62a8b2bd4aa2
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52e9ddd3457998c0dd6d7c694d303adb0a4f6cad)
+Co-authored-by: Kerstin <kerstin@erictapen.name>
+(cherry picked from commit 05885a166b4ee787693d28ce1b7f7c8ccdd79e71)
 ---
- nixos/modules/services/misc/gollum.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ nixos/modules/services/misc/gollum.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
-index 4eec9610b5e9..d0c0621fba2c 100644
+index d0c0621fba2c..b73528abaf65 100644
 --- a/nixos/modules/services/misc/gollum.nix
 +++ b/nixos/modules/services/misc/gollum.nix
-@@ -91,18 +91,30 @@ in
-         The package used in the service
-       '';
-     };
-+
-+    user = mkOption {
-+      type = types.str;
-+      default = "gollum";
-+      description = lib.mdDoc "Specifies the owner of the wiki directory";
-+    };
-+
-+    group = mkOption {
-+      type = types.str;
-+      default = "gollum";
-+      description = lib.mdDoc "Specifies the owner group of the wiki directory";
-+    };
-   };
- 
-   config = mkIf cfg.enable {
- 
--    users.users.gollum = {
--      group = config.users.users.gollum.name;
-+    users.users.gollum = mkIf (cfg.user == "gollum") {
-+      group = cfg.group;
-       description = "Gollum user";
-       createHome = false;
+@@ -114,7 +114,7 @@ in
        isSystemUser = true;
      };
  
--    users.groups.gollum = { };
-+    users.groups.gollum = mkIf (cfg.group == "gollum") { };
+-    users.groups.gollum = mkIf (cfg.group == "gollum") { };
++    users.groups."${cfg.group}" = { };
  
      systemd.tmpfiles.rules = [
        "d '${cfg.stateDir}' - ${config.users.users.gollum.name} ${config.users.groups.gollum.name} - -"
-@@ -120,8 +132,8 @@ in
-       '';
- 
-       serviceConfig = {
--        User = config.users.users.gollum.name;
--        Group = config.users.groups.gollum.name;
-+        User = cfg.user;
-+        Group = cfg.group;
-         WorkingDirectory = cfg.stateDir;
-         ExecStart = ''
-           ${cfg.package}/bin/gollum \
