@@ -1,41 +1,15 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] linux_6_4: 6.4 -> 6.4.1
-Date: Mon, 10 Jul 2023 19:04:10 +0000
-Message-ID: <242691.patch.e552912ea390@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] Merge pull request #241252 from NixOS/backport-240987-to-release-23.05
+Date: Mon, 10 Jul 2023 19:04:11 +0000
+Message-ID: <242691.patch.688aeb86e0b2@nixpkgs.nixlore.dev>
 In-Reply-To: <242691@nixpkgs.nixlore.dev>
 References: <242691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/e552912ea39095808336868f26fb35dd59f4d0e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/688aeb86e0b2480e911fb0527afd9419eef9f47c
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lwn.net/Articles/937080/
-(cherry picked from commit 01d54a2e6434a399c38c4cd3febc7aeec5b78d02)
----
- pkgs/os-specific/linux/kernel/linux-6.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.4.nix b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-index b90750b3b8fb..5674445cf9f3 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.4";
-+  version = "6.4.1";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "sha256-j6BYjwws7KRMrHeg45ukjJ8AprncaXYcAqXT76yNp/M=";
-+    sha256 = "sha256-DZ2qnxwXb7E7lEf249gOgrSQQ/DTRMJHu/CbTmJb7vM=";
-   };
- } // (args.argsOverride or { }))
+[nixlore: commit 688aeb86e0b2480e911fb0527afd9419eef9f47c is a merge and has no patch of its own.]
