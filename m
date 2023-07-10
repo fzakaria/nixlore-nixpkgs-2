@@ -1,19 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencv4: can't enable dnn_superres even enabling all flags
-Date: Mon, 10 Jul 2023 18:16:35 +0000
-Message-ID: <242561.c1629469309@nixpkgs.nixlore.dev>
-In-Reply-To: <242561@nixpkgs.nixlore.dev>
-References: <242561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ping3: init at 4.0.4, mullvad-closest: init at unstable-2023-07-09
+Date: Mon, 10 Jul 2023 18:21:53 +0000
+Message-ID: <242662.merged.1689013313@nixpkgs.nixlore.dev>
+In-Reply-To: <242662@nixpkgs.nixlore.dev>
+References: <242662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242561#issuecomment-1629469309
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242662
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I found the problem. That's a old branch and I am working on backporting stuff to there.
-
-My NixOS branch detects fine but I need to enable the feature flags.
-
-Edit: actually the problem was not the branch but the default shell was referencing vanilla opencv3 so I had to disable direnv to isolate the problem. Actually everything works fine. Sorry to bother.
+Merged into master as b341b468053154385db338321f7fdd60add1f9c2.
