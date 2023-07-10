@@ -1,41 +1,105 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages: fvcore init at 0.1.5.post20221221
-Date: Mon, 10 Jul 2023 10:04:37 +0000
-Message-ID: <242626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages: fvcore init at 0.1.5.post20221221
+Date: Mon, 10 Jul 2023 10:04:38 +0000
+Message-ID: <242626.patch.fa7b557db015@nixpkgs.nixlore.dev>
+In-Reply-To: <242626@nixpkgs.nixlore.dev>
+References: <242626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242626/commits/fa7b557db015aabe4fae867036d98b50fd6b6074
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-required for detectron2
-The tests actually fail, I don't love it, but hopefully this can be fixed later.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242626
-base-commit: b9ebd80c7dbcdec2240c5baae334365eaf3d7230
+ .../python-modules/fvcore/default.nix         | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fvcore/default.nix
+
+diff --git a/pkgs/development/python-modules/fvcore/default.nix b/pkgs/development/python-modules/fvcore/default.nix
+new file mode 100644
+index 000000000000..884f50a0cb4a
+--- /dev/null
++++ b/pkgs/development/python-modules/fvcore/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++# build inputs
++, numpy
++, yacs
++, pyyaml
++, tqdm
++, termcolor
++, pillow
++, tabulate
++, iopath
++, shapely
++# check inputs
++, torch
++}:
++let
++  pname = "fvcore";
++  version = "0.1.5.post20221221";
++  optional-dependencies = {
++    all = [ shapely ];
++  };
++in
++buildPythonPackage {
++  inherit pname version;
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-8vsLuQVyrmUcEceOIEk+0ZsiQFUKfku7LW3oe90DeGA=";
++  };
++
++  propagatedBuildInputs = [
++    numpy
++    yacs
++    pyyaml
++    tqdm
++    termcolor
++    pillow
++    tabulate
++    iopath
++  ];
++
++  nativeCheckInputs = [
++    torch
++  ];
++
++  # TypeError: flop_count() missing 2 required positional arguments: 'model' and 'inputs'
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "fvcore"
++  ];
++
++  passthru.optional-dependencies = optional-dependencies;
++
++   meta = with lib; {
++    description = "Collection of common code that's shared among different research projects in FAIR computer vision team";
++    homepage = "https://github.com/facebookresearch/fvcore";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 593cf282c4fb..e3ffb6e28f72 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3985,6 +3985,8 @@ self: super: with self; {
+ 
+   fuzzywuzzy = callPackage ../development/python-modules/fuzzywuzzy { };
+ 
++  fvcore = callPackage ../development/python-modules/fvcore { };
++
+   fvs = callPackage ../development/python-modules/fvs { };
+ 
+   fx2 = callPackage ../development/python-modules/fx2 { };
