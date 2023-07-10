@@ -1,44 +1,91 @@
 From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perlPackages.ProcPIDFile: init at 1.29
-Date: Mon, 10 Jul 2023 15:05:00 +0000
-Message-ID: <242659.patch.d92d6458bc99@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] oscinventory-agent: init at 2.10.0
+Date: Mon, 10 Jul 2023 15:05:01 +0000
+Message-ID: <242659.patch.e447e37bd98d@nixpkgs.nixlore.dev>
 In-Reply-To: <242659@nixpkgs.nixlore.dev>
 References: <242659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242659/commits/d92d6458bc99617305ea8b4ae9b7e271ce69dda4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242659/commits/e447e37bd98df68a5d781234b96b9999324a76f2
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../tools/misc/ocsinventory-agent/default.nix | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/tools/misc/ocsinventory-agent/default.nix
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6df1a35d451c..fabee42dd0c1 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -20214,6 +20214,21 @@ with self; {
-     };
-   };
- 
-+  ProcPIDFile= buildPerlPackage {
-+      pname = "Proc-PID-File";
-+      version = "1.29";
-+      src = fetchurl {
-+        url = "mirror://cpan/authors/id/D/DM/DMITRI/Proc-PID-File-1.29.tar.gz";
-+        hash = "sha256-O87aSd8YLT2BaLcMKlGyBW8v1FlQptBCipmS/TVc1KQ=";
-+      };
-+      # propagatedBuildInputs = [ ProcProcessTable ];
-+      meta = {
-+        description = "Manage process id files";
-+        homepage = "https://github.com/dtikhonov/Proc-PID-File";
-+        license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      };
-+    };
+diff --git a/pkgs/tools/misc/ocsinventory-agent/default.nix b/pkgs/tools/misc/ocsinventory-agent/default.nix
+new file mode 100644
+index 000000000000..266d13a42a65
+--- /dev/null
++++ b/pkgs/tools/misc/ocsinventory-agent/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, dmidecode
++, pciutils
++, perlPackages
++, shortenPerlShebang
++}:
 +
-   ProcFind = buildPerlPackage {
-     pname = "Proc-Find";
-     version = "0.051";
++stdenv.mkDerivation rec {
++  version = "2.10.0";
++  pname = "ocsinventory-agent";
++
++  src = fetchFromGitHub {
++    owner = "OCSInventory-NG";
++    repo = "UnixAgent";
++    rev = "v${version}";
++    sha256 = "sha256-TBMnXAw0VbBq0rrU4WMjygqHiZO4qFOUi2NcsVp4eVE=";
++  };
++
++  nativeBuildInputs = [ ];
++  buildInputs = [
++    dmidecode
++    pciutils
++  ] ++ (with perlPackages; [
++    perl
++    IOSocketSSL
++    LWP
++    LWPProtocolHttps
++    NetIP
++    NetNetmask
++    NetSNMP
++    XMLSimple
++    ProcDaemon
++    ProcPIDFile
++  ]) ++ lib.optional stdenv.isDarwin shortenPerlShebang;
++
++  buildPhase = ''
++    env PERL_AUTOINSTALL=1 perl Makefile.PL
++  '';
++
++  outputs = [ "out" ];
++
++  meta = with lib; {
++    description = "An agent for ocsinventory NG";
++    homepage = "https://github.com/OCSInventory-NG/UnixAgent";
++    downloadPage = "https://github.com/OCSInventory-NG/UnixAgent/releases";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ totoroot ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae7e3454538e..6ef4e38bc30a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1187,6 +1187,8 @@ with pkgs;
+ 
+   ociTools = callPackage ../build-support/oci-tools { };
+ 
++  ocsinventory-agent = callPackage ../tools/misc/ocsinventory-agent { };
++
+   octant = callPackage ../applications/networking/cluster/octant { };
+   octant-desktop = callPackage ../applications/networking/cluster/octant/desktop.nix { };
+   starboard-octant-plugin = callPackage ../applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix { };
