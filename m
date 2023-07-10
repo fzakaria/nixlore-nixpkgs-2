@@ -1,23 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "FabianPonce" <FabianPonce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: 5.0.4 -> 5.0.6
-Date: Mon, 10 Jul 2023 17:19:16 +0000
-Message-ID: <242629.rc1258620080@nixpkgs.nixlore.dev>
-In-Reply-To: <242629.rc1258615003@nixpkgs.nixlore.dev>
-References: <242629@nixpkgs.nixlore.dev> <242629.rc1258615003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: add support for plugins on darwin
+Date: Mon, 10 Jul 2023 17:20:30 +0000
+Message-ID: <242562.c1629393389@nixpkgs.nixlore.dev>
+In-Reply-To: <242562@nixpkgs.nixlore.dev>
+References: <242562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242629#discussion_r1258620080
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242562#issuecomment-1629393389
+X-GitHub-Login: FabianPonce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-> @@ -52,7 +52,7 @@ in
->  
->      src = fetchzip {
->        url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
-> -      sha256 = "sha256-2PH3Hi9x0323MjKHPybNmFddvNNlsaDb1LdiVcZTNJc=";
-> +      sha256 = "sha256-1szyjcwkhn2wbrcfhh9lh5bnfm1cavxrx6xj4q7521z3zj29a9kf";
-
-https://github.com/NixOS/nixpkgs/pull/242680
+Good point, I'd been using this locally while I waited for the original plugins PR to be merged, but that noise isn't necessary in the git changeset. I've squashed this all down to 1 commit for you, let me know how that looks.
