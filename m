@@ -1,38 +1,112 @@
-From: "developer-guy" <developer-guy@users.noreply.github.com>
+From: =?utf-8?q?Batuhan_Apayd=C4=B1n?= <batuhan.apaydin@trendyol.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melange: init at 0.4.0
-Date: Mon, 10 Jul 2023 10:47:01 +0000
-Message-ID: <242630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melange: init at 0.4.0
+Date: Mon, 10 Jul 2023 10:47:02 +0000
+Message-ID: <242630.patch.c7b6f8071d95@nixpkgs.nixlore.dev>
+In-Reply-To: <242630@nixpkgs.nixlore.dev>
+References: <242630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242630/commits/c7b6f8071d9569993e510dc4de06997885816ab0
 X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Batuhan Apaydın <batuhan.apaydin@trendyol.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242630
-base-commit: 3c1a134cbdcfde29c0ab883e3db64ed3fac73814
+ pkgs/development/tools/melange/default.nix | 72 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/tools/melange/default.nix
+
+diff --git a/pkgs/development/tools/melange/default.nix b/pkgs/development/tools/melange/default.nix
+new file mode 100644
+index 000000000000..f5a5eb8ee85a
+--- /dev/null
++++ b/pkgs/development/tools/melange/default.nix
+@@ -0,0 +1,72 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "melange";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "chainguard-dev";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-sEmbfX7W1juymAxcWwDNxI8d/o7NS2S+0TJM6Vi9aQo=";
++    # populate values that require us to use git. By doing this in postFetch we
++    # can delete .git afterwards and maintain better reproducibility of the src.
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse HEAD > $out/COMMIT
++      # in format of 0000-00-00T00:00:00Z
++      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++
++  vendorHash = "sha256-IkbXZu6iHRXjWFsLtRBDxwJio5sVVZvHylk1al0S+/c=";
++
++  subPackages = [ "." ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X sigs.k8s.io/release-utils/version.gitVersion=v${version}"
++    "-X sigs.k8s.io/release-utils/version.gitTreeState=clean"
++  ];
++
++  # ldflags based on metadata from git and source
++  preBuild = ''
++    ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
++    ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
++  '';
++
++  postInstall = ''
++    installShellCompletion --cmd melange \
++      --bash <($out/bin/melange completion bash) \
++      --fish <($out/bin/melange completion fish) \
++      --zsh <($out/bin/melange completion zsh)
++  '';
++
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    $out/bin/melange --help
++    $out/bin/melange version 2>&1 | grep "v${version}"
++
++    runHook postInstallCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/chainguard-dev/melange";
++    changelog = "https://github.com/chainguard-dev/melange/blob/${src.rev}/NEWS.md";
++    description = "Build APKs from source code";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ developer-guy ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 139c8be63087..2c9d938e8595 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -290,6 +290,8 @@ with pkgs;
+ 
+   apko = callPackage ../development/tools/apko { };
+ 
++  melange = callPackage ../development/tools/melange { };
++
+   appthreat-depscan = callPackage ../development/tools/appthreat-depscan { };
+ 
+   activate-linux = callPackage ../applications/misc/activate-linux { };
