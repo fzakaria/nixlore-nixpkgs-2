@@ -1,27 +1,17 @@
 From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] docker_24: init at 24.0.5
-Date: Mon, 10 Jul 2023 10:00:12 +0000
-Message-ID: <225309.rc1258014378@nixpkgs.nixlore.dev>
-In-Reply-To: <225309.rc1257929414@nixpkgs.nixlore.dev>
-References: <225309@nixpkgs.nixlore.dev> <225309.rc1257929414@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 10:00:37 +0000
+Message-ID: <225309.c1628629508@nixpkgs.nixlore.dev>
+In-Reply-To: <225309@nixpkgs.nixlore.dev>
+References: <225309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225309#discussion_r1258014378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225309#issuecomment-1628629508
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -233,16 +228,16 @@ rec {
-> [...]
->        # Generate legacy pages from markdown
-> -      echo "Generate legacy manpages"
-> -      ./man/md2man-all.sh -q
-> +      #echo "Generate legacy manpages"
-> +      #./man/md2man-all.sh -q
->  
-> -      installManPage man/*/*.[1-9]
-> +      #installManPage man/*/*.[1-9]
+> only the man generation part is a problem and require use to add glibc right ?
 
-Good point, will adjust this.
+No. If you try to remove it, you'll see linker complaining about missing `-lc -lresolv` etc.
