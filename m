@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_betterbird_102.8.0-bb30_=E2=86=92_102.12.0-?= =?utf-8?q?bb37?=
-Date: Sun, 09 Jul 2023 23:46:39 +0000
-Message-ID: <239531.closed.1688946399@nixpkgs.nixlore.dev>
-In-Reply-To: <239531@nixpkgs.nixlore.dev>
-References: <239531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ra-multiplex: init at 0.2.2
+Date: Mon, 10 Jul 2023 14:27:29 +0000
+Message-ID: <239157.c1629090221@nixpkgs.nixlore.dev>
+In-Reply-To: <239157@nixpkgs.nixlore.dev>
+References: <239157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239531
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239157#issuecomment-1629090221
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Put it there now. Ready to merge AFAICT
