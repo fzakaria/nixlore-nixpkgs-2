@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pdfplumber: init at 0.9.0
-Date: Mon, 10 Jul 2023 07:21:16 +0000
-Message-ID: <242247.merged.1688973676@nixpkgs.nixlore.dev>
-In-Reply-To: <242247@nixpkgs.nixlore.dev>
-References: <242247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pydevd: fix darwin
+Date: Mon, 10 Jul 2023 07:22:00 +0000
+Message-ID: <242240.c1628384054@nixpkgs.nixlore.dev>
+In-Reply-To: <242240@nixpkgs.nixlore.dev>
+References: <242240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242240#issuecomment-1628384054
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b49fc8efb8af985a2c2f33a3b52259b5e35f00f.
+@onny let me know about this when you have a moment.
