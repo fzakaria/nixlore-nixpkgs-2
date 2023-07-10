@@ -1,17 +1,15 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch on unstable
-Date: Mon, 10 Jul 2023 20:15:47 +0000
-Message-ID: <238101.c1629669192@nixpkgs.nixlore.dev>
-In-Reply-To: <238101@nixpkgs.nixlore.dev>
-References: <238101@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zenity (cross-compilation to aarch64-linux)
+Date: Mon, 10 Jul 2023 21:16:11 +0000
+Message-ID: <238440.c1629743248@nixpkgs.nixlore.dev>
+In-Reply-To: <238440@nixpkgs.nixlore.dev>
+References: <238440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1629669192
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238440#issuecomment-1629743248
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Short term fix: start steam with `steam -vgui` works for me
-
-Seems to start Steam for me, but no games are launchable, even w/graphics card offloading.
+It's a issue with wrapGAppsHook4,, fixing
