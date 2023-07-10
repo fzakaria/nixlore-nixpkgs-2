@@ -1,15 +1,15 @@
 From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] Merge pull request #240693 from NixOS/backport-225725-to-release-23.05
-Date: Mon, 10 Jul 2023 19:03:30 +0000
-Message-ID: <242691.patch.b08157a15ec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] Merge pull request #240717 from NixOS/backport-240656-to-release-23.05
+Date: Mon, 10 Jul 2023 19:03:31 +0000
+Message-ID: <242691.patch.2cad30c3d53e@nixpkgs.nixlore.dev>
 In-Reply-To: <242691@nixpkgs.nixlore.dev>
 References: <242691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/b08157a15ec845fa2cbdf37c0991035f89b7d98a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242691/commits/2cad30c3d53ed1d46e9c9a9b9843993e3663b358
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b08157a15ec845fa2cbdf37c0991035f89b7d98a is a merge and has no patch of its own.]
+[nixlore: commit 2cad30c3d53ed1d46e9c9a9b9843993e3663b358 is a merge and has no patch of its own.]
