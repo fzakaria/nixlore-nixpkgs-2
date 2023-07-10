@@ -1,23 +1,27 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: 20.1 -> 20.2
-Date: Mon, 10 Jul 2023 15:46:54 +0000
-Message-ID: <242544.r1522391154@nixpkgs.nixlore.dev>
-In-Reply-To: <242544@nixpkgs.nixlore.dev>
-References: <242544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloodhound: init at 4.3.1
+Date: Mon, 10 Jul 2023 15:57:17 +0000
+Message-ID: <242534.rc1258473022@nixpkgs.nixlore.dev>
+In-Reply-To: <242534.rc1258407885@nixpkgs.nixlore.dev>
+References: <242534@nixpkgs.nixlore.dev> <242534.rc1258407885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242544#pullrequestreview-1522391154
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242534#discussion_r1258473022
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/bloodhound/default.nix b/pkgs/applications/misc/bloodhound/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +  version = "4.3.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/BloodHoundAD/BloodHound/releases/download/v${version}/BloodHound-linux-x64.zip";
+> +    sha256 = "sha256-OtQNrbPGAw5WoDeli6+REcx9ajor0CeF89L7Gg44aB0=";
+> +  };
+> +
+> +  rpath = lib.makeLibraryPath [
 
-I have sucessfully built this PR locally, and so far I found only that the Version info displays: `Build: 1980-01-01` but I guess this is intended to keep the package reproducible.
-
-I tested navigating around for about 30 minutes, no other issue found.
-
-Thanks for the update.
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+About this `rpath` that doesn't seem the recommended way to package binaries in for Nixpkgs, should I just follow this documentation and try and use patchelf instead : https://nixos.wiki/wiki/Packaging/Binaries
