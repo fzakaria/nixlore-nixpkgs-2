@@ -1,72 +1,42 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "nrhtr" <nrhtr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] govulncheck: unstable-2023-03-22 -> 0.2.0
-Date: Mon, 10 Jul 2023 12:41:11 +0000
-Message-ID: <242640.patch.f7ae3cc5e721@nixpkgs.nixlore.dev>
-In-Reply-To: <242640@nixpkgs.nixlore.dev>
-References: <242640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jsonnet: fix linking issue with libjsonnet++
+Date: Mon, 10 Jul 2023 12:42:27 +0000
+Message-ID: <242641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242640/commits/f7ae3cc5e721bf3de583d22faaa9a49197dac1d9
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242641
+X-GitHub-Login: nrhtr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This switches to the versioned releases (0.2.0 came out on Jun 30,
-2023).
+###### Description of changes
 
-It also disables the tests as vendoring causes issues them and there
-isn't a clear fix.
+Fixes https://github.com/NixOS/nixpkgs/issues/239912
+
+Note: the static build still doesn't work because it tries to build a shared library. I tried patching CMakeLists.txt to wrap this in an `if` but then one of the vendored dependencies wasn't linked properly and I gave up. See also: https://github.com/google/jsonnet/issues/908
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/govulncheck/default.nix | 29 +++++----------------
- 1 file changed, 7 insertions(+), 22 deletions(-)
-
-diff --git a/pkgs/tools/security/govulncheck/default.nix b/pkgs/tools/security/govulncheck/default.nix
-index bb62c0e17565..51855b6f1a2a 100644
---- a/pkgs/tools/security/govulncheck/default.nix
-+++ b/pkgs/tools/security/govulncheck/default.nix
-@@ -1,37 +1,22 @@
- { lib, buildGoModule, fetchFromGitHub }:
- 
--buildGoModule {
-+buildGoModule rec {
-   pname = "govulncheck";
--  version = "unstable-2023-03-22";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "vuln";
--    rev = "f2d9b5a6e023e7cd80347eb7ebca02ae19b28903";
--    sha256 = "sha256-zaeCEgFlv3Oxm4dIT/Evevww05JYEecekXO9UtIKLkU=";
-+    rev = "v${version}";
-+    sha256 = "sha256-0lb1GwOcEpchT3TkdSve335bjYbVsuVzq1SvCDwtX/Q=";
-   };
- 
--  vendorSha256 = "sha256-RxdiZ3NN+EWVCiBPI0VIDuRI1/h4rnU4KCNn2WwZL7Q=";
-+  vendorSha256 = "sha256-r9XshbgVA5rppJF46SFYPad344ZHMLWTHTnL6vbIFH8=";
- 
-   subPackages = [ "cmd/govulncheck" ];
- 
--  preCheck = ''
--    # test all paths
--    unset subPackages
--
--    # remove test that calls checks.bash
--    # the header check and misspell gets upset at the vendor dir
--    rm all_test.go
--
--    # remove tests that generally have "inconsistent vendoring" issues
--    # - tries to builds govulncheck again
--    rm cmd/govulncheck/main_command_118_test.go
--    # - does go builds of example go files
--    rm internal/vulncheck/binary_test.go
--    # - just have resolution issues
--    rm internal/vulncheck/{source,vulncheck}_test.go
--    rm internal/govulncheck/callstacks_test.go
--  '';
-+  # Vendoring breaks tests
-+  doCheck = false;
- 
-   ldflags = [ "-s" "-w" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/242641
+base-commit: e423abb13680d9f3671f20ceef9e849981972b9e
