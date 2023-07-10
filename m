@@ -1,42 +1,69 @@
-From: "nrhtr" <nrhtr@users.noreply.github.com>
+From: "Jeremy Parker" <jeremyp@booktopia.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jsonnet: fix linking issue with libjsonnet++
-Date: Mon, 10 Jul 2023 12:42:27 +0000
-Message-ID: <242641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jsonnet: fix linking issue with libjsonnet++
+Date: Mon, 10 Jul 2023 12:42:28 +0000
+Message-ID: <242641.patch.e0698cf89806@nixpkgs.nixlore.dev>
+In-Reply-To: <242641@nixpkgs.nixlore.dev>
+References: <242641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242641/commits/e0698cf8980650e4733ca39d8151facbd7297e7f
 X-GitHub-Login: nrhtr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/239912
-
-Note: the static build still doesn't work because it tries to build a shared library. I tried patching CMakeLists.txt to wrap this in an `if` but then one of the vendored dependencies wasn't linked properly and I gave up. See also: https://github.com/google/jsonnet/issues/908
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242641
-base-commit: e423abb13680d9f3671f20ceef9e849981972b9e
+ pkgs/development/compilers/jsonnet/default.nix      | 13 +++++++++++--
+ .../jsonnet/fix-cpp-unresolved-symbols.patch        | 12 ++++++++++++
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/jsonnet/fix-cpp-unresolved-symbols.patch
+
+diff --git a/pkgs/development/compilers/jsonnet/default.nix b/pkgs/development/compilers/jsonnet/default.nix
+index a4aec00711fb..ce31fe08195a 100644
+--- a/pkgs/development/compilers/jsonnet/default.nix
++++ b/pkgs/development/compilers/jsonnet/default.nix
+@@ -3,7 +3,7 @@
+ stdenv.mkDerivation rec {
+   pname = "jsonnet";
+   version = "0.20.0";
+-  outputs = ["out" "doc"];
++  outputs = [ "out" "doc" ];
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+@@ -15,7 +15,16 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ jekyll cmake ];
+   buildInputs = [ gtest ];
+ 
+-  cmakeFlags = ["-DBUILD_STATIC_LIBS=ON" "-DUSE_SYSTEM_GTEST=ON" ];
++  cmakeFlags = [
++    "-DUSE_SYSTEM_GTEST=ON"
++    "-DBUILD_STATIC_LIBS=${if stdenv.hostPlatform.isStatic then "ON" else "OFF"}"
++    "-DBUILD_SHARED_BINARIES=${if stdenv.hostPlatform.isStatic then "OFF" else "ON"}"
++  ];
++
++  # https://github.com/google/jsonnet/issues/778
++  patches = [
++    ./fix-cpp-unresolved-symbols.patch
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/development/compilers/jsonnet/fix-cpp-unresolved-symbols.patch b/pkgs/development/compilers/jsonnet/fix-cpp-unresolved-symbols.patch
+new file mode 100644
+index 000000000000..dc4cdcf2ea1b
+--- /dev/null
++++ b/pkgs/development/compilers/jsonnet/fix-cpp-unresolved-symbols.patch
+@@ -0,0 +1,12 @@
++diff --git a/cpp/CMakeLists.txt b/cpp/CMakeLists.txt
++index 3a52458..872e6c6 100644
++--- a/cpp/CMakeLists.txt
+++++ b/cpp/CMakeLists.txt
++@@ -10,6 +10,7 @@ set(LIBJSONNETPP_SOURCE
++
++ add_library(libjsonnet++ SHARED ${LIBJSONNETPP_HEADERS} ${LIBJSONNETPP_SOURCE})
++ add_dependencies(libjsonnet++ jsonnet)
+++target_link_libraries(libjsonnet++ libjsonnet)
++ # target_link_libraries(libjsonnet libjsonnet)
++
++ # CMake prepends CMAKE_SHARED_LIBRARY_PREFIX to shared libraries, so without
