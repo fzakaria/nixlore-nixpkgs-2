@@ -1,51 +1,35 @@
-From: "Dominik Honnef" <dominik@honnef.co>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nut: build with libusb 1.0
-Date: Mon, 10 Jul 2023 14:57:56 +0000
-Message-ID: <242658.patch.4557a8e5e693@nixpkgs.nixlore.dev>
-In-Reply-To: <242658@nixpkgs.nixlore.dev>
-References: <242658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions: prevent `buildPecl` to always use the same version of PHP
+Date: Mon, 10 Jul 2023 14:58:38 +0000
+Message-ID: <242655.rc1258398233@nixpkgs.nixlore.dev>
+In-Reply-To: <242655.rc1258380449@nixpkgs.nixlore.dev>
+References: <242655@nixpkgs.nixlore.dev> <242655.rc1258380449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242658/commits/4557a8e5e693a471ea9f4014ca2f5b1fc3949a4a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242655#discussion_r1258398233
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NUT 2.8.0 adds support for, and defaults to, libusb-1.0.
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -247,9 +247,9 @@ lib.makeScope pkgs.newScope (self: with self; {
+>  
+>      memcached = callPackage ../development/php-packages/memcached { };
+>  
+> -    mongodb = pkgs.darwin.apple_sdk_11_0.callPackage ../development/php-packages/mongodb {
+> -      inherit (pkgs.darwin.apple_sdk_11_0.frameworks) Security;
+> -      inherit (pkgs.darwin.apple_sdk_11_0) Libsystem;
+> +    mongodb = callPackage ../development/php-packages/mongodb {
+> +      inherit (pkgs.darwin.apple_sdk_11_0) stdenv;
 
-(cherry picked from commit a99c630c27626d5a15ef11634d1999af63a3bdb4)
----
- pkgs/applications/misc/nut/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+You're right, I added 
+![image](https://github.com/NixOS/nixpkgs/assets/252042/f6f8d989-d6fb-49ff-8451-6714495732ce)
 
-diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
-index 4243dd50b87c..275d6bd3d84b 100644
---- a/pkgs/applications/misc/nut/default.nix
-+++ b/pkgs/applications/misc/nut/default.nix
-@@ -9,7 +9,7 @@
- , i2c-tools
- , libmodbus
- , libtool
--, libusb-compat-0_1
-+, libusb1
- , makeWrapper
- , neon
- , net-snmp
-@@ -34,14 +34,14 @@ stdenv.mkDerivation rec {
-       src = ./hardcode-paths.patch;
-       avahi = "${avahi}/lib";
-       freeipmi = "${freeipmi}/lib";
--      libusb = "${libusb-compat-0_1}/lib";
-+      libusb = "${libusb1}/lib";
-       neon = "${neon}/lib";
-       libmodbus = "${libmodbus}/lib";
-       netsnmp = "${net-snmp.lib}/lib";
-     })
-   ];
- 
--  buildInputs = [ neon libusb-compat-0_1 openssl udev avahi freeipmi libmodbus i2c-tools net-snmp gd ];
-+  buildInputs = [ neon libusb1 openssl udev avahi freeipmi libmodbus i2c-tools net-snmp gd ];
- 
-   nativeBuildInputs = [ autoreconfHook libtool pkg-config makeWrapper ];
- 
+and
+
+![image](https://github.com/NixOS/nixpkgs/assets/252042/a5389317-3a43-4381-b36c-b6fc74e1334d)
+
+And now I get an error trying to evaluate it.
+
+I guess I can get rid of it?
