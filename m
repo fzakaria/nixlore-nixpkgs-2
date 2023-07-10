@@ -1,41 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tgpt: 1.6.12 -> 1.7.0
-Date: Mon, 10 Jul 2023 20:56:42 +0000
-Message-ID: <242704.patch.69b3dc11f607@nixpkgs.nixlore.dev>
-In-Reply-To: <242704@nixpkgs.nixlore.dev>
-References: <242704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.sentry-sdk: 1.27.1 -> 1.28.0
+Date: Mon, 10 Jul 2023 20:56:52 +0000
+Message-ID: <242705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242704/commits/69b3dc11f607e61fb8d9cf1ce65108e20a5edd2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242705
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aandrew-me/tgpt/compare/refs/tags/v1.6.12...v1.7.0
+Diff: https://github.com/getsentry/sentry-python/compare/refs/tags/1.27.1...1.28.0
 
-Changelog: https://github.com/aandrew-me/tgpt/releases/tag/v1.7.0
+Changelog: https://github.com/getsentry/sentry-python/blob/1.28.0/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/tgpt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/tgpt/default.nix b/pkgs/tools/misc/tgpt/default.nix
-index a7c7a5430f3c..d3e186774f38 100644
---- a/pkgs/tools/misc/tgpt/default.nix
-+++ b/pkgs/tools/misc/tgpt/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "tgpt";
--  version = "1.6.12";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "aandrew-me";
-     repo = "tgpt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+D8elnJEDiHhInVHxFNTEfq9DewuuIc4e+gX4kIv7E0=";
-+    hash = "sha256-g9gwLM7H7sPzR9Gpyun0Nc+Afe5phSFYrGBUOmyLG/I=";
-   };
- 
-   vendorHash = "sha256-2I5JJWxM6aZx0eZu7taUTL11Y/5HIrXYC5aezrTbbsM=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/242705
+base-commit: 248eda968707795e99baada2bc0ae1a339fb0f8b
