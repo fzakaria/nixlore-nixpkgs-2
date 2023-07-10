@@ -1,41 +1,33 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ragel: enableParallelBuilding
-Date: Mon, 10 Jul 2023 20:03:30 +0000
-Message-ID: <242699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ragel: enableParallelBuilding
+Date: Mon, 10 Jul 2023 20:03:31 +0000
+Message-ID: <242699.patch.ff49613671a9@nixpkgs.nixlore.dev>
+In-Reply-To: <242699@nixpkgs.nixlore.dev>
+References: <242699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242699/commits/ff49613671a9d7ac49cf17f124e0c05a9ee191a1
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ragel: 47s -> 9s
-ragelDev: 1m51s ->  45s
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ragelDev: 1m51s  45s
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242699
-base-commit: bc1e68558b67f3e98e31f42ac0941b157d6cfd37
+ pkgs/development/tools/parsing/ragel/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/tools/parsing/ragel/default.nix b/pkgs/development/tools/parsing/ragel/default.nix
+index 24b47119dc61..f359ed9c1684 100644
+--- a/pkgs/development/tools/parsing/ragel/default.nix
++++ b/pkgs/development/tools/parsing/ragel/default.nix
+@@ -25,6 +25,8 @@ let
+ 
+       doCheck = true;
+ 
++      enableParallelBuilding = true;
++
+       meta = with lib; {
+         homepage = "https://www.colm.net/open-source/ragel/";
+         description = "State machine compiler";
