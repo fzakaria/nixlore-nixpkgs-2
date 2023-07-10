@@ -1,122 +1,22 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] findimagedupes: drop
-Date: Mon, 10 Jul 2023 19:43:26 +0000
-Message-ID: <242697.patch.bc94d4544ac0@nixpkgs.nixlore.dev>
-In-Reply-To: <242697@nixpkgs.nixlore.dev>
-References: <242697@nixpkgs.nixlore.dev>
+Subject: Re: Discussion: The future of SDKs on Darwin
+Date: Mon, 10 Jul 2023 19:50:35 +0000
+Message-ID: <242666.c1629630306@nixpkgs.nixlore.dev>
+In-Reply-To: <242666@nixpkgs.nixlore.dev>
+References: <242666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242697/commits/bc94d4544ac0c31a673b3340420a00ca832052de
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-1629630306
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/graphics/findimagedupes/default.nix | 70 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 72 deletions(-)
- delete mode 100644 pkgs/tools/graphics/findimagedupes/default.nix
+> x86_64-darwin will continue to maintain an older default than aarch64-darwin. That is currently 10.12 but will need to increase to 10.13 because libc++ 17 has dropped support for 10.12.
 
-diff --git a/pkgs/tools/graphics/findimagedupes/default.nix b/pkgs/tools/graphics/findimagedupes/default.nix
-deleted file mode 100644
-index 461919beb6fe..000000000000
---- a/pkgs/tools/graphics/findimagedupes/default.nix
-+++ /dev/null
-@@ -1,70 +0,0 @@
--{ lib, stdenv, fetchurl, makeWrapper, perl, perlPackages, installShellFiles }:
--
--stdenv.mkDerivation rec {
--  pname = "findimagedupes";
--  version = "2.20.1";
--
--  # fetching this from GitHub does not contain the correct version number
--  src = fetchurl {
--    url = "http://www.jhnc.org/findimagedupes/findimagedupes-${version}.tar.gz";
--    sha256 = "sha256-VYqSnOD/Ntr0RnktJ/R0t+Z8+NRExA2mAHT2unPt9/o=";
--  };
--
--  # Work around the "unpacker appears to have produced no directories"
--  setSourceRoot = "sourceRoot=$(pwd)";
--
--  nativeBuildInputs = [ makeWrapper installShellFiles ];
--
--  buildInputs = [ perl ] ++ (with perlPackages; [
--    DBFile
--    FileMimeInfo
--    FileBaseDir
--    #GraphicsMagick
--    ImageMagick
--    Inline
--    InlineC
--    ParseRecDescent
--  ]);
--
--  # use /tmp as a storage
--  # replace GraphicsMagick with ImageMagick, because perl bindings are not yet available
--  postPatch = ''
--    substituteInPlace findimagedupes \
--      --replace "DIRECTORY => '/usr/local/lib/findimagedupes';" "DIRECTORY => '/tmp';" \
--      --replace "Graphics::Magick" "Image::Magick"
--  '';
--
--  buildPhase = "
--    runHook preBuild
--    ${perl}/bin/pod2man findimagedupes > findimagedupes.1
--    runHook postBuild
--  ";
--
--  installPhase = ''
--    runHook preInstall
--    install -D -m 755 findimagedupes $out/bin/findimagedupes
--    installManPage findimagedupes.1
--    runHook postInstall
--  '';
--
--  postFixup = ''
--    wrapProgram "$out/bin/findimagedupes" \
--      --prefix PERL5LIB : "${with perlPackages; makePerlPath [
--        DBFile
--        FileMimeInfo
--        FileBaseDir
--        #GraphicsMagick
--        ImageMagick
--        Inline
--        InlineC
--        ParseRecDescent
--      ]}"
--  '';
--
--  meta = with lib; {
--    homepage = "http://www.jhnc.org/findimagedupes/";
--    description = "Finds visually similar or duplicate images";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ stunkymonkey ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 0abb5bd02b10..90d3f4b2a798 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -498,6 +498,7 @@ mapAliases ({
-   ffmpeg-sixel = throw "ffmpeg-sixel has been removed, because it was an outdated/unmaintained fork of ffmpeg"; # Added 2022-03-23";
-   ffmpeg_3 = throw "ffmpeg_3 was removed from nixpkgs, because it was an outdated and insecure release"; # added 2022-01-17
-   filebeat6 = throw "filebeat6 has been removed because it reached end of life"; # Added 2022-10-04
-+  findimagedupes = throw "findimagedupes has been removed because the perl bindings are no longer compatible"; # Added 2023-07-10
-   finger_bsd = bsd-finger;
-   fingerd_bsd = bsd-fingerd;
-   firefox-esr-68 = throw "Firefox 68 ESR was removed because it reached end of life with its final release 68.12esr on 2020-08-25";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c79e9560ebb..67ac91745a09 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4995,8 +4995,6 @@ with pkgs;
- 
-   facedetect = callPackage ../tools/graphics/facedetect { };
- 
--  findimagedupes = callPackage ../tools/graphics/findimagedupes { };
--
-   facter = callPackage ../tools/system/facter { };
- 
-   faketty = callPackage ../tools/misc/faketty { };
+Tangent to the main point here (happy to rm if it's a distraction): I guess this implies some thinking/coordination with installers and about what should happen on any existing installs under this floor? (I have no clue if there actually are any left in the wild...)
+- The Nix installer uses 10.12.6 as a minimum version. (See https://github.com/NixOS/nix/pull/2594 for the last bump, though I'm not sure why there's a discrepancy between the 10.12.2 in the title and 10.12.6 as implemented.)
+- I don't see the same test in the detsys installer. I do see a version test in https://github.com/DeterminateSystems/nix-installer/blob/d076888f8822d30ffe17f51ba6e81714d5c92796/nix-installer.sh#L331-L382, but it looks like it's just related to the help command. They might technically be installing on ~unsupported versions? 
+    
+    (If so, anyone with access to a macOS this old might be able to use it to test how clear Nix/nixpkgs failure mode(s) are here? I'll ask on Matrix if the detsys folks can shed any light on macOS versions used, though TBH I'd be surprised if pre 10.13 devices are still getting fresh Nix installs even if they're still in service...)
+- Depending on the failure modes, maybe something to ensure it's clear or telegraph deprecation? (IDK. Feels silly to waste much time on this if no one's still using it, but a sudden ~EOL on a channel update would suck if the devices are still load-bearing somewhere.)
