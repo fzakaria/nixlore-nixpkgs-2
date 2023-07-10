@@ -1,15 +1,23 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nickel,nls}: 1.0.0 -> 1.1.1
-Date: Mon, 10 Jul 2023 16:25:49 +0000
-Message-ID: <242669.c1629301251@nixpkgs.nixlore.dev>
-In-Reply-To: <242669@nixpkgs.nixlore.dev>
-References: <242669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 3.5.1 -> 3.6.0
+Date: Mon, 10 Jul 2023 16:27:38 +0000
+Message-ID: <242665.rc1258554905@nixpkgs.nixlore.dev>
+In-Reply-To: <242665.patch.db9ff9eb8a5a@nixpkgs.nixlore.dev>
+References: <242665@nixpkgs.nixlore.dev> <242665.patch.db9ff9eb8a5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242669#issuecomment-1629301251
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242665#discussion_r1258554905
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since there don't seem to be any breaking changes but many fixes, I suggest backporting this to 23.05.
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -80,8 +80,6 @@ stdenv.mkDerivation rec {
+>    pythonPath = with python310Packages; [ numpy requests ];
+>  
+>    postPatch = ''
+
+```suggestion
+  postPatch =
+```
