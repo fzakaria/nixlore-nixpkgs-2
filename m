@@ -1,38 +1,32 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] groff: 1.22.4 -> 1.23.0
-Date: Mon, 10 Jul 2023 20:33:34 +0000
-Message-ID: <241870.c1629691188@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2023 21:19:05 +0000
+Message-ID: <241870.c1629746338@nixpkgs.nixlore.dev>
 In-Reply-To: <241870@nixpkgs.nixlore.dev>
 References: <241870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241870#issuecomment-1629691188
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241870#issuecomment-1629746338
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you reproduce trofi's failure for `man-db` on either architecture?
+Today's output for `x86_64-linux`:
 
-It builds for me on aarch64-darwin.
-
-```shell
-$ nix build 'github:NixOS/nixpkgs?ref=pull/241870/head#man-db'
-$ ./result/bin/mandb --help
-Usage: mandb [OPTION...] [MANPATH]
-
-  -c, --create               create dbs from scratch, rather than updating
-  -C, --config-file=FILE     use this user configuration file
-  -d, --debug                emit debugging messages
-  -f, --filename=FILENAME    update just the entry for this filename
-  -p, --no-purge             don't purge obsolete entries from the dbs
-  -q, --quiet                work quietly, except for 'bogus' warning
-  -s, --no-straycats         don't look for or add stray cats to the dbs
-  -t, --test                 check manual pages for correctness
-  -u, --user-db              produce user databases only
-  -?, --help                 give this help list
-      --usage                give a short usage message
-
-Mandatory or optional arguments to long options are also mandatory or optional
-for any corresponding short options.
+```
+$ nix build --no-link github:NixOS/nixpkgs/pull/241870/merge#man-db
+error: builder for '/nix/store/dj07q7zzp3hcp2gbrggpbch0n9pz384n-man-db-2.11.2.drv' failed with exit code 2;
+       last 10 log lines:
+       > ============================================================================
+       > make[4]: *** [Makefile:1977: test-suite.log] Error 1
+       > make[4]: Leaving directory '/build/man-db-2.11.2/man/it'
+       > make[3]: *** [Makefile:2085: check-TESTS] Error 2
+       > make[3]: Leaving directory '/build/man-db-2.11.2/man/it'
+       > make[2]: *** [Makefile:2216: check-am] Error 2
+       > make[2]: Leaving directory '/build/man-db-2.11.2/man/it'
+       > make[1]: *** [Makefile:2046: check-recursive] Error 1
+       > make[1]: Leaving directory '/build/man-db-2.11.2/man'
+       > make: *** [Makefile:1757: check-recursive] Error 1
+       For full logs, run 'nix log /nix/store/dj07q7zzp3hcp2gbrggpbch0n9pz384n-man-db-2.11.2.drv'.
 ```
