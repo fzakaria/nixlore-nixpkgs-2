@@ -1,27 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linuxKernel.kernels.linux_zen: 6.4.1-zen1 -> 6.4.2-zen1; linuxKernel.kernels.linux_lqx: 6.3.11-lqx2 -> 6.4.2-lqx1; linuxKernel.kernels.linux_{lqx,zen}: add custom extra config
-Date: Mon, 10 Jul 2023 23:06:47 +0000
-Message-ID: <242722.rc1258993600@nixpkgs.nixlore.dev>
-In-Reply-To: <242722.patch.b2a4f6a73545@nixpkgs.nixlore.dev>
-References: <242722@nixpkgs.nixlore.dev> <242722.patch.b2a4f6a73545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 3.12.1 -> 3.12.2
+Date: Mon, 10 Jul 2023 23:09:31 +0000
+Message-ID: <242602.rc1258995295@nixpkgs.nixlore.dev>
+In-Reply-To: <242602.rc1258285812@nixpkgs.nixlore.dev>
+References: <242602@nixpkgs.nixlore.dev> <242602.rc1258285812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242722#discussion_r1258993600
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242602#discussion_r1258995295
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-> @@ -28,11 +28,68 @@ let
+> diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
+> @@ -9,15 +9,15 @@
 > [...]
-> +      DEFAULT_BBR2 = yes;
-> +
-> +      # PDS Process Scheduler
-> +      SCHED_ALT = yes;
-> +      SCHED_PDS = yes;
-> +
-> +      # Swap storage is compressed with LZ4 using zswap
-> +      ZSWAP_COMPRESSOR_DEFAULT_LZ4 = yes;
+> +  version = "3.12.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Genivia";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    hash = "sha256-kpLzv8nHye1XStHABmZHXQ2Gn+g06BFeN3u47bkKbzU=";
+> +    repo = finalAttrs.pname;
 
-does `ZSWAP_COMPRESSOR_DEFAULT = "lz4"` have to be here too
+Done. Thanks!
