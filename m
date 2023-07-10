@@ -1,17 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.layoutparser: init at 0.3.4
-Date: Mon, 10 Jul 2023 10:27:34 +0000
-Message-ID: <242620.c1628666572@nixpkgs.nixlore.dev>
-In-Reply-To: <242620@nixpkgs.nixlore.dev>
-References: <242620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vital: init at 1.5.5
+Date: Mon, 10 Jul 2023 10:27:53 +0000
+Message-ID: <242616.rc1258046458@nixpkgs.nixlore.dev>
+In-Reply-To: <242616.rc1258021035@nixpkgs.nixlore.dev>
+References: <242616@nixpkgs.nixlore.dev> <242616.rc1258021035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242620#issuecomment-1628666572
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242616#discussion_r1258046458
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is an ofborg failure on aarch64-linux, but the logs don't say anything (and I don't have a machine to test).
-I would say it's okay to skip for now to enable other packages dependent on this one to be added to nixpkgs.
-Let me know of course if you disagree.
+> diff --git a/pkgs/applications/audio/vital/default.nix b/pkgs/applications/audio/vital/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = ./updater.sh;
+> +
+> +  meta = with lib; {
+> +    description = "Spectral warping wavetable synth.";
+
+Ah, thanks! I wanted to remove it but that seemed informal. Glad to hear the docs support my instinct
