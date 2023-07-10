@@ -1,40 +1,93 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python310Packages.fixtures: 3.0.0 -> 4.1.0
-Date: Mon, 10 Jul 2023 04:15:41 +0000
-Message-ID: <242587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python310Packages.fixtures: 3.0.0 -> 4.1.0
+Date: Mon, 10 Jul 2023 04:15:42 +0000
+Message-ID: <242587.patch.5217d01ee8e9@nixpkgs.nixlore.dev>
+In-Reply-To: <242587@nixpkgs.nixlore.dev>
+References: <242587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242587/commits/5217d01ee8e9ef15c025b35f85cffbb5c2f8566b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/testing-cabal/fixtures/blob/4.1.0/NEWS
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242587
-base-commit: 645d6bd1269ec18d88fe8ee5b8057308f7a93178
+ .../python-modules/fixtures/default.nix       | 40 ++++++++-----------
+ 1 file changed, 17 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
+index ff246c4a0e98..2570b1a274b6 100644
+--- a/pkgs/development/python-modules/fixtures/default.nix
++++ b/pkgs/development/python-modules/fixtures/default.nix
+@@ -1,53 +1,47 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+-, pythonAtLeast
+ , pbr
++, setuptools
+ , testtools
+ , mock
+-, python
+-, six
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "fixtures";
+-  version = "3.0.0";
++  version = "4.1.0";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "fcf0d60234f1544da717a9738325812de1f42c2fa085e2d9252d8fff5712b2ef";
++    hash = "sha256-grHF5p9hVSbvbAZxiKHmxgZ99/iDMlCcmfi4/buXdvM=";
+   };
+ 
+-  patches = lib.optionals (pythonAtLeast "3.9") [
+-    # drop tests that try to monkeypatch a classmethod, which fails on python3.9
+-    # https://github.com/testing-cabal/fixtures/issues/44
+-    (fetchpatch {
+-       url = "https://salsa.debian.org/openstack-team/python/python-fixtures/-/raw/debian/victoria/debian/patches/remove-broken-monkey-patch-test.patch";
+-       sha256 = "1s3hg2zmqc4shmnf90kscphzj5qlqpxghzw2a59p8f88zrbsj97r";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pbr
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = [
+-    testtools
+-    six # not in install_requires, but used in fixture.py
++    pbr
+   ];
+ 
++  passthru.optional-dependencies = {
++    streams = [
++      testtools
++    ];
++  };
++
+   nativeCheckInputs = [
+     mock
+-  ];
+-
+-  checkPhase = ''
+-    ${python.interpreter} -m testtools.run fixtures.test_suite
+-  '';
++    pytestCheckHook
++  ] ++ passthru.optional-dependencies.streams;
+ 
+   meta = {
+     description = "Reusable state for writing clean tests and more";
+-    homepage = "https://pypi.python.org/pypi/fixtures";
++    homepage = "https://pypi.org/project/fixtures/";
++    changelog = "https://github.com/testing-cabal/fixtures/blob/${version}/NEWS";
+     license = lib.licenses.asl20;
+   };
+ }
