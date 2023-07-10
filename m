@@ -1,38 +1,55 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timetagger: unbreak
-Date: Mon, 10 Jul 2023 08:10:31 +0000
-Message-ID: <242610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timetagger: unbreak
+Date: Mon, 10 Jul 2023 08:10:32 +0000
+Message-ID: <242610.patch.bfb26144e7fb@nixpkgs.nixlore.dev>
+In-Reply-To: <242610@nixpkgs.nixlore.dev>
+References: <242610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242610/commits/bfb26144e7fb8c6839d076252ddc405fe3199700
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242610
-base-commit: f7ba6228388ca29d78e7322ab21ff51368294a9d
+ pkgs/development/python-modules/timetagger/default.nix | 1 -
+ pkgs/servers/timetagger/default.nix                    | 9 ++++-----
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
+index f0635aa8a8a0..04b093299394 100644
+--- a/pkgs/development/python-modules/timetagger/default.nix
++++ b/pkgs/development/python-modules/timetagger/default.nix
+@@ -59,6 +59,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/almarklein/timetagger/releases/tag/v${version}";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ matthiasbeyer ];
+-    broken = stdenv.isDarwin;
+   };
+ }
+diff --git a/pkgs/servers/timetagger/default.nix b/pkgs/servers/timetagger/default.nix
+index 2b060ed51740..8505a897a675 100644
+--- a/pkgs/servers/timetagger/default.nix
++++ b/pkgs/servers/timetagger/default.nix
+@@ -1,6 +1,4 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
++{ python3
+ 
+ , addr ? "127.0.0.1"
+ , port ? 8082
+@@ -24,9 +22,10 @@ python3.pkgs.buildPythonApplication {
+   installPhase = ''
+     mkdir -p $out/bin
+     echo "#!${python3.interpreter}" >> $out/bin/timetagger
+-    cat run.py >> $out/bin/timetagger
+-    sed -Ei 's,0\.0\.0\.0:80,${addr}:${toString port},' $out/bin/timetagger
++    cat timetagger/__main__.py >> $out/bin/timetagger
+     chmod +x $out/bin/timetagger
++    wrapProgram $out/bin/timetagger \
++      --set TIMETAGGER_BIND "${addr}:${toString port}"
+   '';
+ }
+ 
