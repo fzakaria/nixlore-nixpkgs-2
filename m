@@ -1,53 +1,67 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] easyrpg-player: update, enable on Darwin
-Date: Mon, 10 Jul 2023 09:52:00 +0000
-Message-ID: <242625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] liblcf: 0.7.0 -> 0.8
+Date: Mon, 10 Jul 2023 09:52:01 +0000
+Message-ID: <242625.patch.41b8228d5dee@nixpkgs.nixlore.dev>
+In-Reply-To: <242625@nixpkgs.nixlore.dev>
+References: <242625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242625/commits/41b8228d5dee849528a451d892f4fb4312b87fab
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- liblcf:
-  - 0.7.0 -> 0.8
-  - enable tests
-- easyrpg-player:
-  - 0.7.0 -> 0.8
-  - pull in patch for fmt10 (after its treewide bump in #233330)
-  - enable tests
-  - enable on Darwin
-
-On MIDI options on Darwin:
-- `wildmidi` on Darwin would require waiting for #242621
-- `fluidsynth` has a broken CMake config on all platforms, #242623
-
-![Screenshot_macOS_2023-07-08_13:02:48](https://github.com/NixOS/nixpkgs/assets/23431373/c6d98f87-40a4-42c8-a181-e3410244ca73)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242625
-base-commit: b9ebd80c7dbcdec2240c5baae334365eaf3d7230
+ pkgs/development/libraries/liblcf/default.nix | 30 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/liblcf/default.nix b/pkgs/development/libraries/liblcf/default.nix
+index 45bb7f5b60ed..b91b6ea709ad 100644
+--- a/pkgs/development/libraries/liblcf/default.nix
++++ b/pkgs/development/libraries/liblcf/default.nix
+@@ -1,19 +1,39 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, expat, icu }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, expat
++, icu
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "liblcf";
+-  version = "0.7.0";
++  version = "0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "EasyRPG";
+     repo = "liblcf";
+     rev = version;
+-    sha256 = "sha256-69cYZ8hJ92gK39gueaEoUM0K7BDWIQ/0NvcQ/6e3Sg8=";
++    hash = "sha256-jJGIsNw7wplTL5FBWGL8osb9255o9ZaWgl77R+RLDMM=";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  propagatedBuildInputs = [ expat icu ];
++  dtrictDeps = true;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  propagatedBuildInputs = [
++    expat
++    icu
++  ];
++
+   enableParallelBuilding = true;
++  enableParallelChecking = true;
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
+   meta = with lib; {
+     description = "Library to handle RPG Maker 2000/2003 and EasyRPG projects";
