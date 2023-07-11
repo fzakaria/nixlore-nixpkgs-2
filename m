@@ -1,102 +1,42 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.snuffleupagus: 0.7.0 -> 0.9.0
-Date: Tue, 11 Jul 2023 20:14:16 +0000
-Message-ID: <242918.patch.eb3677ff77d5@nixpkgs.nixlore.dev>
-In-Reply-To: <242918@nixpkgs.nixlore.dev>
-References: <242918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mkYarnPackage: use provided pname
+Date: Tue, 11 Jul 2023 20:16:09 +0000
+Message-ID: <242919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242918/commits/eb3677ff77d5acaa63aef7108899bb1a012f520f
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242919
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../php-packages/snuffleupagus/default.nix    | 31 +++++++++----------
- pkgs/top-level/php-packages.nix               |  4 ++-
- 2 files changed, 18 insertions(+), 17 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
-index 7a1c401b93aa..1fa1f4475ee4 100644
---- a/pkgs/development/php-packages/snuffleupagus/default.nix
-+++ b/pkgs/development/php-packages/snuffleupagus/default.nix
-@@ -1,37 +1,36 @@
--{ buildPecl
-+{ stdenv
-+, buildPecl
- , lib
-+, libiconv
- , php
- , fetchFromGitHub
- , pcre2
--, fetchpatch
-+, darwin
- }:
- 
- buildPecl rec {
-   pname = "snuffleupagus";
--  version = "0.7.0";
-+  version = "0.9.0";
-+
-   src = fetchFromGitHub {
-     owner = "jvoisin";
--    repo = pname;
-+    repo = "snuffleupagus";
-     rev = "v${version}";
--    sha256 = "1la6wa9xznc110b7isiy502x71mkvhisq6m8llhczpq4rs4nbcw2";
-+    hash = "sha256-1a4PYJ/j9BsoeF5V/KKGu7rqsL3YMo/FbaCBfNc4bfw=";
-   };
- 
-   buildInputs = [
-     pcre2
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk_11_0.frameworks.CoreFoundation
-+    darwin.apple_sdk_11_0.Libsystem
-+    libiconv
-   ];
- 
-   internalDeps = with php.extensions; [
-     session
-   ];
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/jvoisin/snuffleupagus/commit/3c528d9d03cec872382a6f400b5701a8fbfd59b4.patch";
--      sha256 = "0lnj4xcl867f477mha697d1py1nwxhl18dvvg40qgflpdbywlzns";
--      stripLen = 1;
--    })
--  ];
--
-   sourceRoot = "source/src";
- 
-   configureFlags = [
-@@ -42,10 +41,10 @@ buildPecl rec {
-     ./configure --enable-snuffleupagus
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Security module for php7 and php8 - Killing bugclasses and virtual-patching the rest!";
--    license = licenses.lgpl3Only;
-     homepage = "https://github.com/jvoisin/snuffleupagus";
--    maintainers = teams.php.members ++ [ maintainers.zupo ];
-+    license = lib.licenses.lgpl3Only;
-+    maintainers = lib.teams.php.members;
-   };
- }
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index f63a5f474260..ec47a9c5e65b 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -292,7 +292,9 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-     smbclient = callPackage ../development/php-packages/smbclient { };
- 
--    snuffleupagus = callPackage ../development/php-packages/snuffleupagus { };
-+    snuffleupagus = callPackage ../development/php-packages/snuffleupagus {
-+      inherit (pkgs) darwin;
-+    };
- 
-     sqlsrv = callPackage ../development/php-packages/sqlsrv { };
- 
+Before it was unexpectedly overwritten to the name in package.json which breaks meta.mainProgram and through that nix run nixpkgs#prettierd
+
+Closes #242898
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242919
+base-commit: 103a95600112846f804269ee21625456622ecd49
