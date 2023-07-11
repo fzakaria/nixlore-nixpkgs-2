@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-option: update to nix 2.15
-Date: Tue, 11 Jul 2023 15:12:48 +0000
-Message-ID: <237442.rc1259889656@nixpkgs.nixlore.dev>
-In-Reply-To: <237442.patch.38e917e4bf5f@nixpkgs.nixlore.dev>
-References: <237442@nixpkgs.nixlore.dev> <237442.patch.38e917e4bf5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Tue, 11 Jul 2023 16:50:36 +0000
+Message-ID: <237439.rc1260005655@nixpkgs.nixlore.dev>
+In-Reply-To: <237439.rc1241083854@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev> <237439.rc1241083854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237442#discussion_r1259889656
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1260005655
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-option/nixos-option.cc b/pkgs/tools/nix/nixos-option/nixos-option.cc
-> @@ -168,7 +170,14 @@ const std::string appendPath(const std::string & prefix, const std::string & suf
+> diff --git a/pkgs/test/named-hierarchy/reference/src/main.rs b/pkgs/test/named-hierarchy/reference/src/main.rs
+> @@ -0,0 +1,147 @@
 > [...]
->  
-> -bool forbiddenRecursionName(std::string name) { return (!name.empty() && name[0] == '_') || name == "haskellPackages"; }
-> +bool forbiddenRecursionName(const nix::Symbol symbol, const nix::SymbolTable & symbolTable) {
-> +    // note: this is created from a pointer
-> +    // According to standard, it may never point to null, and hence attempts to check against nullptr are not allowed.
-> +    // However, at the time of writing, I am not certain about the full implications of the omission of a nullptr check here.
-> +    const std::string & name = symbolTable[symbol];
-> +    # TODO: figure out why haskellPackages is not recursed here
+> +
+> +fn resolve_reference(
+> +    source: &PathBuf,
+> +    line: usize,
+> +    reference: PathBuf,
+> +    base_dir: &PathBuf,
+> +) -> Result<PathBuf> {
+> +    let mut rel_to_root = source.parent().unwrap().to_path_buf();
 
-```suggestion
-    // TODO: figure out why haskellPackages is not recursed here
-```
+This condition can never occur because this function is only called with files, which always have a parent. Because of this I think `unwrap` is okay here, but I'll add a comment justifying why
