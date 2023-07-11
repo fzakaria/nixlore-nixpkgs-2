@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cardinal: 22.12 -> 23.02
-Date: Mon, 10 Jul 2023 03:16:15 +0000
-Message-ID: <225753.merged.1688958975@nixpkgs.nixlore.dev>
-In-Reply-To: <225753@nixpkgs.nixlore.dev>
-References: <225753@nixpkgs.nixlore.dev>
+Subject: Re: fzf 0.39.0 missing runtime dependency bc
+Date: Tue, 11 Jul 2023 13:17:15 +0000
+Message-ID: <225579.closed.1689081435@nixpkgs.nixlore.dev>
+In-Reply-To: <225579@nixpkgs.nixlore.dev>
+References: <225579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225753
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225579
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 130e30de7d01ea215870c8d2f4d768444ef810d8.
+Closed.
