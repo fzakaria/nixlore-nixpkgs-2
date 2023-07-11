@@ -1,40 +1,78 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mercure: init at 0.15.5
-Date: Tue, 11 Jul 2023 19:34:23 +0000
-Message-ID: <242913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mercure: init at 0.15.5
+Date: Tue, 11 Jul 2023 19:34:24 +0000
+Message-ID: <242913.patch.13c1993891b4@nixpkgs.nixlore.dev>
+In-Reply-To: <242913@nixpkgs.nixlore.dev>
+References: <242913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242913/commits/13c1993891b44202ed72c508f7627baed4b24a0b
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds mercure package: https://github.com/dunglas/mercure
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242913
-base-commit: 47ab3596a7163c69d642235da3d88f9fbe95df03
+ pkgs/by-name/me/mercure/package.nix | 53 +++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/me/mercure/package.nix
+
+diff --git a/pkgs/by-name/me/mercure/package.nix b/pkgs/by-name/me/mercure/package.nix
+new file mode 100644
+index 000000000000..e90bd8d10ba4
+--- /dev/null
++++ b/pkgs/by-name/me/mercure/package.nix
+@@ -0,0 +1,53 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++, testers
++, mercure
++}:
++
++buildGoModule rec {
++  pname = "mercure";
++  version = "0.15.5";
++
++  src = fetchFromGitHub {
++    owner = "dunglas";
++    repo = "mercure";
++    rev = "v${version}";
++    hash = "sha256-DyKNKhxjnOfxYcp3w1nB6kxs9c4ZaHL0AN0Eb5vc6mA=";
++  };
++
++  sourceRoot = "source/caddy";
++
++  vendorHash = "sha256-2SZv6iwEZjq/50WwwupfHjbg0vNpff/Cn21nPqeHJMw=";
++
++  subPackages = [ "mercure" ];
++  excludedPackages = [ "../cmd/mercure" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X 'github.com/caddyserver/caddy/v2.CustomVersion=Mercure.rocks v${version} Caddy'"
++  ];
++
++  doCheck = false;
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      version = "v${version}";
++      package = mercure;
++      command = "mercure version";
++    };
++  };
++
++  meta = with lib; {
++    description = "An open, easy, fast, reliable and battery-efficient solution for real-time communications";
++    homepage = "https://github.com/dunglas/mercure";
++    changelog = "https://github.com/dunglas/mercure/releases/tag/v${version}";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ gaelreyrol ];
++    platforms = platforms.unix;
++    mainProgram = "mercure";
++  };
++}
