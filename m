@@ -1,92 +1,42 @@
-From: "Taj_ny" <79316397+taj-ny@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] klassy: init at 4.3.breeze5.27.5
-Date: Tue, 11 Jul 2023 11:34:26 +0000
-Message-ID: <242819.patch.49e83636d6ed@nixpkgs.nixlore.dev>
-In-Reply-To: <242819@nixpkgs.nixlore.dev>
-References: <242819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.desktop-notifier: 3.5.4 -> 3.5.6
+Date: Tue, 11 Jul 2023 11:36:22 +0000
+Message-ID: <242820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242819/commits/49e83636d6ed64d259e3986d9bcc1d0c74857208
-X-GitHub-Login: taj-ny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242820
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/klassy/default.nix | 53 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/data/themes/klassy/default.nix
+###### Description of changes
 
-diff --git a/pkgs/data/themes/klassy/default.nix b/pkgs/data/themes/klassy/default.nix
-new file mode 100644
-index 000000000000..5acfcabe0be7
---- /dev/null
-+++ b/pkgs/data/themes/klassy/default.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, wrapQtAppsHook
-+, cmake
-+, extra-cmake-modules
-+, frameworkintegration
-+, kdecoration
-+, kirigami2
-+, kcmutils
-+, qt5
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "klassy";
-+  version = "4.3.breeze5.27.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "paulmcauley";
-+    repo = "klassy";
-+    rev = version;
-+    hash = "sha256-2qs30L7U5kf1Yf+4Pgsjsyaqf9iIaeuRK25Xtn47AYI=";
-+  };
-+
-+  buildInputs = [
-+    frameworkintegration
-+    kcmutils
-+    kdecoration
-+    kirigami2
-+    qt5.qtx11extras
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    wrapQtAppsHook
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_INSTALL_PREFIX=$out"
-+    "-DCMAKE_BUILD_TYPE=Release"
-+    "-DBUILD_TESTING=OFF"
-+    "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON"
-+  ];
-+
-+  meta = {
-+    description = "A highly customizable binary Window Decoration and Application Style plugin for recent versions of the KDE Plasma desktop";
-+    homepage = "https://github.com/paulmcauley/klassy";
-+    changelog = "https://github.com/paulmcauley/klassy/releases/tag/${version}";
-+    license = with lib.licenses; [ bsd3 cc0 fdl12Plus gpl2Only gpl2Plus gpl3Only mit ];
-+    maintainers = with lib.maintainers; [ taj-ny ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37f3bfb16be2..82bc6a7cb59f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28914,6 +28914,8 @@ with pkgs;
- 
-   khmeros = callPackage ../data/fonts/khmeros { };
- 
-+  klassy = libsForQt5.callPackage ../data/themes/klassy { };
-+
-   knewave = callPackage ../data/fonts/knewave { };
- 
-   kochi-substitute = callPackage ../data/fonts/kochi-substitute { };
+https://github.com/samschott/desktop-notifier/releases/tag/v3.5.6
+
+"Remove importlib_resources dependency in favour of stdlib importlib.resources. This also fixes a breakage due to API changes in importlib_resources>=6.0."
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242820
+base-commit: 33fac37ed123525a4f9e29a554f9e9996dd9b008
