@@ -1,23 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxslt: fix cryptoSupport by making libgcrypt-config available
-Date: Tue, 11 Jul 2023 21:29:33 +0000
-Message-ID: <242920.rc1260302647@nixpkgs.nixlore.dev>
-In-Reply-To: <242920.rc1260300596@nixpkgs.nixlore.dev>
-References: <242920@nixpkgs.nixlore.dev> <242920.rc1260300596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.plugins: Update plugins when IDEs are being updated
+Date: Tue, 11 Jul 2023 21:30:34 +0000
+Message-ID: <242931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242920#discussion_r1260302647
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242931
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
-> @@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [
->      pkg-config
->      autoreconfHook
-> +  ] ++ lib.optionals cryptoSupport [
-> +    libgcrypt
+###### Description of changes
 
-It should not be there in the first place.
+Follow up to #242493 : When updating jetbrains IDEs, we need to update the plugins as well. This executes `update_plugins.py` when `update_ides.py` is called.
+
+I'm not a python programmer, so there might be better ways to resolve the path and call the subscript (tagging @GenericNerdyUsername for python expertise).
+
+// cc @Janik-Haag
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242931
+base-commit: a33592b499bed48ec9172e579988435fa584f6f7
