@@ -1,40 +1,51 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxslt: fix cryptoSupport by making libgcrypt-config available
-Date: Tue, 11 Jul 2023 20:41:54 +0000
-Message-ID: <242920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxslt: fix cryptoSupport
+Date: Tue, 11 Jul 2023 20:41:55 +0000
+Message-ID: <242920.patch.b68733f8933d@nixpkgs.nixlore.dev>
+In-Reply-To: <242920@nixpkgs.nixlore.dev>
+References: <242920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242920/commits/b68733f8933db91041cf7437f69612d22d178d65
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Regardless of whether you configure `--with-crypto` or `--without-crypto` libxslt's configure never fails. That's why it went unnoticed for so long.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242920
-base-commit: 5d4e2df396e60851f1f3ab02530559d996e4e41c
+ pkgs/development/libraries/libxslt/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index 1938c523006b..fd09ef0480d2 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
++  ] ++ lib.optionals cryptoSupport [
++    libgcrypt
+   ];
+ 
+   buildInputs = [
+@@ -42,8 +44,6 @@ stdenv.mkDerivation rec {
+     libxml2.py
+     python
+     ncurses
+-  ] ++ lib.optionals cryptoSupport [
+-    libgcrypt
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -58,6 +58,10 @@ stdenv.mkDerivation rec {
+     (lib.optionalString pythonSupport "PYTHON=${python.pythonOnBuildForHost.interpreter}")
+   ] ++ lib.optionals (!cryptoSupport) [
+     "--without-crypto"
++  ] ++ lib.optionals cryptoSupport [
++    # not ideal to use -config scripts but it's not possible switch it to pkg-config
++    # binaries in dev have a for build shebang
++    "LIBGCRYPT_CONFIG=${lib.getExe' (lib.getDev libgcrypt) "libgcrypt-config"}"
+   ];
+ 
+   enableParallelBuilding = true;
