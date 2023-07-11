@@ -1,39 +1,41 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "jowi-dev" <jowi-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrapGAppsHook4: fix gtk4 for the wrong system
-Date: Tue, 11 Jul 2023 01:21:36 +0000
-Message-ID: <242743.patch.492d79155515@nixpkgs.nixlore.dev>
-In-Reply-To: <242743@nixpkgs.nixlore.dev>
-References: <242743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add telekasten
+Date: Tue, 11 Jul 2023 01:22:26 +0000
+Message-ID: <242744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242743/commits/492d7915551564ad80a52310a20d513b808ed774
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242744
+X-GitHub-Login: jowi-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtk3(gtk4) is in depsTargetTargetPropagated while without splicing this
-gtk3(gtk4) will be for hostTarget
-and when wrapGAppsHook4 is in nativeBuildInputs
-packages in depsTargetTargetPropagated will be treated like buildInputs
+###### Description of changes
+Adds a telescope based vim plugin to the list of nixpkgs - https://github.com/renerocksai/telekasten.nvim
 
-fixes pkgsCross.aarch64-multiplatform.gnome.zenity
+I tried to alphabetize as seems to be the pattern; if there is objection to prefixing the plugin with `telescope` please let me know.
 
-(cherry picked from commit 0b96527d9a2d19c5055d8540918f2dce8a1fe9da)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e649a256a69..7287d40de49d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1227,7 +1227,7 @@ with pkgs;
-     makeWrapper = makeBinaryWrapper;
-   };
- 
--  wrapGAppsHook4 = wrapGAppsHook.override { gtk3 = gtk4; };
-+  wrapGAppsHook4 = wrapGAppsHook.override { gtk3 = __splicedPackages.gtk4; };
- 
-   wrapGAppsNoGuiHook = wrapGAppsHook.override { isGraphical = false; };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/242744
+base-commit: 2779a581d3a8f2e484a73bad0250d8663fcb6ca4
