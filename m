@@ -1,27 +1,24 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "luiswirth" <luiswirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openocd-rp2040: init at version 0.12.0
-Date: Tue, 11 Jul 2023 20:46:06 +0000
-Message-ID: <179713.rc1260263094@nixpkgs.nixlore.dev>
-In-Reply-To: <179713.rc1246876321@nixpkgs.nixlore.dev>
-References: <179713@nixpkgs.nixlore.dev> <179713.rc1246876321@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jul 2023 22:08:08 +0000
+Message-ID: <179713.c1631572972@nixpkgs.nixlore.dev>
+In-Reply-To: <179713@nixpkgs.nixlore.dev>
+References: <179713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#discussion_r1260263094
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#issuecomment-1631572972
+X-GitHub-Login: luiswirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/openocd-rp2040/default.nix b/pkgs/development/embedded/openocd-rp2040/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  postInstall = lib.optionalString stdenv.isLinux ''
-> +    mkdir -p "$out/etc/udev/rules.d"
-> +    rules="$out/share/openocd/contrib/60-openocd.rules"
-> +    if [ ! -f "$rules" ]; then
-> +        echo "$rules is missing, must update the Nix file."
-> +        exit 1
-> +    fi
+I'm currently trying out if I can remove the `leaveDotGit`, but I keep running into different issues.
 
-fair enough
+Apparently the git hash has changed again. How can this happen, if the revision stays the same? I'm very confused. I'm now at
+`sha256-VtaqIgf63t7/o8KSxqYUgPcwj0crxQSTOCbmepx+vPw=`
+
+After removing `leaveDotGit` the build `nix-build -A openocd-rp2040` failed and I wanted to put it back in. But now the build still fails with the same error as without the `leaveDotGit`
+```
+> fatal: not a git repository (or any of the parent directories): .git
+```
+Do I have to clean something such that the build starts from a clean slate?
