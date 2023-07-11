@@ -1,40 +1,45 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio: 21.5.0 -> 21.6.1
-Date: Tue, 11 Jul 2023 15:47:56 +0000
-Message-ID: <242870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawio: 21.5.0 -> 21.6.1
+Date: Tue, 11 Jul 2023 15:47:57 +0000
+Message-ID: <242870.patch.2618753327b9@nixpkgs.nixlore.dev>
+In-Reply-To: <242870@nixpkgs.nixlore.dev>
+References: <242870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242870/commits/2618753327b9897f5e01fe62485d0778606149e7
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update drawio to [the latest version](https://github.com/jgraph/drawio-desktop/releases/tag/v21.6.1)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242870
-base-commit: 4d8e3794dfa2c3e6d8fd5d3718d877ba7c3cc3c2
+ pkgs/applications/graphics/drawio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+index 2e56e8b691e5..10ba1013b812 100644
+--- a/pkgs/applications/graphics/drawio/default.nix
++++ b/pkgs/applications/graphics/drawio/default.nix
+@@ -14,19 +14,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "drawio";
+-  version = "21.5.0";
++  version = "21.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jgraph";
+     repo = "drawio-desktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-Eh3QRVeWd/RDEBnuYpFeNF96bt7bGpNkNFwWaTdYeCE=";
++    hash = "sha256-60fOecWDYGkn4rJzxmum14L4IAaHAG+uKyjNo9nkVHg=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    hash = "sha256-PcE3PhK4jIRx089A8nnZBvYwWpjeTtGFwAMGwbfVS5E=";
++    hash = "sha256-Knk9ys8Kjk1QOl80vmIA2H6wP8Mj6iNcmb/bR4zMQgw=";
+   };
+ 
+   nativeBuildInputs = [
