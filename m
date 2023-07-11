@@ -1,22 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gedit: fix cross compilation
-Date: Tue, 11 Jul 2023 15:34:25 +0000
-Message-ID: <242756.rc1259918090@nixpkgs.nixlore.dev>
-In-Reply-To: <242756.patch.d48573ec1f67@nixpkgs.nixlore.dev>
-References: <242756@nixpkgs.nixlore.dev> <242756.patch.d48573ec1f67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: revert change to RuntimeDirectoryMode
+Date: Tue, 11 Jul 2023 15:36:34 +0000
+Message-ID: <242863.c1631052309@nixpkgs.nixlore.dev>
+In-Reply-To: <242863@nixpkgs.nixlore.dev>
+References: <242863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242756#discussion_r1259918090
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242863#issuecomment-1631052309
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/gedit/default.nix b/pkgs/applications/editors/gedit/default.nix
-> @@ -55,6 +56,7 @@ stdenv.mkDerivation rec {
->      vala
->      wrapGAppsHook
->      gtk-doc
-> +    gobject-introspection
-
-:+1: when building without strictDeps gobject-introspection used to come from libpeas propagatedBuildInputs
+If nginx is used, fix for the error is present here - https://github.com/NixOS/nixpkgs/pull/218020/files#diff-8fc27249c6db4db29555807acb61dd85c6118492c05b1696ff92183dd4266277R707-R709
