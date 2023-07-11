@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: dev-2023-05 -> dev-2023-07
-Date: Tue, 11 Jul 2023 09:09:18 +0000
-Message-ID: <242632.c1630450078@nixpkgs.nixlore.dev>
-In-Reply-To: <242632@nixpkgs.nixlore.dev>
-References: <242632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: init at 3.5.0
+Date: Tue, 11 Jul 2023 09:10:45 +0000
+Message-ID: <242681.rc1259448354@nixpkgs.nixlore.dev>
+In-Reply-To: <242681.rc1259281657@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev> <242681.rc1259281657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242632#issuecomment-1630450078
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1259448354
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +
+> +  # Crystal compiler has a strange issue with OpenSSL. The project will not compile due to
+> +  # main_module:(.text+0x6f0): undefined reference to `SSL_library_init'
+> +  # There is an explanation for this https://danilafe.com/blog/crystal_nix_revisited/
+> +  # Shortly, adding pkg-config to buildInputs along with openssl fixes the issue.
+> +
+> +  nativeBuildInputs = [ gtk3 glib gobject-introspection wrapGAppsHook4 ];
+> +  buildInputs = [ libadwaita gtk4 openssl libxml2 pkg-config ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2414
+It really works, thank you, don't know why i can't build before, but now it's ok.
