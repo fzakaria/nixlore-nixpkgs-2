@@ -1,23 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion: The future of SDKs on Darwin
-Date: Tue, 11 Jul 2023 06:00:21 +0000
-Message-ID: <242666.c1630190655@nixpkgs.nixlore.dev>
-In-Reply-To: <242666@nixpkgs.nixlore.dev>
-References: <242666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.2.0 -> 1.2.2
+Date: Tue, 11 Jul 2023 06:03:48 +0000
+Message-ID: <242723.r1523481391@nixpkgs.nixlore.dev>
+In-Reply-To: <242723@nixpkgs.nixlore.dev>
+References: <242723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-1630190655
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242723#pullrequestreview-1523481391
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What channel do they use by default?
+Approved.
 
-The official installer uses unstable. I don't understand what exactly the detsys installer does here.
-
-They do cite what they don't do:
-
-* `nix-channel --update` is not run, `~/.nix-channels` is not provisioned
-
-But I haven't gone through it to understand the full implications.
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
