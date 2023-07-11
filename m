@@ -1,17 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.publicsuffixlist: 0.10.0.20230702 -> 0.10.0.20230711
+Subject: [PATCH 2/2] libremidi: unstable-2023-05-05 -> 3.0
 Date: Tue, 11 Jul 2023 19:20:28 +0000
-Message-ID: <242902.r1525012875@nixpkgs.nixlore.dev>
-In-Reply-To: <242902@nixpkgs.nixlore.dev>
-References: <242902@nixpkgs.nixlore.dev>
+Message-ID: <242909.patch.15f0d2fb4feb@nixpkgs.nixlore.dev>
+In-Reply-To: <242909@nixpkgs.nixlore.dev>
+References: <242909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242902#pullrequestreview-1525012875
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242909/commits/15f0d2fb4feb64e24c66294ae93b9f2d162d857e
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/development/libraries/libremidi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+diff --git a/pkgs/development/libraries/libremidi/default.nix b/pkgs/development/libraries/libremidi/default.nix
+index 63a7f0ce5287..d88ebeea3fb5 100644
+--- a/pkgs/development/libraries/libremidi/default.nix
++++ b/pkgs/development/libraries/libremidi/default.nix
+@@ -9,15 +9,15 @@
+ , stdenv
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "libremidi";
+-  version = "unstable-2023-05-05";
++  version = "3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jcelerier";
+     repo = "libremidi";
+-    rev = "cd2e52d59c8ecc97d751619072c4f4271fa82455";
+-    hash = "sha256-CydoCprxqDl5FXjtgT+AckaRTqQAlCDwwrnPDK17A6o=";
++    rev = "v${version}";
++    hash = "sha256-aO83a0DmzwjYXDlPIsn136EkDF0406HadTXPoGuVF6I=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
