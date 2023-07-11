@@ -1,50 +1,28 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.geonames: init at 0.3.0
-Date: Tue, 11 Jul 2023 09:34:31 +0000
-Message-ID: <241259.rc1259477044@nixpkgs.nixlore.dev>
-In-Reply-To: <241259.rc1253831261@nixpkgs.nixlore.dev>
-References: <241259@nixpkgs.nixlore.dev> <241259.rc1253831261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
+Date: Tue, 11 Jul 2023 09:35:02 +0000
+Message-ID: <241537.rc1259477698@nixpkgs.nixlore.dev>
+In-Reply-To: <241537.rc1257390276@nixpkgs.nixlore.dev>
+References: <241537@nixpkgs.nixlore.dev> <241537.rc1257390276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241259#discussion_r1259477044
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1259477698
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/development/geonames/default.nix b/pkgs/desktops/lomiri/development/geonames/default.nix
-> @@ -0,0 +1,116 @@
+> diff --git a/pkgs/development/python-modules/orange-widget-base/default.nix b/pkgs/development/python-modules/orange-widget-base/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
+> +  propagatedBuildInputs = [
+> +    pyqt5
+> +    pyqtwebengine
+> +    matplotlib
+> +    orange-canvas-core
+> +    pyqtgraph
+> +    typing-extensions
 > +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DWANT_DOC=${lib.boolToString withDocumentation}"
-> +    "-DWANT_DEMO=${lib.boolToString withExamples}"
-> +    "-DWANT_TESTS=${lib.boolToString finalAttrs.doCheck}"
-> +    # Keeps finding & using glib-compile-resources from buildInputs otherwise
-> +    "-DCMAKE_PROGRAM_PATH=${lib.makeBinPath [ buildPackages.glib.dev ]}"
 
-```bash
-[nix-shell:~/.cache/nixpkgs-review/pr-241259/nixpkgs]$ git diff
-
-pkgs/desktops/lomiri/development/geonames/default.nix
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-───────────────────────────────────────┐
-85: stdenv.mkDerivation (finalAttrs: { │
-───────────────────────────────────────┘
-    "-DWANT_DEMO=${lib.boolToString withExamples}"
-    "-DWANT_TESTS=${lib.boolToString finalAttrs.doCheck}"
-    # Keeps finding & using glib-compile-resources from buildInputs otherwise
-    "-DCMAKE_PROGRAM_PATH=${lib.makeBinPath [ buildPackages.glib.dev ]}"
-    #"-DCMAKE_PROGRAM_PATH=${lib.makeBinPath [ buildPackages.glib.dev ]}"
-  ];
-
-  preInstall = lib.optionalString withDocumentation ''
-
-[nix-shell:~/.cache/nixpkgs-review/pr-241259/nixpkgs]$ nix-build -A lomiri.geonames --argstr crossSystem riscv64-linux
-/nix/store/3m45psnzk57q55zy8xgwd2q449a4jahq-geonames-riscv64-unknown-linux-gnu-0.3.0
-
-```
-
-Unable to reproduce build failure
+setup.py tells us what we need.:)
+https://github.com/biolab/orange-widget-base/blob/ebc5230289b3b6e27b0887dfe77439276f269cc4/setup.py#L61
