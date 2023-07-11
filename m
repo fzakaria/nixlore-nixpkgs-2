@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 21.5.0 -> 21.6.1
-Date: Tue, 11 Jul 2023 21:29:26 +0000
-Message-ID: <242870.merged.1689110966@nixpkgs.nixlore.dev>
-In-Reply-To: <242870@nixpkgs.nixlore.dev>
-References: <242870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxslt: fix cryptoSupport by making libgcrypt-config available
+Date: Tue, 11 Jul 2023 21:29:33 +0000
+Message-ID: <242920.rc1260302647@nixpkgs.nixlore.dev>
+In-Reply-To: <242920.rc1260300596@nixpkgs.nixlore.dev>
+References: <242920@nixpkgs.nixlore.dev> <242920.rc1260300596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242870
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242920#discussion_r1260302647
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a33592b499bed48ec9172e579988435fa584f6f7.
+> diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+> @@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [
+>      pkg-config
+>      autoreconfHook
+> +  ] ++ lib.optionals cryptoSupport [
+> +    libgcrypt
+
+It should not be there in the first place.
