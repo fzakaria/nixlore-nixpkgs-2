@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] folly: 2023.02.27.00 -> 2023.12.25.00
-Date: Thu, 06 Jul 2023 03:40:54 +0000
-Message-ID: <223027.c1622920461@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jul 2023 04:20:23 +0000
+Message-ID: <223027.c1630089301@nixpkgs.nixlore.dev>
 In-Reply-To: <223027@nixpkgs.nixlore.dev>
 References: <223027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223027#issuecomment-1622920461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223027#issuecomment-1630089301
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for folly is: https://github.com/facebook/folly
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/facebook/folly/releases/tag/v2023.07.03.00)
+- [Release on GitHub](https://github.com/facebook/folly/releases/tag/v2023.07.10.00)
 
-- [Compare changes on GitHub](https://github.com/facebook/folly/compare/v2023.02.27.00...v2023.07.03.00)
+- [Compare changes on GitHub](https://github.com/facebook/folly/compare/v2023.02.27.00...v2023.07.10.00)
 
 ###### Impact
 
@@ -34,8 +34,8 @@ meta.homepage for folly is: https://github.com/facebook/folly
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2023.07.03.00 with grep in /nix/store/x8w76jksxg2aprnbiw8cl8jv0xn38m6f-folly-2023.07.03.00
-- found 2023.07.03.00 in filename of file in /nix/store/x8w76jksxg2aprnbiw8cl8jv0xn38m6f-folly-2023.07.03.00
+- found 2023.07.10.00 with grep in /nix/store/w924nssprwkqjrmyilkx3vysc1visabm-folly-2023.07.10.00
+- found 2023.07.10.00 in filename of file in /nix/store/w924nssprwkqjrmyilkx3vysc1visabm-folly-2023.07.10.00
 
 ---
 
@@ -74,7 +74,7 @@ wdt
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/x8w76jksxg2aprnbiw8cl8jv0xn38m6f-folly-2023.07.03.00 \
+nix-store -r /nix/store/w924nssprwkqjrmyilkx3vysc1visabm-folly-2023.07.10.00 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -86,12 +86,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A folly https://github.com/r-ryantm/nixpkgs/archive/f622c151e07ab5b285801777b2a562cf5ac39477.tar.gz
+nix-build -A folly https://github.com/r-ryantm/nixpkgs/archive/b285643548e177bca49ac1afaf9743c7d3409bac.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/x8w76jksxg2aprnbiw8cl8jv0xn38m6f-folly-2023.07.03.00
-ls -la /nix/store/x8w76jksxg2aprnbiw8cl8jv0xn38m6f-folly-2023.07.03.00/bin
+ls -la /nix/store/w924nssprwkqjrmyilkx3vysc1visabm-folly-2023.07.10.00
+ls -la /nix/store/w924nssprwkqjrmyilkx3vysc1visabm-folly-2023.07.10.00/bin
 ```
 ---
 
