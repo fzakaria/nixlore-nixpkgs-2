@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] firefox-{,bin-}unwrapped: 115.0.1 -> 115.0.2; firefox-esr-115-unwrapped: 115.0esr -> 115.0.2esr
-Date: Tue, 11 Jul 2023 23:11:22 +0000
-Message-ID: <242876.merged.1689117082@nixpkgs.nixlore.dev>
-In-Reply-To: <242876@nixpkgs.nixlore.dev>
-References: <242876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gex: 0.4.0 -> 0.5.0
+Date: Tue, 11 Jul 2023 23:12:22 +0000
+Message-ID: <242765.rc1260373961@nixpkgs.nixlore.dev>
+In-Reply-To: <242765.rc1259898131@nixpkgs.nixlore.dev>
+References: <242765@nixpkgs.nixlore.dev> <242765.rc1259898131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242876
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242765#discussion_r1260373961
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as a4b53e68523aa2511b6e6242cc267031baabe0ed.
+> diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
+> @@ -8,24 +8,25 @@
+> [...]
+>  
+>    meta = with lib; {
+>      description = "Git Explorer: cross-platform git workflow improvement tool inspired by Magit";
+>      homepage = "https://github.com/Piturnah/gex";
+> +    changelog = "https://github.com/Piturnah/gex/releases/tag/${src.rev}";
+>      license = with licenses; [ asl20 /* or */ mit ];
+> -    maintainers = with maintainers; [ azd325 Br1ght0ne ];
+> +    maintainers = with maintainers; [ azd325 Br1ght0ne evanrichter ];
+
+@SuperSandro2000 I think this is resolved now!
