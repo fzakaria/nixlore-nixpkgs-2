@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: https://github.com/kjuulh/tree-sitter-hurl
-Date: Tue, 11 Jul 2023 14:44:14 +0000
-Message-ID: <242805.c1630964306@nixpkgs.nixlore.dev>
-In-Reply-To: <242805@nixpkgs.nixlore.dev>
-References: <242805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gex: 0.4.0 -> 0.5.0
+Date: Tue, 11 Jul 2023 14:45:53 +0000
+Message-ID: <242765.r1524455396@nixpkgs.nixlore.dev>
+In-Reply-To: <242765@nixpkgs.nixlore.dev>
+References: <242765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242805#issuecomment-1630964306
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242765#pullrequestreview-1524455396
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was added to nvim-treesitter https://github.com/nvim-treesitter/nvim-treesitter/pull/5065 and #242856 is adding it to nixpkgs with the nvim-treesitter update
+Approved.
+
+Reviewed-by: Azd325 <Azd325@users.noreply.github.com>
