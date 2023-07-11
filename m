@@ -1,30 +1,17 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] obs-studio-plugins.advanced-scene-switcher: allow write access to `deps/libremidi`.
-Date: Tue, 11 Jul 2023 19:20:27 +0000
-Message-ID: <242909.patch.44763a1e4ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <242909@nixpkgs.nixlore.dev>
-References: <242909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.publicsuffixlist: 0.10.0.20230702 -> 0.10.0.20230711
+Date: Tue, 11 Jul 2023 19:20:28 +0000
+Message-ID: <242902.r1525012875@nixpkgs.nixlore.dev>
+In-Reply-To: <242902@nixpkgs.nixlore.dev>
+References: <242902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242909/commits/44763a1e4ea4d8dc03c01a280f2f87360a46431e
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242902#pullrequestreview-1525012875
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/advanced-scene-switcher/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-index 428f5167907b..f2df05ceca30 100644
---- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
- 
-   postUnpack = ''
-     cp -r ${libremidi.src}/* $sourceRoot/deps/libremidi
-+    chmod -R +w $sourceRoot/deps/libremidi
-   '';
- 
-   postInstall = ''
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
