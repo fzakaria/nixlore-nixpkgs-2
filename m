@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hy: 0.26.0 -> 0.27.0
-Date: Tue, 11 Jul 2023 07:23:10 +0000
-Message-ID: <242780.patch.d3314ac57a63@nixpkgs.nixlore.dev>
-In-Reply-To: <242780@nixpkgs.nixlore.dev>
-References: <242780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: init at 3.5.0
+Date: Tue, 11 Jul 2023 07:23:39 +0000
+Message-ID: <242681.c1630288938@nixpkgs.nixlore.dev>
+In-Reply-To: <242681@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242780/commits/d3314ac57a6354177872d36e8841c1d901e33a88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#issuecomment-1630288938
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hy/default.nix b/pkgs/development/python-modules/hy/default.nix
-index aed8e99e0f84..24a83d74fd7e 100644
---- a/pkgs/development/python-modules/hy/default.nix
-+++ b/pkgs/development/python-modules/hy/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "hy";
--  version = "0.26.0";
-+  version = "0.27.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "hylang";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Ow3FAiH97lSaI3oSx702+jgScfNgf+JstuDpgPSB8LM=";
-+    hash = "sha256-Emzz6m5voH3dCAw7/7d0XLlLEEOjnfrVNZ8WWKa38Ow=";
-   };
- 
-   # https://github.com/hylang/hy/blob/1.0a4/get_version.py#L9-L10
+Also just FYI, as I see you used the github interface to accept the review changes, you will  need to squash and force-push the commits for this PR at the end before it gets approved (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#writing-good-commit-messages)
