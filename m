@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flowblade: 2.10.0.3 -> 2.10.0.4
-Date: Tue, 11 Jul 2023 09:36:06 +0000
-Message-ID: <242800.patch.4ac377076f42@nixpkgs.nixlore.dev>
-In-Reply-To: <242800@nixpkgs.nixlore.dev>
-References: <242800@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ast-grep: 0.7.2 -> 0.8.0
+Date: Tue, 11 Jul 2023 09:36:07 +0000
+Message-ID: <242799.patch.727f936b8402@nixpkgs.nixlore.dev>
+In-Reply-To: <242799@nixpkgs.nixlore.dev>
+References: <242799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242800/commits/4ac377076f426b637fd2734841daf4028b67e435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242799/commits/727f936b840267f14d6ba6e43653aba4ee383f9a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/flowblade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/ast-grep/ast-grep/compare/0.7.2...0.8.0
 
-diff --git a/pkgs/applications/video/flowblade/default.nix b/pkgs/applications/video/flowblade/default.nix
-index 0f36881676a8..7e85b65de35f 100644
---- a/pkgs/applications/video/flowblade/default.nix
-+++ b/pkgs/applications/video/flowblade/default.nix
-@@ -5,13 +5,13 @@
+Changelog: https://github.com/ast-grep/ast-grep/blob/0.8.0/CHANGELOG.md
+---
+ pkgs/development/tools/misc/ast-grep/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/ast-grep/default.nix b/pkgs/development/tools/misc/ast-grep/default.nix
+index 692d1b82c5c4..35ec0cb05ed4 100644
+--- a/pkgs/development/tools/misc/ast-grep/default.nix
++++ b/pkgs/development/tools/misc/ast-grep/default.nix
+@@ -6,16 +6,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "flowblade";
--  version = "2.10.0.3";
-+  version = "2.10.0.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "ast-grep";
+-  version = "0.7.2";
++  version = "0.8.0";
  
    src = fetchFromGitHub {
-     owner = "jliljebl";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-WsSW0DZS1tkUkwUPLgZJUXlztRQXwYau2UMKKRqXfJ0=";
-+    sha256 = "sha256-IjutDCp+wrvXSQzvELuPMdW/16Twi0ee8VjdAFyi+OE=";
+     owner = "ast-grep";
+     repo = "ast-grep";
+     rev = version;
+-    hash = "sha256-BsB1L/nClJIlSLWaS6UBdj8/0sNZCwfzUdbLNyQKJms=";
++    hash = "sha256-jLb2xMrsBuw+ty1S4X+YdvPfiDyDUuLdJH5dw+e+9Pk=";
    };
  
-   buildInputs = [
+-  cargoHash = "sha256-DEnK1+iPIp0dpkVOME0h1LoAm0etKDCU8TfmPb+A0uM=";
++  cargoHash = "sha256-ayzR0LjKPXWgtMFznjDDFJM4Ef2HW1HK8aOCcDiwvAA=";
+ 
+   # error: linker `aarch64-linux-gnu-gcc` not found
+   postPatch = ''
