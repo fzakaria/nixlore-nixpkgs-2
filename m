@@ -1,27 +1,36 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: init at 3.5.0
+Subject: [PATCH 1/1] appflowy: 0.2.5 -> 0.2.6
 Date: Tue, 11 Jul 2023 15:58:16 +0000
-Message-ID: <242681.rc1259948092@nixpkgs.nixlore.dev>
-In-Reply-To: <242681.rc1259288059@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev> <242681.rc1259288059@nixpkgs.nixlore.dev>
+Message-ID: <242871.patch.346351b7832a@nixpkgs.nixlore.dev>
+In-Reply-To: <242871@nixpkgs.nixlore.dev>
+References: <242871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1259948092
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242871/commits/346351b7832a4d4d89a30f71c877d22b24623c37
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +      name = "gettext";
-> +      hash = "sha256-bAY9KevacmclaNP9Ic83EqK/OPz5mSLFKCRncAKpR/g=";
-> +    })
-> +    (fetchFromGitHub {
-> +      owner = "hugopl";
-> +      repo = "version_from_shard";
-> +      rev = "refs/tags/v1.2.5";
-> +      name = "version_from_shard";
+---
+ pkgs/applications/office/appflowy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Removed in https://github.com/NixOS/nixpkgs/pull/242681/commits/1de87e0e063a584308d57a83df37c752e7968fcb
+diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
+index 7744da8d1077..80bcb2ae918b 100644
+--- a/pkgs/applications/office/appflowy/default.nix
++++ b/pkgs/applications/office/appflowy/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "appflowy";
+-  version = "0.2.5";
++  version = "0.2.6";
+ 
+   src = fetchzip {
+     url = "https://github.com/AppFlowy-IO/appflowy/releases/download/${version}/AppFlowy_x86_64-unknown-linux-gnu_ubuntu-20.04.tar.gz";
+-    sha256 = "sha256-lNu1Pl1SFFwGPLIvCldbCLC3pESnjW6ekSAwPOe85FY=";
++    sha256 = "sha256-e7nzJ81rMehpxwsbOlwnMh1jzCsGwc+kAo/6+AcCiLE=";
+     stripRoot = false;
+   };
+ 
