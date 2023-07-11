@@ -1,15 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "adm-conhub" <adm-conhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.14.9_=E2=86=92_0.14.10?=
-Date: Tue, 11 Jul 2023 16:06:44 +0000
-Message-ID: <242817.merged.1689091604@nixpkgs.nixlore.dev>
-In-Reply-To: <242817@nixpkgs.nixlore.dev>
-References: <242817@nixpkgs.nixlore.dev>
+Subject: Package request: lightdm-webkit2-greeter
+Date: Tue, 11 Jul 2023 16:14:25 +0000
+Message-ID: <242872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242817
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242872
+X-GitHub-Login: adm-conhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fa2f209b0f21f86f8e93c2d7aadfcc03d9baf33.
+**Project description**
+
+A modern, visually appealing greeter for LightDM.
+
+**Metadata**
+
+* homepage URL: https://github.com/MerkeX/Lightdm-webkit2-greeter
+* source URL: https://github.com/MerkeX/Lightdm-webkit2-greeter
+* license: GPL-V3
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242872
