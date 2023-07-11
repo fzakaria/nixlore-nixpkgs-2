@@ -1,17 +1,30 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.plugins: update
-Date: Tue, 11 Jul 2023 13:16:36 +0000
-Message-ID: <242493.c1630814556@nixpkgs.nixlore.dev>
-In-Reply-To: <242493@nixpkgs.nixlore.dev>
-References: <242493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlr-which-key: init at 0.1.0
+Date: Tue, 11 Jul 2023 13:17:48 +0000
+Message-ID: <242456.rc1259723996@nixpkgs.nixlore.dev>
+In-Reply-To: <242456.patch.a905df379928@nixpkgs.nixlore.dev>
+References: <242456@nixpkgs.nixlore.dev> <242456.patch.a905df379928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242493#issuecomment-1630814556
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242456#discussion_r1259723996
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay one last thing some one suggested we could do `jetbrains.plugins: update` which I think sounds good and other updates like vimPlugins or gnomeExtensions also don't give any further information so I would change it to that. Sorry for all the trouble. 
+> diff --git a/pkgs/tools/wayland/wlr-which-key/default.nix b/pkgs/tools/wayland/wlr-which-key/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    pango
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Keymap manager for wlroots-based compositors";
+> +    homepage = "https://github.com/MaxVerevkin/wlr-which-key";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ xlambein ];
 
-I'll merge this If you answer the question above and change the commit message a last time. Sorry :see_no_evil:
+```suggestion
+    maintainers = with maintainers; [ xlambein ];
+    platforms = platforms.linux;
+```
