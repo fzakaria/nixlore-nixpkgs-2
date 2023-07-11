@@ -1,17 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wireless: reimplement secrets using ext_password_backend
-Date: Mon, 10 Jul 2023 19:23:01 +0000
-Message-ID: <180872.c1629588244@nixpkgs.nixlore.dev>
-In-Reply-To: <180872@nixpkgs.nixlore.dev>
-References: <180872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolliedelayxt.lv2: init at unstable-2017-10-25
+Date: Tue, 11 Jul 2023 20:08:28 +0000
+Message-ID: <180997.rc1260226739@nixpkgs.nixlore.dev>
+In-Reply-To: <180997.rc1257664210@nixpkgs.nixlore.dev>
+References: <180997@nixpkgs.nixlore.dev> <180997.rc1257664210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180872#issuecomment-1629588244
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180997#discussion_r1260226739
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased this branch to the latest master. I tried to patch the current wpa_supplicant, but the patches don't apply cleanly and I don't have time to do a backport. So, unless someone does it, this will have to wait for version 2.11.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2172,6 +2172,8 @@ with pkgs;
+>  
+>    bmap-tools = callPackage ../tools/misc/bmap-tools { };
+>  
+> +  bolliedelayxt.lv2 = callPackage ../applications/audio/bolliedelayxt.lv2 { };
 
-The good news is that now we have tests checking both WPA2 and WPA3: the tests will pass once wpa_supplicant bugs are fixed and this PR can be merged.
+Thanks!
