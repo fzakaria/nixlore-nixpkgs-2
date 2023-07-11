@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dufresnep" <dufresnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.array-record: init at 0.4.0
-Date: Tue, 11 Jul 2023 22:45:01 +0000
-Message-ID: <241469.merged.1689115501@nixpkgs.nixlore.dev>
-In-Reply-To: <241469@nixpkgs.nixlore.dev>
-References: <241469@nixpkgs.nixlore.dev>
+Subject: Re: Package request: boswars
+Date: Tue, 11 Jul 2023 23:57:20 +0000
+Message-ID: <241255.c1631656609@nixpkgs.nixlore.dev>
+In-Reply-To: <241255@nixpkgs.nixlore.dev>
+References: <241255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241255#issuecomment-1631656609
+X-GitHub-Login: dufresnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e09ea7a6cf4cf6a867cac1ff0b4436e02160911.
+From doc install.html:
+```
+libsdl liblua5.1 libtheora libogg libpng12 libsdl1.2 libvorbis libgl1-mesa
+
+```
+
+I think we could add some facultative: libtheora, libogg and libvorbis (they might not be used up to now, but could be used in future changes).
+
+Actually, I took that doc from HEAD rather than latest released... also this wrongly stlil say libsdl1.2, where it have been changed to use libsdl2.
