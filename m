@@ -1,17 +1,23 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] github-runner: 2.305.0 -> 2.306.0
-Date: Tue, 11 Jul 2023 05:58:51 +0000
-Message-ID: <242619.r1523476355@nixpkgs.nixlore.dev>
-In-Reply-To: <242619@nixpkgs.nixlore.dev>
-References: <242619@nixpkgs.nixlore.dev>
+Subject: Re: Discussion: The future of SDKs on Darwin
+Date: Tue, 11 Jul 2023 06:00:21 +0000
+Message-ID: <242666.c1630190655@nixpkgs.nixlore.dev>
+In-Reply-To: <242666@nixpkgs.nixlore.dev>
+References: <242666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242619#pullrequestreview-1523476355
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-1630190655
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What channel do they use by default?
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+The official installer uses unstable. I don't understand what exactly the detsys installer does here.
+
+They do cite what they don't do:
+
+* `nix-channel --update` is not run, `~/.nix-channels` is not provisioned
+
+But I haven't gone through it to understand the full implications.
