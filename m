@@ -1,42 +1,43 @@
-From: "MatthewCash" <MatthewCash@users.noreply.github.com>
+From: "Matthew_Cash" <matthew@matthew-cash.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-devedition-unwrapped: do not require addons to be signed
-Date: Tue, 11 Jul 2023 07:43:16 +0000
-Message-ID: <242781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-devedition-unwrapped: don't require addons to be signed
+Date: Tue, 11 Jul 2023 07:43:17 +0000
+Message-ID: <242781.patch.941a22521ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <242781@nixpkgs.nixlore.dev>
+References: <242781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242781/commits/941a22521ef678b92fc7ca77b57e27e556d1502a
 X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Official Firefox Developer Edition builds from Mozilla are built with `MOZ_REQUIRE_SIGNING=` (set to an empty string). This allows addons to be permanently installed from a file without a valid signature.
-
-This PR adds `MOZ_REQUIRE_SIGNING=""` to `firefox-devedition-unwrapped`'s configure options to match the official builds and ensure that `firefox-devedition` and `firefox-devedition-bin` have the same behavior when it comes to installing unsigned addons.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Added MOZ_REQUIRE_SIGNING="" to firefox-devedition-unwrapped's configure options to match the official builds.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242781
-base-commit: aae1f384fdaecfbeba100c02f483b7cadb9ca1d6
+ pkgs/applications/networking/browsers/firefox/packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index cc49947bbe45..7b58a2d5f8f5 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -54,7 +54,7 @@
+     };
+   };
+ 
+-  firefox-devedition = buildMozillaMach rec {
++  firefox-devedition = (buildMozillaMach rec {
+     pname = "firefox-devedition";
+     version = "116.0b2";
+     applicationName = "Mozilla Firefox Developer Edition";
+@@ -81,7 +81,9 @@
+       versionSuffix = "b[0-9]*";
+       baseUrl = "https://archive.mozilla.org/pub/devedition/releases/";
+     };
+-  };
++  }).overrideAttrs (prev: {
++    env.MOZ_REQUIRE_SIGNING = "";
++  });
+ 
+   firefox-esr-102 = buildMozillaMach rec {
+     pname = "firefox-esr-102";
