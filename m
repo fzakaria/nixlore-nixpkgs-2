@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Upstream basic worker support from `dali99/nixos-matrix-modules`
-Date: Tue, 11 Jul 2023 09:36:03 +0000
-Message-ID: <242026.rc1259478886@nixpkgs.nixlore.dev>
-In-Reply-To: <242026.rc1255509340@nixpkgs.nixlore.dev>
-References: <242026@nixpkgs.nixlore.dev> <242026.rc1255509340@nixpkgs.nixlore.dev>
+Subject: Re: zen kernels have their features disabled via kernel config
+Date: Tue, 11 Jul 2023 10:36:12 +0000
+Message-ID: <241986.c1630583244@nixpkgs.nixlore.dev>
+In-Reply-To: <241986@nixpkgs.nixlore.dev>
+References: <241986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242026#discussion_r1259478886
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241986#issuecomment-1630583244
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/synapse/workers.nix b/nixos/modules/services/matrix/synapse/workers.nix
-> @@ -0,0 +1,198 @@
-> [...]
-> +            Group = "matrix-synapse";
-> +            Slice = "system-matrix-synapse.slice";
-> +            WorkingDirectory = cfg.dataDir;
-> +            ExecStartPre = pkgs.writers.writeBash "wait-for-synapse" ''
-> +              while ! systemctl is-active -q matrix-synapse.service; do
-> +                  sleep 1
-> +              done
-> +            '';
+> > This will be difficult, because we can't simply take its configuration as-is. If the current approach in the PR above is not acceptable, I would say it is better to just remove the -lqx from nixpkgs.
+> 
+> It's acceptable as a first step but why can't we?
 
-Having sleep loops in startup scripts is rather ugly and should be avoided at all cost. You are absolutely sure that systemd has nothing to solve this? Also isn't nixos-rebuild by default stopping and starting services?
+It would be really difficult to use upstream configuration as-is. I mean, I don't think it is impossible, but I definitely don't want to be the person to do so.
+
+> > We already don't seem to have that many users of the current variants considering you're the first person to note that we are compiling the packages without the customizations.
+> 
+> I guess only the minority checks actually? I periodically see in Arch groups how people try -zen thinking they get all the features for better responsiveness but don't see a difference and don't even think about checking what scheduler they run actually.
+
+What I mean is mostly that I don't think most people care anyway. Even users of those custom kernels doesn't seems to care too much if they're actually using a custom scheduler it seems, considering again you're the first person to note this issue and this kernel is in nixpkgs for a long time already.
+
+So considering that nobody is that interested in the first place I think adding another variation of those kernels is too much. We definitely can do in the future if there is enough people that wants those though.
