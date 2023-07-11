@@ -1,39 +1,56 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: disable ffado support when cross compiling
-Date: Tue, 11 Jul 2023 07:46:30 +0000
-Message-ID: <242782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: disable ffado support when cross compiling
+Date: Tue, 11 Jul 2023 07:46:31 +0000
+Message-ID: <242782.patch.9280101604a0@nixpkgs.nixlore.dev>
+In-Reply-To: <242782@nixpkgs.nixlore.dev>
+References: <242782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242782/commits/9280101604a093210b8893d5d0b6d2fe002e6c9e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-ffado depends on qt5 which is currently unable to cross compile.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242782
-base-commit: 75e44f52414ee07c807adf7d0ed5d3448290d652
+ pkgs/development/libraries/pipewire/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 5ce55a8bc484..495f3ab3ff9e 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -66,6 +66,7 @@
+ , mysofaSupport ? true
+ , libmysofa
+ , tinycompress
++, ffadoSupport ? stdenv.buildPlatform.canExecute stdenv.hostPlatform
+ , ffado
+ }:
+ 
+@@ -127,7 +128,6 @@ let
+     buildInputs = [
+       alsa-lib
+       dbus
+-      ffado
+       glib
+       libjack2
+       libusb1
+@@ -151,7 +151,8 @@ let
+     ++ lib.optional raopSupport openssl
+     ++ lib.optional rocSupport roc-toolkit
+     ++ lib.optionals x11Support [ libcanberra xorg.libX11 xorg.libXfixes ]
+-    ++ lib.optional mysofaSupport libmysofa;
++    ++ lib.optional mysofaSupport libmysofa
++    ++ lib.optional ffadoSupport ffado;
+ 
+     # Valgrind binary is required for running one optional test.
+     nativeCheckInputs = lib.optional withValgrind valgrind;
+@@ -165,6 +166,7 @@ let
+       "-Dlibjack-path=${placeholder "jack"}/lib"
+       "-Dlibv4l2-path=${placeholder "out"}/lib"
+       "-Dlibcamera=${mesonEnableFeature libcameraSupport}"
++      "-Dlibffado=${mesonEnableFeature ffadoSupport}"
+       "-Droc=${mesonEnableFeature rocSupport}"
+       "-Dlibpulse=${mesonEnableFeature pulseTunnelSupport}"
+       "-Davahi=${mesonEnableFeature zeroconfSupport}"
