@@ -1,15 +1,15 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu: suddenly no image output
-Date: Sun, 02 Jul 2023 08:23:41 +0000
-Message-ID: <176915.c1616441463@nixpkgs.nixlore.dev>
-In-Reply-To: <176915@nixpkgs.nixlore.dev>
-References: <176915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages: Add pyocclient and dash bootstrap components
+Date: Tue, 11 Jul 2023 13:13:56 +0000
+Message-ID: <177038.c1630809557@nixpkgs.nixlore.dev>
+In-Reply-To: <177038@nixpkgs.nixlore.dev>
+References: <177038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176915#issuecomment-1616441463
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177038#issuecomment-1630809557
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverting da3ea1e4923e0da7d1bdca88a8ea70361b9ef8fc fixed for me.
+This PR has been stale for a year now, closing
