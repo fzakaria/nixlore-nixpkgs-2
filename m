@@ -1,54 +1,31 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.desktop-notifier: 3.5.4 -> 3.5.6
-Date: Tue, 11 Jul 2023 11:36:23 +0000
-Message-ID: <242820.patch.073bd4e7cdf0@nixpkgs.nixlore.dev>
-In-Reply-To: <242820@nixpkgs.nixlore.dev>
-References: <242820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.shap: 0.41.0 -> 0.42.0; fix build
+Date: Tue, 11 Jul 2023 11:38:14 +0000
+Message-ID: <242776.rc1259609168@nixpkgs.nixlore.dev>
+In-Reply-To: <242776.patch.e17146ced571@nixpkgs.nixlore.dev>
+References: <242776@nixpkgs.nixlore.dev> <242776.patch.e17146ced571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242820/commits/073bd4e7cdf03323568a07fa63ab71343db27cf5
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242776#discussion_r1259609168
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/desktop-notifier/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/slicer/default.nix b/pkgs/development/python-modules/slicer/default.nix
+> @@ -11,13 +13,38 @@
+> [...]
+> +      hash = "sha256-jh/cbz7cx2ks6jMNh1gI1n5RS/OHBtSIDZRxUGyrl/I=";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://github.com/interpretml/slicer/commit/d4bb09f136d7e1f64711633c16a37e7bee738696.patch";
+> +      hash = "sha256-9rh99s4JWF4iKClZ19jvqSeRulL32xB5Use8PGkh/SA=";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://patch-diff.githubusercontent.com/raw/interpretml/slicer/pull/3.patch";
 
-diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-index 3e8b339e8b98..b56a6b0849d0 100644
---- a/pkgs/development/python-modules/desktop-notifier/default.nix
-+++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -5,13 +5,12 @@
- , stdenv
- , packaging
- , setuptools
--, importlib-resources
- , dbus-next
- }:
- 
- buildPythonPackage rec {
-   pname = "desktop-notifier";
--  version = "3.5.4";
-+  version = "3.5.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +19,7 @@ buildPythonPackage rec {
-     owner = "SamSchott";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rMbXGkI6nVgMPzD/vSbAjfouFb4sQkoBFrLxe7vlcDg=";
-+    hash = "sha256-txUWRCWLQ6jWrdEJ/D5+CsflNad5Onr/wLycENri1z8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +28,6 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     packaging
--    importlib-resources
-   ] ++ lib.optionals stdenv.isLinux [
-     dbus-next
-   ];
+please use the commit, because the pull patch may not be stable
+```suggestion
+      url = "https://github.com/interpretml/slicer/commit/74b3683a5a7bd982f9eaaf8d8d665dfdaf2c6604.patch";
+```
+besides that, LGTM
