@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Upstream basic worker support from `dali99/nixos-matrix-modules`
-Date: Tue, 11 Jul 2023 20:54:56 +0000
-Message-ID: <242026.rc1260271767@nixpkgs.nixlore.dev>
-In-Reply-To: <242026.patch.ca8f54487f6d@nixpkgs.nixlore.dev>
-References: <242026@nixpkgs.nixlore.dev> <242026.patch.ca8f54487f6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/synapse: add support for workers, cleanup
+Date: Tue, 11 Jul 2023 21:04:21 +0000
+Message-ID: <241973.rc1260281023@nixpkgs.nixlore.dev>
+In-Reply-To: <241973.rc1259466676@nixpkgs.nixlore.dev>
+References: <241973@nixpkgs.nixlore.dev> <241973.rc1259466676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242026#discussion_r1260271767
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973#discussion_r1260281023
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/synapse/workers.nix b/nixos/modules/services/matrix/synapse/workers.nix
-> @@ -0,0 +1,180 @@
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -666,13 +680,119 @@ in {
 > [...]
-> +      };
-> +      description = "The name of the worker and its configuration";
-> +    };
-> +  };
-> +
-> +  config = {
-> +    services.matrix-synapse.settings.instance_map = lib.mkIf (cfg.workers.instances != { }) {
-> +      main = let
+> +                    ];
+> +                    description = "Type of this worker";
+> +                    default = "synapse.app.generic_worker";
+> +                  };
+> +                  worker_name = lib.mkOption {
+> +                    type = types.str;
+> +                    description = "Unique name for this worker";
+> +                  };
 
-```suggestion
-      main = let
-```
+Done
