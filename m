@@ -1,27 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.geonames: init at 0.3.0
-Date: Tue, 11 Jul 2023 10:05:46 +0000
-Message-ID: <241259.rc1259514896@nixpkgs.nixlore.dev>
-In-Reply-To: <241259.rc1253831261@nixpkgs.nixlore.dev>
-References: <241259@nixpkgs.nixlore.dev> <241259.rc1253831261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] game-devices-udev-rules: 0.21 -> 0.22
+Date: Tue, 11 Jul 2023 15:18:22 +0000
+Message-ID: <241181.merged.1689088702@nixpkgs.nixlore.dev>
+In-Reply-To: <241181@nixpkgs.nixlore.dev>
+References: <241181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241259#discussion_r1259514896
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241181
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/development/geonames/default.nix b/pkgs/desktops/lomiri/development/geonames/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DWANT_DOC=${lib.boolToString withDocumentation}"
-> +    "-DWANT_DEMO=${lib.boolToString withExamples}"
-> +    "-DWANT_TESTS=${lib.boolToString finalAttrs.doCheck}"
-> +    # Keeps finding & using glib-compile-resources from buildInputs otherwise
-> +    "-DCMAKE_PROGRAM_PATH=${lib.makeBinPath [ buildPackages.glib.dev ]}"
-
-yes, that makes sense
+Merged into master as 88f3aca031738b721576f3a8541cb2cfde61a30c.
