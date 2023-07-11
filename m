@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpExtensions.snuffleupagus: 0.7.0 -> 0.9.0
-Date: Tue, 11 Jul 2023 22:45:01 +0000
-Message-ID: <242918.rc1260356908@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jul 2023 22:45:57 +0000
+Message-ID: <242918.rc1260357428@nixpkgs.nixlore.dev>
 In-Reply-To: <242918.rc1260348789@nixpkgs.nixlore.dev>
 References: <242918@nixpkgs.nixlore.dev> <242918.rc1260348789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242918#discussion_r1260356908
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242918#discussion_r1260357428
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.lgpl3Only;
 > +    maintainers = lib.teams.php.members;
 
-They approved the previous PR. Also https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+involves%3Azupo+is%3Aclosed+sort%3Aupdated-desc+
-Either way, the polite thing is to ask.
+I'll revert this change immediately.
