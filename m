@@ -1,15 +1,15 @@
-From: "Keksoj" <Keksoj@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sozu: 0.13.6 -> 0.15.0
-Date: Tue, 11 Jul 2023 14:24:44 +0000
-Message-ID: <239995.c1630931205@nixpkgs.nixlore.dev>
-In-Reply-To: <239995@nixpkgs.nixlore.dev>
-References: <239995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepfilter-ladspa,nixos/deepfilter,nixos/rnnoise: init
+Date: Tue, 11 Jul 2023 17:20:30 +0000
+Message-ID: <240048.c1631202789@nixpkgs.nixlore.dev>
+In-Reply-To: <240048@nixpkgs.nixlore.dev>
+References: <240048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239995#issuecomment-1630931205
-X-GitHub-Login: Keksoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240048#issuecomment-1631202789
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot to you all!
+I would prefer to have this outside the `services.pipewire` module, as these are not official Pipewire tools.
