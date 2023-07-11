@@ -1,88 +1,42 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: 0.28.1 -> 0.29.0
-Date: Tue, 11 Jul 2023 18:12:16 +0000
-Message-ID: <242896.patch.0fa2ff387127@nixpkgs.nixlore.dev>
-In-Reply-To: <242896@nixpkgs.nixlore.dev>
-References: <242896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.yangson: 1.4.16 -> 1.4.17
+Date: Tue, 11 Jul 2023 18:14:56 +0000
+Message-ID: <242897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242896/commits/0fa2ff387127834bb7ccbe484a281712fd76a84e
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242897
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../terminal-emulators/kitty/default.nix      | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-index ea7fc0e3e71e..7ff455286fc4 100644
---- a/pkgs/applications/terminal-emulators/kitty/default.nix
-+++ b/pkgs/applications/terminal-emulators/kitty/default.nix
-@@ -29,16 +29,21 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.28.1";
-+  version = "0.29.0";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pAo+bT10rdQOf9j3imKWCCMFGm8KntUeTQUrEE1wYZc=";
-+    hash = "sha256-FTitj43RFCNvSWInXHALyIljfcBBkaq/XI1ZA1k0glk=";
-   };
--  vendorHash = "sha256-vq19exqsEtXhN20mgC5GCpYGm8s9AC6nlfCfG1lUiI8=";
-+
-+  goModules = (buildGoModule {
-+    pname = "kitty-go-modules";
-+    inherit src version;
-+    vendorHash = "sha256-jk2EcYVuhV/UQfHAIfpnn8ZIZnwjA/o8YRXmpoC85Vc=";
-+  }).go-modules;
- 
-   buildInputs = [
-     harfbuzz
-@@ -100,11 +105,6 @@ buildPythonApplication rec {
-   CGO_ENABLED = 0;
-   GOFLAGS = "-trimpath";
- 
--  goModules = (buildGoModule {
--    pname = "kitty-go-modules";
--    inherit src vendorHash version;
--  }).go-modules;
--
-   configurePhase = ''
-     export GOCACHE=$TMPDIR/go-cache
-     export GOPATH="$TMPDIR/go"
-@@ -156,6 +156,8 @@ buildPythonApplication rec {
-       --replace test_path_mapping_receive dont_test_path_mapping_receive
-     substituteInPlace kitty_tests/shell_integration.py \
-       --replace test_fish_integration dont_test_fish_integration
-+    substituteInPlace kitty_tests/shell_integration.py \
-+      --replace test_bash_integration dont_test_bash_integration
-     substituteInPlace kitty_tests/open_actions.py \
-       --replace test_parsing_of_open_actions dont_test_parsing_of_open_actions
-     substituteInPlace kitty_tests/ssh.py \
-@@ -164,6 +166,8 @@ buildPythonApplication rec {
-       --replace 'class Rendering(BaseTest)' 'class Rendering'
-     # theme collection test starts an http server
-     rm tools/themes/collection_test.go
-+    # passwd_test tries to exec /usr/bin/dscl
-+    rm tools/utils/passwd_test.go
-   '';
- 
-   checkPhase = ''
-@@ -220,8 +224,9 @@ buildPythonApplication rec {
-   '';
- 
-   passthru = {
--    updateScript = nix-update-script {};
-+    go-modules = goModules; # allow for updateScript to handle vendorHash
-     tests.test = nixosTests.terminal-emulators.kitty;
-+    updateScript = nix-update-script {};
-   };
- 
-   meta = with lib; {
+no changelog
+
+https://github.com/CZ-NIC/yangson/compare/1.4.16...1.4.17
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242897
+base-commit: a9906d685a1d4e5bcd7138d8d7ac5720e2c009cc
