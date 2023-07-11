@@ -1,57 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mediawiki: don't clear default installed extensions
-Date: Tue, 11 Jul 2023 23:21:56 +0000
-Message-ID: <242953.patch.1209814b9b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <242953@nixpkgs.nixlore.dev>
-References: <242953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxslt: fix cryptoSupport by making libgcrypt-config available
+Date: Tue, 11 Jul 2023 23:35:37 +0000
+Message-ID: <242920.rc1260394027@nixpkgs.nixlore.dev>
+In-Reply-To: <242920.patch.b68733f8933d@nixpkgs.nixlore.dev>
+References: <242920@nixpkgs.nixlore.dev> <242920.patch.b68733f8933d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242953/commits/1209814b9b5bfd77c558f5d95135b1ebea4bffc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242920#discussion_r1260394027
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mediawiki.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+> @@ -42,22 +44,22 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+>    propagatedBuildInputs = [
+>      findXMLCatalogs
+>    ];
+>  
+> +  LIBGCRYPT_CFLAGS = lib.optionalString cryptoSupport "-I${libgcrypt.dev}/include";
+> +  LIBGCRYPT_LIBS = lib.optionalString cryptoSupport "-L${libgcrypt}/lib -lgcrypt";
 
-diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-index 21c587694c6e..5321a8b42aff 100644
---- a/nixos/modules/services/web-apps/mediawiki.nix
-+++ b/nixos/modules/services/web-apps/mediawiki.nix
-@@ -15,21 +15,21 @@ let
- 
-   pkg = pkgs.stdenv.mkDerivation rec {
-     pname = "mediawiki-full";
--    version = src.version;
-+    inherit (src) version;
-     src = cfg.package;
- 
-     installPhase = ''
-       mkdir -p $out
-       cp -r * $out/
- 
--      rm -rf $out/share/mediawiki/skins/*
--      rm -rf $out/share/mediawiki/extensions/*
--
-+      # try removing directories before symlinking to allow overwriting any builtin extension or skin
-       ${concatStringsSep "\n" (mapAttrsToList (k: v: ''
-+        rm -rf $out/share/mediawiki/skins/${k}
-         ln -s ${v} $out/share/mediawiki/skins/${k}
-       '') cfg.skins)}
- 
-       ${concatStringsSep "\n" (mapAttrsToList (k: v: ''
-+        rm -rf $out/share/mediawiki/extensions/${k}
-         ln -s ${if v != null then v else "$src/share/mediawiki/extensions/${k}"} $out/share/mediawiki/extensions/${k}
-       '') cfg.extensions)}
-     '';
-@@ -553,7 +553,7 @@ in
-       ++ optional (cfg.webserver == "apache" && cfg.database.createLocally && cfg.database.type == "postgres") "postgresql.service";
- 
-     users.users.${user} = {
--      group = group;
-+      inherit group;
-       isSystemUser = true;
-     };
-     users.groups.${group} = {};
+Those envs are overwriten by the autoconf script which then fails to link when cross compiling
+
+nix build .#pkgsCross.aarch64-multiplatform.libxslt
+```
+libxslt>   CC       date.lo
+libxslt>   CC       saxon.lo
+libxslt>   CC       dynamic.lo
+libxslt>   CCLD     libexslt.la
+libxslt> /nix/store/a0cl8qcfhsidgdxx371inwlg0m885zys-aarch64-unknown-linux-gnu-binutils-2.40/bin/aarch64-unknown-linux-gnu-ld: /nix/store/yqrjnp7b4s2746c3h7jh5zgac3iv2igg-libgcrypt-1.10.2/lib/libgcrypt.so: error adding symbols: file in wrong format
+libxslt> collect2: error: ld returned 1 exit status
+libxslt> make[2]: *** [Makefile:508: libexslt.la] Error 1
+libxslt> make[2]: Leaving directory '/build/libxslt-1.1.37/libexslt'
+libxslt> make[1]: *** [Makefile:669: all-recursive] Error 1
+libxslt> make[1]: Leaving directory '/build/libxslt-1.1.37'
+libxslt> make: *** [Makefile:451: all] Error 2
+```
