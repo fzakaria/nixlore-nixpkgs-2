@@ -1,114 +1,110 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] lib/modules.nix: Inline byName
-Date: Tue, 11 Jul 2023 10:59:59 +0000
-Message-ID: <242812.patch.d1e18a369a6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] lib/modules.nix: Apply argument `attr` of old byName
+Date: Tue, 11 Jul 2023 11:00:00 +0000
+Message-ID: <242812.patch.c70a5e922322@nixpkgs.nixlore.dev>
 In-Reply-To: <242812@nixpkgs.nixlore.dev>
 References: <242812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242812/commits/d1e18a369a6c89d150a503c599d11674fa18a581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242812/commits/c70a5e922322f081c6cfb249a6cf4fbf291e53ee
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-byName is not an abstraction. This is the first commit in a series
-that refactors it away.
 ---
- lib/modules.nix | 70 ++++++++++++++++++++++++++++++-------------------
- 1 file changed, 43 insertions(+), 27 deletions(-)
+ lib/modules.nix | 46 +++++++++++++++-------------------------------
+ 1 file changed, 15 insertions(+), 31 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 0bedd28e877e..730d30576f1d 100644
+index 730d30576f1d..84715a5b1bb8 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -539,28 +539,8 @@ let
- 
+@@ -540,34 +540,26 @@ let
    mergeModules' = prefix: options: configs:
      let
--     /* byName is like foldAttrs, but will look for attributes to merge in the
--        specified attribute name.
--
--        byName "foo" (module: value: ["module.hidden=${module.hidden},value=${value}"])
--        [
--          {
--            hidden="baz";
--            foo={qux="bar"; gla="flop";};
--          }
--          {
--            hidden="fli";
--            foo={qux="gne"; gli="flip";};
--          }
--        ]
--        ===>
--        {
--          gla = [ "module.hidden=baz,value=flop" ];
--          gli = [ "module.hidden=fli,value=flip" ];
--          qux = [ "module.hidden=baz,value=bar" "module.hidden=fli,value=gne" ];
--        }
--      */
--      byName = attr: f: modules:
-+      # an attrset 'name' => list of submodules that declare ‘name’.
-+      declsByName = (attr: f: modules:
+       # an attrset 'name' => list of submodules that declare ‘name’.
+-      declsByName = (attr: f: modules:
++      declsByName = (f: modules:
          zipAttrsWith (n: concatLists)
-           (map (module: let subtree = module.${attr}; in
+-          (map (module: let subtree = module.${attr}; in
++          (map (module: let subtree = module.options; in
                if !(builtins.isAttrs subtree) then
-@@ -579,17 +559,53 @@ let
-                 '')
+-                throw (if attr == "config" then ''
+-                  You're trying to define a value of type `${builtins.typeOf subtree}'
+-                  rather than an attribute set for the option
+-                  `${builtins.concatStringsSep "." prefix}'!
+-
+-                  This usually happens if `${builtins.concatStringsSep "." prefix}' has option
+-                  definitions inside that are not matched. Please check how to properly define
+-                  this option by e.g. referring to `man 5 configuration.nix'!
+-                '' else ''
++                throw ''
+                   An option declaration for `${builtins.concatStringsSep "." prefix}' has type
+                   `${builtins.typeOf subtree}' rather than an attribute set.
+                   Did you mean to define this outside of `options'?
+-                '')
++                ''
                else
                  mapAttrs (n: f module) subtree
--              ) modules);
--      # an attrset 'name' => list of submodules that declare ‘name’.
--      declsByName = byName "options" (module: option:
-+              ) modules)) "options" (module: option:
+-              ) modules)) "options" (module: option:
++              ) modules)) (module: option:
            [{ inherit (module) _file; options = option; }]
          ) options;
        # an attrset 'name' => list of submodules that define ‘name’.
--      defnsByName = byName "config" (module: value:
-+      defnsByName = (attr: f: modules:
-+        zipAttrsWith (n: concatLists)
-+          (map (module: let subtree = module.${attr}; in
-+              if !(builtins.isAttrs subtree) then
-+                throw (if attr == "config" then ''
-+                  You're trying to define a value of type `${builtins.typeOf subtree}'
-+                  rather than an attribute set for the option
-+                  `${builtins.concatStringsSep "." prefix}'!
-+
-+                  This usually happens if `${builtins.concatStringsSep "." prefix}' has option
-+                  definitions inside that are not matched. Please check how to properly define
-+                  this option by e.g. referring to `man 5 configuration.nix'!
-+                '' else ''
-+                  An option declaration for `${builtins.concatStringsSep "." prefix}' has type
-+                  `${builtins.typeOf subtree}' rather than an attribute set.
-+                  Did you mean to define this outside of `options'?
-+                '')
-+              else
-+                mapAttrs (n: f module) subtree
-+              ) modules)) "config" (module: value:
+-      defnsByName = (attr: f: modules:
++      defnsByName = (f: modules:
+         zipAttrsWith (n: concatLists)
+-          (map (module: let subtree = module.${attr}; in
++          (map (module: let subtree = module.config; in
+               if !(builtins.isAttrs subtree) then
+-                throw (if attr == "config" then ''
++                throw ''
+                   You're trying to define a value of type `${builtins.typeOf subtree}'
+                   rather than an attribute set for the option
+                   `${builtins.concatStringsSep "." prefix}'!
+@@ -575,22 +567,18 @@ let
+                   This usually happens if `${builtins.concatStringsSep "." prefix}' has option
+                   definitions inside that are not matched. Please check how to properly define
+                   this option by e.g. referring to `man 5 configuration.nix'!
+-                '' else ''
+-                  An option declaration for `${builtins.concatStringsSep "." prefix}' has type
+-                  `${builtins.typeOf subtree}' rather than an attribute set.
+-                  Did you mean to define this outside of `options'?
+-                '')
++                ''
+               else
+                 mapAttrs (n: f module) subtree
+-              ) modules)) "config" (module: value:
++              ) modules)) (module: value:
            map (config: { inherit (module) file; inherit config; }) (pushDownProperties value)
          ) configs;
        # extract the definitions for each loc
--      defnsByName' = byName "config" (module: value:
-+      defnsByName' = (attr: f: modules:
-+        zipAttrsWith (n: concatLists)
-+          (map (module: let subtree = module.${attr}; in
-+              if !(builtins.isAttrs subtree) then
-+                throw (if attr == "config" then ''
-+                  You're trying to define a value of type `${builtins.typeOf subtree}'
-+                  rather than an attribute set for the option
-+                  `${builtins.concatStringsSep "." prefix}'!
-+
-+                  This usually happens if `${builtins.concatStringsSep "." prefix}' has option
-+                  definitions inside that are not matched. Please check how to properly define
-+                  this option by e.g. referring to `man 5 configuration.nix'!
-+                '' else ''
-+                  An option declaration for `${builtins.concatStringsSep "." prefix}' has type
-+                  `${builtins.typeOf subtree}' rather than an attribute set.
-+                  Did you mean to define this outside of `options'?
-+                '')
-+              else
-+                mapAttrs (n: f module) subtree
-+              ) modules)) "config" (module: value:
+-      defnsByName' = (attr: f: modules:
++      defnsByName' = (f: modules:
+         zipAttrsWith (n: concatLists)
+-          (map (module: let subtree = module.${attr}; in
++          (map (module: let subtree = module.config; in
+               if !(builtins.isAttrs subtree) then
+-                throw (if attr == "config" then ''
++                throw ''
+                   You're trying to define a value of type `${builtins.typeOf subtree}'
+                   rather than an attribute set for the option
+                   `${builtins.concatStringsSep "." prefix}'!
+@@ -598,14 +586,10 @@ let
+                   This usually happens if `${builtins.concatStringsSep "." prefix}' has option
+                   definitions inside that are not matched. Please check how to properly define
+                   this option by e.g. referring to `man 5 configuration.nix'!
+-                '' else ''
+-                  An option declaration for `${builtins.concatStringsSep "." prefix}' has type
+-                  `${builtins.typeOf subtree}' rather than an attribute set.
+-                  Did you mean to define this outside of `options'?
+-                '')
++                ''
+               else
+                 mapAttrs (n: f module) subtree
+-              ) modules)) "config" (module: value:
++              ) modules)) (module: value:
            [{ inherit (module) file; inherit value; }]
          ) configs;
  
