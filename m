@@ -1,53 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yangson: 1.4.16 -> 1.4.18
-Date: Tue, 11 Jul 2023 18:14:57 +0000
-Message-ID: <242897.patch.3eb4b5167b37@nixpkgs.nixlore.dev>
-In-Reply-To: <242897@nixpkgs.nixlore.dev>
-References: <242897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prettierd: fix mainProgram pointing at wrong location
+Date: Tue, 11 Jul 2023 18:30:05 +0000
+Message-ID: <242898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242897/commits/3eb4b5167b37ec4b63566c985ea95aef40e57800
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242898
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yangson/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/yangson/default.nix b/pkgs/development/python-modules/yangson/default.nix
-index 482c47494561..05d26bcd4859 100644
---- a/pkgs/development/python-modules/yangson/default.nix
-+++ b/pkgs/development/python-modules/yangson/default.nix
-@@ -2,18 +2,18 @@
- , buildPythonPackage
- , fetchPypi
- , setuptools-scm
--, pyxb
-+, elementpath
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "yangson";
--  version = "1.4.16";
-+  version = "1.4.18";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-P447JnQ8zhalcg9k8prW1QQE3h5PqY155hFtvLvBVSI=";
-+    hash = "sha256-VMgx2MTiOoAw8tW8SckheN950JVbdWWSS3PWDNs0dT0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    pyxb
-+    elementpath
-   ];
- 
-   nativeCheckInputs = [
+Fixed the `mainProgram` attribute of `prettierd` pointing at the incorrect `@fsouza/prettierd` location. One line change, should be good to go right away. This was fixed in the original PR where prettierd was added, but I guess the git history decided otherwise.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242898
+base-commit: f2406198ea0e4e37d4380d0e20336c575b8f8ef9
