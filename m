@@ -1,39 +1,34 @@
-From: "akr2002" <akr2002@users.noreply.github.com>
+From: "aditya" <bluenerd@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] microsoft-edge: 113.0.1774.50 -> 114.0.1823.79
-Date: Tue, 11 Jul 2023 17:55:52 +0000
-Message-ID: <242891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] microsoft-edge: 113.0.1774.50 -> 114.0.1823.79
+Date: Tue, 11 Jul 2023 17:55:53 +0000
+Message-ID: <242891.patch.69108ca210a1@nixpkgs.nixlore.dev>
+In-Reply-To: <242891@nixpkgs.nixlore.dev>
+References: <242891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242891/commits/69108ca210a194f0f77950ea931372ef043a1781
 X-GitHub-Login: akr2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Address issue #242884
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242891
-base-commit: f2406198ea0e4e37d4380d0e20336c575b8f8ef9
+ .../networking/browsers/microsoft-edge/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index 16b7bb061fee..39414483e2fc 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,9 +1,9 @@
+ {
+   stable = import ./browser.nix {
+     channel = "stable";
+-    version = "113.0.1774.50";
++    version = "114.0.1823.79";
+     revision = "1";
+-    sha256 = "sha256-5QKIVh/y3CBPlWUbrudvC2NHfJGB5nGsu/4tUfCOCYM=";
++    sha256 = "sha256-17212c206c060f35f6dac70a77c2faeeec398a9a8dd5ef42ac2faa0024416518";
+   };
+   beta = import ./browser.nix {
+     channel = "beta";
