@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flake.nix: inject Nixpkgs revision into `lib`
-Date: Tue, 11 Jul 2023 11:03:10 +0000
-Message-ID: <242732.rc1259574921@nixpkgs.nixlore.dev>
-In-Reply-To: <242732.patch.19a765a0379d@nixpkgs.nixlore.dev>
-References: <242732@nixpkgs.nixlore.dev> <242732.patch.19a765a0379d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] streamlit: 1.24.0 -> 1.24.1; move to python-modules
+Date: Tue, 11 Jul 2023 11:05:13 +0000
+Message-ID: <242594.r1524014511@nixpkgs.nixlore.dev>
+In-Reply-To: <242594@nixpkgs.nixlore.dev>
+References: <242594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242732#discussion_r1259574921
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242594#pullrequestreview-1524014511
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -9,24 +9,27 @@
-> [...]
->  
->        forAllSystems = lib.genAttrs lib.systems.flakeExposed;
->      in
->      {
->        lib = lib.extend (final: prev: {
-> -
-> -        nixos = import ./nixos/lib { lib = final; };
-> +        nixos = import ./nixos/lib { lib = prev; };
+Approved.
 
-Why not `final`?
+Reviewed-by: marsam <marsam@users.noreply.github.com>
