@@ -1,19 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jupyter-server: cleanup dependencies
-Date: Tue, 11 Jul 2023 21:11:21 +0000
-Message-ID: <242796.r1525164960@nixpkgs.nixlore.dev>
-In-Reply-To: <242796@nixpkgs.nixlore.dev>
-References: <242796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gex: 0.4.0 -> 0.5.0
+Date: Tue, 11 Jul 2023 21:12:25 +0000
+Message-ID: <242765.rc1260287876@nixpkgs.nixlore.dev>
+In-Reply-To: <242765.rc1259898131@nixpkgs.nixlore.dev>
+References: <242765@nixpkgs.nixlore.dev> <242765.rc1259898131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242796#pullrequestreview-1525164960
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242765#discussion_r1260287876
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
+> @@ -8,24 +8,25 @@
+> [...]
+>  
+>    meta = with lib; {
+>      description = "Git Explorer: cross-platform git workflow improvement tool inspired by Magit";
+>      homepage = "https://github.com/Piturnah/gex";
+> +    changelog = "https://github.com/Piturnah/gex/releases/tag/${src.rev}";
+>      license = with licenses; [ asl20 /* or */ mit ];
+> -    maintainers = with maintainers; [ azd325 Br1ght0ne ];
+> +    maintainers = with maintainers; [ azd325 Br1ght0ne evanrichter ];
 
-Awesome. Verified that https://github.com/jupyter-server/jupyter_server/pull/599/ and https://github.com/jupyter-server/jupyter_server/pull/718 removes these two dependencies.
-
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+how would I do that? add their PR branch as a remote, then cherry pick two commits (maintainers.nix + this line), then fix the merge conflict on this line?
