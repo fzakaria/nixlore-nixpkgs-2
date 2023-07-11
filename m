@@ -1,15 +1,34 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bespokesynth: update to latest commit
-Date: Tue, 11 Jul 2023 08:48:22 +0000
-Message-ID: <242698.r1523589026@nixpkgs.nixlore.dev>
-In-Reply-To: <242698@nixpkgs.nixlore.dev>
-References: <242698@nixpkgs.nixlore.dev>
+Subject: Package request: llama-cpp-python
+Date: Tue, 11 Jul 2023 08:49:53 +0000
+Message-ID: <242792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242698#pullrequestreview-1523589026
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242792
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## **Project description**
+
+Simple Python bindings for @ggerganov's llama.cpp library. This package provides:
+
+-   Low-level access to C API via ctypes interface.
+-   High-level Python API for text completion
+    -   OpenAI-like API
+    -   LangChain compatibility
+
+## **Metadata**
+
+* homepage URL: https://llama-cpp-python.readthedocs.io
+* source URL: https://github.com/abetlen/llama-cpp-python
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+## Related:
+
+<https://github.com/NixOS/nixpkgs/issues/224921>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242792
