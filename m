@@ -1,38 +1,76 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] memorado: init at 0.3
-Date: Tue, 11 Jul 2023 10:21:35 +0000
-Message-ID: <242804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memorado: init at 0.3
+Date: Tue, 11 Jul 2023 10:21:36 +0000
+Message-ID: <242804.patch.b6a4ffcfe60d@nixpkgs.nixlore.dev>
+In-Reply-To: <242804@nixpkgs.nixlore.dev>
+References: <242804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242804/commits/b6a4ffcfe60d4d5f415680e697d84d3f7a15d1e0
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242804
-base-commit: 2a15fd815a40e034524d911ad74a3e496075ddd6
+ pkgs/by-name/me/memorado/package.nix | 51 ++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/me/memorado/package.nix
+
+diff --git a/pkgs/by-name/me/memorado/package.nix b/pkgs/by-name/me/memorado/package.nix
+new file mode 100644
+index 000000000000..e7282d01d90e
+--- /dev/null
++++ b/pkgs/by-name/me/memorado/package.nix
+@@ -0,0 +1,51 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, gtk4
++, pkg-config
++, libadwaita
++, blueprint-compiler
++, python3
++, desktop-file-utils
++, gobject-introspection
++, wrapGAppsHook4
++}:
++
++stdenv.mkDerivation rec {
++  pname = "memorado";
++  version = "0.3";
++
++  src = fetchFromGitHub {
++    owner = "wbernard";
++    repo = "Memorado";
++    rev = "refs/tags/${version}";
++    hash = "sha256-bArcYUHSfpjYsySGZco4fmb6bKRFtG6efhzNSqUROX0=";
++  };
++
++  nativeBuildInputs = [
++    blueprint-compiler
++    desktop-file-utils
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    (python3.withPackages (ps: with ps; [
++      pygobject3
++    ]))
++  ];
++
++  meta = with lib; {
++    description = "Simple and clean flashcard memorizing app";
++    homepage = "https://github.com/wbernard/Memorado";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ onny ];
++  };
++}
