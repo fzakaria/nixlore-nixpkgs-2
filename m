@@ -1,41 +1,40 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] nitter: unstable-2023-04-21 -> unstable-2023-07-10
-Date: Tue, 11 Jul 2023 06:38:52 +0000
-Message-ID: <242778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nitter: unstable-2023-04-21 -> unstable-2023-07-10
+Date: Tue, 11 Jul 2023 06:38:53 +0000
+Message-ID: <242778.patch.68795a71cff4@nixpkgs.nixlore.dev>
+In-Reply-To: <242778@nixpkgs.nixlore.dev>
+References: <242778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242778/commits/68795a71cff422b84e1e2ea63b2b6ad45055c0c8
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updates nitter to 2023-07-10.
-
-backport of #242661
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 1662bdeff58b6ac3e28b733430377578615623ee)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242778
-base-commit: 8163a64662b43848802092d52015ef60777d6129
+ pkgs/servers/nitter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/nitter/default.nix b/pkgs/servers/nitter/default.nix
+index aceceae83bc0..2be39b7c2fa3 100644
+--- a/pkgs/servers/nitter/default.nix
++++ b/pkgs/servers/nitter/default.nix
+@@ -7,13 +7,13 @@
+ 
+ nimPackages.buildNimPackage rec {
+   pname = "nitter";
+-  version = "unstable-2023-04-21";
++  version = "unstable-2023-07-10";
+ 
+   src = fetchFromGitHub {
+     owner = "zedeus";
+     repo = "nitter";
+-    rev = "2254a0728c587ebcec51ff08da0bf145606a629e";
+-    hash = "sha256-d4KYBCcYbfvEtOqa1umcXmYsBRvhLgpHVoCUfY0XdXI=";
++    rev = "0bc3c153d9b38a3c02f321fb64a375fef6b97e8e";
++    hash = "sha256-msx14FZl2uRZvZjTlF7c3Va742HhiU6R2jdh4neIEV4=";
+   };
+ 
+   patches = [
