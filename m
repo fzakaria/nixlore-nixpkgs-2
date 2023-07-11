@@ -1,15 +1,19 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlx-cli: 0.6.2 -> 0.7.0
-Date: Tue, 11 Jul 2023 04:04:42 +0000
-Message-ID: <242608.c1630076027@nixpkgs.nixlore.dev>
-In-Reply-To: <242608@nixpkgs.nixlore.dev>
-References: <242608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaac: init at 1.0-beta182
+Date: Tue, 11 Jul 2023 04:05:10 +0000
+Message-ID: <242764.rc1259148101@nixpkgs.nixlore.dev>
+In-Reply-To: <242764.patch.fdcf01569371@nixpkgs.nixlore.dev>
+References: <242764@nixpkgs.nixlore.dev> <242764.patch.fdcf01569371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242608#issuecomment-1630076027
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242764#discussion_r1259148101
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam Thank you!
+> diff --git a/pkgs/applications/radio/yaac/default.nix b/pkgs/applications/radio/yaac/default.nix
+> @@ -0,0 +1,34 @@
+> +{ makeWrapper, lib, stdenv, fetchurl, unzip, jre8 }:
+
+One item per line is preferable for future diff.
