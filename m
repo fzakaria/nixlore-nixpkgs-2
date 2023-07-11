@@ -1,29 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvc: 3.4.0 -> 3.5.0
-Date: Tue, 11 Jul 2023 17:57:28 +0000
-Message-ID: <242717.c1631254336@nixpkgs.nixlore.dev>
-In-Reply-To: <242717@nixpkgs.nixlore.dev>
-References: <242717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bespokesynth: update to latest commit
+Date: Tue, 11 Jul 2023 18:00:34 +0000
+Message-ID: <242698.c1631258319@nixpkgs.nixlore.dev>
+In-Reply-To: <242698@nixpkgs.nixlore.dev>
+References: <242698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242717#issuecomment-1631254336
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242698#issuecomment-1631258319
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Every 3 months is maybe more reasonable, unless a really important bug/security issue is fixed.
+>
+> If you want to deal with nightly build, I would rather advice you create your own repository and to integrate it into [NUR](https://github.com/nix-community/NUR)
 
-  2 packages failed to build:
-
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-
-  6 packages built:
-
-- dvc
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
+Good to know. I'll try and limit updates to about one per 3 months, or when an official version number release comes out. There's supposedly going to be a major version update in the next few weeks, so I will probably do one then, and then who knows when the next official update will be.
