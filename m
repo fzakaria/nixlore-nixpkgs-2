@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbmc: 5.86.0 -> 5.87.0
-Date: Tue, 11 Jul 2023 13:26:04 +0000
-Message-ID: <242775.merged.1689081964@nixpkgs.nixlore.dev>
-In-Reply-To: <242775@nixpkgs.nixlore.dev>
-References: <242775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sish: 2.8.1 -> 2.9.2
+Date: Tue, 11 Jul 2023 13:29:34 +0000
+Message-ID: <242833.r1524281965@nixpkgs.nixlore.dev>
+In-Reply-To: <242833@nixpkgs.nixlore.dev>
+References: <242833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242775
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242833#pullrequestreview-1524281965
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2078e747c791cf839664d584628f5f2ee89a32a.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
