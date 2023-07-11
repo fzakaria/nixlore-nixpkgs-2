@@ -1,30 +1,23 @@
-From: "Joshua Campbell" <me@joshuadcampbell.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davinci-resolve: resolving payload request error
-Date: Tue, 11 Jul 2023 02:15:58 +0000
-Message-ID: <242751.patch.391eaa6e7106@nixpkgs.nixlore.dev>
-In-Reply-To: <242751@nixpkgs.nixlore.dev>
-References: <242751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tensorboard: enable
+Date: Tue, 11 Jul 2023 02:17:00 +0000
+Message-ID: <242660.rc1259097992@nixpkgs.nixlore.dev>
+In-Reply-To: <242660.rc1259087046@nixpkgs.nixlore.dev>
+References: <242660@nixpkgs.nixlore.dev> <242660.rc1259087046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242751/commits/391eaa6e7106c0e91e77073a1496b8548b68438b
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242660#discussion_r1259097992
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/davinci-resolve/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+> @@ -26,7 +26,7 @@ buildPythonPackage rec {
+>    pname = "tensorboard";
+>    version = "2.11.0";
+>    format = "wheel";
+> -  disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
+> +  disabled = pythonOlder "3.6";
 
-diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index 459208f411cc..793d407a59cb 100644
---- a/pkgs/applications/video/davinci-resolve/default.nix
-+++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -74,6 +74,7 @@ let
-             "email" = "someone@nixos.org";
-             "phone" = "+31 71 452 5670";
-             "country" = "nl";
-+            "street" = "Kroonstraat 50";
-             "state" = "Province of Utrecht";
-             "city" = "Utrecht";
-             "product" = "DaVinci Resolve";
+I don't have a strong opinion and don't mind keeping it there. Thanks for addressing!
