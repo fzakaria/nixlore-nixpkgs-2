@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rinetd: init at 0.73
-Date: Sat, 08 Jul 2023 17:16:09 +0000
-Message-ID: <234520.merged.1688836569@nixpkgs.nixlore.dev>
-In-Reply-To: <234520@nixpkgs.nixlore.dev>
-References: <234520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrc-get: init at 1.1.1
+Date: Tue, 11 Jul 2023 13:16:38 +0000
+Message-ID: <234279.merged.1689081398@nixpkgs.nixlore.dev>
+In-Reply-To: <234279@nixpkgs.nixlore.dev>
+References: <234279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234520
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234279
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1abde93ec32aa4011f49168269cb03f32232d50d.
+Merged into master as d5cf1aadb431e05bcec58f96d23b9344b5da5c7c.
