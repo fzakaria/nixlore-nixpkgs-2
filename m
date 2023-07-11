@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwarden-cli: build from source
-Date: Tue, 11 Jul 2023 13:40:24 +0000
-Message-ID: <218923.rc1259756300@nixpkgs.nixlore.dev>
-In-Reply-To: <218923.patch.2995a890b547@nixpkgs.nixlore.dev>
-References: <218923@nixpkgs.nixlore.dev> <218923.patch.2995a890b547@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jul 2023 14:05:20 +0000
+Message-ID: <218923.rc1259790923@nixpkgs.nixlore.dev>
+In-Reply-To: <218923.rc1259756300@nixpkgs.nixlore.dev>
+References: <218923@nixpkgs.nixlore.dev> <218923.rc1259756300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218923#discussion_r1259756300
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218923#discussion_r1259790923
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs-18_x; };
 
-Do we need our own `buildNpmPackage'` here when `nodejs` already defaults to `nodejs_18`?
-
-Also this PR needs to be rebased if you do need to override this because `nodejs-18_x` has been renamed to `nodejs_18`
+I think bitwarden-cli only builds with Node.js 18:
+```json
+"engines": {
+  "node": "~18",
+  "npm": "~9"
+}
+```
+Thus I want to prevent it from breaking if `nodejs` starts pointing to a newer version.
