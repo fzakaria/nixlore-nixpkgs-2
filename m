@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: fix gapps wrapper
-Date: Tue, 11 Jul 2023 07:21:34 +0000
-Message-ID: <242513.c1630286130@nixpkgs.nixlore.dev>
-In-Reply-To: <242513@nixpkgs.nixlore.dev>
-References: <242513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.fairseq: init at 0.12.3
+Date: Tue, 11 Jul 2023 08:55:36 +0000
+Message-ID: <242398.rc1259429818@nixpkgs.nixlore.dev>
+In-Reply-To: <242398.patch.5da0087d8162@nixpkgs.nixlore.dev>
+References: <242398@nixpkgs.nixlore.dev> <242398.patch.5da0087d8162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242513#issuecomment-1630286130
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242398#discussion_r1259429818
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/fairseq/default.nix b/pkgs/development/python-modules/fairseq/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +, scikit-learn
+> +, packaging
+> +
+> +# Check inputs
+> +, expecttest
+> +, hypothesis
+> +, pytestCheckHook
+> +#, apex
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/65
+```suggestion
+```
