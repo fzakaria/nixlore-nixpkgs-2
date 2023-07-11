@@ -1,34 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.28.1 -> 0.29.0
-Date: Tue, 11 Jul 2023 22:43:52 +0000
-Message-ID: <242896.rc1260356240@nixpkgs.nixlore.dev>
-In-Reply-To: <242896.patch.0fa2ff387127@nixpkgs.nixlore.dev>
-References: <242896@nixpkgs.nixlore.dev> <242896.patch.0fa2ff387127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.snuffleupagus: 0.7.0 -> 0.9.0
+Date: Tue, 11 Jul 2023 22:45:01 +0000
+Message-ID: <242918.rc1260356908@nixpkgs.nixlore.dev>
+In-Reply-To: <242918.rc1260348789@nixpkgs.nixlore.dev>
+References: <242918@nixpkgs.nixlore.dev> <242918.rc1260348789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242896#discussion_r1260356240
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242918#discussion_r1260356908
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-> @@ -29,16 +29,21 @@
+> diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
+> @@ -42,10 +41,10 @@ buildPecl rec {
 > [...]
->    };
-> -  vendorHash = "sha256-vq19exqsEtXhN20mgC5GCpYGm8s9AC6nlfCfG1lUiI8=";
-> +
-> +  goModules = (buildGoModule {
-> +    pname = "kitty-go-modules";
-> +    inherit src version;
-> +    vendorHash = "sha256-jk2EcYVuhV/UQfHAIfpnn8ZIZnwjA/o8YRXmpoC85Vc=";
-> +  }).go-modules;
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Security module for php7 and php8 - Killing bugclasses and virtual-patching the rest!";
+> -    license = licenses.lgpl3Only;
+>      homepage = "https://github.com/jvoisin/snuffleupagus";
+> -    maintainers = teams.php.members ++ [ maintainers.zupo ];
+> +    license = lib.licenses.lgpl3Only;
+> +    maintainers = lib.teams.php.members;
 
-```suggestion
-  inherit = (buildGoModule {
-    pname = "kitty-go-modules";
-    inherit src version;
-    vendorHash = "sha256-jk2EcYVuhV/UQfHAIfpnn8ZIZnwjA/o8YRXmpoC85Vc=";
-  }) go-modules;
-```
-naive question: why don't we do this and remove go-modules from passthru and rename the bash variable below?
+They approved the previous PR. Also https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+involves%3Azupo+is%3Aclosed+sort%3Aupdated-desc+
+Either way, the polite thing is to ask.
