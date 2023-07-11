@@ -1,28 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.shap: 0.41.0 -> 0.42.0; fix build
-Date: Tue, 11 Jul 2023 14:41:40 +0000
-Message-ID: <242776.rc1259844416@nixpkgs.nixlore.dev>
-In-Reply-To: <242776.rc1259609168@nixpkgs.nixlore.dev>
-References: <242776@nixpkgs.nixlore.dev> <242776.rc1259609168@nixpkgs.nixlore.dev>
+Subject: Re: Package request: https://github.com/kjuulh/tree-sitter-hurl
+Date: Tue, 11 Jul 2023 14:44:14 +0000
+Message-ID: <242805.c1630964306@nixpkgs.nixlore.dev>
+In-Reply-To: <242805@nixpkgs.nixlore.dev>
+References: <242805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242776#discussion_r1259844416
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242805#issuecomment-1630964306
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/slicer/default.nix b/pkgs/development/python-modules/slicer/default.nix
-> @@ -11,13 +13,38 @@
-> [...]
-> +      hash = "sha256-jh/cbz7cx2ks6jMNh1gI1n5RS/OHBtSIDZRxUGyrl/I=";
-> +    })
-> +    (fetchpatch {
-> +      url = "https://github.com/interpretml/slicer/commit/d4bb09f136d7e1f64711633c16a37e7bee738696.patch";
-> +      hash = "sha256-9rh99s4JWF4iKClZ19jvqSeRulL32xB5Use8PGkh/SA=";
-> +    })
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/interpretml/slicer/pull/3.patch";
-
-Thanks for the suggestion.
-You are right, this looks better.
+It was added to nvim-treesitter https://github.com/nvim-treesitter/nvim-treesitter/pull/5065 and #242856 is adding it to nixpkgs with the nvim-treesitter update
