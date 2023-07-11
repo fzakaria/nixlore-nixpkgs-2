@@ -1,19 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: remove Darwin special-casing
-Date: Tue, 11 Jul 2023 02:05:10 +0000
-Message-ID: <242749.r1523289121@nixpkgs.nixlore.dev>
-In-Reply-To: <242749@nixpkgs.nixlore.dev>
-References: <242749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Put emphasis on switch to draft PR
+Date: Tue, 11 Jul 2023 02:05:22 +0000
+Message-ID: <242745.c1629990499@nixpkgs.nixlore.dev>
+In-Reply-To: <242745@nixpkgs.nixlore.dev>
+References: <242745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242749#pullrequestreview-1523289121
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242745#issuecomment-1629990499
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sorry, I thought I'd removed this over a year ago ...
-
-Reviewed-by: zowoq <zowoq@users.noreply.github.com>
+Great idea! Can we even go a little further and separate that section into its own paragraph too to even further emphasize? I've made this mistake myself several times and also never noticed this part of the guide.
