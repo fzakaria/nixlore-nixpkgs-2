@@ -1,19 +1,15 @@
-From: "tarnacious" <tarnacious@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrocli: init at 0.9.0
-Date: Tue, 11 Jul 2023 13:18:05 +0000
-Message-ID: <241785.c1630817091@nixpkgs.nixlore.dev>
-In-Reply-To: <241785@nixpkgs.nixlore.dev>
-References: <241785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] GNOME staging updates 2023-07-05
+Date: Tue, 11 Jul 2023 13:26:40 +0000
+Message-ID: <241751.merged.1689082000@nixpkgs.nixlore.dev>
+In-Reply-To: <241751@nixpkgs.nixlore.dev>
+References: <241751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241785#issuecomment-1630817091
-X-GitHub-Login: tarnacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241751
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @RaitoBezarius @panicgh and @frogamic 
-
-Would any of you be interested in reviewing/co-maintaining a nitrocli package. I found you all in PRs for other nitrokey related packages so I thought you might be the right people to ask.
-
-Thanks
+Merged into staging as df2d6111cc8fd412f428780e6d7da9684066d6e1.
