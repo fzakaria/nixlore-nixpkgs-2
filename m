@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gotlougit" <gotlougit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotrue-supabase: 2.78.0 -> 2.82.2
-Date: Tue, 11 Jul 2023 11:24:32 +0000
-Message-ID: <242815.patch.beccfc847b79@nixpkgs.nixlore.dev>
-In-Reply-To: <242815@nixpkgs.nixlore.dev>
-References: <242815@nixpkgs.nixlore.dev>
+Subject: Wrap mold inside script so dynamic linking works
+Date: Tue, 11 Jul 2023 11:25:13 +0000
+Message-ID: <242816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242815/commits/beccfc847b7959009450483cac132729f7eb4e36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242816
+X-GitHub-Login: gotlougit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gotrue/supabase.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[mold](https://github.com/rui314/mold) is a fast and multi threaded modern linker. We already have it in Nixpkgs, however, unlike `lld`, it has not been wrapped in a package so that it can find the libraries to dynamically link against. Hence, dynamic linking in `mold` in NixOS fails.
 
-diff --git a/pkgs/tools/security/gotrue/supabase.nix b/pkgs/tools/security/gotrue/supabase.nix
-index 1a0787c874cb..08d363c2412f 100644
---- a/pkgs/tools/security/gotrue/supabase.nix
-+++ b/pkgs/tools/security/gotrue/supabase.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gotrue";
--  version = "2.78.0";
-+  version = "2.82.2";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-1BINewYK6dDyzhrt3lhTb3KeYm2xlux3nyQOO348CMM=";
-+    hash = "sha256-x/ae7iTfwyEJ7JwNr6US+LJfVt1rZSGpf26LN5MU52o=";
-   };
- 
--  vendorHash = "sha256-S/uedmoqTOmbIeotdky+s/eENDi2knKIW0rMMcQr2zU=";
-+  vendorHash = "sha256-eG6zB/nfsYYvvLf5i8AySkTfXv9rIGTTmyMA4PtcGjg=";
- 
-   ldflags = [
-     "-s"
+This issue is created so that we can wrap mold inside a shell script, like what happens to `lld` when it is installed through `llvmPackages.bintools` or even normal `ld`. I would be open to helping port such a script for `mold`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242816
