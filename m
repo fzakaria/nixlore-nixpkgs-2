@@ -1,23 +1,31 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging] go: upgrade bootstrap to 1.18
-Date: Tue, 11 Jul 2023 00:57:41 +0000
-Message-ID: <241776.c1629936419@nixpkgs.nixlore.dev>
+Date: Tue, 11 Jul 2023 01:21:33 +0000
+Message-ID: <241776.c1629951876@nixpkgs.nixlore.dev>
 In-Reply-To: <241776@nixpkgs.nixlore.dev>
 References: <241776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241776#issuecomment-1629936419
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241776#issuecomment-1629951876
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This has strong "checking a box" feels for me. I looked at a couple of the 9.8'ers and I am pretty sure they aren't applicable to any of the code in the Go tree..
+Here is the result of a recent  (wink wink, nudge nudge https://github.com/NixOS/nixpkgs/pull/242640)  `govulncheck` run:
+```
+qbit@europa[0]:~/src/xin(main); ./result/bin/govulncheck -mode=binary $(which go)
+govulncheck is an experimental tool. Share feedback at https://go.dev/s/govulncheck-feedback.
 
-Honestly yeah a bit of anxiety from having those listed in my `vulnix --system` result pushed me to propose this PR more so than an exploitable vulnerability. UnU
+Using govulncheck@v0.0.0 with vulnerability data from https://vuln.go.dev (last modified 2023-07-06 20:13:13 +0000 UTC).
 
-As for why 1.18 that is the minimum version still supported on Nix and recently EOLed so that major version wont be updating often. (Different from 1.19/1.20 still receiving patch releases)
+Scanning your binary for known vulnerabilities...
 
-> I also wanted to change bootstrap version but I stopped after reading https://github.com/golang/go/issues/44505
+qbit@europa[0]:~/src/xin(main); 
+```
 
-I would say that is no longer applicable since 1.18 is EOL (and would hope most issues were fixed) + self bootstrapping of go upstream has stronger assurance requirements (trusting trust) than nix binary bootstrapping not part of stdenv (trusted binary to compile the upstream compiler that is not further used to keep bootstrapping)
+> As for why 1.18 that is the minimum version still supported on Nix and recently EOLed so that major version wont be updating often. (Different from 1.19/1.20 still receiving patch releases)
+
+Others can correct me if I am wrong - but the bootstrap stuff is outside of the EOL constraints because you always need to be able to bootstrap (that's why 1.4 release will never go away).
+
+I am not terribly opposed to this going in - biggest concern I have is that it will cause build churn for no real benefit. Other than that, I build stable versions of Go using tip pretty frequently (for weird OSs) without issue. Shrug :D
