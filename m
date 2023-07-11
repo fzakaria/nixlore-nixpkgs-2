@@ -1,40 +1,44 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sish: add changelog to meta
-Date: Tue, 11 Jul 2023 13:39:47 +0000
-Message-ID: <242841.patch.8fcc6b78353b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sish: add version test
+Date: Tue, 11 Jul 2023 13:39:48 +0000
+Message-ID: <242841.patch.b3842c2439dc@nixpkgs.nixlore.dev>
 In-Reply-To: <242841@nixpkgs.nixlore.dev>
 References: <242841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242841/commits/8fcc6b78353b3b423153d4b6107f5e40baf5453a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242841/commits/b3842c2439dc36152a8a01165964fdd9074f9596
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 ---
- pkgs/tools/networking/sish/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/sish/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/tools/networking/sish/default.nix b/pkgs/tools/networking/sish/default.nix
-index 3ba11d086797..cdd670f3156a 100644
+index cdd670f3156a..0bcf6bff9431 100644
 --- a/pkgs/tools/networking/sish/default.nix
 +++ b/pkgs/tools/networking/sish/default.nix
-@@ -10,7 +10,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "antoniomika";
-     repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-6PCZtiXsDQfPZFw3r1n3rwgxigSnWgggHXzZdBT/fxA=";
-   };
+@@ -1,6 +1,8 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, testers
++, sish
+ }:
  
-@@ -27,6 +27,7 @@ buildGoModule rec {
+ buildGoModule rec {
+@@ -24,6 +26,12 @@ buildGoModule rec {
+     "-X=github.com/antoniomika/sish/cmd.Version=${version}"
+   ];
+ 
++  passthru.tests = {
++    version = testers.testVersion {
++      package = sish;
++    };
++  };
++
    meta = with lib; {
      description = "HTTP(S)/WS(S)/TCP Tunnels to localhost";
      homepage = "https://github.com/antoniomika/sish";
-+    changelog = "https://github.com/antoniomika/sish/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
