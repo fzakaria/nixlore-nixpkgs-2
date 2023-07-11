@@ -1,121 +1,92 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib/trivial: use explicit recursion over `rec`
-Date: Tue, 11 Jul 2023 00:09:51 +0000
-Message-ID: <242732.patch.158a448af32d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] flake.nix: inject Nixpkgs revision into `lib`
+Date: Tue, 11 Jul 2023 00:09:52 +0000
+Message-ID: <242732.patch.19a765a0379d@nixpkgs.nixlore.dev>
 In-Reply-To: <242732@nixpkgs.nixlore.dev>
 References: <242732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242732/commits/158a448af32d2312e7b407b2d2f22ec496f6c513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242732/commits/19a765a0379d0417993a27d2b1394058527953bb
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+Ensure that e.g. `nixpkgs.lib.trivial.revision` and
+`nixpkgs.legacyPackages.x86_64-linux.lib.trivial.version` give correct
+results, allowing external consumers to get accurate information on
+the exact Nixpkgs version through the usual API without attempting
+to laboriously track the input Nixpkgs came from. We also use
+`dirty{,Short}Rev` (added in NixOS/nix#5385) as fallbacks to at
+least include some commit information when the Nixpkgs tree has
+been modified.
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 34c100959e6f..0bc7f5ebdde5 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -1,6 +1,6 @@
- { lib }:
+Additionally, ensure that `nixpkgs.lib.nixos` gets a `lib` without
+its own attribute in it, matching the non-flake usage.
+---
+ flake.nix | 32 +++++++++++++++++++-------------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
+
+diff --git a/flake.nix b/flake.nix
+index fa00bffcdf92..f7113a0efdc9 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -9,31 +9,34 @@
+         nixpkgs = self;
+       };
  
--rec {
-+{
+-      lib = import ./lib;
++      lib = (import ./lib).extend (final: prev: {
++        trivial = prev.trivial // {
++          versionSuffix = let
++            lastModified = final.substring 0 8 (toString
++              (self.lastModifiedDate or self.lastModified or "19700101"));
++            shortRev = self.shortRev or self.dirtyShortRev or "dirty";
++          in ".${lastModified}.${shortRev}";
++
++          revisionWithDefault = default: self.rev or self.dirtyRev or default;
++        };
++      });
  
-   ## Simple (higher order) functions
- 
-@@ -161,7 +161,7 @@ rec {
-   ## nixpkgs version strings
- 
-   /* Returns the current full nixpkgs version number. */
--  version = release + versionSuffix;
-+  version = lib.trivial.release + lib.trivial.versionSuffix;
- 
-   /* Returns the current nixpkgs release number as string. */
-   release = lib.strings.fileContents ../.version;
-@@ -200,7 +200,7 @@ rec {
-   /* Returns the current nixpkgs version suffix as string. */
-   versionSuffix =
-     let suffixFile = ../.version-suffix;
--    in if pathExists suffixFile
-+    in if lib.pathExists suffixFile
-     then lib.strings.fileContents suffixFile
-     else "pre-git";
- 
-@@ -220,7 +220,7 @@ rec {
-        else if lib.pathExists revisionFile then lib.fileContents revisionFile
-        else default;
- 
--  nixpkgsVersion = builtins.trace "`lib.nixpkgsVersion` is deprecated, use `lib.version` instead!" version;
-+  nixpkgsVersion = builtins.trace "`lib.nixpkgsVersion` is deprecated, use `lib.version` instead!" lib.version;
- 
-   /* Determine whether the function is being called from inside a Nix
-      shell.
-@@ -354,14 +354,14 @@ rec {
- 
-     Type: bool -> string -> a -> a
-   */
--  warnIf = cond: msg: if cond then warn msg else x: x;
-+  warnIf = cond: msg: if cond then lib.warn msg else x: x;
- 
-   /*
-     Like warnIf, but negated (warn if the first argument is `false`).
- 
-     Type: bool -> string -> a -> a
-   */
--  warnIfNot = cond: msg: if cond then x: x else warn msg;
-+  warnIfNot = cond: msg: if cond then x: x else lib.warn msg;
- 
-   /*
-     Like the `assert b; e` expression, but with a custom error message and
-@@ -411,7 +411,7 @@ rec {
- 
-   info = msg: builtins.trace "INFO: ${msg}";
- 
--  showWarnings = warnings: res: lib.foldr (w: x: warn w x) res warnings;
-+  showWarnings = warnings: res: lib.foldr lib.warn res warnings;
- 
-   ## Function annotations
- 
-@@ -446,7 +446,7 @@ rec {
-      annotated with function args.
-   */
-   isFunction = f: builtins.isFunction f ||
--    (f ? __functor && isFunction (f.__functor f));
-+    (f ? __functor && lib.isFunction (f.__functor f));
- 
-   /*
-     Turns any non-callable values into constant functions.
-@@ -463,7 +463,7 @@ rec {
-   toFunction =
-     # Any value
-     v:
--    if isFunction v
-+    if lib.isFunction v
-     then v
-     else k: v;
- 
-@@ -491,7 +491,7 @@ rec {
-             "15" = "F";
-           }.${toString d};
+       forAllSystems = lib.genAttrs lib.systems.flakeExposed;
      in
--      lib.concatMapStrings toHexDigit (toBaseDigits 16 i);
-+      lib.concatMapStrings toHexDigit (lib.toBaseDigits 16 i);
+     {
+-      lib = lib.extend (final: prev: {
+-
+-        nixos = import ./nixos/lib { lib = final; };
++      lib = lib // {
++        nixos = import ./nixos/lib { inherit lib; };
  
-   /* `toBaseDigits base i` converts the positive integer i to a list of its
-      digits in the given base. For example:
-@@ -514,8 +514,8 @@ rec {
-           in
-             [r] ++ go q;
-     in
--      assert (isInt base);
--      assert (isInt i);
-+      assert (lib.isInt base);
-+      assert (lib.isInt i);
-       assert (base >= 2);
-       assert (i >= 0);
-       lib.reverseList (go i);
+         nixosSystem = args:
+           import ./nixos/lib/eval-config.nix (
+-            args // {
+-              modules = args.modules ++ [{
+-                system.nixos.versionSuffix =
+-                  ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
+-                system.nixos.revision = final.mkIf (self ? rev) self.rev;
+-              }];
+-            } // lib.optionalAttrs (! args?system) {
++            { inherit lib; } // args // lib.optionalAttrs (! args?system) {
+               # Allow system to be set modularly in nixpkgs.system.
+               # We set it to null, to remove the "legacy" entrypoint's
+               # non-hermetic default.
+               system = null;
+             }
+           );
+-      });
++      };
+ 
+       checks.x86_64-linux.tarball = jobs.tarball;
+ 
+@@ -53,7 +56,10 @@
+       # attribute it displays `omitted` instead of evaluating all packages,
+       # which keeps `nix flake show` on Nixpkgs reasonably fast, though less
+       # information rich.
+-      legacyPackages = forAllSystems (system: import ./. { inherit system; });
++      legacyPackages = forAllSystems (system: import ./. {
++        inherit system;
++        overlays = [ (_: _: { inherit lib; }) ];
++      });
+ 
+       nixosModules = {
+         notDetected = ./nixos/modules/installer/scan/not-detected.nix;
