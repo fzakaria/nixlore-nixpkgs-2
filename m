@@ -1,24 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.experiment-utilities: init at 0.3.3
-Date: Tue, 11 Jul 2023 08:59:26 +0000
-Message-ID: <242506.c1630434817@nixpkgs.nixlore.dev>
-In-Reply-To: <242506@nixpkgs.nixlore.dev>
-References: <242506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.fairseq: init at 0.12.3
+Date: Tue, 11 Jul 2023 09:00:24 +0000
+Message-ID: <242398.r1523788779@nixpkgs.nixlore.dev>
+In-Reply-To: <242398@nixpkgs.nixlore.dev>
+References: <242398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242506#issuecomment-1630434817
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242398#pullrequestreview-1523788779
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242506` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+nits: I think redundant comments can be deleted.
 
-- python310Packages.experiment-utilities
-- python310Packages.experiment-utilities.dist
-- python310Packages.qgrid
-- python310Packages.qgrid.dist
-- python311Packages.qgrid
-- python311Packages.qgrid.dist
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
