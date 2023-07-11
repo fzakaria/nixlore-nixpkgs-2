@@ -1,15 +1,29 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linthesia: use latest SDL2_ttf; SDL2_ttf_2_0_15: remove
-Date: Tue, 11 Jul 2023 22:17:04 +0000
-Message-ID: <239186.c1631580718@nixpkgs.nixlore.dev>
-In-Reply-To: <239186@nixpkgs.nixlore.dev>
-References: <239186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: drop submodules in favor of Nixpkgs
+Date: Tue, 11 Jul 2023 22:55:38 +0000
+Message-ID: <239291.rc1260362927@nixpkgs.nixlore.dev>
+In-Reply-To: <239291.patch.0e4dd6f8ddb7@nixpkgs.nixlore.dev>
+References: <239291@nixpkgs.nixlore.dev> <239291.patch.0e4dd6f8ddb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239186#issuecomment-1631580718
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239291#discussion_r1260362927
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ckiee updated to unstable version, added you as maintainer, rebased off latest master, and rebuilt and tested launch. Note that I don’t use this pkg so defer to you, just trying to get rid of SDL2_ttf_2_0_15 :slightly_smiling_face:
+> diff --git a/pkgs/development/libraries/google-benchmark/default.nix b/pkgs/development/libraries/google-benchmark/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  setBuildSharedLibrary = bool:
+> +    if bool
+> +    then "shared"
+> +    else "static";
+> +in
+> +  stdenv.mkDerivation (finalAttrs: {
+> +    strictDeps = true;
+> +    pname = "benchmark";
+
+There's already a Google benchmark package in Nixpkgs, under the name `gbenchmark`. Can you merge your extra options into the existing one?
+
+This all sounds like it'll be really useful if it can be made to work btw!
