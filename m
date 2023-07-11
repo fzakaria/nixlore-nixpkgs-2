@@ -1,56 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: disable ffado support when cross compiling
-Date: Tue, 11 Jul 2023 07:46:31 +0000
-Message-ID: <242782.patch.9280101604a0@nixpkgs.nixlore.dev>
-In-Reply-To: <242782@nixpkgs.nixlore.dev>
-References: <242782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: init at 3.5.0
+Date: Tue, 11 Jul 2023 07:48:34 +0000
+Message-ID: <242681.rc1259329933@nixpkgs.nixlore.dev>
+In-Reply-To: <242681.rc1259298105@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev> <242681.rc1259298105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242782/commits/9280101604a093210b8893d5d0b6d2fe002e6c9e
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1259329933
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +      repo = "gi-crystal";
+> +      rev = "refs/tags/v0.16.0";
+> +      name = "gi-crystal";
+> +      hash = "sha256-ij4U8BoSNHpkh5SmvoH5anGB/ZdvmC5zDwJCusR/s/c=";
+> +    };
+> +
+> +  # project dependencies
+> +  dependencies = [
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 5ce55a8bc484..495f3ab3ff9e 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -66,6 +66,7 @@
- , mysofaSupport ? true
- , libmysofa
- , tinycompress
-+, ffadoSupport ? stdenv.buildPlatform.canExecute stdenv.hostPlatform
- , ffado
- }:
- 
-@@ -127,7 +128,6 @@ let
-     buildInputs = [
-       alsa-lib
-       dbus
--      ffado
-       glib
-       libjack2
-       libusb1
-@@ -151,7 +151,8 @@ let
-     ++ lib.optional raopSupport openssl
-     ++ lib.optional rocSupport roc-toolkit
-     ++ lib.optionals x11Support [ libcanberra xorg.libX11 xorg.libXfixes ]
--    ++ lib.optional mysofaSupport libmysofa;
-+    ++ lib.optional mysofaSupport libmysofa
-+    ++ lib.optional ffadoSupport ffado;
- 
-     # Valgrind binary is required for running one optional test.
-     nativeCheckInputs = lib.optional withValgrind valgrind;
-@@ -165,6 +166,7 @@ let
-       "-Dlibjack-path=${placeholder "jack"}/lib"
-       "-Dlibv4l2-path=${placeholder "out"}/lib"
-       "-Dlibcamera=${mesonEnableFeature libcameraSupport}"
-+      "-Dlibffado=${mesonEnableFeature ffadoSupport}"
-       "-Droc=${mesonEnableFeature rocSupport}"
-       "-Dlibpulse=${mesonEnableFeature pulseTunnelSupport}"
-       "-Davahi=${mesonEnableFeature zeroconfSupport}"
+In that case it might make sense to make that its completely own derivation, which you use as a `nativeBuildInputs`, as from what I get now from rereading the comments and your reply here, it seems to be some kind of build tool that needs to run on the build host natively, and does not necessarily need to be ran on the target host?
