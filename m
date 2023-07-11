@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antidote: 1.8.9 -> 1.9.0
-Date: Tue, 11 Jul 2023 14:01:58 +0000
-Message-ID: <242803.merged.1689084118@nixpkgs.nixlore.dev>
-In-Reply-To: <242803@nixpkgs.nixlore.dev>
-References: <242803@nixpkgs.nixlore.dev>
+Subject: Package request: Universal Android Debloater
+Date: Tue, 11 Jul 2023 14:03:02 +0000
+Message-ID: <242847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242803
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242847
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fccbdb8c59708b2252ac27bf4bff3416093abb26.
+**Project description**
+
+Cross-platform GUI written in Rust using ADB to debloat non-rooted android devices. Improve your privacy, the security and battery life of your device.
+
+**Metadata**
+
+* homepage URL:
+* source URL: https://github.com/0x192/universal-android-debloater
+* license: gpl-3.0
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/242847
