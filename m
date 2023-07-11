@@ -1,27 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srb2kart: 1.3 -> 1.6
-Date: Tue, 11 Jul 2023 17:43:06 +0000
-Message-ID: <242537.rc1260075934@nixpkgs.nixlore.dev>
-In-Reply-To: <242537.rc1257571450@nixpkgs.nixlore.dev>
-References: <242537@nixpkgs.nixlore.dev> <242537.rc1257571450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.restrictedpython: 6.0 -> 6.1
+Date: Tue, 11 Jul 2023 18:39:06 +0000
+Message-ID: <242451.c1631320240@nixpkgs.nixlore.dev>
+In-Reply-To: <242451@nixpkgs.nixlore.dev>
+References: <242451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242537#discussion_r1260075934
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242451#issuecomment-1631320240
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/srb2kart/default.nix b/pkgs/games/srb2kart/default.nix
-> @@ -50,39 +73,46 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    ./wadlocation.patch
-> +  # Desktop icon
-> +  desktopItems = [
-> +    (makeDesktopItem rec {
-> +      name = "Sonic Robo Blast 2 Kart";
-> +      exec = finalAttrs.pname;
-> +      icon = finalAttrs.pname;
-> +      comment = finalAttrs.meta.description;
-
-Oh I understand now, thanks. I think that comment is good and abbreviated the last part to SRB2.
+@ofborg eval
