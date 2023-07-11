@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bcachefs-tools: unstable-2023-01-31 -> unstable-2023-05-13
-Date: Sat, 01 Jul 2023 15:31:44 +0000
-Message-ID: <231609.merged.1688225504@nixpkgs.nixlore.dev>
-In-Reply-To: <231609@nixpkgs.nixlore.dev>
-References: <231609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sish: 2.8.1 -> 2.9.2
+Date: Tue, 11 Jul 2023 13:41:02 +0000
+Message-ID: <231636.c1630857403@nixpkgs.nixlore.dev>
+In-Reply-To: <231636@nixpkgs.nixlore.dev>
+References: <231636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231609
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231636#issuecomment-1630857403
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf2167b39e23672cde5a0c8200c86e84b55f8fdd.
+I made a mistake and merged #242833 instead of this one. I've included the `sish: add changelog to meta` config in #242841
