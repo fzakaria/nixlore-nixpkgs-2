@@ -1,44 +1,17 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bespokesynth: update to latest commit
-Date: Tue, 11 Jul 2023 09:06:30 +0000
-Message-ID: <242698.rc1259443186@nixpkgs.nixlore.dev>
-In-Reply-To: <242698.rc1259297545@nixpkgs.nixlore.dev>
-References: <242698@nixpkgs.nixlore.dev> <242698.rc1259297545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: dev-2023-05 -> dev-2023-07
+Date: Tue, 11 Jul 2023 09:09:18 +0000
+Message-ID: <242632.c1630450078@nixpkgs.nixlore.dev>
+In-Reply-To: <242632@nixpkgs.nixlore.dev>
+References: <242632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242698#discussion_r1259443186
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242632#issuecomment-1630450078
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
-> @@ -133,23 +131,20 @@ stdenv.mkDerivation rec {
-> [...]
-> -          libXrandr
-> -          libXinerama
-> -          libXcursor
-> -          libXScrnSaver
->          ]}'
->      '';
->  
-> +  NIX_LDFLAGS = "-rpath ${lib.makeLibraryPath ([ libX11 libXrandr libXinerama libXext libXcursor libXScrnSaver ])}";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Why should it be `env.`? Any variable in a derivation is automatically propagated to the environment variables… and in nixpkgs all but 2 programs use `env.NIX_LDFLAGS`:
-```
-$ rg "NIX_LDFLAGS =" | wc -l
-193
-$ rg "env.NIX_LDFLAGS =" | wc -l 
-2
-```
-But it is indeed certainly linux specific I agree, since libX11 does not exists in MacOs, ~so I would propose:~
-```suggestion
-  NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLinux "-rpath ${lib.makeLibraryPath [
-    libX11
-    libXrandr
-    libXinerama
-    libXext
-    libXcursor
-    libXScrnSaver
-  ]}";
-  ```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2414
