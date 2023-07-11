@@ -1,15 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: poetry-core-1.6.1 required by poetry-1.5.1 on x86_64-darwin
-Date: Tue, 11 Jul 2023 15:01:43 +0000
-Message-ID: <242846.c1630995046@nixpkgs.nixlore.dev>
-In-Reply-To: <242846@nixpkgs.nixlore.dev>
-References: <242846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spacy-lookups-data: init at 1.0.3
+Date: Tue, 11 Jul 2023 15:02:04 +0000
+Message-ID: <242842.rc1259875415@nixpkgs.nixlore.dev>
+In-Reply-To: <242842.patch.4528a489dfbb@nixpkgs.nixlore.dev>
+References: <242842@nixpkgs.nixlore.dev> <242842.patch.4528a489dfbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242846#issuecomment-1630995046
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242842#discussion_r1259875415
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's poetry-core 1.6.1 that's failing to build. Try building `poetry.python.pkgs.poetry-core`.
+> diff --git a/pkgs/development/python-modules/spacy/lookups-data.nix b/pkgs/development/python-modules/spacy/lookups-data.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  src = fetchPypi {
+> +    pname = "spacy_lookups_data";
+> +    inherit version;
+> +    hash = "sha256-q2hlVI+4ZtR5CQ4xEIp+Je0ZKhH8sJiW5xFjKM3FK+E=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    setuptools
+
+Is `setuptools` required for runtime?
+I mean, in most cases, it is only needed at build time.
