@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.annotated-types: init at 0.5.0
-Date: Tue, 11 Jul 2023 11:44:52 +0000
-Message-ID: <242542.merged.1689075892@nixpkgs.nixlore.dev>
-In-Reply-To: <242542@nixpkgs.nixlore.dev>
-References: <242542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runme: 1.3.0 -> 1.4.0
+Date: Tue, 11 Jul 2023 11:58:05 +0000
+Message-ID: <242552.merged.1689076685@nixpkgs.nixlore.dev>
+In-Reply-To: <242552@nixpkgs.nixlore.dev>
+References: <242552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242542
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242552
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a01208e9ee2e467e11cc509873c2a49c315e658.
+Merged into master as eff8ab9535496f34a084591babaf1e8679d13a33.
