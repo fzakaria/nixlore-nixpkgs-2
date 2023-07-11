@@ -1,22 +1,37 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Tue, 11 Jul 2023 07:17:13 +0000
-Message-ID: <242681.rc1259294904@nixpkgs.nixlore.dev>
-In-Reply-To: <242681.patch.df21f9e39c90@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev> <242681.patch.df21f9e39c90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bespokesynth: update to latest commit
+Date: Tue, 11 Jul 2023 07:19:48 +0000
+Message-ID: <242698.rc1259297545@nixpkgs.nixlore.dev>
+In-Reply-To: <242698.patch.bc42935fe312@nixpkgs.nixlore.dev>
+References: <242698@nixpkgs.nixlore.dev> <242698.patch.bc42935fe312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1259294904
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242698#discussion_r1259297545
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -485,6 +485,8 @@ with pkgs;
+> diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
+> @@ -133,23 +131,20 @@ stdenv.mkDerivation rec {
+> [...]
+> -          libXrandr
+> -          libXinerama
+> -          libXcursor
+> -          libXScrnSaver
+>          ]}'
+>      '';
 >  
->    colorpicker = callPackage ../tools/misc/colorpicker { };
->  
-> +  collision = callPackage ../applications/misc/collision { };
+> +  NIX_LDFLAGS = "-rpath ${lib.makeLibraryPath ([ libX11 libXrandr libXinerama libXext libXcursor libXScrnSaver ])}";
 
-move this above `colmena` for alphabetical order
+I think this might have to be `env.NIX_LDFLAGS` & Linux-specific (not tested), and I'd prefer to have the libs across multiple lines
+```suggestion
+  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLinux "-rpath ${lib.makeLibraryPath [
+    libX11
+    libXrandr
+    libXinerama
+    libXext
+    libXcursor
+    libXScrnSaver
+  ]}";
+```
