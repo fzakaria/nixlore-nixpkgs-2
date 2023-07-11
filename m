@@ -1,33 +1,17 @@
-From: "mgurlitz" <mgurlitz@users.noreply.github.com>
+From: "tenaf0" <tenaf0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avidemux startup error, missing library (libADM_coreVideoCodec6.so)
-Date: Mon, 10 Jul 2023 19:50:57 +0000
-Message-ID: <239424.c1629630745@nixpkgs.nixlore.dev>
-In-Reply-To: <239424@nixpkgs.nixlore.dev>
-References: <239424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scenebuilder: 15.0.1 -> 20.0.0, enable javaFX and webkit
+Date: Tue, 11 Jul 2023 07:21:05 +0000
+Message-ID: <239254.c1630285442@nixpkgs.nixlore.dev>
+In-Reply-To: <239254@nixpkgs.nixlore.dev>
+References: <239254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239424#issuecomment-1629630745
-X-GitHub-Login: mgurlitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239254#issuecomment-1630285442
+X-GitHub-Login: tenaf0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried messing with `patchelf` and `makeWrapper` to fix the issue but wasn't able to. When I run `strace` on the broken `avidemux`, it looks for these .so files in many directories, but I was only able to control this search using `LD_LIBRARY_PATH`.
+In the meanwhile openjdk20 has become packaged and merged -- I have tested @wirew0rm 's version and it seems to work fine as is. If there is interest I can help bump it to version 20.
 
-If you want to embed that workaround in an overlay for now, I ended up using this:
-
-```
-final: prev:
-{
-  avidemux = prev.avidemux.overrideAttrs (oldAttrs: {
-    buildCommand = oldAttrs.buildCommand + ''
-      mv $out/bin/avidemux $out/bin/avidemux3
-      echo 'LD_LIBRARY_PATH=$(dirname $(readlink -f $(which avidemux3)))/../lib/ avidemux3 "$@"' >> $out/bin/avidemux
-      chmod +x $out/bin/avidemux
-
-      mv $out/bin/avidemux3_cli $out/bin/avidemux3_cli_old
-      echo 'LD_LIBRARY_PATH=$(dirname $(readlink -f $(which avidemux3_cli)))/../lib/ avidemux3_cli_old "$@"' >> $out/bin/avidemux3_cli
-      chmod +x $out/bin/avidemux3_cli
-      '';
-  });
-}```
+Even if the darwin packages doesn't build, I would be happy to have it included, as the current version doesn't work at all, on any platform.
