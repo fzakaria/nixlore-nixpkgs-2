@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librecad: 2.2.0 -> 2.2.0.1
-Date: Tue, 11 Jul 2023 22:22:00 +0000
-Message-ID: <242941.patch.249b0bcbb2ae@nixpkgs.nixlore.dev>
-In-Reply-To: <242941@nixpkgs.nixlore.dev>
-References: <242941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio: 29.0.2 -> 29.1.3
+Date: Tue, 11 Jul 2023 22:28:21 +0000
+Message-ID: <242814.rc1260345877@nixpkgs.nixlore.dev>
+In-Reply-To: <242814.patch.cb10b111f3c2@nixpkgs.nixlore.dev>
+References: <242814@nixpkgs.nixlore.dev> <242814.patch.cb10b111f3c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242941/commits/249b0bcbb2aeaf6164d538428c8dc91df5081453
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242814#discussion_r1260345877
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/librecad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+> @@ -50,20 +53,20 @@ let
+> [...]
+>      fetchSubmodules = true;
+>    };
+>  
+>    patches = [
+>      # Lets obs-browser build against CEF 90.1.0+
+>      ./Enable-file-access-and-universal-access-for-file-URL.patch
+> -    ./Provide-runtime-plugin-destination-as-relative-path.patch
+> +    ./fix-nix-plugin-path.patch
 
-diff --git a/pkgs/applications/misc/librecad/default.nix b/pkgs/applications/misc/librecad/default.nix
-index 566730c12222..c0acdf7a83c0 100644
---- a/pkgs/applications/misc/librecad/default.nix
-+++ b/pkgs/applications/misc/librecad/default.nix
-@@ -14,13 +14,13 @@
- 
- mkDerivation rec {
-   pname = "librecad";
--  version = "2.2.0";
-+  version = "2.2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "LibreCAD";
-     repo = "LibreCAD";
-     rev = version;
--    sha256 = "sha256-horKTegmvcMg4m5NbZ4nzy4J6Ac/6+E5OkiZl0v6TBc=";
-+    sha256 = "sha256-5tezXhkInOG+TBjEixXL/qUOHUXD9dR8vu06zl3p4Ek=";
-   };
- 
-   buildInputs = [
+Could you please include a comment here? https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-patch-comment.md
