@@ -1,27 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.semaphore-bot: init at 0.16.0
-Date: Tue, 11 Jul 2023 08:58:31 +0000
-Message-ID: <242335.rc1259433592@nixpkgs.nixlore.dev>
-In-Reply-To: <242335.rc1257393421@nixpkgs.nixlore.dev>
-References: <242335@nixpkgs.nixlore.dev> <242335.rc1257393421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.experiment-utilities: init at 0.3.3
+Date: Tue, 11 Jul 2023 08:59:26 +0000
+Message-ID: <242506.c1630434817@nixpkgs.nixlore.dev>
+In-Reply-To: <242506@nixpkgs.nixlore.dev>
+References: <242506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242335#discussion_r1259433592
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242506#issuecomment-1630434817
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/semaphore/default.nix b/pkgs/development/python-modules/semaphore/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +, fetchPypi
-> +, python-dateutil
-> +, attrs
-> +, anyio
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "semaphore";
+Result of `nixpkgs-review pr 242506` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The project and module name is semaphore but I guess they changed it on PyPi because of a naming conflict. Should we rename it anyway?
+  6 packages built:
+
+- python310Packages.experiment-utilities
+- python310Packages.experiment-utilities.dist
+- python310Packages.qgrid
+- python310Packages.qgrid.dist
+- python311Packages.qgrid
+- python311Packages.qgrid.dist
