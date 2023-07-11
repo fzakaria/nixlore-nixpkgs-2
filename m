@@ -1,46 +1,37 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: revert change to RuntimeDirectoryMode
-Date: Tue, 11 Jul 2023 15:12:52 +0000
-Message-ID: <242863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: revert change to RuntimeDirectoryMode
+Date: Tue, 11 Jul 2023 15:12:53 +0000
+Message-ID: <242863.patch.da58b136157c@nixpkgs.nixlore.dev>
+In-Reply-To: <242863@nixpkgs.nixlore.dev>
+References: <242863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242863/commits/da58b136157c8bfd6e2d90db8c4609939cef8bb9
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As this broke most unix socket setups and there is a far better suited `server.UNIX_SOCKET_PERMISSION` in gitea/forgejo itself.
+As this broke most unix socket setups and there is a far better suited
+`server.UNIX_SOCKET_PERMISSION` in gitea/forgejo itself.
 
 https://docs.gitea.io/en-us/administration/config-cheat-sheet/#server-server
 
-ref: a0311e51077f7f097278fb53c0388fee19a27ef5 (#208605)
-
-closes #243340
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ref: a0311e51077f7f097278fb53c0388fee19a27ef5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242863
-base-commit: 5bb032cb23965aa6bb05d2e8327a71eb7fca0251
+ nixos/modules/services/misc/gitea.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 945009f00580..a3abb42da88a 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -583,7 +583,7 @@ in
+         Restart = "always";
+         # Runtime directory and mode
+         RuntimeDirectory = "gitea";
+-        RuntimeDirectoryMode = "0750";
++        RuntimeDirectoryMode = "0755";
+         # Proc filesystem
+         ProcSubset = "pid";
+         ProtectProc = "invisible";
