@@ -1,38 +1,67 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autorandr: 1.13.3 -> 1.14
-Date: Tue, 11 Jul 2023 20:09:01 +0000
-Message-ID: <242917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autorandr: 1.13.3 -> 1.14
+Date: Tue, 11 Jul 2023 20:09:02 +0000
+Message-ID: <242917.patch.0b5fce11b524@nixpkgs.nixlore.dev>
+In-Reply-To: <242917@nixpkgs.nixlore.dev>
+References: <242917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242917/commits/0b5fce11b5242c170ae6d466b035fb64634ddbff
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242917
-base-commit: 4e09ea7a6cf4cf6a867cac1ff0b4436e02160911
+ pkgs/tools/misc/autorandr/default.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
+index 8a364c50fe0f..53bc534e11e0 100644
+--- a/pkgs/tools/misc/autorandr/default.nix
++++ b/pkgs/tools/misc/autorandr/default.nix
+@@ -1,19 +1,26 @@
+ { lib
+ , python3
+-, python3Packages
+ , fetchFromGitHub
+ , systemd
+ , xrandr
+ , installShellFiles
+-, desktop-file-utils }:
++, desktop-file-utils
++}:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "autorandr";
+-  version = "1.13.3";
++  version = "1.14";
+   format = "other";
+ 
++  src = fetchFromGitHub {
++    owner = "phillipberndt";
++    repo = "autorandr";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Ru3nQF0DB98rKSew6QtxAZQEB/9nVlIelNX3M7bNYHk=";
++  };
++
+   nativeBuildInputs = [ installShellFiles desktop-file-utils ];
+-  propagatedBuildInputs = [ python3Packages.packaging ];
++  propagatedBuildInputs = with python3.pkgs; [ packaging ];
+ 
+   buildPhase = ''
+     substituteInPlace autorandr.py \
+@@ -56,13 +63,6 @@ python3.pkgs.buildPythonApplication rec {
+     runHook postInstall
+   '';
+ 
+-  src = fetchFromGitHub {
+-    owner = "phillipberndt";
+-    repo = "autorandr";
+-    rev = "refs/tags/${version}";
+-    sha256 = "sha256-3zWYOOVYpj+s7VKagnbI55MNshM5WtbCFD6q9tRCzes=";
+-  };
+-
+   meta = with lib; {
+     homepage = "https://github.com/phillipberndt/autorandr/";
+     description = "Automatically select a display configuration based on connected devices";
