@@ -1,19 +1,21 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libredirect: Fix segfault handling null paths
-Date: Tue, 11 Jul 2023 01:06:33 +0000
-Message-ID: <242741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libredirect: Fix segfault handling null paths
+Date: Tue, 11 Jul 2023 01:06:34 +0000
+Message-ID: <242741.patch.8e6c0c14a470@nixpkgs.nixlore.dev>
+In-Reply-To: <242741@nixpkgs.nixlore.dev>
+References: <242741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242741/commits/8e6c0c14a47046fb9424aaf9371ec743bcc0f9c2
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+While using libredirect in conjunction with geckodriver, I stumbled on
+odd segfaults that happened when running the wrapped statx() call from
+libredirect:
 
-While using libredirect in conjunction with geckodriver, I stumbled on odd segfaults that happened when running the wrapped statx() call from libredirect:
-```backtrace
   0x00007ffff7ddd541 in __strncmp_avx2 () from .../lib/libc.so.6
   0x00007ffff7f6fe57 in statx () from .../lib/libredirect.so
   0x00005555558d35bd in std::sys::unix::fs::try_statx::h2045d39b0c66d4e8 ()
@@ -33,55 +35,105 @@ While using libredirect in conjunction with geckodriver, I stumbled on odd segfa
   0x00005555558d31a3 in std::sys::unix::thread::Thread::new::thread_start::h4514580219a899c5 ()
   0x00007ffff7d0ce24 in start_thread () from .../lib/libc.so.6
   0x00007ffff7d8e9b0 in clone3 () from .../lib/libc.so.6
-```
-The reason why I found this odd was because it happens in the following piece of code (shortened a bit):
-```c
-static const char * rewrite(const char * path, char * buf)
-{
-  if (path == NULL) return path;
-  for (int n = 0; n < nrRedirects; ++n) {
-    int len = strlen(from[n]);
-    if (strncmp(path, from[n], len) != 0) continue;
-    if (snprintf(buf, PATH_MAX, "%s%s", to[n], path + len) >= PATH_MAX)
-      abort();
-    return buf;
-  }
-  return path;
-}
-```
-When inspecting the assembly, I found that the check for the null pointer in line 3 was completely missing and the code was directly entering the loop and then eventually segfault when running `strncmp()` with a null pointer as its first argument.
 
-I confirmed that indeed that check was missing by compiling libredirect with `-O0` and comparing the generated assembly with the optimized one. The one compiled with `-O0` had that check while the optimized one did not and indeed when running geckodriver with the unoptimized version it worked fine.
+The reason why I found this odd was because it happens in the following
+piece of code (shortened a bit):
 
-Digging in the Git history, I found 5677ce200831a83a7b3d37f2cfc4ec00c10, which actually introduced the null pointer check. Going back to that commit however, the check actually was still in the generated assembly.
+   1 static const char * rewrite(const char * path, char * buf)
+   2 {
+   3   if (path == NULL) return path;
+   4   for (int n = 0; n < nrRedirects; ++n) {
+   5     int len = strlen(from[n]);
+   6     if (strncmp(path, from[n], len) != 0) continue;
+   7     if (snprintf(buf, PATH_MAX, "%s%s", to[n], path + len) >= PATH_MAX)
+   8       abort();
+   9     return buf;
+  10   }
+  11   return path;
+  12 }
 
-So I bisected between that commit and the most recent one and ended up with commit ca8aa5dc877344082864cf75512e59c7a1d0ad8c, which moved everything to use GCC 7.
+When inspecting the assembly, I found that the check for the null
+pointer in line 3 was completely missing and the code was directly
+entering the loop and then eventually segfault when running strncmp()
+with a null pointer as its first argument.
 
-I haven't found out why *exactly* GCC was optimizing the check away, but playing around on Godbolt with various other compilers seems that other compilers such as Clang are doing it as well. Additionally, given that passing `NULL` to `stat()` is UB, my guess is that compilers tend to assume that such an argument can't be `NULL`. My assumption is based on the fact that GCC warns with "argument 1 null where non-null expected" when passing `NULL` to eg. `stat()`.
+I confirmed that indeed that check was missing by compiling libredirect
+with "-O0" and comparing the generated assembly with the optimized one.
+The one compiled with "-O0" had that check while the optimized one did
+not and indeed when running geckodriver with the unoptimized version it
+worked fine.
 
-To address this for now, I marked the path argument of the `rewrite()` volatile and also added a test that should cause a segfault in case this would regress again as it already did.
+Digging in the Git history, I found 5677ce200831a83a7b3d37f2cfc4ec00c10,
+which actually introduced the null pointer check. Going back to that
+commit however, the check actually was still in the generated assembly.
 
-###### Things done
+So I bisected between that commit and the most recent one and ended up
+with commit ca8aa5dc877344082864cf75512e59c7a1d0ad8c, which moved
+everything to use GCC 7.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+I haven't found out why *exactly* GCC was optimizing the check away, but
+playing around on Godbolt with various other compilers seems that other
+compilers such as Clang are doing it as well. Additionally, given that
+passing NULL to stat() is UB, my guess is that compilers tend to assume
+that such an argument can't be NULL. My assumption is based on the fact
+that GCC warns with "argument 1 null where non-null expected" when
+passing NULL to eg. stat().
 
+To address this for now, I marked the path argument of the rewrite()
+volatile and also added a test that should cause a segfault in case this
+would regress again as it already did.
+
+Signed-off-by: aszlig <aszlig@nix.build>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242741
-base-commit: f2cdd1c318e5fef581c4785733415d3a0b77c04f
+ pkgs/build-support/libredirect/libredirect.c |  5 ++++-
+ pkgs/build-support/libredirect/test.c        | 12 ++++++++++++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+index 19211a813eb8..fdbdcb6ebb86 100644
+--- a/pkgs/build-support/libredirect/libredirect.c
++++ b/pkgs/build-support/libredirect/libredirect.c
+@@ -70,9 +70,12 @@ static void init()
+ 
+ }
+ 
+-static const char * rewrite(const char * path, char * buf)
++static const char * rewrite(const char * volatile path, char * buf)
+ {
++    // Marking the path volatile is needed so the the following check isn't
++    // optimized away by the compiler.
+     if (path == NULL) return path;
++
+     for (int n = 0; n < nrRedirects; ++n) {
+         int len = strlen(from[n]);
+         if (strncmp(path, from[n], len) != 0) continue;
+diff --git a/pkgs/build-support/libredirect/test.c b/pkgs/build-support/libredirect/test.c
+index 7dd384ae3ed7..20b27759f019 100644
+--- a/pkgs/build-support/libredirect/test.c
++++ b/pkgs/build-support/libredirect/test.c
+@@ -45,6 +45,17 @@ void test_subprocess(void) {
+     assert(system(SUBTEST) == 0);
+ }
+ 
++void test_stat_with_null_path(void) {
++    // This checks whether the compiler optimizes away the null pointer check
++    // on the path passed to stat(). If that's the case, the following code
++    // should segfault.
++    struct stat buf;
++#pragma GCC diagnostic push
++#pragma GCC diagnostic ignored "-Wnonnull"
++    stat(NULL, &buf);
++#pragma GCC diagnostic pop
++}
++
+ void assert_mktemp_path(
+     const char * orig_prefix,
+     const char * orig_suffix,
+@@ -147,6 +158,7 @@ int main(int argc, char *argv[])
+ 
+     test_spawn();
+     test_system();
++    test_stat_with_null_path();
+ 
+     // Only run subprocess if no arguments are given
+     // as the subprocess will be called without argument
