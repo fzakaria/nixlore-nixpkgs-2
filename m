@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: revert change to RuntimeDirectoryMode
-Date: Tue, 11 Jul 2023 15:50:49 +0000
-Message-ID: <242863.c1631074964@nixpkgs.nixlore.dev>
-In-Reply-To: <242863@nixpkgs.nixlore.dev>
-References: <242863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: init at 3.5.0
+Date: Tue, 11 Jul 2023 15:57:37 +0000
+Message-ID: <242681.rc1259947195@nixpkgs.nixlore.dev>
+In-Reply-To: <242681.rc1259298105@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev> <242681.rc1259298105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242863#issuecomment-1631074964
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1259947195
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg test failure on `x86_64-linux` is unrelated.
+> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +      repo = "gi-crystal";
+> +      rev = "refs/tags/v0.16.0";
+> +      name = "gi-crystal";
+> +      hash = "sha256-ij4U8BoSNHpkh5SmvoH5anGB/ZdvmC5zDwJCusR/s/c=";
+> +    };
+> +
+> +  # project dependencies
+> +  dependencies = [
+
+Fixed this issue in https://github.com/NixOS/nixpkgs/pull/242681/commits/1de87e0e063a584308d57a83df37c752e7968fcb, take a look at this.
