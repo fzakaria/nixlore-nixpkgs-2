@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] redis: 7.0.11 -> 7.0.12
-Date: Tue, 11 Jul 2023 01:15:30 +0000
-Message-ID: <242742.c1629948085@nixpkgs.nixlore.dev>
-In-Reply-To: <242742@nixpkgs.nixlore.dev>
-References: <242742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pontos: 23.7.5 -> 23.7.6
+Date: Tue, 11 Jul 2023 01:18:31 +0000
+Message-ID: <242708.r1523260175@nixpkgs.nixlore.dev>
+In-Reply-To: <242708@nixpkgs.nixlore.dev>
+References: <242708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242742#issuecomment-1629948085
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242708#pullrequestreview-1523260175
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test redis
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
