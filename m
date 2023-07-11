@@ -1,17 +1,28 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: remove Darwin special-casing
-Date: Tue, 11 Jul 2023 02:18:27 +0000
-Message-ID: <242749.c1629999673@nixpkgs.nixlore.dev>
-In-Reply-To: <242749@nixpkgs.nixlore.dev>
-References: <242749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlx-cli: 0.6.2 -> 0.7.0
+Date: Tue, 11 Jul 2023 02:24:54 +0000
+Message-ID: <242608.rc1259101976@nixpkgs.nixlore.dev>
+In-Reply-To: <242608.rc1258881389@nixpkgs.nixlore.dev>
+References: <242608@nixpkgs.nixlore.dev> <242608.rc1258881389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242749#issuecomment-1629999673
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242608#discussion_r1259101976
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just for clarity, what specifically changed that causes the failure not to occur anymore? Or can you not pin it down to the massive amount of work being put into the LLVM bump?
+> diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
+> @@ -15,25 +14,16 @@
+> [...]
+> -      name = "fix-rust-1.65-compile.patch";
+> -      url = "https://github.com/launchbadge/sqlx/commit/2fdf85b212332647dc4ac47e087df946151feedf.patch";
+> -      hash = "sha256-5BCuIwmECe9qQrdYll7T+UOGwuTBolWEhKNE7GcZqJw=";
+> -    })
+> -  ];
+> -
+> -  cargoSha256 = "sha256-AbA8L7rkyZfKW0vvjyrcW5eU6jGD+zAqIcEUOJmeqJs=";
+> +  cargosHash = "sha256-9vbrehtfw6ctIF7uXZPvODx3kkxz+m9h2Uv+2t45I0w=";
 
-I can’t say, unfortunately. I was looking to bump the bootstrap version for the clang 16 bump when I found the old issue and the commit from @thefloweringash’s repo. I applied it to current nixpkgs, and it still works. I assume it’s a combination of improvements in the LLVM environment and Darwin packaging that resolved the missing symbol issue.
+Hi @aidalgol
+Thank you for the review.
