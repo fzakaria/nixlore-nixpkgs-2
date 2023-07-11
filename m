@@ -1,19 +1,17 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Penpot
-Date: Mon, 10 Jul 2023 15:20:00 +0000
-Message-ID: <232266.c1629180608@nixpkgs.nixlore.dev>
-In-Reply-To: <232266@nixpkgs.nixlore.dev>
-References: <232266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: remove fixCmakeFiles
+Date: Tue, 11 Jul 2023 03:42:35 +0000
+Message-ID: <232522.c1630061690@nixpkgs.nixlore.dev>
+In-Reply-To: <232522@nixpkgs.nixlore.dev>
+References: <232522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232266#issuecomment-1629180608
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232522#issuecomment-1630061690
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The multi-user web version would be welcome as well.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The developers [provide a Docker-compose file](https://help.penpot.app/technical-guide/getting-started/#install-with-docker) that documents the required services, as well as [architecture documentation](https://help.penpot.app/technical-guide/developer/architecture/).
-
-Other services depending on multiple daemons such as Nextcloud could help as reference.
+https://discourse.nixos.org/t/making-a-development-flake-for-bespoke-synth/29988/19
