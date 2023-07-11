@@ -1,27 +1,42 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.snuffleupagus: 0.7.0 -> 0.9.0
-Date: Tue, 11 Jul 2023 22:31:57 +0000
-Message-ID: <242918.rc1260348789@nixpkgs.nixlore.dev>
-In-Reply-To: <242918.patch.eb3677ff77d5@nixpkgs.nixlore.dev>
-References: <242918@nixpkgs.nixlore.dev> <242918.patch.eb3677ff77d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-exporter-nextcloud: support for auth tokens
+Date: Tue, 11 Jul 2023 22:33:27 +0000
+Message-ID: <242942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242918#discussion_r1260348789
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242942
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
-> @@ -42,10 +41,10 @@ buildPecl rec {
-> [...]
-> -  meta = with lib; {
-> +  meta = {
->      description = "Security module for php7 and php8 - Killing bugclasses and virtual-patching the rest!";
-> -    license = licenses.lgpl3Only;
->      homepage = "https://github.com/jvoisin/snuffleupagus";
-> -    maintainers = teams.php.members ++ [ maintainers.zupo ];
-> +    license = lib.licenses.lgpl3Only;
-> +    maintainers = lib.teams.php.members;
+###### Description of changes
 
-Why remove zupo?
+Fixes #176849
+
+Tested getting metrics with a token, seems to work fine!
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242942
+base-commit: c69a5f66ca76f206a1ce4df3ab5e2871855fefb9
