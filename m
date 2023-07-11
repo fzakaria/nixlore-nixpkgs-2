@@ -1,19 +1,25 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse-ext2: init at unstable-2020-07-12
-Date: Fri, 07 Jul 2023 04:47:56 +0000
-Message-ID: <237280.r1517815227@nixpkgs.nixlore.dev>
-In-Reply-To: <237280@nixpkgs.nixlore.dev>
-References: <237280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use lib.optional instead of 'then []'
+Date: Tue, 11 Jul 2023 08:24:15 +0000
+Message-ID: <237083.rc1259381989@nixpkgs.nixlore.dev>
+In-Reply-To: <237083.patch.a0697b7775c8@nixpkgs.nixlore.dev>
+References: <237083@nixpkgs.nixlore.dev> <237083.patch.a0697b7775c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237280#pullrequestreview-1517815227
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237083#discussion_r1259381989
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+> @@ -39,9 +39,7 @@ with lib;
+>  
+>      # !!! Hack - attributes expected by other modules.
+>      environment.systemPackages = [ pkgs.grub2_efi ]
+> -      ++ (if pkgs.stdenv.hostPlatform.system == "aarch64-linux"
+> -          then []
+> -          else [ pkgs.grub2 pkgs.syslinux ]);
+> +      ++ (lib.optional (pkgs.stdenv.hostPlatform.system != "aarch64-linux") pkgs.grub2 pkgs.syslinux);
 
-Builds on `x86_64-linux` and `aarch64-darwin` for me :+1:
-
-Reviewed-by: Enzime <Enzime@users.noreply.github.com>
+Looks like function application rather than a list?
