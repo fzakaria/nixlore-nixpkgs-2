@@ -1,40 +1,92 @@
-From: "magnouvean" <magnouvean@users.noreply.github.com>
+From: "magnouvean" <c6af1d08-d039-472f-b890-6eaf2e96e961@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] g4music: init at 2.4
-Date: Tue, 11 Jul 2023 22:41:41 +0000
-Message-ID: <242943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] g4music: init at 3.2
+Date: Tue, 11 Jul 2023 22:41:42 +0000
+Message-ID: <242943.patch.817353588ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <242943@nixpkgs.nixlore.dev>
+References: <242943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242943/commits/817353588ebdbd7a50352d802fe370789c3a6b9b
 X-GitHub-Login: magnouvean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-g4music is a small and sleek looking music player built using gtk4/libadwaita. See [here](https://gitlab.gnome.org/neithern/g4music) for more. Packaging has recently been [requested](https://github.com/NixOS/nixpkgs/issues/242405).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242943
-base-commit: 8e9cf11742aec2d4d59a9e83991402030c9550e0
+ pkgs/applications/audio/g4music/default.nix | 53 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/applications/audio/g4music/default.nix
+
+diff --git a/pkgs/applications/audio/g4music/default.nix b/pkgs/applications/audio/g4music/default.nix
+new file mode 100644
+index 000000000000..3e45bf4d8752
+--- /dev/null
++++ b/pkgs/applications/audio/g4music/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, desktop-file-utils
++, gobject-introspection
++, gst_all_1
++, gtk4
++, libadwaita
++, meson
++, ninja
++, pkg-config
++, vala
++, wrapGAppsHook4
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "g4music";
++  version = "3.2";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "neithern";
++    repo = "g4music";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-BlHOYD4sOmJPNMzM5QA97Ah1N9tIat0Y6qxN6c5pmsw=";
++  };
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++  ] ++ (with gst_all_1; [
++    gst-plugins-base
++    gst-plugins-good
++    gstreamer
++  ]);
++
++  meta = with lib; {
++    description = "A beautiful, fast, fluent, light weight music player written in GTK4";
++    homepage = "https://gitlab.gnome.org/neithern/g4music";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ magnouvean ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b88360c2772..7ad5ed24be35 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31560,6 +31560,8 @@ with pkgs;
+ 
+   svox = callPackage ../applications/audio/svox { };
+ 
++  g4music = callPackage ../applications/audio/g4music { };
++
+   genesys = callPackage ../applications/misc/genesys { };
+ 
+   giada = callPackage ../applications/audio/giada { };
