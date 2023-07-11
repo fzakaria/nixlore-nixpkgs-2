@@ -1,48 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.79.2.23166 -> 1.80.0.23188
-Date: Tue, 11 Jul 2023 21:04:01 +0000
-Message-ID: <242925.patch.00f6704d34ba@nixpkgs.nixlore.dev>
-In-Reply-To: <242925@nixpkgs.nixlore.dev>
-References: <242925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-rebuild: add list option to list existing generations
+Date: Tue, 11 Jul 2023 21:07:48 +0000
+Message-ID: <242926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242925/commits/00f6704d34ba255e8df54651d1ad0ff6d19119bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242926
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 3e66c7e6abd0..def268c8fa58 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -15,11 +15,11 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1qwgdvsqwkbfxf9xdxfxfmf10xcxgik4v6s5djggq130mqvrnv7x";
--    x86_64-darwin = "12cn369yi652fvk6lha5y6nglms2zqmvqsjwklj3dl0ms9329jzq";
--    aarch64-linux = "1fxmbz3qv027spgh6j075s00r69hff1m4fqvs9p2axb5m7ikdp16";
--    aarch64-darwin = "0g5ylxcn41x8ajl7lv3h2fkx52pkgmkw95malgh8h1y3rvg73a4n";
--    armv7l-linux = "0m1v24gg2dy79hgrz37gysgrazg8vkr1gkp52j6m6y76vi0l8249";
-+    x86_64-linux = "0y9gs7w330l8x21l2qr5ki46aqmz22v17kmaisj5z5lgyfqyyf97";
-+    x86_64-darwin = "1i1c0axlipp12b3y3sl6liq4cs7ybjflm8jnrwf9wrrvq7d911bn";
-+    aarch64-linux = "03894hcjsvskp3s1gl1cmnvy7s7x8iz4z6pz5wk7aayw0j03f3zh";
-+    aarch64-darwin = "0n59dpc18abq42y1sb5wdrbv9n8pwnyhlcsrjx41r9ykmfk8cvih";
-+    armv7l-linux = "0iiw5rdw2gsr5y45i00ri858ylm6q4jdk3vh7g0f0vv4csprx5c3";
-   }.${system} or throwSystem;
- 
-   sourceRoot = if stdenv.isDarwin then "" else ".";
-@@ -29,7 +29,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.79.2.23166";
-+    version = "1.80.0.23188";
-     pname = "vscodium";
- 
-     executableName = "codium";
+As was mentioned [here](https://discourse.nixos.org/t/chances-of-landing-changes-to-nixos-rebuild-in-nixpkgs/30254), `nixos-rebuild` lacks significant QoL features. I decided to set about adding them. This pull request adds a long-awaited feature of listing existing generations. The implementation is similar to that of `nix-env --list-generations`, but does not require root privileges. One potential advantage of `nix-env` is that it locks the profile before doing any actions, however I deem that in case of `nixos-rebuild` locking is not necessary (to be honest I'm not sure why you need it in nix-env either, maybe for better consistency?) because the operations is quite simple and is read-only. I can see how, potentially, there could be issues with inconsistent profile states if this option is used for scripting, but I truly don't think it is of any significance (should you even use nixos-rebuild for scripting?)
+
+I would like to get some feedback on these topics:
+1. Flakes, whether it works with them correctly or not, I don't really know how to use `nixos-rebuild` with flakes, so any testing will be appreciated (and required if I'm honest)
+2. Is «**list**» a good name? I though about two possible names: **list-generations** (to be consistent with `nix-env`) and **history** to be consistent with the modern `nix` toolset. I think **list** is not very descriptive, however being short is surely a good thing.
+3. Is manual description any good? Should I change anything?
+4. Maybe I shouldn't stick to `nix-env`'s behavior, should I make the output more descriptive?
+5. I think this change should be listed in the 23.11 release notes, what do you think?
+
+Any other testing and feedback is greatly appreciated.
+
+###### Things done
+
+Added `list` option to `nixos-rebuild`
+Updated `nixos-rebuild`'s manual
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242926
+base-commit: dccc2eb688e100007af70ce20355fe0db457cc41
