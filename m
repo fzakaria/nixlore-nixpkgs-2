@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] furnace: 0.6pre5 -> 0.6pre7
-Date: Tue, 11 Jul 2023 21:14:40 +0000
-Message-ID: <242928.patch.3ae73463e10f@nixpkgs.nixlore.dev>
-In-Reply-To: <242928@nixpkgs.nixlore.dev>
-References: <242928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxKernel.kernels.linux_zen: 6.4.1-zen1 -> 6.4.2-zen1; linuxKernel.kernels.linux_lqx: 6.3.11-lqx2 -> 6.4.2-lqx1; linuxKernel.kernels.linux_{lqx,zen}: add custom extra config
+Date: Tue, 11 Jul 2023 21:16:01 +0000
+Message-ID: <242722.merged.1689110161@nixpkgs.nixlore.dev>
+In-Reply-To: <242722@nixpkgs.nixlore.dev>
+References: <242722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242928/commits/3ae73463e10f8aa3789d665ab82bc8299702b4ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242722
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/furnace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
-index d916e68292e2..e86bb4f2c212 100644
---- a/pkgs/applications/audio/furnace/default.nix
-+++ b/pkgs/applications/audio/furnace/default.nix
-@@ -22,14 +22,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "furnace";
--  version = "0.6pre5";
-+  version = "0.6pre7";
- 
-   src = fetchFromGitHub {
-     owner = "tildearrow";
-     repo = "furnace";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-6KiG7nfQUdPW+EkBW3PPM141kOmolAgrrqhEGH/Azg4=";
-+    sha256 = "sha256-Gr4XDfYaRUFdtnCJ6i0oRDszwAZYVW6Mbj4Sp7El5+8=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+Merged into master as e42a2887a7eb615b5585ec0a5ca19b6cd670cdc6.
