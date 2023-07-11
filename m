@@ -1,17 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.filelock: 3.12.0 -> 3.12.2
-Date: Mon, 10 Jul 2023 23:52:01 +0000
-Message-ID: <242402.c1629887668@nixpkgs.nixlore.dev>
-In-Reply-To: <242402@nixpkgs.nixlore.dev>
-References: <242402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.fairseq: init at 0.12.3
+Date: Tue, 11 Jul 2023 00:36:59 +0000
+Message-ID: <242398.rc1259035986@nixpkgs.nixlore.dev>
+In-Reply-To: <242398.patch.5da0087d8162@nixpkgs.nixlore.dev>
+References: <242398@nixpkgs.nixlore.dev> <242398.patch.5da0087d8162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242402#issuecomment-1629887668
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242398#discussion_r1259035986
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI [#241458 (comment)](https://github.com/NixOS/nixpkgs/pull/241458#discussion_r1257431728)
+> diff --git a/pkgs/development/python-modules/fairseq/default.nix b/pkgs/development/python-modules/fairseq/default.nix
+> @@ -0,0 +1,88 @@
+> +{ lib
+> +, buildPythonPackage
+> +, pythonOlder
+> +, fetchFromGitHub
+> +
+> +# Native build inputs
+> +, cython
 
-What are you trying to say?
+```suggestion
+, cython
+, pythonRelaxDepsHook
+```
