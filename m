@@ -1,21 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teamspeak_client: 3.5.6 -> 3.6.0
-Date: Tue, 11 Jul 2023 09:41:49 +0000
-Message-ID: <242531.r1523876022@nixpkgs.nixlore.dev>
-In-Reply-To: <242531@nixpkgs.nixlore.dev>
-References: <242531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airbuddy: 2.6.3 -> 2.7
+Date: Tue, 11 Jul 2023 09:42:43 +0000
+Message-ID: <242305.rc1259487792@nixpkgs.nixlore.dev>
+In-Reply-To: <242305.patch.1a6a06a4ceab@nixpkgs.nixlore.dev>
+References: <242305@nixpkgs.nixlore.dev> <242305.patch.1a6a06a4ceab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242531#pullrequestreview-1523876022
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242305#discussion_r1259487792
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/darwin/airbuddy/default.nix b/pkgs/os-specific/darwin/airbuddy/default.nix
+> @@ -21,6 +21,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>  
+>    nativeBuildInputs = [ undmg ];
+>  
+> +  # AirBuddy.dmg is not HFS formatted, default unpackPhase fails
+> +  # https://discourse.nixos.org/t/help-with-error-only-hfs-file-systems-are-supported-on-ventura
+> +  unpackCmd = ''
+> +    if ! [[ "$curSrc" =~ \.dmg$ ]]; then return 1; fi
 
-did some short testing, seems fine for me, i can give more feedback when using some days.
-
-possibly its worth to check if #179061 is still needed, as it seems that there has been some background changes, when we can update llvm. (the other revert)
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+```suggestion
+```
+How should this fail?
