@@ -1,45 +1,20 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.mgt19937.typst-preview: init at 0.6.0
-Date: Tue, 11 Jul 2023 09:37:42 +0000
-Message-ID: <242801.patch.6c3c21eaa8b8@nixpkgs.nixlore.dev>
-In-Reply-To: <242801@nixpkgs.nixlore.dev>
-References: <242801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] beets: fix embedart with imagick 7.1.1-12
+Date: Tue, 11 Jul 2023 09:41:29 +0000
+Message-ID: <242802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242801/commits/6c3c21eaa8b84ba582ef45bc457bcd2bb5b2e503
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242802
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Bot-based backport to `release-23.05`, triggered by a label in #241718.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f38ab88aa90f..dc5aacdd5fff 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2178,6 +2178,22 @@ let
-         };
-       };
- 
-+      mgt19937.typst-preview = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "typst-preview";
-+          publisher = "mgt19937";
-+          version = "0.6.0";
-+          sha256 = "sha256-ZrsTtbD3oIUjxSC1osGYwTynwvDFQxuGeDglopBJGxA=";
-+        };
-+        meta = {
-+          description = "Typst Preview is an extension for previewing your Typst files in vscode instantly";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=mgt19937.typst-preview";
-+          homepage = "https://github.com/Enter-tainer/typst-preview-vscode";
-+          license = lib.licenses.mit;
-+          maintainers = [ lib.maintainers.drupol ];
-+        };
-+      };
-+
-       mhutchie.git-graph = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "git-graph";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242802
+base-commit: 963c6be806de77704375012f06566d3df5a8c130
