@@ -1,27 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: add wrapper
-Date: Tue, 11 Jul 2023 16:30:21 +0000
-Message-ID: <240639.rc1259984989@nixpkgs.nixlore.dev>
-In-Reply-To: <240639.rc1255223094@nixpkgs.nixlore.dev>
-References: <240639@nixpkgs.nixlore.dev> <240639.rc1255223094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: use recursive FOD to make nix unpack bootstrap sources
+Date: Tue, 11 Jul 2023 21:41:25 +0000
+Message-ID: <241001.rc1260312033@nixpkgs.nixlore.dev>
+In-Reply-To: <241001.rc1249155057@nixpkgs.nixlore.dev>
+References: <241001@nixpkgs.nixlore.dev> <241001.rc1249155057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240639#discussion_r1259984989
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241001#discussion_r1260312033
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/lxd/wrapper.nix b/pkgs/tools/admin/lxd/wrapper.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
+> @@ -85,22 +85,13 @@ rec {
 > [...]
-> +  name = "lxd-${lxd-unwrapped.version}";
-> +
-> +  paths = [ lxd-unwrapped ];
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  postBuild = ''
-> +    wrapProgram $out/bin/lxd --prefix PATH : ${binPath}
+>        # using the following command:
+>        #
+>        #   nix-build '<nixpkgs>' -A make-minimal-bootstrap-sources
+>        #
+> -      # Or, if you prefer, you can create this file using only `git`,
+> -      # `nix`, and `xz`.  For the commands needed in order to do this,
+> -      # see `make-bootstrap-sources.nix`.
+> -      #
 
-Added.
+I added them back.
