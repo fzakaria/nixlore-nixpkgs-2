@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gdal: 3.6.4 -> 3.7.0
-Date: Tue, 11 Jul 2023 21:12:21 +0000
-Message-ID: <239458.rc1260287824@nixpkgs.nixlore.dev>
-In-Reply-To: <239458.rc1254926449@nixpkgs.nixlore.dev>
-References: <239458@nixpkgs.nixlore.dev> <239458.rc1254926449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linthesia: use latest SDL2_ttf; SDL2_ttf_2_0_15: remove
+Date: Tue, 11 Jul 2023 22:17:04 +0000
+Message-ID: <239186.c1631580718@nixpkgs.nixlore.dev>
+In-Reply-To: <239186@nixpkgs.nixlore.dev>
+References: <239186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458#discussion_r1260287824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239186#issuecomment-1631580718
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -88,6 +89,7 @@ stdenv.mkDerivation rec {
->      "-DGEOTIFF_LIBRARY_RELEASE=${lib.getLib libgeotiff}/lib/libgeotiff${stdenv.hostPlatform.extensions.sharedLibrary}"
->      "-DMYSQL_INCLUDE_DIR=${lib.getDev libmysqlclient}/include/mysql"
->      "-DMYSQL_LIBRARY=${lib.getLib libmysqlclient}/lib/${lib.optionalString (libmysqlclient.pname != "mysql") "mysql/"}libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary}"
-> +    "-DBUILD_TESTING=ON"
-
-yep
+@ckiee updated to unstable version, added you as maintainer, rebased off latest master, and rebuilt and tested launch. Note that I don’t use this pkg so defer to you, just trying to get rid of SDL2_ttf_2_0_15 :slightly_smiling_face:
