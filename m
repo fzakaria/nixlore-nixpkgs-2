@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.xarray-einstats: 0.5.1 -> 0.6.0
-Date: Tue, 11 Jul 2023 18:54:13 +0000
-Message-ID: <242890.c1631350823@nixpkgs.nixlore.dev>
-In-Reply-To: <242890@nixpkgs.nixlore.dev>
-References: <242890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiowaveform: 1.8.0 -> 1.8.1
+Date: Tue, 11 Jul 2023 18:54:19 +0000
+Message-ID: <242875.c1631350953@nixpkgs.nixlore.dev>
+In-Reply-To: <242875@nixpkgs.nixlore.dev>
+References: <242875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242890#issuecomment-1631350823
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242875#issuecomment-1631350953
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242890` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 242875` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+  1 package built:
 
-- python310Packages.arviz
-- python310Packages.arviz.dist
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python310Packages.xarray-einstats
-- python310Packages.xarray-einstats.dist
+- audiowaveform
