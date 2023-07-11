@@ -1,138 +1,42 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.imgaug: remove
-Date: Tue, 11 Jul 2023 02:29:08 +0000
-Message-ID: <242752.patch.9f35ab953bc2@nixpkgs.nixlore.dev>
-In-Reply-To: <242752@nixpkgs.nixlore.dev>
-References: <242752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msgpack-cxx: 6.0.0 -> 6.1.0
+Date: Tue, 11 Jul 2023 02:32:06 +0000
+Message-ID: <242753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242752/commits/9f35ab953bc2be03373de3ff08cf629317446f64
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242753
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to being unmaintained, it has been broken in Nixpkgs for
-some time due to library incompatibilities.
----
- .../python-modules/imgaug/default.nix         | 84 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 86 deletions(-)
- delete mode 100644 pkgs/development/python-modules/imgaug/default.nix
+Diff: https://github.com/msgpack/msgpack-c/compare/refs/tags/cpp-6.0.0...cpp-6.1.0
 
-diff --git a/pkgs/development/python-modules/imgaug/default.nix b/pkgs/development/python-modules/imgaug/default.nix
-deleted file mode 100644
-index c67f7fa5b949..000000000000
---- a/pkgs/development/python-modules/imgaug/default.nix
-+++ /dev/null
-@@ -1,84 +0,0 @@
--{ buildPythonPackage
--, fetchFromGitHub
--, imageio
--, imagecorruptions
--, numpy
--, opencv3
--, pytestCheckHook
--, scikit-image
--, scipy
--, shapely
--, six
--, lib
--}:
--
--buildPythonPackage rec {
--  pname = "imgaug";
--  version = "0.4.0";
--
--  src = fetchFromGitHub {
--    owner = "aleju";
--    repo = "imgaug";
--    rev = version;
--    sha256 = "17hbxndxphk3bfnq35y805adrfa6gnm5x7grjxbwdw4kqmbbqzah";
--  };
--
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "opencv-python-headless" ""
--    substituteInPlace setup.py \
--      --replace "opencv-python-headless" ""
--    substituteInPlace pytest.ini \
--      --replace "--xdoctest --xdoctest-global-exec=\"import imgaug as ia\nfrom imgaug import augmenters as iaa\"" ""
--  '';
--
--  propagatedBuildInputs = [
--    imageio
--    imagecorruptions
--    numpy
--    opencv3
--    scikit-image
--    scipy
--    shapely
--    six
--  ];
--
--  nativeCheckInputs = [
--    opencv3
--    pytestCheckHook
--  ];
--
--  disabledTests = [
--    # Tests are outdated
--    "test_quokka_segmentation_map"
--    "test_pool"
--    "test_avg_pool"
--    "test_max_pool"
--    "test_min_pool"
--    "est_median_pool"
--    "test_alpha_is_080"
--    "test_face_and_lines_at_half_visibility"
--    "test_polygon_fully_inside_image__no_rectangular_shape"
--    # flaky due to timing-based assertions
--    "test_imap_batches_output_buffer_size"
--    "test_imap_batches_unordered_output_buffer_size"
--  ];
--
--  disabledTestPaths = [
--    # TypeError:  int() argument must be a string, a bytes-like object or a number, not 'NoneType'
--    "test/augmenters/test_pooling.py"
--  ];
--
--  pythonImportsCheck = [ "imgaug" ];
--
--  meta = with lib; {
--    homepage = "https://github.com/aleju/imgaug";
--    description = "Image augmentation for machine learning experiments";
--    license = licenses.mit;
--    maintainers = with maintainers; [ cmcdragonkai rakesh4g ];
--    platforms = platforms.linux;
--    # Scikit-image 0.19 update broke API, see https://github.com/scikit-image/scikit-image/releases/tag/v0.19.0
--    # and https://github.com/scikit-image/scikit-image/issues/6093
--    broken = lib.versionAtLeast scikit-image.version "0.19";
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index e4e0e8ce968b..e6cd378e4be7 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -150,6 +150,7 @@ mapAliases ({
-   IMAPClient = imapclient; # added 2021-10-28
-   imdbpy = throw "imdbpy has been renamed to cinemagoer"; # added 2022-08-08
-   image-match = throw "image-match has been removed because it is no longer maintained"; # added 2023-06-10
-+  imgaug = throw "imgaug has been removed as it is no longer maintained"; # added 2023-07-10
-   intreehook =  throw "intreehooks has been removed because it is obsolete as a backend-path key was added to PEP 517"; # added 2023-04-11
-   ipaddress = throw "ipaddress has been removed because it is no longer required since python 2.7."; # added 2022-05-30
-   influxgraph = throw "influxgraph has been removed because it is no longer maintained"; # added 2022-07-10
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e2e7621339e..ed05a195e901 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4949,8 +4949,6 @@ self: super: with self; {
- 
-   img2pdf = callPackage ../development/python-modules/img2pdf { };
- 
--  imgaug = callPackage ../development/python-modules/imgaug { };
--
-   imgdiff = callPackage ../development/python-modules/imgdiff { };
- 
-   imgsize = callPackage ../development/python-modules/imgsize { };
+Changelog: https://github.com/msgpack/msgpack-c/blob/refs/tags/cpp-6.1.0/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242753
+base-commit: 66fb236fabd92e463fc24744058da81790f76ba6
