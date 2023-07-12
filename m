@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: use C++20
-Date: Wed, 12 Jul 2023 22:25:29 +0000
-Message-ID: <242954.merged.1689200729@nixpkgs.nixlore.dev>
-In-Reply-To: <242954@nixpkgs.nixlore.dev>
-References: <242954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-arango: Add setuptools to propagatedBuildInputs
+Date: Wed, 12 Jul 2023 23:12:56 +0000
+Message-ID: <242981.c1633321307@nixpkgs.nixlore.dev>
+In-Reply-To: <242981@nixpkgs.nixlore.dev>
+References: <242981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242954
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242981#issuecomment-1633321307
+X-GitHub-Login: mihaimaruseac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7959a16c193defad974203063eeda635a42e569b.
+> Thanks for your contribution! This seems to be the right solution.
+> 
+> Would you rewrite the commit message and PR title according to the manual? https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
+> 
+> I wonder how pythonImportsCheck could miss this. The setuptools used to build may exist during the check.
+
+Done. Sorry for the delay and not following the rules at the start!
