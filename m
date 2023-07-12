@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kluctl: 2.20.7 -> 2.20.8
-Date: Wed, 12 Jul 2023 06:01:38 +0000
-Message-ID: <243002.patch.99953599d6b0@nixpkgs.nixlore.dev>
-In-Reply-To: <243002@nixpkgs.nixlore.dev>
-References: <243002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: init at 1.7.1
+Date: Wed, 12 Jul 2023 06:04:37 +0000
+Message-ID: <242829.c1631901200@nixpkgs.nixlore.dev>
+In-Reply-To: <242829@nixpkgs.nixlore.dev>
+References: <242829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243002/commits/99953599d6b0cd5ee99c313b42799faf37f7c085
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242829#issuecomment-1631901200
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kluctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Is this a duplicate of #242719 ?
 
-diff --git a/pkgs/applications/networking/cluster/kluctl/default.nix b/pkgs/applications/networking/cluster/kluctl/default.nix
-index cf053a62621b..0dff89cad4b0 100644
---- a/pkgs/applications/networking/cluster/kluctl/default.nix
-+++ b/pkgs/applications/networking/cluster/kluctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kluctl";
--  version = "2.20.7";
-+  version = "2.20.8";
- 
-   src = fetchFromGitHub {
-     owner = "kluctl";
-     repo = "kluctl";
-     rev = "v${version}";
--    hash = "sha256-NcvPo+6f2EYhitzOl2VPz8MtFIsYBuOA7EJnD4TJdmI=";
-+    hash = "sha256-F4vEHzN44+d0EtfJukEq5WVm8aLVWqmT5Xcpa/DBPng=";
-   };
- 
-   vendorHash = "sha256-x5Zy8H7DzxU+uBCUL6edv8x2LwiIjXl5UrRUMDtUEk8=";
+Oh! I must've searched the issue tracker before it was open. :)
+
+> Wow. Now I know how to get libtool working on darwin 😅
+
+It seems to expect the Darwin native libtool, which has different parameters. Normally, including `cctools` as a build input breaks stuff, because wrapped versions are already part of stdenv, and including it again puts unwrapped versions in PATH. So I'm also a little confused why it works fine in this case, but maybe that has to do with the recent switch to `cctools-llvm`.
+
+> I just noticed a bit too late, that the CI is not able to build the derivation.
+
+Hmm, I don't understand the ofborg failures. I just did build on the `x86_64-linux` community builder, and it's fine here.
