@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pylion: init at 0.5.3
-Date: Wed, 12 Jul 2023 11:07:16 +0000
-Message-ID: <243014.c1632301469@nixpkgs.nixlore.dev>
-In-Reply-To: <243014@nixpkgs.nixlore.dev>
-References: <243014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 6.4.5 -> 6.5
+Date: Wed, 12 Jul 2023 11:07:45 +0000
+Message-ID: <242887.merged.1689160065@nixpkgs.nixlore.dev>
+In-Reply-To: <242887@nixpkgs.nixlore.dev>
+References: <242887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243014#issuecomment-1632301469
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242887
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.pylion
+Merged into staging as 92bf5820693b9c7b3a992de29db56a7377a3b15e.
