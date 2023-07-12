@@ -1,31 +1,27 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "yboettcher" <yboettcher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] evcxr.withPackages for Rust package environments
-Date: Wed, 12 Jul 2023 05:26:23 +0000
-Message-ID: <236407.c1631870946@nixpkgs.nixlore.dev>
-In-Reply-To: <236407@nixpkgs.nixlore.dev>
-References: <236407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensycl: init at 0.9.4
+Date: Wed, 12 Jul 2023 20:20:47 +0000
+Message-ID: <236274.rc1261685375@nixpkgs.nixlore.dev>
+In-Reply-To: <236274.rc1260316522@nixpkgs.nixlore.dev>
+References: <236274@nixpkgs.nixlore.dev> <236274.rc1260316522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236407#issuecomment-1631870946
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236274#discussion_r1261685375
+X-GitHub-Login: yboettcher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To @tjni :
+> diff --git a/pkgs/development/compilers/opensycl/default.nix b/pkgs/development/compilers/opensycl/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +clang15Stdenv.mkDerivation {
+> +  pname = "OpenSYCL";
+> +  version = "0.9.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "OpenSYCL";
+> +    repo = "OpenSYCL";
+> +    rev = "v0.9.4";
 
-> From what I have seen, withPackages expects nix packages, so I suggest withCrates as an alternative.
-
-This is somewhat modeled after `python.withPackages`, `octave.withPackages`, etc. I sort of like using the generic term, but don't feel too strongly about it.
-
-> For organization, generating the Cargo.toml and the Cargo.lock could live as separate derivations.
-
-Okay, I've moved `Cargo.toml` to its own derivation in the latest version.
-
-> Generating the Cargo.toml can leverage [writeText](https://nixos.org/manual/nixpkgs/stable/#trivial-builder-writeText), and concatenating the crates into the dependencies section can maybe leverage lib.strings.concatMapStringsSep to avoid some Bash scripting.
-
-Done!
-
-> To parse the vendored directory, I wonder if we can skip the Python dependency by using [pkgs.fd](https://github.com/sharkdp/fd) and [pkgs.yq-go](https://github.com/mikefarah/yq) to do the heavy lifting.
-
-Good idea, I can take a stab at that. Although, I think Python is an early bootstrapping requirement for Nixpkgs, so it's likely to already be present in the store.
+needed to add rec too to access version
