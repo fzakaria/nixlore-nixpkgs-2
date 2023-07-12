@@ -1,17 +1,15 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lalrpop: init at 0.20.0
-Date: Wed, 12 Jul 2023 10:31:25 +0000
-Message-ID: <218844.r1526037927@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 10:32:07 +0000
+Message-ID: <218844.merged.1689157927@nixpkgs.nixlore.dev>
 In-Reply-To: <218844@nixpkgs.nixlore.dev>
 References: <218844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218844#pullrequestreview-1526037927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218844
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Merged into master as 91cba67bc166837478c204fb3cf3c5c8ef211801.
