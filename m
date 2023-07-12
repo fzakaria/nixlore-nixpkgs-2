@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swift on nixos can't compile hello world: error: undefined reference to '__dso_handle'
-Date: Wed, 12 Jul 2023 13:30:57 +0000
-Message-ID: <242779.c1632536209@nixpkgs.nixlore.dev>
-In-Reply-To: <242779@nixpkgs.nixlore.dev>
-References: <242779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-bin: 7.4.3 -> 7.4.7
+Date: Wed, 12 Jul 2023 13:32:49 +0000
+Message-ID: <243021.merged.1689168769@nixpkgs.nixlore.dev>
+In-Reply-To: <243021@nixpkgs.nixlore.dev>
+References: <243021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242779#issuecomment-1632536209
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243021
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nrhtr does it still work with `--pure` or is there a chance something on Darwin is polluting your env?
+Merged into master as 6fd9edc94426a3c050ad589c8f033b5ca55454c7.
