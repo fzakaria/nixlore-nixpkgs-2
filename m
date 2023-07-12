@@ -1,15 +1,26 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wit-bindgen: 0.4.0 -> 0.8.0
-Date: Wed, 12 Jul 2023 00:22:33 +0000
-Message-ID: <242862.merged.1689121353@nixpkgs.nixlore.dev>
-In-Reply-To: <242862@nixpkgs.nixlore.dev>
-References: <242862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: fix build of poetry-core on x86_64-darwin
+Date: Wed, 12 Jul 2023 00:23:32 +0000
+Message-ID: <242929.c1631674972@nixpkgs.nixlore.dev>
+In-Reply-To: <242929@nixpkgs.nixlore.dev>
+References: <242929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242862
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242929#issuecomment-1631674972
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2344fa21cade69ccf25a39ff57c48164023c695.
+Result of `nixpkgs-review pr 242929` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-export.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
