@@ -1,23 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] circus: 0.16.1 -> 0.18.0; reintroduce as python-modules
-Date: Wed, 12 Jul 2023 10:34:29 +0000
-Message-ID: <243040.rc1260973223@nixpkgs.nixlore.dev>
-In-Reply-To: <243040.patch.bd29b12fa29d@nixpkgs.nixlore.dev>
-References: <243040@nixpkgs.nixlore.dev> <243040.patch.bd29b12fa29d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: 1.18.0 -> 1.19.2
+Date: Wed, 12 Jul 2023 10:35:56 +0000
+Message-ID: <243041.rc1260974737@nixpkgs.nixlore.dev>
+In-Reply-To: <243041.patch.5dfbc782c174@nixpkgs.nixlore.dev>
+References: <243041@nixpkgs.nixlore.dev> <243041.patch.5dfbc782c174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243040#discussion_r1260973223
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243041#discussion_r1260974737
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6485,7 +6485,7 @@ with pkgs;
+> diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
+> @@ -139,7 +138,7 @@ stdenv.mkDerivation rec {
+>    doCheck = true;
 >  
->    circleci-cli = callPackage ../development/tools/misc/circleci-cli { };
->  
-> -  circus = callPackage ../tools/networking/circus { };
-> +  circus = with python3Packages; toPythonApplication circus;
+>    meta = with lib; {
+> -    homepage = "https://conky.sourceforge.net/";
+> +    homepage = "https://github.com/brndnmtthws/conky";
 
-no need to change: but maybe someone can clarify why not `python3Packages.toPythonApplication circus`
+```suggestion
+    homepage = "https://conky.cc";
+```
