@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g3kb-switch: init at 1.3
-Date: Wed, 12 Jul 2023 15:16:46 +0000
-Message-ID: <243032.r1526618672@nixpkgs.nixlore.dev>
-In-Reply-To: <243032@nixpkgs.nixlore.dev>
-References: <243032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird: 102.13.0 -> 115.0
+Date: Wed, 12 Jul 2023 15:27:29 +0000
+Message-ID: <242970.c1632753216@nixpkgs.nixlore.dev>
+In-Reply-To: <242970@nixpkgs.nixlore.dev>
+References: <242970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243032#pullrequestreview-1526618672
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242970#issuecomment-1632753216
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Did not test but looks alright.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I can confirm building thunderbird with a patched `icu` solves the problem
