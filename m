@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
-Date: Tue, 11 Jul 2023 15:02:38 +0000
-Message-ID: <237640.rc1259876130@nixpkgs.nixlore.dev>
-In-Reply-To: <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
-References: <237640@nixpkgs.nixlore.dev> <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] bzip2, zstd: Add `enableStatic` option
+Date: Wed, 12 Jul 2023 22:38:13 +0000
+Message-ID: <237563.c1633296108@nixpkgs.nixlore.dev>
+In-Reply-To: <237563@nixpkgs.nixlore.dev>
+References: <237563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1259876130
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563#issuecomment-1633296108
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-rapyd-modernauth/default.nix b/pkgs/development/python-modules/django-rapyd-modernauth/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  };
-> +
-> +  # Tests are not part of the released package, so we cannot run them
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    echo 'LOG_LEVEL="INFO"' > .env
-> +    echo DJANGO_SECRET_KEY="$(base64 /dev/urandom | head -c50)" >> .env
-> +    python3 ./testrunner.py
+Closing to make a new PR for `staging` without notifying lots of people.
 
-Could we avoid this by using pytest-django?
+**Edit:** Bah, the close operation reverted itself after a minute with Github 's `You cannot comment at this time`, so it didn't actually go through, and people got still pinged by my force-push :(
