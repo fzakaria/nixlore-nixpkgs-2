@@ -1,81 +1,42 @@
-From: "Gergely Nagy" <me@gergo.csillger.hu>
+From: "Siroj42" <Siroj42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] riemann_c_client: Optional TLS support & other changes
-Date: Wed, 12 Jul 2023 18:55:47 +0000
-Message-ID: <243131.patch.04a8a0924929@nixpkgs.nixlore.dev>
-In-Reply-To: <243131@nixpkgs.nixlore.dev>
-References: <243131@nixpkgs.nixlore.dev>
+Subject: Build failure: `pkgsCross.armv7l-hf-multiplatform.fail2ban`
+Date: Wed, 12 Jul 2023 18:58:29 +0000
+Message-ID: <243132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243131/commits/04a8a092492932faca3c92973bb203a7b5f91d7f
-X-GitHub-Login: algernon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243132
+X-GitHub-Login: Siroj42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adjusts riemann_c_client to support building with either wolfSSL or
-GnuTLS (disabled by default, to not introduce a new dependency
-automatically), and the CLI tool with json-c (enabled by default).
+### Steps To Reproduce
 
-Also splits the outputs to `bin`, `dev`, and `out`, enables parallel
-building, and removes a preBuild step that is no longer necessary, and
-enables unit tests at build time.
+Steps to reproduce the behavior:
+1. `nix-build <nixpkgs> -A pkgsCross.armv7l-hf-multiplatform.fail2ban` (qemu binfmt emulation must be enabled for armv7l-linux, otherwise a different error occurs when cross-compiling)
 
-On top of this, also correct the license: it is LGPL3+, *not* GPL3.
+### Build log
+```
+(...)
+error: output '/nix/store/7c0b10j95pcr7m0aq3f8c2jx3485m47m-fail2ban-1.0.2-armv7l-unknown-linux-gnueabihf' is not allowed to refer to the following paths:
+         /nix/store/6jx4nc20v3cfphlbypqid30q41i5vh5x-python3-3.10.11
+```
+### Additional context
 
-Signed-off-by: Gergely Nagy <me@gergo.csillger.hu>
+I originally came upon this error when trying to build a NixOS SD card image with the fail2ban service enabled. The issue is related to cross-compilation. I'm not an expert, but it looks like the cross-compiled `fail2ban` package tries to interact in some way with the host's x86_64 python package, which understandably isn't allowed, as that wouldn't work on the target system.
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.30, NixOS, 23.11 (Tapir), 23.11.20230529.5e871d8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - channels(siroj42): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/tools/misc/riemann-c-client/default.nix | 30 ++++++++++++++------
- 1 file changed, 22 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/tools/misc/riemann-c-client/default.nix b/pkgs/tools/misc/riemann-c-client/default.nix
-index 0302a423a4fb..7c744935064f 100644
---- a/pkgs/tools/misc/riemann-c-client/default.nix
-+++ b/pkgs/tools/misc/riemann-c-client/default.nix
-@@ -1,4 +1,8 @@
--{ lib, stdenv, fetchFromGitea, autoreconfHook, pkg-config, file , protobufc }:
-+{ lib, stdenv, fetchFromGitea, autoreconfHook, check, pkg-config, file, protobufc
-+,withWolfSSL ? false, wolfssl
-+,withGnuTLS ? false, gnutls
-+,withJSON ? true, json_c
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "riemann-c-client";
-@@ -9,20 +13,30 @@ stdenv.mkDerivation rec {
-     owner = "algernon";
-     repo = "riemann-c-client";
-     rev = "riemann-c-client-${version}";
--    sha256 = "sha256-FIhTT57g2uZBaH3EPNxNUNJn9n+0ZOhI6WMyF+xIr/Q=";
-+    hash = "sha256-FIhTT57g2uZBaH3EPNxNUNJn9n+0ZOhI6WMyF+xIr/Q=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
--  buildInputs = [ file protobufc ];
-+  outputs = [ "bin" "dev" "out" ];
- 
--  preBuild = ''
--    make lib/riemann/proto/riemann.pb-c.h
--  '';
-+  nativeBuildInputs = [ autoreconfHook check pkg-config ];
-+  buildInputs = [ file protobufc ]
-+    ++ lib.optional withWolfSSL wolfssl
-+    ++ lib.optional withGnuTLS gnutls
-+    ++ lib.optional withJSON json_c
-+  ;
-+
-+  configureFlags = []
-+    ++ lib.optional withWolfSSL "--with-tls=wolfssl"
-+    ++ lib.optional withGnuTLS "--with-tls=gnutls"
-+  ;
-+
-+  doCheck = true;
-+  enableParallelBuilding = true;
- 
-   meta = with lib; {
-     homepage = "https://git.madhouse-project.org/algernon/riemann-c-client";
-     description = "A C client library for the Riemann monitoring system";
--    license = licenses.gpl3;
-+    license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ pradeepchhetri ];
-     platforms = platforms.linux;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/issues/243132
