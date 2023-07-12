@@ -1,15 +1,16 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] python3Packages.nix-prefetch-github: 6.0.1 -> 7.0.0
-Date: Wed, 12 Jul 2023 07:51:50 +0000
-Message-ID: <242092.closed.1689148310@nixpkgs.nixlore.dev>
-In-Reply-To: <242092@nixpkgs.nixlore.dev>
-References: <242092@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libpqxx:_7.7.0_=E2=86=92_7.7.5?=
+Date: Wed, 12 Jul 2023 11:59:04 +0000
+Message-ID: <242107.c1632398755@nixpkgs.nixlore.dev>
+In-Reply-To: <242107@nixpkgs.nixlore.dev>
+References: <242107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242092
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242107#issuecomment-1632398755
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+seems to break the darwin build
+> configure: error: This libpqxx version needs at least C++17.
