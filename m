@@ -1,15 +1,19 @@
-From: "stelcodes" <stelcodes@users.noreply.github.com>
+From: "dotemup" <dotemup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: resolving payload request error
-Date: Wed, 12 Jul 2023 23:19:31 +0000
-Message-ID: <242751.c1633325459@nixpkgs.nixlore.dev>
-In-Reply-To: <242751@nixpkgs.nixlore.dev>
-References: <242751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaac: init at 1.0-beta182
+Date: Wed, 12 Jul 2023 23:34:52 +0000
+Message-ID: <242764.rc1261820271@nixpkgs.nixlore.dev>
+In-Reply-To: <242764.rc1259148101@nixpkgs.nixlore.dev>
+References: <242764@nixpkgs.nixlore.dev> <242764.rc1259148101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242751#issuecomment-1633325459
-X-GitHub-Login: stelcodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242764#discussion_r1261820271
+X-GitHub-Login: dotemup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built this locally and I can confirm that it fixes the download issue 🥳
+> diff --git a/pkgs/applications/radio/yaac/default.nix b/pkgs/applications/radio/yaac/default.nix
+> @@ -0,0 +1,34 @@
+> +{ makeWrapper, lib, stdenv, fetchurl, unzip, jre8 }:
+
+Updated in latest.
