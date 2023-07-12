@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pianoteq.standard-8: init at 8.1.1
-Date: Wed, 12 Jul 2023 18:37:18 +0000
-Message-ID: <243116.c1633027383@nixpkgs.nixlore.dev>
-In-Reply-To: <243116@nixpkgs.nixlore.dev>
-References: <243116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 23.6.6 -> 23.7.1
+Date: Wed, 12 Jul 2023 18:37:48 +0000
+Message-ID: <243123.c1633028037@nixpkgs.nixlore.dev>
+In-Reply-To: <243123@nixpkgs.nixlore.dev>
+References: <243123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243116#issuecomment-1633027383
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243123#issuecomment-1633028037
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is ofborg not reporting any changed packages?
+Result of `nixpkgs-review pr 243123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qownnotes
