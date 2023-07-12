@@ -1,32 +1,22 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloodhound: init at 4.3.1
-Date: Wed, 12 Jul 2023 19:32:43 +0000
-Message-ID: <242534.rc1261642980@nixpkgs.nixlore.dev>
-In-Reply-To: <242534.rc1257572740@nixpkgs.nixlore.dev>
-References: <242534@nixpkgs.nixlore.dev> <242534.rc1257572740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volare: init at 1.8.1.0
+Date: Wed, 12 Jul 2023 20:17:32 +0000
+Message-ID: <242439.rc1261682168@nixpkgs.nixlore.dev>
+In-Reply-To: <242439.patch.ebe9ae8ee4b6@nixpkgs.nixlore.dev>
+References: <242439@nixpkgs.nixlore.dev> <242439.patch.ebe9ae8ee4b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242534#discussion_r1261642980
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242439#discussion_r1261682168
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bloodhound/default.nix b/pkgs/applications/misc/bloodhound/default.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +
-> +    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
-> +       $out/lib/${binaryName}/${binaryName}
-> +
-> +    makeWrapper $out/lib/${binaryName}/${binaryName} $out/bin/${binaryName} \
-> +      --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
-> +      --prefix PATH : ${lib.makeBinPath [xdg-utils]} \
-> +      --prefix LD_LIBRARY_PATH : ${rpath}
+> diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+> @@ -9,6 +9,7 @@
+>  
+>  , enableXWayland ? true
+>  , dbusSupport ? true
+> +, name ? "sway"
 
-patchelf needs to be used with `--set-rpath` and it should be good enough, like so :
-```nix
-    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
-       $out/lib/BloodHound/BloodHound --set-rpath ${finalAttrs.rpath}
-```
-where `finalAttrs.rpath` is defined as `lib.makeLibaryPath [<all_missing_libraries>]` ?
+A PR to add `volare` should not be modifying other window managers' packages.  What is going on here?
