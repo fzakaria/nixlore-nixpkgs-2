@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Wed, 12 Jul 2023 18:40:01 +0000
-Message-ID: <242681.rc1261590464@nixpkgs.nixlore.dev>
-In-Reply-To: <242681.patch.df21f9e39c90@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev> <242681.patch.df21f9e39c90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] liquibase: include all jars from internal/lib instead of just a few
+Date: Wed, 12 Jul 2023 18:41:24 +0000
+Message-ID: <242696.c1633032361@nixpkgs.nixlore.dev>
+In-Reply-To: <242696@nixpkgs.nixlore.dev>
+References: <242696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1261590464
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242696#issuecomment-1633032361
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +
-> +    doCheck = false;
-> +    doInstallCheck = false;
-> +
-> +    buildPhase = ''
-> +      cd lib
-> +      for dep in *; do
-> +        if [ -d "$dep" ]; then
-
-```suggestion
-      for dep in */; do
-```
+Can we merge this one please?
