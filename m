@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meta.hydraPlatforms: allow patterns
-Date: Wed, 12 Jul 2023 19:16:51 +0000
-Message-ID: <212194.c1633078139@nixpkgs.nixlore.dev>
-In-Reply-To: <212194@nixpkgs.nixlore.dev>
-References: <212194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] compilers/ghc: reflect musl/glibc correctly in meta.platforms
+Date: Wed, 12 Jul 2023 19:18:17 +0000
+Message-ID: <212188.c1633080813@nixpkgs.nixlore.dev>
+In-Reply-To: <212188@nixpkgs.nixlore.dev>
+References: <212188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212194#issuecomment-1633078139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212188#issuecomment-1633080813
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
