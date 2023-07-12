@@ -1,15 +1,27 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swift on nixos can't compile hello world: error: undefined reference to '__dso_handle'
-Date: Wed, 12 Jul 2023 16:12:58 +0000
-Message-ID: <242779.c1632828531@nixpkgs.nixlore.dev>
-In-Reply-To: <242779@nixpkgs.nixlore.dev>
-References: <242779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.detectron2: init at 0.6.0
+Date: Wed, 12 Jul 2023 16:34:35 +0000
+Message-ID: <242969.rc1261439546@nixpkgs.nixlore.dev>
+In-Reply-To: <242969.rc1261113991@nixpkgs.nixlore.dev>
+References: <242969@nixpkgs.nixlore.dev> <242969.rc1261113991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242779#issuecomment-1632828531
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242969#discussion_r1261439546
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The swift package relies on setup hooks and `nix shell github:nixos/nixpkgs#swift` doesn't execute setup hooks, in contrast to `nix-shell`
+> diff --git a/pkgs/development/python-modules/detectron2/default.nix b/pkgs/development/python-modules/detectron2/default.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    hydra-core
+> +    black
+> +    packaging
+> +  ] ++ optional-dependencies.all;
+> +
+> +  passthru.optional-dependencies = optional-dependencies;
+> +
+> +  # disable the tests for now until someone can check on a linux machine.
+
+it looks like everything is passing now.
