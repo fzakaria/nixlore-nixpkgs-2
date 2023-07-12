@@ -1,40 +1,93 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.tensorboardx: fix darwin builds
-Date: Wed, 12 Jul 2023 05:42:24 +0000
-Message-ID: <242997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tensorboardx: fix darwin builds
+Date: Wed, 12 Jul 2023 05:42:25 +0000
+Message-ID: <242997.patch.a9b41e626919@nixpkgs.nixlore.dev>
+In-Reply-To: <242997@nixpkgs.nixlore.dev>
+References: <242997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242997/commits/a9b41e626919cf5ad063f67700430c9fb5a46b10
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This pulls in a bunch of patches to fix tests (and ignore one test) on Darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242997
-base-commit: bf57c599729771cd23054a18c0f3a391ae85e193
+ .../python-modules/tensorboardx/default.nix   | 39 ++++++++++++++++---
+ 1 file changed, 33 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
+index 732d97946fff..36992eace585 100644
+--- a/pkgs/development/python-modules/tensorboardx/default.nix
++++ b/pkgs/development/python-modules/tensorboardx/default.nix
+@@ -1,8 +1,8 @@
+ { boto3
+ , buildPythonPackage
+ , crc32c
+-, which
+ , fetchFromGitHub
++, fetchpatch
+ , lib
+ , matplotlib
+ , moto
+@@ -13,8 +13,10 @@
+ , torch
+ , six
+ , soundfile
++, stdenv
+ , tensorboard
+ , torchvision
++, which
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,12 +31,33 @@ buildPythonPackage rec {
+     hash = "sha256-Np0Ibn51qL0ORwq1IY8lUle05MQDdb5XkI1uzGOKJno=";
+   };
+ 
+-  # apparently torch API changed a bit at 1.6
+-  postPatch = ''
+-    substituteInPlace tensorboardX/pytorch_graph.py --replace \
+-      "torch.onnx.set_training(model, False)" \
+-      "torch.onnx.select_model_mode_for_export(model, torch.onnx.TrainingMode.EVAL)"
++  patches = [
++    (fetchpatch {
++      name = "fix-test-multiprocess-fork-on-darwin.patch";
++      url = "https://github.com/lanpa/tensorboardX/commit/246a867237ff12893351b9275a1e297ee2861319.patch";
++      hash = "sha256-ObUaIi1gFcGZAvDOEtZFd9TjZZUp3k89tYwmDQ5yOWg=";
++    })
++    # https://github.com/lanpa/tensorboardX/pull/706
++    (fetchpatch {
++      name = "fix-test-use-matplotlib-agg-backend.patch";
++      url = "https://github.com/lanpa/tensorboardX/commit/751821c7af7f7f2cb724938e36fa04e814c0e4de.patch";
++      hash = "sha256-Tu76ZRTh8fGj+/CzpqJO65hKrDFASbmzoLVIZ0kyLQA=";
++    })
++    # https://github.com/lanpa/tensorboardX/pull/707
++    (fetchpatch {
++      name = "fix-test-handle-numpy-float128-missing.patch";
++      url = "https://github.com/lanpa/tensorboardX/commit/38f57ffc3b3dd91e76b13ec97404278065fbc782.patch";
++      hash = "sha256-5Po41lHiO5hKi4ZtWR98/wwDe9HKZdADNTv40mgIEvk=";
++    })
++    # https://github.com/lanpa/tensorboardX/pull/708
++    (fetchpatch {
++      name = "fix-test-respect-tmpdir.patch";
++      url = "https://github.com/lanpa/tensorboardX/commit/b0191d1cfb8a23def76e465d20fd59302c894f32.patch";
++      hash = "sha256-6rSncJ16P1u70Cz9nObo8lMD7Go50BR3DZLgP4bODk4=";
++    })
++  ];
+ 
++  postPatch = ''
+     # Version detection seems broken here, the version reported by python is
+     # newer than the protobuf package itself.
+     sed -i -e "s/'protobuf[^']*'/'protobuf'/" setup.py
+@@ -71,6 +94,10 @@ buildPythonPackage rec {
+     "test_TorchVis"
+     # Requires network access (FileNotFoundError: [Errno 2] No such file or directory: 'wget')
+     "test_onnx_graph"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Fails with a mysterious error in pytorch:
++    # RuntimeError: required keyword attribute 'name' has the wrong type
++    "test_pytorch_graph"
+   ];
+ 
+   disabledTestPaths = [
