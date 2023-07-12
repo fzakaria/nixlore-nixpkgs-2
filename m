@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cypress: 12.16.0 -> 12.17.1
-Date: Wed, 12 Jul 2023 21:34:09 +0000
-Message-ID: <243153.patch.87508551d9d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cypress: update checksum
+Date: Wed, 12 Jul 2023 21:34:10 +0000
+Message-ID: <243153.patch.a07416962899@nixpkgs.nixlore.dev>
 In-Reply-To: <243153@nixpkgs.nixlore.dev>
 References: <243153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243153/commits/87508551d9d9b927ef3eee6745c1ef0b7d5011dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243153/commits/a0741696289966df4b4d938c5fb1792b2dd698a5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/cypress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/cypress/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
-index 048b6ec49747..c8823c8edb00 100644
+index c8823c8edb00..1d68d92deaea 100644
 --- a/pkgs/development/web/cypress/default.nix
 +++ b/pkgs/development/web/cypress/default.nix
-@@ -18,7 +18,7 @@ let
-   availableBinaries = {
-     x86_64-linux = {
-       platform = "linux-x64";
--      checksum = "sha256-TbdOAi1lEA0iU3qrl7O67fV4Pe1Nn21BLmfZmiFexcg=";
-+      checksum = "sha256-wzdtFHsSzXl8TCtTBVAwwsvzUd4DakCAPRVHtwoGLB0=";
+@@ -22,7 +22,7 @@ let
      };
      aarch64-linux = {
        platform = "linux-arm64";
-@@ -30,7 +30,7 @@ let
-   inherit (binary) platform checksum;
- in stdenv.mkDerivation rec {
-   pname = "cypress";
--  version = "12.16.0";
-+  version = "12.17.1";
- 
-   src = fetchzip {
-     url = "https://cdn.cypress.io/desktop/${version}/${platform}/cypress.zip";
+-      checksum = "sha256-UxceWQ/eIGPFXNFIPSzBe431qqp54GwDbs9p7cqLosA=";
++      checksum = "sha256-aW3cUZqAdiOLzOC9BQM/bTkDVyw24Dx9nBSXgbiKe4c=";
+     };
+   };
+   inherit (stdenv.hostPlatform) system;
