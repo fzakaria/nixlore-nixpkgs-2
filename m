@@ -1,52 +1,106 @@
 From: "Harald Hoyer" <harald@hoyer.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] sgx-ssl: 1.1.1u -> 3.0_Rev2
-Date: Wed, 12 Jul 2023 16:10:29 +0000
-Message-ID: <243098.patch.8c89c0f12c3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] sgx-azure-dcap-client: 1.12.1 -> 1.12.3
+Date: Wed, 12 Jul 2023 16:10:30 +0000
+Message-ID: <243098.patch.93fa79decd83@nixpkgs.nixlore.dev>
 In-Reply-To: <243098@nixpkgs.nixlore.dev>
 References: <243098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243098/commits/8c89c0f12c3b1af565d1280146ab0dd15306f772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243098/commits/93fa79decd8305c6a8bd55b683ac98207e7da35f
 X-GitHub-Login: haraldh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: <https://github.com/intel/intel-sgx-ssl/releases/tag/3.0_Rev2>
----
- pkgs/os-specific/linux/sgx/ssl/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Release notes:
+https://github.com/microsoft/Azure-DCAP-Client/releases/tag/1.12.3
 
-diff --git a/pkgs/os-specific/linux/sgx/ssl/default.nix b/pkgs/os-specific/linux/sgx/ssl/default.nix
-index 9d1905e09d1f..ccbaa0a114d3 100644
---- a/pkgs/os-specific/linux/sgx/ssl/default.nix
-+++ b/pkgs/os-specific/linux/sgx/ssl/default.nix
-@@ -10,7 +10,7 @@
- }:
- let
-   sgxVersion = sgx-sdk.versionTag;
--  opensslVersion = "1.1.1u";
-+  opensslVersion = "3.0.10";
+Signed-off-by: Harald Hoyer <harald@hoyer.xyz>
+---
+ .../linux/sgx/azure-dcap-client/default.nix      | 16 ++++++++++++++--
+ .../sgx/azure-dcap-client/missing-include.patch  | 12 ++++++++++++
+ .../linux/sgx/azure-dcap-client/test-suite.nix   |  1 +
+ 3 files changed, 27 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/sgx/azure-dcap-client/missing-include.patch
+
+diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+index cd3d2f94d6f3..c35b408bc0a7 100644
+--- a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
++++ b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , lib
+ , curl
++, dos2unix
+ , nlohmann_json
+ , openssl
+ , pkg-config
+@@ -34,25 +35,36 @@ let
  in
- stdenv.mkDerivation {
-   pname = "sgx-ssl" + lib.optionalString debug "-debug";
-@@ -19,15 +19,16 @@ stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+   pname = "azure-dcap-client";
+-  version = "1.12.1";
++  version = "1.12.3";
+ 
    src = fetchFromGitHub {
-     owner = "intel";
-     repo = "intel-sgx-ssl";
--    rev = "lin_${sgxVersion}_${opensslVersion}";
--    hash = "sha256-zbXEQz72VUPqnGrboX6oXliaLpbcos7tV6K9lX+zleg=";
-+    #rev = "lin_${sgxVersion}_${opensslVersion}";
-+    rev = "3.0_Rev2";
-+    hash = "sha256-dmLyaG6v+skjSa0KxLAfIfSBOxp9grrI7ds6WdGPe0I=";
+     owner = "microsoft";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-q0dI4WdA1ue4sw+QfSherh31Ldf9gnhoft66o3E9gnU=";
++    hash = "sha256-zTDaICsSPXctgFRCZBiZwXV9dLk2pFL9kp5a8FkiTZA=";
    };
  
-   postUnpack =
-     let
-       opensslSourceArchive = fetchurl {
-         url = "https://www.openssl.org/source/openssl-${opensslVersion}.tar.gz";
--        hash = "sha256-4vjYS1I+7NBse+diaDA3AwD7zBU4a/UULXJ1j2lj68Y=";
-+        hash = "sha256-F2HU9bE6ECi5tvPUuOF/6wztyTcPav5h1xk9LNzoMyM=";
-       };
-     in
-     ''
++  outputs = [ "out" "dev" ];
++
+   nativeBuildInputs = [
+     pkg-config
+   ];
+ 
+   buildInputs = [
++    dos2unix
+     curl
+     nlohmann_json
+     openssl
+   ];
+ 
++  prePatch = ''
++    dos2unix src/Linux/*.cpp
++  '';
++
++  patches = [
++    ./missing-include.patch
++  ];
++
+   postPatch = ''
+     mkdir -p src/Linux/ext/intel
+     find -L '${headers}' -type f -exec ln -s {} src/Linux/ext/intel \;
+diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/missing-include.patch b/pkgs/os-specific/linux/sgx/azure-dcap-client/missing-include.patch
+new file mode 100644
+index 000000000000..c1775db76dc0
+--- /dev/null
++++ b/pkgs/os-specific/linux/sgx/azure-dcap-client/missing-include.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/Linux/local_cache.cpp b/src/Linux/local_cache.cpp
++index fe48b90..aa91cb8 100644
++--- a/src/Linux/local_cache.cpp
+++++ b/src/Linux/local_cache.cpp
++@@ -6,6 +6,7 @@
++ #include <algorithm>
++ #include <cstring>
++ #include <mutex>
+++#include <stdexcept>
++ 
++ #include <fcntl.h>
++ #include <ftw.h>
+diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/test-suite.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/test-suite.nix
+index 1e4432ecc642..c5f7bfbafa78 100644
+--- a/pkgs/os-specific/linux/sgx/azure-dcap-client/test-suite.nix
++++ b/pkgs/os-specific/linux/sgx/azure-dcap-client/test-suite.nix
+@@ -11,6 +11,7 @@ sgx-azure-dcap-client.overrideAttrs (old: {
+ 
+   patches = [
+     ./tests-missing-includes.patch
++    ./missing-include.patch
+   ];
+ 
+   buildFlags = [
