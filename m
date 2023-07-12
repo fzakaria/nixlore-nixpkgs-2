@@ -1,19 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edwood: init at 0.3.1
-Date: Wed, 12 Jul 2023 22:54:06 +0000
-Message-ID: <243163.c1633308019@nixpkgs.nixlore.dev>
-In-Reply-To: <243163@nixpkgs.nixlore.dev>
-References: <243163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck2: init at unstable-2023-07-11
+Date: Wed, 12 Jul 2023 22:55:38 +0000
+Message-ID: <243148.c1633309166@nixpkgs.nixlore.dev>
+In-Reply-To: <243148@nixpkgs.nixlore.dev>
+References: <243148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243163#issuecomment-1633308019
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243148#issuecomment-1633309166
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- edwood
+This has also been updated with an `update.sh` script that should make it compatible with Ryan's bot, normal maintainer flows, etc.
