@@ -1,13 +1,13 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "kidanger" <kidanger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gdal: 3.6.4 -> 3.7.0
-Date: Wed, 12 Jul 2023 13:07:57 +0000
-Message-ID: <239458.rc1261155507@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 14:43:35 +0000
+Message-ID: <239458.rc1261288004@nixpkgs.nixlore.dev>
 In-Reply-To: <239458.rc1254926449@nixpkgs.nixlore.dev>
 References: <239458@nixpkgs.nixlore.dev> <239458.rc1254926449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458#discussion_r1261155507
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458#discussion_r1261288004
+X-GitHub-Login: kidanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      "-DMYSQL_LIBRARY=${lib.getLib libmysqlclient}/lib/${lib.optionalString (libmysqlclient.pname != "mysql") "mysql/"}libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary}"
 > +    "-DBUILD_TESTING=ON"
 
-@kidanger , are you able to update your PR with this change ? Thanks.
+Done, thanks!
+
+EDIT: oops, it doesn't eval, but I'm don't have access to a proper computer to fix it
