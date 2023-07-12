@@ -1,86 +1,60 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] woodpecker-server, woodpecker-server.woodpecker-frontend: adapt update script to new nix-prefetch-github
-Date: Wed, 12 Jul 2023 07:51:39 +0000
-Message-ID: <243018.patch.47cc11849cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] netlify-cli: adapt update script to new nix-prefetch-github
+Date: Wed, 12 Jul 2023 07:51:40 +0000
+Message-ID: <243018.patch.72c7fe7c62e6@nixpkgs.nixlore.dev>
 In-Reply-To: <243018@nixpkgs.nixlore.dev>
 References: <243018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018/commits/47cc11849cfcb78abdf67b778dd609ac121548c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018/commits/72c7fe7c62e6762acc05cce1b496bc82c6724b06
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the same time, we opportunistically switch to using the newer "hash"
-attribute.
 ---
- .../tools/continuous-integration/woodpecker/common.nix    | 8 ++++----
- .../tools/continuous-integration/woodpecker/frontend.nix  | 2 +-
- .../tools/continuous-integration/woodpecker/update.sh     | 7 +++----
- 3 files changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/web/netlify-cli/default.nix      | 2 +-
+ pkgs/development/web/netlify-cli/generate.sh      | 2 +-
+ pkgs/development/web/netlify-cli/netlify-cli.json | 5 +----
+ 3 files changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index 7e1f63b790c6..715575bec9eb 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,17 +1,17 @@
- { lib, fetchFromGitHub }:
- let
-   version = "0.15.8";
--  srcSha256 = "sha256-7CTRx7I47VEKfPvkWhmpyHV3hkeLyHymFMrkyYQ1wl8=";
--  yarnSha256 = "sha256-PY0BIBbjyi2DG+n5x/IPc0AwrFSwII4huMDU+FeZ/Sc=";
-+  srcHash = "sha256-7CTRx7I47VEKfPvkWhmpyHV3hkeLyHymFMrkyYQ1wl8=";
-+  yarnHash = "sha256-PY0BIBbjyi2DG+n5x/IPc0AwrFSwII4huMDU+FeZ/Sc=";
- in
- {
--  inherit version yarnSha256;
-+  inherit version yarnHash;
- 
-   src = fetchFromGitHub {
-     owner = "woodpecker-ci";
-     repo = "woodpecker";
-     rev = "v${version}";
--    sha256 = srcSha256;
-+    hash = srcHash;
-   };
- 
-   postBuild = ''
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/frontend.nix b/pkgs/development/tools/continuous-integration/woodpecker/frontend.nix
-index 267fdc13985a..ccd9a36b8c86 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/frontend.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/frontend.nix
-@@ -11,7 +11,7 @@ mkYarnPackage {
-   packageJSON = ./woodpecker-package.json;
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${common.src}/web/yarn.lock";
--    sha256 = common.yarnSha256;
-+    hash = common.yarnHash;
-   };
- 
-   buildPhase = ''
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/update.sh b/pkgs/development/tools/continuous-integration/woodpecker/update.sh
-index 3530ea6c46c6..b53e5b423936 100755
---- a/pkgs/development/tools/continuous-integration/woodpecker/update.sh
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/update.sh
-@@ -28,7 +28,7 @@ fi
- version="${version#v}"
- 
- # Woodpecker repository
--src_hash=$(nix-prefetch-github woodpecker-ci woodpecker --rev "v${version}" | jq -r .sha256)
-+src_hash=$(nix-prefetch-github woodpecker-ci woodpecker --rev "v${version}" | jq -r .hash)
- 
- # Front-end dependencies
- woodpecker_src="https://raw.githubusercontent.com/woodpecker-ci/woodpecker/v$version"
-@@ -42,9 +42,8 @@ yarn_hash=$(prefetch-yarn-deps yarn.lock)
- popd
- 
- # Use friendlier hashes
--src_hash=$(nix hash to-sri --type sha256 "$src_hash")
- yarn_hash=$(nix hash to-sri --type sha256 "$yarn_hash")
- 
- sed -i -E -e "s#version = \".*\"#version = \"$version\"#" common.nix
--sed -i -E -e "s#srcSha256 = \".*\"#srcSha256 = \"$src_hash\"#" common.nix
--sed -i -E -e "s#yarnSha256 = \".*\"#yarnSha256 = \"$yarn_hash\"#" common.nix
-+sed -i -E -e "s#srcHash = \".*\"#srcHash = \"$src_hash\"#" common.nix
-+sed -i -E -e "s#yarnHash = \".*\"#yarnHash = \"$yarn_hash\"#" common.nix
+diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
+index 5f702b4b080a..f6f403a66d6e 100644
+--- a/pkgs/development/web/netlify-cli/default.nix
++++ b/pkgs/development/web/netlify-cli/default.nix
+@@ -8,7 +8,7 @@ in
+       export ESBUILD_BINARY_PATH="${pkgs.esbuild_netlify}/bin/esbuild"
+     '';
+     src = fetchFromGitHub {
+-      inherit (sourceInfo) owner repo rev sha256;
++      inherit (sourceInfo) owner repo rev hash;
+     };
+     bypassCache = true;
+     reconstructLock = true;
+diff --git a/pkgs/development/web/netlify-cli/generate.sh b/pkgs/development/web/netlify-cli/generate.sh
+index 6377d204a3e3..3eaed13a85b7 100755
+--- a/pkgs/development/web/netlify-cli/generate.sh
++++ b/pkgs/development/web/netlify-cli/generate.sh
+@@ -2,7 +2,7 @@
+ set -eu -o pipefail
+ cd "$( dirname "${BASH_SOURCE[0]}" )"
+ rm -f ./node-env.nix
+-src="$(nix-build --expr 'let pkgs = import ../../../.. {}; meta = (pkgs.lib.importJSON ./netlify-cli.json); in pkgs.fetchFromGitHub { inherit (meta) owner repo rev sha256; }')"
++src="$(nix-build --expr 'let pkgs = import ../../../.. {}; meta = (pkgs.lib.importJSON ./netlify-cli.json); in pkgs.fetchFromGitHub { inherit (meta) owner repo rev hash; }')"
+ echo $src
+ node2nix \
+   --input $src/package.json \
+diff --git a/pkgs/development/web/netlify-cli/netlify-cli.json b/pkgs/development/web/netlify-cli/netlify-cli.json
+index bffa1f03d033..1fe187bcbccc 100644
+--- a/pkgs/development/web/netlify-cli/netlify-cli.json
++++ b/pkgs/development/web/netlify-cli/netlify-cli.json
+@@ -2,8 +2,5 @@
+     "owner": "netlify",
+     "repo": "cli",
+     "rev": "6c7e8c9a4db4e2e408f65e6098a194497944e306",
+-    "sha256": "YMnQrurZDJtfeHBCIzy6vToGHnqtdRGvWFPX5RcWyPg=",
+-    "fetchSubmodules": false,
+-    "leaveDotGit": false,
+-    "deepClone": false
++    "hash": "sha256-YMnQrurZDJtfeHBCIzy6vToGHnqtdRGvWFPX5RcWyPg="
+ }
