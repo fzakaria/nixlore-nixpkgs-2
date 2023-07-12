@@ -1,46 +1,15 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vips: Add cgif
-Date: Wed, 12 Jul 2023 08:25:40 +0000
-Message-ID: <243024.patch.0c6070c15ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <243024@nixpkgs.nixlore.dev>
-References: <243024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql15Packages.repmgr: 5.4.0 -> 5.4.1
+Date: Wed, 12 Jul 2023 08:30:23 +0000
+Message-ID: <242894.merged.1689150623@nixpkgs.nixlore.dev>
+In-Reply-To: <242894@nixpkgs.nixlore.dev>
+References: <242894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243024/commits/0c6070c15ebfeb5a67dff99c465cc54f778b3fa0
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242894
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/vips/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
-index a068bb8c0dc1..5166f46aa9bb 100644
---- a/pkgs/tools/graphics/vips/default.nix
-+++ b/pkgs/tools/graphics/vips/default.nix
-@@ -35,6 +35,7 @@
- , libjxl
- , openslide
- , libheif
-+, cgif
- }:
- 
- stdenv.mkDerivation rec {
-@@ -92,6 +93,7 @@ stdenv.mkDerivation rec {
-     libjxl
-     openslide
-     libheif
-+    cgif
-   ] ++ lib.optionals stdenv.isDarwin [ ApplicationServices Foundation ];
- 
-   # Required by .pc file
-@@ -100,7 +102,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
--    "-Dcgif=disabled"
-     "-Dpdfium=disabled"
-     "-Dnifti=disabled"
-   ] ++ lib.optionals (!stdenv.isDarwin) [
+Merged into master as b63179691fb19cd8bb63fbb005bb3120a36deba0.
