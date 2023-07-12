@@ -1,27 +1,43 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.28.1 -> 0.29.0
-Date: Wed, 12 Jul 2023 02:20:22 +0000
-Message-ID: <242896.rc1260482618@nixpkgs.nixlore.dev>
-In-Reply-To: <242896.rc1260356240@nixpkgs.nixlore.dev>
-References: <242896@nixpkgs.nixlore.dev> <242896.rc1260356240@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_openafs:_1.8.9_=E2=86=92_1.8.10?=
+Date: Wed, 12 Jul 2023 02:39:29 +0000
+Message-ID: <242971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242896#discussion_r1260482618
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242971
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-> @@ -29,16 +29,21 @@
-> [...]
->    };
-> -  vendorHash = "sha256-vq19exqsEtXhN20mgC5GCpYGm8s9AC6nlfCfG1lUiI8=";
-> +
-> +  goModules = (buildGoModule {
-> +    pname = "kitty-go-modules";
-> +    inherit src version;
-> +    vendorHash = "sha256-jk2EcYVuhV/UQfHAIfpnn8ZIZnwjA/o8YRXmpoC85Vc=";
-> +  }).go-modules;
+###### Description of changes
 
-Are you suggesting to effectively revert https://github.com/NixOS/nixpkgs/pull/241707 ?
+Update OpenAFS from 1.8.9 to 1.8.10, which is required for Linux kernel 6.4 support.
+
+https://openafs.org/dl/openafs/1.8.10/RELNOTES-1.8.10
+https://github.com/openafs/openafs/compare/openafs-stable-1_8_9...openafs-stable-1_8_10
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242971
+base-commit: d8b2a92df48f9b08d68b0132ce7adfbdbc1fbfac
