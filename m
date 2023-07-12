@@ -1,27 +1,35 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "jktjkt" <jktjkt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Tue, 11 Jul 2023 23:29:25 +0000
-Message-ID: <235024.rc1260389188@nixpkgs.nixlore.dev>
-In-Reply-To: <235024.rc1222639316@nixpkgs.nixlore.dev>
-References: <235024@nixpkgs.nixlore.dev> <235024.rc1222639316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nghttp2: 1.51.0 -> 1.54.0
+Date: Wed, 12 Jul 2023 10:02:21 +0000
+Message-ID: <234676.c1632215952@nixpkgs.nixlore.dev>
+In-Reply-To: <234676@nixpkgs.nixlore.dev>
+References: <234676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1260389188
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234676#issuecomment-1632215952
+X-GitHub-Login: jktjkt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +    owner = "NVIDIA";
-> +    repo = "DCGM";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-OXqXkP2ZUNPzafGIgJ0MKa39xB84keVFFYl+JsHgnks=";
-> +  };
-> +
-> +  # Add our paths to the CUDA paths so FindCuda.cmake can find them.
-> +  EXTRA_CUDA_PATHS = lib.strings.concatMapStringsSep "\n" mkAppendCudaPaths cudaToolkits;
+Upstream also removed the C++ `boost-asyncio` wrapper which got moved to [an extra repo](https://github.com/nghttp2/nghttp2-asio). Can you please add that as a package? Here's what works for me in my `foo.nix`:
+```nix
+  nghttp2_asio = pkgs.stdenv.mkDerivation rec {
+    pname = "nghttp2-asio";
+    version = "0.0.20230712.0";
 
-I could not find a way to do this.
+    src = pkgs.fetchFromGitHub {
+      owner = "nghttp2";
+      repo = "nghttp2-asio";
+      rev = "e877868abe06a83ed0a6ac6e245c07f6f20866b5";
+      sha256 = "sha256-XQXRHLz0kvaIQq1nbqkJnETHR51FXMB1P9F/hQeZh6A=";
+    };
+
+    nativeBuildInputs = [
+      cmake
+      nghttp2
+      openssl
+      boost
+    ];
+  };
+```
