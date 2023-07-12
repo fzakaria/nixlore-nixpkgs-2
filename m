@@ -1,109 +1,95 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.circus: reintroduce as python-modules
-Date: Wed, 12 Jul 2023 09:56:26 +0000
-Message-ID: <243040.patch.bd29b12fa29d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.circus: enable checkPhase
+Date: Wed, 12 Jul 2023 09:56:27 +0000
+Message-ID: <243040.patch.4c0d712d9f07@nixpkgs.nixlore.dev>
 In-Reply-To: <243040@nixpkgs.nixlore.dev>
 References: <243040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243040/commits/bd29b12fa29d73d6e2ab29c514ee5a2dc7f9b827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243040/commits/4c0d712d9f070dcaf5db2ae786502e7c9d685244
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/circus/default.nix         | 22 ++++++++++++++++
- pkgs/tools/networking/circus/default.nix      | 26 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- pkgs/top-level/python-packages.nix            |  2 ++
- 4 files changed, 25 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/circus/default.nix
- delete mode 100644 pkgs/tools/networking/circus/default.nix
+ .../python-modules/circus/default.nix         | 61 ++++++++++++++++++-
+ 1 file changed, 58 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/circus/default.nix b/pkgs/development/python-modules/circus/default.nix
-new file mode 100644
-index 000000000000..f2d0e486c27c
---- /dev/null
+index f2d0e486c27c..e5420f26c1a0 100644
+--- a/pkgs/development/python-modules/circus/default.nix
 +++ b/pkgs/development/python-modules/circus/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildPythonPackage, fetchPypi, psutil, pyzmq, tornado }:
-+
-+buildPythonPackage rec {
-+  pname = "circus";
-+  version = "0.18.0";
-+  format = "flit";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-GTzoIk4GjO1mckz0gxBvtmdLUaV1g6waDn7Xp+6Mcas=";
-+  };
-+
-+  doCheck = false; # weird error
-+
-+  propagatedBuildInputs = [ psutil pyzmq tornado ];
-+
-+  meta = with lib; {
-+    description = "A process and socket manager";
-+    homepage = "https://github.com/circus-tent/circus";
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/tools/networking/circus/default.nix b/pkgs/tools/networking/circus/default.nix
-deleted file mode 100644
-index 86ec0a95ac97..000000000000
---- a/pkgs/tools/networking/circus/default.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ lib, python3, fetchPypi }:
--
--let
--  inherit (python3.pkgs) buildPythonApplication psutil pyzmq tornado;
--in
--
--buildPythonApplication rec {
--  pname = "circus";
--  version = "0.18.0";
--  format = "flit";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-GTzoIk4GjO1mckz0gxBvtmdLUaV1g6waDn7Xp+6Mcas=";
--  };
--
+@@ -1,4 +1,12 @@
+-{ lib, buildPythonPackage, fetchPypi, psutil, pyzmq, tornado }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, psutil
++, pytestCheckHook
++, pyyaml
++, pyzmq
++, tornado
++}:
+ 
+ buildPythonPackage rec {
+   pname = "circus";
+@@ -10,9 +18,56 @@ buildPythonPackage rec {
+     hash = "sha256-GTzoIk4GjO1mckz0gxBvtmdLUaV1g6waDn7Xp+6Mcas=";
+   };
+ 
 -  doCheck = false; # weird error
--
++  propagatedBuildInputs = [
++    psutil
++    pyzmq
++    tornado
++  ];
+ 
 -  propagatedBuildInputs = [ psutil pyzmq tornado ];
--
--  meta = with lib; {
--    description = "A process and socket manager";
--    homepage = "https://github.com/circus-tent/circus";
--    license = licenses.asl20;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 862c6bca7e3e..8e603ae888d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6485,7 +6485,7 @@ with pkgs;
- 
-   circleci-cli = callPackage ../development/tools/misc/circleci-cli { };
- 
--  circus = callPackage ../tools/networking/circus { };
-+  circus = with python3Packages; toPythonApplication circus;
- 
-   cirrus-cli = callPackage ../development/tools/continuous-integration/cirrus-cli { };
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index db57e37fba1f..578081e4251a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1859,6 +1859,8 @@ self: super: with self; {
- 
-   circuitbreaker = callPackage ../development/python-modules/circuitbreaker { };
- 
-+  circus = callPackage ../development/python-modules/circus { };
++  nativeCheckInputs = [
++    pytestCheckHook
++    pyyaml
++  ];
 +
-   cirq = callPackage ../development/python-modules/cirq { };
++  disabledTests = [
++    # these tests raise circus.tests.support.TimeoutException
++    "test_reload1"
++    "test_reload2"
++    "test_reload_sequential"
++    "test_reload_uppercase"
++    "test_reload_wid_1_worker"
++    "test_reload_wid_4_workers"
++    "test_add"
++    "test_add_start"
++    "test_command_already_running"
++    "test_launch_cli"
++    "test_handler"
++    "test_resource_watcher_max_cpu"
++    "test_resource_watcher_max_mem"
++    "test_resource_watcher_max_mem_abs"
++    "test_resource_watcher_min_cpu"
++    "test_resource_watcher_min_mem"
++    "test_resource_watcher_min_mem_abs"
++    "test_full_stats"
++    "test_watchdog_discovery_found"
++    "test_watchdog_discovery_not_found"
++    "test_dummy"
++    "test_handler"
++    "test_stdin_socket"
++    "test_stop_and_restart"
++    "test_stream"
++    "test_inherited"
++    "test_set_before_launch"
++    "test_set_by_arbiter"
++    "test_max_age"
++    "test_signal"
++    "test_exits_within_graceful_timeout"
++    "test_kills_after_graceful_timeout"
++    # this test requires socket communication
++    "test_plugins"
++  ];
++
++  pythonImportsCheck = [ "circus" ];
  
-   cirq-aqt = callPackage ../development/python-modules/cirq-aqt { };
+   meta = with lib; {
+     description = "A process and socket manager";
