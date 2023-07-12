@@ -1,42 +1,40 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] python3Packages.nix-prefetch-github: 6.0.1 -> 7.0.0
-Date: Wed, 12 Jul 2023 07:51:27 +0000
-Message-ID: <243018@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/24] python3Packages.nix-prefetch-github: 6.0.1 -> 7.0.0
+Date: Wed, 12 Jul 2023 07:51:28 +0000
+Message-ID: <243018.patch.e9809f31a5c3@nixpkgs.nixlore.dev>
+In-Reply-To: <243018@nixpkgs.nixlore.dev>
+References: <243018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018/commits/e9809f31a5c3f690de4969cba04c93cd1667e3e9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/seppeljordan/nix-prefetch-github#v700
-
-This was started by @seppeljordan in https://github.com/NixOS/nixpkgs/pull/242092. I've taken it over to handle merge conflicts and get it across the finish line.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243018
-base-commit: 82d4b82e8220f9f7700e3866a7de0a76418cba1a
+ .../python-modules/nix-prefetch-github/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+index 7746444fd30e..ec967493d080 100644
+--- a/pkgs/development/python-modules/nix-prefetch-github/default.nix
++++ b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "nix-prefetch-github";
+-  version = "6.0.1";
++  version = "7.0.0";
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "seppeljordan";
+     repo = "nix-prefetch-github";
+     rev = "v${version}";
+-    sha256 = "tvoDSqg4g517c1w0VcsVm3r4mBFG3RHaOTAJAv1ooc4=";
++    hash = "sha256-oIR2iEiOBQ1VKouJTLqEiWWNzrMSJcnxK+m/j9Ia/m8=";
+   };
+ 
+   nativeCheckInputs = [ unittestCheckHook git which ];
