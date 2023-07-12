@@ -1,42 +1,38 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: make it compatible with bcachefs
-Date: Wed, 12 Jul 2023 13:44:13 +0000
-Message-ID: <243075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: make it compatible with bcachefs
+Date: Wed, 12 Jul 2023 13:44:14 +0000
+Message-ID: <243075.patch.728684c62e1f@nixpkgs.nixlore.dev>
+In-Reply-To: <243075@nixpkgs.nixlore.dev>
+References: <243075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243075/commits/728684c62e1fb59b88f473d62bb39a0fbe31ee42
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Due to the existence of `kmem_cache_alloc` in bcachefs codebase, you need to undefine the symbol to make it usable by the ZFS module.
-
-I will test this on myself first, tested with `pkgs.linuxPackages_testing_bcachefs.zfs`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Due to the existence of `kmem_cache_alloc` in bcachefs codebase, you need to undefine the symbol
+to make it usable by the ZFS module.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243075
-base-commit: c04bb6143d03a0aa9032500423124ff7dc299c04
+ pkgs/os-specific/linux/zfs/generic.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index 347b4a299710..5e4016f50cec 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -60,6 +60,13 @@ stdenv'.mkDerivation {
+       url = "https://github.com/openzfs/zfs/commit/1f19826c9ac85835cbde61a7439d9d1fefe43a4a.patch";
+       sha256 = "XEaK227ubfOwlB2s851UvZ6xp/QOtYUWYsKTkEHzmo0=";
+     })
++    # Detailed rationale: https://github.com/openzfs/zfs/pull/15143
++    # This fixes a macro redefinition induced by a macro collision between bcachefs and ZFS codebases.
++    (fetchpatch {
++      name = "bcachefs-compat.patch";
++      url = "https://github.com/openzfs/zfs/pull/15143/commits/97bc0476dcb23db731d639e1eecdd6abe00a3291.patch";
++      hash = "sha256-UXm6d3UjOoCSEHWXMKeKzRxRO4GI9Sa4/+wtYJaBbfE=";
++    })
+   ] ++ extraPatches;
+ 
+   postPatch = optionalString buildKernel ''
