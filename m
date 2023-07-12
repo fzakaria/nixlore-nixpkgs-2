@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: 1.28.1 -> 1.29.0
-Date: Wed, 12 Jul 2023 17:11:02 +0000
-Message-ID: <243091.closed.1689181862@nixpkgs.nixlore.dev>
-In-Reply-To: <243091@nixpkgs.nixlore.dev>
-References: <243091@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_docutils:_0.19_=E2=86=92_0.20.1?=
+Date: Wed, 12 Jul 2023 17:17:13 +0000
+Message-ID: <243078.c1632916899@nixpkgs.nixlore.dev>
+In-Reply-To: <243078@nixpkgs.nixlore.dev>
+References: <243078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243091
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243078#issuecomment-1632916899
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I believe this should be into staging, because of too much rebuilds.
