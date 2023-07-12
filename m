@@ -1,35 +1,27 @@
 From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] texlive: generate bin containers from tlpdb
-Date: Wed, 12 Jul 2023 21:55:19 +0000
-Message-ID: <225503.rc1261762274@nixpkgs.nixlore.dev>
-In-Reply-To: <225503.patch.5ecc48b8fffc@nixpkgs.nixlore.dev>
-References: <225503@nixpkgs.nixlore.dev> <225503.patch.5ecc48b8fffc@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 21:56:08 +0000
+Message-ID: <225503.rc1261762831@nixpkgs.nixlore.dev>
+In-Reply-To: <225503.patch.07e50252e16a@nixpkgs.nixlore.dev>
+References: <225503@nixpkgs.nixlore.dev> <225503.patch.07e50252e16a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503#discussion_r1261762274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503#discussion_r1261762831
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/make-bin-containers.sh b/pkgs/tools/typesetting/tex/texlive/make-bin-containers.sh
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -199,54 +216,11 @@ in (buildEnv {
 > [...]
-> +loadables="${loadables%/bin/bash}/lib/bash"
-> +enable -f "$loadables/realpath" realpath
-> +mkdir -p "$out/bin"
-> +
-> +# find interpreters
-> +export interpPerl="$(command -v perl)"
-> +export interpJava="$(command -v java || :)"
-> +export interpWish="$(command -v wish || :)"
+> -      echo -n "Wrapping '$link'"
+> -      rm "$link"
+> -      makeWrapper "$target" "$link" \
+> -        --prefix PATH : "${gnused}/bin:${gnugrep}/bin:${coreutils}/bin:$out/bin:${perl}/bin" \
+> -        --set-default TEXMFCNF "$TEXMFCNF" \
+> -        --set-default FONTCONFIG_FILE "${
+> -          # neccessary for XeTeX to find the fonts distributed with texlive
+> -          makeFontsConf { fontDirectories = [ "${texmfroot}/texmf-dist/fonts" ]; }
 
-```suggestion
-export interpPerl="$(PATH="$HOST_PATH" command -v perl)"
-export interpJava="$(PATH="$HOST_PATH" command -v java || :)"
-export interpWish="$(PATH="$HOST_PATH" command -v wish || :)"
-```
-
-When using `strictDeps`  or when cross-compiling, the `buildInputs` populate `HOST_PATH` and the `nativeBuildInputs` populate `PATH`. 
-
-(yes, I'm still dreaming of having some cross support  for texlive, and the upcoming format containers prepared in this PR should get us pretty close. The format containers that cannot be  dumpshared (for example because they contain machine-specific lua bytecode for example) could be excluded when combining and generated on first use)
+This was probably lost accidentally when rebasing. It is still neccessary.
