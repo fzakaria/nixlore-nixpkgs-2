@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.shap: 0.41.0 -> 0.42.0; fix build
-Date: Wed, 12 Jul 2023 06:41:26 +0000
-Message-ID: <242776.rc1260674109@nixpkgs.nixlore.dev>
-In-Reply-To: <242776.rc1259907241@nixpkgs.nixlore.dev>
-References: <242776@nixpkgs.nixlore.dev> <242776.rc1259907241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: init at 1.7.1
+Date: Wed, 12 Jul 2023 06:41:41 +0000
+Message-ID: <242829.merged.1689144101@nixpkgs.nixlore.dev>
+In-Reply-To: <242829@nixpkgs.nixlore.dev>
+References: <242829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242776#discussion_r1260674109
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242829
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shap/default.nix b/pkgs/development/python-modules/shap/default.nix
-> @@ -81,55 +98,41 @@ buildPythonPackage rec {
-> [...]
->      catboost
-> +    lightgbm
-> +    opencv4
->      pyspark
->      sentencepiece
-> +    #torch # we already skip all its tests due to slowness, adding it does nothing
-> +    transformers
-> +    #xgboost # numerically unstable? xgboost tests randomly fails pending on nixpkgs revision
-
-It doesn't seem to be broken now.
+Merged into master as 903d10e1cdf5d0bf9f0c65a42ffdb38bf1c04649.
