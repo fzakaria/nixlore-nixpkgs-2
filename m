@@ -1,40 +1,31 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] resholve-utils: use writeTextFile derivationArgs.installCheckPhase
-Date: Wed, 12 Jul 2023 08:12:09 +0000
-Message-ID: <243023.patch.772662fe0492@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] nixos/config/nix: use writeTextFile derivationArgs.installCheckPhase
+Date: Wed, 12 Jul 2023 08:12:10 +0000
+Message-ID: <243023.patch.4bd796073bf2@nixpkgs.nixlore.dev>
 In-Reply-To: <243023@nixpkgs.nixlore.dev>
 References: <243023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023/commits/772662fe04921cb099482fe2cc03ca4246b00c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023/commits/4bd796073bf251a7f52c12023632a2400427c0da
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/misc/resholve/resholve-utils.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/config/nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/misc/resholve/resholve-utils.nix b/pkgs/development/misc/resholve/resholve-utils.nix
-index a903b674eb33..ab30f226ceb5 100644
---- a/pkgs/development/misc/resholve/resholve-utils.nix
-+++ b/pkgs/development/misc/resholve/resholve-utils.nix
-@@ -120,7 +120,7 @@ rec {
-     writeTextFile {
-       inherit name text;
-       executable = true;
--      checkPhase = ''
-+      derivationArgs.installCheckPhase = ''
-          ${(phraseContextForPWD (
-              phraseInvocation name (
-                partialSolution // {
-@@ -138,7 +138,7 @@ rec {
-       inherit name text;
-       executable = true;
-       destination = "/bin/${name}";
--      checkPhase = ''
-+      derivationArgs.installCheckPhase = ''
-         ${phraseContextForOut (
-             phraseInvocation name (
-               partialSolution // {
+diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+index b5fe0a3bd1ce..61df897d47e4 100644
+--- a/nixos/modules/config/nix.nix
++++ b/nixos/modules/config/nix.nix
+@@ -112,7 +112,7 @@ let
+         ${mkKeyValuePairs (filterAttrs (key: value: isExtra key) cfg.settings)}
+         ${cfg.extraOptions}
+       '';
+-      checkPhase = lib.optionalString cfg.checkConfig (
++      derivationArgs.installCheckPhase = lib.optionalString cfg.checkConfig (
+         if pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform then ''
+           echo "Ignoring validation for cross-compilation"
+         ''
