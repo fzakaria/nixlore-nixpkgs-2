@@ -1,25 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: 1.18.0 -> 1.19.2
-Date: Wed, 12 Jul 2023 10:35:56 +0000
-Message-ID: <243041.rc1260974737@nixpkgs.nixlore.dev>
-In-Reply-To: <243041.patch.5dfbc782c174@nixpkgs.nixlore.dev>
-References: <243041@nixpkgs.nixlore.dev> <243041.patch.5dfbc782c174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update path to getent
+Date: Wed, 12 Jul 2023 10:37:09 +0000
+Message-ID: <242912.merged.1689158229@nixpkgs.nixlore.dev>
+In-Reply-To: <242912@nixpkgs.nixlore.dev>
+References: <242912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243041#discussion_r1260974737
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242912
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
-> @@ -139,7 +138,7 @@ stdenv.mkDerivation rec {
->    doCheck = true;
->  
->    meta = with lib; {
-> -    homepage = "https://conky.sourceforge.net/";
-> +    homepage = "https://github.com/brndnmtthws/conky";
-
-```suggestion
-    homepage = "https://conky.cc";
-```
+Merged into master as e1163b27ddc1da17fb5920c53686abd11728eb5c.
