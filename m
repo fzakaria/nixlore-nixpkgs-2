@@ -1,12 +1,12 @@
 From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yandex-cloud: init at 0.129.0
-Date: Wed, 12 Jul 2023 15:32:36 +0000
-Message-ID: <239378.rc1261360180@nixpkgs.nixlore.dev>
-In-Reply-To: <239378.rc1259675303@nixpkgs.nixlore.dev>
-References: <239378@nixpkgs.nixlore.dev> <239378.rc1259675303@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 16:13:36 +0000
+Message-ID: <239378.rc1261416454@nixpkgs.nixlore.dev>
+In-Reply-To: <239378.rc1259676557@nixpkgs.nixlore.dev>
+References: <239378@nixpkgs.nixlore.dev> <239378.rc1259676557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239378#discussion_r1261360180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239378#discussion_r1261416454
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/admin/yandexcloud-cli/default.nix b/pkgs/tools/admin/yandexcloud-cli/default.nix
 > @@ -0,0 +1,121 @@
 > [...]
-> +      executable = true;
-> +    };
-> +in
-> +stdenv.mkDerivation (finalAttrs:
-> +let
-> +  # For generating shell completion even when cross-compiling. Note that
-> +  # binaries are statically linked so we can execute them without patching.
-> +  nativeBin = finalAttrs.passthru.sources.${stdenv.buildPlatform.system} or null;
+> +        else if platform.isx86_32 then "386"
+> +        else throwSystem;
+> +      os =
+> +        if platform.isLinux then "linux"
+> +        else if platform.isDarwin then "darwin"
+> +        else if platform.isWindows then "windows"
+> +        else throwSystem;
+> +      bin = "yc${lib.optionalString platform.isWindows ".exe"}";
 
-So iterate over sources until a system that build platform can execute is found? Probably in the order of buildPlatform.system → hostPlatform.system → others.
+Well, it works, `NIXPKGS_ALLOW_UNFREE=1 nix-build -A pkgsCross.mingwW64.yandexcloud-cli`
+
+But yeah, that probably doesn’t make much sense, removed it.
