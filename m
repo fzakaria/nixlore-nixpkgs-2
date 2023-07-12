@@ -1,27 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "haizaar" <haizaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fs2-knossos: init at 0.14.3
-Date: Tue, 11 Jul 2023 20:54:26 +0000
-Message-ID: <236650.rc1260271187@nixpkgs.nixlore.dev>
-In-Reply-To: <236650.rc1259634308@nixpkgs.nixlore.dev>
-References: <236650@nixpkgs.nixlore.dev> <236650.rc1259634308@nixpkgs.nixlore.dev>
+Subject: Re: [git] fatal: fsmonitor--daemon not supported on this platform
+Date: Wed, 12 Jul 2023 15:17:06 +0000
+Message-ID: <236562.c1632735283@nixpkgs.nixlore.dev>
+In-Reply-To: <236562@nixpkgs.nixlore.dev>
+References: <236562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236650#discussion_r1260271187
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236562#issuecomment-1632735283
+X-GitHub-Login: haizaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/fs2-knossos/default.nix b/pkgs/games/fs2-knossos/default.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +    p7zip
-> +    qt5.qttools.dev
-> +    qt5.wrapQtAppsHook
-> +    copyDesktopItems
-> +    makeWrapper
-> +  ];
-> +
-> +  propagatedBuildInputs = [
+I don't think it's been implemented for Linux yet which is a bit funny considering this linux-originated project has now more features on non-linux Platforms :D
 
-IIRC, everything just fails without these usable at runtime.
+There is another monitor though: https://github.com/jgavris/rs-git-fsmonitor from the first try I couldn't get it to work.
