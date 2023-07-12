@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Wed, 12 Jul 2023 18:38:26 +0000
-Message-ID: <242681.rc1261589050@nixpkgs.nixlore.dev>
-In-Reply-To: <242681@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 18:39:18 +0000
+Message-ID: <242681.rc1261589855@nixpkgs.nixlore.dev>
+In-Reply-To: <242681.patch.df21f9e39c90@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev> <242681.patch.df21f9e39c90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1261589050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1261589855
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/collision/gi-crystal/gi-crystal.patch b/pkgs/applications/misc/collision/gi-crystal/gi-crystal.patch
-> @@ -0,0 +1,11 @@
-> +--- a/Makefile	2023-07-08 09:55:34.286726723 +0300
-> ++++ b/Makefile	2023-07-08 09:56:06.302214795 +0300
-> +@@ -1,7 +1,7 @@
-> + .PHONY: test just-test oldlibs-test generator test-binding libtest compare recompare doc
-> + 
-> + test: test-binding
-> +-	./bin/spec $(RSPEC_OPTS)
-> ++	sh bin/spec $(RSPEC_OPTS)
+> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +, gobject-introspection
+> +, openssl
+> +, libxml2
+> +, pkg-config
+> +, wrapGAppsHook4
+> +}:
+> +let
+> +  gi_crystal = crystal.buildCrystalPackage {
 
-Why not patch the shebang instead?
+Why not move that into gi-crystal/default.nix?
