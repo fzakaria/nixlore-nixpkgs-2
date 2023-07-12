@@ -1,37 +1,31 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] evcxr.withPackages for Rust package environments
-Date: Wed, 12 Jul 2023 05:09:41 +0000
-Message-ID: <236407.c1631859327@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 05:26:23 +0000
+Message-ID: <236407.c1631870946@nixpkgs.nixlore.dev>
 In-Reply-To: <236407@nixpkgs.nixlore.dev>
 References: <236407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236407#issuecomment-1631859327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236407#issuecomment-1631870946
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, this is working well now with no network calls, thanks to the kind help of @davidlattimore.
+To @tjni :
 
-Let me respond a bit to the overall feedback:
+> From what I have seen, withPackages expects nix packages, so I suggest withCrates as an alternative.
 
-> you'll need frequent updates from the crates.io index
+This is somewhat modeled after `python.withPackages`, `octave.withPackages`, etc. I sort of like using the generic term, but don't feel too strongly about it.
 
-Just because crates.io has a lot of activity doesn't mean that frequent updates are needed for this to be useful. Every package ecosystem has bleeding-edge work going on, but also a core subset of popular and stable packages. (Users who want bleeding-edge snapshots are free to override, of course.)
+> For organization, generating the Cargo.toml and the Cargo.lock could live as separate derivations.
 
-For example, imagine using this for Rust scripts with a `nix-shell` shebang. Other solutions exist [here](https://nixos.wiki/wiki/Nix-shell_shebang#With_dependencies), but this would be the first method that a) accepts top-level expressions like `println!`, and b) is fully reproducible and Nix-ified, i.e. doesn't rely on Cargo downloading registries and putting stuff in your `~/.cargo` folder.
+Okay, I've moved `Cargo.toml` to its own derivation in the latest version.
 
-  Proposed evcxr shebang example
-```rust
-#! /usr/bin/env nix-shell
-#! nix-shell -i 'evcxr.withPackages ["rand"]'
+> Generating the Cargo.toml can leverage [writeText](https://nixos.org/manual/nixpkgs/stable/#trivial-builder-writeText), and concatenating the crates into the dependencies section can maybe leverage lib.strings.concatMapStringsSep to avoid some Bash scripting.
 
-use rand::prelude::*;
-let x: u8 = random();
+Done!
 
-println!("I'm a Rust script! {}", x)
-```
-> you're performing IFD here which means that the first steps happen single-threaded in the evaluator.
+> To parse the vendored directory, I wonder if we can skip the Python dependency by using [pkgs.fd](https://github.com/sharkdp/fd) and [pkgs.yq-go](https://github.com/mikefarah/yq) to do the heavy lifting.
 
-That is true, but in this case the performance penalty hasn't been noticeable for me. We wouldn't expect it to affect Hydra builds as we aren't providing any top-level packages based on this. And, there has been some recent work on a [RFC 92 PR](https://github.com/NixOS/nix/pull/4628), so these perf issues may not exist forever.
+Good idea, I can take a stab at that. Although, I think Python is an early bootstrapping requirement for Nixpkgs, so it's likely to already be present in the store.
