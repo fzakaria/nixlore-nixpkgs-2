@@ -1,19 +1,21 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2023-07-08 -> 2023-07-12
-Date: Wed, 12 Jul 2023 10:25:43 +0000
-Message-ID: <243042.c1632247434@nixpkgs.nixlore.dev>
-In-Reply-To: <243042@nixpkgs.nixlore.dev>
-References: <243042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g3kb-switch: init at 1.3
+Date: Wed, 12 Jul 2023 10:30:06 +0000
+Message-ID: <243032.c1632253628@nixpkgs.nixlore.dev>
+In-Reply-To: <243032@nixpkgs.nixlore.dev>
+References: <243032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243042#issuecomment-1632247434
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243032#issuecomment-1632253628
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> ```nix
+> cmakeFlags = [
+>   "-DBASH_COMPLETION_COMPLETIONSDIR=${placeholder "out"}/share/bash-completions/completions"
+> ];
+> ```
 
-  1 package built:
-
-- exploitdb
+Cannot work due to `FIND_PACKAGE(bash-completion)` will redefine `BASH_COMPLETION_COMPLETIONSDIR`.
