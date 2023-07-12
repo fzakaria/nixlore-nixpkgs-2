@@ -1,16 +1,19 @@
-From: "joseluisq" <joseluisq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/static-web-server: create module which uses upstream systemd units
-Date: Tue, 11 Jul 2023 22:22:24 +0000
-Message-ID: <226977.c1631585158@nixpkgs.nixlore.dev>
-In-Reply-To: <226977@nixpkgs.nixlore.dev>
-References: <226977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
+Date: Wed, 12 Jul 2023 21:32:10 +0000
+Message-ID: <226734.rc1261745130@nixpkgs.nixlore.dev>
+In-Reply-To: <226734@nixpkgs.nixlore.dev>
+References: <226734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226977#issuecomment-1631585158
-X-GitHub-Login: joseluisq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#discussion_r1261745130
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JFYI  The package and the module are now mentioned in the SWS docs. Thanks!
-https://github.com/static-web-server/static-web-server/commit/eb2887f8dfa0d850d274eed8087eaa07722acebb
+> diff --git a/pkgs/development/libraries/microsoft-wil/default.nix b/pkgs/development/libraries/microsoft-wil/default.nix
+
+Please put this package into a separate commit. One commit per attribute.
+
+> microsoft-wil: init at 1.0.230411.1
