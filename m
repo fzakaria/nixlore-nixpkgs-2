@@ -1,121 +1,93 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] homepage-dashboard: init at 0.6.21
-Date: Wed, 12 Jul 2023 15:54:22 +0000
-Message-ID: <243094.patch.b1cf2cb35928@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/homepage-dashboard: init
+Date: Wed, 12 Jul 2023 15:54:23 +0000
+Message-ID: <243094.patch.3de6be09518a@nixpkgs.nixlore.dev>
 In-Reply-To: <243094@nixpkgs.nixlore.dev>
 References: <243094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243094/commits/b1cf2cb35928d994ebb13d2f8faa6440e2ef18a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243094/commits/3de6be09518a97066b358da98b153a421aae8d24
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/homepage-dashboard/default.nix | 82 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/servers/homepage-dashboard/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/misc/homepage-dashboard.nix      | 55 +++++++++++++++++++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 nixos/modules/services/misc/homepage-dashboard.nix
 
-diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1bdeb126fc36..0e748a7467ae 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -646,6 +646,7 @@
+   ./services/misc/greenclip.nix
+   ./services/misc/headphones.nix
+   ./services/misc/heisenbridge.nix
++  ./services/misc/homepage-dashboard.nix
+   ./services/misc/ihaskell.nix
+   ./services/misc/input-remapper.nix
+   ./services/misc/irkerd.nix
+diff --git a/nixos/modules/services/misc/homepage-dashboard.nix b/nixos/modules/services/misc/homepage-dashboard.nix
 new file mode 100644
-index 000000000000..1c8c283e9c3e
+index 000000000000..e68571253433
 --- /dev/null
-+++ b/pkgs/servers/homepage-dashboard/default.nix
-@@ -0,0 +1,82 @@
-+{ buildNpmPackage
-+, fetchFromGitHub
-+, nodePackages
-+, python3
++++ b/nixos/modules/services/misc/homepage-dashboard.nix
+@@ -0,0 +1,55 @@
++{ config
++, pkgs
 +, lib
-+, fetchpatch
-+, makeBinaryWrapper
-+, nixosTests
++, ...
 +}:
 +
-+buildNpmPackage rec {
-+  pname = "homepage-dashboard";
-+  version = "0.6.21";
++let
++  cfg = config.services.homepage-dashboard;
++in
++{
++  options = {
++    services.homepage-dashboard = {
++      enable = lib.mkEnableOption (lib.mdDoc "Homepage Dashboard");
 +
-+  src = fetchFromGitHub {
-+    owner = "benphelps";
-+    repo = "homepage";
-+    rev = "v${version}";
-+    hash = "sha256-kjxA02hJj/GAQ0fM1xTtXAnZSQgVyE+EMRrXis1Vr+o=";
++      package = lib.mkPackageOptionMD pkgs "homepage-dashboard" { };
++
++      openFirewall = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = lib.mdDoc "Open ports in the firewall for Homepage.";
++      };
++
++      listenPort = lib.mkOption {
++        type = lib.types.int;
++        default = 8082;
++        description = lib.mdDoc "Port for Homepage to bind to.";
++      };
++    };
 +  };
 +
-+  npmDepsHash = "sha256-O6SQYx5vxscMsbWv0ynUYqdUkOp/nMtdvlZ/Mp95sBY=";
++  config = lib.mkIf cfg.enable {
++    systemd.services.homepage-dashboard = {
++      description = "Homepage Dashboard";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
 +
-+  patches = [
-+    (fetchpatch {
-+      name = "env-config-dir.patch";
-+      url = "https://github.com/benphelps/homepage/commit/ca396ce96bce52f6c06a321f292aa94a66ceeb97.patch";
-+      hash = "sha256-eNnW/ce4ytoKR6jH1Ztc4UTWOmL0uGRdY6nYBIVYM6k=";
-+    })
-+  ];
++      environment = {
++        HOMEPAGE_CONFIG_DIR = "/var/lib/homepage-dashboard";
++        PORT = "${toString cfg.listenPort}";
++      };
 +
-+  preBuild = ''
-+    mkdir -p config
-+  '';
++      serviceConfig = {
++        Type = "simple";
++        DynamicUser = true;
++        StateDirectory = "homepage-dashboard";
++        ExecStart = "${lib.getExe cfg.package}";
++        Restart = "on-failure";
++      };
++    };
 +
-+  postBuild = ''
-+    # Add a shebang to the server js file, then patch the shebang.
-+    sed -i '1s|^|#!/usr/bin/env node\n|' .next/standalone/server.js
-+    patchShebangs .next/standalone/server.js
-+  '';
-+
-+  buildInputs = [
-+    nodePackages.node-gyp-build
-+  ];
-+
-+  env.PYTHON = "${python3}/bin/python";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r .next/standalone $out/bin
-+    cp -r public $out/bin/public
-+
-+    mkdir -p $out/bin/.next
-+    cp -r .next/static $out/bin/.next/static
-+
-+    mv $out/bin/server.js $out/bin/homepage
-+    chmod +x $out/bin/homepage
-+
-+    wrapProgram $out/bin/homepage \
-+      --set-default PORT 3000 \
-+      --set-default HOMEPAGE_CONFIG_DIR /var/lib/homepage-dashboard
-+
-+    runHook postInstall
-+  '';
-+
-+  doDist = false;
-+
-+  passthru.tests = {
-+    inherit (nixosTests) homepage;
-+  };
-+
-+  meta = {
-+    description = "A highly customisable dashboard with Docker and service API integrations.";
-+    mainProgram = "homepage";
-+    homepage = "https://gethomepage.dev";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ jnsgruk ];
-+    platforms = lib.platforms.all;
++    networking.firewall = lib.mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.listenPort ];
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c585a3a0eeb4..272103caf624 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5362,6 +5362,8 @@ with pkgs;
- 
-   home-manager = callPackage ../tools/package-management/home-manager { };
- 
-+  homepage-dashboard = callPackage ../servers/homepage-dashboard { };
-+
-   hostsblock = callPackage ../tools/misc/hostsblock { };
- 
-   hottext = callPackage ../tools/text/hottext { };
