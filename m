@@ -1,38 +1,15 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuxedo-keyboard: 3.2.5 -> 3.2.7
-Date: Wed, 12 Jul 2023 12:13:41 +0000
-Message-ID: <243064.patch.95026c0ba37a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-keyboard: 3.2.5 -> 3.2.7 (also fix build on kernel >= 6.4)
+Date: Wed, 12 Jul 2023 12:16:25 +0000
+Message-ID: <243064.c1632423939@nixpkgs.nixlore.dev>
 In-Reply-To: <243064@nixpkgs.nixlore.dev>
 References: <243064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243064/commits/95026c0ba37a7b3500464872df80d4719eaf9e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243064#issuecomment-1632423939
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/tuxedo-keyboard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
-index e6eccaa51d7e..4a2ae8554a27 100644
---- a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
-+++ b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tuxedo-keyboard-${kernel.version}";
--  version = "3.2.5";
-+  version = "3.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "tuxedocomputers";
-     repo = "tuxedo-keyboard";
-     rev = "v${version}";
--    hash = "sha256-pSGshUyim06Sqkp5QFzhUjeIz/N3aORvVt6DEyzQLaU=";
-+    hash = "sha256-Q0wnejeLGLSDS0GPxQuYUKCAdzbYA66KT0DuWsEKIRs=";
-   };
- 
-   buildInputs = [
+cc @blitz
