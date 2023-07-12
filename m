@@ -1,86 +1,52 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edwood: init at 0.3.1
-Date: Wed, 12 Jul 2023 22:45:29 +0000
-Message-ID: <243163.patch.277cfaf3287b@nixpkgs.nixlore.dev>
-In-Reply-To: <243163@nixpkgs.nixlore.dev>
-References: <243163@nixpkgs.nixlore.dev>
+Subject: `pkgsCross.gnu64.bash` fails to build on `x86_64-linux`
+Date: Wed, 12 Jul 2023 22:45:46 +0000
+Message-ID: <243164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243163/commits/277cfaf3287bb541a0b12fd00927ccb4a1fee583
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243164
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/edwood/default.nix | 47 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/applications/editors/edwood/default.nix
+### Describe the bug
 
-diff --git a/pkgs/applications/editors/edwood/default.nix b/pkgs/applications/editors/edwood/default.nix
-new file mode 100644
-index 000000000000..8dfa36398bfd
---- /dev/null
-+++ b/pkgs/applications/editors/edwood/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, makeWrapper
-+, plan9port
-+}:
-+
-+buildGoModule rec {
-+  pname = "edwood";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "rjkroege";
-+    repo = "edwood";
-+    rev = "v${version}";
-+    hash = "sha256-jKDwNq/iMFqVpPq14kZa+T5fES54f4BAujXUwGlbiTE=";
-+  };
-+
-+  vendorHash = "sha256-M7fa46BERNRHbCsAiGqt4GHVVTyrW6iIb6gRc4UuZxA=";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  postInstall = ''
-+    mkdir -p $out/share
-+    cp -r build/font $out/share
-+
-+    wrapProgram $out/bin/edwood \
-+      --prefix PATH : ${lib.makeBinPath [ "${plan9port}/plan9" ]} \
-+      --set PLAN9 $out/share # envvar is read by edwood to determine the font path prefix
-+  '';
-+
-+  doCheck = false; # Tests has lots of hardcoded mess.
-+
-+  meta = with lib; {
-+    description = "Go version of Plan9 Acme Editor";
-+    homepage = "https://github.com/rjkroege/edwood";
-+    license = with licenses; [ mit bsd3 ];
-+    maintainers = with maintainers; [ kranzes ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37f3bfb16be2..edd898ebb7f6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -856,6 +856,8 @@ with pkgs;
- 
-   edwin = callPackage ../data/fonts/edwin { };
- 
-+  edwood = callPackage ../applications/editors/edwood { };
-+
-   etBook = callPackage ../data/fonts/et-book { };
- 
-   fntsample = callPackage ../tools/misc/fntsample { };
+At current `master`, this fails:
+
+```
+nix build pkgsCross.gnu64.bash --system x86_64-linux
+```
+
+### Screenshots
+```
+$ git rev-parse HEAD
+ba448b056b5dcd97eb875596a0962912771a2bdf
+
+$ nix build -f . -L pkgsCross.gnu64.bash
+bash> configure flags: --disable-static --prefix=/nix/store/cygrphwqmv7lmcgdk53m76sw4zp8c5f0-bash-5.2-p15-x86_64-unknown-linux-gnu --bindir=/nix/store/cygrphwqmv7lmcgdk53m76sw4zp8c5f0-bash-5.2-p15-x86_64-unknown-linux-gnu/bin --sbindir=/nix/store/cygrphwqmv7lmcgdk53m76sw4zp8c5f0-bash-5.2-p15-x86_64-unknown-linux-gnu/sbin --includedir=/nix/store/fq5ifn83r9y7qzfrabj2pcsqj8i5mri2-bash-5.2-p15-x86_64-unknown-linux-gnu-dev/include --oldincludedir=/nix/store/fq5ifn83r9y7qzfrabj2pcsqj8i5mri2-bash-5.2-p15-x86_64-unknown-linux-gnu-dev/include --mandir=/nix/store/bbvqpyzvxf92spv70ds2dah3fjkaxwi5-bash-5.2-p15-x86_64-unknown-linux-gnu-man/share/man --infodir=/nix/store/j957krj8qlfzawp30i45w99lr0jrxzm9-bash-5.2-p15-x86_64-unknown-linux-gnu-info/share/info --docdir=/nix/store/rwmvr3pc2r7hfhzny28yhdr0vaq2zamx-bash-5.2-p15-x86_64-unknown-linux-gnu-doc/share/doc/bash --libdir=/nix/store/cygrphwqmv7lmcgdk53m76sw4zp8c5f0-bash-5.2-p15-x86_64-unknown-linux-gnu/lib --libexecdir=/nix/store/cygrphwqmv7lmcgdk53m76sw4zp8c5f0-bash-5.2-p15-x86_64-unknown-linux-gnu/libexec --localedir=/nix/store/cygrphwqmv7lmcgdk53m76sw4zp8c5f0-bash-5.2-p15-x86_64-unknown-linux-gnu/share/locale --disable-readline bash_cv_job_control_missing=nomissing bash_cv_sys_named_pipes=nomissing bash_cv_getcwd_malloc=yes --build=x86_64-unknown-linux-gnu --host=x86_64-unknown-linux-gnu
+bash> configure: WARNING: unrecognized options: --disable-static
+bash> checking build system type... x86_64-unknown-linux-gnu
+bash> checking host system type... x86_64-unknown-linux-gnu
+bash> Beginning configuration for bash-5.2-release for x86_64-unknown-linux-gnu
+bash> checking for x86_64-unknown-linux-gnu-gcc... x86_64-unknown-linux-gnu-gcc
+bash> checking whether the C compiler works... no
+bash> configure: error: in `/build/bash-5.2':
+bash> configure: error: C compiler cannot create executables
+bash> See `config.log' for more details
+```
+
+From `config.log`:
+
+```
+configure:4363: $? = 1
+configure:4383: checking whether the C compiler works
+configure:4405: x86_64-unknown-linux-gnu-gcc    conftest.c  >&5
+/nix/store/zsvpmlddl2i5mpzm031a99xfpn410m5b-binutils-2.40/bin/ld: cannot find crt1.o: No such file or directory
+/nix/store/zsvpmlddl2i5mpzm031a99xfpn410m5b-binutils-2.40/bin/ld: cannot find crti.o: No such file or directory
+/nix/store/zsvpmlddl2i5mpzm031a99xfpn410m5b-binutils-2.40/bin/ld: cannot find -lgcc_s: No such file or directory
+collect2: error: ld returned 1 exit status
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243164
