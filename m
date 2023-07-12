@@ -1,45 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oha: 0.6.0 -> 0.6.1
-Date: Wed, 12 Jul 2023 12:46:25 +0000
-Message-ID: <243072.patch.255dae6d2913@nixpkgs.nixlore.dev>
-In-Reply-To: <243072@nixpkgs.nixlore.dev>
-References: <243072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.26.0 -> 0.27.0
+Date: Wed, 12 Jul 2023 13:11:20 +0000
+Message-ID: <243061.merged.1689167480@nixpkgs.nixlore.dev>
+In-Reply-To: <243061@nixpkgs.nixlore.dev>
+References: <243061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243072/commits/255dae6d2913a9f0274810a66e85f147794370a5
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243061
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hatoo/oha/compare/refs/tags/v0.6.0...v0.6.1
-
-Changelog: https://github.com/hatoo/oha/blob/v0.6.1/CHANGELOG.md
----
- pkgs/tools/networking/oha/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/oha/default.nix b/pkgs/tools/networking/oha/default.nix
-index 12bb3125cd8c..faa8f7a35588 100644
---- a/pkgs/tools/networking/oha/default.nix
-+++ b/pkgs/tools/networking/oha/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "oha";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "hatoo";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-IMr4CAh+XyPnv1GToZVZVpMi0eI565N6W9DivmivU70=";
-+    sha256 = "sha256-TwaGF/ER1VSaDwapm+0f29i7siqFh/njYqwlQIO5yio=";
-   };
- 
--  cargoSha256 = "sha256-AXm9tNv0buR40B8cWZRaSvbYXwqalwqJZnBAwrjvBiY=";
-+  cargoSha256 = "sha256-PLOc+bQN4/mjb6Rh0b6Wl/iL1Xys2WXNBNK42Rp4ilQ=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [
-     pkg-config
+Merged into master as c483c6c303fb891bb641802e1122c2aee71b44a6.
