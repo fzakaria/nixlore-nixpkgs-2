@@ -1,27 +1,23 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Clarifying edits to cross-compilation docs
-Date: Wed, 12 Jul 2023 21:20:18 +0000
-Message-ID: <127115.rc1261736317@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 21:21:01 +0000
+Message-ID: <127115.rc1261736829@nixpkgs.nixlore.dev>
 In-Reply-To: <127115.patch.1fdac5afd2d1@nixpkgs.nixlore.dev>
 References: <127115@nixpkgs.nixlore.dev> <127115.patch.1fdac5afd2d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127115#discussion_r1261736317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127115#discussion_r1261736829
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
-> @@ -62,15 +69,17 @@ The exact schema these fields follow is a bit ill-defined due to a long and conv
->  
->  : This is, quite frankly, a dumping ground of ad-hoc settings (it's an attribute set). See `lib.systems.platforms` for examples—there's hopefully one in there that will work verbatim for each platform that is working. Please help us triage these flags and give them better homes!
->  
-> +Using these attributes, the build process of a package can change depending on the situation, for instance, when cross-compiling, one may want to apply specific patches or disable tests.
+> @@ -123,6 +132,9 @@ software floating point emulation.  `libgcc` would be a "target→ *" dependency
+> 
+>  Some frequently encountered problems when packaging for cross-compilation should be answered here. Ideally, the information above is exhaustive, so this section cannot provide any new information, but it is ludicrous and cruel to expect everyone to spend effort working through the interaction of many features just to figure out the same answer to the same common problem. Feel free to add to this list!
+> 
+> +#### How do I test cross-compilation using emulation? {#cross-qa-emulation}
+> +Compile the package and run `nix-shell -p qemu`, then run `qemu-system-<arch>` where `<arch>` is the architecture of interest.  Alternatively, Nixpkgs has some logic to dispatch to the right emulator, see [\#106375](https://github.com/NixOS/nixpkgs/issues/106375)
 
-```suggestion
-Using these attributes, the build process of a package can change depending on the situation.
-```
-
-1. Tests are already disabled when `!buildPlatform.canExecute hostPlatform`
-2. We generally try really hard to *avoid* conditionally applying patches, because conditionally-applied patches tend to get broken by version bumps and never noticed.
+Probably better to actually document `lib.systems.emulatorFor` than to point to a github issue...
