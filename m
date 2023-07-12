@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/usbguard: rename services.usbguard.implictPolicyTarget to services.usbguard.implicitPolicyTarget
-Date: Wed, 12 Jul 2023 16:58:30 +0000
-Message-ID: <241927.merged.1689181110@nixpkgs.nixlore.dev>
-In-Reply-To: <241927@nixpkgs.nixlore.dev>
-References: <241927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-click: Propagate required pkg-config packages properly
+Date: Wed, 12 Jul 2023 17:04:44 +0000
+Message-ID: <241683.c1632900532@nixpkgs.nixlore.dev>
+In-Reply-To: <241683@nixpkgs.nixlore.dev>
+References: <241683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241927
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241683#issuecomment-1632900532
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e1fc501c6072287c4dd49b1178d77b0c7918a0a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1019
