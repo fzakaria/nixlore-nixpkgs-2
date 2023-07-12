@@ -1,27 +1,16 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libretranslate: init
-Date: Wed, 12 Jul 2023 11:24:23 +0000
-Message-ID: <243050.rc1261037227@nixpkgs.nixlore.dev>
-In-Reply-To: <243050.patch.cbec672b38a4@nixpkgs.nixlore.dev>
-References: <243050@nixpkgs.nixlore.dev> <243050.patch.cbec672b38a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.prophet: init at 1.1.4
+Date: Wed, 12 Jul 2023 11:24:31 +0000
+Message-ID: <242952.c1632354425@nixpkgs.nixlore.dev>
+In-Reply-To: <242952@nixpkgs.nixlore.dev>
+References: <242952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050#discussion_r1261037227
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242952#issuecomment-1632354425
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/libretranslate.nix b/nixos/modules/services/web-apps/libretranslate.nix
-> @@ -0,0 +1,203 @@
-> [...]
-> +        StateDirectoryMode = "0750";
-> +      })
-> +      (lib.mkIf (cfg.dataDir != "/var/lib/libretranslate") {
-> +        ReadWritePaths = cfg.dataDir;
-> +      })];
-> +    };
-> +
-> +    services.nginx = lib.mkIf cfg.configureNginx {
-
-I think this is out of scope of this module. The moment someone will want to configure, for example, https, or maybe proxy_cache, it easier to just do it manually. I'd add some examples to the documentation instead.
+Seems like I the used interactive-squash one commit too far (sorry!),
+how should this be remedied? Not the best at git :(
