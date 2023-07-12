@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.oracledb: 1.3.1 -> 1.3.2
-Date: Wed, 12 Jul 2023 17:06:28 +0000
-Message-ID: <243107.patch.63b455e0921a@nixpkgs.nixlore.dev>
-In-Reply-To: <243107@nixpkgs.nixlore.dev>
-References: <243107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/tools/backup: remove dead code
+Date: Wed, 12 Jul 2023 17:06:43 +0000
+Message-ID: <243096.r1526825843@nixpkgs.nixlore.dev>
+In-Reply-To: <243096@nixpkgs.nixlore.dev>
+References: <243096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243107/commits/63b455e0921a3813164be6dd0069a695ee7a9a03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243096#pullrequestreview-1526825843
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oracledb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/oracledb/default.nix b/pkgs/development/python-modules/oracledb/default.nix
-index 2b5b06e4d9a4..cd7f6ad1b8ff 100644
---- a/pkgs/development/python-modules/oracledb/default.nix
-+++ b/pkgs/development/python-modules/oracledb/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "oracledb";
--  version = "1.3.1";
-+  version = "1.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/OG+vbDYuI+Qjg4dDY5cJM5E4b4EGzYDLCjDuojiExQ=";
-+    hash = "sha256-uzw5HBZ7V3jdsVp1OKKzbbXJuIpQyGxheByp/zArtkM=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: tjni <tjni@users.noreply.github.com>
