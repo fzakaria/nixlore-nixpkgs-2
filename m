@@ -1,34 +1,21 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: init at 1.7.1
-Date: Wed, 12 Jul 2023 07:32:32 +0000
-Message-ID: <242829.c1631997540@nixpkgs.nixlore.dev>
-In-Reply-To: <242829@nixpkgs.nixlore.dev>
-References: <242829@nixpkgs.nixlore.dev>
+Subject: Re: foundationdb java client native library missing
+Date: Wed, 12 Jul 2023 07:41:36 +0000
+Message-ID: <242576.c1632008843@nixpkgs.nixlore.dev>
+In-Reply-To: <242576@nixpkgs.nixlore.dev>
+References: <242576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242829#issuecomment-1631997540
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242576#issuecomment-1632008843
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the macOS failure also locally:
+> Why doesn't the service definition install the whole package?
 
-```
-shyim in nixpkgs on  master took 29s
-❯ nix build .#mailpit
-error: builder for '/nix/store/bv48lr1zpmrqmcgz76rv6wsjf9z8954p-mailpit-1.7.1-go-modules.drv' failed with exit code 1;
-       last 10 log lines:
-       > unpacking sources
-       > unpacking source archive /nix/store/8m1c7m4crb0l1ycla901hbwfcd4xjpjl-source
-       > source root is source
-       > patching sources
-       > Executing npmConfigHook
-       > Configuring npm
-       >
-       > ERROR: no dependencies were specified
-       > Hint: set `npmDeps` if using these hooks individually. If this is happening with `buildNpmPackage`, please open an issue.
-       >
-       For full logs, run 'nix log /nix/store/bv48lr1zpmrqmcgz76rv6wsjf9z8954p-mailpit-1.7.1-go-modules.drv'.
-error: 1 dependencies of derivation '/nix/store/zfj7n6d3qmxwyxlzs9jz8fpznv1rjpvj-mailpit-1.7.1.drv' failed to build
-```
+The `foundationdb` is a multi-output package, meaning that `foundationdb.lib` would only be retrieved if it's determined at build time to be a runtime dependency of `foundationdb.out`. This is probably not the case at present.
+
+> Shouldn't the package definition properly set the LD_LIBRARY_PATH variable so that it's available to any program that wants to use it?
+
+The pattern is strongly discouraged, see [here](https://discourse.nixos.org/t/set-ld-library-path-globally-configuration-nix/22281). In my opinion, this can be problematic if multiple versions of a package are installed.
