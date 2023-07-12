@@ -1,10 +1,12 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] komikku: 1.21.1 -> 1.22.0
-Date: Wed, 12 Jul 2023 07:47:50 +0000
-Message-ID: <243017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komikku: 1.21.1 -> 1.22.0
+Date: Wed, 12 Jul 2023 07:47:51 +0000
+Message-ID: <243017.patch.853be697f59f@nixpkgs.nixlore.dev>
+In-Reply-To: <243017@nixpkgs.nixlore.dev>
+References: <243017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243017/commits/853be697f59f64c342269e81e34ca375e8b3e7aa
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,32 +21,29 @@ changelog: <https://gitlab.com/valos/Komikku/-/releases/v1.22.0>
 - [Servers] Mangapill: Update
 - [Servers] Xoxocomics: Update
 - [L10n] Updated Arabic, French, Russian and Turkish translations
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux  (via `pkgsCross.aarch64-multiplatform.komikku`)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-deployed to Pinephone & tested the komga backend.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243017
-base-commit: 1ac0d12079c9ab32b3c32982b7002f63f0328d36
+ pkgs/applications/graphics/komikku/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
+index 8676883628c4..008cfc5d2ba2 100644
+--- a/pkgs/applications/graphics/komikku/default.nix
++++ b/pkgs/applications/graphics/komikku/default.nix
+@@ -19,7 +19,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "komikku";
+-  version = "1.21.1";
++  version = "1.22.0";
+ 
+   format = "other";
+ 
+@@ -27,7 +27,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "valos";
+     repo = "Komikku";
+     rev = "v${version}";
+-    hash = "sha256-1VqV0tTI8XVwGJhaGWEdSxtWDhQFmrsncvhC4ftJ7Jg=";
++    hash = "sha256-6Pqa3qNnH8WF/GK4CLyEmLoPm4A6Q3Gri2x0whf6WTY=";
+   };
+ 
+   nativeBuildInputs = [
