@@ -1,22 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghishadow" <ghishadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aliyun-python-sdk-iot: 8.53.0 -> 8.54.0
-Date: Wed, 12 Jul 2023 17:43:26 +0000
-Message-ID: <243112.c1632951249@nixpkgs.nixlore.dev>
-In-Reply-To: <243112@nixpkgs.nixlore.dev>
-References: <243112@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_toolbox_0.0.99.3_=E2=86=92_0.0.99.4?=
+Date: Wed, 12 Jul 2023 17:44:52 +0000
+Message-ID: <243113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243112#issuecomment-1632951249
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243113
+X-GitHub-Login: ghishadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243112` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name:toolbox
+- Latest released version: 0.0.99.4
 
-  4 packages built:
+- Current version on the unstable channel: 0.0.99.3
+- Current version on the stable/release channel: 0.0.99.3
 
-- python310Packages.aliyun-python-sdk-iot
-- python310Packages.aliyun-python-sdk-iot.dist
-- python311Packages.aliyun-python-sdk-iot
-- python311Packages.aliyun-python-sdk-iot.dist
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@urandom2
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243113
