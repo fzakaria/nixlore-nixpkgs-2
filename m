@@ -1,18 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 6.4.5 -> 6.5
-Date: Wed, 12 Jul 2023 11:05:40 +0000
-Message-ID: <242887.c1632299327@nixpkgs.nixlore.dev>
-In-Reply-To: <242887@nixpkgs.nixlore.dev>
-References: <242887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pylion: init at 0.5.3
+Date: Wed, 12 Jul 2023 11:07:16 +0000
+Message-ID: <243014.c1632301469@nixpkgs.nixlore.dev>
+In-Reply-To: <243014@nixpkgs.nixlore.dev>
+References: <243014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242887#issuecomment-1632299327
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243014#issuecomment-1632301469
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting Pol Dellaiera (2023-07-12 12:58:18)
-> So everything normal here?
-
-Yes, all seems good here.
+@ofborg build python310Packages.pylion
