@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos test driver: Test are failing when busybox is installed
-Date: Wed, 12 Jul 2023 05:26:44 +0000
-Message-ID: <241938.c1631871214@nixpkgs.nixlore.dev>
-In-Reply-To: <241938@nixpkgs.nixlore.dev>
-References: <241938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 1.4.9 -> 1.5.4
+Date: Wed, 12 Jul 2023 05:55:25 +0000
+Message-ID: <241579.c1631893743@nixpkgs.nixlore.dev>
+In-Reply-To: <241579@nixpkgs.nixlore.dev>
+References: <241579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241938#issuecomment-1631871214
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241579#issuecomment-1631893743
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, making it compatible with busybox sounds fine.
+Ah, thanks for the catch. I must not have moved the change out to my branch and changed the name somehow. Fixed.
