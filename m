@@ -1,30 +1,42 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duckstation: add meta.mainProgram
-Date: Wed, 12 Jul 2023 13:31:47 +0000
-Message-ID: <243073.patch.e002e5f45339@nixpkgs.nixlore.dev>
-In-Reply-To: <243073@nixpkgs.nixlore.dev>
-References: <243073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312: 3.12.0b3 -> 3.12.0b4
+Date: Wed, 12 Jul 2023 13:38:01 +0000
+Message-ID: <243074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243073/commits/e002e5f453395f714be13b1cf4c64850ead66aa0
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243074
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/duckstation/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://docs.python.org/3.12/whatsnew/changelog.html#python-3-12-0b4
 
-diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
-index e2ee1f9089fb..87470f561413 100644
---- a/pkgs/applications/emulators/duckstation/default.nix
-+++ b/pkgs/applications/emulators/duckstation/default.nix
-@@ -107,6 +107,7 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/stenzek/duckstation";
-     description = "Fast PlayStation 1 emulator for x86-64/AArch32/AArch64";
-     license = licenses.gpl3Only;
-+    mainProgram = "duckstation-qt";
-     maintainers = with maintainers; [ guibou AndersonTorres ];
-     platforms = platforms.linux;
-   };
+Fixes: CVE-2023-27043
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243074
+base-commit: 6fd9edc94426a3c050ad589c8f033b5ca55454c7
