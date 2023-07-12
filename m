@@ -1,15 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "colin-heffernan" <colin-heffernan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_docutils:_0.19_=E2=86=92_0.20.1?=
-Date: Wed, 12 Jul 2023 17:17:13 +0000
-Message-ID: <243078.c1632916899@nixpkgs.nixlore.dev>
-In-Reply-To: <243078@nixpkgs.nixlore.dev>
-References: <243078@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_MuseScore_4.0.2_=E2=86=92_4.1?=
+Date: Wed, 12 Jul 2023 17:20:23 +0000
+Message-ID: <243109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243078#issuecomment-1632916899
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243109
+X-GitHub-Login: colin-heffernan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this should be into staging, because of too much rebuilds.
+- Package name: MuseScore
+- Latest released version: 4.1
+- Current version on the unstable channel: 4.0.2
+- Current version on the stable/release channel: 4.0.2
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@vandenoever 
+@turion 
+@doronbehar 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243109
