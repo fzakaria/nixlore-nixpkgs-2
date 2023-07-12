@@ -1,40 +1,69 @@
-From: "simoneruffini" <simoneruffini@users.noreply.github.com>
+From: "Simone Ruffini" <simone.ruffini.work@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bootcommander: init at 1.17.00, libopenblt: init at 1.17.00
-Date: Wed, 12 Jul 2023 19:57:54 +0000
-Message-ID: <243137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libopenblt: init at 1.17.00
+Date: Wed, 12 Jul 2023 19:57:55 +0000
+Message-ID: <243137.patch.ba56fdb08fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <243137@nixpkgs.nixlore.dev>
+References: <243137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137/commits/ba56fdb08fb771525b87e36992ab0ab603e9e732
 X-GitHub-Login: simoneruffini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added bootcommander flasher utility and it's dynamic library dependency libopenblt
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243137
-base-commit: 53886667eef40b52a425d2a2a7351540d24a8260
+ pkgs/by-name/li/libopenblt/package.nix | 44 ++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/li/libopenblt/package.nix
+
+diff --git a/pkgs/by-name/li/libopenblt/package.nix b/pkgs/by-name/li/libopenblt/package.nix
+new file mode 100644
+index 000000000000..71b37c9b808a
+--- /dev/null
++++ b/pkgs/by-name/li/libopenblt/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  libusb1,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libopenblt";
++  version = "1.17.00";
++
++  src = fetchFromGitHub {
++    owner = "feaser";
++    repo = "openblt";
++    rev = "refs/tags/openblt_v0${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}"; # will break at version 10.x.x
++    sparseCheckout = [ "Host/Source/" ];
++    hash = "sha256-eO72zVZFFQPoo75pfeqawwYKimoLqUeqnzz/E2YvSYc=";
++  };
++
++  preConfigure = ''
++    export srcDirPwd=$(pwd) # to avoid using NIX_BUILD_TOP
++    cd ./Host/Source/LibOpenBLT/
++  '';
++
++  installPhase = ''
++    cd $srcDirPwd
++    runHook preInstall
++    install -D "Host/libopenblt.so" "$out/lib/libopenblt.so"
++    install -D "Host/Source/LibOpenBLT/openblt.h" "$out/include/openblt.h"
++    runHook postInstall
++  '';
++
++  buildInputs = [ libusb1 ];
++  nativeBuildInputs = [ cmake ];
++
++  meta = {
++    description = "API for communicating with a microcontrollers running the OpenBLT bootloader";
++    homepage = "https://www.feaser.com/openblt/doku.php?id=manual:libopenblt";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ simoneruffini ];
++  };
++})
