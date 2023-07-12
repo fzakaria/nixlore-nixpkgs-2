@@ -1,24 +1,23 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "irrd: init at 4.2.6"
-Date: Wed, 12 Jul 2023 08:43:27 +0000
-Message-ID: <242957.c1632097728@nixpkgs.nixlore.dev>
-In-Reply-To: <242957@nixpkgs.nixlore.dev>
-References: <242957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.27.1 -> 1.27.2
+Date: Wed, 12 Jul 2023 08:45:24 +0000
+Message-ID: <242735.rc1260831387@nixpkgs.nixlore.dev>
+In-Reply-To: <242735.rc1259494215@nixpkgs.nixlore.dev>
+References: <242735@nixpkgs.nixlore.dev> <242735.rc1259494215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242957#issuecomment-1632097728
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242735#discussion_r1260831387
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm somewhat surprised because we use upstream lockfiles in all kinds of places (Npm/Yarn, Ruby, Go, Rust), so they seem to be generally accepted. Lines of code added to nixpkgs can be solved by an FOD fetcher.
+> diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+> @@ -18,10 +18,10 @@ buildGoModule rec {
+>      owner = "influxdata";
+>      repo = "telegraf";
+>      rev = "v${version}";
+> -    sha256 = "sha256-P0E5/sFvrO58SG94cGatRFPWMwrBBrvxdckc0mUaFPE=";
+> +    sha256 = "sha256-SkStt8PRWWkM01NrO4UTRVq84s3qlRrddl2vTxWsLME=";
 
-This has also landed in the 23.05 release and is running in production setups.
-
-Can you please also adjust the documentation to make this more clear? The documentation currently mentions poetry2nix in this section:
-
-> Packages inside nixpkgs are written by hand. However many tools exist in
-> community to help save time. No tool is preferred at the moment. 
-
-Maybe make this a "**poetry2nix is not allowed inside nixpkgs**", since the current phrasing could be interpreted as "any of the listed tools can be used".
+I think we should maybe not to add this suggestion to every PR we have due to the noise. I think refactoring sha256 -> hash is better done semi-automatically and treewide.
