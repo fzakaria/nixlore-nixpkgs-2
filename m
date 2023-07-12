@@ -1,38 +1,61 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reftools: unstable-2019-12-21 -> unstable-2021-02-13
-Date: Wed, 12 Jul 2023 09:14:09 +0000
-Message-ID: <243033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reftools: unstable-2019-12-21 -> unstable-2021-02-13
+Date: Wed, 12 Jul 2023 09:14:10 +0000
+Message-ID: <243033.patch.926413c2e9af@nixpkgs.nixlore.dev>
+In-Reply-To: <243033@nixpkgs.nixlore.dev>
+References: <243033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243033/commits/926413c2e9af560d773eb5604ad07c660e725d1f
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243033
-base-commit: bec27fabee7ff51a4788840479b1730ed1b64427
+ pkgs/development/tools/reftools/default.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/reftools/default.nix b/pkgs/development/tools/reftools/default.nix
+index 0e8371e4a015..44c6605c1ac1 100644
+--- a/pkgs/development/tools/reftools/default.nix
++++ b/pkgs/development/tools/reftools/default.nix
+@@ -4,9 +4,15 @@
+ }:
+ 
+ buildGoModule rec {
+-  pname = "reftools-unstable";
+-  version = "2019-12-21";
+-  rev = "65925cf013156409e591f7a1be4df96f640d02f4";
++  pname = "reftools";
++  version = "unstable-2021-02-13";
++
++  src = fetchFromGitHub {
++    owner = "davidrjenni";
++    repo = "reftools";
++    rev = "40322ffdc2e46fd7920d1f8250051bbd2f3bd34d";
++    sha256 = "sha256-fHWtUoVK3G0Kn69O6/D0blM6Q/u4LuLinT6sxF18nFo=";
++  };
+ 
+   vendorSha256 = null;
+ 
+@@ -14,19 +20,10 @@ buildGoModule rec {
+ 
+   excludedPackages = "cmd/fillswitch/test-fixtures";
+ 
+-  src = fetchFromGitHub {
+-    inherit rev;
+-
+-    owner = "davidrjenni";
+-    repo = "reftools";
+-    sha256 = "18jg13skqi2v2vh2k6jvazv6ymhhybangjd23xn2asfk9g6cvnjs";
+-  };
+-
+   meta = with lib; {
+     description = "Refactoring tools for Go";
+     homepage = "https://github.com/davidrjenni/reftools";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ kalbasit ];
+-    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
