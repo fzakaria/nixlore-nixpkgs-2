@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nitter: wait for online network
-Date: Wed, 12 Jul 2023 11:55:52 +0000
-Message-ID: <208924.c1632394502@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 12:19:30 +0000
+Message-ID: <208924.merged.1689164370@nixpkgs.nixlore.dev>
 In-Reply-To: <208924@nixpkgs.nixlore.dev>
 References: <208924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208924#issuecomment-1632394502
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208924
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1018
+Merged into master as 5aa53b205e895dae2c4571149ab94a79d0998863.
