@@ -1,15 +1,17 @@
-From: "ldub" <ldub@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] writeTextFile: support `preInstall`, `postInstall`, `doInstallCheck`, and `installCheckPhase` attributes via `derivationArgs`
-Date: Wed, 12 Jul 2023 19:48:02 +0000
-Message-ID: <243023.c1633115128@nixpkgs.nixlore.dev>
-In-Reply-To: <243023@nixpkgs.nixlore.dev>
-References: <243023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird: 102.13.0 -> 115.0
+Date: Wed, 12 Jul 2023 19:49:15 +0000
+Message-ID: <242970.c1633116618@nixpkgs.nixlore.dev>
+In-Reply-To: <242970@nixpkgs.nixlore.dev>
+References: <242970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023#issuecomment-1633115128
-X-GitHub-Login: ldub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242970#issuecomment-1633116618
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i was wondering if including a `preInstall` would also be possible here, it seems like both pre- and post-processing text built by this would be useful
+I suspect the better solution here is letting Thunderbird vendor `icu`, at least then we don't risk breaking others by applying their patch to the global pkg...
+
+Not sure, neither option is great.
