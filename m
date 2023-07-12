@@ -1,37 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Wed, 12 Jul 2023 18:47:06 +0000
-Message-ID: <242681.rc1261597294@nixpkgs.nixlore.dev>
-In-Reply-To: <242681.rc1261590091@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev> <242681.rc1261590091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.28.1 -> 0.29.0
+Date: Wed, 12 Jul 2023 18:48:30 +0000
+Message-ID: <242896.merged.1689187710@nixpkgs.nixlore.dev>
+In-Reply-To: <242896@nixpkgs.nixlore.dev>
+References: <242896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1261597294
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242896
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +let
-> +  gi_crystal = crystal.buildCrystalPackage {
-> +    name = "gi-crystal";
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "hugopl";
-> +      repo = "gi-crystal";
-> +      rev = "refs/tags/v0.16.0";
-
-```
-error: undefined variable 'version'
-
-       at /home/sunder/repos/nixpkgs/pkgs/applications/misc/collision/default.nix:20:27:
-
-           19|       repo = "gi-crystal";
-           20|       rev = "refs/tags/v${version}";
-             |                           ^
-           21|       hash = "sha256-ij4U8BoSNHpkh5SmvoH5anGB/ZdvmC5zDwJCusR/s/c=";
- ```
- maybe if move this into gi-crystal/default.nix, it might work.
+Merged into master as f278beca3a3418f6175944df6e23d8a9a8cfa69c.
