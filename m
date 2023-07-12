@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g3kb-switch: init at 1.3
-Date: Wed, 12 Jul 2023 09:40:06 +0000
-Message-ID: <243032.rc1260908397@nixpkgs.nixlore.dev>
-In-Reply-To: <243032@nixpkgs.nixlore.dev>
-References: <243032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdfview: Bump C++ standard version
+Date: Wed, 12 Jul 2023 09:41:52 +0000
+Message-ID: <243037.c1632187005@nixpkgs.nixlore.dev>
+In-Reply-To: <243037@nixpkgs.nixlore.dev>
+References: <243037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243032#discussion_r1260908397
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243037#issuecomment-1632187005
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/g3kb-switch/default.nix b/pkgs/desktops/gnome/extensions/g3kb-switch/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    rev = "1.2";
-> +    sha256 = "sha256-Nq2psfy51hZQEm57PUSvs17Pp2z6pe30h9BOLbOYV4k=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +    glib
+Result of `nixpkgs-review pr 243037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It links against glib so this should go to `buildInputs`.
+  1 package built:
+
+- qpdfview
