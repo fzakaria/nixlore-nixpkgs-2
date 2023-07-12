@@ -1,36 +1,23 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] briar-desktop: 0.4.0-beta -> 0.5.0-beta
-Date: Wed, 12 Jul 2023 10:41:19 +0000
-Message-ID: <243048.patch.9792ad4258cb@nixpkgs.nixlore.dev>
-In-Reply-To: <243048@nixpkgs.nixlore.dev>
-References: <243048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: 1.18.0 -> 1.19.2
+Date: Wed, 12 Jul 2023 10:44:38 +0000
+Message-ID: <243041.rc1260984414@nixpkgs.nixlore.dev>
+In-Reply-To: <243041.rc1260974737@nixpkgs.nixlore.dev>
+References: <243041@nixpkgs.nixlore.dev> <243041.rc1260974737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243048/commits/9792ad4258cbefadc6411b0ce199d17b9b95a3a3
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243041#discussion_r1260984414
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/briar-desktop/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
+> @@ -139,7 +138,7 @@ stdenv.mkDerivation rec {
+>    doCheck = true;
+>  
+>    meta = with lib; {
+> -    homepage = "https://conky.sourceforge.net/";
+> +    homepage = "https://github.com/brndnmtthws/conky";
 
-diff --git a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-index 8613a2585e2c..4bdc8f7f6deb 100644
---- a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-@@ -19,11 +19,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "briar-desktop";
--  version = "0.4.0-beta";
-+  version = "0.5.0-beta";
- 
-   src = fetchurl {
-     url = "https://desktop.briarproject.org/jars/linux/${version}/briar-desktop-linux-${version}.jar";
--    hash = "sha256-7zeIWsdPvROHGaf5igodlZss6Gow3kp6PX+QAzmxMnw=";
-+    hash = "sha256-J93ODYAiRbQxG2BF7P3H792ymAcJ3f07l7zRSw8kM+E=";
-   };
- 
-   dontUnpack = true;
+Done, added `meta.changelog` as well.
