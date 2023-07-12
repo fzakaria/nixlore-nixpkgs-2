@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] linux_xanmod, linux_xanmod: 2023-07-09
-Date: Wed, 12 Jul 2023 01:23:42 +0000
-Message-ID: <242813.merged.1689125022@nixpkgs.nixlore.dev>
-In-Reply-To: <242813@nixpkgs.nixlore.dev>
-References: <242813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libei: 1.0.0rc2 -> 1.0.0
+Date: Wed, 12 Jul 2023 01:24:22 +0000
+Message-ID: <242964.c1631714214@nixpkgs.nixlore.dev>
+In-Reply-To: <242964@nixpkgs.nixlore.dev>
+References: <242964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242813
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242964#issuecomment-1631714214
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 8137b4ae00f453cabb39179bb32f1e09f0bbb33d.
+Result of `nixpkgs-review pr 242964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- input-leap
+- libei
