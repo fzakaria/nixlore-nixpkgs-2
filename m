@@ -1,13 +1,13 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cartridges: init at 2.0.4
-Date: Wed, 12 Jul 2023 08:50:49 +0000
-Message-ID: <234486.rc1260838686@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 13:14:20 +0000
+Message-ID: <234486.rc1261163596@nixpkgs.nixlore.dev>
 In-Reply-To: <234486.rc1259888515@nixpkgs.nixlore.dev>
 References: <234486@nixpkgs.nixlore.dev> <234486.rc1259888515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234486#discussion_r1260838686
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234486#discussion_r1261163596
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +  passthru.tests.version = testers.testVersion {
 > +    package = finalAttrs.finalPackage;
 
-Does it have --help with the version number?
+nope :(
+```
+$ nix run .#cartridges -- --help
+Usage:
+  .cartridges-wrapped [OPTION…]
+
+Help Options:
+  -h, --help                 Show help options
+  --help-all                 Show all help options
+  --help-gapplication        Show GApplication options
+```
