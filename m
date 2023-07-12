@@ -1,23 +1,32 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] release-notes: add autoPatchelfHookWithLibgcc, explain libgcc changes
-Date: Wed, 12 Jul 2023 19:40:56 +0000
-Message-ID: <232000.c1633106765@nixpkgs.nixlore.dev>
-In-Reply-To: <232000@nixpkgs.nixlore.dev>
-References: <232000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bintools-wrapper: support `lld`'s `-flavor` argument
+Date: Wed, 12 Jul 2023 21:08:40 +0000
+Message-ID: <231960.c1633216984@nixpkgs.nixlore.dev>
+In-Reply-To: <231960@nixpkgs.nixlore.dev>
+References: <231960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232000#issuecomment-1633106765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231960#issuecomment-1633216984
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are many situations where `stdenv.cc` doesn't have a `libgcc` output:
+> You are confusing `rustc` flags with `lld` flags, you meant `-flavor xxx`.
 
-- `pkgsStatic`
-- cross-compilers to platforms which lack dynamic linkers (`arm-none-eabi`)
-- a hypothetical future non-`gcc`-based `stdenv`
+Thanks, updated:
 
-> Shouldn't compilation of things that depend on `libgcc` fail in those cases?
+> > ```shell
+> > #!${runtimeShell}
+> > exec lld -flavor=link "$@"
+> > ```
 
-Unfortunately no.  This is the big problem with `libgcc`.  The `glibc` developers have decided to `dlopen()` it and *not* build with `-lgcc`, so the dependency is completely invisible to nixpkgs and patchelf.  This is the root cause of all our troubles.  Note that this is very similar to the headaches which led to `/run/opengl-driver` as well as NixOS's reliance on `nscd`.  `dlopen()` simply doesn't align well with Nix's worldview.
+> > What goes wrong if you simply tell `rustc` that the script above is "the linker"?
+
+
+> So if we say `-C linker-flavor=lld-link -C linker=themodifiedlinker`, it will do `themodifiedlinker -flavor link $*`, therefore passing `-flavor link` twice.
+
+Simply have the script check for an extra flag and drop it.  Since it's guaranteed to be the first flag this is easy to check for.  Unlike this PR that would:
+
+1. impose no extra complexity burden on unflavored linkers or the rest of nixpkgs.
+2. not need to parse and scan the entire list of arguments, since it already knows where the argument-in-need of fixing is (see code comment below).
