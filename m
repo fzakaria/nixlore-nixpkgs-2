@@ -1,40 +1,205 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/tools/text: remove dead code
-Date: Wed, 12 Jul 2023 16:12:34 +0000
-Message-ID: <243099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/tools/text: remove dead code
+Date: Wed, 12 Jul 2023 16:12:35 +0000
+Message-ID: <243099.patch.d70e0242e9da@nixpkgs.nixlore.dev>
+In-Reply-To: <243099@nixpkgs.nixlore.dev>
+References: <243099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243099/commits/d70e0242e9daf4ebb51c8020501dc23407e6236b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 with the help of deadnix & nil
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243099
-base-commit: ca3e61984e9b1af9a9707bacb6d918e0a5ee2bd6
+ pkgs/tools/text/bashblog/default.nix            | 3 +--
+ pkgs/tools/text/cmigemo/default.nix             | 2 +-
+ pkgs/tools/text/gawk/gawkextlib.nix             | 6 +++---
+ pkgs/tools/text/gnugrep/default.nix             | 2 +-
+ pkgs/tools/text/mdbook-graphviz/default.nix     | 2 +-
+ pkgs/tools/text/mdbook-i18n-helpers/default.nix | 1 -
+ pkgs/tools/text/mdbook-plantuml/default.nix     | 2 --
+ pkgs/tools/text/morsel/default.nix              | 2 +-
+ pkgs/tools/text/par/default.nix                 | 2 +-
+ pkgs/tools/text/sgml/linuxdoc-tools/default.nix | 2 +-
+ pkgs/tools/text/sgml/opensp/default.nix         | 2 +-
+ pkgs/tools/text/txt2tags/default.nix            | 1 -
+ pkgs/tools/text/ucg/default.nix                 | 4 ++--
+ pkgs/tools/text/xidel/default.nix               | 2 +-
+ 14 files changed, 14 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/tools/text/bashblog/default.nix b/pkgs/tools/text/bashblog/default.nix
+index 3c8d90caf843..0080ed0f7e1c 100644
+--- a/pkgs/tools/text/bashblog/default.nix
++++ b/pkgs/tools/text/bashblog/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , lib
+-, fetchzip
+ , fetchFromGitHub
+ , makeWrapper
+ , substituteAll
+@@ -17,7 +16,7 @@ let
+   markdownpl_path = "${perlPackages.TextMarkdown}/bin/Markdown.pl";
+   pandoc_path = "${pandoc}/bin/pandoc";
+ 
+-in stdenv.mkDerivation rec {
++in stdenv.mkDerivation {
+   pname = "bashblog";
+   version = "unstable-2022-03-26";
+ 
+diff --git a/pkgs/tools/text/cmigemo/default.nix b/pkgs/tools/text/cmigemo/default.nix
+index 7b2598a9cfb2..179db9c337dd 100644
+--- a/pkgs/tools/text/cmigemo/default.nix
++++ b/pkgs/tools/text/cmigemo/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, buildPackages
++{ lib, stdenv, fetchFromGitHub
+ , iconv, nkf, perl, which
+ , skk-dicts
+ }:
+diff --git a/pkgs/tools/text/gawk/gawkextlib.nix b/pkgs/tools/text/gawk/gawkextlib.nix
+index e050c9939269..f8ff4adf5a4a 100644
+--- a/pkgs/tools/text/gawk/gawkextlib.nix
++++ b/pkgs/tools/text/gawk/gawkextlib.nix
+@@ -1,7 +1,7 @@
+-{ lib, stdenv, recurseIntoAttrs, fetchgit, writeText, pkg-config, autoreconfHook
++{ lib, stdenv, recurseIntoAttrs, fetchgit, pkg-config, autoreconfHook
+ , autoconf, automake, libiconv, libtool, texinfo, gettext, gawk, rapidjson, gd
+-, shapelib, libharu, lmdb, gmp, glibcLocales, mpfr, more, postgresql, hiredis
+-, expat, tre, makeWrapper }:
++, libharu, lmdb, gmp, glibcLocales, mpfr, more, postgresql, hiredis
++, expat, tre }:
+ 
+ let
+   buildExtension = lib.makeOverridable
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index 1e339ee3e629..7559ef890ad2 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, glibcLocales, fetchurl, pcre2, libiconv, perl, autoreconfHook }:
++{ lib, stdenv, glibcLocales, fetchurl, pcre2, libiconv, perl }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+ # cannot use fetchpatch! All mutable patches (generated by GitHub or
+diff --git a/pkgs/tools/text/mdbook-graphviz/default.nix b/pkgs/tools/text/mdbook-graphviz/default.nix
+index 3660b4596901..cdba18e5b020 100644
+--- a/pkgs/tools/text/mdbook-graphviz/default.nix
++++ b/pkgs/tools/text/mdbook-graphviz/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, rustPlatform, CoreServices, graphviz }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, graphviz }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook-graphviz";
+diff --git a/pkgs/tools/text/mdbook-i18n-helpers/default.nix b/pkgs/tools/text/mdbook-i18n-helpers/default.nix
+index 1eebd0e85966..30b19076f94e 100644
+--- a/pkgs/tools/text/mdbook-i18n-helpers/default.nix
++++ b/pkgs/tools/text/mdbook-i18n-helpers/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, stdenv
+ , fetchFromGitHub
+ , rustPlatform
+ }:
+diff --git a/pkgs/tools/text/mdbook-plantuml/default.nix b/pkgs/tools/text/mdbook-plantuml/default.nix
+index e57bd1a45225..3e6d13d24489 100644
+--- a/pkgs/tools/text/mdbook-plantuml/default.nix
++++ b/pkgs/tools/text/mdbook-plantuml/default.nix
+@@ -3,10 +3,8 @@
+ , fetchpatch
+ , stdenv
+ , rustPlatform
+-, darwin
+ , pkg-config
+ , openssl
+-, libiconv
+ , CoreServices
+ }:
+ 
+diff --git a/pkgs/tools/text/morsel/default.nix b/pkgs/tools/text/morsel/default.nix
+index 3968eb2cc4a2..dc0fa9ef9b29 100644
+--- a/pkgs/tools/text/morsel/default.nix
++++ b/pkgs/tools/text/morsel/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform }:
++{ lib, rustPlatform, fetchFromGitHub }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "morsel";
+diff --git a/pkgs/tools/text/par/default.nix b/pkgs/tools/text/par/default.nix
+index 49994d2dfa48..e64dbd367be5 100644
+--- a/pkgs/tools/text/par/default.nix
++++ b/pkgs/tools/text/par/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchurl, fetchpatch}:
++{lib, stdenv, fetchurl}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "par";
+diff --git a/pkgs/tools/text/sgml/linuxdoc-tools/default.nix b/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
+index b39b4fd4f593..dad9975ebf12 100644
+--- a/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
++++ b/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, makeWrapper, fetchFromGitLab, openjade, gnumake, perl, flex
++{ stdenv, lib, makeWrapper, fetchFromGitLab, perl, flex
+ , gnused, coreutils, which, opensp, groff, texlive, texinfo, withLatex ? false
+ }:
+ 
+diff --git a/pkgs/tools/text/sgml/opensp/default.nix b/pkgs/tools/text/sgml/opensp/default.nix
+index 848bd5ce82eb..a88b94cf1d31 100644
+--- a/pkgs/tools/text/sgml/opensp/default.nix
++++ b/pkgs/tools/text/sgml/opensp/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, fetchpatch, xmlto, docbook_xml_dtd_412
+-, libxslt, docbook_xsl, autoconf, automake, gettext, libiconv, libtool
++, docbook_xsl, autoconf, automake, libtool
+ }:
+ 
+ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/text/txt2tags/default.nix b/pkgs/tools/text/txt2tags/default.nix
+index 7c7ddbb1b8ee..d15eff7f24b8 100644
+--- a/pkgs/tools/text/txt2tags/default.nix
++++ b/pkgs/tools/text/txt2tags/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , python3
+ , fetchFromGitHub
+-, fetchpatch
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/tools/text/ucg/default.nix b/pkgs/tools/text/ucg/default.nix
+index 5ecb9c747c48..e546a604252a 100644
+--- a/pkgs/tools/text/ucg/default.nix
++++ b/pkgs/tools/text/ucg/default.nix
+@@ -6,7 +6,7 @@
+ , pcre
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation {
+   pname = "ucg";
+   version = "unstable-2022-09-03";
+ 
+@@ -57,5 +57,5 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = lib.platforms.unix;
+     broken = stdenv.isAarch64 || stdenv.isDarwin;
+   };
+-})
++}
+ # TODO: report upstream
+diff --git a/pkgs/tools/text/xidel/default.nix b/pkgs/tools/text/xidel/default.nix
+index 829ea2c66eba..479cc0ff1115 100644
+--- a/pkgs/tools/text/xidel/default.nix
++++ b/pkgs/tools/text/xidel/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchsvn, fetchFromGitHub, fpc, openssl }:
++{ lib, stdenv, fetchFromGitHub, fpc, openssl }:
+ 
+ let
+   flreSrc = fetchFromGitHub {
