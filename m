@@ -1,38 +1,66 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "Shaw Vrana" <shaw@vranix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geniveev: init at 0.1.0
-Date: Wed, 12 Jul 2023 02:43:58 +0000
-Message-ID: <242974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geniveev: init at 0.1.0
+Date: Wed, 12 Jul 2023 02:43:59 +0000
+Message-ID: <242974.patch.a00d00b2d23c@nixpkgs.nixlore.dev>
+In-Reply-To: <242974@nixpkgs.nixlore.dev>
+References: <242974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242974/commits/a00d00b2d23cf747673f548a101643dcee1a9dac
 X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
--  [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242974
-base-commit: d8b2a92df48f9b08d68b0132ce7adfbdbc1fbfac
+ pkgs/development/tools/geniveev/default.nix | 27 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/geniveev/default.nix
+
+diff --git a/pkgs/development/tools/geniveev/default.nix b/pkgs/development/tools/geniveev/default.nix
+new file mode 100644
+index 000000000000..ccfb758323a5
+--- /dev/null
++++ b/pkgs/development/tools/geniveev/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++
++buildGoModule rec {
++  pname = "geniveev";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "svrana";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-y9vIXkah2+Wt28qTjAQaHDea9EB2IDiLuK3URnA2NbM=";
++  };
++
++  vendorHash = "sha256-T+b09q6WOTXdYPnmHxCG9ps2lsQyttk4t7KYTZpsQdI=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = with lib; {
++    description = "An easy to use, language-agnostic code generation tool, powered by Go templates and an intuitive CLI.";
++    homepage = "https://github.com/svrana/geniveev";
++    license = licenses.mit;
++    maintainers = with maintainers; [ svrana ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 862c6bca7e3e..6856933ce0c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8089,6 +8089,8 @@ with pkgs;
+ 
+   genimage = callPackage ../tools/filesystems/genimage { };
+ 
++  geniveev = callPackage ../development/tools/geniveev { };
++
+   genmap = callPackage ../applications/science/biology/genmap { };
+ 
+   geonkick = callPackage ../applications/audio/geonkick { };
