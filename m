@@ -1,65 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/24] treewide: remove unused nix-prefetch-github from shebangs
-Date: Wed, 12 Jul 2023 07:51:51 +0000
-Message-ID: <243018.patch.ac6902075050@nixpkgs.nixlore.dev>
-In-Reply-To: <243018@nixpkgs.nixlore.dev>
-References: <243018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] famistudio: 4.0.6 -> 4.1.1
+Date: Wed, 12 Jul 2023 07:52:29 +0000
+Message-ID: <243019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018/commits/ac6902075050a3656e29e192059a322aa0c16249
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243019
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/haskell/update-hackage.sh  | 2 +-
- maintainers/scripts/haskell/update-stackage.sh | 2 +-
- pkgs/servers/web-apps/hedgedoc/update.sh       | 2 +-
- pkgs/tools/inputmethods/fcitx5/update.py       | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/maintainers/scripts/haskell/update-hackage.sh b/maintainers/scripts/haskell/update-hackage.sh
-index a7cfecbbb0fe..5aa644a3d0fa 100755
---- a/maintainers/scripts/haskell/update-hackage.sh
-+++ b/maintainers/scripts/haskell/update-hackage.sh
-@@ -1,5 +1,5 @@
- #! /usr/bin/env nix-shell
--#! nix-shell -i bash -p nix curl jq nix-prefetch-github git gnused -I nixpkgs=.
-+#! nix-shell -i bash -p nix curl jq git gnused -I nixpkgs=.
- 
- # See regenerate-hackage-packages.sh for details on the purpose of this script.
- 
-diff --git a/maintainers/scripts/haskell/update-stackage.sh b/maintainers/scripts/haskell/update-stackage.sh
-index 4fee4330843f..ba64b42ba9b7 100755
---- a/maintainers/scripts/haskell/update-stackage.sh
-+++ b/maintainers/scripts/haskell/update-stackage.sh
-@@ -1,5 +1,5 @@
- #! /usr/bin/env nix-shell
--#! nix-shell -i bash -p nix curl jq nix-prefetch-github git gnused gnugrep -I nixpkgs=.
-+#! nix-shell -i bash -p nix curl jq git gnused gnugrep -I nixpkgs=.
- # shellcheck shell=bash
- 
- set -eu -o pipefail
-diff --git a/pkgs/servers/web-apps/hedgedoc/update.sh b/pkgs/servers/web-apps/hedgedoc/update.sh
-index fc6c30e9e559..5fe1c39d0d69 100755
---- a/pkgs/servers/web-apps/hedgedoc/update.sh
-+++ b/pkgs/servers/web-apps/hedgedoc/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -I nixpkgs=../../../../ -i bash -p nix wget prefetch-yarn-deps nix-prefetch-github jq
-+#!nix-shell -I nixpkgs=../../../../ -i bash -p nix wget prefetch-yarn-deps jq
- set -euo pipefail
- cd "$(dirname "$0")"
- 
-diff --git a/pkgs/tools/inputmethods/fcitx5/update.py b/pkgs/tools/inputmethods/fcitx5/update.py
-index fba390211c82..6c745ef7dbec 100755
---- a/pkgs/tools/inputmethods/fcitx5/update.py
-+++ b/pkgs/tools/inputmethods/fcitx5/update.py
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i python3 -p nix-update nix-prefetch-github python3Packages.requests
-+#!nix-shell -i python3 -p nix-update python3Packages.requests
- 
- from nix_prefetch_github import *
- import requests
+Supersedes & closes #242825
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243019
+base-commit: 1ac0d12079c9ab32b3c32982b7002f63f0328d36
