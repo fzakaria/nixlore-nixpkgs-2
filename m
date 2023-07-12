@@ -1,39 +1,76 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/libretranslate: init
-Date: Wed, 12 Jul 2023 11:08:39 +0000
-Message-ID: <243050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.libretranslate: create static gzip and brotli files
+Date: Wed, 12 Jul 2023 11:08:40 +0000
+Message-ID: <243050.patch.c944da85cdf2@nixpkgs.nixlore.dev>
+In-Reply-To: <243050@nixpkgs.nixlore.dev>
+References: <243050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050/commits/c944da85cdf29baa19a5226fdbf6ae009b688ad2
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add LibreTranslate service.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243050
-base-commit: b569c6cb485e91b17ba09258743126bd32ff2637
+ .../python-modules/libretranslate/default.nix | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/pkgs/development/python-modules/libretranslate/default.nix b/pkgs/development/python-modules/libretranslate/default.nix
+index adf8f2040fb9..76a45841718b 100644
+--- a/pkgs/development/python-modules/libretranslate/default.nix
++++ b/pkgs/development/python-modules/libretranslate/default.nix
+@@ -1,8 +1,10 @@
+ {
+   lib,
++  pkgs,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
++  runCommand,
+   hatchling,
+   argostranslate,
+   flask,
+@@ -15,6 +17,7 @@
+   expiringdict,
+   langdetect,
+   lexilang,
++  libretranslate,
+   ltpycld2,
+   morfessor,
+   appdirs,
+@@ -26,6 +29,7 @@
+   prometheus-client,
+   polib,
+   python,
++  xorg,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -85,6 +89,26 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "libretranslate" ];
+ 
++  passthru = {
++    static-compressed =
++      runCommand "libretranslate-data-compressed"
++        {
++          nativeBuildInputs = [
++            pkgs.brotli
++            xorg.lndir
++          ];
++        }
++        ''
++          mkdir -p $out/share/libretranslate/static
++          lndir ${libretranslate}/share/libretranslate/static $out/share/libretranslate/static
++
++          # Create static gzip and brotli files
++          find -L $out -type f -regextype posix-extended -iregex '.*\.(css|ico|js|svg|ttf)' \
++            -exec gzip --best --keep --force {} ';' \
++            -exec brotli --best --keep --no-copy-stat {} ';'
++        '';
++  };
++
+   meta = with lib; {
+     description = "Free and Open Source Machine Translation API. Self-hosted, no limits, no ties to proprietary services";
+     homepage = "https://libretranslate.com";
