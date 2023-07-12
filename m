@@ -1,43 +1,29 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] peering-manager: add meta section
-Date: Wed, 12 Jul 2023 16:31:48 +0000
-Message-ID: <243102.patch.1611394719fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/peering-manager: add meta section
+Date: Wed, 12 Jul 2023 16:31:49 +0000
+Message-ID: <243102.patch.041e9a8e7a00@nixpkgs.nixlore.dev>
 In-Reply-To: <243102@nixpkgs.nixlore.dev>
 References: <243102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243102/commits/1611394719fccb25163f1934d3ba93fb6cbcece7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243102/commits/041e9a8e7a0087da7f357967f39eaff230a17c61
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/peering-manager/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/modules/services/web-apps/peering-manager.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/web-apps/peering-manager/default.nix b/pkgs/servers/web-apps/peering-manager/default.nix
-index 8b6e77ec0f1f..eb07edabf4de 100644
---- a/pkgs/servers/web-apps/peering-manager/default.nix
-+++ b/pkgs/servers/web-apps/peering-manager/default.nix
-@@ -2,6 +2,7 @@
- , fetchFromGitHub
- , fetchpatch
- , nixosTests
-+, lib
- 
- , plugins ? ps: []
- }:
-@@ -93,4 +94,12 @@ in py.pkgs.buildPythonApplication rec {
-       inherit (nixosTests) peering-manager;
-     };
+diff --git a/nixos/modules/services/web-apps/peering-manager.nix b/nixos/modules/services/web-apps/peering-manager.nix
+index 666b82621268..c5c080cb1ed0 100644
+--- a/nixos/modules/services/web-apps/peering-manager.nix
++++ b/nixos/modules/services/web-apps/peering-manager.nix
+@@ -262,4 +262,6 @@ in {
+     users.groups.peering-manager = {};
+     users.groups."${config.services.redis.servers.peering-manager.user}".members = [ "peering-manager" ];
    };
 +
-+  meta = with lib; {
-+    homepage = "https://peering-manager.net/";
-+    license = licenses.asl20;
-+    description = "BGP sessions management tool";
-+    maintainers = with maintainers; [ yuka ];
-+    platforms = platforms.linux;
-+  };
++  meta.maintainers = with lib.maintainers; [ yuka ];
  }
