@@ -1,20 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libei: 1.0.0rc2 -> 1.0.0
-Date: Wed, 12 Jul 2023 01:24:22 +0000
-Message-ID: <242964.c1631714214@nixpkgs.nixlore.dev>
-In-Reply-To: <242964@nixpkgs.nixlore.dev>
-References: <242964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.desktop-notifier: 3.5.4 -> 3.5.6
+Date: Wed, 12 Jul 2023 01:24:50 +0000
+Message-ID: <242820.r1525354526@nixpkgs.nixlore.dev>
+In-Reply-To: <242820@nixpkgs.nixlore.dev>
+References: <242820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242964#issuecomment-1631714214
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242820#pullrequestreview-1525354526
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- input-leap
-- libei
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
