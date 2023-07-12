@@ -1,38 +1,86 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edwood: init at 0.3.1
-Date: Wed, 12 Jul 2023 22:45:28 +0000
-Message-ID: <243163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edwood: init at 0.3.1
+Date: Wed, 12 Jul 2023 22:45:29 +0000
+Message-ID: <243163.patch.277cfaf3287b@nixpkgs.nixlore.dev>
+In-Reply-To: <243163@nixpkgs.nixlore.dev>
+References: <243163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243163/commits/277cfaf3287bb541a0b12fd00927ccb4a1fee583
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243163
-base-commit: ba6771c386fe36eac7daa54904238830cc95bf21
+ pkgs/applications/editors/edwood/default.nix | 47 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/editors/edwood/default.nix
+
+diff --git a/pkgs/applications/editors/edwood/default.nix b/pkgs/applications/editors/edwood/default.nix
+new file mode 100644
+index 000000000000..8dfa36398bfd
+--- /dev/null
++++ b/pkgs/applications/editors/edwood/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, makeWrapper
++, plan9port
++}:
++
++buildGoModule rec {
++  pname = "edwood";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "rjkroege";
++    repo = "edwood";
++    rev = "v${version}";
++    hash = "sha256-jKDwNq/iMFqVpPq14kZa+T5fES54f4BAujXUwGlbiTE=";
++  };
++
++  vendorHash = "sha256-M7fa46BERNRHbCsAiGqt4GHVVTyrW6iIb6gRc4UuZxA=";
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  postInstall = ''
++    mkdir -p $out/share
++    cp -r build/font $out/share
++
++    wrapProgram $out/bin/edwood \
++      --prefix PATH : ${lib.makeBinPath [ "${plan9port}/plan9" ]} \
++      --set PLAN9 $out/share # envvar is read by edwood to determine the font path prefix
++  '';
++
++  doCheck = false; # Tests has lots of hardcoded mess.
++
++  meta = with lib; {
++    description = "Go version of Plan9 Acme Editor";
++    homepage = "https://github.com/rjkroege/edwood";
++    license = with licenses; [ mit bsd3 ];
++    maintainers = with maintainers; [ kranzes ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37f3bfb16be2..edd898ebb7f6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -856,6 +856,8 @@ with pkgs;
+ 
+   edwin = callPackage ../data/fonts/edwin { };
+ 
++  edwood = callPackage ../applications/editors/edwood { };
++
+   etBook = callPackage ../data/fonts/et-book { };
+ 
+   fntsample = callPackage ../tools/misc/fntsample { };
