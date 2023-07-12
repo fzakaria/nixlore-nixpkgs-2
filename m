@@ -1,15 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "gotlougit" <gotlougit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.28.1 -> 0.29.0
-Date: Wed, 12 Jul 2023 15:49:01 +0000
-Message-ID: <242896.c1632789009@nixpkgs.nixlore.dev>
-In-Reply-To: <242896@nixpkgs.nixlore.dev>
-References: <242896@nixpkgs.nixlore.dev>
+Subject: Re: Wrap mold inside script so dynamic linking works
+Date: Wed, 12 Jul 2023 15:54:52 +0000
+Message-ID: <242816.c1632798109@nixpkgs.nixlore.dev>
+In-Reply-To: <242816@nixpkgs.nixlore.dev>
+References: <242816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242896#issuecomment-1632789009
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242816#issuecomment-1632798109
+X-GitHub-Login: gotlougit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin tests "fixed".
+After some discussion on Matrix (thanks @K900 !), I was able to get mold working in a dev shell by using the following snippet:
+```nix
+let
+  mkShell = pkgs.mkShell.override { stdenv = pkgs.stdenvAdapters.useMoldLinker pkgs.stdenv; };
+in mkShell { ... }
+```
+
+Is there any way we can just expose this as a wrapped mold in Nixpkgs so we don't have to add this to every shell we need mold in?
