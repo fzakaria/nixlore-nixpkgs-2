@@ -1,40 +1,27 @@
-From: "Patrizio Bekerle" <patrizio@bekerle.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 23.6.6 -> 23.7.1
-Date: Wed, 12 Jul 2023 18:16:15 +0000
-Message-ID: <243123.patch.710613e53936@nixpkgs.nixlore.dev>
-In-Reply-To: <243123@nixpkgs.nixlore.dev>
-References: <243123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.django-cacheops: update, fix build, refactor to run all tests
+Date: Wed, 12 Jul 2023 18:16:18 +0000
+Message-ID: <243108.rc1261561998@nixpkgs.nixlore.dev>
+In-Reply-To: <243108.rc1261553853@nixpkgs.nixlore.dev>
+References: <243108@nixpkgs.nixlore.dev> <243108.rc1261553853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243123/commits/710613e53936e3c740a4907a52f2ef10723f0a92
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108#discussion_r1261561998
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/qownnotes/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-cacheops/default.nix b/pkgs/development/python-modules/django-cacheops/default.nix
+> @@ -1,27 +1,41 @@
+> [...]
+> -    hash = "sha256-zHP9ChwUeZJT/yCopFeRo8jSgCIXswHnDPoIroGeQ48=";
+> +    hash = "sha256-Ed3qh90DlWiXikCD2JyJ37hm6lWnpI+2haaPwZiotlA=";
+>    };
+>  
+> +  patches = [
+> +    # support for funcy >2
+> +    (fetchpatch {
+> +      url = "https://github.com/Suor/django-cacheops/commit/b778177a1cbc776ace79ec234c25bdca8aa181ab.diff";
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index 6d1d8ebc842b..6e9f59fc35e8 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -19,14 +19,14 @@
- let
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "23.6.6";
-+  version = "23.7.1";
- in
- stdenv.mkDerivation {
-   inherit pname appname version;
- 
-   src = fetchurl {
--    url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
--    hash = "sha256-UXEnoe8TovzghKtEXDis5Gk93oDEyJhhNXMnGaK5VXI=";
-+    url = "https://github.com/pbek/QOwnNotes/releases/download/v${version}/qownnotes-${version}.tar.xz";
-+    hash = "sha256-xrt9xeBANcrTf84YR8jLDZkoTAQ4SXrlGsVJPXCefqw=";
-   };
- 
-   nativeBuildInputs = [
+Or pythonRelaxDepsHook?
