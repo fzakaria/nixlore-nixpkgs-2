@@ -1,17 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] writeTextFile: support `preInstall`, `postInstall`, `doInstallCheck`, and `installCheckPhase` attributes via `derivationArgs`
-Date: Wed, 12 Jul 2023 19:17:20 +0000
-Message-ID: <243023.c1633078974@nixpkgs.nixlore.dev>
-In-Reply-To: <243023@nixpkgs.nixlore.dev>
-References: <243023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: init at 3.5.0
+Date: Wed, 12 Jul 2023 19:26:59 +0000
+Message-ID: <242681.rc1261638272@nixpkgs.nixlore.dev>
+In-Reply-To: <242681.rc1261589855@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev> <242681.rc1261589855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023#issuecomment-1633078974
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1261638272
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't `checkPhase` be used? It seems to do the exact same thing except it has a different name.
+> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +, gobject-introspection
+> +, openssl
+> +, libxml2
+> +, pkg-config
+> +, wrapGAppsHook4
+> +}:
+> +let
+> +  gi_crystal = crystal.buildCrystalPackage {
 
-Technically yes, but it might be surprising if the output is altered inside `checkPhase`. Adding an additional phase would also make overriding easier.
+Good suggestion, fixed in https://github.com/NixOS/nixpkgs/pull/242681/commits/9c1cd513a09b5380ac72043e690390c54590a6bb
