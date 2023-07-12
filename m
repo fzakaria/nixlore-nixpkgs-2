@@ -1,19 +1,19 @@
-From: "mitya57" <mitya57@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libpqxx:_7.7.0_=E2=86=92_7.7.5?=
-Date: Wed, 12 Jul 2023 15:49:23 +0000
-Message-ID: <242107.c1632789600@nixpkgs.nixlore.dev>
-In-Reply-To: <242107@nixpkgs.nixlore.dev>
-References: <242107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
+Date: Wed, 12 Jul 2023 15:50:15 +0000
+Message-ID: <242084.c1632791054@nixpkgs.nixlore.dev>
+In-Reply-To: <242084@nixpkgs.nixlore.dev>
+References: <242084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242107#issuecomment-1632789600
-X-GitHub-Login: mitya57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#issuecomment-1632791054
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> seems to break the darwin build
->
-> configure: error: This libpqxx version needs at least C++17.
+> > I'm running it with the built-in sqlite thing and I don't have snapshots as simple solution available in my environment
+> 
+> That's a nonstandard config that isn't directly exposed by the module. So I don't think the module needs to be tailored to this use case.
 
-This is because of jtv/libpqxx@d05f105f63cb2d6649e6c40116cd91ba7b3a9fe8 — libpqxx used to set C++ version itself, but no longer doesn't. So I added `-std=c++17` to CXXFLAGS. Now Darwin checks pass.
+Uhm. That's what you get if you just enable the module ... ?
