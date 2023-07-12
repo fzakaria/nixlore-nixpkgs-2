@@ -1,25 +1,31 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pppd: add systemd support and waitUntilReady option
-Date: Wed, 12 Jul 2023 11:45:11 +0000
-Message-ID: <242726.rc1261057667@nixpkgs.nixlore.dev>
-In-Reply-To: <242726.patch.86aafd7e7a62@nixpkgs.nixlore.dev>
-References: <242726@nixpkgs.nixlore.dev> <242726.patch.86aafd7e7a62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libretranslate: init
+Date: Wed, 12 Jul 2023 11:45:48 +0000
+Message-ID: <243050.rc1261058268@nixpkgs.nixlore.dev>
+In-Reply-To: <243050.rc1261037227@nixpkgs.nixlore.dev>
+References: <243050@nixpkgs.nixlore.dev> <243050.rc1261037227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242726#discussion_r1261057667
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050#discussion_r1261058268
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pppd.nix b/nixos/modules/services/networking/pppd.nix
-> @@ -65,7 +76,10 @@ in
->  
->      mkEtc = peerCfg: {
->        name = "ppp/peers/${peerCfg.name}";
-> -      value.text = peerCfg.config;
-> +      value.text = ''
-> +        ${peerCfg.config}
-> +        ${if peerCfg.waitUntilReady then "up_sdnotify" else ""}
+> diff --git a/nixos/modules/services/web-apps/libretranslate.nix b/nixos/modules/services/web-apps/libretranslate.nix
+> @@ -0,0 +1,203 @@
+> [...]
+> +        StateDirectoryMode = "0750";
+> +      })
+> +      (lib.mkIf (cfg.dataDir != "/var/lib/libretranslate") {
+> +        ReadWritePaths = cfg.dataDir;
+> +      })];
+> +    };
+> +
+> +    services.nginx = lib.mkIf cfg.configureNginx {
 
-this could be a `lib.optionalString`
+This is not out of scope at all. A lot of bigger modules like nextcloud do the same to make it easy to use the service.
+
+> for example, https, or maybe proxy_cache
+
+It isn't, you can just configure https for the virtualHost and the domain and the module system will merge the settings together.
