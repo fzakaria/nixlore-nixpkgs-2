@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pysmartthings: 0.7.7 -> 0.7.8
-Date: Wed, 12 Jul 2023 17:55:27 +0000
-Message-ID: <243117.patch.fd29c6c5fe78@nixpkgs.nixlore.dev>
-In-Reply-To: <243117@nixpkgs.nixlore.dev>
-References: <243117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] homepage-dashboard: init at 0.6.21
+Date: Wed, 12 Jul 2023 17:58:39 +0000
+Message-ID: <243094.rc1261542660@nixpkgs.nixlore.dev>
+In-Reply-To: <243094.r1526930248@nixpkgs.nixlore.dev>
+References: <243094@nixpkgs.nixlore.dev> <243094.r1526930248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243117/commits/fd29c6c5fe78cdf4c95f1872f118120fe69fcd21
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243094#discussion_r1261542660
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/andrewsayre/pysmartthings/compare/0.7.7...0.7.8
+> diff --git a/pkgs/servers/homepage/server.nix b/pkgs/servers/homepage/server.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    cp -r .next/standalone $out
+> +    cp -r public $out/public
+> +
+> +    mkdir -p $out/.next
+> +    cp -r .next/static $out/.next/static
+> +  '';
+> +
+> +  doDist = false;
 
-Changelog: https://github.com/andrewsayre/pysmartthings/releases/tag/0.7.8
----
- pkgs/development/python-modules/pysmartthings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
-index 5f878839693a..369cd6ecea6e 100644
---- a/pkgs/development/python-modules/pysmartthings/default.nix
-+++ b/pkgs/development/python-modules/pysmartthings/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysmartthings";
--  version = "0.7.7";
-+  version = "0.7.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "andrewsayre";
-     repo = pname;
-     rev = version;
--    hash = "sha256-AzAiMn88tRRPwMpwSnKoS1XUERHbKz0sVm/TjcbTsGs=";
-+    hash = "sha256-r+f2+vEXJdQGDlbs/MhraFgEmsAf32PU282blLRLjzc=";
-   };
- 
-   propagatedBuildInputs = [
+you forgot to include the meta section
