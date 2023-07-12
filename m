@@ -1,38 +1,27 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwdata: 0.371 -> 0.372
-Date: Wed, 12 Jul 2023 01:07:20 +0000
-Message-ID: <242963.patch.68b134cdfc35@nixpkgs.nixlore.dev>
-In-Reply-To: <242963@nixpkgs.nixlore.dev>
-References: <242963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] johnny-reborn: init at unstable-2020-12-06
+Date: Wed, 12 Jul 2023 01:09:59 +0000
+Message-ID: <242958.rc1260442531@nixpkgs.nixlore.dev>
+In-Reply-To: <242958.patch.417565c1e7db@nixpkgs.nixlore.dev>
+References: <242958@nixpkgs.nixlore.dev> <242958.patch.417565c1e7db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242963/commits/68b134cdfc3561336e88020982e9ed1cbb239a5f
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242958#discussion_r1260442531
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/hwdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/johnny-reborn/with-data.nix b/pkgs/applications/misc/johnny-reborn/with-data.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  sourceRoot = "source";
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
 
-diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
-index 08b0cd5e5c18..af8cbf0aa829 100644
---- a/pkgs/os-specific/linux/hwdata/default.nix
-+++ b/pkgs/os-specific/linux/hwdata/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hwdata";
--  version = "0.371";
-+  version = "0.372";
- 
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${version}";
--    sha256 = "sha256-bK61nvuzm8LTotVSBtGyBMELZPqoENkPM4NKtgEx9qw=";
-+    hash = "sha256-XC0U5UsOjTveRj1b0e1TBlYv/tKebSOu/YEGt/rmAHw=";
-   };
- 
-   postPatch = ''
+A hint: I believe this style of derivation can be made similar to Commander X16 package, especially `run.nix`.
