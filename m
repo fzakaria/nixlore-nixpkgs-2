@@ -1,66 +1,32 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: krb5: Configuration silently gets ignored when set by multiple modules
-Date: Wed, 12 Jul 2023 12:37:34 +0000
-Message-ID: <243068@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_docutils_0.19_=E2=86=92_0.20.1?=
+Date: Wed, 12 Jul 2023 12:43:19 +0000
+Message-ID: <243069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243068
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243069
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The krb5 module's options silently discards configuration coming from anything but the first module it gets set in.
+- Package name: docutils
+- Latest released version: 0.20.1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Evaluate a NixOS configuration that sets krb5 configuration in multiple modules:
-```
-% nix repl nixpkgs/master
-Welcome to Nix 2.16.1. Type :? for help.
+- Current version on the unstable channel: 0.19
+- Current version on the stable/release channel: 0.19
 
-Loading installable 'flake:nixpkgs/master#'...
-Added 5 variables.
-nix-repl> :p {
-            inherit ((lib.nixosSystem {
-              system = "aarch64-linux";
-              modules = [
-                {
-                  krb5.libdefaults.a = 1;
-                  krb5.realms.TEST.a = "1";
-                }
-                {
-                  krb5.libdefaults.a = 2;
-                  krb5.realms.TEST.b = "2";
-                }
-              ];
-            }).config.krb5) realms libdefaults;
-          }
-{ libdefaults = { a = 1; }; realms = { TEST = { a = "1"; }; }; }
-```
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-### Expected behavior
-- The conflicting settings for krb5.libdefaults.a should throw an error
-- krb5.realms.TEST should be `{ a = "1"; b = "2"; }`
+**Notify maintainers**
 
-### Notify maintainers
+@AndersonTorres
 
-@eqyiel
+-----
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+Note for maintainers: Please tag this issue in your PR.
 
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.36, NixOS, 23.11 (Tapir), 23.11.20230708.1cfa64e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.16.1`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-
-```
+https://pypi.org/project/docutils/#files
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/243068
+GitHub: https://github.com/NixOS/nixpkgs/issues/243069
