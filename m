@@ -1,17 +1,17 @@
-From: "karlprieb" <karlprieb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kavita: 0.7.1.4 -> 0.7.3.1
-Date: Wed, 12 Jul 2023 14:43:01 +0000
-Message-ID: <242739.c1632658981@nixpkgs.nixlore.dev>
-In-Reply-To: <242739@nixpkgs.nixlore.dev>
-References: <242739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] txr: 288 -> 289
+Date: Wed, 12 Jul 2023 14:44:43 +0000
+Message-ID: <242583.c1632661811@nixpkgs.nixlore.dev>
+In-Reply-To: <242583@nixpkgs.nixlore.dev>
+References: <242583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242739#issuecomment-1632658981
-X-GitHub-Login: karlprieb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242583#issuecomment-1632661811
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for catching that. As I tested with a bigger key I didn't notice the issue.
+> trealla and txr are both failing on Darwin Intel. I believe it is because of some old SDK...
 
-I like the idea of a `preStart` key length check and I'll try to implement it and update docs and test key this weekend.
+We could build them with the 11.0 SDK but if you don't want to bother with that, that's fine for me.
