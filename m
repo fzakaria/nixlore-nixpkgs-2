@@ -1,70 +1,46 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cgif: init at 0.3.2
-Date: Wed, 12 Jul 2023 08:25:39 +0000
-Message-ID: <243024.patch.d1ef125f131c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vips: Add cgif
+Date: Wed, 12 Jul 2023 08:25:40 +0000
+Message-ID: <243024.patch.0c6070c15ebf@nixpkgs.nixlore.dev>
 In-Reply-To: <243024@nixpkgs.nixlore.dev>
 References: <243024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243024/commits/d1ef125f131c2898fed91adeadd6f5ddbfe4aedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243024/commits/0c6070c15ebfeb5a67dff99c465cc54f778b3fa0
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/cgif/default.nix | 31 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/graphics/cgif/default.nix
+ pkgs/tools/graphics/vips/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/graphics/cgif/default.nix b/pkgs/tools/graphics/cgif/default.nix
-new file mode 100644
-index 000000000000..2fc3cc9f3489
---- /dev/null
-+++ b/pkgs/tools/graphics/cgif/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv
-+, fetchFromGitHub
-+, lib
-+, meson
-+, ninja
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cgif";
-+  version = "0.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "dloebl";
-+    repo = "cgif";
-+    rev = "V${finalAttrs.version}";
-+    sha256 = "sha256-FvqpToIVYblpuRWeEaUA8MA2Bnp9dpqGquylnXevhX4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/dloebl/cgif";
-+    description = "CGIF, a GIF encoder written in C.";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d5b746b49ea9..6c40c3fe1585 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30289,6 +30289,8 @@ with pkgs;
+diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
+index a068bb8c0dc1..5166f46aa9bb 100644
+--- a/pkgs/tools/graphics/vips/default.nix
++++ b/pkgs/tools/graphics/vips/default.nix
+@@ -35,6 +35,7 @@
+ , libjxl
+ , openslide
+ , libheif
++, cgif
+ }:
  
-   boops = callPackage ../applications/audio/boops { };
+ stdenv.mkDerivation rec {
+@@ -92,6 +93,7 @@ stdenv.mkDerivation rec {
+     libjxl
+     openslide
+     libheif
++    cgif
+   ] ++ lib.optionals stdenv.isDarwin [ ApplicationServices Foundation ];
  
-+  cgif = callPackage ../tools/graphics/cgif { };
-+
-   ChowCentaur  = callPackage ../applications/audio/ChowCentaur { };
+   # Required by .pc file
+@@ -100,7 +102,6 @@ stdenv.mkDerivation rec {
+   ];
  
-   ChowKick  = callPackage ../applications/audio/ChowKick { };
+   mesonFlags = [
+-    "-Dcgif=disabled"
+     "-Dpdfium=disabled"
+     "-Dnifti=disabled"
+   ] ++ lib.optionals (!stdenv.isDarwin) [
