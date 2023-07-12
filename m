@@ -1,54 +1,66 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] mastodon: adapt update script to new nix-prefetch-github
-Date: Wed, 12 Jul 2023 07:51:43 +0000
-Message-ID: <243018.patch.e8808ced29ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] matrix-appservice-discord: adapt update script to new nix-prefetch-github
+Date: Wed, 12 Jul 2023 07:51:44 +0000
+Message-ID: <243018.patch.f38f3e439b16@nixpkgs.nixlore.dev>
 In-Reply-To: <243018@nixpkgs.nixlore.dev>
 References: <243018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018/commits/e8808ced29ab2715e94a6fdc7943a910414fa688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018/commits/f38f3e439b16e71e6298b969ea362e9c0f652955
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mastodon/source.nix | 2 +-
- pkgs/servers/mastodon/update.sh  | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/matrix-appservice-discord/default.nix | 2 +-
+ pkgs/servers/matrix-appservice-discord/pin.json    | 2 +-
+ pkgs/servers/matrix-appservice-discord/update.sh   | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 5184af217056..966e7c9ea462 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -4,7 +4,7 @@
-     owner = "mastodon";
-     repo = "mastodon";
-     rev = "v4.1.4";
--    sha256 = "8ULBO8IdwBzC5dgX3netTHbbRrODX4CropWZWtqWHZw=";
-+    hash = "sha256-8ULBO8IdwBzC5dgX3netTHbbRrODX4CropWZWtqWHZw=";
+diff --git a/pkgs/servers/matrix-appservice-discord/default.nix b/pkgs/servers/matrix-appservice-discord/default.nix
+index f8563ab57dae..b1d14319638d 100644
+--- a/pkgs/servers/matrix-appservice-discord/default.nix
++++ b/pkgs/servers/matrix-appservice-discord/default.nix
+@@ -22,7 +22,7 @@ in mkYarnPackage rec {
+     owner = "matrix-org";
+     repo = "matrix-appservice-discord";
+     rev = "v${version}";
+-    sha256 = pin.srcSha256;
++    hash = pin.srcHash;
    };
- in applyPatches {
-   inherit src;
-diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
-index 7b4d97fd1397..74a1ce129ab4 100755
---- a/pkgs/servers/mastodon/update.sh
-+++ b/pkgs/servers/mastodon/update.sh
-@@ -76,7 +76,7 @@ trap cleanup EXIT
  
- echo "Fetching source code $REVISION"
- JSON=$(nix-prefetch-github "$OWNER" "$REPO" --rev "$REVISION"  2> $WORK_DIR/nix-prefetch-git.out)
--SHA=$(echo "$JSON" | jq -r .sha256)
-+HASH=$(echo "$JSON" | jq -r .hash)
+   packageJSON = ./package.json;
+diff --git a/pkgs/servers/matrix-appservice-discord/pin.json b/pkgs/servers/matrix-appservice-discord/pin.json
+index 57b7ffd28a2c..901864ef4474 100644
+--- a/pkgs/servers/matrix-appservice-discord/pin.json
++++ b/pkgs/servers/matrix-appservice-discord/pin.json
+@@ -1,5 +1,5 @@
+ {
+   "version": "3.1.1",
+-  "srcSha256": "g681w7RD96/xKP+WnIyY4bcVHVQhysgDPZo4TgCRiuY=",
++  "srcHash": "sha256-g681w7RD96/xKP+WnIyY4bcVHVQhysgDPZo4TgCRiuY=",
+   "yarnSha256": "0cm9yprj0ajmrdpap3p2lx3xrrkar6gghlxnj9127ks6p5c1ji3r"
+ }
+diff --git a/pkgs/servers/matrix-appservice-discord/update.sh b/pkgs/servers/matrix-appservice-discord/update.sh
+index 4ffdc4b34db3..ec089d7a2189 100755
+--- a/pkgs/servers/matrix-appservice-discord/update.sh
++++ b/pkgs/servers/matrix-appservice-discord/update.sh
+@@ -22,7 +22,7 @@ if [ -z "$tag" ]; then
+ fi
  
- echo "Creating version.nix"
- echo "\"$VERSION\"" | sed 's/^"v/"/' > version.nix
-@@ -88,7 +88,7 @@ cat > source.nix << EOF
-     owner = "mastodon";
-     repo = "mastodon";
-     rev = "$REVISION";
--    sha256 = "$SHA";
-+    hash = "$HASH";
-   };
- in applyPatches {
-   inherit src;
+ src="https://raw.githubusercontent.com/$ORG/$PROJ/$tag"
+-src_sha256=$(nix-prefetch-github $ORG $PROJ --rev ${tag} | jq -r .sha256)
++src_hash=$(nix-prefetch-github $ORG $PROJ --rev ${tag} | jq -r .hash)
+ 
+ tmpdir=$(mktemp -d)
+ trap 'rm -rf "$tmpdir"' EXIT
+@@ -36,7 +36,7 @@ curl -O "$src/package.json"
+ cat > pin.json << EOF
+ {
+   "version": "$(echo $tag | grep -P '(\d|\.)+' -o)",
+-  "srcSha256": "$src_sha256",
++  "srcSha256": "$src_hash",
+   "yarnSha256": "$yarn_sha256"
+ }
+ EOF
