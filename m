@@ -1,42 +1,93 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailpit: fix build by splitting off nodejs part
-Date: Wed, 12 Jul 2023 11:19:46 +0000
-Message-ID: <243052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailpit: fix build by splitting off nodejs part
+Date: Wed, 12 Jul 2023 11:19:47 +0000
+Message-ID: <243052.patch.8a072bf42fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <243052@nixpkgs.nixlore.dev>
+References: <243052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243052/commits/8a072bf42fb94c8ac2a9bb4e159e2e3ae2cb6948
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This fixes a build issue introduced in the init PR #242829 that I missed because of local build cache.
-
-cc @drupol @shyim 
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243052
-base-commit: d857b1261c86d7d8ff567112aa53b9e985a97e92
+ pkgs/servers/mail/mailpit/default.nix | 43 ++++++++++++++++++++-------
+ 1 file changed, 33 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/mail/mailpit/default.nix b/pkgs/servers/mail/mailpit/default.nix
+index aa7a21371180..9c8b683373c3 100644
+--- a/pkgs/servers/mail/mailpit/default.nix
++++ b/pkgs/servers/mail/mailpit/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildGoModule
+ , nodejs
+ , python3
+@@ -8,8 +9,8 @@
+ , fetchNpmDeps
+ }:
+ 
+-buildGoModule rec {
+-  pname = "mailpit";
++let
++
+   version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+@@ -19,23 +20,45 @@ buildGoModule rec {
+     hash = "sha256-jT9QE0ikp9cJlT8qtfPPjKOUuqWyQk94D3UbkyaGXa8=";
+   };
+ 
+-  vendorHash = "sha256-XBYIO7fdo5EahJB7EcAuY9SGKZb8dsvoJHp/D5LO5Qo=";
++  # Separate derivation, because if we mix this in buildGoModule, the separate
++  # go-modules build inherits specific attributes and fails. Getting that to
++  # work is hackier than just splitting the build.
++  ui = stdenv.mkDerivation {
++    pname = "mailpit-ui";
++    inherit src version;
++
++    npmDeps = fetchNpmDeps {
++      inherit src;
++      hash = "sha256-6VCs8125fTJkZW+eZgK56j7ccK8tcGhIXiq2HkYp4XM=";
++    };
+ 
+-  npmDeps = fetchNpmDeps {
+-    inherit src;
+-    hash = "sha256-6VCs8125fTJkZW+eZgK56j7ccK8tcGhIXiq2HkYp4XM=";
++    nativeBuildInputs = [ nodejs python3 libtool npmHooks.npmConfigHook ];
++
++    buildPhase = ''
++      npm run package
++    '';
++
++    installPhase = ''
++      mv server/ui/dist $out
++    '';
+   };
+ 
+-  nativeBuildInputs = [ nodejs python3 libtool npmHooks.npmConfigHook ];
++in
+ 
+-  preBuild = ''
+-    npm run package
+-  '';
++buildGoModule {
++  pname = "mailpit";
++  inherit src version;
++
++  vendorHash = "sha256-XBYIO7fdo5EahJB7EcAuY9SGKZb8dsvoJHp/D5LO5Qo=";
+ 
+   CGO_ENABLED = 0;
+ 
+   ldflags = [ "-s" "-w" "-X github.com/axllent/mailpit/config.Version=${version}" ];
+ 
++  preBuild = ''
++    cp -r ${ui} server/ui/dist
++  '';
++
+   meta = with lib; {
+     description = "An email and SMTP testing tool with API for developers";
+     homepage = "https://github.com/axllent/mailpit";
