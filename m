@@ -1,39 +1,46 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Vika" <vika@fireburn.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] age-plugin-tpm: unstable-2023-05-02 -> 0.1.0
-Date: Wed, 12 Jul 2023 14:44:51 +0000
-Message-ID: <243082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] age-plugin-tpm: unstable-2023-05-02 -> 0.1.0
+Date: Wed, 12 Jul 2023 14:44:52 +0000
+Message-ID: <243082.patch.5ecef29242fb@nixpkgs.nixlore.dev>
+In-Reply-To: <243082@nixpkgs.nixlore.dev>
+References: <243082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243082/commits/5ecef29242fbf2cae6e9eb0d0e0dbc2f25466b77
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Changelog: https://github.com/Foxboron/age-plugin-tpm/releases/tag/v0.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243082
-base-commit: 2a6283db4565084726a3ab7575dbbc58268d5008
+ pkgs/tools/security/age-plugin-tpm/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/age-plugin-tpm/default.nix b/pkgs/tools/security/age-plugin-tpm/default.nix
+index d79f8805c943..200a3e67f22d 100644
+--- a/pkgs/tools/security/age-plugin-tpm/default.nix
++++ b/pkgs/tools/security/age-plugin-tpm/default.nix
+@@ -4,18 +4,18 @@
+ , swtpm
+ }:
+ 
+-buildGoModule {
++buildGoModule rec {
+   pname = "age-plugin-tpm";
+-  version = "unstable-2023-05-02";
++  version = "0.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Foxboron";
+     repo = "age-plugin-tpm";
+-    rev = "c570739b05c067087c44f651efce6890eedc0647";
+-    hash = "sha256-xlJtyNAYi/6vBWLsjymFLGfr30w80OplwG2xGTEB118=";
++    rev = "v${version}";
++    hash = "sha256-Gp7n2/+vgQbsm/En6PQ1to/W6lvFam4Wh3LHdCZnafc=";
+   };
+ 
+-  vendorHash = "sha256-S9wSxw0ZMibCOspgGt5vjzFhPL+bZncjTdIX2mkX5vE=";
++  vendorHash = "sha256-oZni/n2J0N3ZxNhf+RlUWyWeOFwL4+6KUIk6DQF8YpA=";
+ 
+   postConfigure = ''
+     substituteInPlace vendor/github.com/foxboron/swtpm_test/swtpm.go \
