@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytapo: 3.1.13 -> 3.1.18
-Date: Wed, 12 Jul 2023 17:33:55 +0000
-Message-ID: <243111.patch.5ae99a1c60f0@nixpkgs.nixlore.dev>
-In-Reply-To: <243111@nixpkgs.nixlore.dev>
-References: <243111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.django-cacheops: update, fix build, refactor to run all tests
+Date: Wed, 12 Jul 2023 17:36:42 +0000
+Message-ID: <243108.rc1261503179@nixpkgs.nixlore.dev>
+In-Reply-To: <243108.r1526873814@nixpkgs.nixlore.dev>
+References: <243108@nixpkgs.nixlore.dev> <243108.r1526873814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243111/commits/5ae99a1c60f09397024ddf21be32be67fc1724c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108#discussion_r1261503179
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytapo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/before_after/default.nix b/pkgs/development/python-modules/before_after/default.nix
+> @@ -0,0 +1,30 @@
+> +{ buildPythonPackage, fetchPypi, mock, fetchpatch, pythonRelaxDepsHook, lib }:
 
-diff --git a/pkgs/development/python-modules/pytapo/default.nix b/pkgs/development/python-modules/pytapo/default.nix
-index 63d4839dea7f..7d026e0625ba 100644
---- a/pkgs/development/python-modules/pytapo/default.nix
-+++ b/pkgs/development/python-modules/pytapo/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytapo";
--  version = "3.1.13";
-+  version = "3.1.18";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fuColL2POq9hGL53oxPGZri5m1AqBPwdggCt6i4RM/Q=";
-+    hash = "sha256-pYzp/iQHTXS+ovtWIwOoUfYg/h/46ZLNZyevK2vQHEA=";
-   };
- 
-   propagatedBuildInputs = [
+seems like you can drop `mock` and `pythonRelaxDepsHook`
