@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g3kb-switch: init at 1.3
-Date: Wed, 12 Jul 2023 10:30:10 +0000
-Message-ID: <243032.c1632253726@nixpkgs.nixlore.dev>
-In-Reply-To: <243032@nixpkgs.nixlore.dev>
-References: <243032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: 1.18.0 -> 1.19.2
+Date: Wed, 12 Jul 2023 10:30:44 +0000
+Message-ID: <243041.c1632254510@nixpkgs.nixlore.dev>
+In-Reply-To: <243041@nixpkgs.nixlore.dev>
+References: <243041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243032#issuecomment-1632253726
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243041#issuecomment-1632254510
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message and PR title also should be `gnomeExtensions.g3kb-switch: init at 1.2`
+Result of `nixpkgs-review pr 243041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- conky
