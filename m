@@ -1,50 +1,40 @@
-From: "felixscheinost" <felixscheinost@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: terraform: `override` does not work
-Date: Wed, 12 Jul 2023 18:14:14 +0000
-Message-ID: <243121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixd: 1.1.0 -> 1.2.0
+Date: Wed, 12 Jul 2023 18:14:41 +0000
+Message-ID: <243122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243121
-X-GitHub-Login: felixscheinost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243122
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-`terraform.override` is not working at all. Not sure when it was broken or if it ever worked.
+just a simple update
 
-(Seems to be introduced here 80319c123876064df40235eb21ab9ddd2d5a241a, seems to have the same bug there as well)
+###### Things done
 
-### Steps To Reproduce
-```
-$ nix repl
-nix-repl> pkgs = import <nixpkgs> {}  
-nix-repl> pkgs.terraform.override (x: {})                       
-error: attribute 'override' missing
-
-       at /nix/store/fczavn7i5515mxdcqjc4j3bkfishr1fj-source/pkgs/applications/networking/cluster/terraform/default.nix:112:27:
-
-          111|             override = x:
-          112|               (pluggable (terraform.override x)).withPlugins plugins;
-             |                           ^
-          113|           };
-```
-Line 112 is here: https://github.com/NixOS/nixpkgs/blob/5aa7c26001fd8578c2a65f45b858015dd5f7b2b2/pkgs/applications/networking/cluster/terraform/default.nix#L111-L112
-
-In this case `terraform` is `(generic attrs)`, `attrs` being `{ version = , ...`
-
-`generic attrs` then is `buildGoModule {... }`.
-
-Am I understanding correctly that `.override` comes from `callPackage`? If yes, then it makes sense that `.override` doesn't work.
-
-I think the easiest fix would be if the the "whole" result of `callPackage` would be exposed in `all-packages.nix`.
-
-I can't think of a better fix
-
-### Notify maintainers
-
-@marsam
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/243121
+GitHub: https://github.com/NixOS/nixpkgs/pull/243122
+base-commit: 70c9ed6eded34574fc624c349705a2c675205cbb
