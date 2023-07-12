@@ -1,35 +1,44 @@
-From: "K900" <me@0upti.me>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: fix decrypting credentials after update
-Date: Wed, 12 Jul 2023 09:25:30 +0000
-Message-ID: <243034.patch.5743b0d47e9a@nixpkgs.nixlore.dev>
-In-Reply-To: <243034@nixpkgs.nixlore.dev>
-References: <243034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qpdfview: fix build pin poppler
+Date: Wed, 12 Jul 2023 09:26:16 +0000
+Message-ID: <243035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243034/commits/5743b0d47e9ab8df49334e13f43208fcd36b9d06
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243035
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9e87ab2007852d1d733977a2e3d66658d9392efe)
----
- pkgs/applications/editors/vscode/generic.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 1ad9bb25e72a..7b7007910a5c 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -104,6 +104,11 @@ let
-       # Override the previously determined VSCODE_PATH with the one we know to be correct
-       sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" "$out/bin/${executableName}"
-       grep -q "VSCODE_PATH='$out/lib/vscode'" "$out/bin/${executableName}" # check if sed succeeded
-+
-+      # Remove native encryption code, as it derives the key from the executable path which does not work for us.
-+      # The credentials should be stored in a secure keychain already, so the benefit of this is questionable
-+      # in the first place.
-+      rm -rf $out/lib/vscode/resources/app/node_modules/vscode-encrypt
-     '') + ''
-       runHook postInstall
-     '';
+maybe fixes https://github.com/NixOS/nixpkgs/issues/243015
+
+I haven't see pinning of older versions much in nixpkgs, so curious to see what feedback i get
+
+cc @jtojnar @gador
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243035
+base-commit: bec27fabee7ff51a4788840479b1730ed1b64427
