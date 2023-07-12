@@ -1,17 +1,22 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fallout2-ce: init at 1.2.0
-Date: Wed, 12 Jul 2023 08:22:14 +0000
-Message-ID: <239451.c1632065037@nixpkgs.nixlore.dev>
-In-Reply-To: <239451@nixpkgs.nixlore.dev>
-References: <239451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdal: 3.6.4 -> 3.7.0
+Date: Wed, 12 Jul 2023 13:07:57 +0000
+Message-ID: <239458.rc1261155507@nixpkgs.nixlore.dev>
+In-Reply-To: <239458.rc1254926449@nixpkgs.nixlore.dev>
+References: <239458@nixpkgs.nixlore.dev> <239458.rc1254926449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239451#issuecomment-1632065037
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458#discussion_r1261155507
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as FO-1: https://github.com/NixOS/nixpkgs/pull/239450#issuecomment-1632063160
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -88,6 +89,7 @@ stdenv.mkDerivation rec {
+>      "-DGEOTIFF_LIBRARY_RELEASE=${lib.getLib libgeotiff}/lib/libgeotiff${stdenv.hostPlatform.extensions.sharedLibrary}"
+>      "-DMYSQL_INCLUDE_DIR=${lib.getDev libmysqlclient}/include/mysql"
+>      "-DMYSQL_LIBRARY=${lib.getLib libmysqlclient}/lib/${lib.optionalString (libmysqlclient.pname != "mysql") "mysql/"}libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary}"
+> +    "-DBUILD_TESTING=ON"
 
-PS: `meta.homepage` exists, isn't that a link to upstream?
+@kidanger , are you able to update your PR with this change ? Thanks.
