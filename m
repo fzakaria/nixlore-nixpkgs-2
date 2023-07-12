@@ -1,45 +1,42 @@
-From: "sheepforce" <phillip.seeber@googlemail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stellarium: add patch for indi 2.0 compatibility
-Date: Wed, 12 Jul 2023 12:44:13 +0000
-Message-ID: <243071.patch.5d5ad67f6342@nixpkgs.nixlore.dev>
-In-Reply-To: <243071@nixpkgs.nixlore.dev>
-References: <243071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oha: 0.6.0 -> 0.6.1
+Date: Wed, 12 Jul 2023 12:46:24 +0000
+Message-ID: <243072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071/commits/5d5ad67f634235cd0b654753fb6e6d571707bed9
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243072
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/astronomy/stellarium/default.nix             | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff: https://github.com/hatoo/oha/compare/refs/tags/v0.6.0...v0.6.1
 
-diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
-index f2ecbbd85d4c..00b36de28089 100644
---- a/pkgs/applications/science/astronomy/stellarium/default.nix
-+++ b/pkgs/applications/science/astronomy/stellarium/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , perl
- , wrapGAppsHook
-@@ -30,6 +31,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-8Iheb/9wjf0u10ZQRkLMLNN2s7P++Fqcr26iatiKcTo=";
-   };
- 
-+  patches = [
-+    # Compatibility with INDI 2.0 series from https://github.com/Stellarium/stellarium/pull/3269
-+    (fetchpatch {
-+      url = "https://github.com/Stellarium/stellarium/commit/31fd7bebf33fa710ce53ac8375238a24758312bc.patch";
-+      hash = "sha256-eJEqqitZgtV6noeCi8pDBYMVTFIVWXZU1fiEvoilX8o=";
-+    })
-+  ];
-+
-   postPatch = lib.optionalString stdenv.isDarwin ''
-     substituteInPlace CMakeLists.txt \
-       --replace 'SET(CMAKE_INSTALL_PREFIX "''${PROJECT_BINARY_DIR}/Stellarium.app/Contents")' \
+Changelog: https://github.com/hatoo/oha/blob/v0.6.1/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243072
+base-commit: 8f6236baec5d103e00044a38cacfb0f3364bddf6
