@@ -1,26 +1,66 @@
-From: "davidedapelo" <davidedapelo@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Tensorflow, tensorboard, tensorboard-data-server
-Date: Wed, 12 Jul 2023 12:36:40 +0000
-Message-ID: <243066.rc1261114184@nixpkgs.nixlore.dev>
-In-Reply-To: <243066.rc1261103754@nixpkgs.nixlore.dev>
-References: <243066@nixpkgs.nixlore.dev> <243066.rc1261103754@nixpkgs.nixlore.dev>
+Subject: krb5: Configuration silently gets ignored when set by multiple modules
+Date: Wed, 12 Jul 2023 12:37:34 +0000
+Message-ID: <243068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243066#discussion_r1261114184
-X-GitHub-Login: davidedapelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243068
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -98,7 +98,7 @@ let
->  
->    tfFeature = x: if x then "1" else "0";
->  
-> -  version = "2.11.1";
+### Describe the bug
+The krb5 module's options silently discards configuration coming from anything but the first module it gets set in.
 
-Just tried, but it does not output the right hash code:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Evaluate a NixOS configuration that sets krb5 configuration in multiple modules:
 ```
-error: invalid SRI hash 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+% nix repl nixpkgs/master
+Welcome to Nix 2.16.1. Type :? for help.
+
+Loading installable 'flake:nixpkgs/master#'...
+Added 5 variables.
+nix-repl> :p {
+            inherit ((lib.nixosSystem {
+              system = "aarch64-linux";
+              modules = [
+                {
+                  krb5.libdefaults.a = 1;
+                  krb5.realms.TEST.a = "1";
+                }
+                {
+                  krb5.libdefaults.a = 2;
+                  krb5.realms.TEST.b = "2";
+                }
+              ];
+            }).config.krb5) realms libdefaults;
+          }
+{ libdefaults = { a = 1; }; realms = { TEST = { a = "1"; }; }; }
 ```
-with no other info
+
+### Expected behavior
+- The conflicting settings for krb5.libdefaults.a should throw an error
+- krb5.realms.TEST should be `{ a = "1"; b = "2"; }`
+
+### Notify maintainers
+
+@eqyiel
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.36, NixOS, 23.11 (Tapir), 23.11.20230708.1cfa64e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243068
