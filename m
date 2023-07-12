@@ -1,44 +1,64 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] circus: 0.16.1 -> 0.18.0; reintroduce as python-modules
-Date: Wed, 12 Jul 2023 09:56:24 +0000
-Message-ID: <243040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] circus: 0.16.1 -> 0.18.0
+Date: Wed, 12 Jul 2023 09:56:25 +0000
+Message-ID: <243040.patch.f7c359ec485a@nixpkgs.nixlore.dev>
+In-Reply-To: <243040@nixpkgs.nixlore.dev>
+References: <243040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243040/commits/f7c359ec485a1cb79fb983487b48ba55077172c7
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Diff: https://github.com/circus-tent/circus/compare/0.16.1...0.18.0
-
-We changed circus to application in #73199, but later updates have removed the bottleneck library version restriction.
-
-I would also like to revert to python-modules, as this package is required for [bentoml](https://github.com/bentoml/BentoML).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243040
-base-commit: bec27fabee7ff51a4788840479b1730ed1b64427
+ pkgs/tools/networking/circus/default.nix | 24 +++++-------------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/tools/networking/circus/default.nix b/pkgs/tools/networking/circus/default.nix
+index 2fca65a32c7b..86ec0a95ac97 100644
+--- a/pkgs/tools/networking/circus/default.nix
++++ b/pkgs/tools/networking/circus/default.nix
+@@ -1,36 +1,22 @@
+ { lib, python3, fetchPypi }:
+ 
+ let
+-  python = python3.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      tornado = super.tornado_4;
+-    };
+-  };
+-
+-  inherit (python.pkgs) buildPythonApplication iowait psutil pyzmq tornado mock six;
++  inherit (python3.pkgs) buildPythonApplication psutil pyzmq tornado;
+ in
+ 
+ buildPythonApplication rec {
+   pname = "circus";
+-  version = "0.16.1";
++  version = "0.18.0";
++  format = "flit";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0paccmqwgard2l0z7swcc3nwc418l9b4mfaddb4s31bpnqg02z6x";
++    hash = "sha256-GTzoIk4GjO1mckz0gxBvtmdLUaV1g6waDn7Xp+6Mcas=";
+   };
+ 
+-  postPatch = ''
+-    # relax version restrictions to fix build
+-    substituteInPlace setup.py \
+-      --replace "pyzmq>=13.1.0,<17.0" "pyzmq>13.1.0"
+-  '';
+-
+-  nativeCheckInputs = [ mock ];
+-
+   doCheck = false; # weird error
+ 
+-  propagatedBuildInputs = [ iowait psutil pyzmq tornado six ];
++  propagatedBuildInputs = [ psutil pyzmq tornado ];
+ 
+   meta = with lib; {
+     description = "A process and socket manager";
