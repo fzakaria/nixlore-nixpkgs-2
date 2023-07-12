@@ -1,24 +1,15 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ebpf-verifier
-Date: Wed, 12 Jul 2023 11:15:21 +0000
-Message-ID: <243051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird: 102.13.0 -> 115.0
+Date: Wed, 12 Jul 2023 11:15:42 +0000
+Message-ID: <242970.c1632323137@nixpkgs.nixlore.dev>
+In-Reply-To: <242970@nixpkgs.nixlore.dev>
+References: <242970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243051
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242970#issuecomment-1632323137
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-a Polynomial-Runtime eBPF Verifier using an Abstract Interpretation Layer
-
-**Metadata**
-
-* homepage URL: https://github.com/vbpf/ebpf-verifier
-* source URL: https://github.com/vbpf/ebpf-verifier
-* license: mit, asl20
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/243051
+Let me know if you made an update PR, I'll review it
