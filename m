@@ -1,69 +1,90 @@
 From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.qt-material: init at 2.14
-Date: Wed, 12 Jul 2023 10:50:01 +0000
-Message-ID: <243049.patch.ee8b4482ab02@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nitrokey-app2: init at 2.1.2
+Date: Wed, 12 Jul 2023 10:50:02 +0000
+Message-ID: <243049.patch.246013fb2537@nixpkgs.nixlore.dev>
 In-Reply-To: <243049@nixpkgs.nixlore.dev>
 References: <243049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243049/commits/ee8b4482ab02747f8a21f40f9a825e2e854b7dc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243049/commits/246013fb25376a2f8131779319123c2fbc5d283b
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qt-material/default.nix    | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/qt-material/default.nix
+ pkgs/tools/security/nitrokey-app2/default.nix | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/tools/security/nitrokey-app2/default.nix
 
-diff --git a/pkgs/development/python-modules/qt-material/default.nix b/pkgs/development/python-modules/qt-material/default.nix
+diff --git a/pkgs/tools/security/nitrokey-app2/default.nix b/pkgs/tools/security/nitrokey-app2/default.nix
 new file mode 100644
-index 000000000000..c7c195cdfc48
+index 000000000000..935838a5d60a
 --- /dev/null
-+++ b/pkgs/development/python-modules/qt-material/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/tools/security/nitrokey-app2/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, jinja2
++, python3
++, fetchFromGitHub
++, pynitrokey
++, wrapQtAppsHook
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "qt-material";
-+  version = "2.14";
++python3.pkgs.buildPythonApplication rec {
++  pname = "nitrokey-app2";
++  version = "2.1.2";
++  format = "flit";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-tdu1relyF8964za7fAR8kL6zncfyBIpJjJFq1fL3riM=";
++  src = fetchFromGitHub {
++    owner = "Nitrokey";
++    repo = "nitrokey-app2";
++    rev = "v${version}";
++    hash = "sha256-VyhIFNXxH/FohgjhBeZXoQYppP7PEz+ei0qzsWz1xhk=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    jinja2
++  preBuild = ''
++    make build-ui
++  '';
++
++  nativeBuildInputs = with python3.pkgs; [
++    pyqt5
++    wrapQtAppsHook
 +  ];
 +
-+  pythonImportsCheck = [
-+    "qt_material"
++  dontWrapQtApps = true;
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pynitrokey
++    pyudev
++    pyqt5
++    pyqt5-stubs
++    qt-material
 +  ];
++
++  preFixup = ''
++    wrapQtApp "$out/bin/nitrokeyapp" \
++      --set-default CRYPTOGRAPHY_OPENSSL_NO_LEGACY 1
++  '';
 +
 +  meta = with lib; {
-+    description = "Material inspired stylesheet for PySide2, PySide6, PyQt5 and PyQt6";
-+    homepage = "https://github.com/UN-GCPDS/qt-material";
-+    license = licenses.bsd2;
++    description = "This application allows to manage Nitrokey 3 devices";
++    homepage = "https://github.com/Nitrokey/nitrokey-app2";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ _999eagle ];
++    mainProgram = "nitrokeyapp";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d789ddbbfa7..3e4e531ecacb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10545,6 +10545,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc3904692e41..375d5de0022e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40922,6 +40922,8 @@ with pkgs;
  
-   qstylizer = callPackage ../development/python-modules/qstylizer { };
+   nitrokey-app = libsForQt5.callPackage ../tools/security/nitrokey-app { };
  
-+  qt-material = callPackage ../development/python-modules/qt-material { };
++  nitrokey-app2 = libsForQt5.callPackage ../tools/security/nitrokey-app2 { };
 +
-   qt5reactor = callPackage ../development/python-modules/qt5reactor { };
+   fpm2 = callPackage ../tools/security/fpm2 { };
  
-   qtawesome = callPackage ../development/python-modules/qtawesome { };
+   simplenote = callPackage ../applications/misc/simplenote { };
