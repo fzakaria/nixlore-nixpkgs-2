@@ -1,15 +1,33 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nrhtr" <nrhtr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-server: 0.15.8 -> 0.15.11
-Date: Tue, 11 Jul 2023 13:52:24 +0000
-Message-ID: <232073.c1630875995@nixpkgs.nixlore.dev>
-In-Reply-To: <232073@nixpkgs.nixlore.dev>
-References: <232073@nixpkgs.nixlore.dev>
+Subject: Re: fishPlugins.hydro cannot find command "fish"
+Date: Wed, 12 Jul 2023 10:01:08 +0000
+Message-ID: <232545.c1632214148@nixpkgs.nixlore.dev>
+In-Reply-To: <232545@nixpkgs.nixlore.dev>
+References: <232545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232073#issuecomment-1630875995
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232545#issuecomment-1632214148
+X-GitHub-Login: nrhtr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rogue log line is still present in v0.15.10, bumped the issue to see if it gets fixed.
+@Eliot00 I believe `.nix-profile` is for packages installed using `nix-env` which I don't think is what you want. I'm using fish and home-manager (+ nix-darwin) and my /etc/shells looks like this:
+```
+$ cat /etc/shells
+# List of acceptable shells for chpass(1).
+# Ftpd will not allow users to connect who are not using
+# one of these shells.
+
+/bin/bash
+/bin/csh
+/bin/dash
+/bin/ksh
+/bin/sh
+/bin/tcsh
+/bin/zsh
+
+# List of shells managed by nix.
+/run/current-system/sw/bin/fish
+```
+For some reason I can't recall, I have fish installed at the system level using `nix-darwin`, so you might want something like this instead `/etc/profiles/per-user/<your-user>/bin/fish`
