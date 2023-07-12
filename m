@@ -1,42 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.tensorflow-datasets: 4.8.2 -> 4.9.2
-Date: Wed, 12 Jul 2023 06:48:39 +0000
-Message-ID: <243010.c1631945071@nixpkgs.nixlore.dev>
-In-Reply-To: <243010@nixpkgs.nixlore.dev>
-References: <243010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu-{mainline,early-access}: unnest callPacakge
+Date: Wed, 12 Jul 2023 06:51:34 +0000
+Message-ID: <242682.r1525637786@nixpkgs.nixlore.dev>
+In-Reply-To: <242682@nixpkgs.nixlore.dev>
+References: <242682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243010#issuecomment-1631945071
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242682#pullrequestreview-1525637786
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  24 packages built:
-
-- python310Packages.dm-sonnet
-- python310Packages.dm-sonnet.dist
-- python310Packages.jsonable
-- python310Packages.jsonable.dist
-- python310Packages.mwcli
-- python310Packages.mwcli.dist
-- python310Packages.mwtypes
-- python310Packages.mwtypes.dist
-- python310Packages.mwxml
-- python310Packages.mwxml.dist
-- python310Packages.para
-- python310Packages.para.dist
-- python310Packages.tensorflow-datasets
-- python310Packages.tensorflow-datasets.dist
-- python311Packages.jsonable
-- python311Packages.jsonable.dist
-- python311Packages.mwcli
-- python311Packages.mwcli.dist
-- python311Packages.mwtypes
-- python311Packages.mwtypes.dist
-- python311Packages.mwxml
-- python311Packages.mwxml.dist
-- python311Packages.para
-- python311Packages.para.dist
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
