@@ -1,47 +1,15 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreoffice-bin: 7.4.3 -> 7.4.7
-Date: Wed, 12 Jul 2023 08:00:57 +0000
-Message-ID: <243021.patch.8e089e7135b2@nixpkgs.nixlore.dev>
-In-Reply-To: <243021@nixpkgs.nixlore.dev>
-References: <243021@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.05]_ocamlPackages.cpdf:_2.?= =?utf-8?q?5_=E2=86=92_2.5.1?=
+Date: Wed, 12 Jul 2023 08:02:42 +0000
+Message-ID: <243005.merged.1689148962@nixpkgs.nixlore.dev>
+In-Reply-To: <243005@nixpkgs.nixlore.dev>
+References: <243005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243021/commits/8e089e7135b2e8af8d3057ade80f9181d2ee3368
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243005
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/libreoffice/darwin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/office/libreoffice/darwin/default.nix b/pkgs/applications/office/libreoffice/darwin/default.nix
-index eb5097a1b0e3..815eb78144d5 100644
---- a/pkgs/applications/office/libreoffice/darwin/default.nix
-+++ b/pkgs/applications/office/libreoffice/darwin/default.nix
-@@ -9,21 +9,21 @@
- let
-   appName = "LibreOffice.app";
-   scriptName = "soffice";
--  version = "7.4.3";
-+  version = "7.4.7";
- 
-   dist = {
-     aarch64-darwin = rec {
-       arch = "aarch64";
-       archSuffix = arch;
-       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
--      sha256 = "cf95f9ecd4451d27e8304cea3ba116675267bdf75f08fbb60e0d8917f86edc04";
-+      sha256 = "d02513c6a58f35cb0da6880f76be3f4b3a620daaa9ce5c244d6efc40ed26a273";
-     };
- 
-     x86_64-darwin = rec {
-       arch = "x86_64";
-       archSuffix = "x86-64";
-       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
--      sha256 = "fe569ba23bb74eb3e86974537dd80e504debe5fd8526a00edbad6be4da18986a";
-+      sha256 = "c8ae0cbaa043b30718a4ac0ca93369e887fe6a46bb3618cea054bffaafd8b8e2";
-     };
-   };
- in
+Merged into release-23.05 as c40b900d12dd5523245317a8d4fef4a133ea68cb.
