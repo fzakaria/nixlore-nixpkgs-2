@@ -1,41 +1,35 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "Alexey Orlenko" <alex@aqrln.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nodePackages.prisma: 4.13.0 -> 5.0.0
-Date: Wed, 12 Jul 2023 16:26:31 +0000
-Message-ID: <243100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add aqrln
+Date: Wed, 12 Jul 2023 16:26:32 +0000
+Message-ID: <243100.patch.34ae339624f4@nixpkgs.nixlore.dev>
+In-Reply-To: <243100@nixpkgs.nixlore.dev>
+References: <243100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243100/commits/34ae339624f4b560d9eda9fee9fa7b035290cfd6
 X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Update `prisma-engines` and `nodePackages.prisma` to 5.0.0: https://github.com/prisma/prisma/releases/tag/5.0.0
-* Add myself as a maintainer
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243100
-base-commit: b4c0a4370ea1afc0696650c32005253f550a31d0
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ae010b3dafb7..12b7dcc7d228 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1237,6 +1237,12 @@
+     githubId = 30842467;
+     name = "April John";
+   };
++  aqrln = {
++    email = "nix@aqrln.net";
++    github = "aqrln";
++    githubId = 4923335;
++    name = "Alexey Orlenko";
++  };
+   ar1a = {
+     email = "aria@ar1as.space";
+     github = "ar1a";
