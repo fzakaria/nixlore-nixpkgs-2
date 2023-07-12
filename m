@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aliyun-python-sdk-iot: 8.53.0 -> 8.54.0
-Date: Wed, 12 Jul 2023 17:37:18 +0000
-Message-ID: <243112.patch.d47584da4da4@nixpkgs.nixlore.dev>
-In-Reply-To: <243112@nixpkgs.nixlore.dev>
-References: <243112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.django-cacheops: update, fix build, refactor to run all tests
+Date: Wed, 12 Jul 2023 17:37:47 +0000
+Message-ID: <243108.rc1261504521@nixpkgs.nixlore.dev>
+In-Reply-To: <243108.rc1261503322@nixpkgs.nixlore.dev>
+References: <243108@nixpkgs.nixlore.dev> <243108.rc1261503322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243112/commits/d47584da4da48ba046af33489041dce3377bfbfc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108#discussion_r1261504521
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aliyun/aliyun-openapi-python-sdk/blob/master/aliyun-python-sdk-iot/ChangeLog.txt
----
- .../python-modules/aliyun-python-sdk-iot/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-cacheops/default.nix b/pkgs/development/python-modules/django-cacheops/default.nix
+> @@ -1,27 +1,41 @@
+> [...]
+> +, pytest-django
+> +, mock
+> +, dill
+> +, jinja2
+> +, before_after
+>  , pythonOlder
+> -, six
+> +, pkgs
 
-diff --git a/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix b/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix
-index 3a7b3804dfed..15170b82010d 100644
---- a/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix
-+++ b/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "aliyun-python-sdk-iot";
--  version = "8.53.0";
-+  version = "8.54.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-dRNrbdFASkh1wWa1Z2VaUPijbyqUyIlVYSKvqR9N1js=";
-+    hash = "sha256-hNEtZQOfhnGNeXkR44fgDKrP+Nut0rqcLlnrDdcuOM4=";
-   };
- 
-   propagatedBuildInputs = [
+because redis in this context refers to python3.pkgs.redis, instead of the redis server package
