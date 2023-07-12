@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thunderbird: 102.13.0 -> 115.0
-Date: Wed, 12 Jul 2023 13:14:04 +0000
-Message-ID: <242970.c1632508723@nixpkgs.nixlore.dev>
-In-Reply-To: <242970@nixpkgs.nixlore.dev>
-References: <242970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-plan-bounds: Unbreak, add myself as maintainer
+Date: Wed, 12 Jul 2023 13:14:19 +0000
+Message-ID: <242609.c1632509091@nixpkgs.nixlore.dev>
+In-Reply-To: <242609@nixpkgs.nixlore.dev>
+References: <242609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242970#issuecomment-1632508723
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242609#issuecomment-1632509091
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That one is due to firefox sandbox, this does not seem to be.
+> wait for the next hackage bump.
+
+That was my plan :-D
