@@ -1,37 +1,42 @@
-From: "K900" <me@0upti.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2: 2.28.0 -> 2.28.1
-Date: Wed, 12 Jul 2023 06:47:54 +0000
-Message-ID: <243011.patch.42848722a9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <243011@nixpkgs.nixlore.dev>
-References: <243011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.tensorflow-datasets: 4.8.2 -> 4.9.2
+Date: Wed, 12 Jul 2023 06:48:39 +0000
+Message-ID: <243010.c1631945071@nixpkgs.nixlore.dev>
+In-Reply-To: <243010@nixpkgs.nixlore.dev>
+References: <243010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243011/commits/42848722a9bb49237a45f1a7078bb815055f0656
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243010#issuecomment-1631945071
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/libsdl-org/SDL/releases/tag/release-2.28.1
----
- pkgs/development/libraries/SDL2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 243010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 0430a8dae01f..aa1cd1d809f0 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -55,11 +55,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "SDL2";
--  version = "2.28.0";
-+  version = "2.28.1";
- 
-   src = fetchurl {
-     url = "https://www.libsdl.org/release/${pname}-${version}.tar.gz";
--    sha256 = "sha256-0hWuRUHmnWKJU3EUls17DouNXI2BHVsPmP3H/RQimYo=";
-+    sha256 = "sha256-SXfOulwAVNvmwvEUZBrO1DzjvytB6mS2o3LWuhKcsV0=";
-   };
-   dontDisableStatic = if withStatic then 1 else 0;
-   outputs = [ "out" "dev" ];
+  24 packages built:
+
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.jsonable
+- python310Packages.jsonable.dist
+- python310Packages.mwcli
+- python310Packages.mwcli.dist
+- python310Packages.mwtypes
+- python310Packages.mwtypes.dist
+- python310Packages.mwxml
+- python310Packages.mwxml.dist
+- python310Packages.para
+- python310Packages.para.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python311Packages.jsonable
+- python311Packages.jsonable.dist
+- python311Packages.mwcli
+- python311Packages.mwcli.dist
+- python311Packages.mwtypes
+- python311Packages.mwtypes.dist
+- python311Packages.mwxml
+- python311Packages.mwxml.dist
+- python311Packages.para
+- python311Packages.para.dist
