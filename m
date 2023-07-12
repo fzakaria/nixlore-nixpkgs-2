@@ -1,42 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.tensorflow-datasets: 4.8.2 -> 4.9.2
-Date: Wed, 12 Jul 2023 06:29:12 +0000
-Message-ID: <243010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.para: init at 0.0.8
+Date: Wed, 12 Jul 2023 06:29:13 +0000
+Message-ID: <243010.patch.9209e1ff2e23@nixpkgs.nixlore.dev>
+In-Reply-To: <243010@nixpkgs.nixlore.dev>
+References: <243010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243010/commits/9209e1ff2e23f0fd5d4b916fb8c465d6062bfae1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update python package `tensorflow-datasets`.
-
-cc @ndl
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243010
-base-commit: dfcc258054145d563bae98ffd7f69cc9bb21c81e
+ .../python-modules/para/default.nix           | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/para/default.nix
+
+diff --git a/pkgs/development/python-modules/para/default.nix b/pkgs/development/python-modules/para/default.nix
+new file mode 100644
+index 000000000000..af46ab30fd23
+--- /dev/null
++++ b/pkgs/development/python-modules/para/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, nose
++}:
++
++buildPythonPackage rec {
++  pname = "para";
++  version = "0.0.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-RsMjKunY6p2IbP0IzdESiSICvthkX0C2JVWXukz+8hc=";
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  checkInputs = [ nose ];
++
++  pythonImportsCheck = [ "para" ];
++
++  meta = with lib; {
++    description = "A set utilities that ake advantage of python's 'multiprocessing' module to distribute CPU-intensive tasks";
++    homepage = "https://pypi.org/project/para";
++    license = licenses.mit;
++    maintainers = with maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e12b14ef588d..16b7d564d05b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7527,6 +7527,8 @@ self: super: with self; {
+ 
+   papis-python-rofi = callPackage ../development/python-modules/papis-python-rofi { };
+ 
++  para = callPackage ../development/python-modules/para { };
++
+   param = callPackage ../development/python-modules/param { };
+ 
+   parameter-expansion-patched = callPackage ../development/python-modules/parameter-expansion-patched { };
