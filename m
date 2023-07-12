@@ -1,40 +1,40 @@
 From: "Davide Dapelo" <dav.dap83@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tensorboard-data-server: new version
-Date: Wed, 12 Jul 2023 12:25:03 +0000
-Message-ID: <243066.patch.5c07c4f8e6f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tensorboard: new version
+Date: Wed, 12 Jul 2023 12:25:04 +0000
+Message-ID: <243066.patch.45d6f6aa295e@nixpkgs.nixlore.dev>
 In-Reply-To: <243066@nixpkgs.nixlore.dev>
 References: <243066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243066/commits/5c07c4f8e6f9772e8fc70937581dcfee890eb187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243066/commits/45d6f6aa295ee7c9cfd3ba4d6a95cb999c6774fa
 X-GitHub-Login: davidedapelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorboard-data-server/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tensorboard/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorboard-data-server/default.nix b/pkgs/development/python-modules/tensorboard-data-server/default.nix
-index d6df4fc0b241..5ff48c7cc3d1 100644
---- a/pkgs/development/python-modules/tensorboard-data-server/default.nix
-+++ b/pkgs/development/python-modules/tensorboard-data-server/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+index 7a10279ce88f..3a9acca107f9 100644
+--- a/pkgs/development/python-modules/tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorboard/default.nix
+@@ -24,15 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "tensorboard-data-server";
--  version = "0.6.1";
-+  version = "0.7.1";
+   pname = "tensorboard";
+-  version = "2.11.0";
++  version = "2.13.0";
    format = "wheel";
-   disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
  
-@@ -11,7 +11,7 @@ buildPythonPackage rec {
-     inherit version format;
+   src = fetchPypi {
+     inherit pname version format;
      dist = "py3";
      python = "py3";
--    hash = "sha256-gJ/piHaC01wffR9U8PQPmLsfdxsUJltFPKBR4s5Y/Kc=";
-+    hash = "sha256-mTi9OfUEF5ezOSEGb7oOqwOg3RDRiHoF5irliEGtTD8=";
+-    hash = "sha256-oOWS7oeWLhevPw3Of6rj+70jkDAVnp5iXM6BC341xT0=";
++    hash = "sha256-q2mWHr3b3cg/X6L/kjNXK9rVuIN3jDXk/pS/F5i9hIE=";
    };
  
-   pythonImportsCheck = [ "tensorboard_data_server" ];
+   nativeBuildInputs = [
