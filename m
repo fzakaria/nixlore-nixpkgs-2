@@ -1,19 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] submitting-changes.chapter.md: explain *why* we have three branches
-Date: Wed, 12 Jul 2023 19:26:27 +0000
-Message-ID: <225920.c1633090401@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 19:33:02 +0000
+Message-ID: <225920.c1633098120@nixpkgs.nixlore.dev>
 In-Reply-To: <225920@nixpkgs.nixlore.dev>
 References: <225920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225920#issuecomment-1633090401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225920#issuecomment-1633098120
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Committed @fricklerhandwerk's suggested changes.
-
-Rebased to fix merge conflict.
-
-No other changes.
+Squashed.
