@@ -1,103 +1,45 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] emacsPackages.tsc: adapt update script to new nix-prefetch-github
-Date: Wed, 12 Jul 2023 07:51:33 +0000
-Message-ID: <243018.patch.43850a77db12@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] vscode-extensions.vadimcn.vscode-lldb: adapt update script to new nix-prefetch-github
+Date: Wed, 12 Jul 2023 07:51:34 +0000
+Message-ID: <243018.patch.c15073ac0df8@nixpkgs.nixlore.dev>
 In-Reply-To: <243018@nixpkgs.nixlore.dev>
 References: <243018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018/commits/43850a77db127484f8bfa0e40893687ce88ad471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018/commits/c15073ac0df81bbe718ad37b05088589661a9276
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script seems to have been broken already. More work needs to
-be done to fix it. In the meantime, this PR also takes the opportunity
-to switch to using newer "hash" and "cargoHash" attributes.
 ---
- .../elisp-packages/manual-packages/tsc/default.nix   |  2 +-
- .../elisp-packages/manual-packages/tsc/src.json      |  4 ++--
- .../elisp-packages/manual-packages/tsc/update.py     | 12 ++++++------
- 3 files changed, 9 insertions(+), 9 deletions(-)
+ .../vscode/extensions/vadimcn.vscode-lldb/update.sh       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/default.nix
-index 9825ed0834a2..3fa9f1b4f974 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/default.nix
-@@ -55,7 +55,7 @@ let
-       rm -r $out/lib
-     '';
- 
--    inherit (srcMeta) cargoSha256;
-+    inherit (srcMeta) cargoHash;
-   };
- 
- in symlinkJoin {
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/src.json b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/src.json
-index 6aa6fee1830a..b3ac6a030644 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/src.json
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/src.json
-@@ -3,8 +3,8 @@
-     "owner": "emacs-tree-sitter",
-     "repo": "elisp-tree-sitter",
-     "rev": "909717c685ff5a2327fa2ca8fb8a25216129361c",
--    "sha256": "LrakDpP3ZhRQqz47dPcyoQnu5lROdaNlxGaQfQT6u+k="
-+    "hash": "sha256-LrakDpP3ZhRQqz47dPcyoQnu5lROdaNlxGaQfQT6u+k="
-   },
-   "version": "0.18.0",
--  "cargoSha256": "sha256-IRCZqszBkGF8anF/kpcPOzHdOP4lAtJBAp6FS5tAOx8="
-+  "cargoHash": "sha256-IRCZqszBkGF8anF/kpcPOzHdOP4lAtJBAp6FS5tAOx8="
- }
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/update.py b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/update.py
-index 082602fcc4fd..a144cb77be92 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/update.py
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/update.py
-@@ -51,12 +51,12 @@ def get_src(tag_name: str) -> Dict[str, str]:
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh
+index 03a71b557dad..c6cce01e6d3a 100755
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh
+@@ -24,7 +24,7 @@ if [[ $# -ne 1 ]]; then
      )
-     src = json.loads(p.stdout)
+ fi
+ old_version=$(sed -nE 's/.*\bversion = "(.*)".*/\1/p' ./default.nix)
+-if grep -q 'cargoSha256 = ""' ./default.nix; then
++if grep -q 'cargoHash = ""' ./default.nix; then
+     old_version='broken'
+ fi
+ if [[ "$version" == "$old_version" ]]; then
+@@ -34,10 +34,10 @@ echo "$old_version -> $version"
  
--    fields = ["owner", "repo", "rev", "sha256"]
-+    fields = ["owner", "repo", "rev", "hash"]
+ # update hashes
+ sed -E 's/\bversion = ".*?"/version = "'$version'"/' --in-place "$nixFile"
+-srcHash=$(nix-prefetch-github vadimcn vscode-lldb --rev "v$version" | jq --raw-output .sha256)
+-sed -E 's#\bsha256 = ".*?"#sha256 = "'$srcHash'"#' --in-place "$nixFile"
++srcHash=$(nix-prefetch-github vadimcn vscode-lldb --rev "v$version" | jq --raw-output .hash)
++sed -E 's#\bhash = ".*?"#hash = "'$srcHash'"#' --in-place "$nixFile"
+ cargoHash=$(nix-prefetch "{ sha256 }: (import $nixpkgs {}).vscode-extensions.vadimcn.vscode-lldb.adapter.cargoDeps.overrideAttrs (_: { outputHash = sha256; })")
+-sed -E 's#\bcargoSha256 = ".*?"#cargoSha256 = "'$cargoHash'"#' --in-place "$nixFile"
++sed -E 's#\bcargoHash = ".*?"#cargoHash = "'$cargoHash'"#' --in-place "$nixFile"
  
-     return {f: src[f] for f in fields}
- 
- 
--def get_cargo_sha256(drv_path: str):
-+def get_cargo_hash(drv_path: str):
-     # Note: No check=True since we expect this command to fail
-     p = subprocess.run(["nix-store", "-r", drv_path], stderr=subprocess.PIPE)
- 
-@@ -74,7 +74,7 @@ def get_cargo_sha256(drv_path: str):
-         if m:
-             return m.group(1)
- 
--    raise ValueError("Could not extract actual sha256 hash: ", stderr)
-+    raise ValueError("Could not extract actual hash: ", stderr)
- 
- 
- if __name__ == "__main__":
-@@ -102,20 +102,20 @@ if __name__ == "__main__":
-           nativeBuildInputs = [ clang ];
-           src = fetchFromGitHub (lib.importJSON %s);
-           sourceRoot = "source/core";
--          cargoSha256 = lib.fakeSha256;
-+          cargoHash = lib.fakeHash;
-         }
-         """
-             % (tag_name, f.name),
-         )
- 
--    cargo_sha256 = get_cargo_sha256(drv_path)
-+    cargo_hash = get_cargo_hash(drv_path)
- 
-     with open(join(cwd, "src.json"), mode="w") as f:
-         json.dump(
-             {
-                 "src": src,
-                 "version": tag_name,
--                "cargoSha256": cargo_sha256,
-+                "cargoHash": cargo_hash,
-             },
-             f,
-             indent=2,
+ pushd $TMPDIR
+ curl -LO https://raw.githubusercontent.com/$owner/$repo/v${version}/package-lock.json
