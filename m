@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upwork: 5.8.0.24 -> 5.8.0.31
-Date: Wed, 12 Jul 2023 13:59:49 +0000
-Message-ID: <241291.merged.1689170389@nixpkgs.nixlore.dev>
-In-Reply-To: <241291@nixpkgs.nixlore.dev>
-References: <241291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: init
+Date: Wed, 12 Jul 2023 14:42:40 +0000
+Message-ID: <241528.merged.1689172960@nixpkgs.nixlore.dev>
+In-Reply-To: <241528@nixpkgs.nixlore.dev>
+References: <241528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f98c2794ad4fafc8bffb5e66d1b075da0f947f0.
+Merged into master as f3d31474178b8f13f18e45f2d307035e6c85bae3.
