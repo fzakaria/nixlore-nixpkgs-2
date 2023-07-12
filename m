@@ -1,16 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thunderbird: 102.13.0 -> 115.0
-Date: Wed, 12 Jul 2023 13:43:20 +0000
-Message-ID: <242970.c1632556755@nixpkgs.nixlore.dev>
-In-Reply-To: <242970@nixpkgs.nixlore.dev>
-References: <242970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g3kb-switch: init at 1.3
+Date: Wed, 12 Jul 2023 13:45:04 +0000
+Message-ID: <243032.c1632559623@nixpkgs.nixlore.dev>
+In-Reply-To: <243032@nixpkgs.nixlore.dev>
+References: <243032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242970#issuecomment-1632556755
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243032#issuecomment-1632559623
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it would be most likely OK to go this fast with the usual non-major updates but this case 
-surprised me.
+> Actually, maybe this should go to top-level (all-packages.nix) rather than gnomeExtensions, since it looks like it is primarily a CLI program and the extension is just a support code?
+
+Not sure. Although I have created a flake.nix named gnome-shell-extension-g3kb-switch for it. Is it correct?
