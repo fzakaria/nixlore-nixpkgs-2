@@ -1,15 +1,31 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "irrd: init at 4.2.6"
-Date: Wed, 12 Jul 2023 12:39:36 +0000
-Message-ID: <242957.c1632456903@nixpkgs.nixlore.dev>
-In-Reply-To: <242957@nixpkgs.nixlore.dev>
-References: <242957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rauth: init at 0.7.2
+Date: Wed, 12 Jul 2023 12:39:51 +0000
+Message-ID: <242558.rc1261118012@nixpkgs.nixlore.dev>
+In-Reply-To: <242558.patch.57e49fa10572@nixpkgs.nixlore.dev>
+References: <242558@nixpkgs.nixlore.dev> <242558.patch.57e49fa10572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242957#issuecomment-1632456903
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242558#discussion_r1261118012
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NetaliDev is working on rewriting the package using buildPythonPackage/pythonRelaxDepsHook/poetry-core.
+> diff --git a/pkgs/development/python-modules/rauth/default.nix b/pkgs/development/python-modules/rauth/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +, coverage
+> +, flake8
+> +, nose
+> +, pycrypto
+> +, yanc
+> +,
+> +}:
+> +buildPythonPackage rec {
+
+```suggestion
+}:
+
+buildPythonPackage rec {
+```
