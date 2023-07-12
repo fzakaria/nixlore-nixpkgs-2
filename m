@@ -1,22 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal-plan-bounds: Unbreak, add myself as maintainer
-Date: Wed, 12 Jul 2023 12:57:01 +0000
-Message-ID: <242609.c1632482155@nixpkgs.nixlore.dev>
-In-Reply-To: <242609@nixpkgs.nixlore.dev>
-References: <242609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dialog: 1.3-20220728 -> 1.3-20230209
+Date: Wed, 12 Jul 2023 12:58:48 +0000
+Message-ID: <242580.rc1261143956@nixpkgs.nixlore.dev>
+In-Reply-To: <242580.rc1260864637@nixpkgs.nixlore.dev>
+References: <242580@nixpkgs.nixlore.dev> <242580.rc1260864637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242609#issuecomment-1632482155
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242580#discussion_r1261143956
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can pick new revision early like this or, of course, wait for the next hackage bump.
+> diff --git a/pkgs/tools/misc/dialog/default.nix b/pkgs/tools/misc/dialog/default.nix
+> @@ -3,27 +3,30 @@
+> [...]
+>    pname = "dialog";
+> -  version = "1.3-20220728";
+> +  version = "1.3-20230209";
+>  
+>    src = fetchurl {
+> -    url = "ftp://ftp.invisible-island.net/dialog/dialog-${finalAttrs.version}.tgz";
+> -    hash = "sha256-VEGJc9VZpGGwBpX6/mjfYvK8c9UGtDaCHXfKPfRUGQs=";
+> +    url = "https://invisible-island.net/archives/dialog/dialog-${finalAttrs.version}.tgz";
 
-```nix
-overrideCabal (drv: {
-  revision = assert drv.revision == "1"; "2";
-  editedCabalFile = "sha256-…";
-})
-```
+Yes, that makes a lot of sense.
