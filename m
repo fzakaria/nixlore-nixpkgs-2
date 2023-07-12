@@ -1,41 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python311Packages.claripy: 9.2.58 -> 9.2.59
-Date: Wed, 12 Jul 2023 17:30:52 +0000
-Message-ID: <243110.patch.04c828f215fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python311Packages.cle: 9.2.58 -> 9.2.59
+Date: Wed, 12 Jul 2023 17:30:53 +0000
+Message-ID: <243110.patch.6ec941be105d@nixpkgs.nixlore.dev>
 In-Reply-To: <243110@nixpkgs.nixlore.dev>
 References: <243110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243110/commits/04c828f215fb8c3c2c5ef03524cb32297e558169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243110/commits/6ec941be105d69f2763cf6198e2a424998456cc2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/claripy/compare/refs/tags/v9.2.58...v9.2.59
+Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.58...v9.2.59
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
+ pkgs/development/python-modules/cle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index 9c11855be9f7..9240e64f59a1 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index 805af03ca71d..834e2f54ac96 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -16,7 +16,7 @@
  
- buildPythonPackage rec {
-   pname = "claripy";
+ let
+   # The binaries are following the argr projects release cycle
 -  version = "9.2.58";
 +  version = "9.2.59";
-   format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
      owner = "angr";
      repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-G6ROgRdpMZZWNQEv0JlmDs/g687uHNW4FoposdSsxVQ=";
-+    hash = "sha256-QVbLliWVY8Si1dcIhCroYH+uF6nxrTKFsRmxP62AfPI=";
+-    hash = "sha256-AtZnsrqd4/SXoqCIFGNSxBed9hehky8n/5Xfg5EREKg=";
++    hash = "sha256-EYNNNWfqvdrkEAMekY42yrHTgisBxmXbol/IwZ5x3o8=";
    };
  
    nativeBuildInputs = [
