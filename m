@@ -1,31 +1,23 @@
-From: "revuwa" <revuwa@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avidemux startup error, missing library (libADM_coreVideoCodec6.so)
-Date: Wed, 12 Jul 2023 06:27:10 +0000
-Message-ID: <239424.c1631923204@nixpkgs.nixlore.dev>
-In-Reply-To: <239424@nixpkgs.nixlore.dev>
-References: <239424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fallout-ce: init at 1.0.0
+Date: Wed, 12 Jul 2023 08:21:01 +0000
+Message-ID: <239450.c1632063160@nixpkgs.nixlore.dev>
+In-Reply-To: <239450@nixpkgs.nixlore.dev>
+References: <239450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239424#issuecomment-1631923204
-X-GitHub-Login: revuwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239450#issuecomment-1632063160
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm so sorry for my https://github.com/NixOS/nixpkgs/issues/239424#issuecomment-1611761675 whilte this seems to work, but I forgot that I've wrapped avidemux with firejail. 🙄
+There are other programs, that require much more setup.
 
-So the workarounds from https://github.com/NixOS/nixpkgs/issues/239424#issuecomment-1611540248 and https://github.com/NixOS/nixpkgs/issues/239424#issuecomment-1629630745 working for me, too (without firejail wrap).
+Those do **not** have such a "`longDescription`". In my opinion this should not block the merge.
 
-For those who're interested in the firejail-wrap, the following works for me:
-```
-firejail = {
-  enable = true;
-  wrappedBinaries = {
-    "avidemux" = {
-      executable = "${lib.getBin pkgs.avidemux}/bin/avidemux";
-      extraArgs = [ "--env=QT_QPA_PLATFORM=xcb" "--env=LD_LIBRARY_PATH=${lib.getLib pkgs.avidemux}/lib"]
-    };
-  };
-};
-```
-Very big thanks to all of you 🥰
+Also, there is no such thing for eg. `openmw` which also requires original game data.
+
+In my opinion, people who want to use this software usually know in advance that they need the original game data, and if we want to provide helpers for setting everything up, we can provide them in another PR. This details should not block this PR to get the package in.
+
+This extra PR could provide a wrapper and/or a module.
