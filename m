@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumiPackages.pulumi-language-{go,nodejs}: fix build
-Date: Wed, 12 Jul 2023 14:42:06 +0000
-Message-ID: <239917.rc1261285941@nixpkgs.nixlore.dev>
-In-Reply-To: <239917.patch.8f519f4c985c@nixpkgs.nixlore.dev>
-References: <239917@nixpkgs.nixlore.dev> <239917.patch.8f519f4c985c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3.pkgs.scipy: 1.10.1 -> 1.11.1 & more
+Date: Wed, 12 Jul 2023 16:47:17 +0000
+Message-ID: <239969.rc1261452673@nixpkgs.nixlore.dev>
+In-Reply-To: <239969.patch.434e978c46a8@nixpkgs.nixlore.dev>
+References: <239969@nixpkgs.nixlore.dev> <239969.patch.434e978c46a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239917#discussion_r1261285941
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239969#discussion_r1261452673
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
-> @@ -25,9 +20,4 @@ buildGoModule rec {
+> diff --git a/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh b/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh
+> @@ -0,0 +1,19 @@
 > [...]
->      nodejs
->    ];
-> -
-> -  postInstall = ''
-> -    cp nodejs/dist/pulumi-resource-pulumi-nodejs $out/bin
-> -    cp nodejs/dist/pulumi-analyzer-policy $out/bin
-> -  '';
->  }
+> +echo "Sourcing pypa-build-hook"
+> +
+> +pypaBuildPhase() {
+> +    echo "Executing pypaBuildPhase"
+> +    runHook preBuild
+> +
+> +    echo "Creating a wheel..."
+> +    @pythonInterpreter@ -m build --no-isolation --outdir dist/ $pypaBuildFlags
 
-meta is missing here, right?
+```suggestion
+    @pythonInterpreter@ -m build --no-isolation --outdir dist/ "$pypaBuildFlags"
+```
+perhaps
