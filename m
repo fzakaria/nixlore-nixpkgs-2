@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furnace: 0.6pre5 -> 0.6pre7
-Date: Wed, 12 Jul 2023 16:01:32 +0000
-Message-ID: <242928.r1526717261@nixpkgs.nixlore.dev>
-In-Reply-To: <242928@nixpkgs.nixlore.dev>
-References: <242928@nixpkgs.nixlore.dev>
+Subject: Re: swift on nixos can't compile hello world: error: undefined reference to '__dso_handle'
+Date: Wed, 12 Jul 2023 16:12:58 +0000
+Message-ID: <242779.c1632828531@nixpkgs.nixlore.dev>
+In-Reply-To: <242779@nixpkgs.nixlore.dev>
+References: <242779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242928#pullrequestreview-1526717261
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242779#issuecomment-1632828531
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+The swift package relies on setup hooks and `nix shell github:nixos/nixpkgs#swift` doesn't execute setup hooks, in contrast to `nix-shell`
