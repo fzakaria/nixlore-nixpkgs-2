@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.datadog_trace: fix builds on Linux
-Date: Wed, 12 Jul 2023 16:35:35 +0000
-Message-ID: <243086.merged.1689179735@nixpkgs.nixlore.dev>
-In-Reply-To: <243086@nixpkgs.nixlore.dev>
-References: <243086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/tools/misc: remove dead code
+Date: Wed, 12 Jul 2023 16:36:15 +0000
+Message-ID: <243089.r1526779324@nixpkgs.nixlore.dev>
+In-Reply-To: <243089@nixpkgs.nixlore.dev>
+References: <243089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243086
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243089#pullrequestreview-1526779324
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b14fb1c9c33241598f573638ce23e6e46415306b.
+Approved.
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>
