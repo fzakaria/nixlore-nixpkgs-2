@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-meta: 1.14.5 -> 1.15.0
-Date: Wed, 12 Jul 2023 08:04:11 +0000
-Message-ID: <242992.merged.1689149051@nixpkgs.nixlore.dev>
-In-Reply-To: <242992@nixpkgs.nixlore.dev>
-References: <242992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-bin: 7.4.3 -> 7.4.7
+Date: Wed, 12 Jul 2023 08:04:20 +0000
+Message-ID: <243021.c1632038616@nixpkgs.nixlore.dev>
+In-Reply-To: <243021@nixpkgs.nixlore.dev>
+References: <243021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242992
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243021#issuecomment-1632038616
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08d9b0404ec84a9a717fc22ed4af08c159962e4a.
+Result of `nixpkgs-review pr 243021` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- libreoffice-bin
