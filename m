@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-hypervisor: 32.0 -> 33.0
-Date: Tue, 11 Jul 2023 22:58:43 +0000
-Message-ID: <242111.rc1260364673@nixpkgs.nixlore.dev>
-In-Reply-To: <242111.patch.080fed44601c@nixpkgs.nixlore.dev>
-References: <242111@nixpkgs.nixlore.dev> <242111.patch.080fed44601c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] python3Packages.nix-prefetch-github: 6.0.1 -> 7.0.0
+Date: Wed, 12 Jul 2023 05:49:58 +0000
+Message-ID: <242092.c1631889642@nixpkgs.nixlore.dev>
+In-Reply-To: <242092@nixpkgs.nixlore.dev>
+References: <242092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242111#discussion_r1260364673
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242092#issuecomment-1631889642
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-> @@ -2,27 +2,28 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "aSBzbxL9TOYVQUZBgHI8GHELfx9avRDHh/MWmN+/nY0=";
-> +    sha256 = "sha256-ODhiK0lAN5G9FLBjIdvDl9ya5JKwg8Sv06iDkt44vWc=";
->    };
->  
->    cargoLock = {
-> -    lockFile = ./Cargo.lock;
-> +    lockFile = src + "/Cargo.lock";
-
-That triggers IFD and does not work
+We have another (more complicated) merge conflict in https://github.com/NixOS/nixpkgs/pull/242979/. Do you mind if I take over this PR? It is taking awhile to get committed, and I feel bad that you have to deal with all of these conflicts related to what I've asked you to push.
