@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: 1.18.0 -> 1.19.2
-Date: Wed, 12 Jul 2023 14:06:51 +0000
-Message-ID: <243041.merged.1689170811@nixpkgs.nixlore.dev>
-In-Reply-To: <243041@nixpkgs.nixlore.dev>
-References: <243041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dialog: 1.3-20220728 -> 1.3-20230209
+Date: Wed, 12 Jul 2023 14:29:23 +0000
+Message-ID: <242580.merged.1689172163@nixpkgs.nixlore.dev>
+In-Reply-To: <242580@nixpkgs.nixlore.dev>
+References: <242580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243041
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242580
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95fdc5d83b917bb711f8b4451854dd23dbcb7737.
+Merged into master as bf5f8aa26248bd0eb79b07ed67de5e8f5378cd32.
