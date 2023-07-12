@@ -1,25 +1,15 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaac: init at 1.0-beta182
-Date: Wed, 12 Jul 2023 23:36:44 +0000
-Message-ID: <242764.rc1261821189@nixpkgs.nixlore.dev>
-In-Reply-To: <242764.rc1259149729@nixpkgs.nixlore.dev>
-References: <242764@nixpkgs.nixlore.dev> <242764.rc1259149729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird: 102.13.0 -> 115.0
+Date: Wed, 12 Jul 2023 23:38:59 +0000
+Message-ID: <242970.c1633337538@nixpkgs.nixlore.dev>
+In-Reply-To: <242970@nixpkgs.nixlore.dev>
+References: <242970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242764#discussion_r1261821189
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242970#issuecomment-1633337538
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/yaac/default.nix b/pkgs/applications/radio/yaac/default.nix
-> @@ -0,0 +1,34 @@
-> +{ makeWrapper, lib, stdenv, fetchurl, unzip, jre8 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "1.0-beta181";
-> +  pname = "YAAC";
-> +
-> +  src = fetchurl {
-
-Updated, didn't use initially as wasn't aware. Was tricky with the stripRoot at first. but got it working.
+I think adding it to `extraPatches` on thunderbird-115 is the least invasive way, if we intend to keep our system version in use.
