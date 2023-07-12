@@ -1,22 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teamspeak_client: 3.5.6 -> 3.6.0
-Date: Wed, 12 Jul 2023 15:29:25 +0000
-Message-ID: <242531.rc1261356001@nixpkgs.nixlore.dev>
-In-Reply-To: <242531.rc1260780641@nixpkgs.nixlore.dev>
-References: <242531@nixpkgs.nixlore.dev> <242531.rc1260780641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden: 1.28.0 -> 1.29.0
+Date: Wed, 12 Jul 2023 17:12:13 +0000
+Message-ID: <242492.r1526834136@nixpkgs.nixlore.dev>
+In-Reply-To: <242492@nixpkgs.nixlore.dev>
+References: <242492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242531#discussion_r1261356001
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242492#pullrequestreview-1526834136
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-> @@ -1,19 +1,19 @@
->  { lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, zlib, glib, libpng, freetype, openssl
->  , xorg, fontconfig, qtbase, qtwebengine, qtwebchannel, qtsvg, qtwebsockets, xkeyboard_config
-> -, alsa-lib, libpulseaudio ? null, libredirect, quazip, which, unzip, llvmPackages_10, writeShellScriptBin
-> +, alsa-lib, libpulseaudio ? null, libredirect, quazip, which, unzip, perl, llvmPackages
-
-We now know what causes this. When it happens again, I'll know how to fix it.
+The commit message (and PR title) should mention 1.28.1, not 1.28.0.
