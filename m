@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.django-stubs-ext: 4.2.1 -> 4.2.2
-Date: Wed, 12 Jul 2023 08:37:08 +0000
-Message-ID: <243025.patch.cb9c05039b4b@nixpkgs.nixlore.dev>
-In-Reply-To: <243025@nixpkgs.nixlore.dev>
-References: <243025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "irrd: init at 4.2.6"
+Date: Wed, 12 Jul 2023 08:43:27 +0000
+Message-ID: <242957.c1632097728@nixpkgs.nixlore.dev>
+In-Reply-To: <242957@nixpkgs.nixlore.dev>
+References: <242957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243025/commits/cb9c05039b4b9f11d428f369d9699809f794583c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242957#issuecomment-1632097728
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-stubs-ext/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm somewhat surprised because we use upstream lockfiles in all kinds of places (Npm/Yarn, Ruby, Go, Rust), so they seem to be generally accepted. Lines of code added to nixpkgs can be solved by an FOD fetcher.
 
-diff --git a/pkgs/development/python-modules/django-stubs-ext/default.nix b/pkgs/development/python-modules/django-stubs-ext/default.nix
-index c5ea30c14560..a3bbfd91b0d8 100644
---- a/pkgs/development/python-modules/django-stubs-ext/default.nix
-+++ b/pkgs/development/python-modules/django-stubs-ext/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-stubs-ext";
--  version = "4.2.1";
-+  version = "4.2.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-JpbW99hTg0GwYM/6lWXHLqeX6GZofgQLhtKcrYeZ5f4=";
-+    hash = "sha256-xp0cxG8cTDt4lLaFpQIsKbKjbHz7UuI3YurzV+v8LJg=";
-   };
- 
-   propagatedBuildInputs = [
+This has also landed in the 23.05 release and is running in production setups.
+
+Can you please also adjust the documentation to make this more clear? The documentation currently mentions poetry2nix in this section:
+
+> Packages inside nixpkgs are written by hand. However many tools exist in
+> community to help save time. No tool is preferred at the moment. 
+
+Maybe make this a "**poetry2nix is not allowed inside nixpkgs**", since the current phrasing could be interpreted as "any of the listed tools can be used".
