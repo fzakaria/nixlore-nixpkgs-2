@@ -1,48 +1,59 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bzip2, zstd: Add enableStatic option
-Date: Wed, 12 Jul 2023 22:40:19 +0000
-Message-ID: <243161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bzip2: Add `enableStatic`. See #61575
+Date: Wed, 12 Jul 2023 22:40:20 +0000
+Message-ID: <243161.patch.e73b7f8d63d2@nixpkgs.nixlore.dev>
+In-Reply-To: <243161@nixpkgs.nixlore.dev>
+References: <243161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243161/commits/e73b7f8d63d2f940ab8110001942b5491d07fd28
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-open of #237563 for `staging` instead of `master`.
-
-###### Description of changes
-
-Supports #61575.
-
-The fact that these libs currently force-disable shared libraries when static ones are enabled was found during working on https://github.com/nh2/static-haskell-nix/pull/116.
-
-FYI @jonathanlking @aherrmann
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC from #237563: @l0b0 @SuperSandro2000 @wegank
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243161
-base-commit: 02a21c89b8fcee7f83d40ba03983d2971960fd90
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix |  2 +-
+ pkgs/tools/compression/bzip2/default.nix    | 11 ++++++++---
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index 9c580447a6f4..bf6a3fb96a79 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -29,7 +29,7 @@ in rec {
+   cctools_ = darwin.cctools;
+ 
+   # Avoid debugging larger changes for now.
+-  bzip2_ = bzip2.override (args: { linkStatic = true; });
++  bzip2_ = bzip2.override (args: { enableStatic = true; enableShared = false; });
+ 
+   # Avoid messing with libkrb5 and libnghttp2.
+   curl_ = curlMinimal.override (args: { gssSupport = false; http2Support = false; });
+diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+index be456cf59442..bfab2dbb9467 100644
+--- a/pkgs/tools/compression/bzip2/default.nix
++++ b/pkgs/tools/compression/bzip2/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl
+-, linkStatic ? with stdenv.hostPlatform; isStatic || isCygwin
++, enableStatic ? with stdenv.hostPlatform; isStatic || isCygwin
++, enableShared ? true
+ , autoreconfHook
+ , testers
+ }:
+@@ -47,8 +48,12 @@ in {
+ 
+   outputs = [ "bin" "dev" "out" "man" ];
+ 
+-  configureFlags =
+-    lib.optionals linkStatic [ "--enable-static" "--disable-shared" ];
++  configureFlags = lib.concatLists [
++    (lib.optional enableStatic "--enable-static")
++    (lib.optional (!enableShared) "--disable-shared")
++  ];
++
++  dontDisableStatic = enableStatic;
+ 
+   enableParallelBuilding = true;
+ 
