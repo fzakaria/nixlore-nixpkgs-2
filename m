@@ -1,74 +1,112 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3.pkgs.before-after: init at 1.0.1
-Date: Wed, 12 Jul 2023 17:08:53 +0000
-Message-ID: <243108.patch.d5f3f975a1af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3.pkgs.django-cacheops: update, fix build, refactor to run all tests
+Date: Wed, 12 Jul 2023 17:08:54 +0000
+Message-ID: <243108.patch.1757cd427844@nixpkgs.nixlore.dev>
 In-Reply-To: <243108@nixpkgs.nixlore.dev>
 References: <243108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108/commits/d5f3f975a1af0d2ba46588aa4156da2715874755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108/commits/1757cd42784477a9e8130d0f0c3ea78176161bed
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/before-after/default.nix   | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/before-after/default.nix
+ .../django-cacheops/default.nix               | 51 +++++++++++--------
+ 1 file changed, 29 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/before-after/default.nix b/pkgs/development/python-modules/before-after/default.nix
-new file mode 100644
-index 000000000000..919914d7fd7a
---- /dev/null
-+++ b/pkgs/development/python-modules/before-after/default.nix
-@@ -0,0 +1,35 @@
-+{ buildPythonPackage, fetchPypi, fetchpatch, pytestCheckHook, lib }:
-+
-+buildPythonPackage rec {
-+  pname = "before-after";
-+  version = "1.0.1";
-+
-+  src = fetchPypi {
-+    pname = "before_after";
-+    inherit version;
-+    hash = "sha256-x9T5uLi7UgldoUxLnFnqaz9bnqn9zop7/HLsrg9aP4U=";
-+  };
-+
-+  patches = [
-+    # drop 'mock' dependency for python >=3.3
-+    (fetchpatch {
-+      url = "https://github.com/c-oreills/before_after/commit/cf3925148782c8c290692883d1215ae4d2c35c3c.diff";
-+      hash = "sha256-FYCpLxcOLolNPiKzHlgrArCK/QKCwzag+G74wGhK4dc=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/c-oreills/before_after/commit/11c0ecc7e8a2f90a762831e216c1bc40abfda43a.diff";
-+      hash = "sha256-8YJumF/U8H+hc7rLZLy3UhXHdYJmcuN+O8kMx8yqMJ0=";
-+    })
+diff --git a/pkgs/development/python-modules/django-cacheops/default.nix b/pkgs/development/python-modules/django-cacheops/default.nix
+index 971a65eeb1d5..23b0aad4c5a7 100644
+--- a/pkgs/development/python-modules/django-cacheops/default.nix
++++ b/pkgs/development/python-modules/django-cacheops/default.nix
+@@ -1,27 +1,39 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonRelaxDepsHook
+ , django
+ , funcy
+ , redis
+-, pytest-django
++, six
+ , pytestCheckHook
++, pytest-django
++, mock
++, dill
++, jinja2
++, before-after
+ , pythonOlder
+-, six
++, nettools
++, pkgs
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-cacheops";
+-  version = "6.2";
++  version = "7.0.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-zHP9ChwUeZJT/yCopFeRo8jSgCIXswHnDPoIroGeQ48=";
++    hash = "sha256-Ed3qh90DlWiXikCD2JyJ37hm6lWnpI+2haaPwZiotlA=";
+   };
+ 
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
 +  ];
++  pythonRelaxDeps = [ "funcy" ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "before_after" ];
-+
-+  meta = with lib; {
-+    description = "sugar over the Mock library to help test race conditions";
-+    homepage = "https://github.com/c-oreills/before_after";
-+    maintainers = with maintainers; [ yuka ];
-+    license = licenses.gpl2Only;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index db57e37fba1f..4a4a7d81744a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1272,6 +1272,8 @@ self: super: with self; {
+   propagatedBuildInputs = [
+     django
+     funcy
+@@ -32,23 +44,21 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-django
++    mock
++    dill
++    jinja2
++    before-after
++    nettools
++    pkgs.redis
+   ];
  
-   beaker = callPackage ../development/python-modules/beaker { };
+-  disabledTests = [
+-    # Tests require networking
+-    "test_cached_as"
+-    "test_invalidation_signal"
+-    "test_queryset"
+-    "test_queryset_empty"
+-    "test_lock"
+-    "test_context_manager"
+-    "test_decorator"
+-    "test_in_transaction"
+-    "test_nested"
+-    "test_unhashable_args"
+-    "test_db_agnostic_by_default"
+-    "test_db_agnostic_disabled"
+-  ];
++  preCheck = ''
++    redis-server &
++    while ! redis-cli --scan ; do
++      echo waiting for redis to be ready
++      sleep 1
++    done
++  '';
  
-+  before-after = callPackage ../development/python-modules/before-after { };
-+
-   beancount = callPackage ../development/python-modules/beancount { };
+   DJANGO_SETTINGS_MODULE = "tests.settings";
  
-   beancount-black = callPackage ../development/python-modules/beancount-black { };
+@@ -58,8 +68,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/Suor/django-cacheops/blob/${version}/CHANGELOG";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ onny ];
+-    # No support for funcy > 2
+-    # https://github.com/Suor/django-cacheops/issues/454
+-    broken = true;
+   };
+ }
