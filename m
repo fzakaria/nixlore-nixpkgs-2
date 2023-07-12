@@ -1,41 +1,88 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update argilla
-Date: Wed, 12 Jul 2023 01:45:19 +0000
-Message-ID: <242968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.brotli-asgi: init at 1.4.0
+Date: Wed, 12 Jul 2023 01:45:20 +0000
+Message-ID: <242968.patch.c0457466ce0f@nixpkgs.nixlore.dev>
+In-Reply-To: <242968@nixpkgs.nixlore.dev>
+References: <242968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242968/commits/c0457466ce0f26663eea042b0f2fef04e4ec3e31
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-this updates argilla and adds one more of the optional dependencies.
-tests are still not enabled because there are a bit more optional dependencies missing.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242968
-base-commit: a155c31592472e28f5ac3f52886088d1e72b028a
+ .../python-modules/brotli-asgi/default.nix    | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/brotli-asgi/default.nix
+
+diff --git a/pkgs/development/python-modules/brotli-asgi/default.nix b/pkgs/development/python-modules/brotli-asgi/default.nix
+new file mode 100644
+index 000000000000..8bdd814cfe5e
+--- /dev/null
++++ b/pkgs/development/python-modules/brotli-asgi/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++# build inputs
++, starlette
++, brotli
++# check inputs
++, requests
++, mypy
++, brotlipy
++}:
++let
++  pname = "brotli-asgi";
++  version = "1.4.0";
++in
++buildPythonPackage {
++  inherit pname version;
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "fullonic";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-hQ6CSXnAoUSaKUSmE+2GHZemkFqd8Dc5+OvcUD7/r5Y=";
++  };
++
++  propagatedBuildInputs = [
++    starlette
++    brotli
++  ];
++
++  pythonImportsCheck = [ "brotli_asgi" ];
++
++  nativeCheckInputs = [
++    requests
++    mypy
++    brotlipy
++  ];
++
++  meta = with lib; {
++    description = "A compression AGSI middleware using brotli";
++    homepage = "https://github.com/fullonic/brotli-asgi";
++    license = licenses.mit;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9e0766acfcc4..af4b9d5231d2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1533,6 +1533,8 @@ self: super: with self; {
+ 
+   brotli = callPackage ../development/python-modules/brotli { };
+ 
++  brotli-asgi = callPackage ../development/python-modules/brotli-asgi { };
++
+   brotlicffi = callPackage ../development/python-modules/brotlicffi {
+     inherit (pkgs) brotli;
+   };
