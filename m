@@ -1,29 +1,21 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: drop submodules in favor of Nixpkgs
-Date: Tue, 11 Jul 2023 22:55:38 +0000
-Message-ID: <239291.rc1260362927@nixpkgs.nixlore.dev>
-In-Reply-To: <239291.patch.0e4dd6f8ddb7@nixpkgs.nixlore.dev>
-References: <239291@nixpkgs.nixlore.dev> <239291.patch.0e4dd6f8ddb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linthesia: use latest SDL2_ttf; SDL2_ttf_2_0_15: remove
+Date: Wed, 12 Jul 2023 00:39:58 +0000
+Message-ID: <239186.r1525329408@nixpkgs.nixlore.dev>
+In-Reply-To: <239186@nixpkgs.nixlore.dev>
+References: <239186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239291#discussion_r1260362927
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239186#pullrequestreview-1525329408
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/google-benchmark/default.nix b/pkgs/development/libraries/google-benchmark/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  setBuildSharedLibrary = bool:
-> +    if bool
-> +    then "shared"
-> +    else "static";
-> +in
-> +  stdenv.mkDerivation (finalAttrs: {
-> +    strictDeps = true;
-> +    pname = "benchmark";
+Approved.
 
-There's already a Google benchmark package in Nixpkgs, under the name `gbenchmark`. Can you merge your extra options into the existing one?
+It works on x86_64-linux. 
 
-This all sounds like it'll be really useful if it can be made to work btw!
+(Also, sorry I didn't just push the changes I requested myself)
+
+Reviewed-by: ckiee <ckiee@users.noreply.github.com>
