@@ -1,38 +1,82 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raylib: 4.2.0 -> 4.5.0
-Date: Wed, 12 Jul 2023 22:07:31 +0000
-Message-ID: <243155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raylib: 4.2.0 -> 4.5.0
+Date: Wed, 12 Jul 2023 22:07:32 +0000
+Message-ID: <243155.patch.c033b637a367@nixpkgs.nixlore.dev>
+In-Reply-To: <243155@nixpkgs.nixlore.dev>
+References: <243155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243155/commits/c033b637a367240a2cd84282ec0f7f1857ec6359
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243155
-base-commit: fbb315c0c73f1fe0ad3bdc10fcfe11b796e2945d
+ pkgs/development/libraries/raylib/default.nix | 30 +++++--------------
+ 1 file changed, 7 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
+index c2655a6a380f..7dbd272e436f 100644
+--- a/pkgs/development/libraries/raylib/default.nix
++++ b/pkgs/development/libraries/raylib/default.nix
+@@ -8,15 +8,15 @@
+ , raylib-games
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "raylib";
+-  version = "4.2.0";
++  version = "4.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "raysan5";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-aMIjywcQxki0cKlNznPAMfvrtGj3qcR95D4/BDuPZZM=";
++    repo = "raylib";
++    rev = finalAttrs.version;
++    hash = "sha256-Uqqzq5shDp0AgSBT5waHBNUkEu0LRj70SNOlR5R2yAM=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -27,16 +27,6 @@ stdenv.mkDerivation rec {
+     ++ lib.optional pulseSupport libpulseaudio;
+   propagatedBuildInputs = [ libGLU libX11 ];
+ 
+-  patches = [
+-    # fixes glfw compile error;
+-    # remove with next raylib version > 4.2.0 or when glfw 3.4.0 is released.
+-    (fetchpatch {
+-      url = "https://github.com/raysan5/raylib/commit/2ad7967db80644a25ca123536cf2f6efcb869684.patch";
+-      sha256 = "sha256-/xgzox1ITeoZ91QWdwnJJ+jJ5nJsMHcEgbIEdNYh4NY=";
+-      name = "raylib-glfw-fix.patch";
+-    })
+-  ];
+-
+   # https://github.com/raysan5/raylib/wiki/CMake-Build-Options
+   cmakeFlags = [
+     "-DUSE_EXTERNAL_GLFW=ON"
+@@ -45,12 +35,6 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optional includeEverything "-DINCLUDE_EVERYTHING=ON"
+     ++ lib.optional sharedLib "-DBUILD_SHARED_LIBS=ON";
+ 
+-  # fix libasound.so/libpulse.so not being found
+-  preFixup = ''
+-    ${lib.optionalString alsaSupport "patchelf --add-needed ${alsa-lib}/lib/libasound.so $out/lib/libraylib.so.${version}"}
+-    ${lib.optionalString pulseSupport "patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/libraylib.so.${version}"}
+-  '';
+-
+   passthru.tests = [ raylib-games ];
+ 
+   meta = with lib; {
+@@ -59,6 +43,6 @@ stdenv.mkDerivation rec {
+     license = licenses.zlib;
+     maintainers = with maintainers; [ adamlwgriffiths ];
+     platforms = platforms.linux;
+-    changelog = "https://github.com/raysan5/raylib/blob/${version}/CHANGELOG";
++    changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.version}/CHANGELOG";
+   };
+-}
++})
