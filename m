@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] terraform-providers.opsgenie: 0.6.26 -> 0.6.27
-Date: Wed, 12 Jul 2023 03:21:30 +0000
-Message-ID: <242978.patch.4a4d16288348@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] terraform-providers.spotinst: 1.125.0 -> 1.125.1
+Date: Wed, 12 Jul 2023 03:21:31 +0000
+Message-ID: <242978.patch.99c716fe9428@nixpkgs.nixlore.dev>
 In-Reply-To: <242978@nixpkgs.nixlore.dev>
 References: <242978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242978/commits/4a4d16288348882e2e5df69945ede910ce3e6f24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242978/commits/99c716fe942853ed581e202821cc4ede5754399e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 73558be75472..f831c5885d4a 100644
+index f831c5885d4a..7a5eb8e3030d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -872,11 +872,11 @@
-     "vendorHash": "sha256-TKYKKw6Mrq7hhM+at9VAiVxIpjYeg7AmEIEzfDIJA5M="
+@@ -1052,11 +1052,11 @@
+     "vendorHash": "sha256-NO1r/EWLgH1Gogru+qPeZ4sW7FuDENxzNnpLSKstnE8="
    },
-   "opsgenie": {
--    "hash": "sha256-S3hVBO9amg4uQzwTnkpVBgLdf1+IMhRkDSnZJ6pHXk4=",
-+    "hash": "sha256-3W53oONyPoXSp7fnB2EG512rBXac07nGVevdZ9gezig=",
-     "homepage": "https://registry.terraform.io/providers/opsgenie/opsgenie",
-     "owner": "opsgenie",
-     "repo": "terraform-provider-opsgenie",
--    "rev": "v0.6.26",
-+    "rev": "v0.6.27",
+   "spotinst": {
+-    "hash": "sha256-WQhz7IgIJS4Xf3u9fFqQNNgStbXkd64ri2Zf/C90DMY=",
++    "hash": "sha256-YX0NTJ8T+HVrSiRC0WkA+SVakQ+ggVx/7JYvf3SkmPM=",
+     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
+     "owner": "spotinst",
+     "repo": "terraform-provider-spotinst",
+-    "rev": "v1.125.0",
++    "rev": "v1.125.1",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+     "vendorHash": "sha256-cT/85DbG5U/JPA+rgJ2BhxJA90KBKjg+X+glREiezAg="
    },
