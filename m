@@ -1,40 +1,81 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xq-xml: init at 1.2.1
-Date: Wed, 12 Jul 2023 15:36:52 +0000
-Message-ID: <243093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xq-xml: init at 1.2.1
+Date: Wed, 12 Jul 2023 15:36:53 +0000
+Message-ID: <243093.patch.dd73f358ab30@nixpkgs.nixlore.dev>
+In-Reply-To: <243093@nixpkgs.nixlore.dev>
+References: <243093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243093/commits/dd73f358ab30754f52b97aed9f023ae5ef70c077
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/sibprogrammer/xq
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243093
-base-commit: 9a1074ae6b2e76f8c1ae69a5c467f4097de85516
+ pkgs/tools/text/xml/xq/default.nix | 41 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/text/xml/xq/default.nix
+
+diff --git a/pkgs/tools/text/xml/xq/default.nix b/pkgs/tools/text/xml/xq/default.nix
+new file mode 100644
+index 000000000000..9c6db5bd5fe7
+--- /dev/null
++++ b/pkgs/tools/text/xml/xq/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, testers
++, xq
++}:
++
++buildGoModule rec {
++  pname = "xq";
++  version = "1.2.1";
++
++  src = fetchFromGitHub {
++    owner = "sibprogrammer";
++    repo = "xq";
++    rev = "v${version}";
++    hash = "sha256-Z14x1b25wKNm9fECkNqGJglK/Z8Xq8VHmYfp5aEvvMU=";
++  };
++
++  vendorHash = "sha256-CP4QsrTkFcOLDxnFc0apevXRmXHA9aJSU4AK9+TAxOU=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.commit=${src.rev}"
++    "-X=main.version=${version}"
++  ];
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = xq;
++    };
++  };
++
++  meta = with lib; {
++    description = "Command-line XML and HTML beautifier and content extractor";
++    homepage = "https://github.com/sibprogrammer/xq";
++    changelog = "https://github.com/sibprogrammer/xq/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c585a3a0eeb4..06172b42116f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14486,6 +14486,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+   };
+ 
++  xq-xml = callPackage ../tools/text/xml/xq { };
++
+   xsecurelock = callPackage ../tools/X11/xsecurelock { };
+ 
+   xsel = callPackage ../tools/misc/xsel { };
