@@ -1,35 +1,39 @@
-From: "magnouvean" <c6af1d08-d039-472f-b890-6eaf2e96e961@anonaddy.me>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferdium: 6.3.0 -> 6.4.0
-Date: Wed, 12 Jul 2023 16:48:33 +0000
-Message-ID: <243105.patch.a2b7d875387e@nixpkgs.nixlore.dev>
-In-Reply-To: <243105@nixpkgs.nixlore.dev>
-References: <243105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-protocols: 1.31 -> 1.32
+Date: Wed, 12 Jul 2023 16:57:49 +0000
+Message-ID: <243095.rc1261463413@nixpkgs.nixlore.dev>
+In-Reply-To: <243095.patch.7247d3fe7c4f@nixpkgs.nixlore.dev>
+References: <243095@nixpkgs.nixlore.dev> <243095.patch.7247d3fe7c4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243105/commits/a2b7d875387e245300e3e4f8e6691f18cdcf9aa1
-X-GitHub-Login: magnouvean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243095#discussion_r1261463413
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/ferdium/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
+> @@ -6,14 +6,14 @@
+> [...]
+>    # https://gitlab.freedesktop.org/wayland/wayland-protocols/-/issues/48
+>    doCheck = stdenv.hostPlatform == stdenv.buildPlatform && stdenv.targetPlatform.linker == "bfd" && wayland.withLibraries;
+>  
+>    src = fetchurl {
+>      url = "https://gitlab.freedesktop.org/wayland/${pname}/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
+> -    hash = "sha256-oH+nIu2HZ27AINhncUvJovJMRk2nORLzlwbu71IZ4jg=";
+> +    hash = "sha256-dFl5nTQMgpa2le+FfAfd7yTFoJsJq2p097kmQNKxuhE=";
+>    };
 
-diff --git a/pkgs/applications/networking/instant-messengers/ferdium/default.nix b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-index c68dae7edaa8..22148e9d71a6 100644
---- a/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-@@ -3,10 +3,10 @@
- mkFranzDerivation rec {
-   pname = "ferdium";
-   name = "Ferdium";
--  version = "6.3.0";
-+  version = "6.4.0";
-   src = fetchurl {
-     url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-amd64.deb";
--    sha256 = "sha256-3i3cEGwUXNITABJRXV+xQ2knYjuG1F818EvhLBrVep8=";
-+    sha256 = "sha256-zIGtGmCtQn26rxDsZfPKUZAFnBaWYRhfVJdazPyZ/g0=";
-   };
- 
-   extraBuildInputs = [ xorg.libxshmfence ];
+Why not use `fetchFromGitLab`?
+```nix
+{ fetchFromGitLab }: 
+{
+	src = fetchFromGitLab {
+    	domain = "gitlab.freedesktop.org";
+    	owner = "wayland";
+    	repo = "wayland-protocols";
+    	rev = version;
+    	hash = "sha256-ljMcY59iOdGYeToadCuQ3t0lrBnsBdot+NiT6e+JJ04=";
+  	};
+ }
+```
