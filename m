@@ -1,12 +1,12 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3.pkgs.django-cacheops: update, fix build, refactor to run all tests
-Date: Wed, 12 Jul 2023 18:36:00 +0000
-Message-ID: <243108.rc1261586803@nixpkgs.nixlore.dev>
-In-Reply-To: <243108.rc1261551700@nixpkgs.nixlore.dev>
-References: <243108@nixpkgs.nixlore.dev> <243108.rc1261551700@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2023 18:36:05 +0000
+Message-ID: <243108.rc1261586922@nixpkgs.nixlore.dev>
+In-Reply-To: <243108.rc1261551562@nixpkgs.nixlore.dev>
+References: <243108@nixpkgs.nixlore.dev> <243108.rc1261551562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108#discussion_r1261586803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108#discussion_r1261586922
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/django-cacheops/default.nix b/pkgs/development/python-modules/django-cacheops/default.nix
 > @@ -32,23 +46,16 @@ buildPythonPackage rec {
 > [...]
+> -    "test_in_transaction"
 > -    "test_nested"
 > -    "test_unhashable_args"
 > -    "test_db_agnostic_by_default"
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > -  ];
 > +  preCheck = ''
 > +    ${pkgs.redis}/bin/redis-server &
-> +    sleep 1
 
 Fixed
