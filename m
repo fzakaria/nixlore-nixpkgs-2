@@ -1,27 +1,29 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dialog: 1.3-20220728 -> 1.3-20230209
-Date: Wed, 12 Jul 2023 12:58:48 +0000
-Message-ID: <242580.rc1261143956@nixpkgs.nixlore.dev>
-In-Reply-To: <242580.rc1260864637@nixpkgs.nixlore.dev>
-References: <242580@nixpkgs.nixlore.dev> <242580.rc1260864637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spacy-lookups-data: init at 1.0.3
+Date: Wed, 12 Jul 2023 12:59:06 +0000
+Message-ID: <242842.rc1261144332@nixpkgs.nixlore.dev>
+In-Reply-To: <242842.rc1259875415@nixpkgs.nixlore.dev>
+References: <242842@nixpkgs.nixlore.dev> <242842.rc1259875415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242580#discussion_r1261143956
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242842#discussion_r1261144332
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/dialog/default.nix b/pkgs/tools/misc/dialog/default.nix
-> @@ -3,27 +3,30 @@
+> diff --git a/pkgs/development/python-modules/spacy/lookups-data.nix b/pkgs/development/python-modules/spacy/lookups-data.nix
+> @@ -0,0 +1,37 @@
 > [...]
->    pname = "dialog";
-> -  version = "1.3-20220728";
-> +  version = "1.3-20230209";
->  
->    src = fetchurl {
-> -    url = "ftp://ftp.invisible-island.net/dialog/dialog-${finalAttrs.version}.tgz";
-> -    hash = "sha256-VEGJc9VZpGGwBpX6/mjfYvK8c9UGtDaCHXfKPfRUGQs=";
-> +    url = "https://invisible-island.net/archives/dialog/dialog-${finalAttrs.version}.tgz";
+> +  src = fetchPypi {
+> +    pname = "spacy_lookups_data";
+> +    inherit version;
+> +    hash = "sha256-q2hlVI+4ZtR5CQ4xEIp+Je0ZKhH8sJiW5xFjKM3FK+E=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    setuptools
 
-Yes, that makes a lot of sense.
+Since we use `format = "setuptools"`, we don't need setuptools in buildInputs (or nativeBuildInputs) either.
+
+besides this, LGTM.
