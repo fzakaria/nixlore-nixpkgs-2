@@ -1,19 +1,29 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dialog: 1.3-20220728 -> 1.3-20230209
-Date: Wed, 12 Jul 2023 13:00:08 +0000
-Message-ID: <242580.r1526307799@nixpkgs.nixlore.dev>
-In-Reply-To: <242580@nixpkgs.nixlore.dev>
-References: <242580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird: 102.13.0 -> 115.0
+Date: Wed, 12 Jul 2023 13:08:45 +0000
+Message-ID: <242970.c1632500188@nixpkgs.nixlore.dev>
+In-Reply-To: <242970@nixpkgs.nixlore.dev>
+References: <242970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242580#pullrequestreview-1526307799
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242970#issuecomment-1632500188
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Got a minimal reproduce of the output, but the result does not seem to differ on icu72
+```cpp
+#include <unicode/vtzone.h>
+#include <unicode/ustream.h>
+#include <iostream>
 
-Looks good to me!
+int main() {
+  auto* icuTimezone = icu::VTimeZone::createVTimeZoneByID("Asia/Shanghai");
+  icu::UnicodeString vtimezoneDef;
+  UErrorCode err = U_ZERO_ERROR;
+  icuTimezone->write(vtimezoneDef, err);
+  std::cout << vtimezoneDef << std::endl;
+}
 
-Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
+```
