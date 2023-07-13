@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: fix darwin build
-Date: Thu, 13 Jul 2023 21:17:27 +0000
-Message-ID: <242966.c1634931977@nixpkgs.nixlore.dev>
-In-Reply-To: <242966@nixpkgs.nixlore.dev>
-References: <242966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: unstable-2023-05-01 -> unstable-2023-07-07
+Date: Thu, 13 Jul 2023 21:20:46 +0000
+Message-ID: <242962.r1529259977@nixpkgs.nixlore.dev>
+In-Reply-To: <242962@nixpkgs.nixlore.dev>
+References: <242962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242966#issuecomment-1634931977
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242962#pullrequestreview-1529259977
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something about pyo.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
