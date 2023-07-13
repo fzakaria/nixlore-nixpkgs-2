@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zigHook: init
-Date: Thu, 13 Jul 2023 01:18:30 +0000
-Message-ID: <242397.rc1261870418@nixpkgs.nixlore.dev>
-In-Reply-To: <242397.rc1261217125@nixpkgs.nixlore.dev>
-References: <242397@nixpkgs.nixlore.dev> <242397.rc1261217125@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 01:33:40 +0000
+Message-ID: <242397.rc1261878107@nixpkgs.nixlore.dev>
+In-Reply-To: <242397.rc1261218852@nixpkgs.nixlore.dev>
+References: <242397@nixpkgs.nixlore.dev> <242397.rc1261218852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242397#discussion_r1261870418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242397#discussion_r1261878107
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/zig/setup-hook.sh b/pkgs/development/compilers/zig/setup-hook.sh
 > @@ -0,0 +1,74 @@
 > [...]
+> +    # https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1624227485
+> +    # https://github.com/ziglang/zig/issues/14281#issuecomment-1624220653
+> +
+> +    # Many thanks to the Zig Foundation for their efforts!
 > +
 > +    local zigDefaultBuildFlags="-Drelease-safe -Dcpu=baseline"
 > +
 > +    zigBuildFlags="$zigDefaultBuildFlags $zigBuildFlags"
-> +
-> +    echo "zig build flags: $zigBuildFlags ${zigBuildFlagsArray[@]}"
-> +
-> +    zig build $zigBuildFlags "${zigBuildFlagsArray[@]}"
 
-Good idea!
+It will make the shell script a bit bigger.
