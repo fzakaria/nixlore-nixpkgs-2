@@ -1,44 +1,119 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libayatana-common: init at 0.9.8
-Date: Thu, 13 Jul 2023 17:36:22 +0000
-Message-ID: <243307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libayatana-common: init at 0.9.8
+Date: Thu, 13 Jul 2023 17:36:23 +0000
+Message-ID: <243307.patch.34692813e814@nixpkgs.nixlore.dev>
+In-Reply-To: <243307@nixpkgs.nixlore.dev>
+References: <243307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243307/commits/34692813e8145074722a284aa13b6c3ed4892694
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Working towards #99090.
-
-[libayatana-common](https://github.com/AyatanaIndicators/libayatana-common), collection of code shared by at least 2 Ayatana indicators. Required by Lomiri, since many of its menu elements in the top-right corner connect to either regular upstream Ayatana indicators, or custom indicators using the ayatana system.
-
-There's some Lomiri-specific features that can be enabled, but it needs Lomiri packages that aren't in Nixpkgs yet. I'll start with packaging all the upstream indicators without their Lomiri-specific features because they *should* work outside of Lomiri, although I only really know how to make them appear & do anything outside of Lomiri.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243307
-base-commit: bbf9a8c44fcd841eb9f735697d31861390aa5154
+ .../libraries/libayatana-common/default.nix   | 78 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/libraries/libayatana-common/default.nix
+
+diff --git a/pkgs/development/libraries/libayatana-common/default.nix b/pkgs/development/libraries/libayatana-common/default.nix
+new file mode 100644
+index 000000000000..aa818a04abea
+--- /dev/null
++++ b/pkgs/development/libraries/libayatana-common/default.nix
+@@ -0,0 +1,78 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, gitUpdater
++, testers
++, cmake
++, cmake-extras
++, glib
++, gobject-introspection
++, gtest
++, intltool
++, pkg-config
++, systemd
++, vala
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libayatana-common";
++  version = "0.9.8";
++
++  src = fetchFromGitHub {
++    owner = "AyatanaIndicators";
++    repo = "libayatana-common";
++    rev = finalAttrs.version;
++    hash = "sha256-5cHFjBQ3NgNaoprPrFytnrwBRL7gDG7QZLWomgGBJMg=";
++  };
++
++  postPatch = ''
++    # Queries via pkg_get_variable, can't override prefix
++    substituteInPlace data/CMakeLists.txt \
++      --replace 'DESTINATION "''${SYSTEMD_USER_UNIT_DIR}"' 'DESTINATION "${placeholder "out"}/lib/systemd/user"'
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    gobject-introspection
++    intltool
++    pkg-config
++    vala
++  ];
++
++  buildInputs = [
++    cmake-extras
++    glib
++    systemd
++  ];
++
++  checkInputs = [
++    gtest
++  ];
++
++  cmakeFlags = [
++    "-DENABLE_TESTS=${lib.boolToString finalAttrs.doCheck}"
++    "-DENABLE_LOMIRI_FEATURES=OFF"
++    "-DGSETTINGS_LOCALINSTALL=ON"
++    "-DGSETTINGS_COMPILE=ON"
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    updateScript = gitUpdater { };
++  };
++
++  meta = with lib; {
++    description = "Common functions for Ayatana System Indicators";
++    homepage = "https://github.com/AyatanaIndicators/libayatana-common";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ OPNA2608 ];
++    platforms = platforms.linux;
++    pkgConfigModules = [
++      "libayatana-common"
++    ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fbbf96a987df..b505d7db148a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21961,6 +21961,10 @@ with pkgs;
+ 
+   libavif = callPackage ../development/libraries/libavif { };
+ 
++  libayatana-common = callPackage ../development/libraries/libayatana-common {
++    inherit (lomiri) cmake-extras;
++  };
++
+   libb2 = callPackage ../development/libraries/libb2 { };
+ 
+   libbacktrace = callPackage ../development/libraries/libbacktrace { };
