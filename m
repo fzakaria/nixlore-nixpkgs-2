@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OliverSchr" <OliverSchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.3.23 -> 6.3.25
-Date: Thu, 13 Jul 2023 19:58:06 +0000
-Message-ID: <243318.merged.1689278286@nixpkgs.nixlore.dev>
-In-Reply-To: <243318@nixpkgs.nixlore.dev>
-References: <243318@nixpkgs.nixlore.dev>
+Subject: Package request: getscreenme
+Date: Thu, 13 Jul 2023 19:58:58 +0000
+Message-ID: <243332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243318
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243332
+X-GitHub-Login: OliverSchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50e16b7d3aeff0d1c5d9b040aa2f0f2d7d2bed99.
+**Project description**
+
+Cloud-based software for administration, technical support and remote work.
+
+**Metadata**
+
+* homepage URL: https://getscreen.me/
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243332
