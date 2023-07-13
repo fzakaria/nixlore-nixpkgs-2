@@ -1,40 +1,119 @@
-From: "propet" <propet@users.noreply.github.com>
+From: "luisdomingoaranda" <luisdomingoaranda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kingstvis: init at 3.6.1
-Date: Thu, 13 Jul 2023 18:16:47 +0000
-Message-ID: <243315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kingstvis: init at 3.6.1
+Date: Thu, 13 Jul 2023 18:16:48 +0000
+Message-ID: <243315.patch.183e7ca1b7dc@nixpkgs.nixlore.dev>
+In-Reply-To: <243315@nixpkgs.nixlore.dev>
+References: <243315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315/commits/183e7ca1b7dc0d165923614226fa0b4373203980
 X-GitHub-Login: propet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Kingstvis is a GUI for kingst logic analyzers (http://www.qdkingst.com/)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243315
-base-commit: b42359cd74658bdd60cef1081a2ba5ce563f310c
+ maintainers/maintainer-list.nix               |  9 +++
+ .../science/electronics/kingstvis/default.nix | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 70 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/kingstvis/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3e8e8211c8d8..4df400a0f52e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9853,6 +9853,15 @@
+     githubId = 22085373;
+     name = "Luis Hebendanz";
+   };
++  luisdaranda = {
++    email = "luisdomingoaranda@gmail.com";
++    github = "propet";
++    githubId = 8515861;
++    name = "Luis D. Aranda Sánchez";
++    keys = [{
++      fingerprint = "AB7C 81F4 9E07 CC64 F3E7  BC25 DCAC C6F4 AAFC C04E";
++    }];
++  };
+   luisnquin = {
+     email = "lpaandres2020@gmail.com";
+     matrix = "@luisnquin:matrix.org";
+diff --git a/pkgs/applications/science/electronics/kingstvis/default.nix b/pkgs/applications/science/electronics/kingstvis/default.nix
+new file mode 100644
+index 000000000000..3699aebbbff0
+--- /dev/null
++++ b/pkgs/applications/science/electronics/kingstvis/default.nix
+@@ -0,0 +1,59 @@
++{ buildFHSEnv
++, dbus
++, fetchzip
++, fontconfig
++, freetype
++, glib
++, lib
++, libGL
++, stdenv
++, xkeyboard_config
++, xorg
++, zlib
++}:
++
++let
++  name = "kingstvis";
++  version = "3.6.1";
++  src = fetchzip {
++    url = "http://res.kingst.site/kfs/KingstVIS_v${version}.tar.gz";
++    hash = "sha256-eZJ3RZWdmNx/El3Hh5kUf44pIwdvwOEkRysYBgUkS18=";
++  };
++in
++
++buildFHSEnv {
++  inherit name;
++
++  targetPkgs = pkgs: (with pkgs; [
++    dbus
++    fontconfig
++    freetype
++    glib
++    libGL
++    xkeyboard_config
++    xorg.libICE
++    xorg.libSM
++    xorg.libX11
++    xorg.libXext
++    xorg.libXi
++    xorg.libXrender
++    xorg.libxcb
++    zlib
++  ]);
++
++  extraInstallCommands = ''
++    install -Dvm644 ${src}/Driver/99-Kingst.rules \
++      $out/lib/udev/rules.d/99-Kingst.rules
++  '';
++
++  runScript = "${src}/KingstVIS";
++
++  meta = {
++    description = "Kingst Virtual Instruments Studio, software for logic analyzers";
++    homepage = "http://www.qdkingst.com/";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = [ lib.maintainers.luisdaranda ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b56b102989a3..85d6bd32995a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16256,6 +16256,8 @@ with pkgs;
+ 
+   kind2 = darwin.apple_sdk_11_0.callPackage ../development/compilers/kind2 { };
+ 
++  kingstvis = callPackage ../applications/science/electronics/kingstvis { };
++
+   knightos-genkfs = callPackage ../development/tools/knightos/genkfs { };
+ 
+   regenkfs = callPackage ../development/tools/knightos/regenkfs { };
