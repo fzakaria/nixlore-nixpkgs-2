@@ -1,40 +1,114 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.tbm-utils: improve build and enable tests
-Date: Thu, 13 Jul 2023 22:23:38 +0000
-Message-ID: <243348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tbm-utils: improve build and enable tests
+Date: Thu, 13 Jul 2023 22:23:39 +0000
+Message-ID: <243348.patch.a008b6d8305d@nixpkgs.nixlore.dev>
+In-Reply-To: <243348@nixpkgs.nixlore.dev>
+References: <243348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243348/commits/a008b6d8305d0c871d6290f5a93c1d7c43ec0642
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Prompted by https://github.com/NixOS/nixpkgs/issues/103325#issuecomment-755657639.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243348
-base-commit: 22261c2d21c0ee6c3b60c1f7fddf05566fec7285
+ .../python-modules/tbm-utils/default.nix      | 69 +++++++++++++++----
+ 1 file changed, 54 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tbm-utils/default.nix b/pkgs/development/python-modules/tbm-utils/default.nix
+index bcc5cbbef946..4fa46defe2cb 100644
+--- a/pkgs/development/python-modules/tbm-utils/default.nix
++++ b/pkgs/development/python-modules/tbm-utils/default.nix
+@@ -1,37 +1,76 @@
+-{ lib
++{ stdenv
++, lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , attrs
+ , pendulum
++, poetry-core
+ , pprintpp
++, pytestCheckHook
++, pythonRelaxDepsHook
+ , wrapt
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tbm-utils";
+   version = "2.6.0";
++  format = "pyproject";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1v7pb3yirkhzbv1z5i1qp74vl880f56zvzfj68p08b5jxv64hmr3";
++  src = fetchFromGitHub {
++    owner = "thebigmunch";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-AEKawsAxDSDNkIaXEFFgdEBOY2PpASDrhlDrsnM5eyA=";
+   };
+ 
+-  propagatedBuildInputs = [ attrs pendulum pprintpp wrapt ];
+-
+-  # this versioning was done to prevent normal pip users from encountering
+-  # issues with package failing to build from source, but nixpkgs is better
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "'attrs>=18.2,<19.4'" "'attrs'"
++    substituteInPlace pyproject.toml \
++      --replace 'poetry>=1.0.0' 'poetry-core' \
++      --replace 'poetry.masonry.api' 'poetry.core.masonry.api'
+   '';
+ 
+-  # No tests in archive.
+-  doCheck = false;
++  nativeBuildInputs = [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = [
++    attrs
++    pendulum
++    pprintpp
++    wrapt
++  ];
++
++  pythonRelaxDeps = [
++    "attrs"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = lib.optionals stdenv.isDarwin [
++    # Skip on macOS because /etc/localtime is accessed through the pendulum
++    # library, which is not allowed in a sandboxed build.
++    "test_create_parser_filter_dates"
++    "test_parse_args"
++  ];
++
++  disabledTestPaths = lib.optionals stdenv.isDarwin [
++    # Skip on macOS because /etc/localtime is accessed through the pendulum
++    # library, which is not allowed in a sandboxed build.
++    "tests/test_datetime.py"
++    "tests/test_misc.py"
++  ];
++
++  pythonImportsCheck = [
++    "tbm_utils"
++  ];
+ 
+   meta = {
+     description = "A commonly-used set of utilities";
+     homepage = "https://github.com/thebigmunch/tbm-utils";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/thebigmunch/tbm-utils/blob/${version}/CHANGELOG.md";
++    license = [ lib.licenses.mit ];
+   };
+-
+ }
