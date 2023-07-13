@@ -1,15 +1,31 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Timeshift can't find the .../script.sh to create a snapshot
-Date: Wed, 12 Jul 2023 03:10:04 +0000
-Message-ID: <228728.closed.1689131404@nixpkgs.nixlore.dev>
-In-Reply-To: <228728@nixpkgs.nixlore.dev>
-References: <228728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterspades: init at 0.1.5
+Date: Thu, 13 Jul 2023 14:52:11 +0000
+Message-ID: <228973.rc1262679447@nixpkgs.nixlore.dev>
+In-Reply-To: <228973.patch.f5738361a8d0@nixpkgs.nixlore.dev>
+References: <228973@nixpkgs.nixlore.dev> <228973.patch.f5738361a8d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228728
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228973#discussion_r1262679447
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/games/betterspades/default.nix b/pkgs/games/betterspades/default.nix
+> @@ -0,0 +1,322 @@
+> [...]
+> +    cp ${srcs."log.h"} source/src/log.h
+> +
+> +    cp ${srcs."hashtable.c"} source/src/hashtable.c
+> +    cp ${srcs."hashtable.h"} source/src/hashtable.h
+> +
+> +    cp ${srcs."libdeflate.h"} source/src/../deps/libdeflate.h
+> +
+> +    cp ${bsresources} source/src/../bsresources.zip
+
+```suggestion
+    cp ${srcs."libdeflate.h"} source/deps/libdeflate.h
+
+    cp ${bsresources} source/bsresources.zip
+```
