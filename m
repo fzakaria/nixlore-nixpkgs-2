@@ -1,27 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/x11/display-managers: don't touch graphical-session.target in xsession-wrapper
-Date: Tue, 11 Jul 2023 19:19:24 +0000
-Message-ID: <233981.rc1260175196@nixpkgs.nixlore.dev>
-In-Reply-To: <233981.rc1260174323@nixpkgs.nixlore.dev>
-References: <233981@nixpkgs.nixlore.dev> <233981.rc1260174323@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 05:28:24 +0000
+Message-ID: <233981.c1633570096@nixpkgs.nixlore.dev>
+In-Reply-To: <233981@nixpkgs.nixlore.dev>
+References: <233981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233981#discussion_r1260175196
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233981#issuecomment-1633570096
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-> @@ -27,6 +27,30 @@ let
-> [...]
-> +          esac
-> +        done
-> +      )
-> +
-> +      if [ -z "$session_is_systemd_aware" ]; then
-> +        /run/current-system/systemd/bin/systemctl --user ${action} nixos-fake-graphical-session.target
-> +      fi
-> +  '';
+> However, in GNOME Flashback (XDG_CURRENT_DESKTOP=GNOME-Flashback:GNOME), it does not appear to be the case:
 
-We can't really do that because the same wrapper is used for all sessions, so we have to resort to runtime dispatch.
+It looks like nixosTests.gnome-flashback is [now failing](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.gnome-flashback.x86_64-linux) :eyes:
