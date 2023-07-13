@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_19{,-bin}: 1.9.1 -> 1.9.2
-Date: Thu, 13 Jul 2023 16:35:40 +0000
-Message-ID: <242762.merged.1689266140@nixpkgs.nixlore.dev>
-In-Reply-To: <242762@nixpkgs.nixlore.dev>
-References: <242762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] johnny-reborn: init at unstable-2020-12-06
+Date: Thu, 13 Jul 2023 16:41:59 +0000
+Message-ID: <242958.r1528856392@nixpkgs.nixlore.dev>
+In-Reply-To: <242958@nixpkgs.nixlore.dev>
+References: <242958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242762
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242958#pullrequestreview-1528856392
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee5e438359f45b5344acb0d3dcb1a9291eba63b2.
+Approved.
+
+Ping me 2 days to merge
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
