@@ -1,21 +1,30 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thunderbird: 102.13.0 -> 115.0
-Date: Thu, 13 Jul 2023 12:34:31 +0000
-Message-ID: <242970.c1634165784@nixpkgs.nixlore.dev>
-In-Reply-To: <242970@nixpkgs.nixlore.dev>
-References: <242970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodehun: init at 3.0.2
+Date: Thu, 13 Jul 2023 12:41:29 +0000
+Message-ID: <243027.rc1262502476@nixpkgs.nixlore.dev>
+In-Reply-To: <243027.patch.0c38ea414063@nixpkgs.nixlore.dev>
+References: <243027@nixpkgs.nixlore.dev> <243027.patch.0c38ea414063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242970#issuecomment-1634165784
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243027#discussion_r1262502476
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing the same issue as NickCao.
+> diff --git a/pkgs/development/tools/nodehun/default.nix b/pkgs/development/tools/nodehun/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  postInstallCheck = ''
+> +    # Smoke check: require() works
+> +    export NODE_PATH=$out/lib/node_modules
+> +    echo 'require("nodehun")' | ${nodejs}/bin/node -
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "The Hunspell binding for NodeJS that exposes as much of Hunspell as possible and also adds new features.";
 
-> uncaught exception: ParserError: invalid line (no token ";" or ":") "America/Toronto[2023c]" calStorageHelpers.jsm:83:36
-
-I can confirm that setting `TZ=UTC` works around this issue. 
-
-The failure mode is quite strange. Large parts of the UI just disappear or are made unavailable. But they come back after setting the TZ environment variable. I thought the new UI was a complete disaster, but now it seems to be quite nice.
+```suggestion
+    description = "The Hunspell binding for NodeJS that exposes as much of Hunspell as possible and also adds new features";
+```
+nit: Please remove the trailing period.
