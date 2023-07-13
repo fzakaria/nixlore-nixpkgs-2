@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] chromium: cross compilation support
-Date: Wed, 12 Jul 2023 19:38:45 +0000
-Message-ID: <229265.c1633104475@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 07:37:01 +0000
+Message-ID: <229265.r1527801429@nixpkgs.nixlore.dev>
 In-Reply-To: <229265@nixpkgs.nixlore.dev>
 References: <229265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265#issuecomment-1633104475
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265#pullrequestreview-1527801429
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+Approved.
+
+Looks like quite the ordeal. Nice job! If it builds, then it's fine with me :)
+
+Reviewed-by: michaeladler <michaeladler@users.noreply.github.com>
