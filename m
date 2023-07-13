@@ -1,15 +1,21 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circup: 1.2.1 -> 1.2.3
-Date: Thu, 13 Jul 2023 19:04:31 +0000
-Message-ID: <243314.c1634751138@nixpkgs.nixlore.dev>
-In-Reply-To: <243314@nixpkgs.nixlore.dev>
-References: <243314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
+Date: Thu, 13 Jul 2023 19:07:03 +0000
+Message-ID: <243271.r1529086587@nixpkgs.nixlore.dev>
+In-Reply-To: <243271@nixpkgs.nixlore.dev>
+References: <243271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243314#issuecomment-1634751138
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#pullrequestreview-1529086587
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have nix-update 0.18.0 installed and used `nix-update circup --commit` which didn't add a change log to the commit message.
+Approved.
+
+PR title and commit message should be: `nixos/keyd: ...`.
+
+Other than that, LGTM.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
