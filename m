@@ -1,38 +1,67 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fvim: init at 0.3.548
-Date: Thu, 13 Jul 2023 19:07:42 +0000
-Message-ID: <243322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dotnet/nuget-to-nix: fix myget API URL, print progress messages
+Date: Thu, 13 Jul 2023 19:07:43 +0000
+Message-ID: <243322.patch.ba428c2886f7@nixpkgs.nixlore.dev>
+In-Reply-To: <243322@nixpkgs.nixlore.dev>
+References: <243322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243322/commits/ba428c2886f79a8e317e142b13b3064c8589f0f1
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243322
-base-commit: 13222d8d8684b2da45a64fbd113b65e86b32d873
+ pkgs/build-support/dotnet/nuget-to-nix/default.nix     | 2 ++
+ pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh | 7 ++++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/dotnet/nuget-to-nix/default.nix b/pkgs/build-support/dotnet/nuget-to-nix/default.nix
+index 3fdda4ac68d3..c91a84f86872 100644
+--- a/pkgs/build-support/dotnet/nuget-to-nix/default.nix
++++ b/pkgs/build-support/dotnet/nuget-to-nix/default.nix
+@@ -8,6 +8,7 @@
+ , yq
+ , curl
+ , gnugrep
++, gnused
+ , gawk
+ , dotnet-sdk
+ }:
+@@ -24,6 +25,7 @@ runCommandLocal "nuget-to-nix" {
+       yq
+       curl
+       gnugrep
++      gnused
+       gawk
+       dotnet-sdk
+     ];
+diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+index 86bc4482088b..a9b083c311f8 100755
+--- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
++++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+@@ -21,7 +21,7 @@ excluded_list=$(realpath "${2:-/dev/null}")
+ export DOTNET_NOLOGO=1
+ export DOTNET_CLI_TELEMETRY_OPTOUT=1
+ 
+-mapfile -t sources < <(dotnet nuget list source --format short | awk '/^E / { print $2 }')
++mapfile -t sources < <(dotnet nuget list source --format short | awk '/^E / { print $2 }' | sed 's|api/v2$|api/v3/index.json|')
+ 
+ declare -A base_addresses
+ 
+@@ -34,9 +34,14 @@ done
+ echo "{ fetchNuGet }: ["
+ 
+ cd "$pkgs"
++numPackages=$(ls | wc -l)
++i=1
+ for package in *; do
++  echo "Package $package ($i / $numPackages)" >&2
++  i=$((i+1))
+   cd "$package"
+   for version in *; do
++    echo "  version $version" >&2
+     id=$(xq -r .package.metadata.id "$version/$package".nuspec)
+ 
+     if grep -qxF "$id.$version.nupkg" "$excluded_list"; then
