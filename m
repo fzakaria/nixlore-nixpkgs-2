@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Why is pam_unix required, even if unixAuth = false
-Date: Sun, 09 Jul 2023 19:11:53 +0000
-Message-ID: <104346.c1627800416@nixpkgs.nixlore.dev>
-In-Reply-To: <104346@nixpkgs.nixlore.dev>
-References: <104346@nixpkgs.nixlore.dev>
+Subject: Re: Nullmailer cannot move a failed message out of the queue because of missing directory
+Date: Thu, 13 Jul 2023 08:28:58 +0000
+Message-ID: <104413.c1633799436@nixpkgs.nixlore.dev>
+In-Reply-To: <104413@nixpkgs.nixlore.dev>
+References: <104413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104346#issuecomment-1627800416
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104413#issuecomment-1633799436
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as I said feel free to reopen as soon as you have time to work on it again :D
+fixed with at least 7e626703b0b892181cc1bc700d9b1cc88550243c
