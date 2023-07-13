@@ -1,17 +1,17 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jotta-cli: 0.15.80533 -> 0.15.84961
-Date: Thu, 13 Jul 2023 07:11:52 +0000
-Message-ID: <243210.r1527761936@nixpkgs.nixlore.dev>
-In-Reply-To: <243210@nixpkgs.nixlore.dev>
-References: <243210@nixpkgs.nixlore.dev>
+Subject: Re: perl5.36.0-XML-LibXML test failures on `staging`
+Date: Thu, 13 Jul 2023 07:13:50 +0000
+Message-ID: <243214.c1633693573@nixpkgs.nixlore.dev>
+In-Reply-To: <243214@nixpkgs.nixlore.dev>
+References: <243214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243210#pullrequestreview-1527761936
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243214#issuecomment-1633693573
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Currently bisecting.
 
-Reviewed-by: evenbrenden <evenbrenden@users.noreply.github.com>
+This prevents all of the nixos-vm tests from running.
