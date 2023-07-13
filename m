@@ -1,38 +1,45 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.youtube-quality: add patch for supporting yt-dlp
-Date: Thu, 13 Jul 2023 20:47:26 +0000
-Message-ID: <243335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.youtube-quality: add patch for supporting yt-dlp
+Date: Thu, 13 Jul 2023 20:47:27 +0000
+Message-ID: <243335.patch.9b6aad1bbd6e@nixpkgs.nixlore.dev>
+In-Reply-To: <243335@nixpkgs.nixlore.dev>
+References: <243335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243335/commits/9b6aad1bbd6ef060f4c2c4c6c2cf0fc7ee091da6
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243335
-base-commit: 7bc11802ed276c2d651bd4bf0dc4b0b05434e0bf
+ pkgs/applications/video/mpv/scripts/youtube-quality.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/applications/video/mpv/scripts/youtube-quality.nix b/pkgs/applications/video/mpv/scripts/youtube-quality.nix
+index 5301e4232a06..7fed93d235e8 100644
+--- a/pkgs/applications/video/mpv/scripts/youtube-quality.nix
++++ b/pkgs/applications/video/mpv/scripts/youtube-quality.nix
+@@ -2,6 +2,7 @@
+ , stdenvNoCC
+ , fetchFromGitHub
+ , oscSupport ? false
++, fetchpatch
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+@@ -15,6 +16,14 @@ stdenvNoCC.mkDerivation rec {
+     sha256 = "voNP8tCwCv8QnAZOPC9gqHRV/7jgCAE63VKBd/1s5ic=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Add support for using yt-dlp.
++      url = "https://github.com/jgreco/mpv-youtube-quality/commit/80a8540c449c8ba63a8e0361e6f17ffe7ef7aaf2.patch";
++      hash = "sha256-wbjGF007jUa2rFsbdlRE3JerQkKBy70LKbjp+IwHzKg=";
++    })
++  ];
++
+   dontBuild = true;
+ 
+   installPhase = ''
