@@ -1,17 +1,23 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jitterentropy: 3.3.1 -> 3.4.1
-Date: Thu, 13 Jul 2023 10:49:49 +0000
-Message-ID: <241671.c1634018088@nixpkgs.nixlore.dev>
-In-Reply-To: <241671@nixpkgs.nixlore.dev>
-References: <241671@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.10.4_=E2=86=92_2.11.4?=
+Date: Thu, 13 Jul 2023 11:12:28 +0000
+Message-ID: <241700.c1634056630@nixpkgs.nixlore.dev>
+In-Reply-To: <241700@nixpkgs.nixlore.dev>
+References: <241700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#issuecomment-1634018088
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241700#issuecomment-1634056630
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rng-tools already has a closed PR regarding the timeout behavior. https://github.com/nhorman/rng-tools/pull/178
+Hello, this appears to have made `perl5.36.0-XML-LibXML` fail a few new tests:
 
-I'm currently testing with an adapted package for rng-tools, which sets a larger timeout for the tests, without needing a separate patch. I'll ping you, if it works for me.
+https://github.com/NixOS/nixpkgs/issues/243214
+
+I don't know much about XML (or Perl, really), but I would like to be able to run the nixos-vm tests again, and they depend on `perl5.36.0-XML-LibXML` via `grub`.
+
+Can you suggest a course of action?  Does it look safe to disable/ignore the newly-failing tests in `perl5.36.0-XML-LibXML`?
+
+Thanks,
