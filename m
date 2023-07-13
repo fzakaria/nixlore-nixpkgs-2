@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodehun: init at 3.0.2
-Date: Thu, 13 Jul 2023 16:31:35 +0000
-Message-ID: <243027.c1634547646@nixpkgs.nixlore.dev>
-In-Reply-To: <243027@nixpkgs.nixlore.dev>
-References: <243027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_19{,-bin}: 1.9.1 -> 1.9.2
+Date: Thu, 13 Jul 2023 16:35:40 +0000
+Message-ID: <242762.merged.1689266140@nixpkgs.nixlore.dev>
+In-Reply-To: <242762@nixpkgs.nixlore.dev>
+References: <242762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243027#issuecomment-1634547646
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242762
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am able to build it on Darwin if I run `npm update nan`, copy the updated `packages-lock.json` over the upstream one, and make sure the the `npmDepsHash` is updated accordingly.
+Merged into master as ee5e438359f45b5344acb0d3dcb1a9291eba63b2.
