@@ -1,41 +1,19 @@
-From: "squalus" <squalus@squalus.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] standardnotes: 3.162.8 -> 3.165.9
-Date: Thu, 13 Jul 2023 19:09:05 +0000
-Message-ID: <243323.patch.191348504688@nixpkgs.nixlore.dev>
-In-Reply-To: <243323@nixpkgs.nixlore.dev>
-References: <243323@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_upower:_1.90.0_=E2=86=92_1.90.2?=
+Date: Thu, 13 Jul 2023 19:09:34 +0000
+Message-ID: <243217.r1529090834@nixpkgs.nixlore.dev>
+In-Reply-To: <243217@nixpkgs.nixlore.dev>
+References: <243217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243323/commits/1913485046884d4be5355ac1d02b5b5845e94422
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243217#pullrequestreview-1529090834
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/standardnotes/src.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/standardnotes/src.json b/pkgs/applications/editors/standardnotes/src.json
-index e69b5601250f..afb5f1ebf155 100644
---- a/pkgs/applications/editors/standardnotes/src.json
-+++ b/pkgs/applications/editors/standardnotes/src.json
-@@ -1,13 +1,13 @@
- {
--  "version": "3.162.8",
-+  "version": "3.165.9",
-   "deb": {
-     "x86_64-linux": {
--      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.162.8/standard-notes-3.162.8-linux-amd64.deb",
--      "hash": "sha512-XxSz1ZXCVzNBqX5BQ4nytFla1igEttV/pQ40r3HW6BQfy6yprQqmQ94OMJSx7kpfeQpxnwBMOUsA58QM3W7y1w=="
-+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.165.9/standard-notes-3.165.9-linux-amd64.deb",
-+      "hash": "sha512-DR2wxCi0RgEeAQWbegJv7Zhp6rtO2PWF7RceVNd2KBrLigsRZbRfLVsPLesprKexZoGIryhYvOksecpX51VdUA=="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.162.8/standard-notes-3.162.8-linux-arm64.deb",
--      "hash": "sha512-Y1+89UaPfB+UKiVg3JWo3zwH1rFnjdKuU1CBwIjMblzf1775gEMXicU0n+6FpWTphcVmEeah9VISoq0oBHNHtg=="
-+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.165.9/standard-notes-3.165.9-linux-arm64.deb",
-+      "hash": "sha512-ACYzEHQgw4pPZNgOUSDihAFY1dJ91Tmw3y2Lf1iihiOVcGn4qt5XJS2BG0+/bEWZjp0iuBKsfrlfWfSi6c95Sg=="
-     }
-   }
- }
+Works for me on `staging`. Thank you!
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
