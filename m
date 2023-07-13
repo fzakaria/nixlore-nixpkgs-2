@@ -1,27 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zigHook: init
-Date: Thu, 13 Jul 2023 14:25:05 +0000
-Message-ID: <242397.rc1262642376@nixpkgs.nixlore.dev>
-In-Reply-To: <242397.rc1261215310@nixpkgs.nixlore.dev>
-References: <242397@nixpkgs.nixlore.dev> <242397.rc1261215310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustdesk: 1.1.9 -> 1.2.2
+Date: Thu, 13 Jul 2023 15:11:24 +0000
+Message-ID: <242484.c1634423299@nixpkgs.nixlore.dev>
+In-Reply-To: <242484@nixpkgs.nixlore.dev>
+References: <242484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242397#discussion_r1262642376
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242484#issuecomment-1634423299
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/setup-hook.sh b/pkgs/development/compilers/zig/setup-hook.sh
-> @@ -0,0 +1,74 @@
-> [...]
-> +
-> +addEnvHooks "$targetOffset" zigSetGlobalCacheDir
-> +
-> +if [ -z "${dontUseZigBuild-}" -a -z "${buildPhase-}" ]; then
-> +    buildPhase=zigBuildPhase
-> +fi
-> +
-> +if [ -z "${dontUseZigCheck-}" -a -z "${checkPhase-}" ]; then
-
-I shellcheck'd the whole file.
+rustdesk 1.2.1 has released
+https://github.com/rustdesk/rustdesk/releases/tag/1.2.1
