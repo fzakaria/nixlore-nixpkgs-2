@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go2rtc: 1.5.0 -> 1.6.0
-Date: Thu, 13 Jul 2023 00:08:27 +0000
-Message-ID: <243175.patch.f8d47941a0d0@nixpkgs.nixlore.dev>
-In-Reply-To: <243175@nixpkgs.nixlore.dev>
-References: <243175@nixpkgs.nixlore.dev>
+Subject: `pkgsCross.gnu64.stdenv` fails to build on `x86_64-linux`
+Date: Thu, 13 Jul 2023 00:15:08 +0000
+Message-ID: <243176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243175/commits/f8d47941a0d09c25444db02a29d8e96cc818662c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243176
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/go2rtc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+error: builder for '/nix/store/h1mi656mpg23rj5d7kv4z3alwzgrf3wj-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > /nix/store/c2bq8xsayc90s33fd5xbm1vh5lrmwcfq-coreutils-9.3/bin/install -c -m 644 unwind.h /nix/store/i4zdpqis141x9i5y6iylpq3ddvy79ng8-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0/lib/gcc/x86_64-unknown-linux-gnu/12.3.0/include
+       > /nix/store/51sszqz1d9kpx480scb1vllc00kxlx79-bash-5.2-p15/bin/bash ../../../gcc-12.3.0/libgcc/../mkinstalldirs /nix/store/i4zdpqis141x9i5y6iylpq3ddvy79ng8-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0/lib/gcc/x86_64-unknown-linux-gnu/12.3.0/include
+       > /nix/store/c2bq8xsayc90s33fd5xbm1vh5lrmwcfq-coreutils-9.3/bin/install -c -m 644 ../../../gcc-12.3.0/libgcc/gcov.h /nix/store/i4zdpqis141x9i5y6iylpq3ddvy79ng8-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0/lib/gcc/x86_64-unknown-linux-gnu/12.3.0/include
+       > make[1]: Leaving directory '/build/build/x86_64-unknown-linux-gnu/libgcc'
+       > Moving /nix/store/i4zdpqis141x9i5y6iylpq3ddvy79ng8-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0/x86_64-unknown-linux-gnu/lib/libgcc_s.so to /nix/store/1sc78iyqi0bx2a2dbba2h6jycj58p2hh-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0-lib/x86_64-unknown-linux-gnu/lib/libgcc_s.so
+       > Moving /nix/store/i4zdpqis141x9i5y6iylpq3ddvy79ng8-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0/x86_64-unknown-linux-gnu/lib/libgcc_s.so.1 to /nix/store/1sc78iyqi0bx2a2dbba2h6jycj58p2hh-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0-lib/x86_64-unknown-linux-gnu/lib/libgcc_s.so.1
+       > Removing empty /nix/store/i4zdpqis141x9i5y6iylpq3ddvy79ng8-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0/x86_64-unknown-linux-gnu/lib/ and (possibly) its parents
+       > /nix/store/qr60k7sz61hvv2baadlfv5qjr8q7vlg6-builder.sh: line 243: type: install_name_tool: not found
+       > preFixupLibGccPhase
+       > mv: cannot stat '/nix/store/1sc78iyqi0bx2a2dbba2h6jycj58p2hh-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0-lib/lib/libgcc_s.so': No such file or directory
+       For full logs, run 'nix-store -l /nix/store/h1mi656mpg23rj5d7kv4z3alwzgrf3wj-x86_64-unknown-linux-gnu-stage-static-gcc-12.3.0.drv'.
+error: 1 dependencies of derivation '/nix/store/927jr7zwi4ll0y8d4g1dfx6s7syq5a7h-glibc-x86_64-unknown-linux-gnu-2.37-8.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/2rfx2h31jbsld7p8v3r2c8q7ha39vmqw-x86_64-unknown-linux-gnu-stage-final-gcc-wrapper-12.3.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/7rm333lrks2j5r2hy4dy3g0bxghmn4jz-stdenv-linux.drv' failed to build
+```
 
-diff --git a/pkgs/tools/video/go2rtc/default.nix b/pkgs/tools/video/go2rtc/default.nix
-index 9dbd5ff4a5f6..b35a1b0e6ab6 100644
---- a/pkgs/tools/video/go2rtc/default.nix
-+++ b/pkgs/tools/video/go2rtc/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "go2rtc";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "AlexxIT";
-     repo = "go2rtc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1QCw+/XUV8aoNxo2h+8ud6gx7KMFi4hStf7Ezgg5md8=";
-+    hash = "sha256-QRyzhNGdE7aGXyPxznA0FuVazu96Rd6NiiG1GHjN2ns=";
-   };
- 
--  vendorHash = "sha256-iav7k4HLyXO94qofcHxVxhV8BV2k5oiTtX8kVyxnpoI=";
-+  vendorHash = "sha256-C2bRSzLp86aMF3UIGJ2G5WXvUaLjyhqzPsQkDSI0qb0=";
- 
-   buildFlagArrays = [
-     "-trimpath"
+Broken by https://github.com/NixOS/nixpkgs/pull/238154.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243176
