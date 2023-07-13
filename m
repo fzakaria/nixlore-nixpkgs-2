@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
-Date: Thu, 13 Jul 2023 21:29:20 +0000
-Message-ID: <243169.rc1263070324@nixpkgs.nixlore.dev>
-In-Reply-To: <243169.patch.fed77d170513@nixpkgs.nixlore.dev>
-References: <243169@nixpkgs.nixlore.dev> <243169.patch.fed77d170513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: 10.01.1 -> 10.01.2
+Date: Thu, 13 Jul 2023 21:29:34 +0000
+Message-ID: <243316.c1634946468@nixpkgs.nixlore.dev>
+In-Reply-To: <243316@nixpkgs.nixlore.dev>
+References: <243316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#discussion_r1263070324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243316#issuecomment-1634946468
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/krb5/default.nix b/nixos/modules/config/krb5/default.nix
-> @@ -92,278 +91,94 @@ in {
-> [...]
->      };
->    };
->  
->    ###### implementation
->  
->    config = mkIf cfg.enable {
-> +    environment = {
-> +      systemPackages = [cfg.kerberos];
-
-```suggestion
-      systemPackages = [ cfg.kerberos ];
-```
+Please fix the typo in the commit message
