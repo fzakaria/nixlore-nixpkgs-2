@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.transformers: 4.28.1 -> 4.30.2
-Date: Thu, 13 Jul 2023 11:11:10 +0000
-Message-ID: <243225.c1634055122@nixpkgs.nixlore.dev>
-In-Reply-To: <243225@nixpkgs.nixlore.dev>
-References: <243225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 20230408-112425-69ae8472 -> 20230712-072601-f4abf8fd
+Date: Thu, 13 Jul 2023 11:13:25 +0000
+Message-ID: <243212.merged.1689246805@nixpkgs.nixlore.dev>
+In-Reply-To: <243212@nixpkgs.nixlore.dev>
+References: <243212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243225#issuecomment-1634055122
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243212
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank I know you have interacted with this package before. (just in case you have time).
+Merged into master as f58ef48c1e3c50bf130f07bd0635cc55d589a4dc.
