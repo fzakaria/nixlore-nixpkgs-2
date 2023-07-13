@@ -1,27 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] musescore: 4.0.2 -> 4.1.0
-Date: Thu, 13 Jul 2023 16:15:03 +0000
-Message-ID: <243298.rc1262782820@nixpkgs.nixlore.dev>
-In-Reply-To: <243298.patch.8895d5561454@nixpkgs.nixlore.dev>
-References: <243298@nixpkgs.nixlore.dev> <243298.patch.8895d5561454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
+Date: Thu, 13 Jul 2023 16:17:08 +0000
+Message-ID: <243271.rc1262785109@nixpkgs.nixlore.dev>
+In-Reply-To: <243271.patch.2d3bf20086bf@nixpkgs.nixlore.dev>
+References: <243271@nixpkgs.nixlore.dev> <243271.patch.2d3bf20086bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298#discussion_r1262782820
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#discussion_r1262785109
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-> @@ -8,27 +8,19 @@
+> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
+> @@ -35,24 +32,64 @@ in
 > [...]
-> -      hash = "sha256-tJ2M21i3geO9OsjUQKNatSXTkJ5U9qMT4RLNdJnyoKw=";
-> -    })
-> -  ];
->  
->    cmakeFlags = [
-> -    "-DMUSESCORE_BUILD_CONFIG=release"
-> -    # Disable the _usage_ of the `/bin/crashpad_handler` utility. See:
-> -    # https://github.com/musescore/MuseScore/pull/15577
+> +            settings = {
+> +              main = {
+> +                capslock = "overload(control, esc)";
+> +              };
+> +            };
+> +          };
+> +          external_keyboard = {
+> +            ids = [ "1ea7:0907" ];
 
-Why remove the link to the PR?
+I do not know keyd, but will this config have any effect if you have `ids = [ "*" ]` in another (`default`) config?
