@@ -1,25 +1,15 @@
-From: "OliverSchr" <OliverSchr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: getscreenme
-Date: Thu, 13 Jul 2023 19:58:58 +0000
-Message-ID: <243332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ameba: patch to build against crystal 1.9
+Date: Thu, 13 Jul 2023 19:59:12 +0000
+Message-ID: <243317.merged.1689278352@nixpkgs.nixlore.dev>
+In-Reply-To: <243317@nixpkgs.nixlore.dev>
+References: <243317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243332
-X-GitHub-Login: OliverSchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Cloud-based software for administration, technical support and remote work.
-
-**Metadata**
-
-* homepage URL: https://getscreen.me/
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/243332
+Merged into master as 220db537871846ae122296733a193dee7527aecc.
