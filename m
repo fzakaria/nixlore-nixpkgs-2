@@ -1,13 +1,13 @@
-From: "znewman01" <znewman01@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Thu, 13 Jul 2023 13:13:44 +0000
-Message-ID: <201562.rc1262541673@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 13:38:37 +0000
+Message-ID: <201562.rc1262577348@nixpkgs.nixlore.dev>
 In-Reply-To: <201562.rc1262421734@nixpkgs.nixlore.dev>
 References: <201562@nixpkgs.nixlore.dev> <201562.rc1262421734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1262541673
-X-GitHub-Login: znewman01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1262577348
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  znewman01 = {
 
-I'd like to be taken off, provided you have sufficient other maintainers. I've been a little too busy lately.
+> provided you have sufficient other maintainers.
 
-Thanks for picking this up!
+Unfortunately, we don't :(
