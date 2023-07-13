@@ -1,52 +1,42 @@
-From: "xPMo" <xPMo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [manual] Nextcloud alternate webserver reverse-proxy
-Date: Thu, 13 Jul 2023 04:38:56 +0000
-Message-ID: <243203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: 1.5.2 -> 1.5.3
+Date: Thu, 13 Jul 2023 04:39:52 +0000
+Message-ID: <243204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243203
-X-GitHub-Login: xPMo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243204
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The documentation for Nexcloud under "Using an alternative webserver as reverse-proxy (e.g. `httpd`)" [[source](https://github.com/NixOS/nixpkgs/blob/bb9685919e474fc9cf6873e0d48282be62c8d17c/nixos/modules/services/web-apps/nextcloud.md?plain=1#L130)] [[online](https://nixos.org/manual/nixos/stable/index.html#module-services-nextcloud-httpd)] is insufficient if extra apps are installed from the store or from nix.
+Diff: https://github.com/hashicorp/terraform/compare/v1.5.2...v1.5.3
 
-I figured out a solution for Caddy, but I don't know Apache httpd well enough to contribute the needed config. I've included mine here as reference. The three lines I indicate need to be adapted to httpd for inclusion in the manual. The first one is trivial, the other two probably are too for someone who knows Apache.
-```nix
-  services.nginx.enable = false;
-  services.phpfpm.pools.nextcloud.settings = {
-    "listen.owner" = config.services.caddy.user;
-    "listen.group" = config.services.caddy.group;
-  };
-  # Needed to read /var/lib/nextcloud
-  users.groups.nextcloud.members = [ "nextcloud" config.services.caddy.user ];  # <<< this line
+Changelog: https://github.com/hashicorp/terraform/blob/v1.5.3/CHANGELOG.md
 
-  # Caddy
-  services.caddy = {
-    enable = true;
-    extraConfig = 
-      ''
-      example.tld {
+###### Description of changes
 
-        root * ${config.services.nextcloud.package}
-        root /store-apps/* ${config.services.nextcloud.home}  # <<< these two lines
-        root /nix-apps/* ${config.services.nextcloud.home}    # <<< these two lines
-        encode zstd gzip
+###### Things done
 
-        php_fastcgi unix//${config.services.phpfpm.pools.nextcloud.socket}
-        file_server
-
-        header {
-          Strict-Transport-Security max-age=31536000;
-        }
-
-        redir /.well-known/carddav /remote.php/dav 301
-        redir /.well-known/caldav /remote.php/dav 301
-      }
-      '';
-  };
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/243203
+GitHub: https://github.com/NixOS/nixpkgs/pull/243204
+base-commit: a497c17e3187b73f40c8f0bbabd125bddd41d9cc
