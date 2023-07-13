@@ -1,15 +1,15 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headless: Don't use deprecated vesa.
-Date: Sat, 01 Jul 2023 08:19:05 +0000
-Message-ID: <178610.merged.1688199545@nixpkgs.nixlore.dev>
-In-Reply-To: <178610@nixpkgs.nixlore.dev>
-References: <178610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] importCargoLock: Fix build failure caused by duplicate dependency in Cargo.toml
+Date: Thu, 13 Jul 2023 21:21:09 +0000
+Message-ID: <178714.c1634937068@nixpkgs.nixlore.dev>
+In-Reply-To: <178714@nixpkgs.nixlore.dev>
+References: <178714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178714#issuecomment-1634937068
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87cb1d7cd2b7d55b6add2e91806a26685df0e35a.
+I'm closing this due to no response. Feel free to reopen it anytime you have time to work on it again and still thank you for your contribution.
