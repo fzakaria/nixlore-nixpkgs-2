@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bintools-wrapper: support `lld`'s `-flavor` argument
-Date: Wed, 12 Jul 2023 21:08:51 +0000
-Message-ID: <231960.rc1261727316@nixpkgs.nixlore.dev>
-In-Reply-To: <231960.patch.fc42aef2bf65@nixpkgs.nixlore.dev>
-References: <231960@nixpkgs.nixlore.dev> <231960.patch.fc42aef2bf65@nixpkgs.nixlore.dev>
+Subject: Re: Papirus-icon-theme LibreOffice Calc wrong icon
+Date: Thu, 13 Jul 2023 09:36:05 +0000
+Message-ID: <231862.c1633902558@nixpkgs.nixlore.dev>
+In-Reply-To: <231862@nixpkgs.nixlore.dev>
+References: <231862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231960#discussion_r1261727316
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231862#issuecomment-1633902558
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-> @@ -33,6 +33,22 @@ else
-> [...]
-> +if [[ ${#params[@]} -ge 2 ]] && [[ ${params[0]} == "-flavor" ]]; then
-> +    # As per the link above, only `-flavor <flavor name>` is supported. Not
-> +    # `--flavor`, `-flavor=...`, `/flavor:...`, etc.
-> +    linkFlavor="${params[1]}"
-> +    extraBefore=(-flavor "$linkFlavor" "${extraBefore[@]}")
-> +
-> +    params=("${params[@]:2}")
-> +fi
+So basically the sed expression should be _in the other direction_ now? I am fine merging it trusting the submitter's word that the submitted fix indeed works, of course.
 
-See previous comment.
+I am even fine if the main expressions stays as it is with a TODO comment to drop the sed during the next bump, and it's just the wrapper that does the necessary magic (quick but annoying churnable things going to the wrapper reduces the debugging pain…)
