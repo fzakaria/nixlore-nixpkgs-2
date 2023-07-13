@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moonfire-nvr: init at 0.7.6
-Date: Thu, 13 Jul 2023 20:56:51 +0000
-Message-ID: <243261.rc1263047657@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 20:57:15 +0000
+Message-ID: <243261.rc1263048000@nixpkgs.nixlore.dev>
 In-Reply-To: <243261.patch.045220244eb3@nixpkgs.nixlore.dev>
 References: <243261@nixpkgs.nixlore.dev> <243261.patch.045220244eb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243261#discussion_r1263047657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243261#discussion_r1263048000
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/misc/moonfire-nvr/default.nix b/pkgs/misc/moonfire-nvr/default.nix
 > @@ -0,0 +1,73 @@
 > [...]
+> +    doCheck = false;
+> +  };
 > +  ui = buildNpmPackage {
 > +    inherit version src;
 > +    pname = "${pname}-ui";
 > +    sourceRoot = "source/ui";
 > +    npmDepsHash = "sha256-IpZWgMo6Y3vRn9h495ifMB3tQxobLeTLC0xXS1vrKLA=";
 > +    postInstall = "cp -r build $out/lib/ui";
-> +  };
-> +in symlinkJoin {
 
-It would be better to just copy the ui into the server build to have a more standard build
+We shouldn't do this otherwise reproducing the hash is harder
