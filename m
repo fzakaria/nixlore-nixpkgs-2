@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] evcxr.withPackages for Rust package environments
-Date: Thu, 13 Jul 2023 05:22:39 +0000
-Message-ID: <236407.c1633565564@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 05:56:57 +0000
+Message-ID: <236407.c1633597406@nixpkgs.nixlore.dev>
 In-Reply-To: <236407@nixpkgs.nixlore.dev>
 References: <236407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236407#issuecomment-1633565564
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236407#issuecomment-1633597406
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's ready now for more review, thanks @tjni! I just haven't tried to do the `fd`/`yq-go` thing yet, maybe we can do that near the end if the consensus ends up being that this is mergeable?
+I will review this first thing in the morning (it's nighttime for me right now).
