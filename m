@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nsz: 4.2.1 -> 4.3.0
-Date: Thu, 13 Jul 2023 09:33:02 +0000
-Message-ID: <243236.patch.ec11bccfca72@nixpkgs.nixlore.dev>
-In-Reply-To: <243236@nixpkgs.nixlore.dev>
-References: <243236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 20230408-112425-69ae8472 -> 20230712-072601-f4abf8fd
+Date: Thu, 13 Jul 2023 09:39:37 +0000
+Message-ID: <243212.r1528039595@nixpkgs.nixlore.dev>
+In-Reply-To: <243212@nixpkgs.nixlore.dev>
+References: <243212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243236/commits/ec11bccfca72f9860cc712d65c630ce5693cc8a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243212#pullrequestreview-1528039595
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nsz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/nsz/default.nix b/pkgs/development/python-modules/nsz/default.nix
-index 266fb868641a..88402b340a12 100644
---- a/pkgs/development/python-modules/nsz/default.nix
-+++ b/pkgs/development/python-modules/nsz/default.nix
-@@ -5,13 +5,13 @@
- 
- buildPythonPackage rec {
-   pname = "nsz";
--  version = "4.2.1";
-+  version = "4.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "nicoboss";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-It815Uxxs4T9BM9EypAfPuq4Oy8rgGLpKA79m2xM8N4=";
-+    hash = "sha256-azmUJ3ofLdNwNeIQL/TuPYE98FZ8yXwbJx3wHCo8lw4=";
-   };
- 
-   propagatedBuildInputs = [pycryptodome enlighten zstandard ]
+Nice!
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
