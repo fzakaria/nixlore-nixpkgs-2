@@ -1,44 +1,77 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] test.cross.sanity: init
-Date: Thu, 13 Jul 2023 18:54:55 +0000
-Message-ID: <243321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] test.cross.sanity: init
+Date: Thu, 13 Jul 2023 18:54:56 +0000
+Message-ID: <243321.patch.fb26d16e99a2@nixpkgs.nixlore.dev>
+In-Reply-To: <243321@nixpkgs.nixlore.dev>
+References: <243321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243321/commits/fb26d16e99a2ac71377297d9d37867d9d31f115e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This commit adds `pkgs.test.cross.sanity`, which is meant to be a
+carefully curated list of builds/packages that tend to break when
+refactoring our cross-compilation infrastructure.
 
-This commit adds `pkgs.test.cross.sanity`, which is meant to be a carefully curated list of builds/packages that tend to break when refactoring our cross-compilation infrastructure.
-
-It should strike a balance between being small enough to fit in a single eval (i.e. not so large that hydra-eval-jobs is needed) so we can ask @ofborg to check it, yet should have good examples of things that often break.  So, no buckshot `mapTestOnCross` calls here.
-
-Closes #243320
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It should strike a balance between being small enough to fit in
+a single eval (i.e. not so large that hydra-eval-jobs is needed)
+so we can ask @ofborg to check it, yet should have good examples
+of things that often break.  So, no buckshot `mapTestOnCross`
+calls here.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243321
-base-commit: e36efdd1cf5b37108b129f3b0283769bbef09cea
+ pkgs/test/cross/default.nix | 34 ++++++++++++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+index a5144fe2cef6..f31d6aefbdda 100644
+--- a/pkgs/test/cross/default.nix
++++ b/pkgs/test/cross/default.nix
+@@ -107,10 +107,6 @@ let
+     '';
+   };
+ 
+-in {
+-  gcc = (lib.mapAttrs (_: mapMultiPlatformTest (system: system // {useLLVM = false;})) tests);
+-  llvm = (lib.mapAttrs (_: mapMultiPlatformTest (system: system // {useLLVM = true;})) tests);
+-
+   # see https://github.com/NixOS/nixpkgs/issues/213453
+   # this is a good test of a lot of tricky glibc/libgcc corner cases
+   mbuffer = let
+@@ -120,4 +116,34 @@ in {
+     pkgs.runCommand "test-mbuffer" {} ''
+       echo hello | ${emulator} ${mbuffer}/bin/mbuffer
+     '';
++
++  # This is meant to be a carefully curated list of builds/packages
++  # that tend to break when refactoring our cross-compilation
++  # infrastructure.
++  #
++  # It should strike a balance between being small enough to fit in
++  # a single eval (i.e. not so large that hydra-eval-jobs is needed)
++  # so we can ask @ofborg to check it, yet should have good examples
++  # of things that often break.  So, no buckshot `mapTestOnCross`
++  # calls here.
++  sanity = [
++    #pkgs.mbuffer              # https://github.com/NixOS/nixpkgs/issues/213453
++    #pkgs.pkgsCross.gnu64.bash # https://github.com/NixOS/nixpkgs/issues/243164
++    pkgs.gcc_multi.cc
++    pkgs.pkgsMusl.stdenv
++    pkgs.pkgsLLVM.stdenv
++    pkgs.pkgsStatic.bash
++    pkgs.pkgsCross.arm-embedded.stdenv
++    pkgs.pkgsCross.aarch64-multiplatform.pkgsBuildTarget.gcc
++    #pkgs.pkgsCross.powernv.pkgsBuildTarget.gcc
++    pkgs.pkgsCross.mips64el-linux-gnuabi64.stdenv
++    pkgs.pkgsCross.mips64el-linux-gnuabin32.stdenv
++    pkgs.pkgsCross.mingwW64.stdenv
++  ];
++
++in {
++  gcc = (lib.mapAttrs (_: mapMultiPlatformTest (system: system // {useLLVM = false;})) tests);
++  llvm = (lib.mapAttrs (_: mapMultiPlatformTest (system: system // {useLLVM = true;})) tests);
++
++  inherit mbuffer sanity;
+ }
