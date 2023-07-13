@@ -1,45 +1,71 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] jupyter extensions
-Date: Thu, 13 Jul 2023 07:54:31 +0000
-Message-ID: <243220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.jupyter-contrib-core: init at 0.4.2
+Date: Thu, 13 Jul 2023 07:54:32 +0000
+Message-ID: <243220.patch.e4263f5e9ad6@nixpkgs.nixlore.dev>
+In-Reply-To: <243220@nixpkgs.nixlore.dev>
+References: <243220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243220/commits/e4263f5e9ad6c1e6507c88d02fc588b43c035247
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add the following python packages:
-
-- jupyter-contrib-core
-- jupyter-nbextensions-configurator
-- jupyter-highlight-selected-word
-- jupyter-contrib-nbextensions
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243220
-base-commit: aa2fc5e1ea3ed4fd9606b881bbfaa8173cb51c05
+ .../jupyter-contrib-core/default.nix          | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyter-contrib-core/default.nix
+
+diff --git a/pkgs/development/python-modules/jupyter-contrib-core/default.nix b/pkgs/development/python-modules/jupyter-contrib-core/default.nix
+new file mode 100644
+index 000000000000..0f9c573e3007
+--- /dev/null
++++ b/pkgs/development/python-modules/jupyter-contrib-core/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, jupyter-core
++, notebook
++}:
++
++buildPythonPackage rec {
++  pname = "jupyter-contrib-core";
++  version = "0.4.2";
++
++  src = fetchFromGitHub {
++    owner = "jupyter-contrib";
++    repo = "jupyter_contrib_core";
++    rev = "refs/tags/${version}";
++    hash = "sha256-UTtK+aKxBFkqKuHrt1ox8vdHyFz/9HiKFl7U4UQcG88=";
++  };
++
++  propagatedBuildInputs = [
++    jupyter-core
++    notebook
++  ];
++
++  pythonImportsCheck = [ "jupyter_contrib_core" ];
++
++  meta = with lib; {
++    description = "Common utilities for jupyter-contrib projects";
++    homepage = "https://github.com/jupyter-contrib/jupyter_contrib_core";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 581be328051b..d0d1f13d1188 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5429,6 +5429,8 @@ self: super: with self; {
+ 
+   jupyter-client = callPackage ../development/python-modules/jupyter-client { };
+ 
++  jupyter-contrib-core = callPackage ../development/python-modules/jupyter-contrib-core { };
++
+   jupyter_console = callPackage ../development/python-modules/jupyter_console { };
+ 
+   jupyter-core = callPackage ../development/python-modules/jupyter-core { };
