@@ -1,13 +1,13 @@
-From: "GeopJr" <GeopJr@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Thu, 13 Jul 2023 15:22:49 +0000
-Message-ID: <242681.rc1262721933@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 15:27:31 +0000
+Message-ID: <242681.rc1262727685@nixpkgs.nixlore.dev>
 In-Reply-To: <242681.rc1262708766@nixpkgs.nixlore.dev>
 References: <242681@nixpkgs.nixlore.dev> <242681.rc1262708766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1262721933
-X-GitHub-Login: GeopJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1262727685
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +, libadwaita
 > +, gtk3
 
-I should probably fix this upstream but gtk4 provides `gtk4-update-icon-cache`
+Or i can just patch this :D It works
