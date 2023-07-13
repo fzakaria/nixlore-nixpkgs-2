@@ -1,36 +1,49 @@
-From: "chayleaf" <chayleaf-git@pavluk.org>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] maintainers: add chayleaf
-Date: Thu, 13 Jul 2023 10:32:56 +0000
-Message-ID: <243243.patch.69316a8b4aa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] vips: build PNG support using libspng instead of libpng
+Date: Thu, 13 Jul 2023 10:32:57 +0000
+Message-ID: <243243.patch.e5aa87f73111@nixpkgs.nixlore.dev>
 In-Reply-To: <243243@nixpkgs.nixlore.dev>
 References: <243243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/69316a8b4aa5addf343a1d0bd85b974ef7a3913e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/e5aa87f73111291a8f6c9738b059976a12e1ebc4
 X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This has better performance and is the upstream libvips preferred option.
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/graphics/vips/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 53f162af62ab..7f28a553a0c8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2845,6 +2845,13 @@
-     githubId = 6608071;
-     name = "Charles Huyghues-Despointes";
-   };
-+  chayleaf = {
-+    email = "chayleaf-nix@pavluk.org";
-+    github = "chayleaf";
-+    githubId = 9590981;
-+    matrix = "@chayleaf:matrix.pavluk.org";
-+    name = "Anna Pavlyuk";
-+  };
-   chekoopa = {
-     email = "chekoopa@mail.ru";
-     github = "chekoopa";
+diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
+index 9c4099783e0c..a068bb8c0dc1 100644
+--- a/pkgs/tools/graphics/vips/default.nix
++++ b/pkgs/tools/graphics/vips/default.nix
+@@ -22,7 +22,7 @@
+ , libtiff
+ , fftw
+ , lcms2
+-, libpng
++, libspng
+ , libimagequant
+ , imagemagick
+ , pango
+@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
+     libtiff
+     fftw
+     lcms2
+-    libpng
++    libspng
+     libimagequant
+     imagemagick
+     pango
+@@ -101,7 +101,6 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [
+     "-Dcgif=disabled"
+-    "-Dspng=disabled"
+     "-Dpdfium=disabled"
+     "-Dnifti=disabled"
+   ] ++ lib.optionals (!stdenv.isDarwin) [
