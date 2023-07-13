@@ -1,46 +1,47 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] vips: Add cgif
-Date: Thu, 13 Jul 2023 10:33:01 +0000
-Message-ID: <243243.patch.0c6070c15ebf@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] libreoffice-bin: 7.4.3 -> 7.4.7
+Date: Thu, 13 Jul 2023 10:33:02 +0000
+Message-ID: <243243.patch.8e089e7135b2@nixpkgs.nixlore.dev>
 In-Reply-To: <243243@nixpkgs.nixlore.dev>
 References: <243243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/0c6070c15ebfeb5a67dff99c465cc54f778b3fa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/8e089e7135b2e8af8d3057ade80f9181d2ee3368
 X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/vips/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/office/libreoffice/darwin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
-index a068bb8c0dc1..5166f46aa9bb 100644
---- a/pkgs/tools/graphics/vips/default.nix
-+++ b/pkgs/tools/graphics/vips/default.nix
-@@ -35,6 +35,7 @@
- , libjxl
- , openslide
- , libheif
-+, cgif
- }:
+diff --git a/pkgs/applications/office/libreoffice/darwin/default.nix b/pkgs/applications/office/libreoffice/darwin/default.nix
+index eb5097a1b0e3..815eb78144d5 100644
+--- a/pkgs/applications/office/libreoffice/darwin/default.nix
++++ b/pkgs/applications/office/libreoffice/darwin/default.nix
+@@ -9,21 +9,21 @@
+ let
+   appName = "LibreOffice.app";
+   scriptName = "soffice";
+-  version = "7.4.3";
++  version = "7.4.7";
  
- stdenv.mkDerivation rec {
-@@ -92,6 +93,7 @@ stdenv.mkDerivation rec {
-     libjxl
-     openslide
-     libheif
-+    cgif
-   ] ++ lib.optionals stdenv.isDarwin [ ApplicationServices Foundation ];
+   dist = {
+     aarch64-darwin = rec {
+       arch = "aarch64";
+       archSuffix = arch;
+       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
+-      sha256 = "cf95f9ecd4451d27e8304cea3ba116675267bdf75f08fbb60e0d8917f86edc04";
++      sha256 = "d02513c6a58f35cb0da6880f76be3f4b3a620daaa9ce5c244d6efc40ed26a273";
+     };
  
-   # Required by .pc file
-@@ -100,7 +102,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
--    "-Dcgif=disabled"
-     "-Dpdfium=disabled"
-     "-Dnifti=disabled"
-   ] ++ lib.optionals (!stdenv.isDarwin) [
+     x86_64-darwin = rec {
+       arch = "x86_64";
+       archSuffix = "x86-64";
+       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
+-      sha256 = "fe569ba23bb74eb3e86974537dd80e504debe5fd8526a00edbad6be4da18986a";
++      sha256 = "c8ae0cbaa043b30718a4ac0ca93369e887fe6a46bb3618cea054bffaafd8b8e2";
+     };
+   };
+ in
