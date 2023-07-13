@@ -1,44 +1,53 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "Lorenz Brun" <lorenz@brun.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: supply Rust compiler for M115+
-Date: Thu, 13 Jul 2023 18:50:53 +0000
-Message-ID: <243319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: supply Rust compiler for M115+
+Date: Thu, 13 Jul 2023 18:50:54 +0000
+Message-ID: <243319.patch.7261c52fedfe@nixpkgs.nixlore.dev>
+In-Reply-To: <243319@nixpkgs.nixlore.dev>
+References: <243319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243319/commits/7261c52fedfef95079c401f86d36cfbc4cbbc85c
 X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Chromium has recently started integrating Rust [1] and as of M115 this
+infrastructure is enabled, thus Chromium either requires the bundled
+binary Rust compiler (which won't work in NixOS without modification) or
+a custom one. This configures the nixpkgs Rust compiler for Chromium.
 
-Chromium has recently started integrating Rust [1] and as of M115 this infrastructure is enabled, thus Chromium either requires the bundled binary Rust compiler (which won't work in NixOS without modification) or a custom one. This configures the nixpkgs Rust compiler for Chromium.
-
-M115 doesn't actually contain any production Rust code, so we don't actually know if this fully works and we're definitely still missing bindgen, but for the time being this makes it work and is a sane starting position.
+M115 doesn't actually contain any production Rust code, so we don't
+actually know if this fully works and we're definitely still missing
+bindgen, but for the time being this makes it work and is a sane
+starting position.
 
 [1] https://security.googleblog.com/2023/01/supporting-use-of-rust-in-chromium.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243319
-base-commit: c9e26d7d3a86e78971ba3588623a9c61d4ffd262
+ pkgs/applications/networking/browsers/chromium/common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 5e7323a858fb..36e25939962a 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -9,6 +9,7 @@
+ , python3, perl
+ , which
+ , llvmPackages
++, rustc
+ # postPatch:
+ , pkgsBuildHost
+ # configurePhase:
+@@ -308,6 +309,11 @@ let
+       # To fix the build as we don't provide libffi_pic.a
+       # (ld.lld: error: unable to find library -l:libffi_pic.a):
+       use_system_libffi = true;
++    } // lib.optionalAttrs (chromiumVersionAtLeast "115") {
++      # Use nixpkgs Rust compiler instead of the one shipped by Chromium.
++      # We do intentionally not set rustc_version as nixpkgs will never do incremental
++      # rebuilds, thus leaving this empty is fine.
++      rust_sysroot_absolute = "${rustc}";
+     } // lib.optionalAttrs proprietaryCodecs {
+       # enable support for the H.264 codec
+       proprietary_codecs = true;
