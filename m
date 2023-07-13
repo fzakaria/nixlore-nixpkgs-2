@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfarranger: 1.9.2 -> 1.10.0
-Date: Thu, 13 Jul 2023 18:42:15 +0000
-Message-ID: <243233.merged.1689273735@nixpkgs.nixlore.dev>
-In-Reply-To: <243233@nixpkgs.nixlore.dev>
-References: <243233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circup: 1.2.1 -> 1.2.3
+Date: Thu, 13 Jul 2023 18:45:31 +0000
+Message-ID: <243314.c1634726327@nixpkgs.nixlore.dev>
+In-Reply-To: <243314@nixpkgs.nixlore.dev>
+References: <243314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243233
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243314#issuecomment-1634726327
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bea85f8859839cd6ea279b136651639d42dc13e.
+> I used nix-update, what makes you think I didn't?
+
+Because the changelog is not part of the commit message. `nix-update` adds the changelog. Not sure when the feature was added to `nix-update` but it's already present for a while.
