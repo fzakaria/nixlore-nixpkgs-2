@@ -1,13 +1,13 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.speechbrain: init at 0.5.14
-Date: Thu, 13 Jul 2023 21:22:03 +0000
-Message-ID: <243290.rc1263065609@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 21:22:51 +0000
+Message-ID: <243290.rc1263066145@nixpkgs.nixlore.dev>
 In-Reply-To: <243290.rc1263048791@nixpkgs.nixlore.dev>
 References: <243290@nixpkgs.nixlore.dev> <243290.rc1263048791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243290#discussion_r1263065609
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243290#discussion_r1263066145
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "0.5.14";
 > +
 
-Perhaps something in the Python infrastructure falls back to `setuptools`, I'm not sure. I prefer to include it for clarity, but I'm not sure what is "correct".
+@SuperSandro2000 you have an opinion on this ?
