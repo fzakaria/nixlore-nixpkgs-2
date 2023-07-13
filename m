@@ -1,49 +1,37 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/55] cups: 2.4.2 -> 2.4.5
-Date: Thu, 13 Jul 2023 13:40:57 +0000
-Message-ID: <243275.patch.48c670a036db@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/55] dbus: 1.14.6 -> 1.14.8
+Date: Thu, 13 Jul 2023 13:40:58 +0000
+Message-ID: <243275.patch.d8ff95e70be1@nixpkgs.nixlore.dev>
 In-Reply-To: <243275@nixpkgs.nixlore.dev>
 References: <243275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243275/commits/48c670a036db4bdd7fc01b88f2617e065f80f6bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243275/commits/d8ff95e70be1380a77ddd83f5a379c45cb04c896
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit b283645a1d74eabea4cd9efea0483735770bbf4b)
 ---
- pkgs/misc/cups/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/dbus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index 75dab9a828d3..84c3a62f6298 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -24,24 +24,15 @@
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index f984f3310300..53e3c0be22ec 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -19,11 +19,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "cups";
--  version = "2.4.2";
-+  version = "2.4.5";
+   pname = "dbus";
+-  version = "1.14.6";
++  version = "1.14.8";
  
    src = fetchurl {
-     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
--    sha256 = "sha256-8DzLQLCH0eMJQKQOAUHcu6Jj85l0wg658lIQZsnGyQg=";
-+    sha256 = "sha256-mkBN5V90UlsKaFHfDP3r+hIVrsDnwve+a5sJtpFvsAA=";
+     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${version}.tar.xz";
+-    sha256 = "sha256-/SvfG7idw2WkZTG/9jFTbyKw0cbVzixcXlm1UmWz1ms=";
++    sha256 = "sha256-pr1brFzxnww8WUva4lZaCVaWmApoOg7zfLYhLgk73jU=";
    };
  
-   outputs = [ "out" "lib" "dev" "man" ];
- 
--  patches = [
--    (fetchpatch {
--      # https://www.openwall.com/lists/oss-security/2023/06/01/1
--      name = "CVE-2023-32324.patch";
--      url = "https://github.com/OpenPrinting/cups/commit/fd8bc2d32589d1fd91fe1c0521be2a7c0462109e.patch";
--      hash = "sha256-Q0Pw+MC7KE5VEiugY+GFtvPERG8x6ngNHUsWTEaDCHA=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace cups/testfile.c \
-       --replace 'cupsFileFind("cat", "/bin' 'cupsFileFind("cat", "${coreutils}/bin'
+   patches = lib.optional stdenv.isSunOS ./implement-getgrouplist.patch;
