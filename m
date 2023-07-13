@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multiviewer-for-f1: init at 1.24.1
-Date: Thu, 13 Jul 2023 21:12:44 +0000
-Message-ID: <243291.rc1263059289@nixpkgs.nixlore.dev>
-In-Reply-To: <243291.patch.5e496c9a72be@nixpkgs.nixlore.dev>
-References: <243291@nixpkgs.nixlore.dev> <243291.patch.5e496c9a72be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbiton: 2.62.5 -> 2.62.6
+Date: Thu, 13 Jul 2023 21:12:48 +0000
+Message-ID: <243246.r1529251440@nixpkgs.nixlore.dev>
+In-Reply-To: <243246@nixpkgs.nixlore.dev>
+References: <243246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243291#discussion_r1263059289
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243246#pullrequestreview-1529251440
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/multiviewer-for-f1/default.nix b/pkgs/applications/video/multiviewer-for-f1/default.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin $out/share
-> +    mv -t $out/share usr/share/* usr/lib/multiviewer-for-f1
-> +
-> +    makeWrapper $out/share/multiviewer-for-f1/"MultiViewer for F1" $out/bin/multiviewer-for-f1 \
+Approved.
 
-```suggestion
-    makeWrapper "$out/share/multiviewer-for-f1/MultiViewer for F1" $out/bin/multiviewer-for-f1 \
-```
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
