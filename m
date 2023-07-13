@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kingstvis: init at 3.6.1
-Date: Thu, 13 Jul 2023 20:05:29 +0000
-Message-ID: <243315.rc1263005744@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 20:06:00 +0000
+Message-ID: <243315.rc1263006129@nixpkgs.nixlore.dev>
 In-Reply-To: <243315.patch.183e7ca1b7dc@nixpkgs.nixlore.dev>
 References: <243315@nixpkgs.nixlore.dev> <243315.patch.183e7ca1b7dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#discussion_r1263005744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#discussion_r1263006129
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/electronics/kingstvis/default.nix b/pkgs/applications/science/electronics/kingstvis/default.nix
 > @@ -0,0 +1,72 @@
 > [...]
-> +      sha256 = "sha256-WWLlUm7031E8v5EVobXpNo9sURh+S4aVfmhDlWjK7qA=";
-> +    };
+> +    # Install udev rule
+> +    install -Dvm644 ${pkg.outPath}/Driver/99-Kingst.rules  \
+> +      $out/lib/udev/rules.d/99-Kingst.rules
+> +  '';
 > +
-> +    dontBuild = true;
-> +    installPhase = ''
-> +      cp -R . $out
-> +    '';
-> +  });
+> +  meta = {
+> +    description = "Kingst Virtual Instruments Studio. Software for logic analyzers.";
+> +    homepage = "http://www.qdkingst.com/";
 
-If we are just unpacking the files, we could also inline this to avoid the extra derivation
+not https!?
