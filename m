@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tunnelx: init at 2023-07-nix
-Date: Thu, 13 Jul 2023 20:08:44 +0000
-Message-ID: <239739.merged.1689278924@nixpkgs.nixlore.dev>
-In-Reply-To: <239739@nixpkgs.nixlore.dev>
-References: <239739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafx2: rename output binary
+Date: Thu, 13 Jul 2023 20:49:16 +0000
+Message-ID: <239612.c1634898489@nixpkgs.nixlore.dev>
+In-Reply-To: <239612@nixpkgs.nixlore.dev>
+References: <239612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239739
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239612#issuecomment-1634898489
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cbe570fc895f644bc87a9303e8911556445f5b4.
+Are you still interested in getting this done?
