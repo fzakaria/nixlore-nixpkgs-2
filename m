@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] homepage-dashboard: init at 0.6.21
-Date: Thu, 13 Jul 2023 08:14:05 +0000
-Message-ID: <243094.r1527858955@nixpkgs.nixlore.dev>
-In-Reply-To: <243094@nixpkgs.nixlore.dev>
-References: <243094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.django-cacheops: update, fix build, refactor to run all tests
+Date: Thu, 13 Jul 2023 08:14:54 +0000
+Message-ID: <243108.c1633778905@nixpkgs.nixlore.dev>
+In-Reply-To: <243108@nixpkgs.nixlore.dev>
+References: <243108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243094#pullrequestreview-1527858955
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108#issuecomment-1633778905
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi,
-
-I just added a few comments.
+@ofborg build python3.pkgs.django-cacheops
