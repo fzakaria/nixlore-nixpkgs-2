@@ -1,29 +1,19 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwarden-cli: build from source
-Date: Thu, 13 Jul 2023 19:13:19 +0000
-Message-ID: <218923.rc1262962172@nixpkgs.nixlore.dev>
-In-Reply-To: <218923.rc1259756300@nixpkgs.nixlore.dev>
-References: <218923@nixpkgs.nixlore.dev> <218923.rc1259756300@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 19:15:48 +0000
+Message-ID: <218923.c1634764463@nixpkgs.nixlore.dev>
+In-Reply-To: <218923@nixpkgs.nixlore.dev>
+References: <218923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218923#discussion_r1262962172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218923#issuecomment-1634764463
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/bitwarden/cli.nix b/pkgs/tools/security/bitwarden/cli.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +, buildNpmPackage
-> +, nodejs-18_x
-> +, fetchFromGitHub
-> +, python3
-> +}:
-> +
-> +let
-> +  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs-18_x; };
+> Running `npm prune` within `apps/cli` doesn't seem to work so I'm unsure how to correctly get rid of the unnecessary dependencies.
 
-We usually just still have packages use latest nodejs until it's a problem, but also a lot of the upstreams I've dealt with only leave very outdated runtimes in there when it works fine on newer, non-EOL versions
+Yeah the prune step should be handled by install hook now anyway. The fact that it leaves root-level project deps in that aren't necessary definitely seems like an npm bug, but I'm not sure how to coerce it to Do The Right Thing and also not quite sure in the npm sources where the bug is
 
-I don't mind too much either way and nodejs_18 is still fine enough, so I'll mark this resolved
+I'll assume the closure increase is okay enough for now, but I'll try to either fix the npm bug or come up with a workaround for the install hook to successfully prune workspace deps (now whether I'll end up needing to temporarily rename the root-level packages.json or what, we'll see)
