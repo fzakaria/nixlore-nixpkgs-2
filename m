@@ -1,18 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/ananicy: add extraTypes, extraCgroups
-Date: Thu, 13 Jul 2023 23:00:17 +0000
-Message-ID: <242309.c1635033196@nixpkgs.nixlore.dev>
-In-Reply-To: <242309@nixpkgs.nixlore.dev>
-References: <242309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 24.1.4 -> 25.0.0
+Date: Thu, 13 Jul 2023 23:42:55 +0000
+Message-ID: <242353.c1635060938@nixpkgs.nixlore.dev>
+In-Reply-To: <242353@nixpkgs.nixlore.dev>
+References: <242353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242309#issuecomment-1635033196
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242353#issuecomment-1635060938
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Then you could also have an extraPackages options behaving a bit like what hardware.opengl does, which can be used to add packages implementing ananicy rules.
-You could then buildEnv something from each derivation's /etc/ananicy.d.
-
-i don't feel a need to that right now so later
+#243360
