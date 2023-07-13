@@ -1,99 +1,40 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pulsar: init at 3.4.0
-Date: Thu, 13 Jul 2023 14:59:06 +0000
-Message-ID: <243288.patch.46f48e86a8b7@nixpkgs.nixlore.dev>
-In-Reply-To: <243288@nixpkgs.nixlore.dev>
-References: <243288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nullmailer: allow users in the nullmailer group to send mails
+Date: Thu, 13 Jul 2023 15:03:14 +0000
+Message-ID: <243289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288/commits/46f48e86a8b7f0ff2535e0ec55cb767c3a296c98
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243289
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pulsar/default.nix         | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/pulsar/default.nix
+In combination with https://github.com/NixOS/nixpkgs/pull/231673 this allows hardened services to use nullmailer's sendmail.
 
-diff --git a/pkgs/development/python-modules/pulsar/default.nix b/pkgs/development/python-modules/pulsar/default.nix
-new file mode 100644
-index 000000000000..472b9cb0527a
---- /dev/null
-+++ b/pkgs/development/python-modules/pulsar/default.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, cmake
-+, pkg-config
-+, libpulsar
-+, pybind11
-+, certifi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pulsar";
-+  version = "3.4.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "apache";
-+    repo = "pulsar-client-python";
-+    rev = "v${version}";
-+    hash = "sha256-WcD88s8V4AT/juW0qmYHdtYzrS3hWeom/4r8TETlmFE=";
-+  };
-+
-+  disabled = pythonOlder "3.7";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libpulsar
-+    pybind11
-+  ];
-+
-+  preBuild = ''
-+    make -j$NIX_BUILD_CORES
-+    make install
-+    cd ..
-+  '';
-+
-+  propagatedBuildInputs = [
-+    certifi
-+  ];
-+
-+  # Requires to setup a cluster
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "pulsar"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Apache Pulsar Python client library";
-+    homepage = "https://pulsar.apache.org/docs/next/client-libraries-python/";
-+    changelog = "https://github.com/apache/pulsar-client-python/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ gaelreyrol ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b030a14a79b4..d7b1bca45799 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10297,6 +10297,8 @@ self: super: with self; {
- 
-   pulsectl-asyncio = callPackage ../development/python-modules/pulsectl-asyncio { };
- 
-+  pulsar = callPackage ../development/python-modules/pulsar { };
-+
-   pulsectl = callPackage ../development/python-modules/pulsectl { };
- 
-   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243289
+base-commit: 6e7938422dd95d4a1b19a0fb8a3bf3f3fa42b5ab
