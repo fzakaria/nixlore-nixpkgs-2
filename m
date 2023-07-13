@@ -1,27 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.speechbrain: init at 0.5.14
-Date: Thu, 13 Jul 2023 21:18:31 +0000
-Message-ID: <243290.rc1263063228@nixpkgs.nixlore.dev>
-In-Reply-To: <243290.rc1263062139@nixpkgs.nixlore.dev>
-References: <243290@nixpkgs.nixlore.dev> <243290.rc1263062139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntp: 4.2.8p15 -> 4.2.8p17
+Date: Thu, 13 Jul 2023 21:20:42 +0000
+Message-ID: <243342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243290#discussion_r1263063228
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243342
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hyperpyyaml/default.nix b/pkgs/development/python-modules/hyperpyyaml/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    repo = pname;
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-tC4kLJAY9MVgjWwU2Qu0rPCVDw7CjKVIciRZgYhnR9I=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    pyyaml
-> +    ruamel-yaml
+###### Description of changes
 
-Yes, it relies on both of them: https://github.com/speechbrain/HyperPyYAML/blob/1855d6172c3866a3c2c2e87e32ade0cd79abeff3/setup.py#L21
+Fixes CVE-2023-26555, CVE-2023-26551, CVE-2023-26552, CVE-2023-26553 and CVE-2023-26554.
+
+Release announcement:
+https://www.ntp.org/support/securitynotice/4_2_8p17-release-announcement/
+https://www.ntp.org/support/securitynotice/4_2_8p16-release-announcement/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243342
+base-commit: 1bd1fb753989cbe471a2aafa848e99f9c6666172
