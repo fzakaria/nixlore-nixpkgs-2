@@ -1,29 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openscad-lsp: init at 1.2.5
-Date: Thu, 13 Jul 2023 15:32:05 +0000
-Message-ID: <243285.rc1262733346@nixpkgs.nixlore.dev>
-In-Reply-To: <243285.patch.72fa91b9db07@nixpkgs.nixlore.dev>
-References: <243285@nixpkgs.nixlore.dev> <243285.patch.72fa91b9db07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixpkgs/NixOS manuals: devmode feature
+Date: Thu, 13 Jul 2023 15:37:16 +0000
+Message-ID: <243062.rc1262739487@nixpkgs.nixlore.dev>
+In-Reply-To: <243062.patch.a064709342b6@nixpkgs.nixlore.dev>
+References: <243062@nixpkgs.nixlore.dev> <243062.patch.a064709342b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243285#discussion_r1262733346
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243062#discussion_r1262739487
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/openscad-lsp/default.nix b/pkgs/development/tools/language-servers/openscad-lsp/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/tools/nix/web-devmode.nix b/pkgs/tools/nix/web-devmode.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +  doCheck = false;
+> +  # After each build, the output is copied to that directory.
+> +  # Using rsync here, instead of `cp`, to get as close to an atomic
+> +  # directory copy operation as possible. `--delay-updates` should
+> +  # also go towards that.
+> +  build_and_copy = pkgs.writeShellScriptBin "build_and_copy" ''
+> +    set -euxo pipefail
 > +
-> +  meta = with lib; {
-> +    description = "A LSP (Language Server Protocol) server for OpenSCAD";
-> +    homepage = "https://github.com/Leathong/openscad-LSP";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ c-h-johnson ];
-> +    mainProgram = "openscad-lsp";
+> +    # `--no-out-link`: changes to pwd trigger build (infinite rebuild loop)
 
-```suggestion
-```
-`mainProgram` is not needed here because it is the same value as `pname`.
+you can still use an out link in a temporary place out of the source directory you're building from. without the link the newly built manual may be deleted by a concurrently running garbage collection (though admittedly that won't be too much of an issue here)
