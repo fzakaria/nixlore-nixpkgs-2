@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Thu, 13 Jul 2023 22:22:46 +0000
-Message-ID: <237439.rc1263102841@nixpkgs.nixlore.dev>
-In-Reply-To: <237439.rc1263000645@nixpkgs.nixlore.dev>
-References: <237439@nixpkgs.nixlore.dev> <237439.rc1263000645@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 22:24:02 +0000
+Message-ID: <237439.rc1263103455@nixpkgs.nixlore.dev>
+In-Reply-To: <237439.rc1263005997@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev> <237439.rc1263005997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1263102841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1263103455
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/top-level/named-hierarchy-files.nix b/pkgs/top-level/named-hierarchy-files.nix
 > @@ -0,0 +1,108 @@
 > [...]
-> +# This is why everything here is computed in a `let in` binding at the top.
-> +let
+> +        (name: _: baseDirectory + "/${shard}/${name}/package.nix")
+> +        (readDir (baseDirectory + "/${shard}"));
 > +
-> +  # We don't _need_ `lib` here, but importing it wouldn't be detrimental to performance either because of Nix's `import` cache
-> +  inherit (builtins) attrNames elemAt length mapAttrs readDir;
-> +
-> +  # Warning: Do not make this configurable, otherwise the `import` evaluation cache won't work!
-> +  baseDirectory = ../by-name;
+> +  # Merge the name mappings of all shards between the indices start (inclusive) and end (exclusive)
+> +  # This ignores any potential duplicates for efficiency
+> +  # Invariant: start < end
+> +  # Type: Int -> Int -> AttrsOf Path
+> +  binaryMerge = start: end:
 
-It shouldn't be in `lib` (yet) because it's only an internal standard for now. The suggested `isAttrs` test should take care of ensuring this, I'll do that.
+Not sure what you mean to say with that, the suggestion to move the invariant into the function sounds okay though
