@@ -1,28 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [treewide] Zig: update packages for Zig hook framework
-Date: Thu, 13 Jul 2023 19:58:58 +0000
-Message-ID: <242565.c1634827287@nixpkgs.nixlore.dev>
-In-Reply-To: <242565@nixpkgs.nixlore.dev>
-References: <242565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] python3Packages.nix-prefetch-github: 6.0.1 -> 7.0.0
+Date: Thu, 13 Jul 2023 20:05:34 +0000
+Message-ID: <243018.rc1263005815@nixpkgs.nixlore.dev>
+In-Reply-To: <243018.rc1262981930@nixpkgs.nixlore.dev>
+References: <243018@nixpkgs.nixlore.dev> <243018.rc1262981930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242565#issuecomment-1634827287
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018#discussion_r1263005815
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Softwares converted
+> diff --git a/pkgs/applications/blockchains/solana-validator/update.sh b/pkgs/applications/blockchains/solana-validator/update.sh
+> @@ -1,9 +1,9 @@
+>  #!/usr/bin/env nix-shell
+> -#! nix-shell -i oil -p jq sd nix-prefetch-github ripgrep
+> +#! nix-shell -i oil -p jq moreutils nix-prefetch-github sd
 
-- [x] zls
-- [x] zf (bugged)
-- [x] waylock
-- [x] river
-- [x] mepo
-- [x] blackshades
-- [x] linuxwave
-- [x] clipbuzz
-- [x] findup 
-- [x] ncdu
-- [ ] bmake
-- [x] colorstorm
+good idea, done!
