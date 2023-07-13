@@ -1,13 +1,13 @@
-From: "znewman01" <znewman01@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Thu, 13 Jul 2023 14:35:05 +0000
-Message-ID: <201562.rc1262656003@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 15:47:18 +0000
+Message-ID: <201562.rc1262751525@nixpkgs.nixlore.dev>
 In-Reply-To: <201562.rc1262421734@nixpkgs.nixlore.dev>
 References: <201562@nixpkgs.nixlore.dev> <201562.rc1262421734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1262656003
-X-GitHub-Login: znewman01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1262751525
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  znewman01 = {
 
-Ahh, okay. I do still use osquery every day so feel free to leave me in.
+Nice, thank you!
+
+Also, if you don't answer to notifications, nobody will blame you and you could still remove your self form the maintainer list when you want.
