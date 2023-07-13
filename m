@@ -1,15 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Tofixrs" <Tofixrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] thunderbirdPackages.thunderbird-115: init at 115.0
-Date: Thu, 13 Jul 2023 09:22:28 +0000
-Message-ID: <243227.c1633880853@nixpkgs.nixlore.dev>
-In-Reply-To: <243227@nixpkgs.nixlore.dev>
-References: <243227@nixpkgs.nixlore.dev>
+Subject: Cant mount a ntfs drive in thunar with boot.supportedFileSystems = ["nfts"]; enabled
+Date: Thu, 13 Jul 2023 09:25:50 +0000
+Message-ID: <243234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243227#issuecomment-1633880853
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243234
+X-GitHub-Login: Tofixrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps wait with switching the `thunderbird-bin` default on 23.05?  The older one will remain supported upstream for more than a month, and we haven't had that much testing so far.
+### Describe the bug
+Cant mount a ntfs drive in thunar with boot.supportedFileSystems = ["nfts"]; enabled
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.38, NixOS, 23.11 (Tapir), 23.11pre503276.f2406198ea0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos"`
+ - channels(tofix): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243234
