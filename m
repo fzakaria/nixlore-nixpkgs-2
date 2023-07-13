@@ -1,15 +1,27 @@
-From: "GeopJr" <GeopJr@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Thu, 13 Jul 2023 15:18:18 +0000
-Message-ID: <242681.c1634434440@nixpkgs.nixlore.dev>
-In-Reply-To: <242681@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 15:19:07 +0000
+Message-ID: <242681.rc1262717553@nixpkgs.nixlore.dev>
+In-Reply-To: <242681.rc1262708766@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev> <242681.rc1262708766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#issuecomment-1634434440
-X-GitHub-Login: GeopJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1262717553
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM overall! Ideally gi-crystal would move into its own package, decoupled from Collision, as other gtk4 + Crystal apps might be packaged for nix in the future (like https://github.com/hugopl/tijolo and https://github.com/hugopl/rtfm), each with their own dependencies (not just libadwaita)
+> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+> @@ -0,0 +1,63 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, callPackage
+> +, crystal
+> +, libadwaita
+> +, gtk3
+
+Package `gtk3` provide `gtk-update-icon-cache` command needed by `make install`
+```
+> make: gtk-update-icon-cache: No such file or directory
+```
