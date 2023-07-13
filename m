@@ -1,27 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] musescore: 4.0.2 -> 4.1.0
-Date: Thu, 13 Jul 2023 16:25:08 +0000
-Message-ID: <243298.rc1262793418@nixpkgs.nixlore.dev>
-In-Reply-To: <243298.rc1262782820@nixpkgs.nixlore.dev>
-References: <243298@nixpkgs.nixlore.dev> <243298.rc1262782820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
+Date: Thu, 13 Jul 2023 16:26:06 +0000
+Message-ID: <243271.rc1262795321@nixpkgs.nixlore.dev>
+In-Reply-To: <243271.patch.2d3bf20086bf@nixpkgs.nixlore.dev>
+References: <243271@nixpkgs.nixlore.dev> <243271.patch.2d3bf20086bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298#discussion_r1262793418
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#discussion_r1262795321
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-> @@ -8,27 +8,19 @@
+> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
+> @@ -35,24 +32,64 @@ in
 > [...]
-> -      hash = "sha256-tJ2M21i3geO9OsjUQKNatSXTkJ5U9qMT4RLNdJnyoKw=";
-> -    })
-> -  ];
->  
->    cmakeFlags = [
-> -    "-DMUSESCORE_BUILD_CONFIG=release"
-> -    # Disable the _usage_ of the `/bin/crashpad_handler` utility. See:
-> -    # https://github.com/musescore/MuseScore/pull/15577
+> +            {
+> +              ids = ''
+> +                [ids]
+> +                ${concatStringsSep "\n" options.ids}
+> +              '';
+> +              passAsFile = [ "ids" ];
+> +            } ''
+> +            cat $idsPath <(echo) ${settingsFormat.generate "keyd-${name}.conf" options.settings} >$out
 
-The cmake flags that are mentioned there were renamed, but I agree that some link to more details are useful, I linked the musescore issue instead.
+This looks a bit complicated.
+
+Maybe I miss something, but I do not understand why `ids` is not in `settings`. Putting `ids` into `settings` makes generating config files much easier.
+
+Turning a list to a space-separated string can be done in the `apply` of `mkOption`.
