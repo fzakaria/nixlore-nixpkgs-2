@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briar-desktop: 0.4.0-beta -> 0.5.0-beta
-Date: Thu, 13 Jul 2023 03:41:09 +0000
-Message-ID: <243048.merged.1689219669@nixpkgs.nixlore.dev>
-In-Reply-To: <243048@nixpkgs.nixlore.dev>
-References: <243048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vips: Improve GIF and PNG support
+Date: Thu, 13 Jul 2023 03:42:53 +0000
+Message-ID: <243024.merged.1689219773@nixpkgs.nixlore.dev>
+In-Reply-To: <243024@nixpkgs.nixlore.dev>
+References: <243024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243048
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243024
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dcac467930a4cffbc627d72c6f74cb098e0e6a6.
+Merged into master as e2261431b73a7e7f0e40bbd1a9f35e090381ecf1.
