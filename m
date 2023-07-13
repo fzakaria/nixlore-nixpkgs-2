@@ -1,42 +1,61 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] systemd: 253.5 -> 254.3
-Date: Thu, 13 Jul 2023 10:29:39 +0000
-Message-ID: <243242@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] systemdMinimal: expose `withRepart` flag and disable it
+Date: Thu, 13 Jul 2023 10:29:40 +0000
+Message-ID: <243242.patch.18b500811c26@nixpkgs.nixlore.dev>
+In-Reply-To: <243242@nixpkgs.nixlore.dev>
+References: <243242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242/commits/18b500811c2676bb2da63594403e581c7c899206
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- brings systemd to v254
-- multiple fixes as always
-- `pkgsMusl.systemdMinimal` builds, the full one, doesn't
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+systemd-repart relies on cryptsetup to perform LUKS operations,
+therefore, it's not suitable for systemdMinimal.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243242
-base-commit: 749e19a64ff6588392db6fbb8a2d80cacbc2fd8a
+ pkgs/os-specific/linux/systemd/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix            | 1 +
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 338f0c7463c0..ca04180cbcb8 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -92,6 +92,7 @@
+ , withCompression ? true  # adds bzip2, lz4, xz and zstd
+ , withCoredump ? true
+ , withCryptsetup ? true
++, withRepart ? true
+ , withDocumentation ? true
+ , withEfi ? stdenv.hostPlatform.isEfi
+ , withFido2 ? true
+@@ -146,6 +147,7 @@ assert withCoredump -> withCompression;
+ assert withHomed -> withCryptsetup;
+ assert withHomed -> withPam;
+ assert withUkify -> withEfi;
++assert withRepart -> withCryptsetup;
+ 
+ let
+   wantCurl = withRemote || withImportd;
+@@ -498,6 +500,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dlibidn2=${lib.boolToString withLibidn2}"
+     "-Dfirstboot=${lib.boolToString withFirstboot}"
+     "-Dsysusers=${lib.boolToString withSysusers}"
++    "-Drepart=${lib.boolToString withRepart}"
+     "-Dquotacheck=false"
+     "-Dldconfig=false"
+     "-Dsmack=true"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8daf93956be1..bbfc1c4662c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28973,6 +28973,7 @@ with pkgs;
+     withCompression = false;
+     withCoredump = false;
+     withCryptsetup = false;
++    withRepart = false;
+     withDocumentation = false;
+     withEfi = false;
+     withFido2 = false;
