@@ -1,19 +1,32 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vcpkg: init at 2023-08-02
-Date: Thu, 13 Jul 2023 14:21:54 +0000
-Message-ID: <240543.c1634336173@nixpkgs.nixlore.dev>
-In-Reply-To: <240543@nixpkgs.nixlore.dev>
-References: <240543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tensorflow-lite: 2.5.0 -> 2.13.0, switch build to bazel
+Date: Thu, 13 Jul 2023 14:35:40 +0000
+Message-ID: <240333.c1634359882@nixpkgs.nixlore.dev>
+In-Reply-To: <240333@nixpkgs.nixlore.dev>
+References: <240333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240543#issuecomment-1634336173
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240333#issuecomment-1634359882
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I swear I'm not dead! I started the improvements on my side.
 
-Basically, vcpkg didn't allow at the time to set the path of the downloads and the path of the install tree separately. Now we'll be able to not do this fiddling with the symbolic links, and have one directory with installed packages in the home directory.
+> ### test the output artifact
+> 
+> I have not done anything with the `.so` file yet that falls out of the build right now. We should manually verify that the final artifact is working, add tests or make Bazel run tests.
 
-It will enable to do `vcpkg install fmt` without manifest mode, which didn't work with my initial work. I'll try to push as fast as I can, and it the worst case I'll push it as a package improvement.
+I ran the `benchmark_model` binary with some random model, which shows me that the produced artifacts are working.
+
+> ### add options to optimize the output
+> 
+> Should we tell Bazel more about the target, like which instruction set extensions to target?
+
+Running `benchmark_model` and comparing with TensorFlow Lite 2.5.0 from current nixpkgs I saw inference performance improve, but a larger memory footprint and a much larger initialization time, so performance does not look broken to me, which should be good enough for now.
+
+> ### merge with the regular tensorflow package
+> 
+> It might make sense for tensorfow-lite to live on as a configuration of the regular Bazel-based build of Tensorflow right away or later on. I am not sure if that would be a good/better approach than having a completely different package. Feedback on this is welcome especially by people who have contributed to or work a lot with this or the regular Tensorflow package.
+
+I think this should stay as is for now untli somone offers an opinion on it.
