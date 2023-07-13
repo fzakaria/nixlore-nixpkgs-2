@@ -1,38 +1,34 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyserial-asyncio: enable on darwin
-Date: Thu, 13 Jul 2023 08:04:13 +0000
-Message-ID: <243222.patch.989e727d9cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <243222@nixpkgs.nixlore.dev>
-References: <243222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jupyter extensions
+Date: Thu, 13 Jul 2023 08:04:36 +0000
+Message-ID: <243220.c1633763655@nixpkgs.nixlore.dev>
+In-Reply-To: <243220@nixpkgs.nixlore.dev>
+References: <243220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243222/commits/989e727d9cbcf39fc367f1f4a1660f745fa1edbd
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243220#issuecomment-1633763655
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyserial-asyncio/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 243220` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyserial-asyncio/default.nix b/pkgs/development/python-modules/pyserial-asyncio/default.nix
-index 16e02df4798c..34bfacb9c0c5 100644
---- a/pkgs/development/python-modules/pyserial-asyncio/default.nix
-+++ b/pkgs/development/python-modules/pyserial-asyncio/default.nix
-@@ -20,6 +20,8 @@ buildPythonPackage rec {
-     pyserial
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [
-     "serial_asyncio"
-   ];
-@@ -29,6 +31,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/pyserial/pyserial-asyncio";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
--    platforms = platforms.linux;
-   };
- }
+  16 packages built:
+
+- python310Packages.jupyter-contrib-core
+- python310Packages.jupyter-contrib-core.dist
+- python310Packages.jupyter-contrib-nbextensions
+- python310Packages.jupyter-contrib-nbextensions.dist
+- python310Packages.jupyter-highlight-selected-word
+- python310Packages.jupyter-highlight-selected-word.dist
+- python310Packages.jupyter-nbextensions-configurator
+- python310Packages.jupyter-nbextensions-configurator.dist
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-contrib-core.dist
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.jupyter-contrib-nbextensions.dist
+- python311Packages.jupyter-highlight-selected-word
+- python311Packages.jupyter-highlight-selected-word.dist
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyter-nbextensions-configurator.dist
