@@ -1,28 +1,25 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libretranslate: init
-Date: Thu, 13 Jul 2023 13:58:36 +0000
-Message-ID: <243050.rc1262604966@nixpkgs.nixlore.dev>
-In-Reply-To: <243050.rc1261058926@nixpkgs.nixlore.dev>
-References: <243050@nixpkgs.nixlore.dev> <243050.rc1261058926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix for python 3.11
+Date: Thu, 13 Jul 2023 13:59:27 +0000
+Message-ID: <242877.rc1262606134@nixpkgs.nixlore.dev>
+In-Reply-To: <242877.rc1260203511@nixpkgs.nixlore.dev>
+References: <242877@nixpkgs.nixlore.dev> <242877.rc1260203511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050#discussion_r1262604966
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242877#discussion_r1262606134
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/libretranslate.nix b/nixos/modules/services/web-apps/libretranslate.nix
-> @@ -0,0 +1,203 @@
-> [...]
-> +        };
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -114,6 +114,10 @@ stdenv.mkDerivation {
+>      sha256 = "sha256-KlmIbixcds6GyKYt1fx5BxDIrU7msrgDdYo9Va/KJR4=";
+>    });
+>  
+> +  postPatch = lib.optional (enablePython && (version == "1.79.0" || version == "1.80.0")) ''
+> +    sed -i '/Py_TPFLAGS_HAVE_GC/d' libs/python/src/object/enum.cpp
+> +  '';
 > +
-> +        locations."= /favicon.ico" = {
-> +          alias = "${cfg.package.static-compressed}/favicon.ico";
-> +        };
-> +
-> +        locations."^~ /static/" = {
-> +          alias = "${cfg.package.static-compressed}/";
 
-I don't remember encountering this error.
-Wouldn't this make the configuration more complicated? The current variant is used in gitea/forgejo too.
+Done, I don't know why my previous tests were wrong, but I can confirm this is working now. I added you as co-autho on the commit :)
