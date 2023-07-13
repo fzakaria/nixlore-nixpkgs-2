@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nut: update forgotten FOD, various cleanups
-Date: Mon, 10 Jul 2023 14:57:54 +0000
-Message-ID: <233031.c1629142664@nixpkgs.nixlore.dev>
-In-Reply-To: <233031@nixpkgs.nixlore.dev>
-References: <233031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: keep kernel config after build
+Date: Thu, 13 Jul 2023 07:46:24 +0000
+Message-ID: <232859.c1633737458@nixpkgs.nixlore.dev>
+In-Reply-To: <232859@nixpkgs.nixlore.dev>
+References: <232859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233031#issuecomment-1629142664
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232859#issuecomment-1633737458
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #242658
+I don't have a strong opinion here, it is just a suggestion for simpler investigations of an annoying Linux build problem - especially when handling with config input files (`manualConfig` attribute).
+
+To me it was very helpful to debug https://github.com/NixOS/nixpkgs/pull/232861
