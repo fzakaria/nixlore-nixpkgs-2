@@ -1,19 +1,27 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] allow setuid and setgid wrappers to run in user namespaces
-Date: Thu, 13 Jul 2023 11:14:40 +0000
-Message-ID: <231673.r1528198615@nixpkgs.nixlore.dev>
-In-Reply-To: <231673@nixpkgs.nixlore.dev>
-References: <231673@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 19:56:23 +0000
+Message-ID: <231673.rc1262998138@nixpkgs.nixlore.dev>
+In-Reply-To: <231673.patch.0e4b8a05b2ed@nixpkgs.nixlore.dev>
+References: <231673@nixpkgs.nixlore.dev> <231673.patch.0e4b8a05b2ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231673#pullrequestreview-1528198615
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231673#discussion_r1262998138
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
+> @@ -177,6 +178,17 @@ int main(int argc, char **argv) {
+> [...]
+>  
+> +    unsigned int ruid, euid, suid, rgid, egid, sgid;
+> +    ASSERT(!getresuid(&ruid, &euid, &suid));
+> +    ASSERT(!getresgid(&rgid, &egid, &sgid));
+> +
+> +    // If true, then we did not benefit from setuid privilege escalation,
+> +    // where the original uid is still in ruid and different from euid == suid.
+> +    int no_suid = ruid == euid && euid == suid;
 
-I ran in to this issue recently and can confirm this patch fixes it. Thank you!
-
-Reviewed-by: majiru <majiru@users.noreply.github.com>
+I do prefer () for readability
