@@ -1,37 +1,21 @@
-From: "Laurens M" <118958751+basedtheorem@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uhk-agent: 2.1.2 -> 3.0.0
-Date: Thu, 13 Jul 2023 10:14:40 +0000
-Message-ID: <243240.patch.b412ff87116b@nixpkgs.nixlore.dev>
-In-Reply-To: <243240@nixpkgs.nixlore.dev>
-References: <243240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] femtolisp: init at 2023-07-12
+Date: Thu, 13 Jul 2023 10:20:16 +0000
+Message-ID: <243160.c1633968243@nixpkgs.nixlore.dev>
+In-Reply-To: <243160@nixpkgs.nixlore.dev>
+References: <243160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243240/commits/b412ff87116b930e54da8cac218282d73c1fd309
-X-GitHub-Login: need-4-sleep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243160#issuecomment-1633968243
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://github.com/UltimateHackingKeyboard/agent/releases/tag/v3.0.0)
----
- pkgs/os-specific/linux/uhk-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Besides, lgtm
+> 
+> Thank you! I did have to change the meta.platforms back to just linux, there is currently an issue with getting it to compile on darwin related to endian.h include path shenanigans.
 
-diff --git a/pkgs/os-specific/linux/uhk-agent/default.nix b/pkgs/os-specific/linux/uhk-agent/default.nix
-index f75d8578833c..74c4972f85f5 100644
---- a/pkgs/os-specific/linux/uhk-agent/default.nix
-+++ b/pkgs/os-specific/linux/uhk-agent/default.nix
-@@ -1,11 +1,11 @@
- { appimageTools, lib, fetchurl }:
- let
-   pname = "uhk-agent";
--  version = "2.1.2";
-+  version = "3.0.0";
-   src = fetchurl {
-     url = "https://github.com/UltimateHackingKeyboard/agent/releases/download/v${version}/UHK.Agent-${version}-linux-x86_64.AppImage";
-     name = "${pname}-${version}.AppImage";
--    sha256 = "sha256-G/UT1ec7rWl8xONZnT+dpHAFOQh6/s0Vq7MTqAcmJSA=";
-+    sha256 = "sha256-oRdV2pbUlXHqBED51ThLdS4kyLuSAXxFmeSLoCbCGUI=";
-   };
- 
-   appimageContents = appimageTools.extract {
+In this case, you can set `broken = stdenv.isDarwin;` inside meta.
+
+(Well, supposing the femtolisp developers wanted it to run on Darwin...)
