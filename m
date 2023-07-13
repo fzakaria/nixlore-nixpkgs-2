@@ -1,29 +1,44 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/trust-dns: init
-Date: Thu, 13 Jul 2023 11:03:31 +0000
-Message-ID: <243244.rc1262398515@nixpkgs.nixlore.dev>
-In-Reply-To: <243244.patch.64645a696a48@nixpkgs.nixlore.dev>
-References: <243244@nixpkgs.nixlore.dev> <243244.patch.64645a696a48@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/cgit: rework to virtualHost and location, add locationConfig for nginx configuration
+Date: Thu, 13 Jul 2023 11:03:46 +0000
+Message-ID: <243253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243244#discussion_r1262398515
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243253
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/trust-dns.nix b/nixos/modules/services/networking/trust-dns.nix
-> @@ -0,0 +1,175 @@
-> [...]
-> +      unitConfig.Documentation = "https://trust-dns.org/";
-> +      serviceConfig = {
-> +        ExecStart =
-> +        let
-> +          flags = lib.flatten [
-> +            (lib.optional cfg.debug "--debug")
-> +            (lib.optional cfg.quiet "--quiet")
-> +          ];
+Overhaul the API of <https://github.com/NixOS/nixpkgs/pull/167319>.
 
-```suggestion
-          flags =  (lib.optional cfg.debug "--debug") ++ (lib.optional cfg.quiet "--quiet")
-```
+Unlike previously assumed static files must be served on /, so multiple cgit instances on the same virtual host share those resources. To mirror this the options are reworked and now mirror those of nginx.
+
+Additionally the option `locationConfig` is introduced, to pass common options to cgit's location blocks.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243253
+base-commit: c284e9998e756a200504c26b7b180c05387b1650
