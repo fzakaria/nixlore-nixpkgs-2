@@ -1,36 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fomichevmi" <fomichevmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] briar-desktop: 0.4.0-beta -> 0.5.0-beta
-Date: Thu, 13 Jul 2023 10:33:11 +0000
-Message-ID: <243243.patch.9792ad4258cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] Merge pull request #218844 from chayleaf/lalrpop
+Date: Thu, 13 Jul 2023 10:33:12 +0000
+Message-ID: <243243.patch.91cba67bc166@nixpkgs.nixlore.dev>
 In-Reply-To: <243243@nixpkgs.nixlore.dev>
 References: <243243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/9792ad4258cbefadc6411b0ce199d17b9b95a3a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/91cba67bc166837478c204fb3cf3c5c8ef211801
 X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/briar-desktop/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-index 8613a2585e2c..4bdc8f7f6deb 100644
---- a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-@@ -19,11 +19,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "briar-desktop";
--  version = "0.4.0-beta";
-+  version = "0.5.0-beta";
- 
-   src = fetchurl {
-     url = "https://desktop.briarproject.org/jars/linux/${version}/briar-desktop-linux-${version}.jar";
--    hash = "sha256-7zeIWsdPvROHGaf5igodlZss6Gow3kp6PX+QAzmxMnw=";
-+    hash = "sha256-J93ODYAiRbQxG2BF7P3H792ymAcJ3f07l7zRSw8kM+E=";
-   };
- 
-   dontUnpack = true;
+[nixlore: commit 91cba67bc166837478c204fb3cf3c5c8ef211801 is a merge and has no patch of its own.]
