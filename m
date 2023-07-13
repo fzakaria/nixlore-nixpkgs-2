@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: we need a `pkgsCross` smoke test
-Date: Thu, 13 Jul 2023 18:56:17 +0000
-Message-ID: <243320.c1634740196@nixpkgs.nixlore.dev>
-In-Reply-To: <243320@nixpkgs.nixlore.dev>
-References: <243320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
+Date: Thu, 13 Jul 2023 18:56:18 +0000
+Message-ID: <243271.rc1262946911@nixpkgs.nixlore.dev>
+In-Reply-To: <243271.rc1262785470@nixpkgs.nixlore.dev>
+References: <243271@nixpkgs.nixlore.dev> <243271.rc1262785470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243320#issuecomment-1634740196
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#discussion_r1262946911
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we cross-compile from `x86_64-linux` to Darwin without Apple-proprietary tooling?  If so, this should include some basic test of that.
+> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
+> @@ -35,24 +32,64 @@ in
+> [...]
+> +            ids = [ "*" ];
+> +            settings = {
+> +              main = {
+> +                capslock = "overload(control, esc)";
+> +              };
+> +            };
+> +          };
+> +          external_keyboard = {
+
+Oh, I see what you mean. I'll fix that.
