@@ -1,42 +1,41 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.foundation: remove outdated patch
-Date: Thu, 13 Jul 2023 12:08:31 +0000
-Message-ID: <243263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.foundation: remove outdated patch
+Date: Thu, 13 Jul 2023 12:08:32 +0000
+Message-ID: <243263.patch.f1a7712fe483@nixpkgs.nixlore.dev>
+In-Reply-To: <243263@nixpkgs.nixlore.dev>
+References: <243263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243263/commits/f1a7712fe483e5b81d6d4b21c35a4990a2653346
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The PR that this patch came from was not accepted. The code has since diverged, so the patch now fails to apply.
-
-See discussion here: https://github.com/haskell-foundation/foundation/pull/572
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243263
-base-commit: 99ff431682691bba1ed8bd5b6fdaa56b78456ddc
+ .../haskell-modules/configuration-ghc-9.6.x.nix      | 12 ------------
+ 1 file changed, 12 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 522d9a484ded..e27c8295a7a3 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -123,18 +123,6 @@ self: super: {
+   # Compilation failure workarounds
+   #
+ 
+-  # Add missing Functor instance for Tuple2
+-  # https://github.com/haskell-foundation/foundation/pull/572
+-  foundation = appendPatches [
+-      (pkgs.fetchpatch {
+-        name = "foundation-pr-572.patch";
+-        url =
+-          "https://github.com/haskell-foundation/foundation/commit/d3136f4bb8b69e273535352620e53f2196941b35.patch";
+-        sha256 = "sha256-oPadhQdCPJHICdCPxn+GsSQUARIYODG8Ed6g2sK+eC4=";
+-        stripLen = 1;
+-      })
+-    ] (super.foundation);
+-
+   # Add support for time 1.10
+   # https://github.com/vincenthz/hs-hourglass/pull/56
+   hourglass = appendPatches [
