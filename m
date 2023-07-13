@@ -1,30 +1,42 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.flask-openid: drop disabled = !isPy3k after Python 2 EOL
-Date: Thu, 13 Jul 2023 22:46:11 +0000
-Message-ID: <243353.patch.c0ee34daa3c9@nixpkgs.nixlore.dev>
-In-Reply-To: <243353@nixpkgs.nixlore.dev>
-References: <243353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.youtube-quality: replace with mpvScripts.quality-menu v4.1.0
+Date: Thu, 13 Jul 2023 22:47:10 +0000
+Message-ID: <243354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243353/commits/c0ee34daa3c9afb1e319183a1de792f11725ceb8
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243354
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-openid/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+While at it also moved scripts attrset out of all-packages.nix so we don't set the alias there.
 
-diff --git a/pkgs/development/python-modules/flask-openid/default.nix b/pkgs/development/python-modules/flask-openid/default.nix
-index a68ad000ecb9..748e2fbe2bd9 100644
---- a/pkgs/development/python-modules/flask-openid/default.nix
-+++ b/pkgs/development/python-modules/flask-openid/default.nix
-@@ -9,7 +9,6 @@
- buildPythonPackage rec {
-   pname = "flask-openid";
-   version = "1.3.0";
--  disabled = !isPy3k;
- 
-   src = fetchPypi {
-     pname = "Flask-OpenID";
+###### Description of changes
+
+supersedes: #179743 & #243335
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243354
+base-commit: 831c53e626d40ee891895d6ed15b7d83684c8ee7
