@@ -1,53 +1,20 @@
-From: "Lorenz Brun" <lorenz@brun.one>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: supply Rust compiler for M115+
-Date: Thu, 13 Jul 2023 18:50:54 +0000
-Message-ID: <243319.patch.7261c52fedfe@nixpkgs.nixlore.dev>
-In-Reply-To: <243319@nixpkgs.nixlore.dev>
-References: <243319@nixpkgs.nixlore.dev>
+Subject: we need a `pkgsCross` smoke test
+Date: Thu, 13 Jul 2023 18:51:33 +0000
+Message-ID: <243320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243319/commits/7261c52fedfef95079c401f86d36cfbc4cbbc85c
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243320
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chromium has recently started integrating Rust [1] and as of M115 this
-infrastructure is enabled, thus Chromium either requires the bundled
-binary Rust compiler (which won't work in NixOS without modification) or
-a custom one. This configures the nixpkgs Rust compiler for Chromium.
+Until recently, nixpkgs' cross-compilation infrastructure was considered a sort of exotic/best-effort thing, without much CI or testing until things got to Hydra.  That's no longer the case, and we are starting to depend on `pkgsCross` for increasingly important stuff.
 
-M115 doesn't actually contain any production Rust code, so we don't
-actually know if this fully works and we're definitely still missing
-bindgen, but for the time being this makes it work and is a sane
-starting position.
+We need a package-sized (i.e. not needing `hydra-eval-jobs`) build that people can run when refactoring our cross-compilation infrastructure.
 
-[1] https://security.googleblog.com/2023/01/supporting-use-of-rust-in-chromium.html
+When I wrote https://github.com/NixOS/nixpkgs/pull/238154 I tested it thouroughly on all the `targetPlatform`s I encounter on a regular basis, but since I don't use LLVM much or Windows at all I neglected to try `pkgsLLVM` and `pkgsCross.<various-windows-flavors>`.  [That's not cool](https://github.com/NixOS/nixpkgs/pull/238154#issuecomment-1633752094).
+
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 5e7323a858fb..36e25939962a 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -9,6 +9,7 @@
- , python3, perl
- , which
- , llvmPackages
-+, rustc
- # postPatch:
- , pkgsBuildHost
- # configurePhase:
-@@ -308,6 +309,11 @@ let
-       # To fix the build as we don't provide libffi_pic.a
-       # (ld.lld: error: unable to find library -l:libffi_pic.a):
-       use_system_libffi = true;
-+    } // lib.optionalAttrs (chromiumVersionAtLeast "115") {
-+      # Use nixpkgs Rust compiler instead of the one shipped by Chromium.
-+      # We do intentionally not set rustc_version as nixpkgs will never do incremental
-+      # rebuilds, thus leaving this empty is fine.
-+      rust_sysroot_absolute = "${rustc}";
-     } // lib.optionalAttrs proprietaryCodecs {
-       # enable support for the H.264 codec
-       proprietary_codecs = true;
+GitHub: https://github.com/NixOS/nixpkgs/issues/243320
