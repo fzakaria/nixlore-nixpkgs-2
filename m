@@ -1,47 +1,25 @@
-From: "Shi Han NG" <shihanng@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bat-extras: 2023.03.21 -> 2023.06.15
-Date: Thu, 13 Jul 2023 13:24:48 +0000
-Message-ID: <243273.patch.e27415632b4e@nixpkgs.nixlore.dev>
-In-Reply-To: <243273@nixpkgs.nixlore.dev>
-References: <243273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: disable glibc<->libgcc circularity workaround for windows and LLVM
+Date: Thu, 13 Jul 2023 13:27:30 +0000
+Message-ID: <243249.c1634245498@nixpkgs.nixlore.dev>
+In-Reply-To: <243249@nixpkgs.nixlore.dev>
+References: <243249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243273/commits/e27415632b4e5b2bb32d65a3a7d37f8a164fc5be
-X-GitHub-Login: shihanng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243249#issuecomment-1634245498
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bat-extras/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+1 package failed to build:
+pkgsLLVM.stdenv
 
-diff --git a/pkgs/tools/misc/bat-extras/default.nix b/pkgs/tools/misc/bat-extras/default.nix
-index 3cb5aa81a15a..0863ebde2afa 100644
---- a/pkgs/tools/misc/bat-extras/default.nix
-+++ b/pkgs/tools/misc/bat-extras/default.nix
-@@ -28,13 +28,13 @@ let
-   # This includes the complete source so the per-script derivations can run the tests.
-   core = stdenv.mkDerivation rec {
-     pname   = "bat-extras";
--    version = "2023.03.21";
-+    version = "2023.06.15";
- 
-     src = fetchFromGitHub {
-       owner  = "eth-p";
-       repo   = pname;
-       rev    = "v${version}";
--      sha256 = "sha256-0Ged4qBeGi0p29unXrnQjoxWc6Fcl2oJThxkfL+t50A=";
-+      sha256 = "sha256-dBrnUIG3EuEgDZBbzrspP5UReiUKjrMSYIe5QtZ0/tU=";
-       fetchSubmodules = true;
-     };
- 
-@@ -112,7 +112,7 @@ let
-       dontBuild = true; # we've already built
- 
-       doCheck = true;
--      nativeCheckInputs = [ bash fish zsh ] ++ (lib.optionals stdenv.isDarwin [ getconf ]);
-+      nativeCheckInputs = [ bat bash fish zsh ] ++ (lib.optionals stdenv.isDarwin [ getconf ]);
-       checkPhase = ''
-         runHook preCheck
-         bash ./test.sh --compiled --suite ${name}
+47 packages built:
+dxvk dxvk.bin dxvk.lib exactaudiocopy grapejuice grapejuice.dist pipelight playonlinux q4wine vkd3d vkd3d-proton winbox wine wine-staging wine-wayland wine64 wine64Packages.base wine64Packages.stagin
+g wine64Packages.stagingFull wine64Packages.unstable wine64Packages.unstableFull wine64Packages.wayland wine64Packages.waylandFull winePackages.base winePackages.staging winePackages.unstable winePac
+kages.unstableFull winePackages.wayland wineWow64Packages.base wineWow64Packages.full wineWow64Packages.staging wineWow64Packages.stagingFull wineWow64Packages.unstable wineWow64Packages.unstableFull
+ wineWow64Packages.wayland wineWow64Packages.waylandFull wineWowPackages.base wineWowPackages.full wineWowPackages.staging wineWowPackages.stagingFull wineWowPackages.unstable wineWowPackages.unstabl
+eFull wineWowPackages.wayland wineWowPackages.waylandFull wineasio yabridge yabridgectl
+```
