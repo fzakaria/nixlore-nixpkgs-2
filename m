@@ -1,32 +1,32 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] cdogs-sdl: disable fortify3 hardening flag
-Date: Thu, 13 Jul 2023 05:50:55 +0000
-Message-ID: <243211.patch.233164d393cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] foxotron: disable fortify3 hardening flag
+Date: Thu, 13 Jul 2023 05:50:56 +0000
+Message-ID: <243211.patch.f3466e8ec1ec@nixpkgs.nixlore.dev>
 In-Reply-To: <243211@nixpkgs.nixlore.dev>
 References: <243211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243211/commits/233164d393cfe0ad886a43e683faf7f34c3029a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243211/commits/f3466e8ec1ec02d1fc7b9294783231feaee9896c
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/cdogs-sdl/default.nix | 3 +++
+ pkgs/applications/graphics/foxotron/default.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/games/cdogs-sdl/default.nix b/pkgs/games/cdogs-sdl/default.nix
-index 89321b9c96f2..3db387990ebb 100644
---- a/pkgs/games/cdogs-sdl/default.nix
-+++ b/pkgs/games/cdogs-sdl/default.nix
-@@ -50,6 +50,9 @@ stdenv.mkDerivation rec {
-     protobuf
+diff --git a/pkgs/applications/graphics/foxotron/default.nix b/pkgs/applications/graphics/foxotron/default.nix
+index b16025e8829c..c2eaac0f563c 100644
+--- a/pkgs/applications/graphics/foxotron/default.nix
++++ b/pkgs/applications/graphics/foxotron/default.nix
+@@ -51,6 +51,9 @@ stdenv.mkDerivation rec {
+     "-Wno-error=array-bounds"
    ];
  
-+  # inlining failed in call to 'tinydir_open': --param max-inline-insns-single limit reached
++  # error: writing 1 byte into a region of size 0
 +  hardeningDisable = [ "fortify3" ];
 +
-   meta = with lib; {
-     homepage = "https://cxong.github.io/cdogs-sdl";
-     description = "Open source classic overhead run-and-gun game";
+   installPhase = ''
+     runHook preInstall
+ 
