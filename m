@@ -1,96 +1,40 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "fomichevmi" <fomichevmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] famistudio-bin: Drop
-Date: Thu, 13 Jul 2023 10:11:59 +0000
-Message-ID: <243238.patch.ee6c911964c6@nixpkgs.nixlore.dev>
-In-Reply-To: <243238@nixpkgs.nixlore.dev>
-References: <243238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riemann-c-client: fix sources location
+Date: Thu, 13 Jul 2023 10:12:32 +0000
+Message-ID: <243239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243238/commits/ee6c911964c614b0b09468c64e1c27be0cfc27ca
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243239
+X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently not of use anymore, separate commit for easier revertability.
----
- pkgs/by-name/fa/famistudio-bin/package.nix | 70 ----------------------
- 1 file changed, 70 deletions(-)
- delete mode 100644 pkgs/by-name/fa/famistudio-bin/package.nix
+###### Description of changes
 
-diff --git a/pkgs/by-name/fa/famistudio-bin/package.nix b/pkgs/by-name/fa/famistudio-bin/package.nix
-deleted file mode 100644
-index 553cff75cb20..000000000000
---- a/pkgs/by-name/fa/famistudio-bin/package.nix
-+++ /dev/null
-@@ -1,70 +0,0 @@
--{ lib
--, stdenv
--, fetchzip
--, autoPatchelfHook
--, dotnet-runtime
--, ffmpeg
--, libglvnd
--, makeWrapper
--, openal
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "famistudio-bin";
--  version = "4.1.3";
--
--  src = fetchzip {
--    url = "https://github.com/BleuBleu/FamiStudio/releases/download/${finalAttrs.version}/FamiStudio${lib.replaceStrings ["."] [""] finalAttrs.version}-LinuxAMD64.zip";
--    stripRoot = false;
--    hash = "sha256-eAdv0oObczbs8QLGYbxCrdFk/gN5DOCJ1dp/tg8JWIc=";
--  };
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--    makeWrapper
--  ];
--
--  buildInputs = [
--    dotnet-runtime
--    ffmpeg
--    libglvnd
--    openal
--  ];
--
--  dontConfigure = true;
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/{bin,lib/famistudio}
--    mv * $out/lib/famistudio
--
--    makeWrapper ${lib.getExe dotnet-runtime} $out/bin/FamiStudio \
--      --add-flags $out/lib/famistudio/FamiStudio.dll \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd ]} \
--      --prefix PATH : ${lib.makeBinPath [ ffmpeg ]}
--
--    # Bundled openal lib freezes the application
--    rm $out/lib/famistudio/libopenal32.so
--    ln -s ${openal}/lib/libopenal.so $out/lib/famistudio/libopenal32.so
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    homepage = "https://famistudio.org/";
--    description = "NES Music Editor (binary distribution)";
--    longDescription = ''
--      FamiStudio is very simple music editor for the Nintendo Entertainment System
--      or Famicom. It is targeted at both chiptune artists and NES homebrewers.
--    '';
--    license = licenses.mit;
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with maintainers; [ OPNA2608 ];
--    platforms = [ "x86_64-linux" ];
--    mainProgram = "FamiStudio";
--  };
--})
+The algernon repo in github is no longer avilable, so switching it to one of the mirrors which contains the same archive
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243239
+base-commit: 5e73f0c1c96cd09f1961d0d102d12c2641d0ac62
