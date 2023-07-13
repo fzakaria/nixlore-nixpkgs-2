@@ -1,35 +1,33 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] ergoscf: disable fortify3 hardening flag
-Date: Thu, 13 Jul 2023 05:51:00 +0000
-Message-ID: <243211.patch.b3fce87bc512@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] libretro.pcsx2: disable fortify3 hardening flag
+Date: Thu, 13 Jul 2023 05:51:01 +0000
+Message-ID: <243211.patch.209ba9b91163@nixpkgs.nixlore.dev>
 In-Reply-To: <243211@nixpkgs.nixlore.dev>
 References: <243211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243211/commits/b3fce87bc51273f3a3cbf9a6695ca403bbdf446c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243211/commits/209ba9b911630debe231dadbc936391e8de13c3d
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/chemistry/ergoscf/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/emulators/retroarch/cores.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/science/chemistry/ergoscf/default.nix b/pkgs/applications/science/chemistry/ergoscf/default.nix
-index b7d61848134e..a2ea5b901535 100644
---- a/pkgs/applications/science/chemistry/ergoscf/default.nix
-+++ b/pkgs/applications/science/chemistry/ergoscf/default.nix
-@@ -28,6 +28,12 @@ stdenv.mkDerivation rec {
- 
-   OMP_NUM_THREADS = 2; # required for check phase
- 
-+  # With "fortify3", there are test failures, such as:
-+  # Testing cnof CAMB3LYP/6-31G using FMM
-+  # *** buffer overflow detected ***: terminated
-+  # ./test_fmm_camb3lyp.sh: line 81: 1061289 Aborted                 (core dumped) ./ergo <<EOINPUT > /dev/null
-+  hardeningDisable = [ "fortify3" ];
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index 8da558bfbeb0..63e03bc00ad1 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -722,6 +722,10 @@ in
+       # remove ccache
+       substituteInPlace CMakeLists.txt --replace "ccache" ""
+     '';
 +
-   doCheck = true;
- 
-   meta = with lib; {
++    # causes redefinition of _FORTIFY_SOURCE
++    hardeningDisable = [ "fortify3" ];
++
+     postBuild = "cd /build/source/build/pcsx2";
+     meta = {
+       description = "Port of PCSX2 to libretro";
