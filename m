@@ -1,17 +1,25 @@
-From: "n3oney" <n3oney@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettierd: add darwin to supported platforms
-Date: Thu, 13 Jul 2023 17:15:07 +0000
-Message-ID: <243296.r1528912141@nixpkgs.nixlore.dev>
-In-Reply-To: <243296@nixpkgs.nixlore.dev>
-References: <243296@nixpkgs.nixlore.dev>
+Subject: Package request: perl-languageserver
+Date: Thu, 13 Jul 2023 17:35:42 +0000
+Message-ID: <243306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243296#pullrequestreview-1528912141
-X-GitHub-Login: n3oney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243306
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: n3oney <n3oney@users.noreply.github.com>
+Language Server for Perl 
+
+**Metadata**
+
+* homepage URL: https://github.com/richterger/Perl-LanguageServer
+* source URL: https://github.com/richterger/Perl-LanguageServer
+* license: artistic_license_2_0
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243306
