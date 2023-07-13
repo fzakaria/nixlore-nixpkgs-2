@@ -1,27 +1,24 @@
-From: "woojiq" <woojiq@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
-Date: Thu, 13 Jul 2023 18:20:09 +0000
-Message-ID: <243271.rc1262916027@nixpkgs.nixlore.dev>
-In-Reply-To: <243271.rc1262785109@nixpkgs.nixlore.dev>
-References: <243271@nixpkgs.nixlore.dev> <243271.rc1262785109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimiv-qt: fix for wayland (trivial)
+Date: Thu, 13 Jul 2023 18:20:28 +0000
+Message-ID: <243299.rc1262916309@nixpkgs.nixlore.dev>
+In-Reply-To: <243299.patch.2ec28658b5de@nixpkgs.nixlore.dev>
+References: <243299@nixpkgs.nixlore.dev> <243299.patch.2ec28658b5de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#discussion_r1262916027
-X-GitHub-Login: woojiq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243299#discussion_r1262916309
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-> @@ -35,24 +32,64 @@ in
-> [...]
-> +            settings = {
-> +              main = {
-> +                capslock = "overload(control, esc)";
-> +              };
-> +            };
-> +          };
-> +          external_keyboard = {
-> +            ids = [ "1ea7:0907" ];
+> diff --git a/pkgs/applications/graphics/vimiv-qt/default.nix b/pkgs/applications/graphics/vimiv-qt/default.nix
+> @@ -18,7 +18,7 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    nativeBuildInputs = [ installShellFiles qt5.wrapQtAppsHook python3.pkgs.setuptools ];
+>  
+> -  propagatedBuildInputs = with python3.pkgs; [ pyqt5 py3exiv2 qt5.qtsvg ];
+> +  propagatedBuildInputs = with python3.pkgs; [ pyqt5 py3exiv2 qt5.qtsvg ] ++ (with pkgs; [ qt5.qtwayland ]);
 
-Afaik, it will just read the configuration from the `default` file and the others will be ignored because `default` is like the number 1 file. I don't know all the configuration pitfalls, but people who need this feature (multiple files) know what they're doing (I hope)
+there's no pkgs in scope so remove the unneeded with pkgs because qt5 is already in scope
+qtwayland shouldn't be propagated
