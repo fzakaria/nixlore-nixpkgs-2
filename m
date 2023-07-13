@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtx: 1.32.2 -> 1.34.0
-Date: Thu, 13 Jul 2023 04:08:04 +0000
-Message-ID: <243104.merged.1689221284@nixpkgs.nixlore.dev>
-In-Reply-To: <243104@nixpkgs.nixlore.dev>
-References: <243104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] femtolisp: init at 2023-07-12
+Date: Thu, 13 Jul 2023 04:08:06 +0000
+Message-ID: <243160.rc1261956169@nixpkgs.nixlore.dev>
+In-Reply-To: <243160.patch.7f150e001643@nixpkgs.nixlore.dev>
+References: <243160@nixpkgs.nixlore.dev> <243160.patch.7f150e001643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243104
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243160#discussion_r1261956169
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d728cbd8a4e63762b86b7b26b20d91e4bf33cee4.
+> diff --git a/pkgs/development/interpreters/femtolisp/default.nix b/pkgs/development/interpreters/femtolisp/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = {
+> +    description = "A compact interpreter for a minimal lisp/scheme dialect.";
+
+```suggestion
+    description = "A compact interpreter for a minimal lisp/scheme dialect";
+```
