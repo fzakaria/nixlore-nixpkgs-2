@@ -1,19 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: disable glibc<->libgcc circularity workaround for windows and LLVM
-Date: Thu, 13 Jul 2023 18:34:49 +0000
-Message-ID: <243249.c1634714651@nixpkgs.nixlore.dev>
-In-Reply-To: <243249@nixpkgs.nixlore.dev>
-References: <243249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
+Date: Thu, 13 Jul 2023 18:38:26 +0000
+Message-ID: <243271.rc1262931746@nixpkgs.nixlore.dev>
+In-Reply-To: <243271.rc1262785470@nixpkgs.nixlore.dev>
+References: <243271@nixpkgs.nixlore.dev> <243271.rc1262785470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243249#issuecomment-1634714651
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#discussion_r1262931746
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `pkgsLLVM.stdenv` still fails, with
+> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
+> @@ -35,24 +32,64 @@ in
+> [...]
+> +            ids = [ "*" ];
+> +            settings = {
+> +              main = {
+> +                capslock = "overload(control, esc)";
+> +              };
+> +            };
+> +          };
+> +          external_keyboard = {
 
-Latest push should fix that.
+In nix lang `externalKeyboard` should be used.  However, as a file name, `external_keyboard` may be preferred.  I prefer `externalKeyboard` because I consider the generated file as an implementation detail.
 
-@ofborg build pkgsLLVM.stdenv
+That's why I nitpick.
