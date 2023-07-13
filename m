@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "TimPut" <TimPut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtx: 1.32.2 -> 1.34.0
-Date: Thu, 13 Jul 2023 00:34:51 +0000
-Message-ID: <243104.c1633371886@nixpkgs.nixlore.dev>
-In-Reply-To: <243104@nixpkgs.nixlore.dev>
-References: <243104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
+Date: Thu, 13 Jul 2023 00:42:03 +0000
+Message-ID: <243071.c1633376171@nixpkgs.nixlore.dev>
+In-Reply-To: <243071@nixpkgs.nixlore.dev>
+References: <243071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243104#issuecomment-1633371886
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#issuecomment-1633376171
+X-GitHub-Login: TimPut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resulting binary works fine, lgtm
+stellarium-23.2 (which also depends on indi) failed to build with this PR for me
