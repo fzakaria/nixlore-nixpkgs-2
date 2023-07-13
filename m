@@ -1,30 +1,33 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "asonix" <asonix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
-Date: Thu, 13 Jul 2023 16:17:25 +0000
-Message-ID: <243271.rc1262785470@nixpkgs.nixlore.dev>
-In-Reply-To: <243271.patch.2d3bf20086bf@nixpkgs.nixlore.dev>
-References: <243271@nixpkgs.nixlore.dev> <243271.patch.2d3bf20086bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pict-rs: 0.3.3 -> 0.4.0
+Date: Thu, 13 Jul 2023 16:18:41 +0000
+Message-ID: <243218.c1634530059@nixpkgs.nixlore.dev>
+In-Reply-To: <243218@nixpkgs.nixlore.dev>
+References: <243218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#discussion_r1262785470
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243218#issuecomment-1634530059
+X-GitHub-Login: asonix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-> @@ -35,24 +32,64 @@ in
-> [...]
-> +            ids = [ "*" ];
-> +            settings = {
-> +              main = {
-> +                capslock = "overload(control, esc)";
-> +              };
-> +            };
-> +          };
-> +          external_keyboard = {
-
-nit
-```suggestion
-          externalKeyboard = {
+Specifically,
+```nix
+    systemd.services.pict-rs = {
+      environment = {
+        PICTRS__PATH = cfg.dataDir;
+        PICTRS__ADDR = "${cfg.address}:${toString cfg.port}";
+      };
 ```
+could change to
+```nix
+    systemd.services.pict-rs = {
+      environment = {
+        PICTRS__OLD_DB__PATH = cfg.dataDir;
+        PICTRS__REPO__PATH = "${cfg.dataDir}/sled-repo";
+        PICTRS__STORE__PATH = "${cfg.dataDir}/files";
+        PICTRS__SERVER__ADDR = "${cfg.address}:${toString cfg.port}";
+      };
+```
+This would prevent disruption for users on upgrade, but doesn't expose pict-rs full configuration. I think expanding the scope of configuration for pict-rs on nixos is probably best reserved for a different PR
