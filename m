@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] standardnotes: 3.162.8 -> 3.165.9
-Date: Thu, 13 Jul 2023 23:08:48 +0000
-Message-ID: <243323.merged.1689289728@nixpkgs.nixlore.dev>
-In-Reply-To: <243323@nixpkgs.nixlore.dev>
-References: <243323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubecm: 0.24.1 -> 0.25.0
+Date: Thu, 13 Jul 2023 23:09:26 +0000
+Message-ID: <243333.r1529355246@nixpkgs.nixlore.dev>
+In-Reply-To: <243333@nixpkgs.nixlore.dev>
+References: <243333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243323
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243333#pullrequestreview-1529355246
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84ceede96e822d03fe3a83ff78adc3359255c83c.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
