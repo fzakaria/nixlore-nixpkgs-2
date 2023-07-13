@@ -1,40 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant: abode no module named jaraco
-Date: Thu, 13 Jul 2023 21:38:35 +0000
-Message-ID: <243344.c1634955071@nixpkgs.nixlore.dev>
-In-Reply-To: <243344@nixpkgs.nixlore.dev>
-References: <243344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
+Date: Thu, 13 Jul 2023 21:46:58 +0000
+Message-ID: <243169.rc1263081374@nixpkgs.nixlore.dev>
+In-Reply-To: <243169.rc1263069529@nixpkgs.nixlore.dev>
+References: <243169@nixpkgs.nixlore.dev> <243169.rc1263069529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243344#issuecomment-1634955071
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#discussion_r1263081374
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `jaraco-abode` package does not eval on master right now, because of a dependency being flagged as disabled for python 3.11. Though I'd be surprised if that is your issue.
+> diff --git a/nixos/modules/config/krb5/default.nix b/nixos/modules/config/krb5/default.nix
+> @@ -1,84 +1,83 @@
+> [...]
+> +      The option `krb5.config' has been removed. Use `krb5.settings' for
+> +      structured configuration or `krb5.extraConfig' for plain-text
+> +      configuration.
+> +    '')
+> +    (mkRemovedOptionModuleVeryOld "defaultRealm" "libdefaults.default_realm")
+> +    (mkRemovedOptionModuleVeryOld "domainRealm" "domain_realm")
+> +    (mkRemovedOptionModuleVeryOld "kdc" "realms.*.kdc")
+> +    (mkRemovedOptionModuleVeryOld "kerberosAdminServer" "realms.*.admin_server")
 
-```
-nix-repl> home-assistant.python.pkgs.jaraco-abode
-error:
-       … while evaluating the attribute 'drvPath'
-
-         at /home/hexa/git/nixos/master/lib/customisation.nix:222:7:
-
-          221|     in commonAttrs // {
-          222|       drvPath = assert condition; drv.drvPath;
-             |       ^
-          223|       outPath = assert condition; drv.outPath;
-
-       … while evaluating the attribute 'drvPath'
-
-         at /home/hexa/git/nixos/master/lib/customisation.nix:222:7:
-
-          221|     in commonAttrs // {
-          222|       drvPath = assert condition; drv.drvPath;
-             |       ^
-          223|       outPath = assert condition; drv.outPath;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: cherrypy-18.8.0 not supported for interpreter python3.11
+Yeah, good point.
