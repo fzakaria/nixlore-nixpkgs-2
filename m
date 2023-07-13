@@ -1,28 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/55] staging-next-23.05 iteration 3 - 2023-07-13
-Date: Thu, 13 Jul 2023 13:40:55 +0000
-Message-ID: <243275@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/55] qemu: 8.0.0 -> 8.0.2
+Date: Thu, 13 Jul 2023 13:40:56 +0000
+Message-ID: <243275.patch.f5c3c16ac886@nixpkgs.nixlore.dev>
+In-Reply-To: <243275@nixpkgs.nixlore.dev>
+References: <243275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243275/commits/f5c3c16ac886a6a8a1bb98aa2124ce8239079931
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.05/unstable#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.05
-  https://hydra.nixos.org/jobset/nixos/staging-next-23.05-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-23.05 PR: https://github.com/NixOS/nixpkgs/pull/239910
-- - - 
-##### Significant breakages
-(will be edited based on progress)
-- [x] `libwebp` update fallout (maybe not that significant, though)
-  https://github.com/NixOS/nixpkgs/pull/240893#issuecomment-1635347507
-
+(cherry picked from commit 3d4b845beba39d24df946b7bf6e7326507ba621f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243275
-base-commit: f64b9738da8e86195766147e9752c67fccee006c
+ pkgs/applications/virtualization/qemu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index b4288cb7d7b5..46bbb4314cb7 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -48,11 +48,11 @@ stdenv.mkDerivation rec {
+     + lib.optionalString xenSupport "-xen"
+     + lib.optionalString hostCpuOnly "-host-cpu-only"
+     + lib.optionalString nixosTestRunner "-for-vm-tests";
+-  version = "8.0.0";
++  version = "8.0.2";
+ 
+   src = fetchurl {
+     url = "https://download.qemu.org/qemu-${version}.tar.xz";
+-    sha256 = "u2DwNBUxGB1sw5ad0ZoBPQQnqH+RgZOXDZrbkRMeVtA=";
++    sha256 = "8GCr1DX75nlBJeLDmFaP/Dz6VABCWWkHqLGO3KNM9qU=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ]
