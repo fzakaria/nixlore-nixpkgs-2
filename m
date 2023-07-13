@@ -1,17 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] maintainers/scripts/instantiate-constitutents.sh: init
-Date: Thu, 13 Jul 2023 03:02:58 +0000
-Message-ID: <221540.rc1261924751@nixpkgs.nixlore.dev>
-In-Reply-To: <221540.rc1140680185@nixpkgs.nixlore.dev>
-References: <221540@nixpkgs.nixlore.dev> <221540.rc1140680185@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 03:04:21 +0000
+Message-ID: <221540.c1633478615@nixpkgs.nixlore.dev>
+In-Reply-To: <221540@nixpkgs.nixlore.dev>
+References: <221540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221540#discussion_r1261924751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221540#issuecomment-1633478615
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/instantiate-constitutents.sh b/maintainers/scripts/instantiate-constitutents.sh
-
-`shellcheck` passes, except that it thinks the here-doc is bash code.  Deleting the body of the here-doc causes it to pass.
+Squashed, rebased.  Currently in use to test https://github.com/NixOS/nixpkgs/pull/237856 [here](https://github.com/NixOS/nixpkgs/pull/237856#issuecomment-1633466188)
