@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] bzip2, zstd: Add `enableStatic` option
-Date: Wed, 12 Jul 2023 22:38:13 +0000
-Message-ID: <237563.closed.1689201493@nixpkgs.nixlore.dev>
-In-Reply-To: <237563@nixpkgs.nixlore.dev>
-References: <237563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build gcc parallel and reproducible
+Date: Thu, 13 Jul 2023 05:18:23 +0000
+Message-ID: <237577.c1633562175@nixpkgs.nixlore.dev>
+In-Reply-To: <237577@nixpkgs.nixlore.dev>
+References: <237577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237577#issuecomment-1633562175
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is basically a revert of #229898, which made it into 23.05, but this didn't.  We should backport this because right now anybody who tries to build 23.05 themselves from source is in for an agonizingly-long single-cpu wait...
