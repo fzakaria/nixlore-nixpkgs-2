@@ -1,73 +1,58 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] jasmin-compiler: install the OCaml libraries
-Date: Thu, 13 Jul 2023 10:33:34 +0000
-Message-ID: <243243.patch.8f6236baec5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] erg: 0.6.15 -> 0.6.16
+Date: Thu, 13 Jul 2023 10:33:35 +0000
+Message-ID: <243243.patch.8f36da01d590@nixpkgs.nixlore.dev>
 In-Reply-To: <243243@nixpkgs.nixlore.dev>
 References: <243243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/8f6236baec5d103e00044a38cacfb0f3364bddf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/8f36da01d5904517b7e2eaf72c1a82340118e71d
 X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And split into multiple outputs
+Diff: https://github.com/erg-lang/erg/compare/v0.6.15...v0.6.16
 
-  - the default `bin` contains the Jasmin compilers
-  - the `lib` output contains the EasyCrypt support library
-  - the remaining `out` contains the OCaml libraries
+Changelog: https://github.com/erg-lang/erg/releases/tag/v0.6.16
 ---
- .../compilers/jasmin-compiler/default.nix     | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ pkgs/development/compilers/erg/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/jasmin-compiler/default.nix b/pkgs/development/compilers/jasmin-compiler/default.nix
-index 913b927834fa..9f539f698182 100644
---- a/pkgs/development/compilers/jasmin-compiler/default.nix
-+++ b/pkgs/development/compilers/jasmin-compiler/default.nix
-@@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/erg/default.nix b/pkgs/development/compilers/erg/default.nix
+index 4385de7e10fc..4b6b1423100e 100644
+--- a/pkgs/development/compilers/erg/default.nix
++++ b/pkgs/development/compilers/erg/default.nix
+@@ -4,20 +4,21 @@
+ , makeWrapper
+ , python3
+ , which
++, stdenv
+ }:
  
-   sourceRoot = "jasmin-compiler-v${version}/compiler";
+ rustPlatform.buildRustPackage rec {
+   pname = "erg";
+-  version = "0.6.15";
++  version = "0.6.16";
  
-+  # Released tarball contains extraneous `dune` files
-+  # See https://github.com/jasmin-lang/jasmin/pull/495
-+  preBuild = ''
-+    rm -rf tests
-+  '';
-+
-   nativeBuildInputs = with ocamlPackages; [ ocaml findlib dune_3 menhir camlidl cmdliner ];
+   src = fetchFromGitHub {
+     owner = "erg-lang";
+     repo = "erg";
+     rev = "v${version}";
+-    hash = "sha256-nADppxyIwvugnMR4d99NhK5wrhuShdKYgBu49dRPxtQ=";
++    hash = "sha256-HBi9QDSrAkBORswoNXDGZaABQYFDQGC8WKdzhk4KKhw=";
+   };
  
-   buildInputs = [
-@@ -18,21 +24,23 @@ stdenv.mkDerivation rec {
-     ppl
-   ] ++ (with ocamlPackages; [
-     apron
-+    yojson
-+  ]);
-+
-+  propagatedBuildInputs = with ocamlPackages; [
-     batteries
-     menhirLib
--    yojson
-     zarith
--  ]);
-+  ];
-+
-+  outputs = [ "bin" "lib" "out" ];
+-  cargoHash = "sha256-El90KhNf+UrEIE3xlJwTRgCWsXiDIrBHHnPWdvWvoG8=";
++  cargoHash = "sha256-YQYyH+iypORcAEyVhHqYw0aHi1QtCgNuwyg/SnmGVIE=";
  
-   installPhase = ''
-     runHook preInstall
--    mkdir -p $out/bin
--    for p in jasminc jazz2tex
--    do
--      cp _build/default/entry/$p.exe $out/bin/$p
--    done
--    mkdir -p $out/lib/jasmin/easycrypt
--    cp ../eclib/*.ec $out/lib/jasmin/easycrypt
-+    dune build @install
-+    dune install --prefix=$bin --libdir=$out/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib
-+    mkdir -p $lib/lib/jasmin/easycrypt
-+    cp ../eclib/*.ec $lib/lib/jasmin/easycrypt
-     runHook postInstall
-   '';
+   nativeBuildInputs = [
+     makeWrapper
+@@ -29,6 +30,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   env = {
+     BUILD_DATE = "1970/01/01 00:00:00";
++    CASE_SENSITIVE = lib.boolToString (!stdenv.isDarwin);
+     GIT_HASH_SHORT = src.rev;
+   };
  
