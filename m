@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.3.3 -> 1.4.1
-Date: Thu, 13 Jul 2023 21:13:57 +0000
-Message-ID: <242961.merged.1689282837@nixpkgs.nixlore.dev>
-In-Reply-To: <242961@nixpkgs.nixlore.dev>
-References: <242961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] johnny-reborn: init at unstable-2020-12-06
+Date: Thu, 13 Jul 2023 21:14:41 +0000
+Message-ID: <242958.c1634929161@nixpkgs.nixlore.dev>
+In-Reply-To: <242958@nixpkgs.nixlore.dev>
+References: <242958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242961
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242958#issuecomment-1634929161
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bd1fb753989cbe471a2aafa848e99f9c6666172.
+@ofborg build johnny-reborn  johnny-reborn-engine
