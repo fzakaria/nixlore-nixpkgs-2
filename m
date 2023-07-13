@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.ebuild-mode: 1.64 -> 1.65
-Date: Thu, 13 Jul 2023 12:59:04 +0000
-Message-ID: <243270.patch.75d49ecfa9dd@nixpkgs.nixlore.dev>
-In-Reply-To: <243270@nixpkgs.nixlore.dev>
-References: <243270@nixpkgs.nixlore.dev>
+Subject: Re: Version mismatch of plasma download file vs its sha256 hash on downloads page
+Date: Thu, 13 Jul 2023 13:08:07 +0000
+Message-ID: <243269.c1634215123@nixpkgs.nixlore.dev>
+In-Reply-To: <243269@nixpkgs.nixlore.dev>
+References: <243269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243270/commits/75d49ecfa9dd55024c56d504601dd4d17b474028
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243269#issuecomment-1634215123
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/ebuild-mode/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix
-index 04dd1915d579..d06ba3d8a621 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix
-@@ -2,11 +2,11 @@
- 
- trivialBuild rec {
-   pname = "ebuild-mode";
--  version = "1.64";
-+  version = "1.65";
- 
-   src = fetchurl {
-     url = "https://dev.gentoo.org/~ulm/emacs/${pname}-${version}.tar.xz";
--    sha256 = "sha256-ewn8pFuuXrNzkh7UKWa71Tc3hGM11iqjU9AVNOKSHKA=";
-+    sha256 = "sha256-vJ+UlPMIuZ02da9R67wIq2dVaWElu/sYmWx2KgBQ9B8=";
-   };
- 
-   meta = with lib; {
+The download link on the website does resolve to [nixos-plasma5-23.05.1935.98da3dd0de6-x86_64-linux.iso](https://releases.nixos.org/nixos/23.05/nixos-23.05.1935.98da3dd0de6/nixos-plasma5-23.05.1935.98da3dd0de6-x86_64-linux.iso) for me. Probably a network or CDN issue on your end?
