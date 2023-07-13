@@ -1,17 +1,27 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gn: 2020-03-09 -> 2024-05-13
-Date: Wed, 12 Jul 2023 19:00:42 +0000
-Message-ID: <221306.c1633055082@nixpkgs.nixlore.dev>
-In-Reply-To: <221306@nixpkgs.nixlore.dev>
-References: <221306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers/scripts/instantiate-constitutents.sh: init
+Date: Thu, 13 Jul 2023 02:19:31 +0000
+Message-ID: <221540.rc1261901603@nixpkgs.nixlore.dev>
+In-Reply-To: <221540.rc1140679755@nixpkgs.nixlore.dev>
+References: <221540@nixpkgs.nixlore.dev> <221540.rc1140679755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221306#issuecomment-1633055082
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221540#discussion_r1261901603
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is already gn of 2021-08-08 in nixpkgs, and this version already includes risc-v support. https://github.com/NixOS/nixpkgs/blob/b4fc1d4a6f6cfdebf711fd00be7a5f13ace2af1b/pkgs/development/tools/build-managers/gn/rev1924.nix
+> diff --git a/maintainers/scripts/instantiate-constitutents.sh b/maintainers/scripts/instantiate-constitutents.sh
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +echo "default: build"
+> +for ATTR in $(nix eval --raw --impure --expr "let lib = import <nixpkgs/lib>; in lib.concatStringsSep \"\\n\" (with import $IMPORT {$ARGS}; $ATTR.constituents)")
+> +do \
+> +    echo "$DEST/$ATTR:; @nix-instantiate --expr '(import $IMPORT {$ARGS}).$ATTR' --add-root $DEST/$ATTR"
+> +    echo "drvs: $DEST/$ATTR"
+> +    echo "build: $DEST/$ATTR"
+> +    echo "DRVS += $DEST/$ATTR"
 
-Bump of default gn version may introduce breakage in dependent packages, as gn provides no guarantees for backwards compatibility. Maybe just explicitly use `gn1924` for dependencies needed in RISC-V?
+682f69d5dea8
