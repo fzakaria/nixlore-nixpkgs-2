@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
-Date: Thu, 13 Jul 2023 21:01:41 +0000
-Message-ID: <243288.rc1263051318@nixpkgs.nixlore.dev>
-In-Reply-To: <243288.patch.46f48e86a8b7@nixpkgs.nixlore.dev>
-References: <243288@nixpkgs.nixlore.dev> <243288.patch.46f48e86a8b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] furnace: 0.6pre5 -> 0.6pre7
+Date: Thu, 13 Jul 2023 21:05:02 +0000
+Message-ID: <243339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#discussion_r1263051318
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243339
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pulsar/default.nix b/pkgs/development/python-modules/pulsar/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +    buildInputs = [ libpulsar python pybind11 ];
-> +
-> +    enableParallelBuilding = true;
-> +
-> +    postInstall = ''
-> +      mkdir -p $out/lib
-> +      cp lib_pulsar.so $out/lib
+Bot-based backport to `release-23.05`, triggered by a label in #242928.
 
-This won't work on darwin
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243339
+base-commit: 68d4553fb5868addd9c6386b36e1b4c748a21863
