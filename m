@@ -1,15 +1,15 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conky: 1.13.1 -> 1.18.0
-Date: Wed, 12 Jul 2023 05:55:13 +0000
-Message-ID: <217224.merged.1689141313@nixpkgs.nixlore.dev>
-In-Reply-To: <217224@nixpkgs.nixlore.dev>
-References: <217224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: 1.6 -> 2022-05-26
+Date: Thu, 13 Jul 2023 10:06:36 +0000
+Message-ID: <217345.c1633949139@nixpkgs.nixlore.dev>
+In-Reply-To: <217345@nixpkgs.nixlore.dev>
+References: <217345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217224
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217345#issuecomment-1633949139
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 212f20a9071aaed1e70084f069b608502ce04651.
+Looking at https://github.com/stedolan/jq/issues/2305, https://github.com/jqlang/jq might be sensible to use as the "new upstream". It seems to be run by the (most recently) active maintainers of stedolan/jq.
