@@ -1,38 +1,95 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] komorebi: init at 2.2.1
-Date: Thu, 13 Jul 2023 22:12:02 +0000
-Message-ID: <243347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komorebi: init at 2.2.1
+Date: Thu, 13 Jul 2023 22:12:03 +0000
+Message-ID: <243347.patch.ec05aa83bc52@nixpkgs.nixlore.dev>
+In-Reply-To: <243347@nixpkgs.nixlore.dev>
+References: <243347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243347/commits/ec05aa83bc52853435dfdb8480a087929e3bb17b
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243347
-base-commit: 406fa0477cbbd262b03e749679f1496d5a80dc62
+ .../graphics/komorebi/default.nix             | 56 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/applications/graphics/komorebi/default.nix
+
+diff --git a/pkgs/applications/graphics/komorebi/default.nix b/pkgs/applications/graphics/komorebi/default.nix
+new file mode 100644
+index 000000000000..2d099b5eb7c9
+--- /dev/null
++++ b/pkgs/applications/graphics/komorebi/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, vala
++, pkg-config
++, glib
++, gtk3
++, libgee
++, webkitgtk
++, clutter-gtk
++, clutter-gst
++, ninja
++, wrapGAppsHook
++, testers
++, komorebi
++}:
++
++stdenv.mkDerivation rec {
++  pname = "komorebi";
++  version = "2.2.1";
++
++  src = fetchFromGitHub {
++    owner = "Komorebi-Fork";
++    repo = "komorebi";
++    rev = "v${version}";
++    hash = "sha256-vER69dSxu4JuWNAADpkxHE/zjOMhQp+Fc21J+JHQ8xk=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    vala
++    pkg-config
++    ninja
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    libgee
++    webkitgtk
++    clutter-gtk
++    clutter-gst
++  ];
++
++  passthru.tests.version = testers.testVersion { package = komorebi; };
++
++  meta = with lib; {
++    description = "A beautiful and customizable wallpaper manager for Linux";
++    homepage = "https://github.com/Komorebi-Fork/komorebi";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ kranzes ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37f3bfb16be2..420e6a424ad4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5488,6 +5488,8 @@ with pkgs;
+ 
+   komga = callPackage ../servers/komga { };
+ 
++  komorebi = callPackage ../applications/graphics/komorebi { };
++
+   krapslog = callPackage ../tools/misc/krapslog { };
+ 
+   krelay = callPackage ../applications/networking/cluster/krelay { };
