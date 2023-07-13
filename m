@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: 10.01.1 -> 10.01.2
-Date: Thu, 13 Jul 2023 20:03:21 +0000
-Message-ID: <243316.c1634831991@nixpkgs.nixlore.dev>
-In-Reply-To: <243316@nixpkgs.nixlore.dev>
-References: <243316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kingstvis: init at 3.6.1
+Date: Thu, 13 Jul 2023 20:04:38 +0000
+Message-ID: <243315.rc1263005038@nixpkgs.nixlore.dev>
+In-Reply-To: <243315.patch.183e7ca1b7dc@nixpkgs.nixlore.dev>
+References: <243315@nixpkgs.nixlore.dev> <243315.patch.183e7ca1b7dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243316#issuecomment-1634831991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#discussion_r1263005038
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
+> diff --git a/pkgs/applications/science/electronics/kingstvis/default.nix b/pkgs/applications/science/electronics/kingstvis/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +let
+> +
+> +  pkg = stdenv.mkDerivation (rec {
+> +    pname = "kingstvis";
+> +    version = "3.6.1";
+> +
+> +    src = fetchurl {
+> +      url = "http://res.kingst.site/kfs/KingstVIS_v3.6.1.tar.gz";
+
+```suggestion
+      url = "http://res.kingst.site/kfs/KingstVIS_v${version}.tar.gz";
+```
