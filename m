@@ -1,101 +1,51 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] musescore: format with nixpkgs-fmt
-Date: Thu, 13 Jul 2023 15:41:45 +0000
-Message-ID: <243298.patch.85b756369f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] musescore: Switch to wrapQtAppsHook and stdenv.mkDerivation
+Date: Thu, 13 Jul 2023 15:41:46 +0000
+Message-ID: <243298.patch.4416f5b78a27@nixpkgs.nixlore.dev>
 In-Reply-To: <243298@nixpkgs.nixlore.dev>
 References: <243298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298/commits/85b756369f28952994979a45d307fb7400310896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298/commits/4416f5b78a27371de63d06aa0cc73cbbf9f0e8ea
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The usage of libsForQt5's mkDerivation is deprecated.
 ---
- pkgs/applications/audio/musescore/default.nix | 66 ++++++++++++++++---
- 1 file changed, 56 insertions(+), 10 deletions(-)
+ pkgs/applications/audio/musescore/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-index f518307d93ea..ebe9430cf62b 100644
+index ebe9430cf62b..01be6ec7615a 100644
 --- a/pkgs/applications/audio/musescore/default.nix
 +++ b/pkgs/applications/audio/musescore/default.nix
-@@ -1,8 +1,32 @@
--{ mkDerivation, lib, fetchFromGitHub, fetchpatch, cmake, pkg-config, ninja
--, alsa-lib, freetype, libjack2, lame, libogg, libpulseaudio, libsndfile, libvorbis
--, portaudio, portmidi, qtbase, qtdeclarative, qtgraphicaleffects, flac
--, qtquickcontrols2, qtscript, qtsvg, qttools
--, qtwebengine, qtxmlpatterns, qtnetworkauth, qtx11extras
-+{ mkDerivation
-+, lib
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+, pkg-config
-+, ninja
-+, alsa-lib
-+, freetype
-+, libjack2
-+, lame
-+, libogg
-+, libpulseaudio
-+, libsndfile
-+, libvorbis
-+, portaudio
-+, portmidi
-+, qtbase
-+, qtdeclarative
-+, qtgraphicaleffects
-+, flac
-+, qtquickcontrols2
-+, qtscript
-+, qtsvg
-+, qttools
-+, qtwebengine
-+, qtxmlpatterns
-+, qtnetworkauth
-+, qtx11extras
+@@ -1,8 +1,9 @@
+-{ mkDerivation
++{ stdenv
+ , lib
+ , fetchFromGitHub
+ , fetchpatch
+ , cmake
++, wrapQtAppsHook
+ , pkg-config
+ , ninja
+ , alsa-lib
+@@ -30,7 +31,7 @@
  , nixosTests
  }:
  
-@@ -35,13 +59,35 @@ mkDerivation rec {
-     "--set-default QT_QPA_PLATFORM xcb"
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "musescore";
+   version = "4.1.0";
+ 
+@@ -60,6 +61,7 @@ mkDerivation rec {
    ];
  
--  nativeBuildInputs = [ cmake pkg-config ninja ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    ninja
-+  ];
- 
-   buildInputs = [
--    alsa-lib libjack2 freetype lame libogg libpulseaudio libsndfile libvorbis
--    portaudio portmidi flac # tesseract
--    qtbase qtdeclarative qtgraphicaleffects qtquickcontrols2
--    qtscript qtsvg qttools qtwebengine qtxmlpatterns qtnetworkauth qtx11extras
-+    alsa-lib
-+    libjack2
-+    freetype
-+    lame
-+    libogg
-+    libpulseaudio
-+    libsndfile
-+    libvorbis
-+    portaudio
-+    portmidi
-+    flac
-+    qtbase
-+    qtdeclarative
-+    qtgraphicaleffects
-+    qtquickcontrols2
-+    qtscript
-+    qtsvg
-+    qttools
-+    qtwebengine
-+    qtxmlpatterns
-+    qtnetworkauth
-+    qtx11extras
-   ];
- 
-   passthru.tests = nixosTests.musescore;
+   nativeBuildInputs = [
++    wrapQtAppsHook
+     cmake
+     pkg-config
+     ninja
