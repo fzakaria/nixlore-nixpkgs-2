@@ -1,18 +1,22 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pict-rs: 0.3.3 -> 0.4.0
-Date: Thu, 13 Jul 2023 07:59:41 +0000
-Message-ID: <243218.c1633756396@nixpkgs.nixlore.dev>
-In-Reply-To: <243218@nixpkgs.nixlore.dev>
-References: <243218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dsmr-parser: 1.2.3 -> 1.2.4
+Date: Thu, 13 Jul 2023 07:59:59 +0000
+Message-ID: <243124.c1633756815@nixpkgs.nixlore.dev>
+In-Reply-To: <243124@nixpkgs.nixlore.dev>
+References: <243124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243218#issuecomment-1633756396
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243124#issuecomment-1633756815
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A package update is easy but the schema migration makes me a bit uncertain how to best approach this.
-https://git.asonix.dog/asonix/pict-rs.git#user-content-0-3-to-0-4-migration-guide
+Result of `nixpkgs-review pr 243124` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-cc @asonix
+  4 packages built:
+
+- python310Packages.dsmr-parser
+- python310Packages.dsmr-parser.dist
+- python311Packages.dsmr-parser
+- python311Packages.dsmr-parser.dist
