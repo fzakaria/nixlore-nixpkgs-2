@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] postgresql15Packages.repmgr: 5.4.0 -> 5.4.1 (#242894)
-Date: Thu, 13 Jul 2023 10:33:03 +0000
-Message-ID: <243243.patch.b63179691fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python311Packages.django-stubs-ext: 4.2.1 -> 4.2.2
+Date: Thu, 13 Jul 2023 10:33:04 +0000
+Message-ID: <243243.patch.cb9c05039b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <243243@nixpkgs.nixlore.dev>
 References: <243243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/b63179691fb19cd8bb63fbb005bb3120a36deba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/cb9c05039b4b9f11d428f369d9699809f794583c
 X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/repmgr.nix | 4 ++--
+ pkgs/development/python-modules/django-stubs-ext/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/repmgr.nix b/pkgs/servers/sql/postgresql/ext/repmgr.nix
-index ac732cd2c04c..79dd4c1bdd21 100644
---- a/pkgs/servers/sql/postgresql/ext/repmgr.nix
-+++ b/pkgs/servers/sql/postgresql/ext/repmgr.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/django-stubs-ext/default.nix b/pkgs/development/python-modules/django-stubs-ext/default.nix
+index c5ea30c14560..a3bbfd91b0d8 100644
+--- a/pkgs/development/python-modules/django-stubs-ext/default.nix
++++ b/pkgs/development/python-modules/django-stubs-ext/default.nix
+@@ -9,14 +9,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "repmgr";
--  version = "5.4.0";
-+  version = "5.4.1";
+ buildPythonPackage rec {
+   pname = "django-stubs-ext";
+-  version = "4.2.1";
++  version = "4.2.2";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "EnterpriseDB";
-     repo = "repmgr";
-     rev = "v${version}";
--    sha256 = "sha256-QUxLqCZIopvqDncpaA8bxm9MHvO6R6jPrcd8hF8lqQs=";
-+    sha256 = "sha256-OaEoP1BajVW9dt8On9Ppf8IXmAk47HHv8zKw3WlsLHw=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-JpbW99hTg0GwYM/6lWXHLqeX6GZofgQLhtKcrYeZ5f4=";
++    hash = "sha256-xp0cxG8cTDt4lLaFpQIsKbKjbHz7UuI3YurzV+v8LJg=";
    };
  
-   nativeBuildInputs = [ flex ];
+   propagatedBuildInputs = [
