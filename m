@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trealla: 2.8.6 -> 2.21.33
-Date: Thu, 13 Jul 2023 00:42:27 +0000
-Message-ID: <242673.merged.1689208947@nixpkgs.nixlore.dev>
-In-Reply-To: <242673@nixpkgs.nixlore.dev>
-References: <242673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: do not require addons to be signed
+Date: Thu, 13 Jul 2023 00:50:40 +0000
+Message-ID: <242781.c1633381004@nixpkgs.nixlore.dev>
+In-Reply-To: <242781@nixpkgs.nixlore.dev>
+References: <242781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242673
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242781#issuecomment-1633381004
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79463da2b71307a56df445848c49b5616552642d.
+> Have you tested installing an unsigned addon with the latest version?
+
+Yes with v116 from `firefox-devedition`. Before, unsigned addons were not able to be installed at all, either manually or through policy, and any existing ones were disabled with no way to re-enable. Now with this change they can be installed just like the official builds.
