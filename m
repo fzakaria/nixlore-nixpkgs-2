@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sish: 2.8.1 -> 2.9.2
-Date: Tue, 11 Jul 2023 18:48:09 +0000
-Message-ID: <231636.closed.1689101289@nixpkgs.nixlore.dev>
-In-Reply-To: <231636@nixpkgs.nixlore.dev>
-References: <231636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allow setuid and setgid wrappers to run in user namespaces
+Date: Thu, 13 Jul 2023 11:14:40 +0000
+Message-ID: <231673.r1528198615@nixpkgs.nixlore.dev>
+In-Reply-To: <231673@nixpkgs.nixlore.dev>
+References: <231673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231636
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231673#pullrequestreview-1528198615
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I ran in to this issue recently and can confirm this patch fixes it. Thank you!
+
+Reviewed-by: majiru <majiru@users.noreply.github.com>
