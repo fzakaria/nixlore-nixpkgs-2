@@ -1,31 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Thu, 13 Jul 2023 20:26:13 +0000
-Message-ID: <237439.rc1263022748@nixpkgs.nixlore.dev>
-In-Reply-To: <237439@nixpkgs.nixlore.dev>
-References: <237439@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 20:27:54 +0000
+Message-ID: <237439.rc1263024086@nixpkgs.nixlore.dev>
+In-Reply-To: <237439.rc1262976943@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev> <237439.rc1262976943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1263022748
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1263024086
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/named-hierarchy/default.nix b/pkgs/test/named-hierarchy/default.nix
-> @@ -0,0 +1,184 @@
-> [...]
-> +  semanticResult =
-> +    if semanticErrors == [] then
-> +      builtins.trace "Semantic evaluation checks for pkgs/by-name successfull" null
-> +    else
-> +      throw ''
-> +        Semantic evaluation checks for pkgs/by-name failed:
-> +        ${lib.concatStrings semanticErrors}'';
-> +
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -230,185 +230,43 @@ There are a few naming guidelines:
+>  
+>  Names of files and directories should be in lowercase, with dashes between words — not in camel case. For instance, it should be `all-packages.nix`, not `allPackages.nix` or `AllPackages.nix`.
+>  
+> -### Hierarchy {#sec-hierarchy}
+> +### New top-level package hierarchy {#sec-named-hierarchy}
 
-That's a lot of untested code up to this point. How do we know that this tests what it's supposed to test? - Does it really catch mistakes?
-
-I'd recommend to factor these functions out and give them tests.
-
-Also, or alternatively, you could use [testBuildFailure](https://nixos.org/manual/nixpkgs/stable/#tester-testBuildFailure) to test the end result of the derivation below, if you make the `baseDirectory` a parameter, and then feed it some bad inputs that way.
+"Name-based"*
