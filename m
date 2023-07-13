@@ -1,17 +1,17 @@
-From: "nrhtr" <nrhtr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dragonflydb failed to build
-Date: Thu, 13 Jul 2023 15:49:16 +0000
-Message-ID: <242415.c1634488186@nixpkgs.nixlore.dev>
-In-Reply-To: <242415@nixpkgs.nixlore.dev>
-References: <242415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/soft-serve: init
+Date: Thu, 13 Jul 2023 16:57:55 +0000
+Message-ID: <242467.c1634588136@nixpkgs.nixlore.dev>
+In-Reply-To: <242467@nixpkgs.nixlore.dev>
+References: <242467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242415#issuecomment-1634488186
-X-GitHub-Login: nrhtr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242467#issuecomment-1634588136
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arthur19q3 Do you want to test this new version? I've only tested that it builds and runs on x86_64-linux but haven't tested any functionality yet.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/pull/243300
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2420
