@@ -1,67 +1,40 @@
-From: "Charles Johnson" <charles@charlesjohnson.name>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openscad-lsp: init at 1.2.5
-Date: Thu, 13 Jul 2023 14:46:52 +0000
-Message-ID: <243285.patch.72fa91b9db07@nixpkgs.nixlore.dev>
-In-Reply-To: <243285@nixpkgs.nixlore.dev>
-References: <243285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost17x, boost18x: remove aliases
+Date: Thu, 13 Jul 2023 14:47:50 +0000
+Message-ID: <243286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243285/commits/72fa91b9db07714a71bede2df1d1f447c6b65ea8
-X-GitHub-Login: c-h-johnson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243286
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../language-servers/openscad-lsp/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/language-servers/openscad-lsp/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/language-servers/openscad-lsp/default.nix b/pkgs/development/tools/language-servers/openscad-lsp/default.nix
-new file mode 100644
-index 000000000000..c09a80119897
---- /dev/null
-+++ b/pkgs/development/tools/language-servers/openscad-lsp/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "openscad-lsp";
-+  version = "1.2.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "Leathong";
-+    repo = "openscad-LSP";
-+    rev = "dc1283df080b981f8da620744b0fb53b22f2eb84";
-+    hash = "sha256-IPTBWX0kKmusijg4xAvS1Ysi9WydFaUWx/BkZbMvgJk=";
-+  };
-+
-+  cargoHash = "sha256-AQpjamyHienqB501lruxk56N6r8joocWrJ5srsm5baY=";
-+
-+  # no tests exist
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A LSP (Language Server Protocol) server for OpenSCAD";
-+    homepage = "https://github.com/Leathong/openscad-LSP";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ c-h-johnson ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33f821ec597c..f0db25d6330d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18068,6 +18068,8 @@ with pkgs;
- 
-   nls = callPackage ../development/tools/language-servers/nls { };
- 
-+  openscad-lsp = callPackage ../development/tools/language-servers/openscad-lsp { };
-+
-   pylyzer = callPackage ../development/tools/language-servers/pylyzer { };
- 
-   rnix-lsp = callPackage ../development/tools/language-servers/rnix-lsp { };
+#240604
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243286
+base-commit: 6e7938422dd95d4a1b19a0fb8a3bf3f3fa42b5ab
