@@ -1,12 +1,12 @@
 From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Thu, 13 Jul 2023 15:27:31 +0000
-Message-ID: <242681.rc1262727685@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 15:29:20 +0000
+Message-ID: <242681.rc1262729956@nixpkgs.nixlore.dev>
 In-Reply-To: <242681.rc1262708766@nixpkgs.nixlore.dev>
 References: <242681@nixpkgs.nixlore.dev> <242681.rc1262708766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1262727685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1262729956
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +, libadwaita
 > +, gtk3
 
-Or i can just patch this :D It works
+I think the fewer dependencies in the package is better
