@@ -1,15 +1,15 @@
-From: "dlip" <dlip@users.noreply.github.com>
+From: "doubledup" <doubledup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo: 1.8.8 -> 1.10.7
-Date: Thu, 13 Jul 2023 06:36:05 +0000
-Message-ID: <243045.c1633638541@nixpkgs.nixlore.dev>
-In-Reply-To: <243045@nixpkgs.nixlore.dev>
-References: <243045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.11.6 -> 1.12.0
+Date: Thu, 13 Jul 2023 06:38:46 +0000
+Message-ID: <243055.c1633643973@nixpkgs.nixlore.dev>
+In-Reply-To: <243055@nixpkgs.nixlore.dev>
+References: <243055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243045#issuecomment-1633638541
-X-GitHub-Login: dlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243055#issuecomment-1633643973
+X-GitHub-Login: doubledup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, i don't have a mac to test on but ill trust if it builds it will run :crossed_fingers:
+Thanks, the Darwin ones were skipped but the Linux ones ran.
