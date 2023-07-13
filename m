@@ -1,40 +1,40 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "Philipp Arras" <c@philipp-arras.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ducc0: 0.30.0 -> 0.31.0
-Date: Thu, 13 Jul 2023 07:49:23 +0000
-Message-ID: <243219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ducc0: 0.30.0 -> 0.31.0
+Date: Thu, 13 Jul 2023 07:49:24 +0000
+Message-ID: <243219.patch.41083ee4cf59@nixpkgs.nixlore.dev>
+In-Reply-To: <243219@nixpkgs.nixlore.dev>
+References: <243219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243219/commits/41083ee4cf5970ad247858f00823c13117f1dd44
 X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update ducc0 to new version. Mainly performance improvements
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243219
-base-commit: 2316adf1c67e80a8a3b6b4957b0aeb5246275c99
+ pkgs/development/python-modules/ducc0/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
+index 491e274bf798..14289caae466 100644
+--- a/pkgs/development/python-modules/ducc0/default.nix
++++ b/pkgs/development/python-modules/ducc0/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ducc0";
+-  version = "0.30.0";
++  version = "0.31.0";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     owner = "mtr";
+     repo = "ducc";
+     rev = "ducc0_${lib.replaceStrings ["."] ["_"] version}";
+-    hash = "sha256-xYjgJGtWl9AjnzlFvdj/0chnIUDmoH85AtKXsNBwWUU=";
++    hash = "sha256-4aNIq5RNo1Qqiqr2wjYB/FXKyvbARsRF1yW1ZzZlAOo=";
+   };
+ 
+   buildInputs = [ pybind11 ];
