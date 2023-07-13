@@ -1,29 +1,20 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
-Date: Thu, 13 Jul 2023 18:39:29 +0000
-Message-ID: <243271.rc1262932656@nixpkgs.nixlore.dev>
-In-Reply-To: <243271.rc1262795321@nixpkgs.nixlore.dev>
-References: <243271@nixpkgs.nixlore.dev> <243271.rc1262795321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circup: 1.2.1 -> 1.2.3
+Date: Thu, 13 Jul 2023 18:42:13 +0000
+Message-ID: <243314.c1634722654@nixpkgs.nixlore.dev>
+In-Reply-To: <243314@nixpkgs.nixlore.dev>
+References: <243314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#discussion_r1262932656
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243314#issuecomment-1634722654
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-> @@ -35,24 +32,64 @@ in
-> [...]
-> +            {
-> +              ids = ''
-> +                [ids]
-> +                ${concatStringsSep "\n" options.ids}
-> +              '';
-> +              passAsFile = [ "ids" ];
-> +            } ''
-> +            cat $idsPath <(echo) ${settingsFormat.generate "keyd-${name}.conf" options.settings} >$out
+Result of `nixpkgs-review pr 243314` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> every file must start with this section
+  2 packages built:
 
-Makes sense.
+- circup
+- circup.dist
