@@ -1,89 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irrd: mark insecure
-Date: Thu, 13 Jul 2023 07:31:06 +0000
-Message-ID: <243215.patch.34e9cd5825cc@nixpkgs.nixlore.dev>
-In-Reply-To: <243215@nixpkgs.nixlore.dev>
-References: <243215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.django-cacheops: update, fix build, refactor to run all tests
+Date: Thu, 13 Jul 2023 07:31:22 +0000
+Message-ID: <243108.c1633717002@nixpkgs.nixlore.dev>
+In-Reply-To: <243108@nixpkgs.nixlore.dev>
+References: <243108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243215/commits/34e9cd5825ccd329adc70825947ec6280ef8cbcc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108#issuecomment-1633717002
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/irrd/default.nix | 60 +++++++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
-
-diff --git a/pkgs/servers/irrd/default.nix b/pkgs/servers/irrd/default.nix
-index 13dc0bb0b196..cddb68eca7bb 100644
---- a/pkgs/servers/irrd/default.nix
-+++ b/pkgs/servers/irrd/default.nix
-@@ -33,6 +33,66 @@ let
-           ];
-         });
- 
-+        hiredis = super.hiredis.overridePythonAttrs (old: {
-+          meta = old.meta // {
-+            knownVulnerabilities = [
-+              "CVE-2021-32765"
-+            ];
-+          };
-+        });
-+
-+        pydantic = super.pydantic.overridePythonAttrs (old: {
-+          meta = old.meta // {
-+            knownVulnerabilities = [
-+              "CVE-2020-10735"
-+            ];
-+          };
-+        });
-+
-+        redis = super.redis.overridePythonAttrs (old: {
-+          meta = old.meta // {
-+            knownVulnerabilities = [
-+              "CVE-2023-28858"
-+              "CVE-2023-28859"
-+            ];
-+          };
-+        });
-+
-+        requests = super.requests.overridePythonAttrs (old: {
-+          meta = old.meta // {
-+            knownVulnerabilities = [
-+              "CVE-2023-32681"
-+            ];
-+          };
-+        });
-+
-+        sqlalchemy = super.sqlalchemy.overridePythonAttrs (old: {
-+          meta = old.meta // {
-+            knownVulnerabilities = [
-+              "PVE-2022-51668"
-+            ];
-+          };
-+        });
-+
-+        starlette = super.starlette.overridePythonAttrs (old: {
-+          meta = old.meta // {
-+            knownVulnerabilities = [
-+              "CVE-2023-29159"
-+              "CVE-2023-30798"
-+            ];
-+          };
-+        });
-+
-+        ujson = super.ujson.overridePythonAttrs (old: {
-+          meta = old.meta // {
-+            knownVulnerabilities = [
-+              "CVE-2021-45958"
-+              "CVE-2022-31116"
-+              "CVE-2022-31117"
-+            ];
-+          };
-+        });
-+
-       })
-     ];
-   }).python.pkgs;
+@ofborg build python3.pkgs.django-cacheops
