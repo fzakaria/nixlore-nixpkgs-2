@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecm: 0.24.1 -> 0.25.0
-Date: Thu, 13 Jul 2023 23:09:27 +0000
-Message-ID: <243333.merged.1689289767@nixpkgs.nixlore.dev>
-In-Reply-To: <243333@nixpkgs.nixlore.dev>
-References: <243333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] standardnotes: 3.162.8 -> 3.165.9
+Date: Thu, 13 Jul 2023 23:09:42 +0000
+Message-ID: <243355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243333
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243355
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 732b8d360898286d3da76e3cd32aa638a9e13385.
+Bot-based backport to `release-23.05`, triggered by a label in #243323.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243355
+base-commit: 68d4553fb5868addd9c6386b36e1b4c748a21863
