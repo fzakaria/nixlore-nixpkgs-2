@@ -1,17 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmdb: 0.9.30 -> 0.9.31
-Date: Thu, 13 Jul 2023 18:23:28 +0000
-Message-ID: <243292.r1529025224@nixpkgs.nixlore.dev>
-In-Reply-To: <243292@nixpkgs.nixlore.dev>
-References: <243292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimiv-qt: fix for wayland (trivial)
+Date: Thu, 13 Jul 2023 18:23:32 +0000
+Message-ID: <243299.rc1262918973@nixpkgs.nixlore.dev>
+In-Reply-To: <243299.rc1262916309@nixpkgs.nixlore.dev>
+References: <243299@nixpkgs.nixlore.dev> <243299.rc1262916309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243292#pullrequestreview-1529025224
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243299#discussion_r1262918973
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/vimiv-qt/default.nix b/pkgs/applications/graphics/vimiv-qt/default.nix
+> @@ -18,7 +18,7 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    nativeBuildInputs = [ installShellFiles qt5.wrapQtAppsHook python3.pkgs.setuptools ];
+>  
+> -  propagatedBuildInputs = with python3.pkgs; [ pyqt5 py3exiv2 qt5.qtsvg ];
+> +  propagatedBuildInputs = with python3.pkgs; [ pyqt5 py3exiv2 qt5.qtsvg ] ++ (with pkgs; [ qt5.qtwayland ]);
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+qtsvg also shouldn't be in propagated
+
+```
+buildInputs = [
+  qt5.qtsvg
+] ++ lib.optionals stdenv.isLinux [
+  qt5.qtwayland
+];
+```
+qtwayland is behind a isLinux because macos doesn't need or have qtwayland and this package has platforms = all
