@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitrokey-app2: init at 2.0.1
-Date: Thu, 13 Jul 2023 14:39:23 +0000
-Message-ID: <239052.c1634366001@nixpkgs.nixlore.dev>
-In-Reply-To: <239052@nixpkgs.nixlore.dev>
-References: <239052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Thu, 13 Jul 2023 20:35:46 +0000
+Message-ID: <238777.merged.1689280546@nixpkgs.nixlore.dev>
+In-Reply-To: <238777@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239052#issuecomment-1634366001
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI #243049
+Merged into master as 7bc11802ed276c2d651bd4bf0dc4b0b05434e0bf.
