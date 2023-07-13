@@ -1,24 +1,29 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cpyparsing: 2.4.7.1.2.1 -> 2.4.7.2.1.1
-Date: Thu, 13 Jul 2023 02:56:12 +0000
-Message-ID: <243141.r1527492162@nixpkgs.nixlore.dev>
-In-Reply-To: <243141@nixpkgs.nixlore.dev>
-References: <243141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] femtolisp: init at 2023-07-12
+Date: Thu, 13 Jul 2023 03:05:17 +0000
+Message-ID: <243160.rc1261925872@nixpkgs.nixlore.dev>
+In-Reply-To: <243160.patch.7f150e001643@nixpkgs.nixlore.dev>
+References: <243160@nixpkgs.nixlore.dev> <243160.patch.7f150e001643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243141#pullrequestreview-1527492162
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243160#discussion_r1261925872
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/femtolisp/default.nix b/pkgs/development/interpreters/femtolisp/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "femtolisp";
+> +  version = "unstable-2023-07-12";
+> +
+> +  src = fetchFromSourcehut {
+> +    owner = "~ft";
+> +    repo = pname;
 
+```suggestion
+    repo = "femtolisp";
 ```
-8 packages built:
-coconut coconut.dist python310Packages.cpyparsing python310Packages.cpyparsing.dist python311Packages.coconut python311Packages.coconut.dist python311Packages.cpyparsing python311Packages.cpyparsing.dist
-```
-
-Coconut runs
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
