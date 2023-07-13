@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
-Date: Thu, 13 Jul 2023 21:01:33 +0000
-Message-ID: <243288.rc1263051225@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 21:01:41 +0000
+Message-ID: <243288.rc1263051318@nixpkgs.nixlore.dev>
 In-Reply-To: <243288.patch.46f48e86a8b7@nixpkgs.nixlore.dev>
 References: <243288@nixpkgs.nixlore.dev> <243288.patch.46f48e86a8b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#discussion_r1263051225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#discussion_r1263051318
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pulsar/default.nix b/pkgs/development/python-modules/pulsar/default.nix
 > @@ -0,0 +1,68 @@
 > [...]
-> +    inherit version src;
-> +
-> +    nativeBuildInputs = [ cmake pkg-config ];
 > +
 > +    buildInputs = [ libpulsar python pybind11 ];
 > +
 > +    enableParallelBuilding = true;
 > +
+> +    postInstall = ''
+> +      mkdir -p $out/lib
+> +      cp lib_pulsar.so $out/lib
 
-```suggestion
-```
-already done by cmake hook
+This won't work on darwin
