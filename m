@@ -1,64 +1,41 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.mgt19937.typst-preview: 0.6.0 -> 0.6.1
-Date: Thu, 13 Jul 2023 09:12:13 +0000
-Message-ID: <243232.patch.f3a1c560c60c@nixpkgs.nixlore.dev>
-In-Reply-To: <243232@nixpkgs.nixlore.dev>
-References: <243232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfarranger: 1.9.2 -> 1.10.0
+Date: Thu, 13 Jul 2023 09:13:17 +0000
+Message-ID: <243233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243232/commits/f3a1c560c60c980ab605a2c42cbaa8ab8a14cbe7
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243233
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     | 33 ++++++++++++++++---
- 1 file changed, 29 insertions(+), 4 deletions(-)
+###### Description of changes
+Diff https://github.com/pdfarranger/pdfarranger/compare/1.9.2...1.10.0
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 40ad5f5cdf85..804f3bb6e13e 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2195,12 +2195,37 @@ let
-       };
- 
-       mgt19937.typst-preview = buildVscodeMarketplaceExtension {
--        mktplcRef = {
-+        mktplcRef =
-+        let
-+          sources = {
-+            "x86_64-linux" = {
-+              arch = "linux-x64";
-+              sha256 = "sha256-O8sFv23tlhJS6N8LRKkHcTJTupZejCLDRdVVCdDlWbA=";
-+            };
-+            "x86_64-darwin" = {
-+              arch = "darwin-x64";
-+              sha256 = "1npzjch67agswh3nm14dbbsx777daq2rdw1yny10jf3858z2qynr";
-+            };
-+            "aarch64-linux" = {
-+              arch = "linux-arm64";
-+              sha256 = "1vv1jfgnyjbmshh4w6rf496d9dpdsk3f0049ii4d9vi23igk4xpk";
-+            };
-+            "aarch64-darwin" = {
-+              arch = "darwin-arm64";
-+              sha256 = "0dfchzqm61kddq20zvp1pcpk1625b9wgj32ymc08piq06pbadk29";
-+            };
-+          };
-+        in
-+        {
-           name = "typst-preview";
-           publisher = "mgt19937";
--          version = "0.6.0";
--          sha256 = "sha256-ZrsTtbD3oIUjxSC1osGYwTynwvDFQxuGeDglopBJGxA=";
--        };
-+          version = "0.6.1";
-+        } // sources.${stdenv.system};
-+
-+        nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-+
-+        buildInputs = lib.optionals stdenv.isLinux [ stdenv.cc.cc.lib ];
-+
-         meta = {
-           description = "Typst Preview is an extension for previewing your Typst files in vscode instantly";
-           downloadPage = "https://marketplace.visualstudio.com/items?itemName=mgt19937.typst-preview";
+Changelog https://github.com/pdfarranger/pdfarranger/releases/tag/1.10.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243233
+base-commit: 1128a6668a27668a7d2799ebdc9e31e3ea3f727f
