@@ -1,44 +1,66 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: disable glibc<->libgcc circularity workaround for windows and LLVM
-Date: Thu, 13 Jul 2023 10:53:19 +0000
-Message-ID: <243249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: disable glibc<->libgcc circularity workaround for windows and LLVM
+Date: Thu, 13 Jul 2023 10:53:20 +0000
+Message-ID: <243249.patch.91ef45c98ad8@nixpkgs.nixlore.dev>
+In-Reply-To: <243249@nixpkgs.nixlore.dev>
+References: <243249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243249/commits/91ef45c98ad8b569cb39a5ddbb14894adb9822a3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This essentially reverts #238154 if `isWindows` or `useLLVM`, the
+two cases where it caused breakage:
 
-This essentially reverts #238154 if `isWindows` or `useLLVM`, the two cases where it caused breakage.
+  https://github.com/NixOS/nixpkgs/pull/238154#issuecomment-1633752094
 
-- Closes https://github.com/NixOS/nixpkgs/issues/243326
--
-Since #238154 exists mainly for `isGNU` (i.e. due to the glibc<->libgcc circular dependency) disabling it here isn't a big deal.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since #238154 exists mainly for `isGNU` (i.e. due to the
+glibc<->libgcc circular dependency) disabling it here isn't a big deal.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243249
-base-commit: aaf4aa7c7e1356a39faae42d51b305d506b2cfe3
+ pkgs/development/compilers/gcc/common/libgcc.nix | 3 ++-
+ pkgs/top-level/all-packages.nix                  | 8 ++++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
+index 528d9d7d13ac..626b14835c9a 100644
+--- a/pkgs/development/compilers/gcc/common/libgcc.nix
++++ b/pkgs/development/compilers/gcc/common/libgcc.nix
+@@ -19,7 +19,7 @@ drv: lib.pipe drv
+   (pkg: pkg.overrideAttrs (previousAttrs:
+     lib.optionalAttrs (
+       targetPlatform != hostPlatform &&
+-      enableShared &&
++      (enableShared || targetPlatform.libc == "msvcrt") &&
+       withoutTargetLibc
+     ) {
+       makeFlags = [ "all-gcc" "all-target-libgcc" ];
+@@ -40,6 +40,7 @@ lib.optional (lib.versionAtLeast version "11.0")
+     else "${targetPlatform.config}/";
+ 
+   enableLibGccOutput =
++    (!stdenv.targetPlatform.isWindows || (with stdenv; targetPlatform == hostPlatform)) &&
+     !langJit &&
+     !stdenv.hostPlatform.isDarwin &&
+     enableShared
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33f821ec597c..70b88faadf24 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15369,6 +15369,14 @@ with pkgs;
+         langCC = false;
+         libcCross = libcCross1;
+         targetPackages.stdenv.cc.bintools = binutilsNoLibc;
++        enableShared =
++          stdenv.targetPlatform.hasSharedLibraries
++
++          # temporarily disabled due to breakage;
++          # see https://github.com/NixOS/nixpkgs/pull/243249
++          && !stdenv.targetPlatform.isWindows
++          && !(stdenv.targetPlatform.useLLVM or false)
++        ;
+       };
+       bintools = binutilsNoLibc;
+       libc = libcCross1;
