@@ -1,27 +1,27 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Thu, 13 Jul 2023 13:07:20 +0000
-Message-ID: <201562.rc1262533572@nixpkgs.nixlore.dev>
-In-Reply-To: <201562.rc1256482184@nixpkgs.nixlore.dev>
-References: <201562@nixpkgs.nixlore.dev> <201562.rc1256482184@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 13:07:35 +0000
+Message-ID: <201562.rc1262533911@nixpkgs.nixlore.dev>
+In-Reply-To: <201562.patch.a0393ca30c4a@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev> <201562.patch.a0393ca30c4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1262533572
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1262533911
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/osquery.nix b/nixos/modules/services/monitoring/osquery.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +        # Use the conf derivation if not otherwise specified.
-> +        ({ config_path = conf; } // cfg.flags)));
-> +
-> +  osqueryi = pkgs.runCommand "osqueryi" { nativeBuildInputs = [ pkgs.makeWrapper ]; } ''
-> +    mkdir -p $out/bin
-> +    ln -s ${pkgs.osquery}/bin/osqueryi $out/bin/osqueryi
-> +    wrapProgram $out/bin/osqueryi \
-> +      --add-flags "--flagfile ${flagfile}"
+> +    longDescription = ''
+> +      The system controls table is not included as it does not presently compile with glibc >= 2.32.
+> +      For more information, refer to https://github.com/osquery/osquery/issues/7823
+> +    '';
+> +    homepage = "https://osquery.io";
+> +    license = licenses.bsd3;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ znewman01 ];
 
-@RaitoBezarius the current wrapper already allow admin to use osqueryi without having to know where the flag file is.
+ensure that you add yourself @nlewo too
