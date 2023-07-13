@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.caldav: move tzlocal and pytz to propagatedBuildInputs
-Date: Thu, 13 Jul 2023 12:48:44 +0000
-Message-ID: <243229.r1528364008@nixpkgs.nixlore.dev>
-In-Reply-To: <243229@nixpkgs.nixlore.dev>
-References: <243229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixpkgs/NixOS manuals: devmode feature
+Date: Thu, 13 Jul 2023 12:54:02 +0000
+Message-ID: <243062.rc1262516753@nixpkgs.nixlore.dev>
+In-Reply-To: <243062.rc1261628189@nixpkgs.nixlore.dev>
+References: <243062@nixpkgs.nixlore.dev> <243062.rc1261628189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243229#pullrequestreview-1528364008
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243062#discussion_r1262516753
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/default.nix b/doc/default.nix
+> @@ -85,11 +85,22 @@ let
+> [...]
+> +
+> +  outputPath="share/doc/nixpkgs";
+> +
+> +  web-devmode = import ../pkgs/tools/nix/web-devmode.nix {
+> +    inherit pkgs;
+> +    buildCommand = "nix-build --out-link $out_link";
+> +    inherit outputPath;
+> +    indexPath = "/manual.html";
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+conflicting requirements here: as a filesystem path it's relative to `outputPath`, as a url path component it's absolute. since we're mostly dealing with filesystem paths in the nix bit it seems reasonable to treat *all* paths as filesystem paths, or to rename this attribute to clarify that it's a url component.
