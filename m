@@ -1,42 +1,124 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
-Date: Thu, 13 Jul 2023 14:59:04 +0000
-Message-ID: <243288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpulsar: 2.10.2 -> 3.5.0
+Date: Thu, 13 Jul 2023 14:59:05 +0000
+Message-ID: <243288.patch.8873c496a20a@nixpkgs.nixlore.dev>
+In-Reply-To: <243288@nixpkgs.nixlore.dev>
+References: <243288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288/commits/8873c496a20aff277e50aa0bb34d498527c1faf1
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR updates libpulsar to its latest [version](https://github.com/apache/pulsar-client-cpp/releases/tag/v3.3.0) and adds a new Python package to support the standalone Python [repository](https://github.com/apache/pulsar-client-python).
-
-Python wrapper inside libpulsar has been removed from main package `libpulsar`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243288
-base-commit: 82a35d388606993109cbac25045443c8ba8dc2d6
+ .../libraries/libpulsar/default.nix           | 55 ++++++++-----------
+ 1 file changed, 22 insertions(+), 33 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpulsar/default.nix b/pkgs/development/libraries/libpulsar/default.nix
+index d87ef2b72802..56132920147a 100644
+--- a/pkgs/development/libraries/libpulsar/default.nix
++++ b/pkgs/development/libraries/libpulsar/default.nix
+@@ -1,10 +1,7 @@
+ { lib
+-, clang-tools
+-, llvmPackages
+-, boost179
+-, protobuf
+-, python3Support ? false
+-, python3
++, asioSupport ? true
++, asio
++, boost180
+ , log4cxxSupport ? false
+ , log4cxx
+ , snappySupport ? false
+@@ -17,7 +14,8 @@
+ , gtestSupport ? false
+ , cmake
+ , curl
+-, fetchurl
++, fetchFromGitHub
++, protobuf
+ , jsoncpp
+ , openssl
+ , pkg-config
+@@ -37,48 +35,39 @@ let
+   */
+   enableCmakeFeature = p: if (p == null || p == false) then "OFF" else "ON";
+ 
+-  # Not really sure why I need to do this.. If I call clang-tools without the override it defaults to a different version and fails
+-  clangTools = clang-tools.override { inherit stdenv llvmPackages; };
+-  # If boost has python enabled, then boost-python package will be installed which is used by libpulsars python wrapper
+-  boost = if python3Support then boost179.override { inherit stdenv; enablePython = python3Support; python = python3; } else boost179;
+-  defaultOptionals = [ boost protobuf ]
+-    ++ lib.optional python3Support python3
++  defaultOptionals = [ protobuf ]
+     ++ lib.optional snappySupport snappy.dev
+     ++ lib.optional zlibSupport zlib
+     ++ lib.optional zstdSupport zstd
+-    ++ lib.optional log4cxxSupport log4cxx;
++    ++ lib.optional log4cxxSupport log4cxx
++    ++ lib.optional asioSupport asio
++    ++ lib.optional (!asioSupport) boost180;
+ 
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "libpulsar";
+-  version = "2.10.2";
++  version = "3.5.0";
+ 
+-  src = fetchurl {
+-    hash = "sha256-IONnsSDbnX2qz+Xya0taHYSViTOiRI36AfcxmY3dNpo=";
+-    url = "mirror://apache/pulsar/pulsar-${version}/apache-pulsar-${version}-src.tar.gz";
++  src = fetchFromGitHub {
++    owner = "apache";
++    repo = "pulsar-client-cpp";
++    rev = "v${version}";
++    hash = "sha256-pNeoStDryyMtBolpp5nT5GFjYPuXg2ks1Ka1mjjN/9k=";
+   };
+ 
+-  sourceRoot = "apache-pulsar-${version}-src/pulsar-client-cpp";
+-
+-  # clang-tools needed for clang-format
+-  nativeBuildInputs = [ cmake pkg-config clangTools ]
++  nativeBuildInputs = [ cmake pkg-config ]
+     ++ defaultOptionals
+     ++ lib.optional gtestSupport gtest.dev;
+ 
+   buildInputs = [ jsoncpp openssl curl ]
+     ++ defaultOptionals;
+ 
+-  # Needed for GCC on Linux
+-  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=return-type" ];
+-
+   cmakeFlags = [
+     "-DBUILD_TESTS=${enableCmakeFeature gtestSupport}"
+-    "-DBUILD_PYTHON_WRAPPER=${enableCmakeFeature python3Support}"
+     "-DUSE_LOG4CXX=${enableCmakeFeature log4cxxSupport}"
+-    "-DClangTools_PATH=${clangTools}/bin"
++    "-DUSE_ASIO=${enableCmakeFeature asioSupport}"
+   ];
+ 
+-  enableParallelBuilding = true;
+   doInstallCheck = true;
+   installCheckPhase = ''
+     echo ${lib.escapeShellArg ''
+@@ -92,11 +81,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://pulsar.apache.org/docs/en/client-libraries-cpp";
++    homepage = "https://pulsar.apache.org/docs/next/client-libraries-cpp/";
+     description = "Apache Pulsar C++ library";
+-
++    changelog = "https://github.com/apache/pulsar-client-cpp/releases/tag/v${version}";
+     platforms = platforms.all;
+     license = licenses.asl20;
+-    maintainers = [ maintainers.corbanr ];
++    maintainers = with maintainers; [ corbanr gaelreyrol ];
+   };
+-}
++})
