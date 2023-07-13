@@ -1,12 +1,12 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Thu, 13 Jul 2023 13:06:26 +0000
-Message-ID: <201562.rc1262532462@nixpkgs.nixlore.dev>
-In-Reply-To: <201562.rc1256481136@nixpkgs.nixlore.dev>
-References: <201562@nixpkgs.nixlore.dev> <201562.rc1256481136@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2023 13:07:20 +0000
+Message-ID: <201562.rc1262533572@nixpkgs.nixlore.dev>
+In-Reply-To: <201562.rc1256482184@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev> <201562.rc1256482184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1262532462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1262533572
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/osquery.nix b/nixos/modules/services/monitoring/osquery.nix
 > @@ -0,0 +1,114 @@
 > [...]
+> +        # Use the conf derivation if not otherwise specified.
+> +        ({ config_path = conf; } // cfg.flags)));
 > +
-> +        LogsDirectory = [ (removePrefix logsDirectoryPrefix cfg.flags.logger_path) ];
-> +        StateDirectory = [
-> +            (removePrefix stateDirectoryPrefix (dirname cfg.flags.database_path))
-> +        ];
-> +
-> +        Restart = "on-failure";
-> +        TimeoutStartSec = "infinity";
+> +  osqueryi = pkgs.runCommand "osqueryi" { nativeBuildInputs = [ pkgs.makeWrapper ]; } ''
+> +    mkdir -p $out/bin
+> +    ln -s ${pkgs.osquery}/bin/osqueryi $out/bin/osqueryi
+> +    wrapProgram $out/bin/osqueryi \
+> +      --add-flags "--flagfile ${flagfile}"
 
-Since we don't have a precise idea of the best value, I actually set it to `Restart = "always"` and remove the timeout specification to let the systemd default value.
+@RaitoBezarius the current wrapper already allow admin to use osqueryi without having to know where the flag file is.
