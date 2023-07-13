@@ -1,15 +1,39 @@
-From: "fomichevmi" <fomichevmi@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] Merge pull request #241927 from ether42/usbguard
-Date: Thu, 13 Jul 2023 10:34:28 +0000
-Message-ID: <243243.patch.0e1fc501c607@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python311Packages.oracledb: 1.3.1 -> 1.3.2
+Date: Thu, 13 Jul 2023 10:34:29 +0000
+Message-ID: <243243.patch.63b455e0921a@nixpkgs.nixlore.dev>
 In-Reply-To: <243243@nixpkgs.nixlore.dev>
 References: <243243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/0e1fc501c6072287c4dd49b1178d77b0c7918a0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243243/commits/63b455e0921a3813164be6dd0069a695ee7a9a03
 X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0e1fc501c6072287c4dd49b1178d77b0c7918a0a is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/oracledb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/oracledb/default.nix b/pkgs/development/python-modules/oracledb/default.nix
+index 2b5b06e4d9a4..cd7f6ad1b8ff 100644
+--- a/pkgs/development/python-modules/oracledb/default.nix
++++ b/pkgs/development/python-modules/oracledb/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "oracledb";
+-  version = "1.3.1";
++  version = "1.3.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-/OG+vbDYuI+Qjg4dDY5cJM5E4b4EGzYDLCjDuojiExQ=";
++    hash = "sha256-uzw5HBZ7V3jdsVp1OKKzbbXJuIpQyGxheByp/zArtkM=";
+   };
+ 
+   nativeBuildInputs = [
