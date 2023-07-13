@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] terraform-providers.akamai: 5.0.0 -> 5.0.1
-Date: Thu, 13 Jul 2023 03:33:02 +0000
-Message-ID: <243195.patch.c5309729de44@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] terraform-providers.baiducloud: 1.19.8 -> 1.19.9
+Date: Thu, 13 Jul 2023 03:33:03 +0000
+Message-ID: <243195.patch.f2cedafd2422@nixpkgs.nixlore.dev>
 In-Reply-To: <243195@nixpkgs.nixlore.dev>
 References: <243195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243195/commits/c5309729de4495cbbfb2f5046f572725ea41b014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243195/commits/f2cedafd24226d9b9e4f9c31f4779f5ae93de796
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7a5eb8e3030d..d69c591dcb21 100644
+index d69c591dcb21..f3d28a5554d2 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -37,11 +37,11 @@
-     "vendorHash": "sha256-oUUl7m7+r10xSklrcsTYOU8wk8n7TLu6Qt50wTKLULk="
+@@ -146,11 +146,11 @@
+     "vendorHash": null
    },
-   "akamai": {
--    "hash": "sha256-xnWlpjH26ywIOXIjkdaQayAOntV1GFz/EdjsxWf22nM=",
-+    "hash": "sha256-gQZ5yH3sV5DTpSE+/bZM12+PHitmUm/TtpAdPijF+Lk=",
-     "homepage": "https://registry.terraform.io/providers/akamai/akamai",
-     "owner": "akamai",
-     "repo": "terraform-provider-akamai",
--    "rev": "v5.0.0",
-+    "rev": "v5.0.1",
+   "baiducloud": {
+-    "hash": "sha256-bCn6Zenyy0qGazph+MIiA/EAcdi3VLrl4S9AArdzx20=",
++    "hash": "sha256-4Lo4Y6KJiHl1M7GdEITS7Q/IBYJpPo9lZ1jbJ0w3sMw=",
+     "homepage": "https://registry.terraform.io/providers/baidubce/baiducloud",
+     "owner": "baidubce",
+     "repo": "terraform-provider-baiducloud",
+-    "rev": "v1.19.8",
++    "rev": "v1.19.9",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-xZ0pS7XxfYGbG2kEw5FAjABDQZmektaI7OhToiFMXKk="
+     "vendorHash": null
    },
