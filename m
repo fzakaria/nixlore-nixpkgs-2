@@ -1,15 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgsLLVM`, `pkgsCross.mingwW64` broken by #238154
-Date: Thu, 13 Jul 2023 19:20:54 +0000
-Message-ID: <243326.closed.1689276054@nixpkgs.nixlore.dev>
-In-Reply-To: <243326@nixpkgs.nixlore.dev>
-References: <243326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimiv-qt: fix for wayland (trivial)
+Date: Thu, 13 Jul 2023 19:22:06 +0000
+Message-ID: <243299.rc1262969974@nixpkgs.nixlore.dev>
+In-Reply-To: <243299.rc1262916309@nixpkgs.nixlore.dev>
+References: <243299@nixpkgs.nixlore.dev> <243299.rc1262916309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243326
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243299#discussion_r1262969974
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/graphics/vimiv-qt/default.nix b/pkgs/applications/graphics/vimiv-qt/default.nix
+> @@ -18,7 +18,7 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    nativeBuildInputs = [ installShellFiles qt5.wrapQtAppsHook python3.pkgs.setuptools ];
+>  
+> -  propagatedBuildInputs = with python3.pkgs; [ pyqt5 py3exiv2 qt5.qtsvg ];
+> +  propagatedBuildInputs = with python3.pkgs; [ pyqt5 py3exiv2 qt5.qtsvg ] ++ (with pkgs; [ qt5.qtwayland ]);
+
+propagatedBuildInputs vs buildInputs isn't a style issue. Yes it works but it's still unneeded propagation.
