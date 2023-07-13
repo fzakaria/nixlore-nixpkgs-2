@@ -1,27 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
-Date: Thu, 13 Jul 2023 18:31:54 +0000
-Message-ID: <243271.rc1262926203@nixpkgs.nixlore.dev>
-In-Reply-To: <243271.rc1262785109@nixpkgs.nixlore.dev>
-References: <243271@nixpkgs.nixlore.dev> <243271.rc1262785109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: 10.01.1 -> 10.01.2
+Date: Thu, 13 Jul 2023 18:32:15 +0000
+Message-ID: <243316.c1634711856@nixpkgs.nixlore.dev>
+In-Reply-To: <243316@nixpkgs.nixlore.dev>
+References: <243316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#discussion_r1262926203
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243316#issuecomment-1634711856
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-> @@ -35,24 +32,64 @@ in
-> [...]
-> +            settings = {
-> +              main = {
-> +                capslock = "overload(control, esc)";
-> +              };
-> +            };
-> +          };
-> +          external_keyboard = {
-> +            ids = [ "1ea7:0907" ];
+I have really done the bare minimum here, *ie* update the version number and the hash, and tested the build locally. I understand this may cause a lot of changes around nixpkgs. Should this PR target staging instead of master?
 
-IIUC, the `external_keyboard` config has no effect.  As an example, it's misleading and should be fixed.
+About testing, what else can I do to help show it's not breaking everything?
