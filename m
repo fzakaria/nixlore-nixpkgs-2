@@ -1,27 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zigHook: init
-Date: Thu, 13 Jul 2023 01:33:40 +0000
-Message-ID: <242397.rc1261878107@nixpkgs.nixlore.dev>
-In-Reply-To: <242397.rc1261218852@nixpkgs.nixlore.dev>
-References: <242397@nixpkgs.nixlore.dev> <242397.rc1261218852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lune: init at version 0.7.4
+Date: Thu, 13 Jul 2023 02:36:07 +0000
+Message-ID: <242286.c1633451889@nixpkgs.nixlore.dev>
+In-Reply-To: <242286@nixpkgs.nixlore.dev>
+References: <242286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242397#discussion_r1261878107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242286#issuecomment-1633451889
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/setup-hook.sh b/pkgs/development/compilers/zig/setup-hook.sh
-> @@ -0,0 +1,74 @@
-> [...]
-> +    # https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1624227485
-> +    # https://github.com/ziglang/zig/issues/14281#issuecomment-1624220653
-> +
-> +    # Many thanks to the Zig Foundation for their efforts!
-> +
-> +    local zigDefaultBuildFlags="-Drelease-safe -Dcpu=baseline"
-> +
-> +    zigBuildFlags="$zigDefaultBuildFlags $zigBuildFlags"
-
-It will make the shell script a bit bigger.
+@AndersonTorres ping :)
