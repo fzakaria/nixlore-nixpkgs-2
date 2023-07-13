@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xPMo" <xPMo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctl: 1.96.1 -> 1.97.0
-Date: Thu, 13 Jul 2023 04:34:37 +0000
-Message-ID: <243202.patch.8b8ebd4ceded@nixpkgs.nixlore.dev>
-In-Reply-To: <243202@nixpkgs.nixlore.dev>
-References: <243202@nixpkgs.nixlore.dev>
+Subject: [manual] Nextcloud alternate webserver reverse-proxy
+Date: Thu, 13 Jul 2023 04:38:56 +0000
+Message-ID: <243203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243202/commits/8b8ebd4cededb0e414d8c25660f48d9ce4093a0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243203
+X-GitHub-Login: xPMo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/doctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The documentation for Nexcloud under "Using an alternative webserver as reverse-proxy (e.g. `httpd`)" [[source](https://github.com/NixOS/nixpkgs/blob/bb9685919e474fc9cf6873e0d48282be62c8d17c/nixos/modules/services/web-apps/nextcloud.md?plain=1#L130)] [[online](https://nixos.org/manual/nixos/stable/index.html#module-services-nextcloud-httpd)] is insufficient if extra apps are installed from the store or from nix.
 
-diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-index fbcc8780eb2c..2cb364bab799 100644
---- a/pkgs/development/tools/doctl/default.nix
-+++ b/pkgs/development/tools/doctl/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "doctl";
--  version = "1.96.1";
-+  version = "1.97.0";
- 
-   vendorHash = null;
- 
-@@ -31,7 +31,7 @@ buildGoModule rec {
-     owner = "digitalocean";
-     repo = "doctl";
-     rev = "v${version}";
--    sha256 = "sha256-COkD0YFij07mHpkeJSnZXLaB9olZGBN/HpFb06ag4Rs=";
-+    sha256 = "sha256-ii8j1SBG+dGIBzh5fekvVjHhpkQnL84b5yYz6fSYyvo=";
-   };
- 
-   meta = with lib; {
+I figured out a solution for Caddy, but I don't know Apache httpd well enough to contribute the needed config. I've included mine here as reference. The three lines I indicate need to be adapted to httpd for inclusion in the manual. The first one is trivial, the other two probably are too for someone who knows Apache.
+```nix
+  services.nginx.enable = false;
+  services.phpfpm.pools.nextcloud.settings = {
+    "listen.owner" = config.services.caddy.user;
+    "listen.group" = config.services.caddy.group;
+  };
+  # Needed to read /var/lib/nextcloud
+  users.groups.nextcloud.members = [ "nextcloud" config.services.caddy.user ];  # <<< this line
+
+  # Caddy
+  services.caddy = {
+    enable = true;
+    extraConfig = 
+      ''
+      example.tld {
+
+        root * ${config.services.nextcloud.package}
+        root /store-apps/* ${config.services.nextcloud.home}  # <<< these two lines
+        root /nix-apps/* ${config.services.nextcloud.home}    # <<< these two lines
+        encode zstd gzip
+
+        php_fastcgi unix//${config.services.phpfpm.pools.nextcloud.socket}
+        file_server
+
+        header {
+          Strict-Transport-Security max-age=31536000;
+        }
+
+        redir /.well-known/carddav /remote.php/dav 301
+        redir /.well-known/caldav /remote.php/dav 301
+      }
+      '';
+  };
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243203
