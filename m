@@ -1,39 +1,45 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbirdPackages.thunderbird-115: patch icu for issues with non-compliant VTIMEZONE
-Date: Thu, 13 Jul 2023 00:49:55 +0000
-Message-ID: <243179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbirdPackages.thunderbird-115: patch icu for issues with non-compliant VTIMEZONE
+Date: Thu, 13 Jul 2023 00:49:56 +0000
+Message-ID: <243179.patch.fe8579492b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <243179@nixpkgs.nixlore.dev>
+References: <243179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243179/commits/fe8579492b9c1a6baf62475ac42a1f82faecc1fa
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Followup of https://github.com/NixOS/nixpkgs/pull/242970
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243179
-base-commit: ba6771c386fe36eac7daa54904238830cc95bf21
+ .../networking/mailreaders/thunderbird/packages.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 03648b0c6ff2..3a13620a8587 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildMozillaMach, callPackage, fetchurl, fetchpatch, nixosTests }:
++{ stdenv, lib, buildMozillaMach, callPackage, fetchurl, fetchpatch, nixosTests, icu, fetchpatch2 }:
+ 
+ rec {
+   thunderbird = thunderbird-115;
+@@ -75,5 +75,16 @@ rec {
+     webrtcSupport = false;
+ 
+     pgoSupport = false; # console.warn: feeds: "downloadFeed: network connection unavailable"
++
++    icu = icu.overrideAttrs (attrs: {
++      # standardize vtzone output
++      # Work around ICU-22132 https://unicode-org.atlassian.net/browse/ICU-22132
++      # https://bugzilla.mozilla.org/show_bug.cgi?id=1790071
++      patches = attrs.patches ++ [(fetchpatch2 {
++        url = "https://hg.mozilla.org/mozilla-central/raw-file/fb8582f80c558000436922fb37572adcd4efeafc/intl/icu-patches/bug-1790071-ICU-22132-standardize-vtzone-output.diff";
++        stripLen = 3;
++        hash = "sha256-MGNnWix+kDNtLuACrrONDNcFxzjlUcLhesxwVZFzPAM=";
++      })];
++    });
+   };
+ }
