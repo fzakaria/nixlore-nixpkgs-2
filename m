@@ -1,70 +1,54 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kssd: refactor
-Date: Fri, 14 Jul 2023 08:43:51 +0000
-Message-ID: <243431.patch.847c506eaece@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kssd: enable aarch64-linux support & tests
+Date: Fri, 14 Jul 2023 08:43:52 +0000
+Message-ID: <243431.patch.10c3a4062187@nixpkgs.nixlore.dev>
 In-Reply-To: <243431@nixpkgs.nixlore.dev>
 References: <243431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243431/commits/847c506eaece0913d4ca995e34bd4c84bac1cb19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243431/commits/10c3a4062187989d425cd4b0e8ef7e59377e1b6d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/kssd/default.nix          | 23 +++++++++++++------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ pkgs/applications/science/biology/kssd/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/biology/kssd/default.nix b/pkgs/applications/science/biology/kssd/default.nix
-index 579042ec50bc..200b70458ed3 100644
+index 200b70458ed3..8f60b8b991ed 100644
 --- a/pkgs/applications/science/biology/kssd/default.nix
 +++ b/pkgs/applications/science/biology/kssd/default.nix
-@@ -1,13 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, zlib, automake, autoconf, libtool }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, zlib
-+}:
+@@ -3,6 +3,8 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , zlib
++, kssd
++, runCommand
+ }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "kssd";
-   version = "2.21";
- 
-   src = fetchFromGitHub {
-     owner = "yhg926";
-     repo = "public_kssd";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-D/s1jL2oKE0rSdRMVljskYFsw5UPOv1L95Of+K+e17w=";
-   };
- 
-@@ -20,11 +25,14 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  nativeBuildInputs = [ autoconf automake ];
--  buildInputs = [ zlib libtool ];
-+  buildInputs = [ zlib ];
- 
-   installPhase = ''
--      install -vD kssd $out/bin/kssd
-+    runHook preInstall
-+
-+    install -vD kssd $out/bin/kssd
-+
-+    runHook postInstall
+ stdenv.mkDerivation (finalAttrs: {
+@@ -35,12 +37,21 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
    '';
  
++  passthru.tests = {
++    simple = runCommand "${finalAttrs.pname}-test" { } ''
++      mkdir $out
++      ${lib.getExe kssd} dist -L ${kssd.src}/shuf_file/L3K10.shuf -r ${kssd.src}/test_fna/seqs1 -o $out/reference
++      ${lib.getExe kssd} dist -L ${kssd.src}/shuf_file/L3K10.shuf -o $out/query ${kssd.src}/test_fna/seqs2
++      ${lib.getExe kssd} dist -r $out/reference -o $out/distout $out/query
++    '';
++  };
++
    meta = with lib; {
-@@ -33,5 +41,6 @@ stdenv.mkDerivation rec {
+     description = "K-mer substring space decomposition";
+     license     = licenses.asl20;
      homepage    = "https://github.com/yhg926/public_kssd";
      maintainers = with maintainers; [ unode ];
-     platforms = [ "x86_64-linux" ];
-+    mainProgram = "kssd";
+-    platforms = [ "x86_64-linux" ];
++    platforms = platforms.linux;
+     mainProgram = "kssd";
    };
--}
-+})
+ })
