@@ -1,27 +1,17 @@
-From: "krupkat" <krupkat@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpano: init 0.16.1
-Date: Fri, 14 Jul 2023 07:48:52 +0000
-Message-ID: <243301.rc1263417252@nixpkgs.nixlore.dev>
-In-Reply-To: <243301.rc1263042371@nixpkgs.nixlore.dev>
-References: <243301@nixpkgs.nixlore.dev> <243301.rc1263042371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 24.1.4 -> 25.0.1
+Date: Fri, 14 Jul 2023 07:49:50 +0000
+Message-ID: <243360.r1529809039@nixpkgs.nixlore.dev>
+In-Reply-To: <243360@nixpkgs.nixlore.dev>
+References: <243360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243301#discussion_r1263417252
-X-GitHub-Login: krupkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243360#pullrequestreview-1529809039
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/xpano/default.nix b/pkgs/applications/graphics/xpano/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  checkInputs = [
-> +    catch2_3
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  cmakeFlags = [
-> +    "-DBUILD_TESTING:BOOL=ON"
+Approved.
 
-Done
+Reviewed-by: drupol <drupol@users.noreply.github.com>
