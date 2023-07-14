@@ -1,27 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Fri, 14 Jul 2023 18:09:57 +0000
-Message-ID: <243459.rc1264010817@nixpkgs.nixlore.dev>
-In-Reply-To: <243459@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dragonflydb: 0.1.0 -> 1.6.1; fix build
+Date: Fri, 14 Jul 2023 18:15:52 +0000
+Message-ID: <243300.rc1264015546@nixpkgs.nixlore.dev>
+In-Reply-To: <243300.rc1263663223@nixpkgs.nixlore.dev>
+References: <243300@nixpkgs.nixlore.dev> <243300.rc1263663223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264010817
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243300#discussion_r1264015546
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/irrd/default.nix b/pkgs/servers/irrd/default.nix
-> @@ -0,0 +1,156 @@
+> diff --git a/pkgs/servers/nosql/dragonflydb/default.nix b/pkgs/servers/nosql/dragonflydb/default.nix
+> @@ -22,56 +23,100 @@
 > [...]
-> +      starlette = prev.starlette.overridePythonAttrs (oldAttrs: rec {
-> +        version = "0.20.4";
-> +        src = fetchPypi {
-> +          inherit (oldAttrs) pname;
-> +          inherit version;
-> +          hash = "sha256-QvzzEi+Zj+/OPixa1+Xtvw8Cz2hdZGqDoI1ARyavUIQ=";
-> +        };
-> +        buildInputs = with python3.pkgs; [
+>      repo = "dragonfly";
+>      rev = "v${version}";
+> -    hash = "sha256-P6WMW/n+VezWDXGagT4B+ZYyCp8oufDV6MTrpKpLZcs=";
+> +    hash = "sha256-D5HVa20P8qtG8IAjWw1PFHQG7MeC9b/LFNE4djaY8jU=";
+>      fetchSubmodules = true;
+>    };
+>  
+> +  mimalloc = fetchFromGitHub {
 
-`with python3.pkgs;` within the overlay should be `with final;`
+I'm honestly not sure what is usually done in this case. Personally, if it's relatively straightforward to get it to link against the already packaged libraries, that's what I'd do, but if it requires hacky patches or anything that looks like it's prone to breaking with updates it's probably not worth the effort.
