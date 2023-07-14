@@ -1,42 +1,40 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protoc-gen-es: init at 1.10.0, protoc-gen-connect-es: init at 1.4.0
-Date: Fri, 14 Jul 2023 10:32:13 +0000
-Message-ID: <243432.c1635660799@nixpkgs.nixlore.dev>
-In-Reply-To: <243432@nixpkgs.nixlore.dev>
-References: <243432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.phonenumbers: 8.13.13 -> 8.13.16
+Date: Fri, 14 Jul 2023 10:32:23 +0000
+Message-ID: <243445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-1635660799
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243445
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason the npm deps for `protoc-gen-es` fail to build:
-```console
-unpacking sources
-unpacking source archive /nix/store/12md47d55g0an07msckkazlynw6y1fz4-source
-source root is source
-patching sources
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-no configure script, doing nothing
-building
-DEBUG 1, out: "/nix/store/k7pzr462jply2x2mrjs9gg9ad1jpy8z1-protoc-gen-es-1.2.1-npm-deps"
-Error: No such file or directory (os error 2)
-```
+Changelog: https://github.com/daviddrysdale/python-phonenumbers/blob/v8.13.16/python/HISTORY.md
 
-I've added some logging to `prefetch-npm-deps` which can be seen in the output above:
+###### Description of changes
 
-https://github.com/NixOS/nixpkgs/blob/a226f103d3ed01e04c68d1a5f0aaf424722fcfcd/pkgs/build-support/node/fetch-npm-deps/src/main.rs#L259-L265
+###### Things done
 
-I've tried creating the `$out` directory before invoking `prefetch-npm-deps` or within `prefetch-npm-deps`, but then it'll get a different os error 2 during the consistency validation instead:
-```console
-Validating consistency between /build/source/package-lock.json and /nix/store/k75l3phibjdsqgnbwfgz7mfwrn6r8rhn-protoc-gen-es-1.2.1-npm-deps/package-lock.json
-Error: IO error for operation on /nix/store/k75l3phibjdsqgnbwfgz7mfwrn6r8rhn-protoc-gen-es-1.2.1-npm-deps/_cacache/index-v5: No such file or directory (os error 2)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Caused by:
-    No such file or directory (os error 2)
-```
-
-The build for `protoc-gen-connect-es` works fine, though, and I can't figure out why it fails for `protoc-gen-es`, especially since the setup is basically identical.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243445
+base-commit: 4a6870ca45d1d661eeaeb68bd08bccba9ee92831
