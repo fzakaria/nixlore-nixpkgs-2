@@ -1,51 +1,65 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pjsip: 2.13 -> 2.13.1
-Date: Fri, 14 Jul 2023 10:00:39 +0000
-Message-ID: <243442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pjsip: 2.13 -> 2.13.1
+Date: Fri, 14 Jul 2023 10:00:40 +0000
+Message-ID: <243442.patch.3601ccf5aeec@nixpkgs.nixlore.dev>
+In-Reply-To: <243442@nixpkgs.nixlore.dev>
+References: <243442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243442/commits/3601ccf5aeece88bf85f4373aa9aaf3c939b0e73
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes CVE-2023-27585.
 
 Changes:
 https://github.com/pjsip/pjproject/releases/tag/2.13.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- pjsip
-- pjsip.py (python310Packages.pjsua2 ,python310Packages.pjsua2.py)
-- python311Packages.pjsua2 (python311Packages.pjsua2.py)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243442
-base-commit: fbb315c0c73f1fe0ad3bdc10fcfe11b796e2945d
+ pkgs/applications/networking/pjsip/default.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+index 11462dab9a1b..9c1b8e4f2617 100644
+--- a/pkgs/applications/networking/pjsip/default.nix
++++ b/pkgs/applications/networking/pjsip/default.nix
+@@ -2,7 +2,6 @@
+ , testers
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , openssl
+ , libsamplerate
+ , swig
+@@ -16,27 +15,17 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pjsip";
+-  version = "2.13";
++  version = "2.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = finalAttrs.pname;
+     repo = "pjproject";
+-    rev = finalAttrs.version;
+-    sha256 = "sha256-yzszmm3uIyXtYFgZtUP3iswLx4u/8UbFt80Ln25ToFE=";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-R1iKIkWyNCRV2PjQgTqKmJYUgHAZrREanD60Jz6MY1Y=";
+   };
+ 
+   patches = [
+     ./fix-aarch64.patch
+-    (fetchpatch {
+-      name = "CVE-2022-23537.patch";
+-      url = "https://github.com/pjsip/pjproject/commit/d8440f4d711a654b511f50f79c0445b26f9dd1e1.patch";
+-      sha256 = "sha256-7ueQCHIiJ7MLaWtR4+GmBc/oKaP+jmEajVnEYqiwLRA=";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2022-23547.patch";
+-      url = "https://github.com/pjsip/pjproject/commit/bc4812d31a67d5e2f973fbfaf950d6118226cf36.patch";
+-      sha256 = "sha256-bpc8e8VAQpfyl5PX96G++6fzkFpw3Or1PJKNPKl7N5k=";
+-    })
+   ];
+ 
+   nativeBuildInputs =
