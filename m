@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cairo-lang: 2.0.1 -> 2.0.2
-Date: Fri, 14 Jul 2023 10:11:23 +0000
-Message-ID: <243443.patch.0f1222faf7fc@nixpkgs.nixlore.dev>
-In-Reply-To: <243443@nixpkgs.nixlore.dev>
-References: <243443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.django-cacheops: update, fix build, refactor to run all tests
+Date: Fri, 14 Jul 2023 10:15:23 +0000
+Message-ID: <243108.rc1263561988@nixpkgs.nixlore.dev>
+In-Reply-To: <243108.rc1261553853@nixpkgs.nixlore.dev>
+References: <243108@nixpkgs.nixlore.dev> <243108.rc1261553853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243443/commits/0f1222faf7fc84aae54777c9334aca4e9ddcc558
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243108#discussion_r1263561988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/cairo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-cacheops/default.nix b/pkgs/development/python-modules/django-cacheops/default.nix
+> @@ -1,27 +1,41 @@
+> [...]
+> -    hash = "sha256-zHP9ChwUeZJT/yCopFeRo8jSgCIXswHnDPoIroGeQ48=";
+> +    hash = "sha256-Ed3qh90DlWiXikCD2JyJ37hm6lWnpI+2haaPwZiotlA=";
+>    };
+>  
+> +  patches = [
+> +    # support for funcy >2
+> +    (fetchpatch {
+> +      url = "https://github.com/Suor/django-cacheops/commit/b778177a1cbc776ace79ec234c25bdca8aa181ab.diff";
 
-diff --git a/pkgs/development/compilers/cairo/default.nix b/pkgs/development/compilers/cairo/default.nix
-index 26d39ca7690f..46eeaec16782 100644
---- a/pkgs/development/compilers/cairo/default.nix
-+++ b/pkgs/development/compilers/cairo/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cairo";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "starkware-libs";
-     repo = "cairo";
-     rev = "v${version}";
--    hash = "sha256-bqLkCP1hzdOMrVyyyiOZYN0BKPe8OjKMfpFGCr1/anU=";
-+    hash = "sha256-tFWY4bqI+YVVu0E9EPl+c0UAsSn/cjgvEOQtyT9tkYg=";
-   };
- 
--  cargoHash = "sha256-FzQkAlNKFFLK8XmLafm37MvLekGE24BoLliaDpc+44w=";
-+  cargoHash = "sha256-fnkzR07MIwzjvg2ZRhhzYIUhuidEBZt0mGfxwHyhyVE=";
- 
-   nativeCheckInputs = [
-     rustfmt
+If that works here, sure. I haven't used that to much yet, so I sometimes forget it exists
