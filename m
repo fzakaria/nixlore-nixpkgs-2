@@ -1,31 +1,17 @@
-From: "linsui" <linsui555@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ibus-libpinyin: add linsui as maintainer
-Date: Fri, 14 Jul 2023 13:46:37 +0000
-Message-ID: <243481.patch.9228255e4a08@nixpkgs.nixlore.dev>
-In-Reply-To: <243481@nixpkgs.nixlore.dev>
-References: <243481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnm: 1.34.0 -> 1.35.0
+Date: Fri, 14 Jul 2023 13:48:16 +0000
+Message-ID: <243460.r1530344584@nixpkgs.nixlore.dev>
+In-Reply-To: <243460@nixpkgs.nixlore.dev>
+References: <243460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243481/commits/9228255e4a08889e3e82ae8bd679f697c8ad7516
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243460#pullrequestreview-1530344584
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
-index 4ab21e03a562..084f1c2dfe21 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
-     isIbusEngine = true;
-     description = "IBus interface to the libpinyin input method";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ ericsagnes ];
-+    maintainers = with maintainers; [ linsui ericsagnes ];
-     platforms = platforms.linux;
-   };
- }
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
