@@ -1,77 +1,45 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] tests.haskell.shellFor: change package used in extraDependencies test
+Subject: [PATCH 0/2] linuxPackages_testing_bcachefs: enable quota, POSIX ACL and useful debugging for tx
 Date: Fri, 14 Jul 2023 17:03:04 +0000
-Message-ID: <243514.patch.55b8958f7d7e@nixpkgs.nixlore.dev>
-In-Reply-To: <243514@nixpkgs.nixlore.dev>
-References: <243514@nixpkgs.nixlore.dev>
+Message-ID: <243516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243514/commits/55b8958f7d7e76a3328e7287c8c7d7572d980f9d
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243516
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit does the following two things:
+###### Description of changes
 
-1.  Changes the Haskell package used in the extraDependencies test from
-    releaser to conduit.  The reason for this is that conduit is more
-    of a "core" package in Haskell, and it is more likely to always be
-    working.  (If conduit is not compiling, then large chunks of Hackage
-    won't be working.)
+Previously, we were not enabling those two features, it does not cost us a lot to do it
+and fix journald who relies on POSIX ACLs.
 
-2.  Tighten up the GHCi test to actually use the package from
-    extraDependencies.  It appears that GHCi can fail to import the
-    package from extraDependencies, and that doesn't cause GHCi to
-    return an error code, which means the test isn't actually testing
-    anything.
+We also enable transaction debugging, which has a small performance cost, in exchange of a great value for the time being, see commit messages.
 
-    This new change makes it so that if the package from
-    extraDependencies is actually not included for some reason, then
-    this shellFor test should fail.
+https://evilpiepirate.org/git/bcachefs.git/tree/fs/bcachefs/Kconfig is useful to review the options.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/test/haskell/shellFor/default.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/test/haskell/shellFor/default.nix b/pkgs/test/haskell/shellFor/default.nix
-index aa06ff6e52f8..83daf079cc0f 100644
---- a/pkgs/test/haskell/shellFor/default.nix
-+++ b/pkgs/test/haskell/shellFor/default.nix
-@@ -2,7 +2,11 @@
- 
- (haskellPackages.shellFor {
-   packages = p: [ p.constraints p.linear ];
--  extraDependencies = p: { libraryHaskellDepends = [ p.releaser ]; };
-+  # WARNING: When updating this, make sure that the libraries passed to
-+  # `extraDependencies` are not actually transitive dependencies of libraries in
-+  # `packages` above.  We explicitly want to test that it is possible to specify
-+  # `extraDependencies` that are not in the closure of `packages`.
-+  extraDependencies = p: { libraryHaskellDepends = [ p.conduit ]; };
-   nativeBuildInputs = [ cabal-install ];
-   phases = [ "unpackPhase" "buildPhase" "installPhase" ];
-   unpackPhase = ''
-@@ -18,13 +22,19 @@
-     mkdir -p $HOME/.cabal
-     touch $HOME/.cabal/config
- 
--    # Check extraDependencies.libraryHaskellDepends arg
-+    # Check that the extraDependencies.libraryHaskellDepends arg is correctly
-+    # picked up. This uses ghci to interpret a small Haskell program that uses
-+    # a package from extraDependencies.
-     ghci <<EOF
--    :m + Releaser.Primitives
--    :m + System.IO
--    writeFile "done" "done"
-+    :set -XOverloadedStrings
-+    :m + Conduit
-+    runResourceT $ connect (yield "done") (sinkFile "outfile")
-     EOF
--    [[ done == $(cat done) ]]
-+
-+    if [[ "done" != "$(cat outfile)" ]]; then
-+      echo "ERROR: extraDependencies appear not to be available in the environment"
-+      exit 1
-+    fi
- 
-     # Check packages arg
-     cabal v2-build --offline --verbose constraints linear --ghc-options="-O0 -j$NIX_BUILD_CORES"
+GitHub: https://github.com/NixOS/nixpkgs/pull/243516
+base-commit: 680a714e16070622be9ca8ba4dddf015c0466ebb
