@@ -1,31 +1,18 @@
-From: "Finn Krein" <finn@krein.moe>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cytoscape: Dependency openjdk11 -> openjdk17
-Date: Fri, 14 Jul 2023 20:57:06 +0000
-Message-ID: <243542.patch.8a6d5acb5f02@nixpkgs.nixlore.dev>
-In-Reply-To: <243542@nixpkgs.nixlore.dev>
-References: <243542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tunnelx: minor refactor and cleanup
+Date: Fri, 14 Jul 2023 21:02:22 +0000
+Message-ID: <243521.c1636441363@nixpkgs.nixlore.dev>
+In-Reply-To: <243521@nixpkgs.nixlore.dev>
+References: <243521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243542/commits/8a6d5acb5f021ac5ee314a4f5954fb9f48ed3855
-X-GitHub-Login: sents
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243521#issuecomment-1636441363
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+From @Cu3PO42
+> The log states that the Mesa package is marked as broken on Mac. The package definition references this issue: https://gitlab.freedesktop.org/mesa/mesa/-/issues/8634 which does not appear to be resolved yet.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 94608ea1f872..c4d3bfacf956 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39250,7 +39250,7 @@ with pkgs;
-   convertall = qt5.callPackage ../applications/science/misc/convertall { };
- 
-   cytoscape = callPackage ../applications/science/misc/cytoscape {
--    jre = openjdk11;
-+    jre = openjdk17;
-   };
- 
-   faiss = callPackage ../development/libraries/science/math/faiss {
+I'll set platforms to Linux only.
