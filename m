@@ -1,45 +1,95 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restish: init at 0.17.0
-Date: Fri, 14 Jul 2023 12:49:02 +0000
-Message-ID: <243465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restish: init at 0.17.0
+Date: Fri, 14 Jul 2023 12:49:03 +0000
+Message-ID: <243465.patch.0b9be173860c@nixpkgs.nixlore.dev>
+In-Reply-To: <243465@nixpkgs.nixlore.dev>
+References: <243465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243465/commits/0b9be173860cd1d107169df87f1c7af0d5fac4aa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-CLI tool for interacting with REST-ish HTTP APIs
-
-https://rest.sh/
-
-Successor of https://github.com/NixOS/nixpkgs/pull/191094
-
-Fixes #243444
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243465
-base-commit: c9e26d7d3a86e78971ba3588623a9c61d4ffd262
+ pkgs/tools/networking/restish/default.nix | 56 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/tools/networking/restish/default.nix
+
+diff --git a/pkgs/tools/networking/restish/default.nix b/pkgs/tools/networking/restish/default.nix
+new file mode 100644
+index 000000000000..239d6f2b1f3e
+--- /dev/null
++++ b/pkgs/tools/networking/restish/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, stdenv
++, buildGoModule
++, darwin
++, fetchFromGitHub
++, restish
++, testers
++, xorg
++}:
++
++buildGoModule rec {
++  pname = "restish";
++  version = "0.17.0";
++
++  src = fetchFromGitHub {
++    owner = "danielgtaylor";
++    repo = "restish";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-sXktiYCymoqZgEWQJHYn9KAUxtZYNCSyDyPC8D/X+Mw=";
++  };
++
++  vendorHash = "sha256-quDHEoHVAEAnw+M0xiAd07s/EOhVUgH0T1z8TaBcbj0=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Cocoa
++    darwin.apple_sdk.frameworks.Kernel
++  ] ++ lib.optionals stdenv.isLinux [
++    xorg.libX11
++    xorg.libXcursor
++    xorg.libXi
++    xorg.libXinerama
++    xorg.libXrandr
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.version=${version}"
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = restish;
++  };
++
++  meta = with lib; {
++    description = "CLI tool for interacting with REST-ish HTTP APIs";
++    homepage = "https://rest.sh/";
++    changelog = "https://github.com/danielgtaylor/restish/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c585a3a0eeb4..3e01c8d87cbd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24288,6 +24288,8 @@ with pkgs;
+ 
+   restinio = callPackage ../development/libraries/restinio { };
+ 
++  restish = callPackage ../tools/networking/restish { };
++
+   rhino = callPackage ../development/libraries/java/rhino {
+     javac = jdk8;
+     jvm = jre8;
