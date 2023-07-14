@@ -1,35 +1,40 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protoc-gen-es: init at 1.10.0, protoc-gen-connect-es: init at 1.4.0
-Date: Fri, 14 Jul 2023 15:36:02 +0000
-Message-ID: <243432.c1636034794@nixpkgs.nixlore.dev>
-In-Reply-To: <243432@nixpkgs.nixlore.dev>
-References: <243432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] egglog: unstable-2023-06-26 -> unstable-2023-07-11
+Date: Fri, 14 Jul 2023 15:39:58 +0000
+Message-ID: <243499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-1636034794
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243499
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the PR to fix the `package-lock.json`, but I get an error now, that is similar to #223964, but I actually have the same package in different versions:
+Diff: https://github.com/egraphs-good/egglog/compare/187441ad0d6826e8228b833dd41d384bc571c847...14a6fc6060c09541728ae460e0a92909fabf508f
 
-```console
-Installing dependencies
-npm WARN deprecated @types/lz-string@1.5.0: This is a stub types definition. lz-string provides its own type definitions, so you do not need this installed.
-npm ERR! code ENOTCACHED
-npm ERR! request to https://registry.npmjs.org/typescript failed: cache mode is 'only-if-cached' but no cached response is available.
+###### Description of changes
 
-npm ERR! A complete log of this run can be found in:
-npm ERR!     /build/cache/_logs/2023-07-14T15_29_02_932Z-debug-0.log
+###### Things done
 
-ERROR: npm failed to install dependencies
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Here are a few things you can try, depending on the error:
-1. Set `makeCacheWritable = true`
-  Note that this won't help if npm is complaining about not being able to write to the logs directory -- look above that for the actual error.
-2. Set `npmFlags = [ "--legacy-peer-deps" ]`
-```
-
-The `typescript` package is specified multiple times with different versions:
-https://github.com/NixOS/nixpkgs/blob/4743531e505c34c29267d17460c7d9f04c61f63d/pkgs/development/tools/protoc-gen-es/package-lock.json#L5847-L5972
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243499
+base-commit: 0cbf2bc9ad81af3993ce26a0cbd5ae7a1dbd1c34
