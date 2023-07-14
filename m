@@ -1,31 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] python310Packages.pytest-asyncio: remove unused rec
-Date: Fri, 14 Jul 2023 11:01:39 +0000
-Message-ID: <243450.patch.09cb8467e6ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] python310Packages.setuptools-scm: remove unused rec, use inherit
+Date: Fri, 14 Jul 2023 11:01:40 +0000
+Message-ID: <243450.patch.91ae0efefd24@nixpkgs.nixlore.dev>
 In-Reply-To: <243450@nixpkgs.nixlore.dev>
 References: <243450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243450/commits/09cb8467e6aeb47fe06007379e82031482ba3261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243450/commits/91ae0efefd244b4fd5aea8f3f730bd6112508a23
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-asyncio/tests.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/setuptools-scm/tests.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-asyncio/tests.nix b/pkgs/development/python-modules/pytest-asyncio/tests.nix
-index 6a471513112a..94e6e1855afb 100644
---- a/pkgs/development/python-modules/pytest-asyncio/tests.nix
-+++ b/pkgs/development/python-modules/pytest-asyncio/tests.nix
-@@ -6,7 +6,7 @@
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/setuptools-scm/tests.nix b/pkgs/development/python-modules/setuptools-scm/tests.nix
+index 9bbdb1c6946c..b679a0f5ca4c 100644
+--- a/pkgs/development/python-modules/setuptools-scm/tests.nix
++++ b/pkgs/development/python-modules/setuptools-scm/tests.nix
+@@ -7,13 +7,11 @@
+ , virtualenv
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage {
-   pname = "pytest-asyncio-tests";
-   inherit (pytest-asyncio) version;
+   pname = "setuptools-scm-tests";
+-  inherit (setuptools-scm) version;
++  inherit (setuptools-scm) version src;
+   format = "other";
+ 
+-  src = setuptools-scm.src;
+-
+   dontBuild = true;
+   dontInstall = true;
  
