@@ -1,71 +1,44 @@
-From: "Malte Poll" <mp@edgeless.systems>
+From: "nrhtr" <nrhtr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libsolv: minor cleanup and reformat
-Date: Fri, 14 Jul 2023 09:37:48 +0000
-Message-ID: <243437.patch.ea14b7d487b4@nixpkgs.nixlore.dev>
-In-Reply-To: <243437@nixpkgs.nixlore.dev>
-References: <243437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sloth: init at 0.11.0
+Date: Fri, 14 Jul 2023 09:40:56 +0000
+Message-ID: <243438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243437/commits/ea14b7d487b4b569bc3341717c34eb16a2891d86
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243438
+X-GitHub-Login: nrhtr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/libsolv/default.nix | 30 ++++++++++++-------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libsolv/default.nix b/pkgs/development/libraries/libsolv/default.nix
-index f2c22d81cf38..7e912a6bcad9 100644
---- a/pkgs/development/libraries/libsolv/default.nix
-+++ b/pkgs/development/libraries/libsolv/default.nix
-@@ -1,18 +1,28 @@
--{ lib, stdenv, fetchFromGitHub, cmake, ninja, pkg-config
--, zlib, xz, bzip2, zchunk, zstd
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, ninja
-+, pkg-config
-+, zlib
-+, xz
-+, bzip2
-+, zchunk
-+, zstd
- , expat
--, withRpm ? !stdenv.isDarwin, rpm
-+, withRpm ? !stdenv.isDarwin
-+, rpm
- , db
- }:
- 
- stdenv.mkDerivation rec {
--  version  = "0.7.24";
-+  version = "0.7.24";
-   pname = "libsolv";
- 
-   src = fetchFromGitHub {
--    owner  = "openSUSE";
--    repo   = "libsolv";
--    rev    = version;
-+    owner = "openSUSE";
-+    repo = "libsolv";
-+    rev = version;
-     sha256 = "sha256-UTVnGJO/9mQF9RwK75hh6IkoP1MwAlFaLCtdYU8uS34=";
-   };
- 
-@@ -37,9 +47,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A free package dependency solver";
--    homepage    = "https://github.com/openSUSE/libsolv";
--    license     = licenses.bsd3;
--    platforms   = platforms.linux ++ platforms.darwin;
-+    homepage = "https://github.com/openSUSE/libsolv";
-+    license = licenses.bsd3;
-+    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ copumpkin ];
-   };
- }
+Add sloth package which is used for generating SLO recording rules in Prometheus.
+
+https://sloth.dev/
+
+Based off https://github.com/NixOS/nixpkgs/pull/242413 where I add myself as a maintainer, so I'll rebase if one of these is merged.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243438
+base-commit: ec8866254a2a4296cd11cedc109f728ac6539a8e
