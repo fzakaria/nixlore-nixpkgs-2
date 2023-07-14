@@ -1,29 +1,31 @@
 From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Fri, 14 Jul 2023 11:21:21 +0000
-Message-ID: <242681.rc1263619412@nixpkgs.nixlore.dev>
-In-Reply-To: <242681.rc1259298105@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev> <242681.rc1259298105@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2023 11:25:45 +0000
+Message-ID: <242681.rc1263623792@nixpkgs.nixlore.dev>
+In-Reply-To: <242681.rc1263433507@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev> <242681.rc1263433507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1263619412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1263623792
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
-> @@ -0,0 +1,159 @@
+> diff --git a/pkgs/applications/misc/collision/gi-crystal/default.nix b/pkgs/applications/misc/collision/gi-crystal/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +      repo = "gi-crystal";
-> +      rev = "refs/tags/v0.16.0";
-> +      name = "gi-crystal";
-> +      hash = "sha256-ij4U8BoSNHpkh5SmvoH5anGB/ZdvmC5zDwJCusR/s/c=";
-> +    };
+> +crystal.buildCrystalPackage rec {
+> +  pname = "gi-crystal";
+> +  version = "0.16.0";
 > +
-> +  # project dependencies
-> +  dependencies = [
+> +  src = fetchFromGitHub {
+> +    owner = "hugopl";
+> +    repo = pname;
+> +    rev = "refs/tags/v${version}";
 
-Do you really need to copy it, or does it assume to work in the, well, **working dir**? The latter is totally fine and happens to be done by a lot of tooling… `make` is not any different…
+This is a constant back and forth, depending on the reviewer…
 
-And still, even if it needs to be copied, having a "global" drv we can reference to copy from in future projects is to be prefered over havin copies of the same thing across several packages.
+Some sub-ecosystems already have agreed on enforcing `refs/tags/*`, others are doing it randomly.
+
+In my opinion we should agree on a treewide policy to keep (and add where its missing!) `refs/tags/` ASAP. But this discussion is not to be held in this PR.
