@@ -1,74 +1,74 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.lists.hasPrefix: init
-Date: Fri, 14 Jul 2023 16:22:02 +0000
-Message-ID: <243511.patch.bc8fbc25723b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.lists.removePrefix: init
+Date: Fri, 14 Jul 2023 16:22:03 +0000
+Message-ID: <243511.patch.9fdc0bb2bfa2@nixpkgs.nixlore.dev>
 In-Reply-To: <243511@nixpkgs.nixlore.dev>
 References: <243511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243511/commits/bc8fbc25723b05e0f909faa6589641867200775b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243511/commits/9fdc0bb2bfa2d1dd631bb39f3b9e7cfec16bcd54
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/lists.nix      | 15 +++++++++++++++
- lib/tests/misc.nix | 21 +++++++++++++++++++++
+ lib/lists.nix      | 19 +++++++++++++++++++
+ lib/tests/misc.nix | 17 +++++++++++++++++
  2 files changed, 36 insertions(+)
 
 diff --git a/lib/lists.nix b/lib/lists.nix
-index 5d9af0cf7114..e12bc9048ef1 100644
+index e12bc9048ef1..c9821819821e 100644
 --- a/lib/lists.nix
 +++ b/lib/lists.nix
-@@ -612,6 +612,21 @@ rec {
-     # Input list
-     list: sublist count (length list) list;
+@@ -627,6 +627,25 @@ rec {
+     list2:
+     take (length list1) list2 == list1;
  
-+  /* Whether the first list is a prefix of the second list.
++  /* Remove the first list as a prefix from the second list.
++  Error if the first list isn't a prefix of the second list.
 +
-+  Type: hasPrefix :: [a] -> [a] -> bool
++  Type: removePrefix :: [a] -> [a] -> [a]
 +
 +  Example:
-+    hasPrefix [ 1 2 ] [ 1 2 3 4 ]
-+    => true
-+    hasPrefix [ 0 1 ] [ 1 2 3 4 ]
-+    => false
++    removePrefix [ 1 2 ] [ 1 2 3 4 ]
++    => [ 3 4 ]
++    removePrefix [ 0 1 ] [ 1 2 3 4 ]
++    => <error>
 +  */
-+  hasPrefix =
++  removePrefix =
 +    list1:
 +    list2:
-+    take (length list1) list2 == list1;
++    if hasPrefix list1 list2 then
++      drop (length list1) list2
++    else
++      throw "lib.lists.removePrefix: First argument is not a list prefix of the second argument";
 +
    /* Return a list consisting of at most `count` elements of `list`,
       starting at index `start`.
  
 diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index ce980436c1bc..5c824a066e16 100644
+index 5c824a066e16..4f7035a53f5b 100644
 --- a/lib/tests/misc.nix
 +++ b/lib/tests/misc.nix
-@@ -480,6 +480,27 @@ runTests {
-     ([ 1 2 3 ] == (take 4 [  1 2 3 ]))
-   ];
+@@ -501,6 +501,23 @@ runTests {
+     expected = false;
+   };
  
-+  testListHasPrefixExample1 = {
-+    expr = lists.hasPrefix [ 1 2 ] [ 1 2 3 4 ];
-+    expected = true;
++  testListRemovePrefixExample1 = {
++    expr = lists.removePrefix [ 1 2 ] [ 1 2 3 4 ];
++    expected = [ 3 4 ];
 +  };
-+  testListHasPrefixExample2 = {
-+    expr = lists.hasPrefix [ 0 1 ] [ 1 2 3 4 ];
++  testListRemovePrefixExample2 = {
++    expr = (builtins.tryEval (lists.removePrefix [ 0 1 ] [ 1 2 3 4 ])).success;
 +    expected = false;
 +  };
-+  testListHasPrefixLazy = {
-+    expr = lists.hasPrefix [ 1 ] [ 1 (abort "lib.lists.hasPrefix is not lazy") ];
-+    expected = true;
++  testListRemovePrefixEmptyPrefix = {
++    expr = lists.removePrefix [ ] [ 1 2 ];
++    expected = [ 1 2 ];
 +  };
-+  testListHasPrefixEmptyPrefix = {
-+    expr = lists.hasPrefix [ ] [ 1 2 ];
-+    expected = true;
-+  };
-+  testListHasPrefixEmptyList = {
-+    expr = lists.hasPrefix [ 1 2 ] [ ];
++  testListRemovePrefixEmptyList = {
++    expr = (builtins.tryEval (lists.removePrefix [ 1 2 ] [ ])).success;
 +    expected = false;
 +  };
 +
