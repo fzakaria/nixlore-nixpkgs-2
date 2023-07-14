@@ -1,27 +1,15 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaac: init at 1.0-beta182
-Date: Fri, 14 Jul 2023 02:26:26 +0000
-Message-ID: <242764.rc1263223927@nixpkgs.nixlore.dev>
-In-Reply-To: <242764.rc1263061317@nixpkgs.nixlore.dev>
-References: <242764@nixpkgs.nixlore.dev> <242764.rc1263061317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bespokesynth: update to latest commit
+Date: Fri, 14 Jul 2023 02:45:52 +0000
+Message-ID: <242698.c1635185961@nixpkgs.nixlore.dev>
+In-Reply-To: <242698@nixpkgs.nixlore.dev>
+References: <242698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242764#discussion_r1263223927
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242698#issuecomment-1635185961
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/yaac/default.nix b/pkgs/applications/radio/yaac/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  # TODO: Make Desktop Icon
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out
-
-Updated in latest.
+Woohoo! New commit coming in hot!
