@@ -1,41 +1,36 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] bitcoin: don't override boost
-Date: Fri, 14 Jul 2023 14:26:14 +0000
-Message-ID: <243488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] bitcoin: don't override boost
+Date: Fri, 14 Jul 2023 14:26:15 +0000
+Message-ID: <243488.patch.cef4da0bd832@nixpkgs.nixlore.dev>
+In-Reply-To: <243488@nixpkgs.nixlore.dev>
+References: <243488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243488/commits/cef4da0bd832977025725a895ea07e09a08174e0
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- don't override boost for bitcoin and other packages in blockchain namespace
-- bitcoin switched to boost 1.81 by default, so there is no need to stay on older versions anyway
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243488
-base-commit: 98ee443b8f5c49e0e1ca2fee354f7935ec683c9b
+ pkgs/top-level/all-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b38eed7e6f2a..4bd79f196856 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36377,13 +36377,11 @@ with pkgs;
+ 
+   bitcoin  = libsForQt5.callPackage ../applications/blockchains/bitcoin {
+     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+-    boost = boost179;
+     withGui = true;
+     inherit (darwin) autoSignDarwinBinariesHook;
+   };
+ 
+   bitcoind = callPackage ../applications/blockchains/bitcoin {
+-    boost = boost179;
+     withGui = false;
+     inherit (darwin) autoSignDarwinBinariesHook;
+   };
