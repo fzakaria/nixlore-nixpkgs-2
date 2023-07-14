@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.praw: 7.7.0 -> 7.7.1
-Date: Fri, 14 Jul 2023 05:46:33 +0000
-Message-ID: <243114.merged.1689313593@nixpkgs.nixlore.dev>
-In-Reply-To: <243114@nixpkgs.nixlore.dev>
-References: <243114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pict-rs: 0.3.3 -> 0.4.0
+Date: Fri, 14 Jul 2023 05:46:50 +0000
+Message-ID: <243373.rc1263317525@nixpkgs.nixlore.dev>
+In-Reply-To: <243373.rc1263298160@nixpkgs.nixlore.dev>
+References: <243373@nixpkgs.nixlore.dev> <243373.rc1263298160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243114
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243373#discussion_r1263317525
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f2dec1371b0d74d2839cb8fc964997444efd377.
+> diff --git a/pkgs/servers/web-apps/pict-rs/default.nix b/pkgs/servers/web-apps/pict-rs/default.nix
+> @@ -13,21 +13,18 @@
+> [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "mEZBFDR+/aMRFw54Yq+f1gyEz8H+5IggNCpzv3UdDFg=";
+> +    sha256 = "sha256-1WNd7Ei21g01S5ko6y+uyhHP+xlGtnrwU8MLMxnW3P8=";
+>    };
+>  
+>    cargoLock = {
+>      lockFile = ./Cargo.lock;
+
+Done.
