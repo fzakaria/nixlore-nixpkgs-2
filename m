@@ -1,15 +1,27 @@
-From: "byrongibson" <byrongibson@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OpenBB
-Date: Wed, 12 Jul 2023 09:22:40 +0000
-Message-ID: <228389.c1632157959@nixpkgs.nixlore.dev>
-In-Reply-To: <228389@nixpkgs.nixlore.dev>
-References: <228389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/doas: add options for sudo shim
+Date: Fri, 14 Jul 2023 22:36:26 +0000
+Message-ID: <228387.rc1264222003@nixpkgs.nixlore.dev>
+In-Reply-To: <228387.patch.eb2b42aea55f@nixpkgs.nixlore.dev>
+References: <228387@nixpkgs.nixlore.dev> <228387.patch.eb2b42aea55f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228389#issuecomment-1632157959
-X-GitHub-Login: byrongibson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387#discussion_r1264222003
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, no rush.  I don’t have an immediate pressing need for this or anything, it just looked cool and I thought it might be good to have in nixpkgs in case others found it interesting too.  I’ll install and use it if/when it’s there, but take your time :)
+> diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
+> @@ -43,34 +41,42 @@ let
+> [...]
+> -      description = lib.mdDoc ''
+> +      description = mdDoc ''
+>          Whether users of the `wheel` group must provide a password to
+>          run commands as super user via {command}`doas`.
+>        '';
+>      };
+>  
+> +    sudoShim = mkOption {
+
+Why is this a submodule instead of just being nested options?
