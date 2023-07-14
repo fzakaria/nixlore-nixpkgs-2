@@ -1,27 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] allow setuid and setgid wrappers to run in user namespaces
-Date: Thu, 13 Jul 2023 20:12:46 +0000
-Message-ID: <231673.rc1263011686@nixpkgs.nixlore.dev>
-In-Reply-To: <231673.rc1262998138@nixpkgs.nixlore.dev>
-References: <231673@nixpkgs.nixlore.dev> <231673.rc1262998138@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2023 14:18:56 +0000
+Message-ID: <231673.rc1263793162@nixpkgs.nixlore.dev>
+In-Reply-To: <231673.patch.0e4b8a05b2ed@nixpkgs.nixlore.dev>
+References: <231673@nixpkgs.nixlore.dev> <231673.patch.0e4b8a05b2ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231673#discussion_r1263011686
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231673#discussion_r1263793162
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
-> @@ -177,6 +178,17 @@ int main(int argc, char **argv) {
+> @@ -189,15 +201,17 @@ int main(int argc, char **argv) {
 > [...]
->  
-> +    unsigned int ruid, euid, suid, rgid, egid, sgid;
-> +    ASSERT(!getresuid(&ruid, &euid, &suid));
-> +    ASSERT(!getresgid(&rgid, &egid, &sgid));
-> +
-> +    // If true, then we did not benefit from setuid privilege escalation,
-> +    // where the original uid is still in ruid and different from euid == suid.
-> +    int no_suid = ruid == euid && euid == suid;
+> -    // is, our effective uid/gid should match the uid/gid of
+> -    // `self_path'.
+> +    // If we got privileges with the fs set[ug]id bit, check that the privilege we
+> +    // got matches the one one we expected, ie that our effective uid/gid
+> +    // matches the uid/gid of `self_path`. This ensures that we were executed as
+> +    // `self_path', and not, say, as some other setuid program.
+> +    // We don't check that if we did not benefit from the set[ug]id bit, as
+> +    // can be can be the case in nosuid mounts or user namespaces.
 
-I added parens.
+```suggestion
+    // can be the case in nosuid mounts or user namespaces.
+```
