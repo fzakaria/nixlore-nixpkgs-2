@@ -1,34 +1,35 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] haskellPackages.irc-{client,conduit}: lift upper bound on tls and text
-Date: Fri, 14 Jul 2023 17:03:00 +0000
-Message-ID: <243514.patch.2fbdec4b072f@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] haskell-ci: allow lattices-2.2
+Date: Fri, 14 Jul 2023 17:03:01 +0000
+Message-ID: <243514.patch.04b987ade528@nixpkgs.nixlore.dev>
 In-Reply-To: <243514@nixpkgs.nixlore.dev>
 References: <243514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243514/commits/2fbdec4b072f720eb831676c23ea0bd96922e2fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243514/commits/04b987ade5286c97d6877a98c5ecdedac9a5599c
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 988db0deac9e..1697df3d45ec 100644
+index 1697df3d45ec..25865add52f7 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2364,6 +2364,11 @@ self: super: {
-     vty = self.vty_5_35_1;
-   });
+@@ -2108,9 +2108,10 @@ self: super: {
+   gi-gtk-declarative-app-simple = doJailbreak super.gi-gtk-declarative-app-simple;
  
-+  # Too strict bounds on text and tls
-+  # https://github.com/barrucadu/irc-conduit/issues/54
-+  irc-conduit = doJailbreak super.irc-conduit;
-+  irc-client = doJailbreak super.irc-client;
-+
-   # 2022-02-25: Unmaintained and to strict upper bounds
-   paths = doJailbreak super.paths;
+   # 2023-04-09: haskell-ci needs Cabal-syntax 3.10
+-  haskell-ci = super.haskell-ci.overrideScope (self: super: {
++  # 2023-07-03: allow lattices-2.2, waiting on https://github.com/haskell-CI/haskell-ci/pull/664
++  haskell-ci = doJailbreak (super.haskell-ci.overrideScope (self: super: {
+     Cabal-syntax = self.Cabal-syntax_3_10_1_0;
+-  });
++  }));
  
+   large-hashable = lib.pipe (super.large-hashable.override {
+     # https://github.com/factisresearch/large-hashable/commit/5ec9d2c7233fc4445303564047c992b693e1155c
