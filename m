@@ -1,17 +1,17 @@
-From: "sbellem" <sbellem@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix: update sgx packages
-Date: Fri, 14 Jul 2023 18:44:42 +0000
-Message-ID: <243098.c1636259924@nixpkgs.nixlore.dev>
-In-Reply-To: <243098@nixpkgs.nixlore.dev>
-References: <243098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
+Date: Fri, 14 Jul 2023 18:50:58 +0000
+Message-ID: <243459.c1636271953@nixpkgs.nixlore.dev>
+In-Reply-To: <243459@nixpkgs.nixlore.dev>
+References: <243459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243098#issuecomment-1636259924
-X-GitHub-Login: sbellem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#issuecomment-1636271953
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @haraldh! For the sdk & psw there's already a PR at #236815.
+> Coredis is missing checkInputs.
 
-The updated sdk and psw are also cached on cachix, at [gluonixpkgs](https://app.cachix.org/cache/gluonixpkgs), if you need to use them, until they make their way into nixpkgs.
+The coredis wheel does not contain any tests
