@@ -1,17 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: 1.2.0 -> 1.2.2
-Date: Fri, 14 Jul 2023 05:51:15 +0000
-Message-ID: <242723.c1635313143@nixpkgs.nixlore.dev>
-In-Reply-To: <242723@nixpkgs.nixlore.dev>
-References: <242723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepalived: fixup `virtualRouterId` documentation
+Date: Fri, 14 Jul 2023 05:54:35 +0000
+Message-ID: <243004.rc1263324197@nixpkgs.nixlore.dev>
+In-Reply-To: <243004.patch.ee38adc8e2fa@nixpkgs.nixlore.dev>
+References: <243004@nixpkgs.nixlore.dev> <243004.patch.ee38adc8e2fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242723#issuecomment-1635313143
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243004#discussion_r1263324197
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, previously I only looked at the libbpf update itself.
+> diff --git a/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix b/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix
+> @@ -24,7 +24,7 @@ with lib;
+>      virtualRouterId = mkOption {
+>        type = types.int;
 
-Are those ankisyncd commits intentional in here?  I don't immediately see any connection.
+Shall we use `types.ints.between 1 255`
