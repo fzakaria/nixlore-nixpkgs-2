@@ -1,21 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dnf5: init at 5.0.15
-Date: Fri, 14 Jul 2023 16:40:17 +0000
-Message-ID: <243437.r1530616173@nixpkgs.nixlore.dev>
-In-Reply-To: <243437@nixpkgs.nixlore.dev>
-References: <243437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc962: fix build on Darwin after stdenv rework merge
+Date: Fri, 14 Jul 2023 16:52:10 +0000
+Message-ID: <243478.rc1263941028@nixpkgs.nixlore.dev>
+In-Reply-To: <243478.rc1263895555@nixpkgs.nixlore.dev>
+References: <243478@nixpkgs.nixlore.dev> <243478.rc1263895555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243437#pullrequestreview-1530616173
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243478#discussion_r1263941028
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -385,6 +385,10 @@ stdenv.mkDerivation ({
+>      "--enable-dwarf-unwind"
+>      "--with-libdw-includes=${lib.getDev elfutils}/include"
+>      "--with-libdw-libraries=${lib.getLib elfutils}/lib"
+> +  ] ++ lib.optionals targetPlatform.isDarwin [
+> +    # Darwin uses llvm-ar. GHC will try to use `-L` with `ar` when it is `llvm-ar`
+> +    # but it doesn’t currently work. See https://gitlab.haskell.org/ghc/ghc/-/issues/23188.
 
-Hi !
-
-Thanks for your first contribution!
-
-I added a few remarks, let me know if you need some help.
+Done. I added the Cabal issue as well.
