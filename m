@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "benmotyka" <benmotyka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchYarnDeps: account for more yarn.lock spec edge cases
-Date: Fri, 14 Jul 2023 15:53:31 +0000
-Message-ID: <223457.r1530550822@nixpkgs.nixlore.dev>
-In-Reply-To: <223457@nixpkgs.nixlore.dev>
-References: <223457@nixpkgs.nixlore.dev>
+Subject: Re: Latest ansible fails to run with "unsupported locale setting"
+Date: Fri, 14 Jul 2023 17:27:45 +0000
+Message-ID: <223151.c1636164952@nixpkgs.nixlore.dev>
+In-Reply-To: <223151@nixpkgs.nixlore.dev>
+References: <223151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223457#pullrequestreview-1530550822
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223151#issuecomment-1636164952
+X-GitHub-Login: benmotyka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+export LC_ALL="C.UTF-8" helped me on Arch Linux
