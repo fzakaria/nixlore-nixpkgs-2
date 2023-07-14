@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Fri, 14 Jul 2023 14:52:37 +0000
-Message-ID: <237439.rc1263830474@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2023 15:02:58 +0000
+Message-ID: <237439.rc1263841034@nixpkgs.nixlore.dev>
 In-Reply-To: <237439.rc1263000645@nixpkgs.nixlore.dev>
 References: <237439@nixpkgs.nixlore.dev> <237439.rc1263000645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1263830474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1263841034
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Warning: Do not make this configurable, otherwise the `import` evaluation cache won't work!
 > +  baseDirectory = ../by-name;
 
-That's fair. A separate file may already be helpful for testing and achieve some of the same effect.
+`binaryMerge` could be added to `lib` before anything `callPackage`-specific.
