@@ -1,84 +1,103 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python310Packages.dbt-snowflake: init at 1.5.2
-Date: Fri, 14 Jul 2023 06:53:16 +0000
-Message-ID: <243415.patch.859e95e2bdd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] dbt: init at 1.5.3
+Date: Fri, 14 Jul 2023 06:53:17 +0000
+Message-ID: <243415.patch.4bfbc45869b3@nixpkgs.nixlore.dev>
 In-Reply-To: <243415@nixpkgs.nixlore.dev>
 References: <243415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243415/commits/859e95e2bdd9889fd534d8edf64be99313a2361e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243415/commits/4bfbc45869b358a32cbd5b47c26326a08f9e34a7
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add a top-level dbt application with a passthru function that should be
+used to extend it with adapters.
 ---
- .../python-modules/dbt-snowflake/default.nix  | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/dbt-snowflake/default.nix
+ .../python-modules/dbt-core/default.nix       | 22 +++++++++++++++++++
+ .../python-modules/dbt-core/with-adapters.nix | 18 +++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dbt-core/with-adapters.nix
 
-diff --git a/pkgs/development/python-modules/dbt-snowflake/default.nix b/pkgs/development/python-modules/dbt-snowflake/default.nix
+diff --git a/pkgs/development/python-modules/dbt-core/default.nix b/pkgs/development/python-modules/dbt-core/default.nix
+index f522cb1d239d..bd346c3262d7 100644
+--- a/pkgs/development/python-modules/dbt-core/default.nix
++++ b/pkgs/development/python-modules/dbt-core/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, python3
+ , buildPythonPackage
+ , fetchFromGitHub
+ , agate
+@@ -81,11 +82,32 @@ buildPythonPackage rec {
+   # tests exist for the dbt tool but not for this package specifically
+   doCheck = false;
+ 
++  passthru = {
++    withAdapters = python3.pkgs.callPackage ./with-adapters.nix { };
++  };
++
+   meta = with lib; {
+     description = "Enables data analysts and engineers to transform their data using the same practices that software engineers use to build applications";
++    longDescription = ''
++      The dbt tool needs adapters to data sources in order to work. The available
++      adapters are:
++
++        dbt-bigquery
++        dbt-postgres
++        dbt-redshift
++        dbt-snowflake
++
++      An example of building this package with a few adapters:
++
++        dbt.withAdapters (adapters: [
++          adapters.dbt-bigquery
++          adapters.dbt-postgres
++        ])
++    '';
+     homepage = "https://github.com/dbt-labs/dbt-core";
+     changelog = "https://github.com/dbt-labs/dbt-core/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ mausch tjni ];
++    mainProgram = "dbt";
+   };
+ }
+diff --git a/pkgs/development/python-modules/dbt-core/with-adapters.nix b/pkgs/development/python-modules/dbt-core/with-adapters.nix
 new file mode 100644
-index 000000000000..b32f7fbd9a6b
+index 000000000000..006f4a96b853
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbt-snowflake/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
++++ b/pkgs/development/python-modules/dbt-core/with-adapters.nix
+@@ -0,0 +1,18 @@
++{ python3
++, dbt-bigquery
 +, dbt-core
-+, pytestCheckHook
-+, snowflake-connector-python
++, dbt-postgres
++, dbt-redshift
++, dbt-snowflake
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "dbt-snowflake";
-+  version = "1.5.2";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "dbt-labs";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Oz9BDvxSG4kOteuwKiPccxlsmQtOEwDLVyirDSWy1kY=";
++let
++  adapters = {
++    inherit dbt-bigquery dbt-postgres dbt-redshift dbt-snowflake;
 +  };
-+
-+  propagatedBuildInputs = [
-+    dbt-core
-+    snowflake-connector-python
-+  ] ++ snowflake-connector-python.optional-dependencies.secure-local-storage;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests/unit"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "dbt.adapters.snowflake"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Plugin enabling dbt to work with Snowflake";
-+    homepage = "https://github.com/dbt-labs/dbt-snowflake";
-+    changelog = "https://github.com/dbt-labs/dbt-snowflake/blob/${version}/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ tjni ];
-+  };
++in
++adapterFun: (python3.buildEnv.override {
++  extraLibs = [ dbt-core ] ++ (adapterFun adapters);
++  ignoreCollisions = true;
++}).overrideAttrs {
++  meta.mainProgram = dbt-core.meta.mainProgram;
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b189243bdd21..de0cbc3ab155 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2475,6 +2475,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a84f1600cef6..997e04158887 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18752,6 +18752,8 @@ with pkgs;
  
-   dbt-redshift = callPackage ../development/python-modules/dbt-redshift { };
+   cwltool = callPackage ../applications/science/misc/cwltool { };
  
-+  dbt-snowflake = callPackage ../development/python-modules/dbt-snowflake { };
++  dbt = with python3Packages; toPythonApplication dbt-core;
 +
-   dbus-client-gen = callPackage ../development/python-modules/dbus-client-gen { };
- 
-   dbus-deviation = callPackage ../development/python-modules/dbus-deviation { };
+   dprint = callPackage ../development/tools/dprint {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
