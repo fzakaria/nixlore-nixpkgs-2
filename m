@@ -1,39 +1,46 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erofs-utils: add selinuxSupport option
-Date: Fri, 14 Jul 2023 08:17:52 +0000
-Message-ID: <243428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erofs-utils: add selinuxSupport option
+Date: Fri, 14 Jul 2023 08:17:53 +0000
+Message-ID: <243428.patch.7db10104532e@nixpkgs.nixlore.dev>
+In-Reply-To: <243428@nixpkgs.nixlore.dev>
+References: <243428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243428/commits/7db10104532e92a1513dcdfb5cf025593a5f78f3
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/commit/?h=v1.6&id=3e52a3337f8e63bf40dbda7a8f3269026681e883
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243428
-base-commit: 891e7b46b9b416c3e7833b06ba18189de9ab9e00
+ pkgs/tools/filesystems/erofs-utils/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/erofs-utils/default.nix b/pkgs/tools/filesystems/erofs-utils/default.nix
+index dbf8de967d73..b57dcc4b3629 100644
+--- a/pkgs/tools/filesystems/erofs-utils/default.nix
++++ b/pkgs/tools/filesystems/erofs-utils/default.nix
+@@ -1,5 +1,6 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, fuse, util-linux, lz4, zlib
++{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, fuse, util-linux, lz4, zlib, libselinux
+ , fuseSupport ? stdenv.isLinux
++, selinuxSupport ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -15,11 +16,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ util-linux lz4 zlib ]
+-    ++ lib.optionals fuseSupport [ fuse ];
++    ++ lib.optionals fuseSupport [ fuse ]
++    ++ lib.optionals selinuxSupport [ libselinux ];
+ 
+   configureFlags = [
+     "MAX_BLOCK_SIZE=4096"
+-  ] ++ lib.optional fuseSupport "--enable-fuse";
++  ] ++ lib.optional fuseSupport "--enable-fuse"
++    ++ lib.optional selinuxSupport "--with-selinux";
+ 
+   meta = with lib; {
+     homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/about/";
