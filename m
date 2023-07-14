@@ -1,38 +1,27 @@
-From: "Jeremy Kolb" <kjeremy@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmware-guest module: work under aarch64
-Date: Fri, 14 Jul 2023 17:51:52 +0000
-Message-ID: <243522.patch.83c7ff54aadb@nixpkgs.nixlore.dev>
-In-Reply-To: <243522@nixpkgs.nixlore.dev>
-References: <243522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tunnelx: minor refactor and cleanup
+Date: Fri, 14 Jul 2023 17:59:23 +0000
+Message-ID: <243521.rc1264000566@nixpkgs.nixlore.dev>
+In-Reply-To: <243521.patch.2c687f06f213@nixpkgs.nixlore.dev>
+References: <243521@nixpkgs.nixlore.dev> <243521.patch.2c687f06f213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243522/commits/83c7ff54aadbb6f2442603405535162b0143aec0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243521#discussion_r1264000566
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e16a937ca4c148841c15760ddc02f47ce487735)
----
- nixos/modules/virtualisation/vmware-guest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/gis/tunnelx/default.nix b/pkgs/applications/gis/tunnelx/default.nix
+> @@ -19,34 +19,35 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    runHook preInstall
+> +
+>      mkdir -p $out/bin $out/java
+>      cp -r symbols Tunnel tutorials $out/java
+>      makeWrapper ${jre}/bin/java $out/bin/tunnelx \
+>        --add-flags "-cp $out/java Tunnel.MainBox" \
+> -      --set SURVEX_EXECUTABLE_DIR ${survex}/bin/ \
+> +      --set SURVEX_EXECUTABLE_DIR ${lib.getBin survex} \
 
-diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-index b8f0a4cf668e..6880a257c2be 100644
---- a/nixos/modules/virtualisation/vmware-guest.nix
-+++ b/nixos/modules/virtualisation/vmware-guest.nix
-@@ -24,12 +24,12 @@ in
- 
-   config = mkIf cfg.enable {
-     assertions = [ {
--      assertion = pkgs.stdenv.hostPlatform.isx86;
-+      assertion = pkgs.stdenv.hostPlatform.isx86 || pkgs.stdenv.hostPlatform.isAarch64;
-       message = "VMWare guest is not currently supported on ${pkgs.stdenv.hostPlatform.system}";
-     } ];
- 
-     boot.initrd.availableKernelModules = [ "mptspi" ];
--    boot.initrd.kernelModules = [ "vmw_pvscsi" ];
-+    boot.initrd.kernelModules = lib.optionals pkgs.stdenv.hostPlatform.isx86 [ "vmw_pvscsi" ];
- 
-     environment.systemPackages = [ open-vm-tools ];
- 
+lib.getBin gets the bin output, so the /bin is still necessary
