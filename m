@@ -1,94 +1,48 @@
-From: "Varun Madiath" <madiath@amazon.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/samba-wsdd: add openFirewall option
-Date: Fri, 14 Jul 2023 00:51:12 +0000
-Message-ID: <243366.patch.d237a7318c36@nixpkgs.nixlore.dev>
-In-Reply-To: <243366@nixpkgs.nixlore.dev>
-References: <243366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build2: use lld from llvm 16 to link on darwin
+Date: Fri, 14 Jul 2023 00:58:06 +0000
+Message-ID: <243367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243366/commits/d237a7318c3613b55469e80ae2c0d7ded901fca2
-X-GitHub-Login: vamega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243367
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../network-filesystems/samba-wsdd.nix        | 19 ++++++++++++-------
- nixos/tests/samba-wsdd.nix                    |  6 ++----
- 2 files changed, 14 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/network-filesystems/samba-wsdd.nix b/nixos/modules/services/network-filesystems/samba-wsdd.nix
-index 24407f05de6a..ad600796217b 100644
---- a/nixos/modules/services/network-filesystems/samba-wsdd.nix
-+++ b/nixos/modules/services/network-filesystems/samba-wsdd.nix
-@@ -11,13 +11,6 @@ in {
-       enable = mkEnableOption (lib.mdDoc ''
-         Web Services Dynamic Discovery host daemon. This enables (Samba) hosts, like your local NAS device,
-         to be found by Web Service Discovery Clients like Windows.
--
--        ::: {.note}
--        If you use the firewall consider adding the following:
--
--            networking.firewall.allowedTCPPorts = [ 5357 ];
--            networking.firewall.allowedUDPPorts = [ 3702 ];
--        :::
-       '');
-       interface = mkOption {
-         type = types.nullOr types.str;
-@@ -31,6 +24,13 @@ in {
-         example = 2;
-         description = lib.mdDoc "Hop limit for multicast packets (default = 1).";
-       };
-+      openFirewall = mkOption {
-+        description = lib.mdDoc ''
-+          Whether to open the required firewall ports in the firewall.
-+        '';
-+        default = false;
-+        type = lib.types.bool;
-+      };
-       workgroup = mkOption {
-         type = types.nullOr types.str;
-         default = null;
-@@ -120,5 +120,10 @@ in {
-         SystemCallFilter = "~@cpu-emulation @debug @mount @obsolete @privileged @resources";
-       };
-     };
-+
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ 5357 ];
-+      allowedUDPPorts = [ 3702 ];
-+    };
-   };
- }
-diff --git a/nixos/tests/samba-wsdd.nix b/nixos/tests/samba-wsdd.nix
-index 0e3185b0c684..666a626d1b4a 100644
---- a/nixos/tests/samba-wsdd.nix
-+++ b/nixos/tests/samba-wsdd.nix
-@@ -8,25 +8,23 @@ import ./make-test-python.nix ({ pkgs, ... }:
-     client_wsdd = { pkgs, ... }: {
-       services.samba-wsdd = {
-         enable = true;
-+        openFirewall = true;
-         interface = "eth1";
-         workgroup = "WORKGROUP";
-         hostname = "CLIENT-WSDD";
-         discovery = true;
-         extraOptions = [ "--no-host" ];
-       };
--      networking.firewall.allowedTCPPorts = [ 5357 ];
--      networking.firewall.allowedUDPPorts = [ 3702 ];
-     };
- 
-     server_wsdd = { ... }: {
-       services.samba-wsdd = {
-         enable = true;
-+        openFirewall = true;
-         interface = "eth1";
-         workgroup = "WORKGROUP";
-         hostname = "SERVER-WSDD";
-       };
--      networking.firewall.allowedTCPPorts = [ 5357 ];
--      networking.firewall.allowedUDPPorts = [ 3702 ];
-     };
-   };
- 
+This seems to fix the build of `build2` after the darwin stdenv rework in https://github.com/NixOS/nixpkgs/pull/240433. For some reason, the `ar` from cctools-llvm produces an artifact that breaks linking in this package with the following error:
+```
+ld: warning: ignoring file libbuild2/libbuild2.dylib.u.a, building for macOS-arm64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x74 0x68 0x69 0x6E 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
+```
+Also wouldn't mind a better solution than this.
+
+Broken right now in staging-next so targeting it: https://github.com/NixOS/nixpkgs/pull/241951
+
+/cc @reckenrode
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243367
+base-commit: a64d41c1008c0ae9fa18e695b916c54fdf4ec4d4
