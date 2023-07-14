@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dcpj315w{lpr, -cupswrapper}: init at 1.1.3
-Date: Thu, 29 Jun 2023 16:12:28 +0000
-Message-ID: <162871.closed.1688055148@nixpkgs.nixlore.dev>
-In-Reply-To: <162871@nixpkgs.nixlore.dev>
-References: <162871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystalline: init at 0.7.0
+Date: Fri, 14 Jul 2023 13:36:30 +0000
+Message-ID: <163021.c1635877604@nixpkgs.nixlore.dev>
+In-Reply-To: <163021@nixpkgs.nixlore.dev>
+References: <163021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162871
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163021#issuecomment-1635877604
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing since https://github.com/NixOS/nixpkgs/pull/238775 was merged
