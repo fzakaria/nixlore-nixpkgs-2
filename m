@@ -1,46 +1,85 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] dbt: init at 1.5.3
-Date: Fri, 14 Jul 2023 06:53:07 +0000
-Message-ID: <243415@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python310Packages.hologram: init at 0.0.16
+Date: Fri, 14 Jul 2023 06:53:08 +0000
+Message-ID: <243415.patch.aa148a31bd62@nixpkgs.nixlore.dev>
+In-Reply-To: <243415@nixpkgs.nixlore.dev>
+References: <243415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243415/commits/aa148a31bd62bc7208d018ce7dc667896a6f292b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-DBT is an open-source CLI core of widely-used data transformation tool.
-
-These derivations are co-authored by @mausch and picks up where https://github.com/NixOS/nixpkgs/pull/220305 left off. @mausch, I kept you as a maintainer of all the packages you packaged in the PR. Feel free to add yourself to any others too!
-
-For reviewers: the part that I could use the most feedback on is the last commit, which adds the `dbt` application along with a `withAdapters` function to add adapters to various data sources (which are just Python packages). How it should be used is in the `meta.longDescription` of the `dbt-core` package.
-
-Supercedes https://github.com/NixOS/nixpkgs/pull/146767 and resolves https://github.com/NixOS/nixpkgs/issues/137292.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Mauricio Scheffer <mauricioscheffer@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243415
-base-commit: 3a91cdcf7c8d0f01d4b8a0e2ecf7084f0ed7e299
+ .../python-modules/hologram/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hologram/default.nix
+
+diff --git a/pkgs/development/python-modules/hologram/default.nix b/pkgs/development/python-modules/hologram/default.nix
+new file mode 100644
+index 000000000000..0964bbf89ca4
+--- /dev/null
++++ b/pkgs/development/python-modules/hologram/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, jsonschema
++, pytestCheckHook
++, python-dateutil
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "hologram";
++  version = "0.0.16";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "dbt-labs";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-DboVCvByI8bTThamGBwSiQADGxIaEnTMmwmVI+4ARgc=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    jsonschema
++    python-dateutil
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "hologram"
++  ];
++
++  meta = with lib; {
++    description = "A library for automatically generating Draft 7 JSON Schemas from Python dataclasses";
++    homepage = "https://github.com/dbt-labs/hologram";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mausch tjni ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 87edab702ac9..d50ca9d8b1da 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4754,6 +4754,8 @@ self: super: with self; {
+ 
+   holidays = callPackage ../development/python-modules/holidays { };
+ 
++  hologram = callPackage ../development/python-modules/hologram { };
++
+   holoviews = callPackage ../development/python-modules/holoviews { };
+ 
+   home-assistant-bluetooth = callPackage ../development/python-modules/home-assistant-bluetooth { };
