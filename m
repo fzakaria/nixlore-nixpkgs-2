@@ -1,52 +1,27 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: picotts: Reads out random characters
-Date: Fri, 14 Jul 2023 18:08:41 +0000
-Message-ID: <243524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
+Date: Fri, 14 Jul 2023 18:09:57 +0000
+Message-ID: <243459.rc1264010817@nixpkgs.nixlore.dev>
+In-Reply-To: <243459@nixpkgs.nixlore.dev>
+References: <243459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243524
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264010817
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/servers/irrd/default.nix b/pkgs/servers/irrd/default.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +      starlette = prev.starlette.overridePythonAttrs (oldAttrs: rec {
+> +        version = "0.20.4";
+> +        src = fetchPypi {
+> +          inherit (oldAttrs) pname;
+> +          inherit version;
+> +          hash = "sha256-QvzzEi+Zj+/OPixa1+Xtvw8Cz2hdZGqDoI1ARyavUIQ=";
+> +        };
+> +        buildInputs = with python3.pkgs; [
 
-`pico2wav` in `picotts` reads out random characters instead of the given text.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-```
-$ nix shell nixpkgs#picotts
-$ pico2wave -w /tmp/out.wav "This is a test"; aplay /tmp/out.wav
-$ pico2wave -w /tmp/out.wav "This is a test"; aplay /tmp/out.wav
-$ pico2wave -w /tmp/out.wav "This is a test"; aplay /tmp/out.wav
-```
-
-### Expected behavior
-
-You should head “This is a test”. Instead it reads out different characters every time “Double-u”, “Simple Quote”, “Hyphen” or nothing at all. It doesn’t make much sense to me.
-
-
-### Notify maintainers
-
-@canndrew
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-/tmp $ nix-shell -p nix-info --run "nix-info -m"^J
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.4, NixOS, 23.05 (Stoat), 23.05.20230529.0f7f5ca`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `""`
- - channels(jojo): `""`
- - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/243524
+`with python3.pkgs;` within the overlay should be `with final;`
