@@ -1,40 +1,128 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.azure-servicebus: 7.11.0 -> 7.11.1
-Date: Fri, 14 Jul 2023 07:04:15 +0000
-Message-ID: <243416.patch.1a7901ad2349@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python311Packages.qcodes: 0.38.1 -> 0.39.0
+Date: Fri, 14 Jul 2023 07:04:16 +0000
+Message-ID: <243416.patch.95864211d262@nixpkgs.nixlore.dev>
 In-Reply-To: <243416@nixpkgs.nixlore.dev>
 References: <243416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243416/commits/1a7901ad234979d583e8d3920aa56fceb3b0e20e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243416/commits/95864211d262796d7adfc9f8b8aaabfbd7b04950
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/QCoDeS/Qcodes/releases/tag/v0.39.0
 ---
- pkgs/development/python-modules/azure-servicebus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/qcodes/default.nix         | 38 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-servicebus/default.nix b/pkgs/development/python-modules/azure-servicebus/default.nix
-index ab62978e2bd7..abc9aa64b22d 100644
---- a/pkgs/development/python-modules/azure-servicebus/default.nix
-+++ b/pkgs/development/python-modules/azure-servicebus/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/qcodes/default.nix b/pkgs/development/python-modules/qcodes/default.nix
+index 783194fdaa91..db565e11d02d 100644
+--- a/pkgs/development/python-modules/qcodes/default.nix
++++ b/pkgs/development/python-modules/qcodes/default.nix
+@@ -10,7 +10,6 @@
+ , h5netcdf
+ , h5py
+ , importlib-metadata
+-, importlib-resources
+ , ipywidgets
+ , ipykernel
+ , jsonschema
+@@ -35,6 +34,7 @@
+ 
+   # optional
+ , qcodes-loop
++, slack-sdk
+ 
+   # test
+ , pytestCheckHook
+@@ -51,17 +51,20 @@
  
  buildPythonPackage rec {
-   pname = "azure-servicebus";
--  version = "7.11.0";
-+  version = "7.11.1";
-   format = "setuptools";
+   pname = "qcodes";
+-  version = "0.38.1";
+-
+-  disabled = pythonOlder "3.8";
++  version = "0.39.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
++  disabled = pythonOlder "3.9";
++
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    hash = "sha256-JMmfs1d1EFilHJ1Dud4mGJynRHLx+Uq95nZM2D+NecE=";
-+    hash = "sha256-iWbHtpFSiQTcpSQ6S8lrUWAi9kjesh1ZvKPVvNquxYU=";
+-    sha256 = "sha256-whUGkRvYQOdYxWoj7qhv2kiiyTwq3ZLLipI424PBzFg=";
++    sha256 = "sha256-zKn9LN7FBxKUfYSxUV1O6fB2s/B5bQpGDZTrK4DcxmU=";
    };
  
+-  nativeBuildInputs = [ setuptools versioningit ];
++  nativeBuildInputs = [
++    setuptools
++    versioningit
++  ];
+ 
    propagatedBuildInputs = [
+     broadbean
+@@ -90,20 +93,20 @@ buildPythonPackage rec {
+     rsa
+   ] ++ lib.optionals (pythonOlder "3.10") [
+     importlib-metadata
+-  ] ++ lib.optionals (pythonOlder "3.9") [
+-    importlib-resources
+   ];
+ 
+   passthru.optional-dependencies = {
+     loop = [
+       qcodes-loop
+     ];
++    slack = [
++      slack-sdk
++    ];
+   };
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+     deepdiff
+     hypothesis
+     lxml
+@@ -111,25 +114,34 @@ buildPythonPackage rec {
+     pytest-mock
+     pytest-rerunfailures
+     pytest-xdist
++    pytestCheckHook
+     pyvisa-sim
+     sphinx
+   ];
+ 
++  pytestFlagsArray = [
++    # Follow upstream with settings
++    "--durations=20"
++  ];
++
+   disabledTestPaths = [
+     # depends on qcodes-loop, causing a cyclic dependency
+     "qcodes/tests/dataset/measurement/test_load_legacy_data.py"
+   ];
+ 
+-  pythonImportsCheck = [ "qcodes" ];
++  pythonImportsCheck = [
++    "qcodes"
++  ];
+ 
+   postInstall = ''
+     export HOME="$TMPDIR"
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://qcodes.github.io/Qcodes/";
+     description = "Python-based data acquisition framework";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ evilmav ];
++    changelog = "https://github.com/QCoDeS/Qcodes/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ evilmav ];
+   };
+ }
