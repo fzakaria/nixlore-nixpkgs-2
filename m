@@ -1,41 +1,66 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] paml: 4.9j -> 4.10.7
-Date: Fri, 14 Jul 2023 06:12:33 +0000
-Message-ID: <243407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] paml: 4.9j -> 4.10.7
+Date: Fri, 14 Jul 2023 06:12:34 +0000
+Message-ID: <243407.patch.f6e2b681222f@nixpkgs.nixlore.dev>
+In-Reply-To: <243407@nixpkgs.nixlore.dev>
+References: <243407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243407/commits/f6e2b681222f4b06ca45f7299890e89f3c3ee465
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Diff: https://github.com/abacus-gene/paml/compare/d59d538939422a31d8a0f23822c1ddb072409bfd...4.10.7
 Changelog: https://github.com/abacus-gene/paml/releases/tag/4.10.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243407
-base-commit: 78d724940751af3b2b15ff4c9d00e3c5698edee7
+ .../science/biology/paml/default.nix          | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/paml/default.nix b/pkgs/applications/science/biology/paml/default.nix
+index 871c76dc6e31..fc61caea458f 100644
+--- a/pkgs/applications/science/biology/paml/default.nix
++++ b/pkgs/applications/science/biology/paml/default.nix
+@@ -1,22 +1,22 @@
+-{stdenv, fetchurl}:
++{lib, stdenv, fetchFromGitHub}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.9j";
+   pname = "paml";
+-  src = fetchurl {
+-    url = "http://abacus.gene.ucl.ac.uk/software/paml${version}.tgz";
+-    sha256 = "0qflf3i27x6jwks3c6q560m1q8r043ja96syah145113iz5wdalp";
++  version = "4.10.7";
++
++  src = fetchFromGitHub {
++    owner = "abacus-gene";
++    repo = "paml";
++    rev = "refs/tags/${version}";
++    hash = "sha256-P/oHaLxoQzjFuvmHyRdShHv1ayruy6O/I9w8aTyya2s=";
+   };
+ 
+-  # Workaround build failure on -fno-common toolchains like upstream
+-  # gcc-10. Otherwise build fails as:
+-  #   ld: /build/ccKomtcd.o:(.bss+0x4544): multiple definition of `SeqTypes';
+-  #     /build/ccx7EsgU.o:(.bss+0x2a0dfdc): first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-D_POSIX_C_SOURCE";
+ 
+   preBuild = ''
+     cd ./src/
+   '';
++
+   installPhase = ''
+     mkdir -pv $out/bin
+     cp -v codeml $out/bin
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description     = "Phylogenetic Analysis by Maximum Likelihood (PAML)";
+     longDescription = "PAML is a package of programs for phylogenetic analyses of DNA or protein sequences using maximum likelihood. It is maintained and distributed for academic use free of charge by Ziheng Yang. ANSI C source codes are distributed for UNIX/Linux/Mac OSX, and executables are provided for MS Windows. PAML is not good for tree making. It may be used to estimate parameters and test hypotheses to study the evolutionary process, when you have reconstructed trees using other programs such as PAUP*, PHYLIP, MOLPHY, PhyML, RaxML, etc.";
+-    license     = "non-commercial";
++    license     = lib.licenses.gpl3Only;
+     homepage    = "http://abacus.gene.ucl.ac.uk/software/paml.html";
+   };
+ }
