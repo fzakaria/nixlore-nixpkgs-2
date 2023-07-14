@@ -1,15 +1,27 @@
-From: "borg1622" <borg1622@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arandr: 0.1.10 -> 0.1.11
-Date: Fri, 14 Jul 2023 12:41:25 +0000
-Message-ID: <243463.closed.1689338485@nixpkgs.nixlore.dev>
-In-Reply-To: <243463@nixpkgs.nixlore.dev>
-References: <243463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
+Date: Fri, 14 Jul 2023 12:42:11 +0000
+Message-ID: <243459.rc1263692122@nixpkgs.nixlore.dev>
+In-Reply-To: <243459.rc1263666444@nixpkgs.nixlore.dev>
+References: <243459@nixpkgs.nixlore.dev> <243459.rc1263666444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243463
-X-GitHub-Login: borg1622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1263692122
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/servers/irrd/default.nix b/pkgs/servers/irrd/default.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +    wheel
+> +    websockets
+> +  ] ++ uvicorn.optional-dependencies.standard;
+> +
+> +  preCheck = ''
+> +    redis-server &
+> +
+> +    while ! redis-cli --scan ; do
+
+Yes; same logic is used in pkgs/servers/web-apps/discourse/default.nix
