@@ -1,63 +1,52 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] bitw: init at unstable-2023-04-08
-Date: Fri, 14 Jul 2023 21:51:20 +0000
-Message-ID: <243544.patch.38edd747b005@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] bitw: ???
+Date: Fri, 14 Jul 2023 21:51:21 +0000
+Message-ID: <243544.patch.5d4141c8736f@nixpkgs.nixlore.dev>
 In-Reply-To: <243544@nixpkgs.nixlore.dev>
 References: <243544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243544/commits/38edd747b00550a7a9edc861e1bb9597967df11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243544/commits/5d4141c8736f9c71d0c2af1586ea25d8bf11b54e
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/bitw/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/security/bitw/default.nix
+ pkgs/tools/security/bitw/default.nix |  2 ++
+ pkgs/tools/security/bitw/hacks.patch | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/tools/security/bitw/hacks.patch
 
 diff --git a/pkgs/tools/security/bitw/default.nix b/pkgs/tools/security/bitw/default.nix
-new file mode 100644
-index 000000000000..ca209182e376
---- /dev/null
+index ca209182e376..22f22f722bb7 100644
+--- a/pkgs/tools/security/bitw/default.nix
 +++ b/pkgs/tools/security/bitw/default.nix
-@@ -0,0 +1,24 @@
-+{ fetchFromGitHub, buildGoModule, lib }:
-+buildGoModule rec {
-+  pname = "bitw";
-+  version = "unstable-2023-04-08";
-+
-+  vendorHash = "sha256-L6kHDZt0+QMC9BCBgh0CMyfD1lCb8ymq1sl4QqoCGH0=";
-+
-+  # Requires connection to bitwarden.com.
-+  doCheck = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "mvdan";
-+    repo = "bitw";
-+    rev = "b6162395999b253c7ddff7d3a40b380a4a373ec7";
-+    sha256 = "0fglyw5gidybzyjlqi255yqrgdx1dp1a4jb5in4gfa9p87gd6nvm";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/mvdan/bitw";
-+    description = "Bitwarden client implementing the freedesktop secrets API";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ lheckemann ma27 hexa raitobezarius ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fdeaa125e6f7..35655df46d8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3244,6 +3244,8 @@ with pkgs;
+@@ -8,6 +8,8 @@ buildGoModule rec {
+   # Requires connection to bitwarden.com.
+   doCheck = false;
  
-   biscuit-cli = callPackage ../tools/security/biscuit-cli { };
- 
-+  bitw = callPackage ../tools/security/bitw { };
++  patches = [ ./hacks.patch ];
 +
-   bitwarden = callPackage ../tools/security/bitwarden { };
- 
-   inherit (nodePackages) bitwarden-cli;
+   src = fetchFromGitHub {
+     owner = "mvdan";
+     repo = "bitw";
+diff --git a/pkgs/tools/security/bitw/hacks.patch b/pkgs/tools/security/bitw/hacks.patch
+new file mode 100644
+index 000000000000..3bf13a81d344
+--- /dev/null
++++ b/pkgs/tools/security/bitw/hacks.patch
+@@ -0,0 +1,13 @@
++diff --git a/auth.go b/auth.go
++index 942feae..42c4381 100644
++--- a/auth.go
+++++ b/auth.go
++@@ -69,7 +69,7 @@ func login(ctx context.Context, retryWithApiKey bool) error {
++ 	}
++ 
++ 	var preLogin preLoginResponse
++-	if err := jsonPOST(ctx, apiURL+"/accounts/prelogin", &preLogin, preLoginRequest{
+++	if err := jsonPOST(ctx, idtURL+"/accounts/prelogin", &preLogin, preLoginRequest{
++ 		Email: email,
++ 	}); err != nil {
++ 		return fmt.Errorf("could not pre-login: %v", err)
