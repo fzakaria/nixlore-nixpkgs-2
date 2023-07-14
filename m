@@ -1,10 +1,10 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.pikepdf: 7.2.0 -> 8.1.1
-Date: Fri, 14 Jul 2023 06:25:34 +0000
-Message-ID: <243408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] igraph: 0.10.4 -> 0.10.6
+Date: Fri, 14 Jul 2023 06:26:40 +0000
+Message-ID: <243409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243409
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,6 +33,8 @@ Content-Transfer-Encoding: 8bit
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+closes https://github.com/NixOS/nixpkgs/pull/240942
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243408
-base-commit: 0c0a2cfcbb889617539e171551ca2a9b6458e1f6
+GitHub: https://github.com/NixOS/nixpkgs/pull/243409
+base-commit: c283c92d90803469107cb3d91c91ed32eed92caf
