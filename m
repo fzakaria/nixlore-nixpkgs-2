@@ -1,17 +1,24 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbcsr: 2.5.0 -> 2.6.0
-Date: Fri, 14 Jul 2023 13:58:25 +0000
-Message-ID: <243484.r1530361865@nixpkgs.nixlore.dev>
-In-Reply-To: <243484@nixpkgs.nixlore.dev>
-References: <243484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add support for Nvidia Bluefield 2 SmartNIC/DPU as compilation target
+Date: Fri, 14 Jul 2023 14:00:26 +0000
+Message-ID: <243435.rc1263772691@nixpkgs.nixlore.dev>
+In-Reply-To: <243435.rc1263657858@nixpkgs.nixlore.dev>
+References: <243435@nixpkgs.nixlore.dev> <243435.rc1263657858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243484#pullrequestreview-1530361865
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243435#discussion_r1263772691
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -209,6 +209,14 @@ rec {
+>    # Legacy attribute, for compatibility with existing configs only.
+>    raspberrypi2 = armv7l-hf-multiplatform;
+>  
+> +  # Nvidia Bluefield 2 (w. crypto support)
+> +  bluefield2 = {
+> +    gcc = {
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+I compiled ripgrep for bluefield2, which first compiled the rust compiler with an aarch64 target enabled and then ripgrep. It seemed to work.
