@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plik,plikd: 1.3.6 -> 1.3.7
-Date: Fri, 14 Jul 2023 02:18:25 +0000
-Message-ID: <242975.merged.1689301105@nixpkgs.nixlore.dev>
-In-Reply-To: <242975@nixpkgs.nixlore.dev>
-References: <242975@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.9_=E2=86=92_1.8.10?=
+Date: Fri, 14 Jul 2023 02:19:25 +0000
+Message-ID: <242971.merged.1689301165@nixpkgs.nixlore.dev>
+In-Reply-To: <242971@nixpkgs.nixlore.dev>
+References: <242971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242971
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 528270eeda72c7d2e6eb03c0ad270b46a4157b5d.
+Merged into master as 54fb36fcc531d7b55cd6e8e2ed8dc7e537ece26d.
