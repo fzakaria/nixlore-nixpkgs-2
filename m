@@ -1,67 +1,38 @@
-From: "Jeremy Parker" <jeremyp@booktopia.com.au>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sloth: init at 0.11.0
-Date: Fri, 14 Jul 2023 09:40:57 +0000
-Message-ID: <243438.patch.1936a16ae773@nixpkgs.nixlore.dev>
-In-Reply-To: <243438@nixpkgs.nixlore.dev>
-References: <243438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buf: 1.23.1 -> 1.24.0
+Date: Fri, 14 Jul 2023 09:44:35 +0000
+Message-ID: <243439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243438/commits/1936a16ae7730bbdfe9a3148005d4bfaa7fc71c8
-X-GitHub-Login: nrhtr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243439
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/sloth/default.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/misc/sloth/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/sloth/default.nix b/pkgs/tools/misc/sloth/default.nix
-new file mode 100644
-index 000000000000..e46991cadfac
---- /dev/null
-+++ b/pkgs/tools/misc/sloth/default.nix
-@@ -0,0 +1,28 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+buildGoModule rec {
-+  pname = "sloth";
-+  version = "0.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "slok";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-KMVD7uH3Yg9ThnwKKzo6jom0ctFywt2vu7kNdfjiMCs=";
-+  };
-+
-+  vendorSha256 = "sha256-j6qXUQ/Tu3VNQL5xBOHloRn5DH3KG/znCLi1s8RIoL8=";
-+
-+  subPackages = [ "cmd/sloth" ];
-+
-+  meta = {
-+    description = "Easy and simple Prometheus SLO (service level objectives) generator";
-+    homepage = "https://sloth.dev/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ nrhtr ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 418a9422a95c..a5033b3946c7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1898,6 +1898,8 @@ with pkgs;
- 
-   shell-genie = callPackage  ../applications/misc/shell-genie { };
- 
-+  sloth = callPackage ../tools/misc/sloth { };
-+
-   snagboot = python3.pkgs.callPackage  ../applications/misc/snagboot { };
- 
-   simple-dlna-browser = callPackage ../tools/networking/simple-dlna-browser { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243439
+base-commit: fbb315c0c73f1fe0ad3bdc10fcfe11b796e2945d
