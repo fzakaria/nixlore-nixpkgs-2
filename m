@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsCross.mingwW64.windows.mcfgthreads: add gcc13 compatible version
-Date: Fri, 14 Jul 2023 05:34:38 +0000
-Message-ID: <236598.rc1263310665@nixpkgs.nixlore.dev>
-In-Reply-To: <236598.patch.c6132dcf238b@nixpkgs.nixlore.dev>
-References: <236598@nixpkgs.nixlore.dev> <236598.patch.c6132dcf238b@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2023 07:25:22 +0000
+Message-ID: <236598.rc1263395995@nixpkgs.nixlore.dev>
+In-Reply-To: <236598.rc1263310665@nixpkgs.nixlore.dev>
+References: <236598@nixpkgs.nixlore.dev> <236598.rc1263310665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236598#discussion_r1263310665
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236598#discussion_r1263395995
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      package = targetPackages.windows.mcfgthreads_pre_gcc_13 or windows.mcfgthreads_pre_gcc_13;
 > +    } else { };
 
-Please stop copy-pasting code like this.  Please.
-
-https://github.com/NixOS/nixpkgs/pull/243394
+Feel free to revert. Thanks.
