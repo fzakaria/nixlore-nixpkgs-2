@@ -1,10 +1,12 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openldap: disable flaky test 063
-Date: Fri, 14 Jul 2023 16:11:35 +0000
-Message-ID: <243509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openldap: disable flaky test 063
+Date: Fri, 14 Jul 2023 16:11:36 +0000
+Message-ID: <243509.patch.15c894549733@nixpkgs.nixlore.dev>
+In-Reply-To: <243509@nixpkgs.nixlore.dev>
+References: <243509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243509/commits/15c894549733cce90835e5a374fe16d780584a89
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -48,7 +50,21 @@ For reference, the failure looks like this:
     make[1]: Leaving directory '/build/openldap-2.6.4/tests'
     make: *** [Makefile:298: test] Error 2
     error: builder for '/nix/store/ypmpgzfjc992x24h8ga7xvbmk24qbfml-openldap-2.6.4.drv' failed with exit code 2;
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243509
-base-commit: a6d1b185e6fce82eecc95bcb5321ea3bd3066673
+ pkgs/development/libraries/openldap/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index eded5f1b5b96..11121059500e 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -96,6 +96,9 @@ stdenv.mkDerivation rec {
+   preCheck = ''
+     substituteInPlace tests/scripts/all \
+       --replace "/bin/rm" "rm"
++
++    # skip flaky tests
++    rm -f tests/scripts/test063-delta-multiprovider
+   '';
+ 
+   doCheck = true;
