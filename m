@@ -1,45 +1,44 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages_testing_bcachefs: enable quota and POSIX ACL
-Date: Fri, 14 Jul 2023 17:03:05 +0000
-Message-ID: <243516.patch.ddcc70786f59@nixpkgs.nixlore.dev>
-In-Reply-To: <243516@nixpkgs.nixlore.dev>
-References: <243516@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] haskellPackages.hnix-store-core_0_6_1_0: allow algebraic-graphs 0.7
+Date: Fri, 14 Jul 2023 17:03:06 +0000
+Message-ID: <243514.patch.580181157de5@nixpkgs.nixlore.dev>
+In-Reply-To: <243514@nixpkgs.nixlore.dev>
+References: <243514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243516/commits/ddcc70786f595fcbadcecc737a36b606999219be
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243514/commits/580181157de59194e8e3b4b5551dc7b660e5284d
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, we were not enabling those two features, it does not cost us a lot to do it
-and fix journald who relies on POSIX ACLs.
 ---
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ pkgs/development/haskell-modules/configuration-nix.nix    | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index dfe5beb55f6a..b2cbe3b48881 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -23,6 +23,12 @@
-     maintainers = with lib.maintainers; [ davidak Madouura pedrohlc ];
-   };
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f9003e2739c6..c5478b052245 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -419,6 +419,7 @@ self: super: {
+   # Too strict bounds on algebraic-graphs and bytestring
+   # https://github.com/haskell-nix/hnix-store/issues/180
+   hnix-store-core = doJailbreak super.hnix-store-core;
++  hnix-store-core_0_6_1_0 = doDistribute (doJailbreak super.hnix-store-core_0_6_1_0);
  
-+  structuredExtraConfig = with lib.kernel; {
-+    BCACHEFS_FS = module;
-+    BCACHEFS_QUOTA = option yes;
-+    BCACHEFS_POSIX_ACL = option yes;
-+  };
-+
-   kernelPatches = [ {
-       name = "bcachefs-${currentCommit}";
- 
-@@ -31,7 +37,5 @@
-         url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${currentCommit}&id2=v${lib.versions.majorMinor kernel.version}";
-         sha256 = diffHash;
-       };
--
--      extraConfig = "BCACHEFS_FS m";
-     } ] ++ kernelPatches;
- }))
+   # Fails for non-obvious reasons while attempting to use doctest.
+   focuslist = dontCheck super.focuslist;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index f8c00e77ca0a..f7a27f445679 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1073,7 +1073,7 @@ self: super: builtins.intersectAttrs super {
+     '';
+   }) (lib.pipe
+         (super.cachix.override {
+-          hnix-store-core = super.hnix-store-core_0_6_1_0;
++          hnix-store-core = self.hnix-store-core_0_6_1_0;
+           nix = self.hercules-ci-cnix-store.nixPackage;
+         })
+         [
