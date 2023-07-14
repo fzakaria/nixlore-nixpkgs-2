@@ -1,23 +1,19 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_testing_bcachefs: enable quota, POSIX ACL and useful debugging for tx
-Date: Fri, 14 Jul 2023 22:11:06 +0000
-Message-ID: <243516.rc1264210770@nixpkgs.nixlore.dev>
-In-Reply-To: <243516.patch.9895d0b0c50d@nixpkgs.nixlore.dev>
-References: <243516@nixpkgs.nixlore.dev> <243516.patch.9895d0b0c50d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
+Date: Fri, 14 Jul 2023 22:20:14 +0000
+Message-ID: <243533.c1636506566@nixpkgs.nixlore.dev>
+In-Reply-To: <243533@nixpkgs.nixlore.dev>
+References: <243533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243516#discussion_r1264210770
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#issuecomment-1636506566
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-> @@ -32,6 +32,13 @@
->          sha256 = diffHash;
->        };
->  
-> -      extraConfig = "BCACHEFS_FS m";
-> +      extraConfig = ''
+Hey! I was thinking of adding it to linux.nix but the issue is that some IDE's dont have remote dev support such as the community editions of intellij and pycharm.
 
-Tangential, but should we move this to structuredExtraConfig? That way things like the comments here won't cause rebuilds when changed.
+> why is this a problem?
+
+I am not entirely sure why, but if `REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS` is 0 when the IDE launches, it will not work. It was my preffered method, because doing it like that would mean no patch was needed at all, but whenever I would set it to 0 it wouldn't even boot the server anymore.
