@@ -1,32 +1,24 @@
-From: "digitalnotions" <digitalnotions@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM doesn't work with fingerprint login (fprintd)
-Date: Fri, 14 Jul 2023 14:18:25 +0000
-Message-ID: <239770.c1635932265@nixpkgs.nixlore.dev>
-In-Reply-To: <239770@nixpkgs.nixlore.dev>
-References: <239770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: add kerberos authentication
+Date: Fri, 14 Jul 2023 17:31:47 +0000
+Message-ID: <239594.rc1263976380@nixpkgs.nixlore.dev>
+In-Reply-To: <239594.rc1261851765@nixpkgs.nixlore.dev>
+References: <239594@nixpkgs.nixlore.dev> <239594.rc1261851765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239770#issuecomment-1635932265
-X-GitHub-Login: digitalnotions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239594#discussion_r1263976380
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fingerprint login is working fine for me. Did you enroll fingerprints using `fprintd-enroll`?
+> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+> @@ -111,6 +112,9 @@ stdenv.mkDerivation rec {
+>      # needed for GSETTINGS_SCHEMAS_PATH
+>      glib gsettings-desktop-schemas gtk3
+>  
+> +    # needed for GSSAPI authentication (Kerberos)
+> +    libkrb5
+> +
 
-My issue is that while fingerprint login works fine, if I try to use the password there's a very long delay. I believe this is due to a delay in a timeout of the fingerprint and then it accepts the password. 
-
-My hypothesis is that the first couple of lines need to be reversed in many of the auth files. For example in `/etc/pam.d/kde`, I currently have:
-
-```
-# Account management.
-account required pam_unix.so
-
-# Authentication management.
-auth sufficient /nix/store/d438ss528yz53y28kf1s2apm49irwjh7-fprintd-1.94.2/lib/security/pam_fprintd.so
-auth sufficient pam_unix.so nullok  likeauth try_first_pass
-```
-
-I believe that under the `# Authentication management` section, those lines should be reversed such that the `pam_unix.so` line is above the `pam_fprintd.so` line.
-
-The same holds true for `/etc/pam.d/login` where the `pam_fprintd.so` is above the `pam_unix.so`.
+Tested and fixed it, although as a Nix noob I'm not sure what the role of `buildInputs` are if not for runtime dependencies (it looks like that's what `rpath` does in this context). In this context, are `buildInputs` just for making environment variables known to Brave?
