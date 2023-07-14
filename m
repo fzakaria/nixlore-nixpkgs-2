@@ -1,37 +1,38 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build2: use lld from llvm 16 to link on darwin
-Date: Fri, 14 Jul 2023 06:21:29 +0000
-Message-ID: <243367.c1635339750@nixpkgs.nixlore.dev>
-In-Reply-To: <243367@nixpkgs.nixlore.dev>
-References: <243367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python310Packages.pikepdf: 7.2.0 -> 8.1.1
+Date: Fri, 14 Jul 2023 06:25:34 +0000
+Message-ID: <243408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243367#issuecomment-1635339750
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243408
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. In `bootstrap.nix`, the setup hook is at `$out/nix-support/setup-hook` while it's at `$dev/nix-support/setup-hook` in the main derivation.
+###### Description of changes
 
-The bootstrap derivation only has one output while the actual build also has a `dev` output. The `dev` output is where the setup hook will be put, so it has to be modified there.
+###### Things done
 
-> 2. I added -fuse-ld=lld to config.cc.loptions instead of config.cc.coptions since I got a lot of warnings otherwise
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I thought I tried that, but I might have done something wrong. I agree with this change.
-
-> I currently do see these warnings when building bdep, not sure if they are relevant:
-> ```
-> ld64.lld: warning: ignoring unknown argument: -headerpad_max_install_names
-> ld64.lld: warning: ignoring unknown argument: -platform_version
-> ld64.lld: warning: ignoring unknown argument: -no_uuid
-> ld64.lld: warning: -sdk_version is required when emitting min version load command.  Setting sdk version to match provided min version
-> ```
-
-`-headerpad_max_install_names` was added in LLVM 12. It adds extra padding to make sure `install_name_tool` will work on the resulting binary. lld has different behavior than ld64 (see https://github.com/llvm/llvm-project/issues/53550).
-
-`-no_uuid` is unimplemented in lld. Newer show a message saying as much. The UUID is supposed to be deterministic, so the lack of support should be harmless. It arguably should be included even when linking with ld64 (see https://github.com/NixOS/nixpkgs/issues/178366).
-
-`-platform_version` was implemented in LLVM 12. It sets the deployment target.
-
-`-sdk_version` does something similar to `-platform_version` but doesn’t let you specify the platform (e.g., macos, ios, etc).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243408
+base-commit: 0c0a2cfcbb889617539e171551ca2a9b6458e1f6
