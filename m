@@ -1,67 +1,72 @@
 From: "Samuel Ainsworth" <sam@jurabio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.typechecks: init at unstable-2023-07-13
-Date: Fri, 14 Jul 2023 06:11:06 +0000
-Message-ID: <243406.patch.76f72af638bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.serializable: init at unstable-2023-07-13
+Date: Fri, 14 Jul 2023 06:11:07 +0000
+Message-ID: <243406.patch.bc184bf7dce3@nixpkgs.nixlore.dev>
 In-Reply-To: <243406@nixpkgs.nixlore.dev>
 References: <243406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243406/commits/76f72af638bc604f4cadc257738e8dfdc8c80ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243406/commits/bc184bf7dce3bd588966860dd52d39fe37ced640
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/typechecks/default.nix     | 28 +++++++++++++++++++
+ .../python-modules/serializable/default.nix   | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/typechecks/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/serializable/default.nix
 
-diff --git a/pkgs/development/python-modules/typechecks/default.nix b/pkgs/development/python-modules/typechecks/default.nix
+diff --git a/pkgs/development/python-modules/serializable/default.nix b/pkgs/development/python-modules/serializable/default.nix
 new file mode 100644
-index 000000000000..c458c9c15236
+index 000000000000..5c881558d69e
 --- /dev/null
-+++ b/pkgs/development/python-modules/typechecks/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/serializable/default.nix
+@@ -0,0 +1,33 @@
 +{ buildPythonPackage
 +, fetchFromGitHub
 +, lib
++, simplejson
++, six
++, typechecks
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "typechecks";
++  pname = "serializable";
 +  version = "unstable-2023-07-13";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "openvax";
++    owner = "iskandr";
 +    repo = pname;
-+    # See https://github.com/openvax/typechecks/issues/2. As of 2023-07-13,
++    # See https://github.com/iskandr/serializable/issues/7. As of 2023-07-13,
 +    # they do no have version tags.
-+    rev = "5340b4e8a2f419b3a7aa816a5b19e2e0a6ce0679";
-+    hash = "sha256-GdmBtkyuzLfpk6oneWgJ5M1bnhGJ5/lSbGliwoAQWZs=";
++    rev = "ed309a6f8f2590b525fc0f93c00549223c8c944f";
++    hash = "sha256-AXlgIc1B7bkR+joXn6ZSxk/t848CWlgVZp8WIsSZFKQ=";
 +  };
 +
-+  pythonImportsCheck = [ "typechecks" ];
++  propagatedBuildInputs = [ simplejson six typechecks ];
++
++  pythonImportsCheck = [ "serializable" ];
 +
 +  meta = with lib; {
-+    description = "Type checking helpers for Python";
-+    homepage = "https://github.com/openvax/typechecks";
++    description = "Base class with serialization methods for user-defined Python objects";
++    homepage = "https://github.com/iskandr/serializable";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ samuela ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36ef507e2ee2..76b7e51d41e7 100644
+index 76b7e51d41e7..4c79014c3f77 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12775,6 +12775,8 @@ self: super: with self; {
+@@ -11313,6 +11313,8 @@ self: super: with self; {
  
-   txzmq = callPackage ../development/python-modules/txzmq { };
+   serialio = callPackage ../development/python-modules/serialio { };
  
-+  typechecks = callPackage ../development/python-modules/typechecks { };
++  serializable = callPackage ../development/python-modules/serializable { };
 +
-   typecode = callPackage ../development/python-modules/typecode { };
+   serpent = callPackage ../development/python-modules/serpent { };
  
-   typecode-libmagic = callPackage ../development/python-modules/typecode/libmagic.nix {
+   serpy = callPackage ../development/python-modules/serpy { };
