@@ -1,19 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages: fix typo about input argument `disabled`
-Date: Fri, 14 Jul 2023 01:12:28 +0000
-Message-ID: <243353.r1529425929@nixpkgs.nixlore.dev>
-In-Reply-To: <243353@nixpkgs.nixlore.dev>
-References: <243353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-sliding-sync: 0.99.3 -> 0.99.4
+Date: Fri, 14 Jul 2023 01:14:51 +0000
+Message-ID: <243258.merged.1689297291@nixpkgs.nixlore.dev>
+In-Reply-To: <243258@nixpkgs.nixlore.dev>
+References: <243258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243353#pullrequestreview-1529425929
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for fixing these!
-
-1. Can you delete the `disabled = !isPy3k` checks? We don't support Python 2 anymore when we manage packages in nixpkgs, so we can assume it doesn't exist.
-
-2. With this rebuild count, it can directly target `master`.
+Merged into master as 3e8c4439aa4d7ab86a727b46407ece7f97450ccf.
