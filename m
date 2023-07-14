@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Fri, 14 Jul 2023 17:55:53 +0000
-Message-ID: <242681.c1636195416@nixpkgs.nixlore.dev>
-In-Reply-To: <242681@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: 1.1.97.962.g24733a46 -> 1.2.15.828.g79f41970
+Date: Fri, 14 Jul 2023 18:05:32 +0000
+Message-ID: <242568.c1636205739@nixpkgs.nixlore.dev>
+In-Reply-To: <242568@nixpkgs.nixlore.dev>
+References: <242568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#issuecomment-1636195416
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242568#issuecomment-1636205739
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With those suggested changes, Collision builds for me. It even has a nice .app bundle on Darwin with an icon.
+Please fix the commit message accordingly to the contributing guidelines.
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
