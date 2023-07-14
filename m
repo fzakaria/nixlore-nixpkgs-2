@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenvBootstrapTools: use cctools-port
-Date: Fri, 14 Jul 2023 22:07:28 +0000
-Message-ID: <243527.c1636496717@nixpkgs.nixlore.dev>
-In-Reply-To: <243527@nixpkgs.nixlore.dev>
-References: <243527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
+Date: Fri, 14 Jul 2023 22:07:55 +0000
+Message-ID: <243271.r1531106259@nixpkgs.nixlore.dev>
+In-Reply-To: <243271@nixpkgs.nixlore.dev>
+References: <243271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243527#issuecomment-1636496717
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#pullrequestreview-1531106259
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a PR in https://github.com/NixOS/nixpkgs/pull/243440 addressing this problem in a different way. I don't have a strong opinion on which one we take. Which one do you prefer?
+we should also add `mkRemovedOptionModule`s for those that went away, with a note on how to get the old behavior back.
