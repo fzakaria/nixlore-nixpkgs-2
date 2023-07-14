@@ -1,15 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cmp-beancount: init at 2022-11-27
-Date: Fri, 14 Jul 2023 13:21:13 +0000
-Message-ID: <243474.c1635858641@nixpkgs.nixlore.dev>
-In-Reply-To: <243474@nixpkgs.nixlore.dev>
-References: <243474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
+Date: Fri, 14 Jul 2023 13:21:32 +0000
+Message-ID: <243459.rc1263731052@nixpkgs.nixlore.dev>
+In-Reply-To: <243459.rc1263665819@nixpkgs.nixlore.dev>
+References: <243459@nixpkgs.nixlore.dev> <243459.rc1263665819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243474#issuecomment-1635858641
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1263731052
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Despite having `GITHUB_TOKEN` and `GITHUB_API_TOKEN` in my env, I still had big problems trying to run `./update.py update`, so I only included the plugin I wanted to add (thanks to the `-i` and `-o` options).
+> diff --git a/pkgs/servers/irrd/default.nix b/pkgs/servers/irrd/default.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +          hash = "sha256-1E2VUbvte/qIZ1Mk+E77mqhXOE1E6fsh61MPCgutuBU=";
+> +        };
+> +        doCheck = false;
+> +      });
+> +    };
+> +  };
+> +in
+> +with py.pkgs;
+
+Removed it now.
