@@ -1,48 +1,106 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build2: use lld from llvm 16 to link on darwin
-Date: Fri, 14 Jul 2023 00:58:06 +0000
-Message-ID: <243367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build2: use lld from llvm 16 to link on darwin
+Date: Fri, 14 Jul 2023 00:58:07 +0000
+Message-ID: <243367.patch.ee4f1fe1d861@nixpkgs.nixlore.dev>
+In-Reply-To: <243367@nixpkgs.nixlore.dev>
+References: <243367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243367/commits/ee4f1fe1d861610682e1d2c821043118b15ff225
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This seems to fix the build of `build2` after the darwin stdenv rework in https://github.com/NixOS/nixpkgs/pull/240433. For some reason, the `ar` from cctools-llvm produces an artifact that breaks linking in this package with the following error:
-```
-ld: warning: ignoring file libbuild2/libbuild2.dylib.u.a, building for macOS-arm64 but attempting to link with file built for unknown-unsupported file format ( 0x21 0x3C 0x74 0x68 0x69 0x6E 0x3E 0x0A 0x2F 0x20 0x20 0x20 0x20 0x20 0x20 0x20 )
-```
-Also wouldn't mind a better solution than this.
-
-Broken right now in staging-next so targeting it: https://github.com/NixOS/nixpkgs/pull/241951
-
-/cc @reckenrode
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243367
-base-commit: a64d41c1008c0ae9fa18e695b916c54fdf4ec4d4
+ .../tools/build-managers/build2/bootstrap.nix          | 10 ++++++++++
+ .../tools/build-managers/build2/default.nix            | 10 ++++++++++
+ .../tools/build-managers/build2/setup-hook.sh          |  6 ++++++
+ 3 files changed, 26 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/build2/bootstrap.nix b/pkgs/development/tools/build-managers/build2/bootstrap.nix
+index 4f9879840b24..ecb352def6ab 100644
+--- a/pkgs/development/tools/build-managers/build2/bootstrap.nix
++++ b/pkgs/development/tools/build-managers/build2/bootstrap.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv
+ , fetchurl
+ , pkgs
++, buildPackages
+ , fixDarwinDylibNames
+ }:
+ stdenv.mkDerivation rec {
+@@ -25,6 +26,10 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = lib.optionals stdenv.targetPlatform.isDarwin [
+     fixDarwinDylibNames
++
++    # Build2 needs to use lld on Darwin because it creates thin archives when it detects `llvm-ar`,
++    # which ld64 does not support.
++    (lib.getBin buildPackages.llvmPackages_16.lld)
+   ];
+ 
+   doCheck = true;
+@@ -40,5 +45,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  postFixup = ''
++    substituteInPlace $out/nix-support/setup-hook \
++      --subst-var-by isTargetDarwin '${toString stdenv.targetPlatform.isDarwin}'
++  '';
++
+   inherit (pkgs.build2) passthru;
+ }
+diff --git a/pkgs/development/tools/build-managers/build2/default.nix b/pkgs/development/tools/build-managers/build2/default.nix
+index 562d3aa0c472..85804b90decc 100644
+--- a/pkgs/development/tools/build-managers/build2/default.nix
++++ b/pkgs/development/tools/build-managers/build2/default.nix
+@@ -4,6 +4,7 @@
+ , fixDarwinDylibNames
+ , libbutl
+ , libpkgconf
++, buildPackages
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ , enableStatic ? !enableShared
+ }:
+@@ -57,6 +58,10 @@ stdenv.mkDerivation rec {
+   # LC_LOAD_DYLIB entries containing @rpath, requiring manual fixup
+   propagatedBuildInputs = lib.optionals stdenv.targetPlatform.isDarwin [
+     fixDarwinDylibNames
++
++    # Build2 needs to use lld on Darwin because it creates thin archives when it detects `llvm-ar`,
++    # which ld64 does not support.
++    (lib.getBin buildPackages.llvmPackages_16.lld)
+   ];
+ 
+   postPatch = ''
+@@ -73,6 +78,11 @@ stdenv.mkDerivation rec {
+     install_name_tool -add_rpath "''${!outputLib}/lib" "''${!outputBin}/bin/b"
+   '';
+ 
++  postFixup = ''
++    substituteInPlace $dev/nix-support/setup-hook \
++      --subst-var-by isTargetDarwin '${toString stdenv.targetPlatform.isDarwin}'
++  '';
++
+   passthru = {
+     bootstrap = build2;
+     inherit configSharedStatic;
+diff --git a/pkgs/development/tools/build-managers/build2/setup-hook.sh b/pkgs/development/tools/build-managers/build2/setup-hook.sh
+index 16b592d3c109..1259fabc0548 100644
+--- a/pkgs/development/tools/build-managers/build2/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/build2/setup-hook.sh
+@@ -19,6 +19,12 @@ build2ConfigurePhase() {
+         $build2ConfigureFlags "${build2ConfigureFlagsArray[@]}"
+     )
+ 
++    if [ -n "@isTargetDarwin@" ]; then
++        flagsArray+=("config.bin.ld=ld64-lld")
++        flagsArray+=("config.cc.loptions+=-fuse-ld=lld")
++        flagsArray+=("config.cc.loptions+=-headerpad_max_install_names")
++    fi
++
+     echo 'configure flags' "${flagsArray[@]}"
+ 
+     b configure "${flagsArray[@]}"
