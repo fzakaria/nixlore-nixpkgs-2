@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dnf5: init at 5.0.15
-Date: Fri, 14 Jul 2023 16:39:24 +0000
-Message-ID: <243437.rc1263930225@nixpkgs.nixlore.dev>
-In-Reply-To: <243437.patch.eb5117f4083a@nixpkgs.nixlore.dev>
-References: <243437@nixpkgs.nixlore.dev> <243437.patch.eb5117f4083a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protoc-gen-es: init at 1.10.0, protoc-gen-connect-es: init at 1.4.0
+Date: Fri, 14 Jul 2023 16:40:05 +0000
+Message-ID: <243432.c1636109017@nixpkgs.nixlore.dev>
+In-Reply-To: <243432@nixpkgs.nixlore.dev>
+References: <243432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243437#discussion_r1263930225
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-1636109017
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/dnf5/default.nix b/pkgs/tools/package-management/dnf5/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Next-generation RPM package management system";
-> +    homepage = "https://github.com/rpm-software-management/dnf5";
-> +    license = licenses.gpl2Plus;
-> +    maintainers = with lib.maintainers; [ malt3 ];
-> +    platforms = platforms.linux ++ platforms.darwin;
-> +  };
+> Same problem when I completely regenerate the `package-lock.json` instead of using `npm-lockfile-fix`.
 
-Move this block at the very end of the file, just like pretty much all the others derivations in `nixpkgs`.
+Did you update the `npmDepsHash`? I just downloaded the diff from this PR and the hash was wrong on my system
+
+After fixing the hash, the build still fails but that's due to missing type stubs for typescript
