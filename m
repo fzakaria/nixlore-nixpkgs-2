@@ -1,22 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc962: fix build on Darwin after stdenv rework merge
-Date: Fri, 14 Jul 2023 16:52:33 +0000
-Message-ID: <243478.rc1263941372@nixpkgs.nixlore.dev>
-In-Reply-To: <243478.rc1263896673@nixpkgs.nixlore.dev>
-References: <243478@nixpkgs.nixlore.dev> <243478.rc1263896673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raylib: 4.2.0 -> 4.5.0
+Date: Fri, 14 Jul 2023 16:56:41 +0000
+Message-ID: <243155.merged.1689353801@nixpkgs.nixlore.dev>
+In-Reply-To: <243155@nixpkgs.nixlore.dev>
+References: <243155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243478#discussion_r1263941372
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243155
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -385,6 +385,10 @@ stdenv.mkDerivation ({
->      "--enable-dwarf-unwind"
->      "--with-libdw-includes=${lib.getDev elfutils}/include"
->      "--with-libdw-libraries=${lib.getLib elfutils}/lib"
-> +  ] ++ lib.optionals targetPlatform.isDarwin [
-
-I double checked. My recollection was accurate. cctools-llvm is not setting `isLLVM`.
+Merged into master as af59b3fb98ba6c3868522a3bc1c13388c09163ab.
