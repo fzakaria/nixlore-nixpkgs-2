@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbcsr: 2.5.0 -> 2.6.0
-Date: Fri, 14 Jul 2023 13:54:20 +0000
-Message-ID: <243484.patch.c84d0c72e372@nixpkgs.nixlore.dev>
-In-Reply-To: <243484@nixpkgs.nixlore.dev>
-References: <243484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu: 1475 -> 1495, yuzu-ea: 3702-> 3754
+Date: Fri, 14 Jul 2023 13:56:38 +0000
+Message-ID: <243304.c1635903418@nixpkgs.nixlore.dev>
+In-Reply-To: <243304@nixpkgs.nixlore.dev>
+References: <243304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243484/commits/c84d0c72e372a303b41c9c3bfd3c12b81b498e8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243304#issuecomment-1635903418
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/dbcsr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Feel free to reuse any part of my code: https://github.com/chaotic-cx/nyx/blob/main/pkgs/yuzu-ea-git/default.nix
 
-diff --git a/pkgs/development/libraries/science/math/dbcsr/default.nix b/pkgs/development/libraries/science/math/dbcsr/default.nix
-index 2175d1343856..5a9d3c5066cc 100644
---- a/pkgs/development/libraries/science/math/dbcsr/default.nix
-+++ b/pkgs/development/libraries/science/math/dbcsr/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dbcsr";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "cp2k";
-     repo = "dbcsr";
-     rev = "v${version}";
--    hash = "sha256-GGClK3heGE3zUM0R+u58vRdAK+xWzaqdCHaMIDerHSI=";
-+    hash = "sha256-+xSxfrzsxBdb424F/3mIETleEPoETxU0LB0OBJrR7gw=";
-   };
- 
-   postPatch = ''
+Will you upstream it?
