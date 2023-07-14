@@ -1,104 +1,100 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.generators: add toTOML
-Date: Fri, 14 Jul 2023 04:24:39 +0000
-Message-ID: <243390.patch.b2e537f31272@nixpkgs.nixlore.dev>
-In-Reply-To: <243390@nixpkgs.nixlore.dev>
-References: <243390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: use lld from llvm 16 to link on darwin
+Date: Fri, 14 Jul 2023 04:39:52 +0000
+Message-ID: <243367.c1635260081@nixpkgs.nixlore.dev>
+In-Reply-To: <243367@nixpkgs.nixlore.dev>
+References: <243367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243390/commits/b2e537f3127260777fe612c229c0bd8db5e277ba
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243367#issuecomment-1635260081
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/generators.nix | 44 ++++++++++++++++++++++++++++++++++++++++++++
- lib/tests/misc.nix | 19 +++++++++++++++++++
- 2 files changed, 63 insertions(+)
+The following patch uses lld to link instead of ld64. I was able to build build2, bdep, bpkg, and libodb (albeit with clang 16 instead of clang 11). It’s not exactly pretty, but it appears things don’t necessarily use `config.bin.ld`, so I had to add it as a propagated build input. The setup hook hackery is probably required regardless of solution since the setting needs to be picked up by packages that use build2 to build.
 
-diff --git a/lib/generators.nix b/lib/generators.nix
-index a2dddedd2d3a..de2e71a8334f 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -234,6 +234,50 @@ rec {
-     */
-   toJSON = {}: builtins.toJSON;
+```diff
+diff --git a/pkgs/development/tools/build-managers/build2/bootstrap.nix b/pkgs/development/tools/build-managers/build2/bootstrap.nix
+index 4f9879840b2..0fadb42c8a4 100644
+--- a/pkgs/development/tools/build-managers/build2/bootstrap.nix
++++ b/pkgs/development/tools/build-managers/build2/bootstrap.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv
+ , fetchurl
+ , pkgs
++, buildPackages
+ , fixDarwinDylibNames
+ }:
+ stdenv.mkDerivation rec {
+@@ -25,6 +26,7 @@ stdenv.mkDerivation rec {
  
-+  toTOML = let
-+    inherit (builtins) toJSON concatStringsSep isAttrs isList isFloat;
-+    inherit (libStr) concatMapStringsSep isStringLike;
-+    inherit (libAttr) mapAttrsToList;
-+
-+    # We use `toJSON` for serialization of string, numbers and booleans.
-+    # The only incompatibility is that JSON allows `"\/"` while TOML does not.
-+    # But `builtins.toJSON` does not escape `/` anyway, so it's fine.
-+
-+    inf = 1.0e308 * 10;
-+
-+    toTopLevel = obj:
-+      concatStringsSep ""
-+        (mapAttrsToList
-+          (name: value: "${toJSON name}=${toInline value}\n")
-+          obj);
-+
-+    toInline = obj:
-+      # Exclude drvs here, or we'll easily get infinite recursion.
-+      if isAttrs obj && !isStringLike obj then
-+        "{${concatStringsSep ","
-+          (mapAttrsToList
-+            (name: value: "${toJSON name}=${toInline value}")
-+            obj)
-+        }}"
-+      else if isList obj then
-+        "[${concatMapStringsSep "," toInline obj}]"
-+      else if obj == null then
-+        throw "“null” is not supported by TOML"
-+      else if !isFloat obj then
-+        # Strings, integers and booleans.
-+        toJSON obj
-+      # Sanitize +-inf and NaN. They'll produce "null", which is invalid for TOML.
-+      else if obj == inf then
-+        "inf"
-+      else if obj == -inf then
-+        "-inf"
-+      else if obj != obj then
-+        "nan"
-+      else
-+        toJSON obj;
-+
-+  in
-+    {}: toTopLevel;
+   propagatedBuildInputs = lib.optionals stdenv.targetPlatform.isDarwin [
+     fixDarwinDylibNames
++    (lib.getBin buildPackages.llvmPackages.lld)
+   ];
  
-   /* YAML has been a strict superset of JSON since 1.2, so we
-     * use toJSON. Before it only had a few differences referring
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index ce980436c1bc..452bac2ad04a 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -820,6 +820,25 @@ runTests {
-       expected = builtins.toJSON val;
-   };
+   doCheck = true;
+@@ -40,5 +42,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-+  testToTOMLSimple =
-+    let val = {
-+      section = {
-+        foo = "string\n\"";
-+        "\"ba r\"" = [ true 4.2 ];
-+        deep.nested = { };
-+      };
-+      list = [ { one = 1; } { two = 2; } ];
-+      drv = { outPath = "/store/path"; };
-+    };
-+    in {
-+      expr = generators.toTOML {} val;
-+      expected = ''
-+        "drv"="/store/path"
-+        "list"=[{"one"=1},{"two"=2}]
-+        "section"={"\"ba r\""=[true,4.2],"deep"={"nested"={}},"foo"="string\n\""}
-+      '';
-+  };
++  postFixup = ''
++    substituteInPlace $out/nix-support/setup-hook \
++      --subst-var-by isTargetDarwin '${toString stdenv.targetPlatform.isDarwin}'
++  '';
 +
-   /* right now only invocation check */
-   testToYAMLSimple =
-     let val = {
+   inherit (pkgs.build2) passthru;
+ }
+diff --git a/pkgs/development/tools/build-managers/build2/default.nix b/pkgs/development/tools/build-managers/build2/default.nix
+index 562d3aa0c47..6f636150ba3 100644
+--- a/pkgs/development/tools/build-managers/build2/default.nix
++++ b/pkgs/development/tools/build-managers/build2/default.nix
+@@ -4,6 +4,7 @@
+ , fixDarwinDylibNames
+ , libbutl
+ , libpkgconf
++, buildPackages
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ , enableStatic ? !enableShared
+ }:
+@@ -57,6 +58,9 @@ stdenv.mkDerivation rec {
+   # LC_LOAD_DYLIB entries containing @rpath, requiring manual fixup
+   propagatedBuildInputs = lib.optionals stdenv.targetPlatform.isDarwin [
+     fixDarwinDylibNames
++    # Build2 needs to use lld on Darwin because it creates thin archives when it detects `llvm-ar`,
++    # which ld64 does not support.
++    (lib.getBin buildPackages.llvmPackages.lld)
+   ];
+ 
+   postPatch = ''
+@@ -73,6 +77,11 @@ stdenv.mkDerivation rec {
+     install_name_tool -add_rpath "''${!outputLib}/lib" "''${!outputBin}/bin/b"
+   '';
+ 
++  postFixup = ''
++    substituteInPlace $dev/nix-support/setup-hook \
++      --subst-var-by isTargetDarwin '${toString stdenv.targetPlatform.isDarwin}'
++  '';
++
+   passthru = {
+     bootstrap = build2;
+     inherit configSharedStatic;
+diff --git a/pkgs/development/tools/build-managers/build2/setup-hook.sh b/pkgs/development/tools/build-managers/build2/setup-hook.sh
+index 16b592d3c10..1d19091ac98 100644
+--- a/pkgs/development/tools/build-managers/build2/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/build2/setup-hook.sh
+@@ -19,6 +19,12 @@ build2ConfigurePhase() {
+         $build2ConfigureFlags "${build2ConfigureFlagsArray[@]}"
+     )
+ 
++    if [ -n "@isTargetDarwin@" ]; then
++        flagsArray+=("config.bin.ld=ld64-lld")
++        flagsArray+=("config.cc.coptions+=-fuse-ld=lld")
++        flagsArray+=("config.cc.loptions+=-headerpad_max_install_names")
++    fi
++
+     echo 'configure flags' "${flagsArray[@]}"
+ 
+     b configure "${flagsArray[@]}"
+```
