@@ -1,52 +1,36 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] bitw: un-???
-Date: Fri, 14 Jul 2023 21:51:23 +0000
-Message-ID: <243544.patch.1315de29d0ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] bitw: add passthru.tests
+Date: Fri, 14 Jul 2023 21:51:24 +0000
+Message-ID: <243544.patch.96501ff13977@nixpkgs.nixlore.dev>
 In-Reply-To: <243544@nixpkgs.nixlore.dev>
 References: <243544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243544/commits/1315de29d0ece288398af38779b29a660c0cf16d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243544/commits/96501ff1397718a96693242559663df6036d080d
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/bitw/default.nix |  2 --
- pkgs/tools/security/bitw/hacks.patch | 13 -------------
- 2 files changed, 15 deletions(-)
- delete mode 100644 pkgs/tools/security/bitw/hacks.patch
+ pkgs/tools/security/bitw/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/bitw/default.nix b/pkgs/tools/security/bitw/default.nix
-index 22f22f722bb7..ca209182e376 100644
+index ca209182e376..5d0aa8c38c17 100644
 --- a/pkgs/tools/security/bitw/default.nix
 +++ b/pkgs/tools/security/bitw/default.nix
-@@ -8,8 +8,6 @@ buildGoModule rec {
-   # Requires connection to bitwarden.com.
-   doCheck = false;
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, buildGoModule, lib }:
++{ fetchFromGitHub, buildGoModule, nixosTests, lib }:
+ buildGoModule rec {
+   pname = "bitw";
+   version = "unstable-2023-04-08";
+@@ -15,6 +15,7 @@ buildGoModule rec {
+     sha256 = "0fglyw5gidybzyjlqi255yqrgdx1dp1a4jb5in4gfa9p87gd6nvm";
+   };
  
--  patches = [ ./hacks.patch ];
--
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = "bitw";
-diff --git a/pkgs/tools/security/bitw/hacks.patch b/pkgs/tools/security/bitw/hacks.patch
-deleted file mode 100644
-index 3bf13a81d344..000000000000
---- a/pkgs/tools/security/bitw/hacks.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/auth.go b/auth.go
--index 942feae..42c4381 100644
----- a/auth.go
--+++ b/auth.go
--@@ -69,7 +69,7 @@ func login(ctx context.Context, retryWithApiKey bool) error {
-- 	}
-- 
-- 	var preLogin preLoginResponse
---	if err := jsonPOST(ctx, apiURL+"/accounts/prelogin", &preLogin, preLoginRequest{
--+	if err := jsonPOST(ctx, idtURL+"/accounts/prelogin", &preLogin, preLoginRequest{
-- 		Email: email,
-- 	}); err != nil {
-- 		return fmt.Errorf("could not pre-login: %v", err)
++  passthru.tests = [ nixosTests.vaultwarden ];
+   meta = with lib; {
+     homepage = "https://github.com/mvdan/bitw";
+     description = "Bitwarden client implementing the freedesktop secrets API";
