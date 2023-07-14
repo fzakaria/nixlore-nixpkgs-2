@@ -1,40 +1,67 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <sam@jurabio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.mhcflurry: init at 2.0.6
-Date: Fri, 14 Jul 2023 06:11:05 +0000
-Message-ID: <243406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.typechecks: init at unstable-2023-07-13
+Date: Fri, 14 Jul 2023 06:11:06 +0000
+Message-ID: <243406.patch.76f72af638bc@nixpkgs.nixlore.dev>
+In-Reply-To: <243406@nixpkgs.nixlore.dev>
+References: <243406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243406/commits/76f72af638bc604f4cadc257738e8dfdc8c80ad3
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds https://openvax.github.io/mhcflurry/index.html for MHC class I peptide presentation prediction.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243406
-base-commit: b850d857e09719b76d85425af2c9a3bc9819d123
+ .../python-modules/typechecks/default.nix     | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typechecks/default.nix
+
+diff --git a/pkgs/development/python-modules/typechecks/default.nix b/pkgs/development/python-modules/typechecks/default.nix
+new file mode 100644
+index 000000000000..c458c9c15236
+--- /dev/null
++++ b/pkgs/development/python-modules/typechecks/default.nix
+@@ -0,0 +1,28 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++}:
++
++buildPythonPackage rec {
++  pname = "typechecks";
++  version = "unstable-2023-07-13";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "openvax";
++    repo = pname;
++    # See https://github.com/openvax/typechecks/issues/2. As of 2023-07-13,
++    # they do no have version tags.
++    rev = "5340b4e8a2f419b3a7aa816a5b19e2e0a6ce0679";
++    hash = "sha256-GdmBtkyuzLfpk6oneWgJ5M1bnhGJ5/lSbGliwoAQWZs=";
++  };
++
++  pythonImportsCheck = [ "typechecks" ];
++
++  meta = with lib; {
++    description = "Type checking helpers for Python";
++    homepage = "https://github.com/openvax/typechecks";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 36ef507e2ee2..76b7e51d41e7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12775,6 +12775,8 @@ self: super: with self; {
+ 
+   txzmq = callPackage ../development/python-modules/txzmq { };
+ 
++  typechecks = callPackage ../development/python-modules/typechecks { };
++
+   typecode = callPackage ../development/python-modules/typecode { };
+ 
+   typecode-libmagic = callPackage ../development/python-modules/typecode/libmagic.nix {
