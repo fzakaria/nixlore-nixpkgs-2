@@ -1,15 +1,23 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
-Date: Fri, 14 Jul 2023 14:32:20 +0000
-Message-ID: <243071.c1635953642@nixpkgs.nixlore.dev>
-In-Reply-To: <243071@nixpkgs.nixlore.dev>
-References: <243071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: patch an upstream bug in --strip-debug
+Date: Fri, 14 Jul 2023 14:35:19 +0000
+Message-ID: <243384.rc1263810781@nixpkgs.nixlore.dev>
+In-Reply-To: <243384.patch.3e910e52a1f6@nixpkgs.nixlore.dev>
+References: <243384@nixpkgs.nixlore.dev> <243384.patch.3e910e52a1f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#issuecomment-1635953642
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243384#discussion_r1263810781
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @sheepforce , glad to see progress on this.
+> diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+> @@ -33,6 +33,10 @@ stdenv.mkDerivation rec {
+>      mimalloc
+>    ];
+>  
+> +  patches = [
+> +    ./fix-debug-strip.patch # fix --debug-strip; https://github.com/rui314/mold/pull/1038
+
+Isn't this usually done through `fetchpatch` when they are available on GitHub?
