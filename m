@@ -1,21 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build2: use lld from llvm 16 to link on darwin
-Date: Fri, 14 Jul 2023 05:13:24 +0000
-Message-ID: <243367.c1635283474@nixpkgs.nixlore.dev>
-In-Reply-To: <243367@nixpkgs.nixlore.dev>
-References: <243367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pict-rs: 0.3.3 -> 0.4.0
+Date: Fri, 14 Jul 2023 05:14:53 +0000
+Message-ID: <243373.rc1263298160@nixpkgs.nixlore.dev>
+In-Reply-To: <243373.patch.497d9b829ad4@nixpkgs.nixlore.dev>
+References: <243373@nixpkgs.nixlore.dev> <243373.patch.497d9b829ad4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243367#issuecomment-1635283474
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243373#discussion_r1263298160
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Aha, I see. Where does `isTargetDarwin` come from?
+> diff --git a/pkgs/servers/web-apps/pict-rs/default.nix b/pkgs/servers/web-apps/pict-rs/default.nix
+> @@ -13,21 +13,18 @@
+> [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "mEZBFDR+/aMRFw54Yq+f1gyEz8H+5IggNCpzv3UdDFg=";
+> +    sha256 = "sha256-1WNd7Ei21g01S5ko6y+uyhHP+xlGtnrwU8MLMxnW3P8=";
+>    };
+>  
+>    cargoLock = {
+>      lockFile = ./Cargo.lock;
 
-It’s substituted in the `fixupPhase` based on the value of `stdenv.targetPlatform.isDarwin`.
-
-> Please let me know if you'd like me to apply these changes, or if you'd like to create a separate PR.
-
-It’s up to you. This PR already has the context of the issue, so that might be easier, but I can also open a separate one.
+You can actually delete the cargo.lock again. Yes, importing from it saves some binary cache storage but it comes at the cost of evaluation memory and nixpkgs tarball size.
