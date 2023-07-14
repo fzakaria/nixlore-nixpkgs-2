@@ -1,22 +1,22 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: List of available haskell packages at hackage should not contain broken packages
-Date: Fri, 14 Jul 2023 16:52:10 +0000
-Message-ID: <243512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc962: fix build on Darwin after stdenv rework merge
+Date: Fri, 14 Jul 2023 16:52:33 +0000
+Message-ID: <243478.rc1263941372@nixpkgs.nixlore.dev>
+In-Reply-To: <243478.rc1263896673@nixpkgs.nixlore.dev>
+References: <243478@nixpkgs.nixlore.dev> <243478.rc1263896673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243512
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243478#discussion_r1263941372
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Haskell Hackage database allows distros to report which packages they ship, and include a link. Right now, it seems that nixpkgs reports all haskell packags, including broken ones. This makes for a bad user experience – I might see on hackage that nixos comes with a certain package, and then happily go ahead trying to use it, only later to get the dreaded 
-```
-error: Package ‘proteaaudio-0.9.4’ in /home/jojo/build/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:236858 is marked as broken, refusing to evaluate.
-```
-error message.
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -385,6 +385,10 @@ stdenv.mkDerivation ({
+>      "--enable-dwarf-unwind"
+>      "--with-libdw-includes=${lib.getDev elfutils}/include"
+>      "--with-libdw-libraries=${lib.getLib elfutils}/lib"
+> +  ] ++ lib.optionals targetPlatform.isDarwin [
 
-Same actually for repology, reporting packages as available that we know do not build is not great.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/243512
+I double checked. My recollection was accurate. cctools-llvm is not setting `isLLVM`.
