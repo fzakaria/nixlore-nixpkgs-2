@@ -1,35 +1,29 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] bitcoin: don't override boost
-Date: Fri, 14 Jul 2023 14:26:15 +0000
-Message-ID: <243488.patch.cef4da0bd832@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] bitcoind-knots: don't override boost
+Date: Fri, 14 Jul 2023 14:26:16 +0000
+Message-ID: <243488.patch.da4f87c04df4@nixpkgs.nixlore.dev>
 In-Reply-To: <243488@nixpkgs.nixlore.dev>
 References: <243488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243488/commits/cef4da0bd832977025725a895ea07e09a08174e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243488/commits/da4f87c04df48a9fcc649214d28f7a5d39d3ec88
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b38eed7e6f2a..4bd79f196856 100644
+index 4bd79f196856..590072343283 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -36377,13 +36377,11 @@ with pkgs;
- 
-   bitcoin  = libsForQt5.callPackage ../applications/blockchains/bitcoin {
-     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
--    boost = boost179;
-     withGui = true;
-     inherit (darwin) autoSignDarwinBinariesHook;
+@@ -36387,7 +36387,6 @@ with pkgs;
    };
  
-   bitcoind = callPackage ../applications/blockchains/bitcoin {
+   bitcoind-knots = callPackage ../applications/blockchains/bitcoin-knots {
 -    boost = boost179;
      withGui = false;
      inherit (darwin) autoSignDarwinBinariesHook;
