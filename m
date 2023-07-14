@@ -1,22 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Fri, 14 Jul 2023 08:07:25 +0000
-Message-ID: <242681.r1529830196@nixpkgs.nixlore.dev>
-In-Reply-To: <242681@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylogout: init at unstable-2023-06-09
+Date: Fri, 14 Jul 2023 08:16:54 +0000
+Message-ID: <242774.rc1263443998@nixpkgs.nixlore.dev>
+In-Reply-To: <242774.rc1263382624@nixpkgs.nixlore.dev>
+References: <242774@nixpkgs.nixlore.dev> <242774.rc1263382624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#pullrequestreview-1529830196
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242774#discussion_r1263443998
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/wayland/waylogout/default.nix b/pkgs/tools/wayland/waylogout/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +, wayland-protocols
+> +, libxkbcommon
+> +, cairo
+> +, gdk-pixbuf
+> +, scdoc
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-Hi !
-
-I made a few comments, let me know if you need help implementing them.
-I also set the PR in draft, please, remove the draft status as soon as you think everything is fixed so I can give it another review.
-
-Thanks in advance!
+It appears to me that the 'rec' attribute isn't being used here for anything, and instead could be removed altogether.
