@@ -1,63 +1,27 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jamesdsp: 2.5.1 -> 2.6.0
-Date: Fri, 14 Jul 2023 07:35:15 +0000
-Message-ID: <243423.patch.532c089362da@nixpkgs.nixlore.dev>
-In-Reply-To: <243423@nixpkgs.nixlore.dev>
-References: <243423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test.cross.sanity: init
+Date: Fri, 14 Jul 2023 07:36:11 +0000
+Message-ID: <243321.rc1263405791@nixpkgs.nixlore.dev>
+In-Reply-To: <243321.patch.fb26d16e99a2@nixpkgs.nixlore.dev>
+References: <243321@nixpkgs.nixlore.dev> <243321.patch.fb26d16e99a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243423/commits/532c089362dad27783e3ed315d173f74bc648501
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243321#discussion_r1263405791
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/jamesdsp/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+> @@ -107,7 +107,43 @@ let
+> [...]
+> +    #pkgs.pkgsCross.gnu64.bash # https://github.com/NixOS/nixpkgs/issues/243164
+> +    pkgs.gcc_multi.cc
+> +    pkgs.pkgsMusl.stdenv
+> +    pkgs.pkgsLLVM.stdenv
+> +    pkgs.pkgsStatic.bash
+> +    pkgs.pkgsCross.arm-embedded.stdenv
+> +    pkgs.pkgsCross.aarch64-multiplatform.pkgsBuildTarget.gcc
+> +    #pkgs.pkgsCross.powernv.pkgsBuildTarget.gcc
 
-diff --git a/pkgs/applications/audio/jamesdsp/default.nix b/pkgs/applications/audio/jamesdsp/default.nix
-index ef0385d5114e..24aec647c5d4 100644
---- a/pkgs/applications/audio/jamesdsp/default.nix
-+++ b/pkgs/applications/audio/jamesdsp/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , lib
--, mkDerivation
- , fetchFromGitHub
- , pipewire
- , pulseaudio
-@@ -20,18 +19,16 @@
- 
- assert lib.asserts.assertMsg (usePipewire != usePulseaudio) "You need to enable one and only one of pulseaudio or pipewire support";
- 
--let
--  pluginPath = lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good ]);
--in
--  mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "jamesdsp";
--  version = "2.5.1";
-+  version = "2.6.0";
-+
-   src = fetchFromGitHub rec {
-     owner = "Audio4Linux";
-     repo = "JDSP4Linux";
-     fetchSubmodules = true;
-     rev = version;
--    hash = "sha256-osbRiUa/CKq4l3pV2MZYKcECEfa1ee3SAQ8RsiimbA4=";
-+    hash = "sha256-pogBpmGlqQnkXMdp5HbMYISjwMJalSPvEV9MDHj8aec=";
-   };
- 
-   nativeBuildInputs = [
-@@ -54,7 +51,9 @@ in
-     gst_all_1.gstreamer
-   ];
- 
--  qtWrapperArgs = lib.optionals usePulseaudio [ "--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${pluginPath}" ];
-+  preFixup = lib.optionals usePulseaudio ''
-+    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
-+  '';
- 
-   qmakeFlags = lib.optionals usePulseaudio [ "CONFIG+=USE_PULSEAUDIO" ];
- 
+I think I know how to fix this, but I want to make sure I don't break native builds in doing so.  My PowerPC hardware is offline until Monday, so for now I've just disabled `pkgs.pkgsCross.powernv.pkgsBuildTarget.gcc`.
