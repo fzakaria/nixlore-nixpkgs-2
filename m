@@ -1,26 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: fix build with clang 15+
-Date: Fri, 14 Jul 2023 20:41:59 +0000
-Message-ID: <243530.rc1264155013@nixpkgs.nixlore.dev>
-In-Reply-To: <243530.rc1264131460@nixpkgs.nixlore.dev>
-References: <243530@nixpkgs.nixlore.dev> <243530.rc1264131460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tunnelx: minor refactor and cleanup
+Date: Fri, 14 Jul 2023 20:43:16 +0000
+Message-ID: <243521.c1636417448@nixpkgs.nixlore.dev>
+In-Reply-To: <243521@nixpkgs.nixlore.dev>
+References: <243521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243530#discussion_r1264155013
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243521#issuecomment-1636417448
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20153,7 +20153,11 @@ with pkgs;
->  
->    arrayfire = darwin.apple_sdk_11_0.callPackage ../development/libraries/arrayfire { };
->  
-> -  arrow-cpp = callPackage ../development/libraries/arrow-cpp { };
-> +  arrow-cpp = callPackage ../development/libraries/arrow-cpp {
-> +    # arrow-cpp requires Boost 1.81 or newer when building with clang 15+.
-> +    boost = if stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc) "15"
-> +      then boost18x else boost;
+@NixOS/darwin-maintainers I would like some help with this derivation. I'm pretty sure it's possible to run it on Darwin.
 
-It also looks like #240604 will bump boost to 1.81, which is what arrow-cpp needs with clang 15+. In that case, this PR is unnecessary.
+@goatchurchprime Could you confirm it works on Darwin architecture?
