@@ -1,45 +1,39 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [backport release-23.05] tuxedo-keyboard: 3.1.4 -> 3.2.7
-Date: Fri, 14 Jul 2023 07:53:32 +0000
-Message-ID: <243426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tuxedo-keyboard 3.1.4 -> 3.2.5
+Date: Fri, 14 Jul 2023 07:53:33 +0000
+Message-ID: <243426.patch.53147cfd19d0@nixpkgs.nixlore.dev>
+In-Reply-To: <243426@nixpkgs.nixlore.dev>
+References: <243426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243426/commits/53147cfd19d0c16e87e81b9a876b26d39bc5187a
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR backports these PRs to fix building `tuxedo-keyboard` against `linux_latest` (6.4):
-
-- #236069
-- #243064
-
-They patches apply cleanly. I'm running them right now on my Tuxedo laptop without issues.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 81a9774d92ad2a0290278c75b7667d19bbb5a3cf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243426
-base-commit: c17b0468d338129d3f553babad0e0270fbecdcdf
+ pkgs/os-specific/linux/tuxedo-keyboard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+index c3b4fbf82ebb..e6eccaa51d7e 100644
+--- a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
++++ b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tuxedo-keyboard-${kernel.version}";
+-  version = "3.1.4";
++  version = "3.2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "tuxedocomputers";
+     repo = "tuxedo-keyboard";
+     rev = "v${version}";
+-    sha256 = "h6+br+JPEItym83MaVt+xo6o/zMtTv8+wsBoTeYa2AM=";
++    hash = "sha256-pSGshUyim06Sqkp5QFzhUjeIz/N3aORvVt6DEyzQLaU=";
+   };
+ 
+   buildInputs = [
