@@ -1,54 +1,59 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.protoeaaudio: unbreak
-Date: Fri, 14 Jul 2023 17:02:47 +0000
-Message-ID: <243515.patch.4ad43ff1cb69@nixpkgs.nixlore.dev>
-In-Reply-To: <243515@nixpkgs.nixlore.dev>
-References: <243515@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] haskell.packages.{ghc88,ghc810}.base-compat-batteries: loosen OneTuple bound
+Date: Fri, 14 Jul 2023 17:02:48 +0000
+Message-ID: <243514.patch.54ebdad42dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <243514@nixpkgs.nixlore.dev>
+References: <243514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243515/commits/4ad43ff1cb6926714d8d691c821b9094dbf70b2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243514/commits/54ebdad42dd5861538de31319206fcef78ec9df5
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Loosening the bound seems easier than downgrading OneTuple in these package sets.
+See also the linked issue.
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 2 --
- pkgs/development/haskell-modules/hackage-packages.nix         | 4 ----
- 2 files changed, 6 deletions(-)
+ .../haskell-modules/configuration-ghc-8.10.x.nix          | 8 +++++++-
+ .../haskell-modules/configuration-ghc-8.8.x.nix           | 8 +++++++-
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index ef7c6dc75f5c..f72dc6d7151b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4264,8 +4264,6 @@ broken-packages:
-   - proquint #  failure  in job https://hydra.nixos.org/build/215308028 at 2023-04-11
-   - prosidy
-   - prosper
--  - proteaaudio
--  - proteaaudio-sdl
-   - protocol
-   - protocol-buffers
-   - protocol-buffers-fork
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f2b2a34dc6f6..b3344fa7d008 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -234808,8 +234808,6 @@ self: {
-        libraryToolDepends = [ c2hs ];
-        description = "Simple audio library for Windows, Linux, OSX";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {libpulse = null; libpulse-simple = null; 
-          inherit (pkgs) libpulseaudio;};
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index d4d18fd327cf..0a5e323fe3fb 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -55,7 +55,13 @@ self: super: {
+   system-cxx-std-lib = null;
  
-@@ -234828,8 +234826,6 @@ self: {
-        libraryToolDepends = [ c2hs ];
-        description = "Simple audio library for SDL";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {inherit (pkgs) SDL2;};
+   # Additionally depends on OneTuple for GHC < 9.0
+-  base-compat-batteries = addBuildDepend self.OneTuple super.base-compat-batteries;
++  # https://github.com/haskell-compat/base-compat/issues/91
++  base-compat-batteries = addBuildDepend self.OneTuple (overrideCabal (drv: {
++    postPatch = ''
++      ${drv.postPatch or ""}
++      sed -i 's/OneTuple >= 0.3 && < 0.4/OneTuple/' *.cabal
++    '';
++  }) super.base-compat-batteries);
  
-   "proteome" = callPackage
+   # For GHC < 9.4, some packages need data-array-byte as an extra dependency
+   primitive = addBuildDepends [ self.data-array-byte ] super.primitive;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index ad9b8e5a1d11..f899f26562f9 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -61,7 +61,13 @@ self: super: {
+   cabal2spec = super.cabal2spec.override { Cabal = self.Cabal_3_2_1_0; };
+ 
+   # Additionally depends on OneTuple for GHC < 9.0
+-  base-compat-batteries = addBuildDepend self.OneTuple super.base-compat-batteries;
++  # https://github.com/haskell-compat/base-compat/issues/91
++  base-compat-batteries = addBuildDepend self.OneTuple (overrideCabal (drv: {
++    postPatch = ''
++      ${drv.postPatch or ""}
++      sed -i 's/OneTuple >= 0.3 && < 0.4/OneTuple/' *.cabal
++    '';
++  }) super.base-compat-batteries);
+ 
+   # For GHC < 9.4, some packages need data-array-byte as an extra dependency
+   primitive = addBuildDepends [ self.data-array-byte ] super.primitive;
