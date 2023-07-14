@@ -1,40 +1,21 @@
-From: "Charles Hall" <charles@computer.surgery>
+From: "thelabcat" <thelabcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fulcrum: pin older rocksdb
-Date: Fri, 14 Jul 2023 22:21:15 +0000
-Message-ID: <243546.patch.d9803dad0acd@nixpkgs.nixlore.dev>
-In-Reply-To: <243546@nixpkgs.nixlore.dev>
-References: <243546@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install Python3Full OpenAI module
+Date: Fri, 14 Jul 2023 22:21:26 +0000
+Message-ID: <243294.c1636507264@nixpkgs.nixlore.dev>
+In-Reply-To: <243294@nixpkgs.nixlore.dev>
+References: <243294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243546/commits/d9803dad0acd2d964a0eaf964dc75bfcdd53aedc
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243294#issuecomment-1636507264
+X-GitHub-Login: thelabcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/fulcrum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm sorry, I don't think I'm quite the expert you seem to think I am. I just started on NixOS, and I had to research most of the lines I added to the config file, one by one. I'm still not entirely sure what flakes do, although I understand they are Nix scripts like the config file.
 
-diff --git a/pkgs/applications/blockchains/fulcrum/default.nix b/pkgs/applications/blockchains/fulcrum/default.nix
-index 4676eb5b7766..c26efb5d4e60 100644
---- a/pkgs/applications/blockchains/fulcrum/default.nix
-+++ b/pkgs/applications/blockchains/fulcrum/default.nix
-@@ -5,7 +5,7 @@
- , qmake
- , python3
- , qtbase
--, rocksdb
-+, rocksdb_7_10
- , zeromq
- }:
- 
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   dontWrapQtApps = true; # no GUI
- 
--  buildInputs = [ python3 qtbase rocksdb zeromq ];
-+  buildInputs = [ python3 qtbase rocksdb_7_10 zeromq ];
- 
-   meta = with lib; {
-     description = "Fast & nimble SPV server for Bitcoin Cash & Bitcoin BTC";
+I have about a 60% success rate building anything from source on any system, out of the few times I've tried. I'm fairly good with Python, but that's an interpreted language. Please don't rely on me doing that as any sort of test.
+
+You are downloading the Python 3 module, and not some standalone app, right? It looks like it's showing command line options.
+
+Should I provide my entire configuration.nix file? That might help with replication, I think. I do have NVidia graphics, though.
