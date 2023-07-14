@@ -1,17 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnftnl: 1.2.5 -> 1.2.6
-Date: Thu, 13 Jul 2023 23:07:19 +0000
-Message-ID: <243054.r1529353997@nixpkgs.nixlore.dev>
-In-Reply-To: <243054@nixpkgs.nixlore.dev>
-References: <243054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] writeTextFile: support `preInstall`, `postInstall`, `doInstallCheck`, and `installCheckPhase` attributes via `derivationArgs`
+Date: Fri, 14 Jul 2023 00:01:27 +0000
+Message-ID: <243023.c1635071253@nixpkgs.nixlore.dev>
+In-Reply-To: <243023@nixpkgs.nixlore.dev>
+References: <243023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243054#pullrequestreview-1529353997
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023#issuecomment-1635071253
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> it seems like both pre- and post-processing text built by this would be useful
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+It's natural to expect `preInstall` when `postInstall` exists.
+
+However, the installation here is totally independent from the environment, and there's literally nothing before "installation" in current implementation. How could `preInstall` be useful here?
