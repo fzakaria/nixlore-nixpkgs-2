@@ -1,70 +1,40 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "c4710n" <c4710n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openldap: disable flaky test 063
-Date: Fri, 14 Jul 2023 16:11:36 +0000
-Message-ID: <243509.patch.15c894549733@nixpkgs.nixlore.dev>
-In-Reply-To: <243509@nixpkgs.nixlore.dev>
-References: <243509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] borgmatic: add darwin support
+Date: Fri, 14 Jul 2023 16:14:46 +0000
+Message-ID: <243510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243509/commits/15c894549733cce90835e5a374fe16d780584a89
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243510
+X-GitHub-Login: c4710n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This disables a flaky tests which sometimes fails
-(most likely due to some race condition).
+###### Description of changes
 
-It's also disabled for Debian since 2.5.13:
-https://launchpad.net/debian/+source/openldap/2.5.13+dfsg-3
+This PR add darwin support for borgmatic.
 
-For reference, the failure looks like this:
+###### Things done
 
-    >>>>> 00:13:52 Starting test063-delta-multiprovider for mdb...
-    running defines.sh
-    Initializing server configurations...
-    Starting server 1 on TCP/IP port 9011...
-    Using ldapsearch to check that server 1 is running...
-    Using ldapadd for context on server 1...
-    Starting server 2 on TCP/IP port 9012...
-    Using ldapsearch to check that server 2 is running...
-    Starting server 3 on TCP/IP port 9013...
-    Using ldapsearch to check that server 3 is running...
-    Starting server 4 on TCP/IP port 9014...
-    Using ldapsearch to check that server 4 is running...
-    Using ldapadd to populate server 1...
-    Waiting 7 seconds for syncrepl to receive changes...
-    Using ldapsearch to read all the entries from server 1...
-    Using ldapsearch to read all the entries from server 2...
-    Using ldapsearch to read all the entries from server 3...
-    Using ldapsearch to read all the entries from server 4...
-    Comparing retrieved entries from server 1 and server 2...
-    Comparing retrieved entries from server 1 and server 3...
-    Comparing retrieved entries from server 1 and server 4...
-    test failed - server 1 and server 4 databases differ
-    >>>>> 00:14:25 Failed   test063-delta-multiprovider for mdb after 33 seconds
-    (exit 1)
-    make[2]: *** [Makefile:320: mdb-yes] Error 1
-    make[2]: Leaving directory '/build/openldap-2.6.4/tests'
-    make[1]: *** [Makefile:287: test] Error 2
-    make[1]: Leaving directory '/build/openldap-2.6.4/tests'
-    make: *** [Makefile:298: test] Error 2
-    error: builder for '/nix/store/ypmpgzfjc992x24h8ga7xvbmk24qbfml-openldap-2.6.4.drv' failed with exit code 2;
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/openldap/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index eded5f1b5b96..11121059500e 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -96,6 +96,9 @@ stdenv.mkDerivation rec {
-   preCheck = ''
-     substituteInPlace tests/scripts/all \
-       --replace "/bin/rm" "rm"
-+
-+    # skip flaky tests
-+    rm -f tests/scripts/test063-delta-multiprovider
-   '';
- 
-   doCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/243510
+base-commit: afd6b815c41aaa75767ae328b57059144169ffa9
