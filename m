@@ -1,27 +1,23 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 6.22.0 -> 6.23.0
-Date: Fri, 14 Jul 2023 14:10:28 +0000
-Message-ID: <243430.r1530384169@nixpkgs.nixlore.dev>
-In-Reply-To: <243430@nixpkgs.nixlore.dev>
-References: <243430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libpinyin: 2.6.2 -> 2.8.1; ibus-libpinyin: 2.13.1 -> 2.15.3
+Date: Fri, 14 Jul 2023 14:11:50 +0000
+Message-ID: <243481.rc1263785422@nixpkgs.nixlore.dev>
+In-Reply-To: <243481.rc1263777205@nixpkgs.nixlore.dev>
+References: <243481@nixpkgs.nixlore.dev> <243481.rc1263777205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243430#pullrequestreview-1530384169
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243481#discussion_r1263785422
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
+> @@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+>      isIbusEngine = true;
+>      description = "IBus interface to the libpinyin input method";
+>      license = licenses.gpl3Plus;
+> -    maintainers = with maintainers; [ ericsagnes ];
+> +    maintainers = with maintainers; [ linsui ericsagnes ];
 
-I have conducted some testing with my library, and everything appears to be functioning properly.
-
----
-
-Result of `nixpkgs-review pr 243430` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- calibre
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+Ok.
