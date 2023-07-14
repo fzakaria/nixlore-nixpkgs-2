@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-crontab: 2.7.1 -> 3.0.0
-Date: Fri, 14 Jul 2023 05:48:19 +0000
-Message-ID: <243357.merged.1689313699@nixpkgs.nixlore.dev>
-In-Reply-To: <243357@nixpkgs.nixlore.dev>
-References: <243357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.958 -> 1.1.960
+Date: Fri, 14 Jul 2023 05:50:47 +0000
+Message-ID: <243115.merged.1689313847@nixpkgs.nixlore.dev>
+In-Reply-To: <243115@nixpkgs.nixlore.dev>
+References: <243115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243357
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243115
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1280c6959949d6c4bc6d063ec87f8890a0b85a35.
+Merged into master as 46a71b5c9e3b41dfaa394e94acb09eb4315961f8.
