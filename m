@@ -1,34 +1,41 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] bitcoind-abc: don't override boost
+Subject: [PATCH 0/1] audiobookshelf: 2.2.23 -> 2.3.3
 Date: Fri, 14 Jul 2023 14:26:17 +0000
-Message-ID: <243488.patch.430210502a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <243488@nixpkgs.nixlore.dev>
-References: <243488@nixpkgs.nixlore.dev>
+Message-ID: <243489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243488/commits/430210502a1a963f197a15a867bea65b03bab8bb
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243489
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 590072343283..b16b35f58bd6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36408,11 +36408,9 @@ with pkgs;
-   besu = callPackage ../applications/blockchains/besu { };
- 
-   bitcoin-abc  = libsForQt5.callPackage ../applications/blockchains/bitcoin-abc {
--    boost = boost179;
-     withGui = true;
-   };
-   bitcoind-abc = callPackage ../applications/blockchains/bitcoin-abc {
--    boost = boost179;
-     mkDerivation = stdenv.mkDerivation;
-     withGui = false;
-   };
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.3.0
+This release uses node-sqlite3, so python is needed to build it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243489
+base-commit: b1b263e5f7f899704c6b592f2096bc8f719dc181
