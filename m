@@ -1,42 +1,49 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doctest: fix build with clang 16
-Date: Fri, 14 Jul 2023 22:21:30 +0000
-Message-ID: <243547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doctest: fix build with clang 16
+Date: Fri, 14 Jul 2023 22:21:31 +0000
+Message-ID: <243547.patch.8bde04060ae8@nixpkgs.nixlore.dev>
+In-Reply-To: <243547@nixpkgs.nixlore.dev>
+References: <243547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243547/commits/8bde04060ae8baf4103ba25f5d8a50a13051b2c9
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Clang 16 adds a buffer hardening mode as a new warning. doctest enables all warnings and promotes them to errors, which causes the build to fail with clang 16. The upstream PR suppresses these warnings on clang 16.
+Clang 16 adds a buffer hardening mode as a new warning. doctest enables
+all warnings and promotes them to errors, which causes the build to fail
+with clang 16. The upstream PR suppresses these warnings on clang 16.
 
 Background: https://discourse.llvm.org/t/rfc-c-buffer-hardening/65734
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243547
-base-commit: f53a9adc8f7ef984f4d839b9875b5983049027d6
+ pkgs/development/libraries/doctest/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/doctest/default.nix b/pkgs/development/libraries/doctest/default.nix
+index 7595eae7d47d..642cfa3052f7 100644
+--- a/pkgs/development/libraries/doctest/default.nix
++++ b/pkgs/development/libraries/doctest/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, installShellFiles, cmake }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, installShellFiles, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "doctest";
+@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-hotO6QVpPn8unYTaQHFgi40A3oLUd++I3aTe293e4Aw=";
+   };
+ 
++  patches = [
++    # Suppress unsafe buffer usage warnings with clang 16, which are treated as errors due to `-Werror`.
++    # https://github.com//doctest/doctest/pull/768
++    (fetchpatch {
++      url = "https://github.com/doctest/doctest/commit/9336c9bd86e3fc2e0c36456cad8be3b4e8829a22.patch";
++      hash = "sha256-ZFCVk5qvgfixRm7ZFr7hyNCSEvrT6nB01G/CBshq53o=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   doCheck = true;
