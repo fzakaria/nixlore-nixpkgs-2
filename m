@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] terraform-providers.azuread: 2.39.0 -> 2.40.0
-Date: Fri, 14 Jul 2023 03:56:44 +0000
-Message-ID: <243388.patch.18509a15f5db@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] terraform-providers.azurerm: 3.64.0 -> 3.65.0
+Date: Fri, 14 Jul 2023 03:56:45 +0000
+Message-ID: <243388.patch.3080de4a9e46@nixpkgs.nixlore.dev>
 In-Reply-To: <243388@nixpkgs.nixlore.dev>
 References: <243388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243388/commits/18509a15f5db6d29ce5b522494bc0be2a378256e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243388/commits/3080de4a9e468d5623320a1bcfb8c52db637c8ff
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 96e438dac77e..d0ede98c2600 100644
+index d0ede98c2600..a121074694e7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -119,11 +119,11 @@
-     "vendorHash": "sha256-x8f1sTVB1FaoPKgTGEoZaNVKCpNbTrQ7F0PVfwEWe/I="
+@@ -128,11 +128,11 @@
+     "vendorHash": null
    },
-   "azuread": {
--    "hash": "sha256-wBNS2a6O1QJgssbAWhSRSfxaVZ35zgT/qNdpE++NQ8U=",
-+    "hash": "sha256-6LSvqMi79HW1GdEG0lSVwLF2nWft/JnKyj9EQO4pMW4=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/azuread",
+   "azurerm": {
+-    "hash": "sha256-PwAwVpLoMq5DNIiY5wt+n9oqNGInJ+C0JfiFagtrAEA=",
++    "hash": "sha256-4cJal4GrL8OwoFNMjN0AKlicq2mC0ba3N8bYISMaY3A=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
      "owner": "hashicorp",
-     "repo": "terraform-provider-azuread",
--    "rev": "v2.39.0",
-+    "rev": "v2.40.0",
+     "repo": "terraform-provider-azurerm",
+-    "rev": "v3.64.0",
++    "rev": "v3.65.0",
      "spdx": "MPL-2.0",
      "vendorHash": null
    },
