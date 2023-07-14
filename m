@@ -1,35 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asterisk: apply patch for pjsip CVE-2023-27585
-Date: Fri, 14 Jul 2023 10:38:05 +0000
-Message-ID: <243446.patch.2a3d3107090e@nixpkgs.nixlore.dev>
-In-Reply-To: <243446@nixpkgs.nixlore.dev>
-References: <243446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: patch an upstream bug in --strip-debug
+Date: Fri, 14 Jul 2023 10:46:34 +0000
+Message-ID: <243384.merged.1689331594@nixpkgs.nixlore.dev>
+In-Reply-To: <243384@nixpkgs.nixlore.dev>
+References: <243384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243446/commits/2a3d3107090ef1e54773925ff6f109c820b2a6f0
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243384
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pjsip/pjproject/security/advisories/GHSA-q9cp-8wcq-7pfr
----
- pkgs/servers/asterisk/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
-index c49e5696a676..6d0b4c5805ea 100644
---- a/pkgs/servers/asterisk/default.nix
-+++ b/pkgs/servers/asterisk/default.nix
-@@ -48,6 +48,11 @@ let
-       url = "https://github.com/pjsip/pjproject/commit/bc4812d31a67d5e2f973fbfaf950d6118226cf36.patch";
-       sha256 = "sha256-bpc8e8VAQpfyl5PX96G++6fzkFpw3Or1PJKNPKl7N5k=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2023-27585.patch";
-+      url = "https://github.com/pjsip/pjproject/commit/d1c5e4da5bae7f220bc30719888bb389c905c0c5.patch";
-+      hash = "sha256-+yyKKTKG2FnfyLWnc4S80vYtDzmiu9yRmuqb5eIulPg=";
-+    })
-   ];
- 
-   common = { version, sha256, externals, pjsip_patches ? [ ] }: stdenv.mkDerivation {
+Merged into master as e4db1840dcf3c73085ad72a4ef13fbbe788f5a20.
