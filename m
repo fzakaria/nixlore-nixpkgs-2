@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hubble: 0.11.6 -> 0.12.0
-Date: Fri, 14 Jul 2023 01:19:26 +0000
-Message-ID: <243370.patch.3fac44a66546@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hubble: unbreak on aarch64-linux
+Date: Fri, 14 Jul 2023 01:19:27 +0000
+Message-ID: <243370.patch.1c807356b6c6@nixpkgs.nixlore.dev>
 In-Reply-To: <243370@nixpkgs.nixlore.dev>
 References: <243370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243370/commits/3fac44a665464a3076e8949b7cd6719a647b67bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243370/commits/1c807356b6c603887be693b4afdbe1e85bef8e27
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/hubble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/hubble/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/hubble/default.nix b/pkgs/applications/networking/cluster/hubble/default.nix
-index 1755cb57a8b1..20be31aa3f51 100644
+index 20be31aa3f51..447dbb4e8d1c 100644
 --- a/pkgs/applications/networking/cluster/hubble/default.nix
 +++ b/pkgs/applications/networking/cluster/hubble/default.nix
-@@ -2,13 +2,13 @@
+@@ -39,7 +39,6 @@ buildGoModule rec {
+   '';
  
- buildGoModule rec {
-   pname = "hubble";
--  version = "0.11.6";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-6ZUzwZ12/pon2IQwyw1JvXHIjOht3gbAg7Yz5yfH4CQ=";
-+    sha256 = "sha256-QtslAJC9qPR1jnyK4SLPVv8YTxOUvrzrSA1TzEwajS8=";
-   };
- 
-   vendorHash = null;
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
+     description = "Network, Service & Security Observability for Kubernetes using eBPF";
+     license = licenses.asl20;
+     homepage = "https://github.com/cilium/hubble/";
