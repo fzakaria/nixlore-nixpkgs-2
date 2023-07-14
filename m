@@ -1,41 +1,35 @@
-From: "borg1622" <borg1622@users.noreply.github.com>
+From: "Dirk Osburg" <github.com@dirk-osburg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arandr: 0.1.10 -> 0.1.11
-Date: Fri, 14 Jul 2023 12:34:56 +0000
-Message-ID: <243463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] added itcger to list of maintainers
+Date: Fri, 14 Jul 2023 12:34:57 +0000
+Message-ID: <243463.patch.2f5f30da4c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <243463@nixpkgs.nixlore.dev>
+References: <243463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243463/commits/2f5f30da4c9ec28c31aca971ba346713e5800e36
 X-GitHub-Login: borg1622
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- [ARandR Changelog](https://github.com/chrysn/arandr/blob/release/ChangeLog)
-  - Fix Python 3.11 compatibility by replacing getargspec with getfullargspec
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243463
-base-commit: c7bb13c661e20f49cbe3af71e61e66968ec803bf
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 41da5bc9ae48..36982836ec59 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7183,6 +7183,12 @@
+       fingerprint = "1412 816B A9FA F62F D051 1975 D3E1 B013 B463 1293";
+     }];
+   };
++  itcger = {
++    email = "nixpkgs@dirk-osburg.de";
++    github = "itc-ger";
++    githubId = 17527538;
++    name = "Dirk Osburg";
++  };
+   ius = {
+     email = "j.de.gram@gmail.com";
+     name = "Joerie de Gram";
