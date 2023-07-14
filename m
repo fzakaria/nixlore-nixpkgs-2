@@ -1,15 +1,15 @@
-From: "vtuan10" <vtuan10@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: klipper-firmware not working due to missing board-link directory
-Date: Fri, 14 Jul 2023 13:22:25 +0000
-Message-ID: <241413.c1635860174@nixpkgs.nixlore.dev>
-In-Reply-To: <241413@nixpkgs.nixlore.dev>
-References: <241413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grass: alphabetical reordering of dependencies and adding package tests
+Date: Fri, 14 Jul 2023 14:36:50 +0000
+Message-ID: <241164.merged.1689345410@nixpkgs.nixlore.dev>
+In-Reply-To: <241164@nixpkgs.nixlore.dev>
+References: <241164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241413#issuecomment-1635860174
-X-GitHub-Login: vtuan10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241164
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, completely forgot about this. I created a PR: https://github.com/NixOS/nixpkgs/pull/243475
+Merged into master as 4774ffce45f6b9f1ec9b8ce636b6f4b85650e142.
