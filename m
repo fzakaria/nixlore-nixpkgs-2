@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] peering-manager: init
-Date: Thu, 13 Jul 2023 21:35:55 +0000
-Message-ID: <202159.rc1263074549@nixpkgs.nixlore.dev>
-In-Reply-To: <202159.patch.cd0871b5a3b0@nixpkgs.nixlore.dev>
-References: <202159@nixpkgs.nixlore.dev> <202159.patch.cd0871b5a3b0@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2023 05:43:56 +0000
+Message-ID: <202159.rc1263315757@nixpkgs.nixlore.dev>
+In-Reply-To: <202159.rc1263074549@nixpkgs.nixlore.dev>
+References: <202159@nixpkgs.nixlore.dev> <202159.rc1263074549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202159#discussion_r1263074549
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202159#discussion_r1263315757
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-either I can't find it or meta is missing
+this is the same as what dotlambda commented two days ago, and is fixed by #243102, which you reviewed
