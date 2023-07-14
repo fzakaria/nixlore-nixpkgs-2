@@ -1,15 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List of available haskell packages at hackage should not contain broken packages
-Date: Fri, 14 Jul 2023 22:06:54 +0000
-Message-ID: <243512.c1636495787@nixpkgs.nixlore.dev>
-In-Reply-To: <243512@nixpkgs.nixlore.dev>
-References: <243512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvBootstrapTools: use cctools-port
+Date: Fri, 14 Jul 2023 22:07:28 +0000
+Message-ID: <243527.c1636496717@nixpkgs.nixlore.dev>
+In-Reply-To: <243527@nixpkgs.nixlore.dev>
+References: <243527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243512#issuecomment-1636495787
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243527#issuecomment-1636496717
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We intend to support all package. We just need haskell maintainer
+I have a PR in https://github.com/NixOS/nixpkgs/pull/243440 addressing this problem in a different way. I don't have a strong opinion on which one we take. Which one do you prefer?
