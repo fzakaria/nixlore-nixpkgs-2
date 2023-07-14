@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mold: patch an upstream bug in --strip-debug
-Date: Fri, 14 Jul 2023 14:35:19 +0000
-Message-ID: <243384.rc1263810781@nixpkgs.nixlore.dev>
-In-Reply-To: <243384.patch.3e910e52a1f6@nixpkgs.nixlore.dev>
-References: <243384@nixpkgs.nixlore.dev> <243384.patch.3e910e52a1f6@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2023 14:38:15 +0000
+Message-ID: <243384.rc1263814161@nixpkgs.nixlore.dev>
+In-Reply-To: <243384.rc1263810781@nixpkgs.nixlore.dev>
+References: <243384@nixpkgs.nixlore.dev> <243384.rc1263810781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243384#discussion_r1263810781
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243384#discussion_r1263814161
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./fix-debug-strip.patch # fix --debug-strip; https://github.com/rui314/mold/pull/1038
 
-Isn't this usually done through `fetchpatch` when they are available on GitHub?
+I did it this way specifically because the patch is actually in a fork, not the main repo or branch, and GitHub can and will garbage collect things eventually if the branch was merged and deleted, I think. Honestly the cases where it will GC is confusing, IME. (I have no clue when the next mold release will happen *or* when that patch will get merged, so it's just a precaution.)
