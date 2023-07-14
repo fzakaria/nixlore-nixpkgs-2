@@ -1,20 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepalived: fixup `virtualRouterId` documentation
-Date: Fri, 14 Jul 2023 20:54:18 +0000
-Message-ID: <243004.rc1264167869@nixpkgs.nixlore.dev>
-In-Reply-To: <243004.rc1263324197@nixpkgs.nixlore.dev>
-References: <243004@nixpkgs.nixlore.dev> <243004.rc1263324197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxslt: fix cryptoSupport by making libgcrypt-config available
+Date: Fri, 14 Jul 2023 21:02:19 +0000
+Message-ID: <242920.c1636441318@nixpkgs.nixlore.dev>
+In-Reply-To: <242920@nixpkgs.nixlore.dev>
+References: <242920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243004#discussion_r1264167869
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242920#issuecomment-1636441318
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix b/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix
-> @@ -24,7 +24,7 @@ with lib;
->      virtualRouterId = mkOption {
->        type = types.int;
-
-I didn't know about `ints.between` but yeah, that seems wise, this would fail at eval time not runtime.
+Oh, if it uses cmake config rather that pkg-config for finding libxml2, we will probably need to fix https://github.com/NixOS/nixpkgs/issues/125008 first.
