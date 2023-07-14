@@ -1,15 +1,15 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayland: fix IME for electron apps
-Date: Fri, 14 Jul 2023 03:05:58 +0000
-Message-ID: <239392.c1635199780@nixpkgs.nixlore.dev>
-In-Reply-To: <239392@nixpkgs.nixlore.dev>
-References: <239392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astc-encoder: 4.4.0 -> 4.5.0
+Date: Fri, 14 Jul 2023 06:03:20 +0000
+Message-ID: <239496.closed.1689314600@nixpkgs.nixlore.dev>
+In-Reply-To: <239496@nixpkgs.nixlore.dev>
+References: <239496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239392#issuecomment-1635199780
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239496
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that wayland IME protocol support is related with desktop environment, so maybe this may only work on plasma, and we need different workaround on other DEs.
+Closed without merging.
