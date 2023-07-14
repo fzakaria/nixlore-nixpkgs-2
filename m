@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yfinance: 0.2.22 -> 0.2.24
-Date: Fri, 14 Jul 2023 18:33:47 +0000
-Message-ID: <243526.patch.a347027ace06@nixpkgs.nixlore.dev>
-In-Reply-To: <243526@nixpkgs.nixlore.dev>
-References: <243526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
+Date: Fri, 14 Jul 2023 18:33:48 +0000
+Message-ID: <243459.rc1264030877@nixpkgs.nixlore.dev>
+In-Reply-To: <243459@nixpkgs.nixlore.dev>
+References: <243459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243526/commits/a347027ace06cabc55e56df57e07ab3ba18e41ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264030877
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yfinance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/irrd/default.nix b/pkgs/servers/irrd/default.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +  # skip tests that require internet access
+> +  pytestFlagsArray = [
+> +    "--deselect=irrd/scripts/tests/test_irr_rpsl_submit.py::Test900Command::test_020_dash_o_noop"
+> +    "--deselect=irrd/scripts/tests/test_irr_rpsl_submit.py::Test900Command::test_050_non_json_response"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "An IRR database server, processing IRR objects in the RPSL format";
 
-diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
-index 6ab647eaaca8..dcdbb578d18a 100644
---- a/pkgs/development/python-modules/yfinance/default.nix
-+++ b/pkgs/development/python-modules/yfinance/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "yfinance";
--  version = "0.2.22";
-+  version = "0.2.24";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "ranaroussi";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-+a972VZuNgf666VitrPSfRbcZbA49zlTIXbGWioKROc=";
-+    hash = "sha256-V8yPB01HR+DGrKRXnmERFeC0WZal0nG3lMNVKTa519k=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+    description = "An Internet Routing Registry database server, processing IRR objects in the RPSL format";
+```
+I would spell it out once but that's personal preference.
