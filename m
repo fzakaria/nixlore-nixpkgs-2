@@ -1,35 +1,42 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.mgt19937.typst-preview: 0.6.0 -> 0.6.1
-Date: Fri, 14 Jul 2023 07:20:36 +0000
-Message-ID: <243232.c1635413297@nixpkgs.nixlore.dev>
-In-Reply-To: <243232@nixpkgs.nixlore.dev>
-References: <243232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.json-schema-for-humans: 0.44.5 -> 0.44.6
+Date: Fri, 14 Jul 2023 07:21:00 +0000
+Message-ID: <243419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243232#issuecomment-1635413297
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243419
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand better, thanks for the explanation. This PR makes no sense then if `typst-ws` cannot be used without the extension.
+Diff: https://github.com/coveooss/json-schema-for-humans/compare/refs/tags/v0.44.5...v0.44.6
 
-This morning, I tried to fix the broken library linkage and I though that I succeeded at first, but nope.
+Changelog: https://github.com/coveooss/json-schema-for-humans/releases/tag/v0.44.6
 
-Here's the log:
+###### Description of changes
 
-```
-❯ ldd ~/.vscode/extensions/mgt19937.typst-preview/out/typst-ws
-        linux-vdso.so.1 (0x00007fff77ec1000)
-        libgcc_s.so.1 => /nix/store/4l1wp6kyi2yz7krzq8lmz8fb9i18yplf-gcc-12.3.0-libgcc/lib/libgcc_s.so.1 (0x00007f7ad6682000)
-        libc.musl-x86_64.so.1 => /nix/store/1gcgfv9gx4f1hvqz4yc6krwpha3c40id-musl-1.2.3/lib/libc.musl-x86_64.so.1 (0x00007f7ad65cd000)
-        libc.so.6 => /nix/store/3n58xw4373jp0ljirf06d8077j15pc4j-glibc-2.37-8/lib/libc.so.6 (0x00007f7ad381a000)
-        /nix/store/3n58xw4373jp0ljirf06d8077j15pc4j-glibc-2.37-8/lib/ld-linux-x86-64.so.2 => /nix/store/3n58xw4373jp0ljirf06d8077j15pc4j-glibc-2.37-8/lib64/ld-linux-x86-64.so.2 (0x00007f7ad66a5000)
-❯ ~/.vscode/extensions/mgt19937.typst-preview/out/typst-ws
-fish: Job 1, '~/.vscode/extensions/mgt19937.t…' terminated by signal SIGSEGV (Address boundary error)
-❯ ~/.vscode/extensions/mgt19937.typst-preview/out/typst-ws --help
-fish: Job 1, '~/.vscode/extensions/mgt19937.t…' terminated by signal SIGSEGV (Address boundary error)
-~/C/d/nixos-x260 > master +268 -1 [x!+] ✘ 
-```
+###### Things done
 
-Do you have any idea why it's failing?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243419
+base-commit: 34601f69c9630990e402b6069bfed172a9057aec
