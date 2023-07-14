@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Enter-tainer" <Enter-tainer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: disable fortify3 hardening flag on more packages
-Date: Fri, 14 Jul 2023 00:29:35 +0000
-Message-ID: <243211.rc1263161538@nixpkgs.nixlore.dev>
-In-Reply-To: <243211.patch.be0667a60bcf@nixpkgs.nixlore.dev>
-References: <243211@nixpkgs.nixlore.dev> <243211.patch.be0667a60bcf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mgt19937.typst-preview: 0.6.0 -> 0.6.1
+Date: Fri, 14 Jul 2023 00:34:32 +0000
+Message-ID: <243232.c1635091091@nixpkgs.nixlore.dev>
+In-Reply-To: <243232@nixpkgs.nixlore.dev>
+References: <243232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243211#discussion_r1263161538
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243232#issuecomment-1635091091
+X-GitHub-Login: Enter-tainer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-> @@ -94,8 +94,13 @@ buildPythonApplication rec {
-> [...]
->  
-> -  # Causes build failure due to warning
-> -  hardeningDisable = lib.optional stdenv.cc.isClang "strictoverflow";
-> +  hardeningDisable = [
-> +    # causes redefinition of _FORTIFY_SOURCE
-> +    "fortify3"
-> +  ] ++ lib.optionals stdenv.cc.isClang [
-> +    # Causes build failure due to warning
+cool! 
 
-Sounds like werror which can be turned off
+I've heard of that typst-ws binary shipped within the vsix bundle would not working on nixos for some reason(dyn lib path, etc). I guess that your X problem is to make typst-ws working on nixos. I once took a look at rust-analyzer and I found that when it detects nixos, elfpatch would be called to patch the binary to make it work on nixos.
+
+For another perspective, typst-ws itself does't do anything meanful if used without the extension. And it is designed for internal use.(or, it isn't carefully designed for external use). It mainly starts several http/ws server and waits for vscode connects to it. Then it watches on the typst source file and sends relevant data to through the ws connection. So if no one connects to it, it will not do anything.
+
+I'd prefer implementing rust-analyzer-like elfpatch logic in the extension itself if the intention is to make it work on nixos. And I will do that. I will also take a look at this pr. Many thanks for your work!
