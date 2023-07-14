@@ -1,40 +1,199 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] treewide: rename jaraco_* to jaraco-*
-Date: Fri, 14 Jul 2023 22:40:50 +0000
-Message-ID: <243549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python310Packages.jaraco-classes: rename from jaraco_classes
+Date: Fri, 14 Jul 2023 22:40:51 +0000
+Message-ID: <243549.patch.497eedf79696@nixpkgs.nixlore.dev>
+In-Reply-To: <243549@nixpkgs.nixlore.dev>
+References: <243549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243549/commits/497eedf79696814d3f02fa0b6899d7682a003dc4
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I kept noticing these packages and think it'd be nice to finally change them to use dashes like other packages.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243549
-base-commit: dfdbcc428f365071f0ca3888f6ec8c25c3792885
+ .../python-modules/jaraco-abode/default.nix   |  4 +--
+ .../python-modules/jaraco-classes/default.nix | 34 +++++++++++++++++++
+ .../python-modules/jaraco_classes/default.nix | 34 -------------------
+ .../jaraco_collections/default.nix            |  4 +--
+ .../python-modules/keyring/default.nix        |  4 +--
+ pkgs/top-level/python-aliases.nix             |  3 +-
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 7 files changed, 43 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jaraco-classes/default.nix
+ delete mode 100644 pkgs/development/python-modules/jaraco_classes/default.nix
+
+diff --git a/pkgs/development/python-modules/jaraco-abode/default.nix b/pkgs/development/python-modules/jaraco-abode/default.nix
+index eda1bd94c65c..b00d249d6a39 100644
+--- a/pkgs/development/python-modules/jaraco-abode/default.nix
++++ b/pkgs/development/python-modules/jaraco-abode/default.nix
+@@ -5,7 +5,7 @@
+ , fetchFromGitHub
+ , fetchPypi
+ , importlib-resources
+-, jaraco_classes
++, jaraco-classes
+ , jaraco_collections
+ , jaraco_itertools
+ , jaraco-context
+@@ -57,7 +57,7 @@ buildPythonPackage rec {
+     requests-toolbelt
+     jaraco_collections
+     jaraco-context
+-    jaraco_classes
++    jaraco-classes
+     jaraco-net
+     more-itertools
+     importlib-resources
+diff --git a/pkgs/development/python-modules/jaraco-classes/default.nix b/pkgs/development/python-modules/jaraco-classes/default.nix
+new file mode 100644
+index 000000000000..8c9b32fb11ee
+--- /dev/null
++++ b/pkgs/development/python-modules/jaraco-classes/default.nix
+@@ -0,0 +1,34 @@
++{ lib, buildPythonPackage, fetchFromGitHub, isPy27
++, setuptools-scm
++, more-itertools
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "jaraco-classes";
++  version = "3.1.1";
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "jaraco";
++    repo = "jaraco.classes";
++    rev = "v${version}";
++    sha256 = "0wzrcsxi9gb65inayg0drm08iaw37jm1lqxhz3860i6pwjh503pr";
++  };
++
++  pythonNamespaces = [ "jaraco" ];
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [ setuptools-scm ];
++
++  propagatedBuildInputs = [ more-itertools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "Utility functions for Python class constructs";
++    homepage = "https://github.com/jaraco/jaraco.classes";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/development/python-modules/jaraco_classes/default.nix b/pkgs/development/python-modules/jaraco_classes/default.nix
+deleted file mode 100644
+index 5fd16f1f505a..000000000000
+--- a/pkgs/development/python-modules/jaraco_classes/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy27
+-, setuptools-scm
+-, more-itertools
+-, pytestCheckHook
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "jaraco.classes";
+-  version = "3.1.1";
+-  disabled = isPy27;
+-
+-  src = fetchFromGitHub {
+-    owner = "jaraco";
+-    repo = "jaraco.classes";
+-    rev = "v${version}";
+-    sha256 = "0wzrcsxi9gb65inayg0drm08iaw37jm1lqxhz3860i6pwjh503pr";
+-  };
+-
+-  pythonNamespaces = [ "jaraco" ];
+-
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-
+-  nativeBuildInputs = [ setuptools-scm ];
+-
+-  propagatedBuildInputs = [ more-itertools ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  meta = with lib; {
+-    description = "Utility functions for Python class constructs";
+-    homepage = "https://github.com/jaraco/jaraco.classes";
+-    license = licenses.mit;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/jaraco_collections/default.nix b/pkgs/development/python-modules/jaraco_collections/default.nix
+index 32b2a974d3bd..05cae411dc0f 100644
+--- a/pkgs/development/python-modules/jaraco_collections/default.nix
++++ b/pkgs/development/python-modules/jaraco_collections/default.nix
+@@ -3,7 +3,7 @@
+ , fetchPypi
+ , setuptools
+ , setuptools-scm
+-, jaraco_classes
++, jaraco-classes
+ , jaraco_text
+ }:
+ 
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   propagatedBuildInputs = [
+-    jaraco_classes
++    jaraco-classes
+     jaraco_text
+   ];
+ 
+diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
+index f0989d493d9e..c729e1da5362 100644
+--- a/pkgs/development/python-modules/keyring/default.nix
++++ b/pkgs/development/python-modules/keyring/default.nix
+@@ -6,7 +6,7 @@
+ , setuptools-scm
+ , importlib-metadata
+ , dbus-python
+-, jaraco_classes
++, jaraco-classes
+ , jeepney
+ , secretstorage
+ , pytestCheckHook
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    jaraco_classes
++    jaraco-classes
+   ] ++ lib.optionals stdenv.isLinux [
+     jeepney
+     secretstorage
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index e6cd378e4be7..4ccb830c46de 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -154,7 +154,8 @@ mapAliases ({
+   intreehook =  throw "intreehooks has been removed because it is obsolete as a backend-path key was added to PEP 517"; # added 2023-04-11
+   ipaddress = throw "ipaddress has been removed because it is no longer required since python 2.7."; # added 2022-05-30
+   influxgraph = throw "influxgraph has been removed because it is no longer maintained"; # added 2022-07-10
+-  itanium_demangler = itanium-demangler; # added 2022-1017
++  itanium_demangler = itanium-demangler; # added 2022-10-17
++  jaraco_classes = jaraco-classes; # added 2023-07-14
+   JayDeBeApi = jaydebeapi; # added 2023-02-19
+   jinja2_time = jinja2-time; # added 2022-11-07
+   JPype1 = jpype1; # added 2023-02-19
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a94ab6135041..ddfe4e81eb6d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5205,7 +5205,7 @@ self: super: with self; {
+ 
+   jaraco-abode = callPackage ../development/python-modules/jaraco-abode { };
+ 
+-  jaraco_classes = callPackage ../development/python-modules/jaraco_classes { };
++  jaraco-classes = callPackage ../development/python-modules/jaraco-classes { };
+ 
+   jaraco_collections = callPackage ../development/python-modules/jaraco_collections { };
+ 
