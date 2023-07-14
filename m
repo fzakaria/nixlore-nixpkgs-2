@@ -1,42 +1,58 @@
-From: "cueaz" <cueaz@users.noreply.github.com>
+From: "JK Cueaz" <vcs@cueaz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nnn: fix file mime opts on darwin
-Date: Fri, 14 Jul 2023 17:17:08 +0000
-Message-ID: <243519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nnn: fix file mime opts on darwin
+Date: Fri, 14 Jul 2023 17:17:09 +0000
+Message-ID: <243519.patch.70680e8dc736@nixpkgs.nixlore.dev>
+In-Reply-To: <243519@nixpkgs.nixlore.dev>
+References: <243519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243519/commits/70680e8dc7369e643a482d11d01613d27f61a3cd
 X-GitHub-Login: cueaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Resolves: #243503
-
-`nnn`  should call `file` with the `-i` switch to get the mime type even on the macOS environment since it depends on the Nix-installed `file` not the OS default one.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: cueaz <vcs@cueaz.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243519
-base-commit: 6a1255d2d08bdcefbcf58f5ef4e0ff8acb5095ad
+ .../nnn/darwin-fix-file-mime-opts.patch           | 15 +++++++++++++++
+ pkgs/applications/file-managers/nnn/default.nix   |  4 ++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/applications/file-managers/nnn/darwin-fix-file-mime-opts.patch
+
+diff --git a/pkgs/applications/file-managers/nnn/darwin-fix-file-mime-opts.patch b/pkgs/applications/file-managers/nnn/darwin-fix-file-mime-opts.patch
+new file mode 100644
+index 000000000000..f1bf71e6b912
+--- /dev/null
++++ b/pkgs/applications/file-managers/nnn/darwin-fix-file-mime-opts.patch
+@@ -0,0 +1,15 @@
++diff --git a/src/nnn.c b/src/nnn.c
++index b3c0f986..c74e1ec9 100644
++--- a/src/nnn.c
+++++ b/src/nnn.c
++@@ -508,9 +508,7 @@ alignas(max_align_t) static char g_pipepath[TMP_LEN_MAX];
++ static runstate g_state;
++ 
++ /* Options to identify file MIME */
++-#if defined(__APPLE__)
++-#define FILE_MIME_OPTS "-bIL"
++-#elif !defined(__sun) /* no MIME option for 'file' */
+++#if !defined(__sun) /* no MIME option for 'file' */
++ #define FILE_MIME_OPTS "-biL"
++ #endif
++ 
+diff --git a/pkgs/applications/file-managers/nnn/default.nix b/pkgs/applications/file-managers/nnn/default.nix
+index 4c3fab6484c9..6386018348a0 100644
+--- a/pkgs/applications/file-managers/nnn/default.nix
++++ b/pkgs/applications/file-managers/nnn/default.nix
+@@ -34,6 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
++    # Nix-specific: ensure nnn passes correct arguments to the Nix file command on Darwin.
++    # By default, nnn expects the macOS default file command, not the one provided by Nix.
++    # However, both commands use different arguments to obtain the MIME type.
++    ./darwin-fix-file-mime-opts.patch
+     # FIXME: remove for next release
+     (fetchpatch {
+       url = "https://github.com/jarun/nnn/commit/20e944f5e597239ed491c213a634eef3d5be735e.patch";
