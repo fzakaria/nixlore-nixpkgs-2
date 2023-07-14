@@ -1,27 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test.cross.sanity: init
-Date: Fri, 14 Jul 2023 07:36:11 +0000
-Message-ID: <243321.rc1263405791@nixpkgs.nixlore.dev>
-In-Reply-To: <243321.patch.fb26d16e99a2@nixpkgs.nixlore.dev>
-References: <243321@nixpkgs.nixlore.dev> <243321.patch.fb26d16e99a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-keyboard: 3.2.5 -> 3.2.7 (also fix build on kernel >= 6.4)
+Date: Fri, 14 Jul 2023 07:36:15 +0000
+Message-ID: <243064.c1635433424@nixpkgs.nixlore.dev>
+In-Reply-To: <243064@nixpkgs.nixlore.dev>
+References: <243064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243321#discussion_r1263405791
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243064#issuecomment-1635433424
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
-> @@ -107,7 +107,43 @@ let
-> [...]
-> +    #pkgs.pkgsCross.gnu64.bash # https://github.com/NixOS/nixpkgs/issues/243164
-> +    pkgs.gcc_multi.cc
-> +    pkgs.pkgsMusl.stdenv
-> +    pkgs.pkgsLLVM.stdenv
-> +    pkgs.pkgsStatic.bash
-> +    pkgs.pkgsCross.arm-embedded.stdenv
-> +    pkgs.pkgsCross.aarch64-multiplatform.pkgsBuildTarget.gcc
-> +    #pkgs.pkgsCross.powernv.pkgsBuildTarget.gcc
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-I think I know how to fix this, but I want to make sure I don't break native builds in doing so.  My PowerPC hardware is offline until Monday, so for now I've just disabled `pkgs.pkgsCross.powernv.pkgsBuildTarget.gcc`.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-243064-to-release-23.05 origin/release-23.05
+cd .worktree/backport-243064-to-release-23.05
+git checkout -b backport-243064-to-release-23.05
+ancref=$(git merge-base 207321e00ad832d68613c82570cc5cc45f9706eb 95026c0ba37a7b3500464872df80d4719eaf9e01)
+git cherry-pick -x $ancref..95026c0ba37a7b3500464872df80d4719eaf9e01
+```
