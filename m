@@ -1,15 +1,29 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-studio: 29.0.2 -> 29.1.3
-Date: Fri, 14 Jul 2023 07:59:23 +0000
-Message-ID: <242814.c1635459871@nixpkgs.nixlore.dev>
-In-Reply-To: <242814@nixpkgs.nixlore.dev>
-References: <242814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doq: init at 0.9.1
+Date: Fri, 14 Jul 2023 08:00:20 +0000
+Message-ID: <242754.rc1263428418@nixpkgs.nixlore.dev>
+In-Reply-To: <242754.patch.07919ff72154@nixpkgs.nixlore.dev>
+References: <242754@nixpkgs.nixlore.dev> <242754.patch.07919ff72154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242814#issuecomment-1635459871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242754#discussion_r1263428418
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please remove it from draft when the change is implemented so I can see it again in my Github PR list. thx!
+> diff --git a/pkgs/development/tools/misc/doq/default.nix b/pkgs/development/tools/misc/doq/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pname = "doq";
+> +  version = "0.9.1";
+> +  format = "setuptools";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "heavenshell";
+> +    repo = "py-doq";
+> +    rev = "refs/tags/${version}";
+
+```suggestion
+    rev = version;
+```
