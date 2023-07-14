@@ -1,40 +1,40 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.ghc962: fix build on Darwin after stdenv rework merge
-Date: Fri, 14 Jul 2023 13:41:21 +0000
-Message-ID: <243478.patch.6454fb1bc0b5@nixpkgs.nixlore.dev>
-In-Reply-To: <243478@nixpkgs.nixlore.dev>
-References: <243478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Prowlarr main program
+Date: Fri, 14 Jul 2023 13:44:02 +0000
+Message-ID: <243479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243478/commits/6454fb1bc0b5884d0c11c98a8a99735ef5a0cae8
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243479
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The switch to cctools-llvm made several LLVM tools the default on
-Darwin, which includes llvm-ar. GHC will try to use `-L` with `ar` when
-it is `llvm-ar`, but that doesn’t work currently on Darwin.
+###### Description of changes
 
-See https://gitlab.haskell.org/ghc/ghc/-/issues/23188.
+See https://github.com/NixOS/nixpkgs/pull/242036/files#r1263666942.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/ghc/common-hadrian.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index b90a4934fdba..099a7fd2568f 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -385,6 +385,12 @@ stdenv.mkDerivation ({
-     "--enable-dwarf-unwind"
-     "--with-libdw-includes=${lib.getDev elfutils}/include"
-     "--with-libdw-libraries=${lib.getLib elfutils}/lib"
-+  ] ++ lib.optionals targetPlatform.isDarwin [
-+    # Darwin uses llvm-ar. GHC will try to use `-L` with `ar` when it is `llvm-ar`
-+    # but it doesn’t currently work because Cabal never uses `-L` on Darwin. See:
-+    # https://gitlab.haskell.org/ghc/ghc/-/issues/23188
-+    # https://github.com/haskell/cabal/issues/8882
-+    "fp_cv_prog_ar_supports_dash_l=no"
-   ];
- 
-   # Make sure we never relax`$PATH` and hooks support for compatibility.
+GitHub: https://github.com/NixOS/nixpkgs/pull/243479
+base-commit: c9e26d7d3a86e78971ba3588623a9c61d4ffd262
