@@ -1,16 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] perl536Packages.XMLLibXML: fix broken test
-Date: Fri, 14 Jul 2023 21:15:02 +0000
-Message-ID: <243466.c1636451626@nixpkgs.nixlore.dev>
-In-Reply-To: <243466@nixpkgs.nixlore.dev>
-References: <243466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] systemd: 253.5 -> 253.6
+Date: Fri, 14 Jul 2023 21:18:37 +0000
+Message-ID: <243469.r1531062680@nixpkgs.nixlore.dev>
+In-Reply-To: <243469@nixpkgs.nixlore.dev>
+References: <243469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243466#issuecomment-1636451626
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243469#pullrequestreview-1531062680
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- test still failed, taking a look...
-- linked PR got merged so I'll update to apply patch instead of skipping test
+Approved.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
