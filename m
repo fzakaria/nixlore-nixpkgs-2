@@ -1,80 +1,126 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pillow-heif: init at 0.13.0
-Date: Fri, 14 Jul 2023 00:35:51 +0000
-Message-ID: <243364.patch.cc4b9a7d25ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hydrus: 520 -> 544
+Date: Fri, 14 Jul 2023 00:35:52 +0000
+Message-ID: <243364.patch.c8730c80d7eb@nixpkgs.nixlore.dev>
 In-Reply-To: <243364@nixpkgs.nixlore.dev>
 References: <243364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243364/commits/cc4b9a7d25ab7907e270a5a4002ffb5c55d2a779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243364/commits/c8730c80d7ebb269c4ffb3ff68778e911cd37da7
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Adds support for a bunch of media types
+Small improvements to the package
 ---
- .../python-modules/pillow-heif/default.nix    | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pillow-heif/default.nix
+ .../graphics/hydrus/0001-inform-nixpkgs.patch | 18 ++++++++++++++++
+ pkgs/applications/graphics/hydrus/default.nix | 21 ++++++++++++++-----
+ 2 files changed, 34 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/applications/graphics/hydrus/0001-inform-nixpkgs.patch
 
-diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
+diff --git a/pkgs/applications/graphics/hydrus/0001-inform-nixpkgs.patch b/pkgs/applications/graphics/hydrus/0001-inform-nixpkgs.patch
 new file mode 100644
-index 000000000000..fe243c6a0324
+index 000000000000..e7200814eb05
 --- /dev/null
-+++ b/pkgs/development/python-modules/pillow-heif/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, cmake
-+, pillow
-+, pytest
-+, nasm
-+, libheif
-+, libaom
-+, libde265
-+, x265
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pillow_heif";
-+  version = "0.13.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "bigcat88";
-+    repo = "pillow_heif";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-GbOW29rGpLMS7AfShuO6UCzcspdHtFS7hyNKori0otI=";
-+  };
-+
-+  nativeBuildInputs = [ cmake nasm ];
-+  buildInputs = [ libheif libaom libde265 x265 ];
-+  propagatedBuildInputs = [ pillow ];
-+  nativeCheckInputs = [ pytest ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  pythonImportsCheck = [ "pillow_heif" ];
-+
-+  meta = {
-+    description = "Python library for working with HEIF images and plugin for Pillow";
-+    homepage = "https://github.com/bigcat88/pillow_heif";
-+    license = with lib.licenses; [ bsd3 lgpl3 ];
-+    maintainers = with lib.maintainers; [ dandellion ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ce1944ea8d88..aac55bdb2680 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8190,6 +8190,8 @@ self: super: with self; {
-     inherit (pkgs.xorg) libX11 libxcb;
++++ b/pkgs/applications/graphics/hydrus/0001-inform-nixpkgs.patch
+@@ -0,0 +1,18 @@
++diff --git a/hydrus/core/HydrusConstants.py b/hydrus/core/HydrusConstants.py
++index 809338ef..9125928f 100644
++--- a/hydrus/core/HydrusConstants.py
+++++ b/hydrus/core/HydrusConstants.py
++@@ -59,12 +59,7 @@ elif PLATFORM_HAIKU:
++ RUNNING_FROM_SOURCE = sys.argv[0].endswith( '.py' ) or sys.argv[0].endswith( '.pyw' )
++ RUNNING_FROM_MACOS_APP = os.path.exists( os.path.join( BASE_DIR, 'running_from_app' ) )
++ 
++-if RUNNING_FROM_SOURCE:
++-    NICE_RUNNING_AS_STRING = 'from source'
++-elif RUNNING_FROM_FROZEN_BUILD:
++-    NICE_RUNNING_AS_STRING = 'from frozen build'
++-elif RUNNING_FROM_MACOS_APP:
++-    NICE_RUNNING_AS_STRING = 'from App'
+++NICE_RUNNING_AS_STRING = "from nixpkgs (source)"
++ 
++ BIN_DIR = os.path.join( BASE_DIR, 'bin' )
++ HELP_DIR = os.path.join( BASE_DIR, 'help' )
+diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+index ed8f2bef9e35..968f60ba8096 100644
+--- a/pkgs/applications/graphics/hydrus/default.nix
++++ b/pkgs/applications/graphics/hydrus/default.nix
+@@ -12,16 +12,21 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "hydrus";
+-  version = "520";
++  version = "544";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "hydrusnetwork";
+     repo = "hydrus";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-y8KfPe3cBBq/iPCG7hNXrZDkOSNi+qSir6rO/65SHkI=";
++    hash = "sha256-e3VvkdJAQx5heKDJ1Ms6XpXrXWdzv48f8yu0DHfPy1A=";
    };
  
-+  pillow-heif = callPackage ../development/python-modules/pillow-heif { };
++  patches = [
++    # Nixpkgs specific, can be removed if upstream makes a more reasonable check
++    ./0001-inform-nixpkgs.patch
++  ];
 +
-   pillow-simd = callPackage ../development/python-modules/pillow-simd {
-       inherit (pkgs) freetype libjpeg zlib libtiff libwebp tcl lcms2 tk;
-       inherit (pkgs.xorg) libX11;
+   nativeBuildInputs = [
+     wrapQtAppsHook
+     python3Packages.mkdocs-material
+@@ -37,13 +42,16 @@ python3Packages.buildPythonPackage rec {
+     cbor2
+     chardet
+     cloudscraper
++    dateparser
+     html5lib
+     lxml
+     lz4
+     numpy
+     opencv4
+     pillow
++    pillow-heif
+     psutil
++    psd-tools
+     pympler
+     pyopenssl
+     pyqt6
+@@ -56,7 +64,6 @@ python3Packages.buildPythonPackage rec {
+     requests
+     send2trash
+     service-identity
+-    six
+     twisted
+   ];
+ 
+@@ -92,6 +99,7 @@ python3Packages.buildPythonPackage rec {
+     -e TestHydrusSessions \
+     -e TestServer \
+     -e TestClientMetadataMigration \
++    -e TestClientFileStorage \
+   '';
+ 
+   outputs = [ "out" "doc" ];
+@@ -100,13 +108,16 @@ python3Packages.buildPythonPackage rec {
+     # Move the hydrus module and related directories
+     mkdir -p $out/${python3Packages.python.sitePackages}
+     mv {hydrus,static} $out/${python3Packages.python.sitePackages}
++    # Fix random files being marked with execute permissions
++    chmod -x $out/${python3Packages.python.sitePackages}/static/*.{png,svg,ico}
++    # Build docs
+     mkdocs build -d help
+     mv help $out/doc/
+ 
+     # install the hydrus binaries
+     mkdir -p $out/bin
+-    install -m0755 server.py $out/bin/hydrus-server
+-    install -m0755 client.py $out/bin/hydrus-client
++    install -m0755 hydrus_server.py $out/bin/hydrus-server
++    install -m0755 hydrus_client.py $out/bin/hydrus-client
+   '' + lib.optionalString enableSwftools ''
+     mkdir -p $out/${python3Packages.python.sitePackages}/bin
+     # swfrender seems to have to be called sfwrender_linux
