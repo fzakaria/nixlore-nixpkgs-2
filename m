@@ -1,59 +1,52 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] haskellPackages: Remove obsolete aeson_2_1_2_1 overrides
-Date: Fri, 14 Jul 2023 17:02:01 +0000
-Message-ID: <243514.patch.871fdf1dcb5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] haskellPackages: drop more outdated overrides
+Date: Fri, 14 Jul 2023 17:02:02 +0000
+Message-ID: <243514.patch.29c342186d08@nixpkgs.nixlore.dev>
 In-Reply-To: <243514@nixpkgs.nixlore.dev>
 References: <243514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243514/commits/871fdf1dcb5afc41c59f76e8e585d91849053015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243514/commits/29c342186d0852cfeca2f4fa9410f579dbc7ec58
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix    | 2 --
- pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 1 -
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 1 -
- 3 files changed, 4 deletions(-)
+ .../haskell-modules/configuration-ghc-9.4.x.nix          | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 58769decfacb..0a8675a47d21 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -188,10 +188,8 @@ self: super: {
-     in
-     {
-       aeson = aesonQuickCheckPatch super.aeson;
--      aeson_2_1_2_1 = aesonQuickCheckPatch super.aeson_2_1_2_1;
-     }
-   ) aeson
--    aeson_2_1_2_1
-     ;
- 
-   # 2023-06-28: Test error: https://hydra.nixos.org/build/225565149
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 4873fff3b3e1..e879f4feb301 100644
+index e879f4feb301..b029c753727c 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -69,7 +69,6 @@ in {
+@@ -108,10 +108,7 @@ in {
  
-   # Jailbreaks & Version Updates
+   # the dontHaddock is due to a GHC panic. might be this bug, not sure.
+   # https://gitlab.haskell.org/ghc/ghc/-/issues/21619
+-  #
+-  # We need >= 1.1.2 for ghc-9.4 support, but we don't have 1.1.x in
+-  # hackage-packages.nix
+-  hedgehog = doDistribute (dontHaddock super.hedgehog_1_2);
++  hedgehog = dontHaddock super.hedgehog;
+   # tasty-hedgehog > 1.3 necessary to work with hedgehog 1.2:
+   # https://github.com/qfpl/tasty-hedgehog/pull/63
+   tasty-hedgehog = self.tasty-hedgehog_1_4_0_1;
+@@ -136,8 +133,6 @@ in {
+     ] ++ drv.testFlags or [];
+   }) (doJailbreak super.hpack);
  
--  aeson = doDistribute self.aeson_2_1_2_1;
-   assoc = doJailbreak super.assoc;
-   async = doJailbreak super.async;
-   base64-bytestring = doJailbreak super.base64-bytestring;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 522d9a484ded..e1cfe61ac3ae 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -74,7 +74,6 @@ self: super: {
-   th-abstraction = doDistribute self.th-abstraction_0_5_0_0;
-   th-desugar = doDistribute self.th-desugar_1_15;
-   turtle = doDistribute self.turtle_1_6_1;
--  aeson = doDistribute self.aeson_2_1_2_1;
-   memory = doDistribute self.memory_0_18_0;
-   semigroupoids = doDistribute self.semigroupoids_6_0_0_1;
-   bifunctors = doDistribute self.bifunctors_5_6_1;
+-  lens = doDistribute self.lens_5_2_2;
+-
+   # Apply patches from head.hackage.
+   language-haskell-extract = appendPatch (pkgs.fetchpatch {
+     url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/language-haskell-extract-0.2.4.patch";
+@@ -147,8 +142,6 @@ in {
+   # Tests depend on `parseTime` which is no longer available
+   hourglass = dontCheck super.hourglass;
+ 
+-  memory = super.memory_0_18_0;
+-
+   # https://github.com/sjakobi/bsb-http-chunked/issues/38
+   bsb-http-chunked = dontCheck super.bsb-http-chunked;
+ 
