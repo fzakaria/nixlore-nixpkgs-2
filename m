@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rwedid: init at 0.3.2
-Date: Fri, 14 Jul 2023 19:45:36 +0000
-Message-ID: <237942.c1636338701@nixpkgs.nixlore.dev>
-In-Reply-To: <237942@nixpkgs.nixlore.dev>
-References: <237942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
+Date: Fri, 14 Jul 2023 21:12:20 +0000
+Message-ID: <237838.rc1264179380@nixpkgs.nixlore.dev>
+In-Reply-To: <237838.rc1257484058@nixpkgs.nixlore.dev>
+References: <237838@nixpkgs.nixlore.dev> <237838.rc1257484058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237942#issuecomment-1636338701
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1264179380
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can remove the module if you want me to, It also creates a group. And wireshark basically does the same.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -428,7 +454,43 @@ in
+> [...]
+> +              type = types.package;
+> +              description = lib.mdDoc "Package to upgrade from";
+> +            };
+> +            dataDir = mkOption {
+> +              type = types.path;
+> +              default = "/var/lib/postgresql/${config.package.psqlSchema}";
+> +              defaultText = literalExpression
+> +                ''"/var/lib/postgresql/''${config.package.psqlSchema}"'';
+
+Wait, this is where the prior postgres data dir lives, so it should be `/var/lib/postgresql/<prior version>`, right?
