@@ -1,24 +1,22 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc962: fix build on Darwin after stdenv rework merge
+Subject: List of available haskell packages at hackage should not contain broken packages
 Date: Fri, 14 Jul 2023 16:52:10 +0000
-Message-ID: <243478.rc1263941028@nixpkgs.nixlore.dev>
-In-Reply-To: <243478.rc1263895555@nixpkgs.nixlore.dev>
-References: <243478@nixpkgs.nixlore.dev> <243478.rc1263895555@nixpkgs.nixlore.dev>
+Message-ID: <243512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243478#discussion_r1263941028
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243512
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -385,6 +385,10 @@ stdenv.mkDerivation ({
->      "--enable-dwarf-unwind"
->      "--with-libdw-includes=${lib.getDev elfutils}/include"
->      "--with-libdw-libraries=${lib.getLib elfutils}/lib"
-> +  ] ++ lib.optionals targetPlatform.isDarwin [
-> +    # Darwin uses llvm-ar. GHC will try to use `-L` with `ar` when it is `llvm-ar`
-> +    # but it doesn’t currently work. See https://gitlab.haskell.org/ghc/ghc/-/issues/23188.
+The Haskell Hackage database allows distros to report which packages they ship, and include a link. Right now, it seems that nixpkgs reports all haskell packags, including broken ones. This makes for a bad user experience – I might see on hackage that nixos comes with a certain package, and then happily go ahead trying to use it, only later to get the dreaded 
+```
+error: Package ‘proteaaudio-0.9.4’ in /home/jojo/build/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:236858 is marked as broken, refusing to evaluate.
+```
+error message.
 
-Done. I added the Cabal issue as well.
+Same actually for repology, reporting packages as available that we know do not build is not great.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243512
