@@ -1,40 +1,39 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] isabelle: 2022 -> 2023
-Date: Fri, 14 Jul 2023 15:15:51 +0000
-Message-ID: <243497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] naproche: 2022-10-24 -> unstable-2023-07-11
+Date: Fri, 14 Jul 2023 15:15:52 +0000
+Message-ID: <243497.patch.b910a66c610e@nixpkgs.nixlore.dev>
+In-Reply-To: <243497@nixpkgs.nixlore.dev>
+References: <243497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243497/commits/b910a66c610e6ab69c647d8d256ddc85924e0c7f
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog file](https://isabelle.in.tum.de/website-Isabelle2023/dist/Isabelle2023/doc/NEWS.html)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243497
-base-commit: bb2a9ce1c7c72ff1d74a66426903feb411080fa7
+ pkgs/applications/science/logic/naproche/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/naproche/default.nix b/pkgs/applications/science/logic/naproche/default.nix
+index ecc347080081..f6743745a7b6 100644
+--- a/pkgs/applications/science/logic/naproche/default.nix
++++ b/pkgs/applications/science/logic/naproche/default.nix
+@@ -2,13 +2,13 @@
+ 
+ with haskellPackages; mkDerivation {
+   pname = "Naproche-SAD";
+-  version = "2022-10-24";
++  version = "unstable-2023-07-11";
+ 
+   src = fetchFromGitHub {
+     owner = "naproche";
+     repo = "naproche";
+-    rev = "c8c4ca2d5fdb92bf17e0e54c99bd2a9691255d80";
+-    sha256 = "0xvh6kkl5k5ygp2nrbq3k0snvzczbmcp1yrwdkah3fzhf9i3yykx";
++    rev = "4c399d49a86987369bec6e1ac5ae3739cd6db0a8";
++    sha256 = "sha256-Ji6yxbDEcwuYAzIZwK5sHNltK1WBFBfpyoEtoID/U4k=";
+   };
+ 
+   isExecutable = true;
