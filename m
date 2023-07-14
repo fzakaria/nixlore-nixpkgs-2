@@ -1,40 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.mypy-boto3-builder: 7.14.5 -> 7.14.6
-Date: Fri, 14 Jul 2023 07:23:49 +0000
-Message-ID: <243421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.mypy-boto3-builder: 7.14.5 -> 7.14.6
+Date: Fri, 14 Jul 2023 07:23:50 +0000
+Message-ID: <243421.patch.f37df3163fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <243421@nixpkgs.nixlore.dev>
+References: <243421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243421/commits/f37df3163fd4da49aad06247446cd63c75502658
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/youtype/mypy_boto3_builder/releases/tag/7.14.6
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243421
-base-commit: 34601f69c9630990e402b6069bfed172a9057aec
+ .../python-modules/mypy-boto3-builder/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+index 5920c2985c4f..f7c6a7e24a6f 100644
+--- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+@@ -2,6 +2,7 @@
+ , black
+ , boto3
+ , buildPythonPackage
++, cryptography
+ , fetchFromGitHub
+ , isort
+ , jinja2
+@@ -17,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mypy-boto3-builder";
+-  version = "7.14.5";
++  version = "7.14.6";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.10";
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
+     owner = "youtype";
+     repo = "mypy_boto3_builder";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-T8BIfopprCfcOpv92soTD3S4eYoAdT70pSMSHlFbBuE=";
++    hash = "sha256-7GAF583sr8ackeqalcd3rZsrSqeknlTZ82jsP2XJL7I=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -36,6 +37,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     black
+     boto3
++    cryptography
+     isort
+     jinja2
+     md-toc
