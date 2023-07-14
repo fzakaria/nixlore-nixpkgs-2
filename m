@@ -1,41 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] survex: minor cleanup and refactor
-Date: Fri, 14 Jul 2023 17:43:10 +0000
-Message-ID: <243521.patch.3ecdb1d32d79@nixpkgs.nixlore.dev>
-In-Reply-To: <243521@nixpkgs.nixlore.dev>
-References: <243521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
+Date: Fri, 14 Jul 2023 17:50:29 +0000
+Message-ID: <243071.c1636189589@nixpkgs.nixlore.dev>
+In-Reply-To: <243071@nixpkgs.nixlore.dev>
+References: <243071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243521/commits/3ecdb1d32d79cd6c123b679818549f39699c59a7
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#issuecomment-1636189589
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/survex/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
-index b23cd02220b2..6f2098ea4778 100644
---- a/pkgs/applications/misc/survex/default.nix
-+++ b/pkgs/applications/misc/survex/default.nix
-@@ -45,14 +45,16 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     ffmpeg
-     glib
--    libGLU
--    mesa
-     proj
-     wxGTK32
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     Carbon
-     Cocoa
-   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    # TODO: libGLU doesn't build for macOS because of Mesa issues
-+    # (#233265); is it required for anything?
-+    libGLU
-+    mesa
-     libICE
-     libX11
-   ];
+The driver and the indiserver just run fine and I am able to connect to the telescope mount via a RS232 port. However, I cannot connect to any of the cameras via USB (v4l2_ccd gives `/dev/video0: no such device` and the Atik driver (`atik_ccd`) is also not finding the camera although they show up correctly with `lsusb`. I am not sure if this is an issue with the drivers, though. @realsnick were you ever able to use USB equipment with INDI?
