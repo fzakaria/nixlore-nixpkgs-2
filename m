@@ -1,45 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode: fails to find libGLESv2.so.2, which causes gpu acceleration to be disabled
-Date: Fri, 14 Jul 2023 01:45:07 +0000
-Message-ID: <243372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pict-rs: 0.3.3 -> 0.4.0
+Date: Fri, 14 Jul 2023 01:48:29 +0000
+Message-ID: <243373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243372
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243373
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I've been trying to see why vscode had rather laggy scrolling and high cpu usage when scrolling on wayland with `NIXOS_OZONE_WL` set to 1, and upon discovering `code --verbose` and `code --status` , I saw that the libGLESv2.so.2 library isn't found by it, causing the app to fall back to software rendering. Disabling the env variable and starting vscode like that shows that on xwayland it does start up with gpu acceleration.
+###### Description of changes
 
-Doing the same thing described [here](https://github.com/NixOS/nixpkgs/issues/158947#issuecomment-1575106532), VScode does start with GPU acceleration working. and no longer complains about the libGLESv2.so.2 library
+This upgrades pict-rs to 0.4.0 while keeping 0.3 in place for `stateVersion` <= 23.05.
+The pict-rs developer @asonix commented on how to use the auto-migration feature of it [here](https://github.com/NixOS/nixpkgs/pull/243218#issuecomment-1634530059) but I don't think we should do that.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Start VScode with `NIXOS_OZONE_WL=1` set and with the `--verbose` flag, so it starts with wayland support and outputs details about the startup and other  stuff
-2. Notice how it complains about the libGLESv2.so.2 library.
-3. Run `code --status` to see check that it's indeed using software rendering.
+Commonly in NixOS when a database configuration format changes we don't migrate users data. We rely on `stateVersion` to ensure that a version compatible with the data is installed.
+For one auto-migrations typically only work one way and would break rollbacks.
 
-### Expected behavior
-The library is found, there are no complaints, and GPU acceleration is enabled. 
+I've added a `package` option to the pict-rs NixOS module that allows users to manually migrate and side step the `stateVersion` based default.
 
-### Additional context
-I am on an Intel laptop.
+###### Things done
 
-### Notify maintainers
-@eadwu  @Synthetica9 @maxeaubrey @bobby285271 @Enzime 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.11, NixOS, 23.11 (Tapir), 23.11.20230706.3c74875`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/243372
+GitHub: https://github.com/NixOS/nixpkgs/pull/243373
+base-commit: 2f2dec1371b0d74d2839cb8fc964997444efd377
