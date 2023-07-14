@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.115.0 -> 0.115.3
-Date: Thu, 13 Jul 2023 20:06:51 +0000
-Message-ID: <241406.merged.1689278811@nixpkgs.nixlore.dev>
-In-Reply-To: <241406@nixpkgs.nixlore.dev>
-References: <241406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epsonscan2: init at 6.7.61.0
+Date: Fri, 14 Jul 2023 00:01:57 +0000
+Message-ID: <241532.merged.1689292917@nixpkgs.nixlore.dev>
+In-Reply-To: <241532@nixpkgs.nixlore.dev>
+References: <241532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241406
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241532
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b96c283a42fdd806e95009c1ca13921fb2e4791.
+Merged into master as fa32e3cbaef088952b61e48a6fbfaa37c604cce1.
