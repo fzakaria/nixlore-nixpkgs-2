@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: findimagedupes
-Date: Mon, 10 Jul 2023 20:01:45 +0000
-Message-ID: <222284.closed.1689019305@nixpkgs.nixlore.dev>
-In-Reply-To: <222284@nixpkgs.nixlore.dev>
-References: <222284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK30, wxmac: drop
+Date: Fri, 14 Jul 2023 21:00:10 +0000
+Message-ID: <222526.c1636438451@nixpkgs.nixlore.dev>
+In-Reply-To: <222526@nixpkgs.nixlore.dev>
+References: <222526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222284
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222526#issuecomment-1636438451
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi @wegank, just trying to understand the inclusion of `wxmac` in this PR - was support for a non-GTK macOS backend dropped upstream by wxWidgets?
