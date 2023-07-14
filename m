@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blanky0230" <blanky0230@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pypresence: 4.2.1 -> 4.3.0
-Date: Fri, 14 Jul 2023 09:08:28 +0000
-Message-ID: <243433.patch.7cc85d2d7cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <243433@nixpkgs.nixlore.dev>
-References: <243433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport release-23.05] tuxedo-keyboard: 3.1.4 -> 3.2.7
+Date: Fri, 14 Jul 2023 09:10:09 +0000
+Message-ID: <243426.r1529931604@nixpkgs.nixlore.dev>
+In-Reply-To: <243426@nixpkgs.nixlore.dev>
+References: <243426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243433/commits/7cc85d2d7cc14c960abdc7e7264406ee3bbd0fb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243426#pullrequestreview-1529931604
+X-GitHub-Login: blanky0230
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypresence/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pypresence/default.nix b/pkgs/development/python-modules/pypresence/default.nix
-index c21692f7f2a9..e400956aaf49 100644
---- a/pkgs/development/python-modules/pypresence/default.nix
-+++ b/pkgs/development/python-modules/pypresence/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pypresence";
--  version = "4.2.1";
-+  version = "4.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "691daf98c8189fd216d988ebfc67779e0f664211512d9843f37ab0d51d4de066";
-+    sha256 = "sha256-phkaOvM6lmfypO8BhVd8hrli7nCqgmQ8Rydopv7R+/M=";
-   };
- 
-   doCheck = false; # tests require internet connection
+lgtm
+
+Reviewed-by: blanky0230 <blanky0230@users.noreply.github.com>
