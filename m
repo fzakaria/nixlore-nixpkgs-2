@@ -1,55 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bun: 0.6.13 -> 0.6.14
-Date: Fri, 14 Jul 2023 20:25:01 +0000
-Message-ID: <243535.patch.f448f0959c70@nixpkgs.nixlore.dev>
-In-Reply-To: <243535@nixpkgs.nixlore.dev>
-References: <243535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
+Date: Fri, 14 Jul 2023 20:27:37 +0000
+Message-ID: <243533.c1636398397@nixpkgs.nixlore.dev>
+In-Reply-To: <243533@nixpkgs.nixlore.dev>
+References: <243533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243535/commits/f448f0959c70879c8950094f42652a5888947ee8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#issuecomment-1636398397
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/bun/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Have tested and it works on:
+- clion
+- goland
+- idea-ultimate
+- phpstorm
+- pycharm-professional
+- ruby-mine
+- webstorm
 
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index 72a85fb5b4a8..7c35fb29a942 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -12,7 +12,7 @@
- }:
- 
- stdenvNoCC.mkDerivation rec {
--  version = "0.6.13";
-+  version = "0.6.14";
-   pname = "bun";
- 
-   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-@@ -33,19 +33,19 @@ stdenvNoCC.mkDerivation rec {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
--        sha256 = "6d4pDuAJCgUIFpmp8gGLn2rHvpQ54I6vCXU2WmIYe0M=";
-+        sha256 = "adXsZjg2dmUzaKTBARfS195y3eTUgiOep5pr6y36c6g=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
--        sha256 = "Hr3c0840fz47jDNjigTsz7HEUSP6btXVDFUUtDtdO5I=";
-+        sha256 = "IHGYARyeRHN3vORW/fBX7+j3vpfQX+ZQWX2TcIOrMHc=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64.zip";
--        sha256 = "H7pjr6ySoxYOGrOpLjzMb/b3BiG50XSmMi6atQooRN4=";
-+        sha256 = "uESJFXTVXpK2HPUszU0l5Jgnvz28toBP/0DgVFvqYGY=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
--        sha256 = "f3VysZdTfs4G4a48AahbaEACVpiKPG7OfbAYTCGHi1k=";
-+        sha256 = "5iU+1FevTjjzo/qN0zjIoCQflbWCmdfMXkx+6BOEEcc=";
-       };
-     };
-     updateScript = writeShellScript "update-bun" ''
+To run it after install you need to use the binary that comes with each ide, for example for webstorm its `webstorm-remote-dev-server run <path to project>`. Then it should appear on the client in the SSH tab inside of Gateway
