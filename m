@@ -1,40 +1,46 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] at-spi2-core: fix build with clang 16
-Date: Fri, 14 Jul 2023 20:36:56 +0000
-Message-ID: <243537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] at-spi2-core: fix build with clang 16
+Date: Fri, 14 Jul 2023 20:36:57 +0000
+Message-ID: <243537.patch.865b541b7aaf@nixpkgs.nixlore.dev>
+In-Reply-To: <243537@nixpkgs.nixlore.dev>
+References: <243537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243537/commits/865b541b7aaf5a4f0b280077f9a3a850af3107e2
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add missing header for implicit declaration of `strcasecmp`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243537
-base-commit: a485416757f733c7c007dc52fbf551d736ac4e8e
+ pkgs/development/libraries/at-spi2-core/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
+index cf6cf4f93b1d..d4c3cd394ce6 100644
+--- a/pkgs/development/libraries/at-spi2-core/default.nix
++++ b/pkgs/development/libraries/at-spi2-core/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -32,6 +33,14 @@ stdenv.mkDerivation rec {
+     sha256 = "NzFt9DypmJzlOdVM9CmnaMKLs4oLNJUL6t0EIYJ+31U=";
+   };
+ 
++  patches = [
++    # Fix implicit declaration of `strcasecmp`, which is an error on clang 16.
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/at-spi2-core/-/merge_requests/147.patch";
++      hash = "sha256-UU2n//Z9F1SyUGyuDKsiwZDyThsp/tJprz/zolDDTyw=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     glib
+     meson
