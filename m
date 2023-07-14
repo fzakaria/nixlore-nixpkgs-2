@@ -1,100 +1,48 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build2: use lld from llvm 16 to link on darwin
-Date: Fri, 14 Jul 2023 04:39:52 +0000
-Message-ID: <243367.c1635260081@nixpkgs.nixlore.dev>
-In-Reply-To: <243367@nixpkgs.nixlore.dev>
-References: <243367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CODEOWNERS: ping @amjoseph-nixpkgs on certain trees
+Date: Fri, 14 Jul 2023 04:43:06 +0000
+Message-ID: <243391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243367#issuecomment-1635260081
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243391
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following patch uses lld to link instead of ld64. I was able to build build2, bdep, bpkg, and libodb (albeit with clang 16 instead of clang 11). It’s not exactly pretty, but it appears things don’t necessarily use `config.bin.ld`, so I had to add it as a propagated build input. The setup hook hackery is probably required regardless of solution since the setting needs to be picked up by packages that use build2 to build.
+###### Description of changes
 
-```diff
-diff --git a/pkgs/development/tools/build-managers/build2/bootstrap.nix b/pkgs/development/tools/build-managers/build2/bootstrap.nix
-index 4f9879840b2..0fadb42c8a4 100644
---- a/pkgs/development/tools/build-managers/build2/bootstrap.nix
-+++ b/pkgs/development/tools/build-managers/build2/bootstrap.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv
- , fetchurl
- , pkgs
-+, buildPackages
- , fixDarwinDylibNames
- }:
- stdenv.mkDerivation rec {
-@@ -25,6 +26,7 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = lib.optionals stdenv.targetPlatform.isDarwin [
-     fixDarwinDylibNames
-+    (lib.getBin buildPackages.llvmPackages.lld)
-   ];
- 
-   doCheck = true;
-@@ -40,5 +42,10 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  postFixup = ''
-+    substituteInPlace $out/nix-support/setup-hook \
-+      --subst-var-by isTargetDarwin '${toString stdenv.targetPlatform.isDarwin}'
-+  '';
-+
-   inherit (pkgs.build2) passthru;
- }
-diff --git a/pkgs/development/tools/build-managers/build2/default.nix b/pkgs/development/tools/build-managers/build2/default.nix
-index 562d3aa0c47..6f636150ba3 100644
---- a/pkgs/development/tools/build-managers/build2/default.nix
-+++ b/pkgs/development/tools/build-managers/build2/default.nix
-@@ -4,6 +4,7 @@
- , fixDarwinDylibNames
- , libbutl
- , libpkgconf
-+, buildPackages
- , enableShared ? !stdenv.hostPlatform.isStatic
- , enableStatic ? !enableShared
- }:
-@@ -57,6 +58,9 @@ stdenv.mkDerivation rec {
-   # LC_LOAD_DYLIB entries containing @rpath, requiring manual fixup
-   propagatedBuildInputs = lib.optionals stdenv.targetPlatform.isDarwin [
-     fixDarwinDylibNames
-+    # Build2 needs to use lld on Darwin because it creates thin archives when it detects `llvm-ar`,
-+    # which ld64 does not support.
-+    (lib.getBin buildPackages.llvmPackages.lld)
-   ];
- 
-   postPatch = ''
-@@ -73,6 +77,11 @@ stdenv.mkDerivation rec {
-     install_name_tool -add_rpath "''${!outputLib}/lib" "''${!outputBin}/bin/b"
-   '';
- 
-+  postFixup = ''
-+    substituteInPlace $dev/nix-support/setup-hook \
-+      --subst-var-by isTargetDarwin '${toString stdenv.targetPlatform.isDarwin}'
-+  '';
-+
-   passthru = {
-     bootstrap = build2;
-     inherit configSharedStatic;
-diff --git a/pkgs/development/tools/build-managers/build2/setup-hook.sh b/pkgs/development/tools/build-managers/build2/setup-hook.sh
-index 16b592d3c10..1d19091ac98 100644
---- a/pkgs/development/tools/build-managers/build2/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/build2/setup-hook.sh
-@@ -19,6 +19,12 @@ build2ConfigurePhase() {
-         $build2ConfigureFlags "${build2ConfigureFlagsArray[@]}"
-     )
- 
-+    if [ -n "@isTargetDarwin@" ]; then
-+        flagsArray+=("config.bin.ld=ld64-lld")
-+        flagsArray+=("config.cc.coptions+=-fuse-ld=lld")
-+        flagsArray+=("config.cc.loptions+=-headerpad_max_install_names")
-+    fi
-+
-     echo 'configure flags' "${flagsArray[@]}"
- 
-     b configure "${flagsArray[@]}"
-```
+I don't claim ownership of anything, but I would like to be notified of PRs opened against the following paths where I've put a lot of work into cleanup and deduplication:
+
+- `lib/systems`
+- `pkgs/stdenv`
+- `pkgs/build-support/cc-wrapper`
+- `pkgs/development/compilers/gcc`
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Apparently CODEOWNERS is how you tell github you want to be notified
+of such things.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243391
+base-commit: bec99c5ae490d47b817c8b0c81246ad045a797d0
