@@ -1,19 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rocksdb: 7.10.2 -> 8.3.2
-Date: Fri, 14 Jul 2023 22:46:39 +0000
-Message-ID: <243546.r1531134533@nixpkgs.nixlore.dev>
-In-Reply-To: <243546@nixpkgs.nixlore.dev>
-References: <243546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.adv_cmds: fix build with clang 16
+Date: Fri, 14 Jul 2023 22:47:04 +0000
+Message-ID: <243540.c1636526707@nixpkgs.nixlore.dev>
+In-Reply-To: <243540@nixpkgs.nixlore.dev>
+References: <243540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243546#pullrequestreview-1531134533
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243540#issuecomment-1636526707
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is it possible to create a derivation that picks out msgcat.h and use it in buildInputs? It's more machinery but I like it as it's more explicit.
 
-diff LGTM
+A derivation local to darwin.adv_cmds?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+> although I am not sure how the file gets into the `gencat` directory
+
+The file doesn’t need to be there. It’s just that it can be found when putting it there, so that was an easy solution.
