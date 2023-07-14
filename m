@@ -1,15 +1,18 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] writeArgbashShellApplication
-Date: Wed, 12 Jul 2023 08:46:24 +0000
-Message-ID: <223144.c1632102139@nixpkgs.nixlore.dev>
-In-Reply-To: <223144@nixpkgs.nixlore.dev>
-References: <223144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss-bridge: 2022-06-14 -> 2023-03-22
+Date: Fri, 14 Jul 2023 05:41:07 +0000
+Message-ID: <223066.c1635304669@nixpkgs.nixlore.dev>
+In-Reply-To: <223066@nixpkgs.nixlore.dev>
+References: <223066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223144#issuecomment-1632102139
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223066#issuecomment-1635304669
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just created #243023 for the writeText file change that causes mass rebuild.  You could wait until it is merged back to master and do the argbash part here on the master branch without mass rebuild. The merge from staging to master would take from two weeks to one month.
+Meanwhile rss-bridge has had some minor non change breaking updates. 
+Should we update to that in this PR or do it separately?
+
+https://github.com/RSS-Bridge/rss-bridge/releases/tag/2023-07-13
