@@ -1,21 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: add darwin support
-Date: Fri, 14 Jul 2023 22:00:31 +0000
-Message-ID: <243510.r1531097812@nixpkgs.nixlore.dev>
-In-Reply-To: <243510@nixpkgs.nixlore.dev>
-References: <243510@nixpkgs.nixlore.dev>
+Subject: Re: List of available haskell packages at hackage should not contain broken packages
+Date: Fri, 14 Jul 2023 22:06:54 +0000
+Message-ID: <243512.c1636495787@nixpkgs.nixlore.dev>
+In-Reply-To: <243512@nixpkgs.nixlore.dev>
+References: <243512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243510#pullrequestreview-1531097812
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243512#issuecomment-1636495787
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM minor some minor comments.
-
-Can you also add:
-```
-__darwinAllowLocalNetworking = true;
-```
-to the derivation so that the tests pass when the Darwin sandbox is enabled?
+We intend to support all package. We just need haskell maintainer
