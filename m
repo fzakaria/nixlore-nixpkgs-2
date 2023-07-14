@@ -1,89 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.28.0 -> 1.28.1
-Date: Fri, 14 Jul 2023 10:31:30 +0000
-Message-ID: <243401.c1635659991@nixpkgs.nixlore.dev>
-In-Reply-To: <243401@nixpkgs.nixlore.dev>
-References: <243401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protoc-gen-es: init at 1.10.0, protoc-gen-connect-es: init at 1.4.0
+Date: Fri, 14 Jul 2023 10:32:13 +0000
+Message-ID: <243432.c1635660799@nixpkgs.nixlore.dev>
+In-Reply-To: <243432@nixpkgs.nixlore.dev>
+References: <243432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243401#issuecomment-1635659991
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-1635660799
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243401` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+For some reason the npm deps for `protoc-gen-es` fail to build:
+```console
+unpacking sources
+unpacking source archive /nix/store/12md47d55g0an07msckkazlynw6y1fz4-source
+source root is source
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+no configure script, doing nothing
+building
+DEBUG 1, out: "/nix/store/k7pzr462jply2x2mrjs9gg9ad1jpy8z1-protoc-gen-es-1.2.1-npm-deps"
+Error: No such file or directory (os error 2)
+```
 
-  4 packages marked as broken and skipped:
+I've added some logging to `prefetch-npm-deps` which can be seen in the output above:
 
-- netbox_3_3
-- peering-manager
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
+https://github.com/NixOS/nixpkgs/blob/a226f103d3ed01e04c68d1a5f0aaf424722fcfcd/pkgs/build-support/node/fetch-npm-deps/src/main.rs#L259-L265
 
-  64 packages built:
+I've tried creating the `$out` directory before invoking `prefetch-npm-deps` or within `prefetch-npm-deps`, but then it'll get a different os error 2 during the consistency validation instead:
+```console
+Validating consistency between /build/source/package-lock.json and /nix/store/k75l3phibjdsqgnbwfgz7mfwrn6r8rhn-protoc-gen-es-1.2.1-npm-deps/package-lock.json
+Error: IO error for operation on /nix/store/k75l3phibjdsqgnbwfgz7mfwrn6r8rhn-protoc-gen-es-1.2.1-npm-deps/_cacache/index-v5: No such file or directory (os error 2)
 
-- alerta-server
-- alerta-server.dist
-- cura
-- gns3-gui
-- gns3-gui.dist
-- gns3-server
-- gns3-server.dist
-- home-assistant-component-tests.sentry
-- ledfx
-- ledfx.dist
-- moodle-dl
-- moodle-dl.dist
-- mozphab
-- mozphab.dist
-- netbox
-- notus-scanner (python310Packages.notus-scanner)
-- notus-scanner.dist (python310Packages.notus-scanner.dist)
-- octoprint
-- octoprint.dist
-- openai-full
-- openai-full.dist
-- ospd-openvas
-- ospd-openvas.dist
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.django-rq
-- python310Packages.django-rq.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.sentry-sdk
-- python310Packages.sentry-sdk.dist
-- python310Packages.skrl
-- python310Packages.skrl.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.wagtail-localize
-- python310Packages.wagtail-localize.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python311Packages.django-rq
-- python311Packages.django-rq.dist
-- python311Packages.notus-scanner
-- python311Packages.notus-scanner.dist
-- python311Packages.sentry-sdk
-- python311Packages.sentry-sdk.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
-- skytemple
-- skytemple.dist
-- tribler
-- tts
-- tts.dist
+Caused by:
+    No such file or directory (os error 2)
+```
+
+The build for `protoc-gen-connect-es` works fine, though, and I can't figure out why it fails for `protoc-gen-es`, especially since the setup is basically identical.
