@@ -1,128 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python311Packages.qcodes: 0.38.1 -> 0.39.0
-Date: Fri, 14 Jul 2023 07:04:16 +0000
-Message-ID: <243416.patch.95864211d262@nixpkgs.nixlore.dev>
-In-Reply-To: <243416@nixpkgs.nixlore.dev>
-References: <243416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpgme: 1.20.0 -> 1.21.0
+Date: Fri, 14 Jul 2023 07:06:32 +0000
+Message-ID: <243417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243416/commits/95864211d262796d7adfc9f8b8aaabfbd7b04950
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243417
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/QCoDeS/Qcodes/releases/tag/v0.39.0
----
- .../python-modules/qcodes/default.nix         | 38 ++++++++++++-------
- 1 file changed, 25 insertions(+), 13 deletions(-)
+###### Description of changes
+Changelog: https://dev.gnupg.org/T6585
 
-diff --git a/pkgs/development/python-modules/qcodes/default.nix b/pkgs/development/python-modules/qcodes/default.nix
-index 783194fdaa91..db565e11d02d 100644
---- a/pkgs/development/python-modules/qcodes/default.nix
-+++ b/pkgs/development/python-modules/qcodes/default.nix
-@@ -10,7 +10,6 @@
- , h5netcdf
- , h5py
- , importlib-metadata
--, importlib-resources
- , ipywidgets
- , ipykernel
- , jsonschema
-@@ -35,6 +34,7 @@
- 
-   # optional
- , qcodes-loop
-+, slack-sdk
- 
-   # test
- , pytestCheckHook
-@@ -51,17 +51,20 @@
- 
- buildPythonPackage rec {
-   pname = "qcodes";
--  version = "0.38.1";
--
--  disabled = pythonOlder "3.8";
-+  version = "0.39.0";
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.9";
-+
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-whUGkRvYQOdYxWoj7qhv2kiiyTwq3ZLLipI424PBzFg=";
-+    sha256 = "sha256-zKn9LN7FBxKUfYSxUV1O6fB2s/B5bQpGDZTrK4DcxmU=";
-   };
- 
--  nativeBuildInputs = [ setuptools versioningit ];
-+  nativeBuildInputs = [
-+    setuptools
-+    versioningit
-+  ];
- 
-   propagatedBuildInputs = [
-     broadbean
-@@ -90,20 +93,20 @@ buildPythonPackage rec {
-     rsa
-   ] ++ lib.optionals (pythonOlder "3.10") [
-     importlib-metadata
--  ] ++ lib.optionals (pythonOlder "3.9") [
--    importlib-resources
-   ];
- 
-   passthru.optional-dependencies = {
-     loop = [
-       qcodes-loop
-     ];
-+    slack = [
-+      slack-sdk
-+    ];
-   };
- 
-   __darwinAllowLocalNetworking = true;
- 
-   nativeCheckInputs = [
--    pytestCheckHook
-     deepdiff
-     hypothesis
-     lxml
-@@ -111,25 +114,34 @@ buildPythonPackage rec {
-     pytest-mock
-     pytest-rerunfailures
-     pytest-xdist
-+    pytestCheckHook
-     pyvisa-sim
-     sphinx
-   ];
- 
-+  pytestFlagsArray = [
-+    # Follow upstream with settings
-+    "--durations=20"
-+  ];
-+
-   disabledTestPaths = [
-     # depends on qcodes-loop, causing a cyclic dependency
-     "qcodes/tests/dataset/measurement/test_load_legacy_data.py"
-   ];
- 
--  pythonImportsCheck = [ "qcodes" ];
-+  pythonImportsCheck = [
-+    "qcodes"
-+  ];
- 
-   postInstall = ''
-     export HOME="$TMPDIR"
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     homepage = "https://qcodes.github.io/Qcodes/";
-     description = "Python-based data acquisition framework";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ evilmav ];
-+    changelog = "https://github.com/QCoDeS/Qcodes/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ evilmav ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+closes https://github.com/NixOS/nixpkgs/pull/243455
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243417
+base-commit: 06e7a18235e7f9bda0207a0e8018a74d36dca0f9
