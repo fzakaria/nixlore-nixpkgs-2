@@ -1,61 +1,15 @@
-From: "dmo" <dmo@dmo>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] removed accidentally modifications of arandr
-Date: Fri, 14 Jul 2023 07:50:00 +0000
-Message-ID: <243425.patch.d16451973235@nixpkgs.nixlore.dev>
-In-Reply-To: <243425@nixpkgs.nixlore.dev>
-References: <243425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 24.1.4 -> 25.0.1
+Date: Fri, 14 Jul 2023 07:50:04 +0000
+Message-ID: <243360.merged.1689321004@nixpkgs.nixlore.dev>
+In-Reply-To: <243360@nixpkgs.nixlore.dev>
+References: <243360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243425/commits/d164519732354147cf59dedc666536c6b2c14ca1
-X-GitHub-Login: borg1622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243360
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/arandr/default.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/tools/X11/arandr/default.nix b/pkgs/tools/X11/arandr/default.nix
-index 07f6acc8f2c8..6c4c89e88887 100644
---- a/pkgs/tools/X11/arandr/default.nix
-+++ b/pkgs/tools/X11/arandr/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchurl
--, fetchFromGitLab
- , python3Packages
- , gobject-introspection
- , gsettings-desktop-schemas
-@@ -14,13 +13,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "arandr";
--  version = "0.1.11";
-+  version = "0.1.10";
- 
--  src = fetchFromGitLab {
--    owner = "${pname}"; 
--    repo = "${pname}"; 
--    rev = "${version}";
--    sha256 = "sha256-nQtfOKAnWKsy2DmvtRGJa4+Y9uGgX41BeHpd9m4d9YA=";
-+  src = fetchurl {
-+    url = "https://christian.amsuess.com/tools/arandr/files/${pname}-${version}.tar.gz";
-+    sha256 = "135q0llvm077jil2fr92ssw3p095m4r8jfj0lc5rr3m71n4srj6v";
-   };
- 
-   preBuild = ''
-@@ -34,10 +31,10 @@ buildPythonApplication rec {
-   nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
-   propagatedBuildInputs = [ xrandr pygobject3 ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://christian.amsuess.com/tools/arandr/";
-     description = "A simple visual front end for XRandR";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ domenkozar ];
-+    license = lib.licenses.gpl3;
-+    maintainers = [ lib.maintainers.domenkozar ];
-   };
- }
+Merged into master as 57932eebe8c472a06e54a4d5404605f8ea46dd3b.
