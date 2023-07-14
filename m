@@ -1,29 +1,38 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Fri, 14 Jul 2023 14:45:30 +0000
-Message-ID: <237439.rc1263821818@nixpkgs.nixlore.dev>
-In-Reply-To: <237439.rc1262988134@nixpkgs.nixlore.dev>
-References: <237439@nixpkgs.nixlore.dev> <237439.rc1262988134@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2023 14:51:30 +0000
+Message-ID: <237439.rc1263829343@nixpkgs.nixlore.dev>
+In-Reply-To: <237439.rc1263005997@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev> <237439.rc1263005997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1263821818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1263829343
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/file-structure.chapter.md b/doc/contributing/file-structure.chapter.md
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/top-level/named-hierarchy-files.nix b/pkgs/top-level/named-hierarchy-files.nix
+> @@ -0,0 +1,108 @@
 > [...]
-> +Nixpkgs is roughly organized in the following structure:
+> +        (name: _: baseDirectory + "/${shard}/${name}/package.nix")
+> +        (readDir (baseDirectory + "/${shard}"));
 > +
-> +- `doc`: Sources and infrastructure for this manual, see also [](#chap-contributing)
-> +- `lib`: Library functions and inlined sources for [](#part-lib)
-> +- `nixos`: NixOS, see the [Development section in the NixOS manual](https://nixos.org/nixos/manual/#ch-development)
-> +- `pkgs`: Entry-points, packages, builders
-> +  - `top-level`: Entrypoints, package set aggregations
-> +    - `impure.nix`, `default.nix`, `config.nix`: Root entry-point (`import <nixpkgs>`) function definition
+> +  # Merge the name mappings of all shards between the indices start (inclusive) and end (exclusive)
+> +  # This ignores any potential duplicates for efficiency
+> +  # Invariant: start < end
+> +  # Type: Int -> Int -> AttrsOf Path
+> +  binaryMerge = start: end:
 
-`pkgs/top-level/default.nix` has been recommended as an entrypoint with fewer eval impurities, but perhaps only informally.
+I guess I'm extrapolating from
+ - name changes are not observable by callers
+ - names used in a function implementation aren't always optimal, either for brevity or to avoid shadowing something in their scope
 
-`config.nix` may be involved in the implementation of the entrypoint-function, but so is `stage.nix` or basically anything. So `config.nix` is not special in this regard. What is the difference between a dependency like `config.nix` or `lib.evalModules` or `stage.nix` which are equally necessary for the entrypoint to work? Without any of those, you don't get anything from the entrypoint.
+Combining those, you may conclude that argument names should not be considered as part of the public interface, although it is somewhat subjective.
+
+I suppose you could use an `assert`, or a commented out one so we don't have to think too much about performance
+```suggestion
+  # Type: Int -> Int -> AttrsOf Path
+  binaryMerge = start: end:
+    # assert start < end;
+```
