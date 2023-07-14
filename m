@@ -1,19 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test.cross.mbuffer: init
-Date: Fri, 14 Jul 2023 19:22:35 +0000
-Message-ID: <243248.r1530875818@nixpkgs.nixlore.dev>
-In-Reply-To: <243248@nixpkgs.nixlore.dev>
-References: <243248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.youtube-quality: replace with mpvScripts.quality-menu v4.1.0
+Date: Fri, 14 Jul 2023 19:24:18 +0000
+Message-ID: <243354.c1636312136@nixpkgs.nixlore.dev>
+In-Reply-To: <243354@nixpkgs.nixlore.dev>
+References: <243354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243248#pullrequestreview-1530875818
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243354#issuecomment-1636312136
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Test fails for me as expected on `x86_64-linux`.
-
-Reviewed-by: Majiir <Majiir@users.noreply.github.com>
+ Nice work!
