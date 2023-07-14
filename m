@@ -1,45 +1,57 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrcpy: 2.1 -> 2.1.1
-Date: Fri, 14 Jul 2023 21:38:55 +0000
-Message-ID: <243543.patch.7e9f41c295c2@nixpkgs.nixlore.dev>
-In-Reply-To: <243543@nixpkgs.nixlore.dev>
-References: <243543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tunnelx: minor refactor and cleanup
+Date: Fri, 14 Jul 2023 21:47:13 +0000
+Message-ID: <243521.c1636477200@nixpkgs.nixlore.dev>
+In-Reply-To: <243521@nixpkgs.nixlore.dev>
+References: <243521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243543/commits/7e9f41c295c2fae84fa0d40efacf1bfa933220d2
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243521#issuecomment-1636477200
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Genymobile/scrcpy/compare/v2.1...v2.1.1
----
- pkgs/misc/scrcpy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Okay, I source dived and checked the `survex` executables `tunnelx` uses; they all start with this patch, even the `aven` GUI. Can't guarantee that this hasn't broken *something* on the `survex` side but it's clearly an improvement over the status quo; I'm going to call this good enough:
 
-diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
-index d6fb53dd86d9..78d37b9480a4 100644
---- a/pkgs/misc/scrcpy/default.nix
-+++ b/pkgs/misc/scrcpy/default.nix
-@@ -16,10 +16,10 @@
- }:
+```nix
+diff --git a/pkgs/applications/gis/tunnelx/default.nix b/pkgs/applications/gis/tunnelx/default.nix
+index 174796b3bf5..21cc485e752 100644
+--- a/pkgs/applications/gis/tunnelx/default.nix
++++ b/pkgs/applications/gis/tunnelx/default.nix
+@@ -36,9 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
  
- let
--  version = "2.1";
-+  version = "2.1.1";
-   prebuilt_server = fetchurl {
-     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
--    sha256 = "sha256-W4vxlAJkuTDHGhxhTFfaIkf1Ky1CQLyoZcxtNm3/Zog=";
-+    sha256 = "sha256-lVjbbFZ0Oh3AOzj1mAH7QOkcyJH4/AyJ5bCwZ3YfFI4=";
-   };
- in
- stdenv.mkDerivation rec {
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     owner = "Genymobile";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-M5zOKwqQ0y70gsI+c0Or7hUzz4fH/8DqcOeKq4Vryc4=";
-+    sha256 = "sha256-SRIQqmvqB1kudUvt0HTFPMdk7MLWEcK2jOT0on1rh+E=";
-   };
+     mkdir -p $out/bin $out/java
+     cp -r symbols Tunnel tutorials $out/java
++    # `SURVEX_EXECUTABLE_DIR` must include trailing slash
+     makeWrapper ${jre}/bin/java $out/bin/tunnelx \
+       --add-flags "-cp $out/java Tunnel.MainBox" \
+-      --set SURVEX_EXECUTABLE_DIR ${lib.getBin survex}/bin \
++      --set SURVEX_EXECUTABLE_DIR ${lib.getBin survex}/bin/ \
+       --set TUNNEL_USER_DIR $out/java/
  
-   #   display.c: When run without a hardware accelerator, this allows the command to continue working rather than failing unexpectedly.
+     runHook postInstall
+diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
+index b23cd02220b..6f2098ea477 100644
+--- a/pkgs/applications/misc/survex/default.nix
++++ b/pkgs/applications/misc/survex/default.nix
+@@ -45,14 +45,16 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     ffmpeg
+     glib
+-    libGLU
+-    mesa
+     proj
+     wxGTK32
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     Carbon
+     Cocoa
+   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    # TODO: libGLU doesn't build for macOS because of Mesa issues
++    # (#233265); is it required for anything?
++    libGLU
++    mesa
+     libICE
+     libX11
+   ];
+```
