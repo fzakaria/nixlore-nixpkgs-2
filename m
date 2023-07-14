@@ -1,57 +1,38 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tunnelx: minor refactor and cleanup
-Date: Fri, 14 Jul 2023 21:47:13 +0000
-Message-ID: <243521.c1636477200@nixpkgs.nixlore.dev>
-In-Reply-To: <243521@nixpkgs.nixlore.dev>
-References: <243521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bitw: init at unstable-2023-04-08
+Date: Fri, 14 Jul 2023 21:51:19 +0000
+Message-ID: <243544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243521#issuecomment-1636477200
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243544
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I source dived and checked the `survex` executables `tunnelx` uses; they all start with this patch, even the `aven` GUI. Can't guarantee that this hasn't broken *something* on the `survex` side but it's clearly an improvement over the status quo; I'm going to call this good enough:
+###### Description of changes
 
-```nix
-diff --git a/pkgs/applications/gis/tunnelx/default.nix b/pkgs/applications/gis/tunnelx/default.nix
-index 174796b3bf5..21cc485e752 100644
---- a/pkgs/applications/gis/tunnelx/default.nix
-+++ b/pkgs/applications/gis/tunnelx/default.nix
-@@ -36,9 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     mkdir -p $out/bin $out/java
-     cp -r symbols Tunnel tutorials $out/java
-+    # `SURVEX_EXECUTABLE_DIR` must include trailing slash
-     makeWrapper ${jre}/bin/java $out/bin/tunnelx \
-       --add-flags "-cp $out/java Tunnel.MainBox" \
--      --set SURVEX_EXECUTABLE_DIR ${lib.getBin survex}/bin \
-+      --set SURVEX_EXECUTABLE_DIR ${lib.getBin survex}/bin/ \
-       --set TUNNEL_USER_DIR $out/java/
- 
-     runHook postInstall
-diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
-index b23cd02220b..6f2098ea477 100644
---- a/pkgs/applications/misc/survex/default.nix
-+++ b/pkgs/applications/misc/survex/default.nix
-@@ -45,14 +45,16 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     ffmpeg
-     glib
--    libGLU
--    mesa
-     proj
-     wxGTK32
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     Carbon
-     Cocoa
-   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    # TODO: libGLU doesn't build for macOS because of Mesa issues
-+    # (#233265); is it required for anything?
-+    libGLU
-+    mesa
-     libICE
-     libX11
-   ];
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243544
+base-commit: 46ae0210ce163b3cba6c7da08840c1d63de9c701
