@@ -1,19 +1,22 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protoc-gen-es: init at 1.10.0, protoc-gen-connect-es: init at 1.4.0
-Date: Fri, 14 Jul 2023 12:08:23 +0000
-Message-ID: <243432.c1635770496@nixpkgs.nixlore.dev>
-In-Reply-To: <243432@nixpkgs.nixlore.dev>
-References: <243432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: supply Rust compiler for M115+
+Date: Fri, 14 Jul 2023 12:08:31 +0000
+Message-ID: <243319.rc1263661159@nixpkgs.nixlore.dev>
+In-Reply-To: <243319.rc1263652174@nixpkgs.nixlore.dev>
+References: <243319@nixpkgs.nixlore.dev> <243319.rc1263652174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-1635770496
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243319#discussion_r1263661159
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lilyinstarlight, ah, thank you. It's indeed been quite painful to debug this.
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -308,6 +309,11 @@ let
+>        # To fix the build as we don't provide libffi_pic.a
+>        # (ld.lld: error: unable to find library -l:libffi_pic.a):
+>        use_system_libffi = true;
+> +    } // optionalAttrs (chromiumVersionAtLeast "115") {
 
-Yeah, sorry about that 😅
-
-I've opened #243458 with a better error message and an escape hatch if someone really was trying to generate an empty cache for some reason
+Fixed, made this conditional for 115+ only later and didn't rebuild.
