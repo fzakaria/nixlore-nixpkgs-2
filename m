@@ -1,19 +1,21 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protoc-gen-es: init at 1.10.0, protoc-gen-connect-es: init at 1.4.0
-Date: Fri, 14 Jul 2023 16:40:05 +0000
-Message-ID: <243432.c1636109017@nixpkgs.nixlore.dev>
-In-Reply-To: <243432@nixpkgs.nixlore.dev>
-References: <243432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dnf5: init at 5.0.15
+Date: Fri, 14 Jul 2023 16:40:17 +0000
+Message-ID: <243437.r1530616173@nixpkgs.nixlore.dev>
+In-Reply-To: <243437@nixpkgs.nixlore.dev>
+References: <243437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-1636109017
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243437#pullrequestreview-1530616173
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Same problem when I completely regenerate the `package-lock.json` instead of using `npm-lockfile-fix`.
+Changes requested.
 
-Did you update the `npmDepsHash`? I just downloaded the diff from this PR and the hash was wrong on my system
+Hi !
 
-After fixing the hash, the build still fails but that's due to missing type stubs for typescript
+Thanks for your first contribution!
+
+I added a few remarks, let me know if you need some help.
