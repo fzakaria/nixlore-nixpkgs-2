@@ -1,78 +1,42 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "viluon" <viluon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install Python3Full OpenAI module
-Date: Fri, 14 Jul 2023 11:06:56 +0000
-Message-ID: <243294.c1635699916@nixpkgs.nixlore.dev>
-In-Reply-To: <243294@nixpkgs.nixlore.dev>
-References: <243294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ccemux: 1.1.1 -> unstable-2023-07-08
+Date: Fri, 14 Jul 2023 11:09:50 +0000
+Message-ID: <243451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243294#issuecomment-1635699916
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243451
+X-GitHub-Login: viluon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-greetings !
+I am new to this. The change is trivial, but I'm not familiar with the testing & approval process. The assigned version string may be against best practices. Apologies for any extra work incurred.
 
-Thank you for your report
+###### Description of changes
 
-unfortunately I can not reproduce the issue
+Updating to CC:Tweaked 1.106.1. There haven't been new releases of CCEmuX in over 4 years, but the underlying version of CC:Tweaked keeps changing. [Full changelog](https://github.com/CCEmuX/CCEmuX/compare/v1.1.1...989cfe52a0458b991e0a7d87edec81d3fef472ac).
 
-here is what i tried
-```
-git status
-On branch nixos-23.05
-Your branch is up to date with 'origin/nixos-23.05'.
+###### Things done
 
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-	modified:   pkgs/development/python-modules/apache-beam/default.nix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-no changes added to commit (use "git add" and/or "git commit -a")
-
-[kirillvr@osaka:~/nixpkgs]$ nix repl 
-Welcome to Nix 2.15.1. Type :? for help.
-
-nix-repl> :l
-Added 19190 variables.
-
-nix-repl> (pkgs.python3Full.withPackages(ps: with ps; [ pydub pygame pyautogui openai ]))
-«derivation /nix/store/ngccygd5a2pqbsxhp400dxmrdmsxw7mj-python3-3.10.12-env.drv»
-
-nix-repl> :b (pkgs.python3Full.withPackages(ps: with ps; [ pydub pygame pyautogui openai ]))
-
-This derivation produced the following outputs:
-  out -> /nix/store/3sb4w9342p69iljn5a9mqmzb25m1ds9k-python3-3.10.12-env
-
-nix-repl> 
-
-[kirillvr@osaka:~/nixpkgs]$ ./result/
-bin/         lib/         nix-support/ 
-
-[kirillvr@osaka:~/nixpkgs]$ ./result/bin/
-openai           .openai-wrapped  
-
-[kirillvr@osaka:~/nixpkgs]$ ./result/bin/openai --help
-usage: openai [-h] [-V] [-v] [-b API_BASE] [-k API_KEY] [-p PROXY [PROXY ...]] [-o ORGANIZATION] {api,tools,wandb} ...
-
-positional arguments:
-  {api,tools,wandb}
-    api                 Direct API calls
-    tools               Client side tools for convenience
-    wandb               Logging with Weights & Biases
-
-options:
-  -h, --help            show this help message and exit
-  -V, --version         show program's version number and exit
-  -v, --verbose         Set verbosity.
-  -b API_BASE, --api-base API_BASE
-                        What API base url to use.
-  -k API_KEY, --api-key API_KEY
-                        What API key to use.
-  -p PROXY [PROXY ...], --proxy PROXY [PROXY ...]
-                        What proxy to use.
-  -o ORGANIZATION, --organization ORGANIZATION
-                        Which organization to run as (will use your default organization if not specified)
-```
-I think the steps to reproduce that you have provided are adequate, however I since I am not sure what to try, do you mind cloning nixpkgs repo and following steps I've tried ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243451
+base-commit: f465da166263bc0d4b39dfd4ca28b777c92d4b73
