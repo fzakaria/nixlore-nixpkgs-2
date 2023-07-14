@@ -1,41 +1,81 @@
-From: "thyol" <thyol@users.noreply.github.com>
+From: "thyol" <thyol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyrodigal: init
-Date: Fri, 14 Jul 2023 20:52:40 +0000
-Message-ID: <243541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python30Packages.pyrodigal: init at 2.2.0
+Date: Fri, 14 Jul 2023 20:52:41 +0000
+Message-ID: <243541.patch.bb81d55a813b@nixpkgs.nixlore.dev>
+In-Reply-To: <243541@nixpkgs.nixlore.dev>
+References: <243541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243541/commits/bb81d55a813b0a8e23f2fb3f456c945cef694af0
 X-GitHub-Login: thyol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> Cython bindings and Python interface to Prodigal, an ORF finder for genomes and metagenomes. Now with SIMD!
-https://github.com/althonos/pyrodigal
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243541
-base-commit: c58bd8261fde336b04fb69c57171d33c7342f8a5
+ .../python-modules/pyrodigal/default.nix      | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyrodigal/default.nix
+
+diff --git a/pkgs/development/python-modules/pyrodigal/default.nix b/pkgs/development/python-modules/pyrodigal/default.nix
+new file mode 100644
+index 000000000000..ba0a17503e77
+--- /dev/null
++++ b/pkgs/development/python-modules/pyrodigal/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, cython
++, archspec
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pyrodigal";
++  version = "2.2.0";
++
++  format = "setuptools";
++
++  src = fetchPypi {
++    pname = "pyrodigal";
++    inherit version;
++    hash = "sha256-1RZXeqb4F3ryDRdsB1e7zhc2Ha+1z/wosqMs/xJWwyU=";
++  };
++
++  propagatedBuildInputs = [ archspec ];
++
++  nativeBuildInputs = [ cython ];
++
++  doCheck = false;
++
++  pythonImportsCheck = [ "pyrodigal" ];
++
++  sandboxProfile = ''
++    # Used by archspec to detect the CPU when importing pyrodigal.
++    (allow process-exec (literal "/usr/sbin/sysctl"))
++  '';
++
++  meta = {
++    description = "Cython bindings and Python interface to Prodigal, an ORF finder for genomes and metagenomes";
++    homepage = "https://github.com/althonos/pyrodigal";
++    license = lib.licenses.gpl3Only;
++    changelog = "https://github.com/althonos/pyrodigal/blob/v${version}/CHANGELOG.md";
++    maintainers = with lib.maintainers; [ thyol ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a94ab6135041..a27f8351cb8c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7772,6 +7772,8 @@ self: super: with self; {
+ 
+   pyproject-hooks = callPackage ../development/python-modules/pyproject-hooks { };
+ 
++  pyrodigal = callPackage ../development/python-modules/pyrodigal { };
++
+   pypsrp = callPackage ../development/python-modules/pypsrp { };
+ 
+   phpserialize = callPackage ../development/python-modules/phpserialize { };
