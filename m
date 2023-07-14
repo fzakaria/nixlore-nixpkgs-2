@@ -1,40 +1,45 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrcpy: 2.1 -> 2.1.1
-Date: Fri, 14 Jul 2023 21:38:54 +0000
-Message-ID: <243543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scrcpy: 2.1 -> 2.1.1
+Date: Fri, 14 Jul 2023 21:38:55 +0000
+Message-ID: <243543.patch.7e9f41c295c2@nixpkgs.nixlore.dev>
+In-Reply-To: <243543@nixpkgs.nixlore.dev>
+References: <243543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243543/commits/7e9f41c295c2fae84fa0d40efacf1bfa933220d2
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Diff: https://github.com/Genymobile/scrcpy/compare/v2.1...v2.1.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243543
-base-commit: afd92f23e3bcee2504a2fce54d81f80a4d18a2f0
+ pkgs/misc/scrcpy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+index d6fb53dd86d9..78d37b9480a4 100644
+--- a/pkgs/misc/scrcpy/default.nix
++++ b/pkgs/misc/scrcpy/default.nix
+@@ -16,10 +16,10 @@
+ }:
+ 
+ let
+-  version = "2.1";
++  version = "2.1.1";
+   prebuilt_server = fetchurl {
+     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
+-    sha256 = "sha256-W4vxlAJkuTDHGhxhTFfaIkf1Ky1CQLyoZcxtNm3/Zog=";
++    sha256 = "sha256-lVjbbFZ0Oh3AOzj1mAH7QOkcyJH4/AyJ5bCwZ3YfFI4=";
+   };
+ in
+ stdenv.mkDerivation rec {
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     owner = "Genymobile";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-M5zOKwqQ0y70gsI+c0Or7hUzz4fH/8DqcOeKq4Vryc4=";
++    sha256 = "sha256-SRIQqmvqB1kudUvt0HTFPMdk7MLWEcK2jOT0on1rh+E=";
+   };
+ 
+   #   display.c: When run without a hardware accelerator, this allows the command to continue working rather than failing unexpectedly.
