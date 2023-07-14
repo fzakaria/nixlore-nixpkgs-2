@@ -1,194 +1,118 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python310Packages.jaraco-logging: rename from jaraco_logging
-Date: Fri, 14 Jul 2023 22:40:56 +0000
-Message-ID: <243549.patch.00a63233caeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python310Packages.jaraco-stream: rename from jaraco_stream
+Date: Fri, 14 Jul 2023 22:40:57 +0000
+Message-ID: <243549.patch.0811561af67b@nixpkgs.nixlore.dev>
 In-Reply-To: <243549@nixpkgs.nixlore.dev>
 References: <243549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243549/commits/00a63233caeb7019d9513c64a65b2200b13fde80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243549/commits/0811561af67bdef7b932f6f8868cda8361dd4266
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/irc/default.nix            |  4 +-
- .../python-modules/jaraco-logging/default.nix | 44 +++++++++++++++++++
- .../python-modules/jaraco-net/default.nix     |  4 +-
- .../python-modules/jaraco_logging/default.nix | 44 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 +-
- 6 files changed, 50 insertions(+), 49 deletions(-)
- create mode 100644 pkgs/development/python-modules/jaraco-logging/default.nix
- delete mode 100644 pkgs/development/python-modules/jaraco_logging/default.nix
+ .../development/python-modules/irc/default.nix |  4 ++--
+ .../python-modules/jaraco-stream/default.nix   | 18 ++++++++++++++++++
+ .../python-modules/jaraco_stream/default.nix   | 17 -----------------
+ pkgs/top-level/python-aliases.nix              |  1 +
+ pkgs/top-level/python-packages.nix             |  2 +-
+ 5 files changed, 22 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jaraco-stream/default.nix
+ delete mode 100644 pkgs/development/python-modules/jaraco_stream/default.nix
 
 diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
-index e262d0226b3f..770c1904aaea 100644
+index 770c1904aaea..e252987e3fb0 100644
 --- a/pkgs/development/python-modules/irc/default.nix
 +++ b/pkgs/development/python-modules/irc/default.nix
-@@ -3,7 +3,7 @@
- , fetchPypi
- , isPy3k
+@@ -5,7 +5,7 @@
  , six
--, jaraco_logging
-+, jaraco-logging
+ , jaraco-logging
  , jaraco-text
- , jaraco_stream
+-, jaraco_stream
++, jaraco-stream
  , pytz
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     six
+ , jaraco-itertools
+ , setuptools-scm
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
      importlib-metadata
--    jaraco_logging
-+    jaraco-logging
+     jaraco-logging
      jaraco-text
-     jaraco_stream
+-    jaraco_stream
++    jaraco-stream
      pytz
-diff --git a/pkgs/development/python-modules/jaraco-logging/default.nix b/pkgs/development/python-modules/jaraco-logging/default.nix
+     jaraco-itertools
+     jaraco-collections
+diff --git a/pkgs/development/python-modules/jaraco-stream/default.nix b/pkgs/development/python-modules/jaraco-stream/default.nix
 new file mode 100644
-index 000000000000..e6cd8e253dd8
+index 000000000000..b7befef92757
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaraco-logging/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools
-+, setuptools-scm
-+, tempora
-+, six
-+}:
++++ b/pkgs/development/python-modules/jaraco-stream/default.nix
+@@ -0,0 +1,18 @@
++{ buildPythonPackage, fetchPypi, setuptools-scm, six }:
 +
 +buildPythonPackage rec {
-+  pname = "jaraco-logging";
-+  version = "3.1.2";
-+  format = "pyproject";
++  pname = "jaraco-stream";
++  version = "3.0.3";
 +
 +  src = fetchPypi {
-+    pname = "jaraco.logging";
++    pname = "jaraco.stream";
 +    inherit version;
-+    hash = "sha256-k6cLizdnd5rWx7Vu6YV5ztd7afFqu8rnSfYsLFnmeTE=";
++    sha256 = "3af4b0441090ee65bd6dde930d29f93f50c4a2fe6048e2a9d288285f5e4dc441";
 +  };
 +
 +  pythonNamespaces = [ "jaraco" ];
 +
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    tempora
-+    six
-+  ];
-+
-+  # test no longer packaged with pypi
 +  doCheck = false;
-+
-+  pythonImportsCheck = [ "jaraco.logging" ];
-+
-+  meta = with lib; {
-+    description = "Support for Python logging facility";
-+    homepage = "https://github.com/jaraco/jaraco.logging";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-+  };
++  buildInputs = [ setuptools-scm ];
++  propagatedBuildInputs = [ six ];
 +}
-diff --git a/pkgs/development/python-modules/jaraco-net/default.nix b/pkgs/development/python-modules/jaraco-net/default.nix
-index e411e84ee146..565395d84023 100644
---- a/pkgs/development/python-modules/jaraco-net/default.nix
-+++ b/pkgs/development/python-modules/jaraco-net/default.nix
-@@ -12,7 +12,7 @@
- , requests
- , feedparser
- , jaraco-text
--, jaraco_logging
-+, jaraco-logging
- , jaraco-email
- , jaraco-functools
- , jaraco-collections
-@@ -59,7 +59,7 @@ buildPythonPackage rec {
-     requests
-     feedparser
-     jaraco-text
--    jaraco_logging
-+    jaraco-logging
-     jaraco-email
-     jaraco-functools
-     jaraco-collections
-diff --git a/pkgs/development/python-modules/jaraco_logging/default.nix b/pkgs/development/python-modules/jaraco_logging/default.nix
+diff --git a/pkgs/development/python-modules/jaraco_stream/default.nix b/pkgs/development/python-modules/jaraco_stream/default.nix
 deleted file mode 100644
-index e6cd8e253dd8..000000000000
---- a/pkgs/development/python-modules/jaraco_logging/default.nix
+index 48a5085f7928..000000000000
+--- a/pkgs/development/python-modules/jaraco_stream/default.nix
 +++ /dev/null
-@@ -1,44 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, setuptools
--, setuptools-scm
--, tempora
--, six
--}:
+@@ -1,17 +0,0 @@
+-{ buildPythonPackage, fetchPypi, setuptools-scm, six }:
 -
 -buildPythonPackage rec {
--  pname = "jaraco-logging";
--  version = "3.1.2";
--  format = "pyproject";
+-  pname = "jaraco.stream";
+-  version = "3.0.3";
 -
 -  src = fetchPypi {
--    pname = "jaraco.logging";
--    inherit version;
--    hash = "sha256-k6cLizdnd5rWx7Vu6YV5ztd7afFqu8rnSfYsLFnmeTE=";
+-    inherit pname version;
+-    sha256 = "3af4b0441090ee65bd6dde930d29f93f50c4a2fe6048e2a9d288285f5e4dc441";
 -  };
 -
 -  pythonNamespaces = [ "jaraco" ];
 -
--  nativeBuildInputs = [
--    setuptools
--    setuptools-scm
--  ];
--
--  propagatedBuildInputs = [
--    tempora
--    six
--  ];
--
--  # test no longer packaged with pypi
 -  doCheck = false;
--
--  pythonImportsCheck = [ "jaraco.logging" ];
--
--  meta = with lib; {
--    description = "Support for Python logging facility";
--    homepage = "https://github.com/jaraco/jaraco.logging";
--    license = licenses.mit;
--    maintainers = with maintainers; [ ];
--  };
+-  buildInputs = [ setuptools-scm ];
+-  propagatedBuildInputs = [ six ];
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 76706f0755cd..9df080958f8d 100644
+index 9df080958f8d..8aa2b0d21b7b 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -159,6 +159,7 @@ mapAliases ({
-   jaraco_collections = jaraco-collections; # added 2023-07-14
-   jaraco_functools = jaraco-functools; # added 2023-07-14
+@@ -161,6 +161,7 @@ mapAliases ({
    jaraco_itertools = jaraco-itertools; # added 2023-07-14
-+  jaraco_logging = jaraco-logging; # added 2023-07-14
+   jaraco_logging = jaraco-logging; # added 2023-07-14
    jaraco_text = jaraco-text; # added 2023-07-14
++  jaraco_stream = jaraco-stream; # added 2023-07-14
    JayDeBeApi = jaydebeapi; # added 2023-02-19
    jinja2_time = jinja2-time; # added 2022-11-07
+   JPype1 = jpype1; # added 2023-02-19
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 90995a380c31..638c7f38f4e7 100644
+index 638c7f38f4e7..0c128fbdff12 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5217,7 +5217,7 @@ self: super: with self; {
- 
-   jaraco-itertools = callPackage ../development/python-modules/jaraco-itertools { };
- 
--  jaraco_logging = callPackage ../development/python-modules/jaraco_logging { };
-+  jaraco-logging = callPackage ../development/python-modules/jaraco-logging { };
+@@ -5221,7 +5221,7 @@ self: super: with self; {
  
    jaraco-net = callPackage ../development/python-modules/jaraco-net { };
+ 
+-  jaraco_stream = callPackage ../development/python-modules/jaraco_stream { };
++  jaraco-stream = callPackage ../development/python-modules/jaraco-stream { };
+ 
+   jaraco-test = callPackage ../development/python-modules/jaraco-test { };
  
