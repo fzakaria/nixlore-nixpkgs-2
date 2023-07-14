@@ -1,15 +1,23 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keyd: add support for multiple configuration in different files
-Date: Fri, 14 Jul 2023 22:07:55 +0000
-Message-ID: <243271.r1531106259@nixpkgs.nixlore.dev>
-In-Reply-To: <243271@nixpkgs.nixlore.dev>
-References: <243271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages_testing_bcachefs: enable quota, POSIX ACL and useful debugging for tx
+Date: Fri, 14 Jul 2023 22:11:06 +0000
+Message-ID: <243516.rc1264210770@nixpkgs.nixlore.dev>
+In-Reply-To: <243516.patch.9895d0b0c50d@nixpkgs.nixlore.dev>
+References: <243516@nixpkgs.nixlore.dev> <243516.patch.9895d0b0c50d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243271#pullrequestreview-1531106259
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243516#discussion_r1264210770
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we should also add `mkRemovedOptionModule`s for those that went away, with a note on how to get the old behavior back.
+> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+> @@ -32,6 +32,13 @@
+>          sha256 = diffHash;
+>        };
+>  
+> -      extraConfig = "BCACHEFS_FS m";
+> +      extraConfig = ''
+
+Tangential, but should we move this to structuredExtraConfig? That way things like the comments here won't cause rebuilds when changed.
