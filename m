@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenvBootstrapTools: use cctools-port
-Date: Fri, 14 Jul 2023 22:32:53 +0000
-Message-ID: <243527.c1636514945@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2023 22:36:20 +0000
+Message-ID: <243527.c1636517445@nixpkgs.nixlore.dev>
 In-Reply-To: <243527@nixpkgs.nixlore.dev>
 References: <243527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243527#issuecomment-1636514945
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243527#issuecomment-1636517445
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have a PR in #243440 addressing this problem in a different way. I don't have a strong opinion on which one we take. Which one do you prefer?
-
-I don’t feel strongly either way. If your change (presumably using `isMachO` to test?) produces a working bootstrap tools, it’s probably more forward-looking than continuing to use cctools-port. On the other hand, the stdenv bootstrap starts from cctools-port and builds from there.
+I admit I don't know exactly what that bootstrap tools job is testing, but indeed restricting `strip` and `install_name_tool` to running only on files that pass `isMachO` fixes the test locally for me.
