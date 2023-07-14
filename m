@@ -1,52 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asterisk: use latest python for update script
-Date: Fri, 14 Jul 2023 14:38:40 +0000
-Message-ID: <243491.patch.2289a489c2d0@nixpkgs.nixlore.dev>
-In-Reply-To: <243491@nixpkgs.nixlore.dev>
-References: <243491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: patch an upstream bug in --strip-debug
+Date: Fri, 14 Jul 2023 14:40:05 +0000
+Message-ID: <243384.rc1263816150@nixpkgs.nixlore.dev>
+In-Reply-To: <243384.rc1263810781@nixpkgs.nixlore.dev>
+References: <243384@nixpkgs.nixlore.dev> <243384.rc1263810781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243491/commits/2289a489c2d0ba213692b388e643c7b3fb8aaeeb
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243384#discussion_r1263816150
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/asterisk/default.nix | 4 ++--
- pkgs/servers/asterisk/update.py   | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+> @@ -33,6 +33,10 @@ stdenv.mkDerivation rec {
+>      mimalloc
+>    ];
+>  
+> +  patches = [
+> +    ./fix-debug-strip.patch # fix --debug-strip; https://github.com/rui314/mold/pull/1038
 
-diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
-index c49e5696a676..49afdf7348bd 100644
---- a/pkgs/servers/asterisk/default.nix
-+++ b/pkgs/servers/asterisk/default.nix
-@@ -28,7 +28,7 @@
- , libtool
- , automake
- , fetchpatch
--, python39
-+, python3
- , writeScript
- , withOpus ? true
- , ldapSupport ? false
-@@ -193,7 +193,7 @@ let
-       })
-     (lib.importJSON ./versions.json);
- 
--  updateScript_python = python39.withPackages (p: with p; [ packaging beautifulsoup4 requests ]);
-+  updateScript_python = python3.withPackages (p: with p; [ packaging beautifulsoup4 requests ]);
-   updateScript = writeScript "asterisk-update" ''
-     #!/usr/bin/env bash
-     exec ${updateScript_python}/bin/python ${toString ./update.py}
-diff --git a/pkgs/servers/asterisk/update.py b/pkgs/servers/asterisk/update.py
-index f8804744956f..905f396284ca 100755
---- a/pkgs/servers/asterisk/update.py
-+++ b/pkgs/servers/asterisk/update.py
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i python3 -p python39 python39.pkgs.packaging python39.pkgs.beautifulsoup4 python39.pkgs.requests
-+#!nix-shell -i python3 -p python3 python3.pkgs.packaging python3.pkgs.beautifulsoup4 python3.pkgs.requests
- # mirrored in ./default.nix
- from packaging import version
- from bs4 import BeautifulSoup
+Just to be clear, we can and should migrate this to `fetchpatch` if I'm wrong, or at least once the patch is merged into main, and delete the local file. At worst case I guess if we did it now, all that could happen is the build breaking, though that would be a shame.
