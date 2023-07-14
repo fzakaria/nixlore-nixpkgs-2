@@ -1,39 +1,42 @@
-From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] isabelle-linter: 1.2.1 -> 2023-1.0.0
-Date: Fri, 14 Jul 2023 15:15:54 +0000
-Message-ID: <243497.patch.3e9029366937@nixpkgs.nixlore.dev>
-In-Reply-To: <243497@nixpkgs.nixlore.dev>
-References: <243497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-local-registry: 0.2.3 -> 0.2.5
+Date: Fri, 14 Jul 2023 15:17:36 +0000
+Message-ID: <243498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243497/commits/3e9029366937f103eaea87bef25acf070f1dae2c
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243498
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/isabelle/components/isabelle-linter.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/dhovart/cargo-local-registry/compare/0.2.3...0.2.5
 
-diff --git a/pkgs/applications/science/logic/isabelle/components/isabelle-linter.nix b/pkgs/applications/science/logic/isabelle/components/isabelle-linter.nix
-index 7587c4638c18..d9b8dd5cf28f 100644
---- a/pkgs/applications/science/logic/isabelle/components/isabelle-linter.nix
-+++ b/pkgs/applications/science/logic/isabelle/components/isabelle-linter.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "isabelle-linter";
--  version = "1.2.1";
-+  version = "2023-1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "isabelle-prover";
-     repo = "isabelle-linter";
--    rev = "Isabelle2022-v${version}";
--    sha256 = "sha256-qlojNCsm3/49TtAVq6J31BbQipdIoDcn71pBotZyquY=";
-+    rev = "Isabelle2023-v1.0.0";
-+    sha256 = "sha256-q9+qN94NaTzvhbcNQj7yH/VVfs1QgCH8OU8HW+5+s9U=";
-   };
- 
-   nativeBuildInputs = [ isabelle ];
+Changelog: https://github.com/dhovart/cargo-local-registry/releases/tag/0.2.5
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243498
+base-commit: 88c4aa0c1e364a1e6593ace8c46c997754fa70ca
