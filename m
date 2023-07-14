@@ -1,15 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.10.4_=E2=86=92_2.11.4?=
-Date: Fri, 14 Jul 2023 12:47:14 +0000
-Message-ID: <241700.c1635814864@nixpkgs.nixlore.dev>
-In-Reply-To: <241700@nixpkgs.nixlore.dev>
-References: <241700@nixpkgs.nixlore.dev>
+Subject: Re: Package request: doq
+Date: Fri, 14 Jul 2023 16:56:22 +0000
+Message-ID: <241658.closed.1689353782@nixpkgs.nixlore.dev>
+In-Reply-To: <241658@nixpkgs.nixlore.dev>
+References: <241658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241700#issuecomment-1635814864
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241658
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/shlomif/perl-XML-LibXML/issues/79
+Closed.
