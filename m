@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.12.0 -> 0.13.1
-Date: Fri, 14 Jul 2023 11:44:12 +0000
-Message-ID: <242183.merged.1689335052@nixpkgs.nixlore.dev>
-In-Reply-To: <242183@nixpkgs.nixlore.dev>
-References: <242183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edge-runtime: init at 1.6.7
+Date: Fri, 14 Jul 2023 11:55:57 +0000
+Message-ID: <242442.rc1263650064@nixpkgs.nixlore.dev>
+In-Reply-To: <242442.rc1261585119@nixpkgs.nixlore.dev>
+References: <242442@nixpkgs.nixlore.dev> <242442.rc1261585119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242183
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242442#discussion_r1263650064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0558ba04e85233e1fb2e92b94e9b6c8ffca22106.
+> diff --git a/pkgs/development/web/edge-runtime/default.nix b/pkgs/development/web/edge-runtime/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +}:
+> +
+> +let
+> +  pname = "edge-runtime";
+> +  version = "1.6.6";
+> +in
+> +rustPlatform.buildRustPackage {
+> +  inherit pname version;
+
+Are you using nil lsp? That highlights where variables are used.
