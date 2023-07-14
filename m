@@ -1,48 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxslt: fix cryptoSupport by making libgcrypt-config available
-Date: Fri, 14 Jul 2023 19:23:09 +0000
-Message-ID: <242920.c1636311020@nixpkgs.nixlore.dev>
-In-Reply-To: <242920@nixpkgs.nixlore.dev>
-References: <242920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: init at 3.5.0
+Date: Fri, 14 Jul 2023 19:29:49 +0000
+Message-ID: <242681.c1636322994@nixpkgs.nixlore.dev>
+In-Reply-To: <242681@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242920#issuecomment-1636311020
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#issuecomment-1636322994
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That fails like the following:
-
+I made a gi-crystal source patch, it's almost usable in nix. (Warning: build is broken on this commit) https://github.com/NixOS/nixpkgs/pull/242681/commits/99939f5b63e397174909effd3025cd98472a3295
+I added symlink check in `find_bindings` function, now `gi-crystal` can find `binding.yml` files in symlinked dirs.
 ```
-libxslt> -- Build files have been written to: /build/libxslt-1.1.37/build
-libxslt> cmake: enabled parallel building
-libxslt> cmake: enabled parallel installing
-libxslt> building
-libxslt> build flags: -j96 SHELL=/nix/store/51sszqz1d9kpx480scb1vllc00kxlx79-bash-5.2-p15/bin/bash
-libxslt> [  2%] Building C object CMakeFiles/LibXslt.dir/libxslt/attributes.c.o
-libxslt> [  5%] Building C object CMakeFiles/LibXslt.dir/libxslt/attrvt.c.o
-libxslt> [  7%] Building C object CMakeFiles/LibXslt.dir/libxslt/extensions.c.o
-libxslt> [ 12%] Building C object CMakeFiles/LibXslt.dir/libxslt/extra.c.o
-libxslt> [ 12%] Building C object CMakeFiles/LibXslt.dir/libxslt/documents.c.o
-libxslt> [ 15%] Building C object CMakeFiles/LibXslt.dir/libxslt/functions.c.o
-libxslt> [ 17%] Building C object CMakeFiles/LibXslt.dir/libxslt/imports.c.o
-libxslt> [ 20%] Building C object CMakeFiles/LibXslt.dir/libxslt/namespaces.c.o
-libxslt> [ 23%] Building C object CMakeFiles/LibXslt.dir/libxslt/numbers.c.o
-libxslt> [ 25%] Building C object CMakeFiles/LibXslt.dir/libxslt/keys.c.o
-libxslt> [ 28%] Building C object CMakeFiles/LibXslt.dir/libxslt/pattern.c.o
-libxslt> [ 30%] Building C object CMakeFiles/LibXslt.dir/libxslt/preproc.c.o
-libxslt> [ 33%] Building C object CMakeFiles/LibXslt.dir/libxslt/security.c.o
-libxslt> make[2]: *** No rule to make target 'LIBXML2_LIBRARY-NOTFOUND', needed by 'libxslt.so.1.1.35'.  Stop.
-libxslt> make[2]: *** Waiting for unfinished jobs....
-libxslt> [ 35%] Building C object CMakeFiles/LibXslt.dir/libxslt/templates.c.o
-libxslt> [ 38%] Building C object CMakeFiles/LibXslt.dir/libxslt/transform.c.o
-libxslt> [ 41%] Building C object CMakeFiles/LibXslt.dir/libxslt/variables.c.o
-libxslt> [ 43%] Building C object CMakeFiles/LibXslt.dir/libxslt/xslt.c.o
-libxslt> [ 48%] Building C object CMakeFiles/LibXslt.dir/libxslt/xsltlocale.c.o
-libxslt> [ 48%] Building C object CMakeFiles/LibXslt.dir/libxslt/xsltutils.c.o
-libxslt> make[1]: *** [CMakeFiles/Makefile2:91: CMakeFiles/LibXslt.dir/all] Error 2
-libxslt> make: *** [Makefile:166: all] Error 2
+Dir.glob(File.join(current_directory, "**/*")).each do |path|
+    if File.symlink?(path)
+      bindings += find_bindings_yml(path)
+    end
+end
 ```
-
-which I couldn't fix
+Another fix is to set project dir outside of gi-crystal binary. Just set `project_dir` to current working directory.
+```
+current_directory = Dir.current
+```
+Now we can call gi-crystal binary and generate bindings easily without copying. But there is one problem. `gi-crystal` `require` paths is hard-coded in sources.
+`require {{ "gi-crystal/src/auto/#{namespace.underscore.id}-#{version.id}/#{namespace.underscore.id}" }}`
+This means, that bindings must be placed in `lib/gi-crystal/src/auto` directory. But all dependencies is a separated derivations, `gi-crystal` folder is read-only. That's why we get
+```
+Unhandled exception: Unable to create directory: '/build/source/lib/gi-crystal/src/auto/pango-1.0': Permission denied (File::AccessDeniedError)
+```
+and now i'm stuck at this point.
+I can't patch this because this dependency was collected by `shards.nix` in a separated derivation.
