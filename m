@@ -1,69 +1,37 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paml: refactor
-Date: Fri, 14 Jul 2023 06:12:35 +0000
-Message-ID: <243407.patch.d2c506948b53@nixpkgs.nixlore.dev>
-In-Reply-To: <243407@nixpkgs.nixlore.dev>
-References: <243407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: use lld from llvm 16 to link on darwin
+Date: Fri, 14 Jul 2023 06:21:29 +0000
+Message-ID: <243367.c1635339750@nixpkgs.nixlore.dev>
+In-Reply-To: <243367@nixpkgs.nixlore.dev>
+References: <243367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243407/commits/d2c506948b538b6c0b178e6db59aad47a747f831
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243367#issuecomment-1635339750
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/paml/default.nix            | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+> 1. In `bootstrap.nix`, the setup hook is at `$out/nix-support/setup-hook` while it's at `$dev/nix-support/setup-hook` in the main derivation.
 
-diff --git a/pkgs/applications/science/biology/paml/default.nix b/pkgs/applications/science/biology/paml/default.nix
-index fc61caea458f..c593b5ed3d34 100644
---- a/pkgs/applications/science/biology/paml/default.nix
-+++ b/pkgs/applications/science/biology/paml/default.nix
-@@ -1,13 +1,16 @@
--{lib, stdenv, fetchFromGitHub}:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "paml";
-   version = "4.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "abacus-gene";
-     repo = "paml";
--    rev = "refs/tags/${version}";
-+    rev = "refs/tags/${finalAttrs.version}";
-     hash = "sha256-P/oHaLxoQzjFuvmHyRdShHv1ayruy6O/I9w8aTyya2s=";
-   };
- 
-@@ -18,6 +21,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -pv $out/bin
-     cp -v codeml $out/bin
-     cp -v baseml $out/bin
-@@ -28,6 +33,8 @@ stdenv.mkDerivation rec {
-     cp -v mcmctree $out/bin
-     cp -v pamp $out/bin
-     cp -v yn00 $out/bin
-+
-+    runHook postInstall
-   '';
- 
-   meta = {
-@@ -35,5 +42,7 @@ stdenv.mkDerivation rec {
-     longDescription = "PAML is a package of programs for phylogenetic analyses of DNA or protein sequences using maximum likelihood. It is maintained and distributed for academic use free of charge by Ziheng Yang. ANSI C source codes are distributed for UNIX/Linux/Mac OSX, and executables are provided for MS Windows. PAML is not good for tree making. It may be used to estimate parameters and test hypotheses to study the evolutionary process, when you have reconstructed trees using other programs such as PAUP*, PHYLIP, MOLPHY, PhyML, RaxML, etc.";
-     license     = lib.licenses.gpl3Only;
-     homepage    = "http://abacus.gene.ucl.ac.uk/software/paml.html";
-+    changelog = "https://github.com/abacus-gene/paml/releases/tag/${finalAttrs.src.rev}";
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+The bootstrap derivation only has one output while the actual build also has a `dev` output. The `dev` output is where the setup hook will be put, so it has to be modified there.
+
+> 2. I added -fuse-ld=lld to config.cc.loptions instead of config.cc.coptions since I got a lot of warnings otherwise
+
+I thought I tried that, but I might have done something wrong. I agree with this change.
+
+> I currently do see these warnings when building bdep, not sure if they are relevant:
+> ```
+> ld64.lld: warning: ignoring unknown argument: -headerpad_max_install_names
+> ld64.lld: warning: ignoring unknown argument: -platform_version
+> ld64.lld: warning: ignoring unknown argument: -no_uuid
+> ld64.lld: warning: -sdk_version is required when emitting min version load command.  Setting sdk version to match provided min version
+> ```
+
+`-headerpad_max_install_names` was added in LLVM 12. It adds extra padding to make sure `install_name_tool` will work on the resulting binary. lld has different behavior than ld64 (see https://github.com/llvm/llvm-project/issues/53550).
+
+`-no_uuid` is unimplemented in lld. Newer show a message saying as much. The UUID is supposed to be deterministic, so the lack of support should be harmless. It arguably should be included even when linking with ld64 (see https://github.com/NixOS/nixpkgs/issues/178366).
+
+`-platform_version` was implemented in LLVM 12. It sets the deployment target.
+
+`-sdk_version` does something similar to `-platform_version` but doesn’t let you specify the platform (e.g., macos, ios, etc).
