@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Fri, 14 Jul 2023 18:35:58 +0000
-Message-ID: <243459.rc1264032440@nixpkgs.nixlore.dev>
-In-Reply-To: <243459.rc1264019499@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev> <243459.rc1264019499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsuae-launcher: fix find executable
+Date: Fri, 14 Jul 2023 18:39:54 +0000
+Message-ID: <243508.merged.1689359994@nixpkgs.nixlore.dev>
+In-Reply-To: <243508@nixpkgs.nixlore.dev>
+References: <243508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264032440
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243508
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/irrd/default.nix b/pkgs/servers/irrd/default.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +    inherit pname version;
-> +    hash = "sha256-hayfdcYAgIopfUiAR/AUWMuTzwpXvXuq6iPp9uhWN1M=";
-> +  };
-> +
-> +  pythonRelaxDeps = true;
-> +
-> +  nativeBuildInputs = with py.pkgs; [
-> +    pythonRelaxDepsHook
-
-Can you point me to where `requirements.txt` is used?
+Merged into master as e7ec942dea0ee69c24e46a8b70bc4c3993eef634.
