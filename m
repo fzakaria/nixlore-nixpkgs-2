@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "htngr" <htngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gdal_3.6.4_=E2=86=92_3.7?=
-Date: Thu, 13 Jul 2023 19:42:33 +0000
-Message-ID: <231955.closed.1689277353@nixpkgs.nixlore.dev>
-In-Reply-To: <231955@nixpkgs.nixlore.dev>
-References: <231955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] OpenJDK: init 20.0.1, temurin-bin: add 20
+Date: Fri, 14 Jul 2023 09:17:59 +0000
+Message-ID: <232022.closed.1689326279@nixpkgs.nixlore.dev>
+In-Reply-To: <232022@nixpkgs.nixlore.dev>
+References: <232022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231955
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232022
+X-GitHub-Login: htngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
