@@ -1,31 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] piston-cli: use Python 3.10
-Date: Fri, 14 Jul 2023 15:07:39 +0000
-Message-ID: <243496.patch.6d157073cf3c@nixpkgs.nixlore.dev>
-In-Reply-To: <243496@nixpkgs.nixlore.dev>
-References: <243496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xq-xml: init at 1.2.1
+Date: Fri, 14 Jul 2023 15:11:05 +0000
+Message-ID: <243093.merged.1689347465@nixpkgs.nixlore.dev>
+In-Reply-To: <243093@nixpkgs.nixlore.dev>
+References: <243093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243496/commits/6d157073cf3caebeeeb0964749cfee085c8d655e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243093
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87ca7b7d29b6..9c999f2c2b10 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34173,7 +34173,7 @@ with pkgs;
- 
-   pistol = callPackage ../tools/misc/pistol { };
- 
--  piston-cli = callPackage ../tools/misc/piston-cli { python3Packages = python39Packages; };
-+  piston-cli = callPackage ../tools/misc/piston-cli { };
- 
-   pizarra = callPackage ../applications/graphics/pizarra { };
- 
+Merged into master as ca654df896a82c5b5d320a05795cc15b249b6658.
