@@ -1,27 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "sbellem" <sbellem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Fri, 14 Jul 2023 18:42:27 +0000
-Message-ID: <243459.rc1264037522@nixpkgs.nixlore.dev>
-In-Reply-To: <243459.rc1264019499@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev> <243459.rc1264019499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix: update sgx packages
+Date: Fri, 14 Jul 2023 18:44:42 +0000
+Message-ID: <243098.c1636259924@nixpkgs.nixlore.dev>
+In-Reply-To: <243098@nixpkgs.nixlore.dev>
+References: <243098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264037522
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243098#issuecomment-1636259924
+X-GitHub-Login: sbellem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/irrd/default.nix b/pkgs/servers/irrd/default.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +    inherit pname version;
-> +    hash = "sha256-hayfdcYAgIopfUiAR/AUWMuTzwpXvXuq6iPp9uhWN1M=";
-> +  };
-> +
-> +  pythonRelaxDeps = true;
-> +
-> +  nativeBuildInputs = with py.pkgs; [
-> +    pythonRelaxDepsHook
+Hey @haraldh! For the sdk & psw there's already a PR at #236815.
 
-Good catch, it seems only patching setup.py is enough, while only having pythonRelaxDeps is _not_ enough.
+The updated sdk and psw are also cached on cachix, at [gluonixpkgs](https://app.cachix.org/cache/gluonixpkgs), if you need to use them, until they make their way into nixpkgs.
