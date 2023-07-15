@@ -1,13 +1,13 @@
-From: "tymscar" <tymscar@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
-Date: Sat, 15 Jul 2023 21:31:13 +0000
-Message-ID: <243533.rc1264563176@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jul 2023 21:44:51 +0000
+Message-ID: <243533.rc1264572888@nixpkgs.nixlore.dev>
 In-Reply-To: <243533.rc1264544170@nixpkgs.nixlore.dev>
 References: <243533@nixpkgs.nixlore.dev> <243533.rc1264544170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#discussion_r1264563176
-X-GitHub-Login: tymscar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#discussion_r1264572888
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-Well the thing I would be wrapping is not `clion` in this case, it would be `$out/clion/bin/remote-dev-server.sh`.
-There are 2 executables that get installed `clion` and `clion-remote-dev-server`. 
-
-`Clion` is the normal IDE in this case and is a binary, and `clion-remote-dev-server` is a script that sets up a bunch of variables and at the end calls `remote-dev-server.sh` which is what this is, wrapped.
-
-If I just symlink clion to it, I lose the normal IDE, and I only get the remote extension functionality.
-
-I might misunderstand your comment.
+The `remote-dev-server.sh` script calls the normal `$out/clion/bin/clion.sh` script, just with some extra args. I doubt any of the bash scripts need any of the programs added by the wrapper, so if we wrap `$out/clion/bin/clion.sh`, everything gets the extra programs in one place
