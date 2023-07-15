@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] grafana-dash-n-grab: 0.4.3 -> 0.4.5
-Date: Sat, 15 Jul 2023 17:20:17 +0000
-Message-ID: <243684.patch.19ac5194268c@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] keepalived: use `ints.between`
+Date: Sat, 15 Jul 2023 17:20:18 +0000
+Message-ID: <243684.patch.ee38adc8e2fa@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/19ac5194268c876a4a58aa37b2e96e7010e8b6b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/ee38adc8e2fa43ab2f8553cf47205ff750c81abf
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
- pkgs/servers/monitoring/grafana-dash-n-grab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../services/networking/keepalived/vrrp-instance-options.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/grafana-dash-n-grab/default.nix b/pkgs/servers/monitoring/grafana-dash-n-grab/default.nix
-index 3f6b33b6c1e7..658e872db7dc 100644
---- a/pkgs/servers/monitoring/grafana-dash-n-grab/default.nix
-+++ b/pkgs/servers/monitoring/grafana-dash-n-grab/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix b/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix
+index 5d69963d2047..35401d439a91 100644
+--- a/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix
++++ b/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix
+@@ -22,7 +22,7 @@ with lib;
+     };
  
- buildGoModule rec {
-   pname = "grafana-dash-n-grab";
--  version = "0.4.3";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "esnet";
-     repo = "gdg";
--    sha256 = "sha256-L7EFDLCbXp8ooQY9QxbfT0ooL1oC+z8LwpEvH4CvivE=";
-+    sha256 = "sha256-Vn/kaSSe0rvS38HqXw7P2ZMQDCC4K8WSRdO0pdMLuhk=";
-   };
- 
--  vendorHash = "sha256-7K2NTpknzJvKOfJ4gruV99BIvgtGgsre8ybqWTQ09tQ=";
-+  vendorHash = "sha256-2qEOVAbEEgGK83n4TSK0tksecETkJuCIqN9x6vfAimI=";
- 
-   ldflags = [
-     "-s"
+     virtualRouterId = mkOption {
+-      type = types.int;
++      type = types.ints.between 1 255;
+       description = lib.mdDoc ''
+         Arbitrary unique number 1..255. Used to differentiate multiple instances
+         of vrrpd running on the same NIC (and hence same socket).
