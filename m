@@ -1,62 +1,84 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_023/100]_libqmi:_1.32.2_=E2=86=92_1.32.4?=
-Date: Sat, 15 Jul 2023 17:49:47 +0000
-Message-ID: <243688.patch.c543d28001ad@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_024/100]_librsvg:_2.55.1_=E2=86=92_2.56.2?=
+Date: Sat, 15 Jul 2023 17:49:48 +0000
+Message-ID: <243688.patch.32fcf619c831@nixpkgs.nixlore.dev>
 In-Reply-To: <243688@nixpkgs.nixlore.dev>
 References: <243688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/c543d28001ad48a39b703b165a43949784aa5231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/32fcf619c831f7df6f642a078c2a48ed49fefe32
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/compare/1.32.2...1.32.4
-
-Changelog: https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/blob/1.32.4/NEWS
+https://gitlab.gnome.org/GNOME/librsvg/-/compare/2.55.1...2.56.2
 ---
- pkgs/development/libraries/libqmi/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ .../development/libraries/librsvg/default.nix | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index e2c7fcea1953..62aa346e002a 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitLab
--, fetchpatch2
- , meson
- , ninja
- , pkg-config
-@@ -24,7 +23,7 @@
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 57ed620fbf8d..9520dda51c48 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -30,30 +30,32 @@
+ , nix
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libqmi";
--  version = "1.32.2";
-+  version = "1.32.4";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "librsvg";
+-  version = "2.55.1";
++  version = "2.56.2";
  
-   outputs = [ "out" "dev" ]
-     ++ lib.optional withIntrospection "devdoc";
-@@ -34,18 +33,9 @@ stdenv.mkDerivation rec {
-     owner = "mobile-broadband";
-     repo = "libqmi";
-     rev = version;
--    hash = "sha256-XIbeWgkPiJL8hN8Rb6KFt5Q5sG3KsiEQr0EnhwmI6h8=";
-+    hash = "sha256-cczGvoD+2+G6uiAt0Iv1BO4/FqzO9bkqhFsEwOfp7qw=";
+   outputs = [ "out" "dev" ] ++ lib.optionals withIntrospection [
+     "devdoc"
+   ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "a69IqdOlb9E7v7ufH3Z1myQLcKH6Ig/SOEdNZqkm+Yw=";
++    url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
++    sha256 = "PsPE2Pc+C6S5EwAmlp6DccCStzQpjTbi/bPrSvzsEgA=";
    };
  
--  patches = [
--    # Fix pkg-config file missing qrtr in Requires.
--    # https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/issues/99
--    (fetchpatch2 {
--      url = "https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/commit/7d08150910974c6bd2c29f887c2c6d4a3526e085.patch";
--      hash = "sha256-LFrlm2ZqLqewLGO2FxL5kFYbZ7HaxdxvVHsFHYSgZ4Y=";
--    })
--  ];
--
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "${pname}-${version}";
+-    hash = "sha256-nRmOB9Jo+mmB0+wXrQvoII4e0ucV7bNCDeuk6CbcPdk=";
++    inherit (finalAttrs) src;
++    name = "librsvg-deps-${finalAttrs.version}";
++    hash = "sha256-GIEpZ5YMvmYQLcaLXseXQ6gIF7ICtUKq28JCVJ3PEYk=";
+     # TODO: move this to fetchCargoTarball
+     dontConfigure = true;
+   };
+ 
+   strictDeps = true;
+ 
+-  depsBuildBuild = [ pkg-config ];
++  depsBuildBuild = [
++    pkg-config
++  ];
+ 
    nativeBuildInputs = [
-     meson
-     ninja
+     gdk-pixbuf
+@@ -137,6 +139,13 @@ stdenv.mkDerivation rec {
+     # Merge gdkpixbuf and librsvg loaders
+     cat ${lib.getLib gdk-pixbuf}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache $GDK_PIXBUF/loaders.cache > $GDK_PIXBUF/loaders.cache.tmp
+     mv $GDK_PIXBUF/loaders.cache.tmp $GDK_PIXBUF/loaders.cache
++
++    mkdir -p "$out/share/bash-completion/completions/"
++    $out/bin/rsvg-convert --completion bash > "$out/share/bash-completion/completions/rsvg-convert"
++    mkdir -p "$out/share/zsh/site-functions/"
++    $out/bin/rsvg-convert --completion zsh > "$out/share/zsh/site-functions/_rsvg-convert"
++    mkdir -p "$out/share/fish/vendor_completions.d/"
++    $out/bin/rsvg-convert --completion fish > "$out/share/fish/vendor_completions.d/rsvg-convert.fish"
+   '';
+ 
+   postFixup = lib.optionalString withIntrospection ''
+@@ -189,4 +198,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "rsvg-convert";
+     platforms = platforms.unix;
+   };
+-}
++})
