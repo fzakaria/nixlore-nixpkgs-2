@@ -1,40 +1,49 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pg_featureserv: 1.2.0 -> 1.3.0 unmark broken
-Date: Sat, 15 Jul 2023 04:55:54 +0000
-Message-ID: <243590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pg_featureserv: 1.2.0 -> 1.3.0 unmark broken
+Date: Sat, 15 Jul 2023 04:55:55 +0000
+Message-ID: <243590.patch.4e68587cdabc@nixpkgs.nixlore.dev>
+In-Reply-To: <243590@nixpkgs.nixlore.dev>
+References: <243590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243590/commits/4e68587cdabc75b411ce6e6ada9591f16bf4de20
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/CrunchyData/pg_featureserv/releases/tag/v1.3.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243590
-base-commit: 62f2aff7a1ec8bf0e102f144e67dc1e482067337
+ pkgs/servers/geospatial/pg_featureserv/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/geospatial/pg_featureserv/default.nix b/pkgs/servers/geospatial/pg_featureserv/default.nix
+index 5da5d16e90d9..da1cdf10939d 100644
+--- a/pkgs/servers/geospatial/pg_featureserv/default.nix
++++ b/pkgs/servers/geospatial/pg_featureserv/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "pg_featureserv";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "CrunchyData";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0lfsbsgcb7z8ljxn1by37rbx02vaprrpacybk1kja1rjli7ik7m9";
++    sha256 = "sha256-Kii9Qbff6dIAaHx3QfNPTg8g+QrBpZghGlHxrsGaMbo=";
+   };
+ 
+-  vendorSha256 = null; #vendorSha256 = "";
++  vendorHash = "sha256-BHiEVyi3FXPovYy3iDP8q+y+LgfI4ElDPVZexd7nnuo=";
+ 
+   ldflags = [ "-s" "-w" "-X github.com/CrunchyData/pg_featureserv/conf.setVersion=${version}" ];
+ 
+@@ -20,6 +20,5 @@ buildGoModule rec {
+     homepage = "https://github.com/CrunchyData/pg_featureserv";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ sikmir ];
+-    broken = true; # vendor isn't reproducible with go > 1.17: nix-build -A $name.go-modules --check
+   };
+ }
