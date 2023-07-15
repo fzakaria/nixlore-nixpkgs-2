@@ -1,32 +1,59 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] keepalived: fixup `virtualRouterId` documentation
-Date: Sat, 15 Jul 2023 17:19:32 +0000
-Message-ID: <243684.patch.c8920fc6d989@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] pgweb: 0.14.0 -> 0.14.1
+Date: Sat, 15 Jul 2023 17:19:33 +0000
+Message-ID: <243684.patch.2701126e7fcd@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/c8920fc6d989807ccb3ba577c6a3e6d0b7258f17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/2701126e7fcdf8274288d359a39e07f748a46749
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Router id 0 is an invalid option with keepalived
 ---
- .../services/networking/keepalived/vrrp-instance-options.nix    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/database/pgweb/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix b/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix
-index 20e5558d7829..5d69963d2047 100644
---- a/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix
-+++ b/nixos/modules/services/networking/keepalived/vrrp-instance-options.nix
-@@ -24,7 +24,7 @@ with lib;
-     virtualRouterId = mkOption {
-       type = types.int;
-       description = lib.mdDoc ''
--        Arbitrary unique number 0..255. Used to differentiate multiple instances
-+        Arbitrary unique number 1..255. Used to differentiate multiple instances
-         of vrrpd running on the same NIC (and hence same socket).
-       '';
-     };
+diff --git a/pkgs/development/tools/database/pgweb/default.nix b/pkgs/development/tools/database/pgweb/default.nix
+index f93c2de7b547..a60ad380ce7d 100644
+--- a/pkgs/development/tools/database/pgweb/default.nix
++++ b/pkgs/development/tools/database/pgweb/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "pgweb";
+-  version = "0.14.0";
++  version = "0.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sosedoff";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-NPuL7ffDLpnu0khJBIz+tItYyeHYPeOuTHXr4DjBgM0=";
++    hash = "sha256-0wwDye7Iku9+brYoVqlCpnm+A3xsr8tL2dyWaBVvres=";
+   };
+ 
+   postPatch = ''
+@@ -16,10 +16,19 @@ buildGoModule rec {
+     rm -f pkg/client/{client,dump}_test.go
+   '';
+ 
+-  vendorSha256 = "sha256-W+Vybea4oppD4BHRqcyouQL79cF+y+sONY9MRggti20=";
++  vendorHash = "sha256-Jpvf6cST3kBvYzCQLoJ1fijUC/hP1ouptd2bQZ1J/Lo=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
++  checkFlags =
++    let
++      skippedTests = [
++        # There is a `/tmp/foo` file on the test machine causing the test case to fail on macOS
++        "TestParseOptions"
++      ];
++    in
++    [ "-skip" "${builtins.concatStringsSep "|" skippedTests}" ];
++
+   meta = with lib; {
+     description = "A web-based database browser for PostgreSQL";
+     longDescription = ''
