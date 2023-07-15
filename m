@@ -1,40 +1,35 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asterisk: update the update script version regex
-Date: Sat, 15 Jul 2023 00:35:05 +0000
-Message-ID: <243563.patch.c5240d9775ab@nixpkgs.nixlore.dev>
-In-Reply-To: <243563@nixpkgs.nixlore.dev>
-References: <243563@nixpkgs.nixlore.dev>
+Subject: openresolv is missing sed in its wrapper
+Date: Sat, 15 Jul 2023 00:40:15 +0000
+Message-ID: <243564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243563/commits/c5240d9775abf5ae48cc792048ef6966c719aeae
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243564
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/asterisk/update.py | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/asterisk/update.py b/pkgs/servers/asterisk/update.py
-index 905f396284ca..1e5029416938 100755
---- a/pkgs/servers/asterisk/update.py
-+++ b/pkgs/servers/asterisk/update.py
-@@ -7,14 +7,14 @@ import re, requests, json
- import os, sys
- from pathlib import Path
- 
--URL = "https://downloads.asterisk.org/pub/telephony/asterisk"
-+URL = "https://downloads.asterisk.org/pub/telephony/asterisk/"
- 
- page = requests.get(URL)
--changelog = re.compile("^ChangeLog-\d+\.\d+\.\d+$")
-+changelog = re.compile("^ChangeLog-\d+\.\d+\.\d+\.md$")
- changelogs = [a.get_text() for a in BeautifulSoup(page.text, 'html.parser').find_all('a') if changelog.match(a.get_text())]
- major_versions = {}
- for changelog in changelogs:
--    v = version.parse(changelog.removeprefix("ChangeLog-"))
-+    v = version.parse(changelog.removeprefix("ChangeLog-").removesuffix(".md"))
-     major_versions.setdefault(v.major, []).append(v)
- 
- out = {}
+openresolv is missing sed in PATH
+I just tried to run that command on unstable
+```
+nix build .#openresolv
+➜ result/bin/resolvconf -R
+/nix/store/r0iw20jzng26chwk29pzpmpyrqmdmq2g-openresolv-3.12.0/sbin/.resolvconf-wrapped: line 765: sed: command not found
+```
+### Expected behavior
+according to the help, I was expecting the command:
+`-R Show the system service restart command`
+
+### Additional context
+was trying to refresh some DNS entry in the cache
+
+### Notify maintainers
+
+### Metadata
+nixos-unstable as of today
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243564
