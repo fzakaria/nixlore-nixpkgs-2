@@ -1,44 +1,128 @@
-From: "Dee Anzorge" <d.anzorge@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] listenbrainz-mpd: 2.1.0 -> 2.2.0
-Date: Sat, 15 Jul 2023 17:20:01 +0000
-Message-ID: <243684.patch.370ad60d0785@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python311Packages.qcodes: 0.38.1 -> 0.39.0
+Date: Sat, 15 Jul 2023 17:20:02 +0000
+Message-ID: <243684.patch.95864211d262@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/370ad60d07856b687a72de73118467a4131501ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/95864211d262796d7adfc9f8b8aaabfbd7b04950
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/elomatreb/listenbrainz-mpd/src/tag/v2.2.0/CHANGELOG.md
+Changelog: https://github.com/QCoDeS/Qcodes/releases/tag/v0.39.0
 ---
- pkgs/applications/audio/listenbrainz-mpd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/qcodes/default.nix         | 38 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/audio/listenbrainz-mpd/default.nix b/pkgs/applications/audio/listenbrainz-mpd/default.nix
-index b83150985499..4759451abd91 100644
---- a/pkgs/applications/audio/listenbrainz-mpd/default.nix
-+++ b/pkgs/applications/audio/listenbrainz-mpd/default.nix
-@@ -10,17 +10,17 @@
+diff --git a/pkgs/development/python-modules/qcodes/default.nix b/pkgs/development/python-modules/qcodes/default.nix
+index 783194fdaa91..db565e11d02d 100644
+--- a/pkgs/development/python-modules/qcodes/default.nix
++++ b/pkgs/development/python-modules/qcodes/default.nix
+@@ -10,7 +10,6 @@
+ , h5netcdf
+ , h5py
+ , importlib-metadata
+-, importlib-resources
+ , ipywidgets
+ , ipykernel
+ , jsonschema
+@@ -35,6 +34,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "listenbrainz-mpd";
--  version = "2.1.0";
-+  version = "2.2.0";
+   # optional
+ , qcodes-loop
++, slack-sdk
  
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "elomatreb";
-     repo = "listenbrainz-mpd";
-     rev = "v${version}";
--    hash = "sha256-AalZTlizaw93KlVffFDjGNoKkCHUFQTiElZgJo64shs=";
-+    hash = "sha256-9o0PsmOkanPcES3y8NvvEOA/lsUU1vtKQAqBQwQtazk=";
+   # test
+ , pytestCheckHook
+@@ -51,17 +51,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "qcodes";
+-  version = "0.38.1";
+-
+-  disabled = pythonOlder "3.8";
++  version = "0.39.0";
+   format = "pyproject";
+ 
++  disabled = pythonOlder "3.9";
++
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-whUGkRvYQOdYxWoj7qhv2kiiyTwq3ZLLipI424PBzFg=";
++    sha256 = "sha256-zKn9LN7FBxKUfYSxUV1O6fB2s/B5bQpGDZTrK4DcxmU=";
    };
  
--  cargoHash = "sha256-n24P56ZrF8qEpM45uIFr7bJhlzuAexNr6siEsF219uA=";
-+  cargoHash = "sha256-z7L6VQmCYo4YoEmwrvNU3u3UxnLkAqPgFBqJv4K1N1k=";
+-  nativeBuildInputs = [ setuptools versioningit ];
++  nativeBuildInputs = [
++    setuptools
++    versioningit
++  ];
  
-   nativeBuildInputs = [ pkg-config ];
+   propagatedBuildInputs = [
+     broadbean
+@@ -90,20 +93,20 @@ buildPythonPackage rec {
+     rsa
+   ] ++ lib.optionals (pythonOlder "3.10") [
+     importlib-metadata
+-  ] ++ lib.optionals (pythonOlder "3.9") [
+-    importlib-resources
+   ];
  
+   passthru.optional-dependencies = {
+     loop = [
+       qcodes-loop
+     ];
++    slack = [
++      slack-sdk
++    ];
+   };
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+     deepdiff
+     hypothesis
+     lxml
+@@ -111,25 +114,34 @@ buildPythonPackage rec {
+     pytest-mock
+     pytest-rerunfailures
+     pytest-xdist
++    pytestCheckHook
+     pyvisa-sim
+     sphinx
+   ];
+ 
++  pytestFlagsArray = [
++    # Follow upstream with settings
++    "--durations=20"
++  ];
++
+   disabledTestPaths = [
+     # depends on qcodes-loop, causing a cyclic dependency
+     "qcodes/tests/dataset/measurement/test_load_legacy_data.py"
+   ];
+ 
+-  pythonImportsCheck = [ "qcodes" ];
++  pythonImportsCheck = [
++    "qcodes"
++  ];
+ 
+   postInstall = ''
+     export HOME="$TMPDIR"
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://qcodes.github.io/Qcodes/";
+     description = "Python-based data acquisition framework";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ evilmav ];
++    changelog = "https://github.com/QCoDeS/Qcodes/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ evilmav ];
+   };
+ }
