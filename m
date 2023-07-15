@@ -1,17 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.80.0 -> 1.80.1
-Date: Sat, 15 Jul 2023 03:31:13 +0000
-Message-ID: <243500.c1636642197@nixpkgs.nixlore.dev>
-In-Reply-To: <243500@nixpkgs.nixlore.dev>
-References: <243500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: add darwin support
+Date: Sat, 15 Jul 2023 03:42:12 +0000
+Message-ID: <243510.r1531248696@nixpkgs.nixlore.dev>
+In-Reply-To: <243510@nixpkgs.nixlore.dev>
+References: <243510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243500#issuecomment-1636642197
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243510#pullrequestreview-1531248696
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changes](https://github.com/microsoft/vscode/compare/1.80.0...1.80.1) look okay.
+Approved.
 
-@Enzime Mind take a look at the vscode-remote-ssh test? I think they keep [timing out](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.vscode-remote-ssh.x86_64-linux) for a while.
+LGTM, but I don't have a Darwin environment, so I can't test it besides x86_64-linux
+
+As for platforms, borgmatic is written in Python so I believe it should work in all platform
+
+Reviewed-by: imlonghao <imlonghao@users.noreply.github.com>
