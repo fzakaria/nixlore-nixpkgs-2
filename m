@@ -1,52 +1,38 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] pythonPackages3.poppler-qt5: 21.1.0 -> 21.3.0
-Date: Sat, 15 Jul 2023 17:19:35 +0000
-Message-ID: <243684.patch.6075bf8f8fb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] bazarr: 1.2.2 -> 1.2.3
+Date: Sat, 15 Jul 2023 17:19:36 +0000
+Message-ID: <243684.patch.89bc59eb0437@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/6075bf8f8fb6ba283a9c779f42919f7daed74fae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/89bc59eb0437acd0d6d2400c8ef78dfc409fe876
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/poppler-qt5/default.nix           | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/servers/bazarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/poppler-qt5/default.nix b/pkgs/development/python-modules/poppler-qt5/default.nix
-index c2bbeab96daa..06c0e7a6e6ee 100644
---- a/pkgs/development/python-modules/poppler-qt5/default.nix
-+++ b/pkgs/development/python-modules/poppler-qt5/default.nix
-@@ -10,27 +10,19 @@
- , poppler
- , pkg-config
- , setuptools
--, fetchpatch
- }:
+diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
+index 998999b7d0db..a08c2246ce20 100644
+--- a/pkgs/servers/bazarr/default.nix
++++ b/pkgs/servers/bazarr/default.nix
+@@ -8,13 +8,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "bazarr";
+-  version = "1.2.2";
++  version = "1.2.3";
  
- buildPythonPackage rec {
-   pname = "python-poppler-qt5";
--  version = "21.1.0";
-+  version = "21.3.0";
+   sourceRoot = ".";
  
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0b82gm4i75q5v19kfbq0h4y0b2vcwr2213zkhxh6l0h45kdndmxd";
-+    sha256 = "sha256-tHfohB8OoOCf2rby8wXPON+XfZ4ULlaTo3RgXXXdb+A=";
+   src = fetchurl {
+     url = "https://github.com/morpheus65535/bazarr/releases/download/v${version}/bazarr.zip";
+-    sha256 = "sha256-gHbaRqUEwTfYG4kJ3BNxaG74EDLW7khfvCk6dkRALt8=";
++    sha256 = "sha256-6yLXsdw3wdxrCqNsNrbcjqfqgRR1Nuyyxw6osYQl8uY=";
    };
  
--  patches = [
--    # Fix for https://github.com/frescobaldi/python-poppler-qt5/issues/43 (from PR #45)
--    (fetchpatch {
--      url = "https://github.com/frescobaldi/python-poppler-qt5/commit/40e71ad88173d02648bceb2438bc0567e60dacd5.patch";
--      sha256 = "0c93d0k7b1n2s2njl8g92x6vw3z96da1fczah9qx07x08iw8dzi5";
--    })
--  ];
- 
-   buildInputs = [ qtbase.dev poppler pyqt-builder ];
-   nativeBuildInputs = [ pkg-config qmake sip setuptools ];
+   nativeBuildInputs = [ unzip makeWrapper ];
