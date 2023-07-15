@@ -1,27 +1,44 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
-Date: Sat, 15 Jul 2023 12:09:01 +0000
-Message-ID: <241537.rc1264394834@nixpkgs.nixlore.dev>
-In-Reply-To: <241537.rc1257389707@nixpkgs.nixlore.dev>
-References: <241537@nixpkgs.nixlore.dev> <241537.rc1257389707@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jul 2023 15:01:17 +0000
+Message-ID: <241537.c1636794343@nixpkgs.nixlore.dev>
+In-Reply-To: <241537@nixpkgs.nixlore.dev>
+References: <241537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1264394834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#issuecomment-1636794343
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/orange-canvas-core/default.nix b/pkgs/development/python-modules/orange-canvas-core/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  disabledTestPaths = [
-> +    "orangecanvas/canvas/items/tests/test_graphicstextitem.py"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Orange framework for building graphical user interfaces for editing workflows";
-> +    homepage = "https://github.com/pavlin-policar/openTSNE";
-> +    license = [ lib.licenses.bsd3 ];
+Result of `nixpkgs-review pr 241537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-now yes
+  26 packages built:
+
+- python310Packages.anyqt
+- python310Packages.anyqt.dist
+- python310Packages.baycomp
+- python310Packages.baycomp.dist
+- python310Packages.opentsne
+- python310Packages.opentsne.dist
+- python310Packages.orange-canvas-core
+- python310Packages.orange-canvas-core.dist
+- python310Packages.orange-widget-base
+- python310Packages.orange-widget-base.dist
+- python310Packages.orange3
+- python310Packages.orange3.dist
+- python310Packages.qasync
+- python310Packages.qasync.dist
+- python310Packages.serverfiles
+- python310Packages.serverfiles.dist
+- python311Packages.anyqt
+- python311Packages.anyqt.dist
+- python311Packages.baycomp
+- python311Packages.baycomp.dist
+- python311Packages.opentsne
+- python311Packages.opentsne.dist
+- python311Packages.qasync
+- python311Packages.qasync.dist
+- python311Packages.serverfiles
+- python311Packages.serverfiles.dist
