@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] mandelbulber: 2.29 -> 2.30
-Date: Sat, 15 Jul 2023 17:20:11 +0000
-Message-ID: <243684.patch.7aba3238803a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] complgen: unstable-2023-07-05 -> unstable-2023-07-10
+Date: Sat, 15 Jul 2023 17:20:12 +0000
+Message-ID: <243684.patch.c44f64c50835@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/7aba3238803ae8c6d65b26b7fc2df69790f888cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/c44f64c508359d4c6da418a565d356df04147893
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/adaszko/complgen/compare/e23474c3bd4544a8e6f7b51947616dbdb18fe1dd...6b1fbc50d56061c74e3324362b23ba5211aaff25
 ---
- pkgs/applications/graphics/mandelbulber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/complgen/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/graphics/mandelbulber/default.nix b/pkgs/applications/graphics/mandelbulber/default.nix
-index 75aa146d3ed2..5dae49033215 100644
---- a/pkgs/applications/graphics/mandelbulber/default.nix
-+++ b/pkgs/applications/graphics/mandelbulber/default.nix
-@@ -19,13 +19,13 @@ assert withOpenCL -> ocl-icd != null;
+diff --git a/pkgs/development/tools/misc/complgen/default.nix b/pkgs/development/tools/misc/complgen/default.nix
+index ab091655dd56..5dbdaf6c863b 100644
+--- a/pkgs/development/tools/misc/complgen/default.nix
++++ b/pkgs/development/tools/misc/complgen/default.nix
+@@ -5,16 +5,16 @@
  
- mkDerivation rec {
-   pname = "mandelbulber";
--  version = "2.29";
-+  version = "2.30";
+ rustPlatform.buildRustPackage {
+   pname = "complgen";
+-  version = "unstable-2023-07-05";
++  version = "unstable-2023-07-10";
  
    src = fetchFromGitHub {
-     owner = "buddhi1980";
-     repo = "mandelbulber2";
-     rev = version;
--    sha256 = "sha256-PVyJnPPNehQ5qzhuoUsDRQ+V3azauEkIk26XfLZOmXg=";
-+    sha256 = "sha256-xDW1Fk0GpjJQWE4ljbYXanp5N4wJYJUCRxKUCi7yJm0=";
+     owner = "adaszko";
+     repo = "complgen";
+-    rev = "e23474c3bd4544a8e6f7b51947616dbdb18fe1dd";
+-    hash = "sha256-Ura4/yMLVRlgTiNiXNPMtKu4cPWge0bLQp/n+tgeDiM=";
++    rev = "6b1fbc50d56061c74e3324362b23ba5211aaff25";
++    hash = "sha256-y94DOMW3w+/YJ4uNvEM4y/dZXZuwFPYhDuh2TOyBn8U=";
    };
  
-   nativeBuildInputs = [
+-  cargoHash = "sha256-P7wHKrRUVlrLAaLYhVH/p3oOc7UCGP3aQZotVxyeJTs=";
++  cargoHash = "sha256-fzLM1vxY1FBpw/5JDp4+VO9SVfCQCH8Et5a0WTYSHwk=";
+ 
+   meta = with lib; {
+     description = "Generate {bash,fish,zsh} completions from a single EBNF-like grammar";
