@@ -1,29 +1,24 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Sat, 15 Jul 2023 12:25:44 +0000
-Message-ID: <243459.rc1264400186@nixpkgs.nixlore.dev>
-In-Reply-To: <243459.rc1264045963@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev> <243459.rc1264045963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protoc-gen-es: init at 1.10.0, protoc-gen-connect-es: init at 1.4.0
+Date: Sat, 15 Jul 2023 12:29:59 +0000
+Message-ID: <243432.c1636753803@nixpkgs.nixlore.dev>
+In-Reply-To: <243432@nixpkgs.nixlore.dev>
+References: <243432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264400186
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243432#issuecomment-1636753803
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/irrd/default.nix b/pkgs/servers/irrd/default.nix
-> @@ -0,0 +1,147 @@
-> [...]
-> +  format = "setuptools";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-hayfdcYAgIopfUiAR/AUWMuTzwpXvXuq6iPp9uhWN1M=";
-> +  };
-> +
-> +  # Not using pythonRelaxDepsHook here, because it is not sufficient to make pytest happy
+> Did you update the `npmDepsHash`? I just downloaded the diff from this PR and the hash was wrong on my system
 
-> and no postPatch works fine for me. No need to disable tests.
-
-can confirm. thank you for figuring this out. I have no idea how I arrived at the assumption that pythonRelaxDepsHook does not work 😅
+Might be, but I still get the cache error even with the correct hash.
+I've now updated this PR to `protoc-gen-es` 1.3.0 which includes the fixed `package-lock.json` and it's the same error there:
+```console
+Installing dependencies
+npm WARN deprecated @types/lz-string@1.5.0: This is a stub types definition. lz-string provides its own type definitions, so you do not need this installed.
+npm ERR! code ENOTCACHED
+npm ERR! request to https://registry.npmjs.org/typescript failed: cache mode is 'only-if-cached' but no cached response is available.
+```
