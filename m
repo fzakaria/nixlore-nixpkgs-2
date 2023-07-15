@@ -1,27 +1,27 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
-Date: Sat, 15 Jul 2023 20:46:38 +0000
-Message-ID: <243533.rc1264557862@nixpkgs.nixlore.dev>
-In-Reply-To: <243533.rc1264544170@nixpkgs.nixlore.dev>
-References: <243533@nixpkgs.nixlore.dev> <243533.rc1264544170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.lists.{findFirstIndex,commonPrefix}`: init
+Date: Sat, 15 Jul 2023 20:49:44 +0000
+Message-ID: <243520.rc1264559184@nixpkgs.nixlore.dev>
+In-Reply-To: <243520.rc1264515299@nixpkgs.nixlore.dev>
+References: <243520@nixpkgs.nixlore.dev> <243520.rc1264515299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#discussion_r1264557862
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243520#discussion_r1264559184
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/linux.nix b/pkgs/applications/editors/jetbrains/linux.nix
-> @@ -119,6 +123,18 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -637,6 +637,76 @@ rec {
 > [...]
-> +          --prefix PATH : "$out/libexec/$pname:${lib.makeBinPath [ jdk coreutils gnugrep which git ]}" \
-> +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath ([ stdenv.cc.cc.lib libsecret e2fsprogs libnotify ])}" \
-> +          --set-default JDK_HOME "${jdk}" \
-> +          --set-default JAVA_HOME "${jdk}"
-> +      fi
-> +    fi
-> +  '';
-> +
+> +    commonPrefixLength [ 1 2 3 4 5 6 ] [ 1 2 4 8 ]
+> +    => 2
+> +    commonPrefixLength [ 1 2 3 ] [ 1 2 3 4 5 ]
+> +    => 3
+> +    commonPrefixLength [ 1 2 3 ] [ 4 5 6 ]
+> +    => 0
+> +  */
+> +  commonPrefixLength =
 
-No, I mean instead of wrapping `$out/clion/bin/clion` and putting the result in `$out/bin/clion`, move `$out/clion/bin/clion` to  `$out/clion/bin/.clion_wrapped`, put the wrapper at  `$out/clion/bin/clion` (so the remote ide launch script uses it) and make `$out/bin/clion` a symlink to `$out/clion/bin/clion`
+The comment should say why it is not done this way here. Here's a good reason to be clever, but without explanation it naturally raises the question "why not just..."
