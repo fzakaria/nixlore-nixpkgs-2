@@ -1,15 +1,48 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyqt5: add enableVerbose?false
-Date: Wed, 12 Jul 2023 19:21:34 +0000
-Message-ID: <227898.c1633084962@nixpkgs.nixlore.dev>
-In-Reply-To: <227898@nixpkgs.nixlore.dev>
-References: <227898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ypy-websocket: 0.8.4 -> 0.9.0
+Date: Sat, 15 Jul 2023 03:31:50 +0000
+Message-ID: <227908.c1636642356@nixpkgs.nixlore.dev>
+In-Reply-To: <227908@nixpkgs.nixlore.dev>
+References: <227908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227898#issuecomment-1633084962
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227908#issuecomment-1636642356
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+Result of `nixpkgs-review pr 227908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  30 packages built:
+
+- manim
+- manim.dist
+- python310Packages.jupyter-server-ydoc
+- python310Packages.jupyter-server-ydoc.dist
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-git.dist
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab-lsp.dist
+- python310Packages.jupyterlab.dist
+- python310Packages.jupytext
+- python310Packages.jupytext.dist
+- python310Packages.mkdocs-jupyter
+- python310Packages.mkdocs-jupyter.dist
+- python310Packages.ypy-websocket
+- python310Packages.ypy-websocket.dist
+- python311Packages.jupyter-server-ydoc
+- python311Packages.jupyter-server-ydoc.dist
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-git.dist
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-lsp.dist
+- python311Packages.jupyterlab.dist
+- python311Packages.jupytext
+- python311Packages.jupytext.dist
+- python311Packages.mkdocs-jupyter
+- python311Packages.mkdocs-jupyter.dist
+- python311Packages.ypy-websocket
+- python311Packages.ypy-websocket.dist
