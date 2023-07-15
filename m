@@ -1,19 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nnn: fix file mime opts on darwin
-Date: Sat, 15 Jul 2023 10:45:05 +0000
-Message-ID: <243519.r1531339539@nixpkgs.nixlore.dev>
-In-Reply-To: <243519@nixpkgs.nixlore.dev>
-References: <243519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages_testing_bcachefs: enable quota, POSIX ACL and useful debugging for tx
+Date: Sat, 15 Jul 2023 10:46:31 +0000
+Message-ID: <243516.rc1264383541@nixpkgs.nixlore.dev>
+In-Reply-To: <243516.rc1264383238@nixpkgs.nixlore.dev>
+References: <243516@nixpkgs.nixlore.dev> <243516.rc1264383238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243519#pullrequestreview-1531339539
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243516#discussion_r1264383541
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+> @@ -32,6 +32,13 @@
+> [...]
+> -      extraConfig = "BCACHEFS_FS m";
+> +      extraConfig = ''
+> +        BCACHEFS_FS m
+> +        BCACHEFS_QUOTA y
+> +        BCACHEFS_POSIX_ACL y
+> +        # Small overhead in exchange of making it easier to debug random deadlocks and hangs
+> +        # For now, it seems a good investment.
+> +        BCACHEFS_DEBUG_TRANSACTIONS y
 
-Let's leave a little more time for a maintainer to respond, but this change LGTM.
-
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+You're definitely right… !
