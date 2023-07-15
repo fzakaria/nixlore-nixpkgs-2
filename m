@@ -1,19 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: fix build on x86_64-darwin
-Date: Sat, 15 Jul 2023 00:05:46 +0000
-Message-ID: <243555.c1636573055@nixpkgs.nixlore.dev>
-In-Reply-To: <243555@nixpkgs.nixlore.dev>
-References: <243555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: use latest python for update script
+Date: Sat, 15 Jul 2023 00:06:10 +0000
+Message-ID: <243491.r1531176934@nixpkgs.nixlore.dev>
+In-Reply-To: <243491@nixpkgs.nixlore.dev>
+References: <243491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243555#issuecomment-1636573055
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243491#pullrequestreview-1531176934
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243555` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+The update script itself needs a couple fixes to continue working, but I did that locally and verified that the new version of Python works just fine.
 
-- keybase
+Reviewed-by: tjni <tjni@users.noreply.github.com>
