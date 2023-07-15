@@ -1,79 +1,38 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Charles Hall" <charles@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] tuxedo-keyboard: set it as broken for kernel <= 5.4
-Date: Sat, 15 Jul 2023 17:20:28 +0000
-Message-ID: <243684.patch.604c2608b42b@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] rocksdb: 7.10.2 -> 8.3.2
+Date: Sat, 15 Jul 2023 17:20:29 +0000
+Message-ID: <243684.patch.933c4517220c@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/604c2608b42b2eee7fee70d883e4feaacc8611d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/933c4517220c3d816055c57c8825b0bce9f3f897
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Switch to `finalAttrs` pattern
-- Add missing phase hooks
-- Sort `meta` attribute
-- Update `meta.broken` attribute
 ---
- .../linux/tuxedo-keyboard/default.nix         | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/rocksdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
-index 4a2ae8554a27..353857de320d 100644
---- a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
-+++ b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, kernel, linuxHeaders, pahole }:
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+index ffad392c6216..df05672caf1f 100644
+--- a/pkgs/development/libraries/rocksdb/default.nix
++++ b/pkgs/development/libraries/rocksdb/default.nix
+@@ -19,13 +19,13 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tuxedo-keyboard-${kernel.version}";
-   version = "3.2.7";
+ stdenv.mkDerivation rec {
+   pname = "rocksdb";
+-  version = "7.10.2";
++  version = "8.3.2";
  
    src = fetchFromGitHub {
-     owner = "tuxedocomputers";
-     repo = "tuxedo-keyboard";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-Q0wnejeLGLSDS0GPxQuYUKCAdzbYA66KT0DuWsEKIRs=";
+     owner = "facebook";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-U2ReSrJwjAXUdRmwixC0DQXht/h/6rV8SOf5e2NozIs=";
++    sha256 = "sha256-mfIRQ8nkUbZ3Bugy3NAvOhcfzFY84J2kBUIUBcQ2/Qg=";
    };
  
-@@ -19,25 +19,29 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p "$out/lib/modules/${kernel.modDirVersion}"
- 
-     for module in clevo_acpi.ko clevo_wmi.ko tuxedo_keyboard.ko tuxedo_io/tuxedo_io.ko uniwill_wmi.ko; do
-         mv src/$module $out/lib/modules/${kernel.modDirVersion}
-     done
-+
-+    runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-+    broken = stdenv.isAarch64 || (lib.versionOlder kernel.version "5.5");
-     description = "Keyboard and hardware I/O driver for TUXEDO Computers laptops";
-+    homepage = "https://github.com/tuxedocomputers/tuxedo-keyboard/";
-+    license = lib.licenses.gpl3Plus;
-     longDescription = ''
-       This driver provides support for Fn keys, brightness/color/mode for most TUXEDO
-       keyboards (except white backlight-only models).
- 
-       Can be used with the "hardware.tuxedo-keyboard" NixOS module.
-     '';
--    homepage = "https://github.com/tuxedocomputers/tuxedo-keyboard/";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    broken = stdenv.isAarch64;
--    maintainers = [ maintainers.blanky0230 ];
-+    maintainers = [ lib.maintainers.blanky0230 ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+   nativeBuildInputs = [ cmake ninja ];
