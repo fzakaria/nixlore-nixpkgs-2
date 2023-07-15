@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_testing_bcachefs: enable quota, POSIX ACL and useful debugging for tx
-Date: Sat, 15 Jul 2023 10:46:31 +0000
-Message-ID: <243516.rc1264383541@nixpkgs.nixlore.dev>
-In-Reply-To: <243516.rc1264383238@nixpkgs.nixlore.dev>
-References: <243516@nixpkgs.nixlore.dev> <243516.rc1264383238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 10.0.1 -> 10.0.2
+Date: Sat, 15 Jul 2023 11:01:50 +0000
+Message-ID: <243461.merged.1689418910@nixpkgs.nixlore.dev>
+In-Reply-To: <243461@nixpkgs.nixlore.dev>
+References: <243461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243516#discussion_r1264383541
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243461
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-> @@ -32,6 +32,13 @@
-> [...]
-> -      extraConfig = "BCACHEFS_FS m";
-> +      extraConfig = ''
-> +        BCACHEFS_FS m
-> +        BCACHEFS_QUOTA y
-> +        BCACHEFS_POSIX_ACL y
-> +        # Small overhead in exchange of making it easier to debug random deadlocks and hangs
-> +        # For now, it seems a good investment.
-> +        BCACHEFS_DEBUG_TRANSACTIONS y
-
-You're definitely right… !
+Merged into master as 2001de1419c0f71d0cf773187b62c17606969740.
