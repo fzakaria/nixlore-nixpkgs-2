@@ -1,26 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: use a response file with llvm-ar
+Subject: [PATCH 073/100] Merge pull request #242060 from reckenrode/bdb-clang16-mk2
 Date: Sat, 15 Jul 2023 17:50:37 +0000
-Message-ID: <243683.rc1264518067@nixpkgs.nixlore.dev>
-In-Reply-To: <243683.rc1264517938@nixpkgs.nixlore.dev>
-References: <243683@nixpkgs.nixlore.dev> <243683.rc1264517938@nixpkgs.nixlore.dev>
+Message-ID: <243688.patch.44a8228779df@nixpkgs.nixlore.dev>
+In-Reply-To: <243688@nixpkgs.nixlore.dev>
+References: <243688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243683#discussion_r1264518067
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/44a8228779df59388c5d24772f8a7bc3eb215b30
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -160,9 +160,14 @@ let
->        ${if stdenv.buildPlatform.isGnu then ''
->          ar -cqs $libv8/lib/libv8.a @files
->        '' else ''
-> -        cat files | while read -r file; do
-> -          ar -cqS $libv8/lib/libv8.a $file
-> -        done
-> +        # llvm-ar supports response files, so take advantage of it if it’s available.
-> +        if [ "$(basename $(readlink -f $(command -v ar)))" = "llvm-ar" ]; then
-
-Not currently. We discussed in the Matrix room.
+[nixlore: commit 44a8228779df59388c5d24772f8a7bc3eb215b30 is a merge and has no patch of its own.]
