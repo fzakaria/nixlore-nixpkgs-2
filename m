@@ -1,39 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] aws-c-sdkutils: 0.1.9 -> 0.1.11
-Date: Sat, 15 Jul 2023 23:48:18 +0000
-Message-ID: <243745.patch.0c2ee7b4ca5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] aws-c-cal: 0.5.21 -> 0.6.0
+Date: Sat, 15 Jul 2023 23:48:19 +0000
+Message-ID: <243745.patch.7df07b059dd3@nixpkgs.nixlore.dev>
 In-Reply-To: <243745@nixpkgs.nixlore.dev>
 References: <243745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243745/commits/0c2ee7b4ca5dd0ee8252b1c6453b7293a84d4c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243745/commits/7df07b059dd34b17c7533ac4416c312f93ec3988
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-sdkutils/compare/v0.1.9...v0.1.11
+Diff: https://github.com/awslabs/aws-c-cal/compare/v0.5.21...v0.6.0
 ---
- pkgs/development/libraries/aws-c-sdkutils/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-cal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-sdkutils/default.nix b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-index ed931a1190a3..df43976e6cf0 100644
---- a/pkgs/development/libraries/aws-c-sdkutils/default.nix
-+++ b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/libraries/aws-c-cal/default.nix b/pkgs/development/libraries/aws-c-cal/default.nix
+index 3abca9378060..a76ee7ab003c 100644
+--- a/pkgs/development/libraries/aws-c-cal/default.nix
++++ b/pkgs/development/libraries/aws-c-cal/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-sdkutils";
--  version = "0.1.9";
-+  version = "0.1.11";
+   pname = "aws-c-cal";
+-  version = "0.5.21";
++  version = "0.6.0";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-sdkutils";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-iKHO8awWWB8tvYCr+/R6hhK8a/PnanYYEAJ7zNOJC3w=";
-+    sha256 = "sha256-xwPMuaaKzypxJK9mTKD4tJZjzl19pu60seGtS2QFjgI=";
+-    sha256 = "sha256-WMCLVwRrgwFsaqoKtbQNt0bHVYi1LUZt5r0i3oAfWFE=";
++    sha256 = "sha256-qsYQViMto5j6piCg6gBjzFfPJlLkJt4949o217QsV6Q=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ cmake ];
