@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] borgmatic: expose backup frequency interval
-Date: Fri, 14 Jul 2023 19:34:25 +0000
-Message-ID: <208841.rc1264084440@nixpkgs.nixlore.dev>
-In-Reply-To: <208841.patch.40faf5484639@nixpkgs.nixlore.dev>
-References: <208841@nixpkgs.nixlore.dev> <208841.patch.40faf5484639@nixpkgs.nixlore.dev>
+Subject: Re: mpv-quality-menu
+Date: Sat, 15 Jul 2023 06:29:51 +0000
+Message-ID: <208659.c1636684125@nixpkgs.nixlore.dev>
+In-Reply-To: <208659@nixpkgs.nixlore.dev>
+References: <208659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208841#discussion_r1264084440
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208659#issuecomment-1636684125
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
-> @@ -10,6 +10,16 @@ in {
-> [...]
->  
-> +    frequency = mkOption {
-> +      default = "daily";
-> +      type = types.str;
-> +      description = lib.mdDoc ''
-> +        Frequency at which borgmatic should be run. See
-> +        {manpage}`systemd.time(7)` for
-> +        options.
-
-```suggestion
-        Frequency at which borgmatic should be run.
-        See {manpage}`systemd.time(7)` for options.
-```
+#243354
