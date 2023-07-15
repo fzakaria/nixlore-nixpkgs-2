@@ -1,21 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: 10.01.1 -> 10.01.2
-Date: Sat, 15 Jul 2023 09:24:05 +0000
-Message-ID: <243316.c1636719125@nixpkgs.nixlore.dev>
-In-Reply-To: <243316@nixpkgs.nixlore.dev>
-References: <243316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: include svt-av1 in small variant
+Date: Sat, 15 Jul 2023 09:26:12 +0000
+Message-ID: <243551.r1531325469@nixpkgs.nixlore.dev>
+In-Reply-To: <243551@nixpkgs.nixlore.dev>
+References: <243551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243316#issuecomment-1636719125
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243551#pullrequestreview-1531325469
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry I didn't answer your most important question
+Changes requested.
 
-> I can see that the process is manual. And if not me, then who does it?
+Can't currently test this as I've only got an aarch64 machine with me but the change in general gets my approval.
 
-I personally don't know specific procedure, hopefully someone who knows can link to correct documents/links
-
-in my observations, several people have done it eg @mweinelt @vcunat
+I'd like to know what the closure size delta is though.
