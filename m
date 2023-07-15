@@ -1,15 +1,21 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch on unstable
-Date: Fri, 14 Jul 2023 18:42:33 +0000
-Message-ID: <238101.c1636257033@nixpkgs.nixlore.dev>
-In-Reply-To: <238101@nixpkgs.nixlore.dev>
-References: <238101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gccCrossStageStatic: enable dynamic libraries, rename it
+Date: Sat, 15 Jul 2023 07:04:43 +0000
+Message-ID: <238154.c1636693260@nixpkgs.nixlore.dev>
+In-Reply-To: <238154@nixpkgs.nixlore.dev>
+References: <238154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1636257033
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238154#issuecomment-1636693260
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a `nix flake update` to nixpkgs df1eee2aa65052a18121ed4971081576b25d6b5c, it works for me today. No other diffs in my nixos config.
+> Bisect claims that one of these commits also broke `pkgsCross.m68k.stdenv` in `master`:
+
+> And bisect claims that one of these commits also broke `pkgsCross.s390.stdenv` in master:
+
+Please add these to `tests.cross.sanity` so they are tested for; if there are no tests for something, it is certain to break.
+
+Also, I'm pretty sure none of us can afford S390 hardware.
