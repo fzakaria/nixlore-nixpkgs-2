@@ -1,40 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python311Packages.google-cloud-compute: 1.12.1 -> 1.13.0
-Date: Sat, 15 Jul 2023 17:19:52 +0000
-Message-ID: <243684.patch.997d55965bc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python311Packages.json-schema-for-humans: 0.44.5 -> 0.44.6
+Date: Sat, 15 Jul 2023 17:19:53 +0000
+Message-ID: <243684.patch.184c924872d9@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/997d55965bc210fb329be1c4bac0e6afa86e65a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/184c924872d91ce12362bd7ee5a5ba7d105f3899
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-compute/blob/v1.13.0/CHANGELOG.md
+Diff: https://github.com/coveooss/json-schema-for-humans/compare/refs/tags/v0.44.5...v0.44.6
+
+Changelog: https://github.com/coveooss/json-schema-for-humans/releases/tag/v0.44.6
 ---
- .../python-modules/google-cloud-compute/default.nix           | 4 ++--
+ .../python-modules/json-schema-for-humans/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-compute/default.nix b/pkgs/development/python-modules/google-cloud-compute/default.nix
-index 09c335b8d655..084612219e92 100644
---- a/pkgs/development/python-modules/google-cloud-compute/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-compute/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/json-schema-for-humans/default.nix b/pkgs/development/python-modules/json-schema-for-humans/default.nix
+index 54cfac9c259c..ee26c7a99f55 100644
+--- a/pkgs/development/python-modules/json-schema-for-humans/default.nix
++++ b/pkgs/development/python-modules/json-schema-for-humans/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-compute";
--  version = "1.12.1";
-+  version = "1.13.0";
-   format = "setuptools";
+   pname = "json-schema-for-humans";
+-  version = "0.44.5";
++  version = "0.44.6";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6P8jDASYoFuN7J6BVD50Ww2jZ21soyWUN6QpyNKsqiU=";
-+    hash = "sha256-k7chKcZEPImNpaBg0gIbwtEcKlfvL7uTBq+7USajdrk=";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "coveooss";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-+RsJdlGMrjW2GFFLUcQBMwBnBlhST0knCleh2e3d10A=";
++    hash = "sha256-Sxk6n+ufTR0ZoGzLQWbriHYyXTCBz39Ls3UkfGr4kOw=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
