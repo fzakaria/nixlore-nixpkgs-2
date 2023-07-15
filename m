@@ -1,40 +1,42 @@
 From: "Charles Hall" <charles@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] rocksdb_7_10: init at 7.10.2
-Date: Sat, 15 Jul 2023 17:20:31 +0000
-Message-ID: <243684.patch.8f47d38ac860@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] surrealdb: pin older rocksdb
+Date: Sat, 15 Jul 2023 17:20:32 +0000
+Message-ID: <243684.patch.b2051317a88e@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/8f47d38ac860f39b8c76d65bb21ae7af2f8e025b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/b2051317a88ee1820f44975fee7cf500219c563e
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/servers/nosql/surrealdb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1002da7bcb5..87a3cafb267c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24340,6 +24340,17 @@ with pkgs;
+diff --git a/pkgs/servers/nosql/surrealdb/default.nix b/pkgs/servers/nosql/surrealdb/default.nix
+index 0983664c630a..c61024993553 100644
+--- a/pkgs/servers/nosql/surrealdb/default.nix
++++ b/pkgs/servers/nosql/surrealdb/default.nix
+@@ -4,7 +4,7 @@
+ , fetchFromGitHub
+ , pkg-config
+ , openssl
+-, rocksdb
++, rocksdb_7_10
+ , testers
+ , surrealdb
+ , SystemConfiguration
+@@ -32,8 +32,8 @@ rustPlatform.buildRustPackage rec {
+   PROTOC = "${protobuf}/bin/protoc";
+   PROTOC_INCLUDE = "${protobuf}/include";
  
-   rocksdb = callPackage ../development/libraries/rocksdb { };
+-  ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
+-  ROCKSDB_LIB_DIR = "${rocksdb}/lib";
++  ROCKSDB_INCLUDE_DIR = "${rocksdb_7_10}/include";
++  ROCKSDB_LIB_DIR = "${rocksdb_7_10}/lib";
  
-+  rocksdb_7_10 = rocksdb.overrideAttrs rec {
-+    pname = "rocksdb";
-+    version = "7.10.2";
-+    src = fetchFromGitHub {
-+      owner = "facebook";
-+      repo = pname;
-+      rev = "v${version}";
-+     sha256 = "sha256-U2ReSrJwjAXUdRmwixC0DQXht/h/6rV8SOf5e2NozIs=";
-+   };
-+  };
-+
-   rocksdb_6_23 = rocksdb.overrideAttrs rec {
-     pname = "rocksdb";
-     version = "6.23.3";
+   nativeBuildInputs = [
+     pkg-config
