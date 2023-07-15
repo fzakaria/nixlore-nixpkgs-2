@@ -1,22 +1,21 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg: include svt-av1 in small variant
-Date: Sat, 15 Jul 2023 09:23:30 +0000
-Message-ID: <243551.rc1264366431@nixpkgs.nixlore.dev>
-In-Reply-To: <243551.patch.9836e250547d@nixpkgs.nixlore.dev>
-References: <243551@nixpkgs.nixlore.dev> <243551.patch.9836e250547d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: 10.01.1 -> 10.01.2
+Date: Sat, 15 Jul 2023 09:24:05 +0000
+Message-ID: <243316.c1636719125@nixpkgs.nixlore.dev>
+In-Reply-To: <243316@nixpkgs.nixlore.dev>
+References: <243316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243551#discussion_r1264366431
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243316#issuecomment-1636719125
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -33,7 +33,6 @@
->  , withBzlib ? withHeadlessDeps
->  , withCaca ? withFullDeps # Textual display (ASCII art)
->  , withCelt ? withFullDeps # CELT decoder
-> -, withCrystalhd ? withFullDeps
+sorry I didn't answer your most important question
 
-Nit: Separate commit. Makes a potential revert easier.
+> I can see that the process is manual. And if not me, then who does it?
+
+I personally don't know specific procedure, hopefully someone who knows can link to correct documents/links
+
+in my observations, several people have done it eg @mweinelt @vcunat
