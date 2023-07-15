@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.9.2 -> 1.10.0
-Date: Sat, 15 Jul 2023 21:40:26 +0000
-Message-ID: <243708.merged.1689457226@nixpkgs.nixlore.dev>
-In-Reply-To: <243708@nixpkgs.nixlore.dev>
-References: <243708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] kernelshark: 2.2.0 -> 2.2.1
+Date: Sat, 15 Jul 2023 21:42:50 +0000
+Message-ID: <243730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243708
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243730
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bd5d33017b8a808109032eef2500fc61909dd73.
+Bot-based backport to `release-23.05`, triggered by a label in #242922.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243730
+base-commit: af8279f65fe71ce5a448408034a8c06e2b4b2c66
