@@ -1,21 +1,19 @@
-From: "tymscar" <tymscar@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
-Date: Sat, 15 Jul 2023 16:15:07 +0000
-Message-ID: <243533.c1636813475@nixpkgs.nixlore.dev>
-In-Reply-To: <243533@nixpkgs.nixlore.dev>
-References: <243533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] musescore: 4.0.2 -> 4.1.0
+Date: Sat, 15 Jul 2023 16:49:57 +0000
+Message-ID: <243298.c1636823745@nixpkgs.nixlore.dev>
+In-Reply-To: <243298@nixpkgs.nixlore.dev>
+References: <243298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#issuecomment-1636813475
-X-GitHub-Login: tymscar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298#issuecomment-1636823745
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great idea @GenericNerdyUsername !
+> I wonder why the default darwin frameworks are not 11_0 throughout all Nixpkgs
 
-I have added a new commit where I moved all the logic for the patching in `linux.nix` as you've initially suggested and made it so I check for the existance of the right folder so now all packages work with it. This made `default.nix` way cleaner.
+The x86_64-darwin SDK hasn’t been bumped in a while. @toonn is working on a bump to 10.13. As for why, I think there is a desire to use a source-based SDK when possible as well as one to support as many users as possible.
 
-I have tried every single package exposed by this and they all work with the remote extension except dataspell and datagrip which are more different, so I am ignoring those. Those still however work normally, I have tested that!
-
-![image](https://github.com/NixOS/nixpkgs/assets/3742502/700c19e9-3319-406a-87a8-02c6d7dc458b)
+I don’t see needing to support multiple SDKs changing. Some software requires a newer one or should be built with a newer one (e.g., Blender) then back deployed (e.g., MoltenVK). Some could be built with a newer one and work okay, but presumably a lot of software does static feature detection instead of dynamic, so we have to build with as old as possible to maximize support. There are definitely some ergonomic and composability issues with the current approach (SDK-specific `callPackages`). I opened #242666 to discuss the future of SDKs on Darwin.
