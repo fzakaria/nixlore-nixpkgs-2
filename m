@@ -1,71 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.bond-async: 0.1.23 -> 0.2.1
-Date: Sat, 15 Jul 2023 20:30:41 +0000
-Message-ID: <243720.patch.9fb9bf7e6659@nixpkgs.nixlore.dev>
-In-Reply-To: <243720@nixpkgs.nixlore.dev>
-References: <243720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.twilio: 8.4.0 -> 8.5.0
+Date: Sat, 15 Jul 2023 20:31:07 +0000
+Message-ID: <243721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243720/commits/9fb9bf7e66597a9459bb5dcbb40e806ddf3190f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243721
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bondhome/bond-async/compare/refs/tags/v0.1.23...v0.2.1
+Diff: https://github.com/twilio/twilio-python/compare/refs/tags/8.4.0...8.5.0
 
-Changelog: https://github.com/bondhome/bond-async/releases/tag/v0.2.1
+Changelog: https://github.com/twilio/twilio-python/blob/8.5.0/CHANGES.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/bond-async/default.nix            | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bond-async/default.nix b/pkgs/development/python-modules/bond-async/default.nix
-index 4b541c5b7173..1278315d78cc 100644
---- a/pkgs/development/python-modules/bond-async/default.nix
-+++ b/pkgs/development/python-modules/bond-async/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , aiohttp
- , aioresponses
-+, orjson
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-@@ -10,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "bond-async";
--  version = "0.1.23";
-+  version = "0.2.1";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -20,11 +21,12 @@ buildPythonPackage rec {
-     owner = "bondhome";
-     repo = "bond-async";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Kht2O/+F7Nw78p1Q6NGugm2bfAwZAUWAs30htoWkafI=";
-+    hash = "sha256-YRJHUOYFLf4dtQGIFKHLdUQxWTnZzG1MPirMsGvDor8=";
-   };
- 
-   propagatedBuildInputs = [
-     aiohttp
-+    orjson
-   ];
- 
-   nativeCheckInputs = [
-@@ -37,11 +39,11 @@ buildPythonPackage rec {
-     "bond_async"
-   ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Asynchronous Python wrapper library over Bond Local API";
-     homepage = "https://github.com/bondhome/bond-async";
-     changelog = "https://github.com/bondhome/bond-async/releases/tag/v${version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ dotlambda ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dotlambda ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/243721
+base-commit: 6a0f5dfa41051f7a471fae64d55b7e4d80e55507
