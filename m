@@ -1,32 +1,43 @@
 From: "April John" <30842467+CutestNekoAqua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] Update trelay license in nix source
-Date: Sat, 15 Jul 2023 01:12:44 +0000
-Message-ID: <243569.patch.f8e29d8efc4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] Apply suggested changes to trelay by supersandro2000
+Date: Sat, 15 Jul 2023 01:12:45 +0000
+Message-ID: <243569.patch.8811500a671c@nixpkgs.nixlore.dev>
 In-Reply-To: <243569@nixpkgs.nixlore.dev>
 References: <243569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243569/commits/f8e29d8efc4d29223f68cd8e6bd32031c63c859b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243569/commits/8811500a671c3fd01e5d070df52d0cc67c119853
 X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yaya <github@uwu.is>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/os-specific/linux/trelay/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/trelay/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/trelay/default.nix b/pkgs/os-specific/linux/trelay/default.nix
-index 02f05f121255..e4caf96a4449 100644
+index e4caf96a4449..ddc9af7b224c 100644
 --- a/pkgs/os-specific/linux/trelay/default.nix
 +++ b/pkgs/os-specific/linux/trelay/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-       supposed to exit from.
-     '';
-     homepage = "https://github.com/openwrt/openwrt/tree/main/package/kernel/trelay";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     maintainers = [ maintainers.aprl ];
-     platforms = platforms.linux;
+@@ -1,15 +1,15 @@
+ { stdenv, lib, fetchFromGitHub, kernel, kmod }:
+ let
+-    v = "22.03.5";
++  version = "22.03.5";
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   name = "trelay";
+-  version = "${v}-${kernel.version}";
++  version = "${version}-${kernel.version}";
+ 
+   src = fetchFromGitHub {
+     owner = "openwrt";
+     repo = "openwrt";
+-    rev = "v${v}";
++    rev = "v${version}";
+     hash = "sha256-Q0EdFPlOQl4XUtifAupNPor/QRthtijo7Xgo7rikW84=";
    };
+ 
