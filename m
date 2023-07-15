@@ -1,32 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easyabc: mark broken
-Date: Sat, 15 Jul 2023 00:27:36 +0000
-Message-ID: <243561.patch.0dfa4bce8ce4@nixpkgs.nixlore.dev>
-In-Reply-To: <243561@nixpkgs.nixlore.dev>
-References: <243561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Onnxruntime tools init
+Date: Sat, 15 Jul 2023 00:34:52 +0000
+Message-ID: <243562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243561/commits/0dfa4bce8ce41fde1e4feb1e863177f72654c3f0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243562
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EasyABC is incompatible with our version of wxPython:
+###### Description of changes
 
-    TypeError: MenuItem(): argument 2 has unexpected type 'int'
+adding another package in preparation for more ml packages.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/audio/easyabc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
-index 9f45d0452413..2690c4c0c92e 100644
---- a/pkgs/applications/audio/easyabc/default.nix
-+++ b/pkgs/applications/audio/easyabc/default.nix
-@@ -61,5 +61,6 @@ python39.pkgs.buildPythonApplication {
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ mausch ];
-+    broken = true;  # TypeError: MenuItem(): argument 2 has unexpected type 'int'
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/243562
+base-commit: 110489e12ab7fd2f4974f6a661c1e4e1a9341603
