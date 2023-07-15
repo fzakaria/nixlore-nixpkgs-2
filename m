@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyrainbird: 2.1.0 -> 3.0.0
-Date: Sat, 15 Jul 2023 20:26:12 +0000
-Message-ID: <243719.c1636879854@nixpkgs.nixlore.dev>
-In-Reply-To: <243719@nixpkgs.nixlore.dev>
-References: <243719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.trelay: init at 22.03.5
+Date: Sat, 15 Jul 2023 20:26:56 +0000
+Message-ID: <243673.c1636879984@nixpkgs.nixlore.dev>
+In-Reply-To: <243673@nixpkgs.nixlore.dev>
+References: <243673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243719#issuecomment-1636879854
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243673#issuecomment-1636879984
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243719` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> the hash of the git seems to be changed
 
-  5 packages built:
-
-- home-assistant-component-tests.rainbird
-- python310Packages.pyrainbird
-- python310Packages.pyrainbird.dist
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
+This is because we changed the sparseCheckout parameter. You can test this locally with `nix build -f . linuxPackages.trelay.src -vL --rebuild`
