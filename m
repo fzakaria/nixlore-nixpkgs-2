@@ -1,40 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python310Packages.flake8-bugbear: 23.6.5 -> 23.7.10
-Date: Sat, 15 Jul 2023 17:20:27 +0000
-Message-ID: <243684.patch.336ba443ef1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] tuxedo-keyboard: set it as broken for kernel <= 5.4
+Date: Sat, 15 Jul 2023 17:20:28 +0000
+Message-ID: <243684.patch.604c2608b42b@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/336ba443ef1f4615fd0944f804030a7a0452573b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/604c2608b42b2eee7fee70d883e4feaacc8611d1
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Switch to `finalAttrs` pattern
+- Add missing phase hooks
+- Sort `meta` attribute
+- Update `meta.broken` attribute
 ---
- pkgs/development/python-modules/flake8-bugbear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../linux/tuxedo-keyboard/default.nix         | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
-index b57d79d9e31c..2e8935b078ca 100644
---- a/pkgs/development/python-modules/flake8-bugbear/default.nix
-+++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+index 4a2ae8554a27..353857de320d 100644
+--- a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
++++ b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, kernel, linuxHeaders, pahole }:
  
- buildPythonPackage rec {
-   pname = "flake8-bugbear";
--  version = "23.6.5";
-+  version = "23.7.10";
-   format = "setuptools";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "tuxedo-keyboard-${kernel.version}";
+   version = "3.2.7";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-tjjluiyFkhWstcZBfNPAIAonxs1k0mwWmXOAujMC9tI=";
-+    hash = "sha256-pObZ3HvXuc9MabxY5XK2DPaGZXicH6zQ4RtfGpGdGBE=";
+   src = fetchFromGitHub {
+     owner = "tuxedocomputers";
+     repo = "tuxedo-keyboard";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-Q0wnejeLGLSDS0GPxQuYUKCAdzbYA66KT0DuWsEKIRs=";
    };
  
-   propagatedBuildInputs = [
+@@ -19,25 +19,29 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p "$out/lib/modules/${kernel.modDirVersion}"
+ 
+     for module in clevo_acpi.ko clevo_wmi.ko tuxedo_keyboard.ko tuxedo_io/tuxedo_io.ko uniwill_wmi.ko; do
+         mv src/$module $out/lib/modules/${kernel.modDirVersion}
+     done
++
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
++    broken = stdenv.isAarch64 || (lib.versionOlder kernel.version "5.5");
+     description = "Keyboard and hardware I/O driver for TUXEDO Computers laptops";
++    homepage = "https://github.com/tuxedocomputers/tuxedo-keyboard/";
++    license = lib.licenses.gpl3Plus;
+     longDescription = ''
+       This driver provides support for Fn keys, brightness/color/mode for most TUXEDO
+       keyboards (except white backlight-only models).
+ 
+       Can be used with the "hardware.tuxedo-keyboard" NixOS module.
+     '';
+-    homepage = "https://github.com/tuxedocomputers/tuxedo-keyboard/";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    broken = stdenv.isAarch64;
+-    maintainers = [ maintainers.blanky0230 ];
++    maintainers = [ lib.maintainers.blanky0230 ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})
