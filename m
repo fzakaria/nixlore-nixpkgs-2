@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] terraform-providers.cloudfoundry: 0.50.8 -> 0.51.2
-Date: Sat, 15 Jul 2023 17:20:40 +0000
-Message-ID: <243684.patch.394a1d260b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] terraform-providers.grafana: 2.0.0 -> 2.1.0
+Date: Sat, 15 Jul 2023 17:20:41 +0000
+Message-ID: <243684.patch.d641aa3314f2@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/394a1d260b4f3103bce4dad0cbe81ac97c94ee46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/d641aa3314f243856d0e6242cbcb8ae7dc5031d3
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9c4f59f331f8..1b91c58cf142 100644
+index 1b91c58cf142..faa51ced6c47 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -227,13 +227,13 @@
-     "vendorHash": "sha256-hxD+0OrCdyYn/9nvz5fd/54YiaZyZMOfsIa7lqZhCHE="
+@@ -474,13 +474,13 @@
+     "vendorHash": "sha256-fqVBnAivVekV+4tpkl+E6eNA3wi8mhLevJRCs3W7L2g="
    },
-   "cloudfoundry": {
--    "hash": "sha256-SFA0rG80BWaJHwvAWEugdVd3nR+YGflyYONOuoS++P8=",
-+    "hash": "sha256-hoX2KNUzC7G+bFxReTN/6IG8/P4rczHAYn2QQ2iOioc=",
-     "homepage": "https://registry.terraform.io/providers/cloudfoundry-community/cloudfoundry",
-     "owner": "cloudfoundry-community",
-     "repo": "terraform-provider-cloudfoundry",
--    "rev": "v0.50.8",
-+    "rev": "v0.51.2",
+   "grafana": {
+-    "hash": "sha256-oPAW2RZeHGFWre41cocu8Cblcrv1fgdkpZ2MP+eH6O0=",
++    "hash": "sha256-I0qfG916mbYYwjKmlUmCD2iG0CuJxTFOFdVS6VyEfHM=",
+     "homepage": "https://registry.terraform.io/providers/grafana/grafana",
+     "owner": "grafana",
+     "repo": "terraform-provider-grafana",
+-    "rev": "v2.0.0",
++    "rev": "v2.1.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-QVfzSmB/2neQcw+OJbX71Z06oFw4Gc3YQ1RpchAOY7Q="
-+    "vendorHash": "sha256-FR0HnLLVv8H5jC3gRv8jk2VLsavlHNQny+UqZ00InTY="
+-    "vendorHash": "sha256-XRIGTzxdtqi7uFmTLtxXJiMhPzYJXE4DY8cPVa5R+5o="
++    "vendorHash": "sha256-gY15FJb1svy2AxXs6ZOmZX5o3oXIokzf5hXlFlx1cXU="
    },
-   "cloudinit": {
-     "hash": "sha256-fdtUKD8XC1Y72IzrsCfTZYVYZwLqY3gV2sajiw4Krzw=",
+   "gridscale": {
+     "hash": "sha256-u0NX1hoawEVbmj2Id6qvb8GYgH/u3cbgWZ/b+2nBYNM=",
