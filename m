@@ -1,231 +1,43 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] fix openresolve
-Date: Sat, 15 Jul 2023 17:49:24 +0000
-Message-ID: <243688@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python311Packages.asgiref: 3.6.0 -> 3.7.2
+Date: Sat, 15 Jul 2023 17:49:25 +0000
+Message-ID: <243688.patch.73d415c165eb@nixpkgs.nixlore.dev>
+In-Reply-To: <243688@nixpkgs.nixlore.dev>
+References: <243688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/73d415c165ebb5d9a39d990bfbc48539e55a8e54
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- libva: build minimal without a dependency on wayland
-- libva: remove libva-minimal input
-- isocodes: 4.11.0 -> 4.15.0
-- util-linux: split mount, login and swap utils into their own outputs
-- libdc1394: 2.2.6 -> 2.2.7
-- dav1d: 1.2.0 -> 1.2.1
-- apparmor: fix licenses and add myself as maintainer
-- mercurial: 6.4.3 -> 6.4.5
-- apparmor: 3.1.5 -> 3.1.6
-- build-support: Use response-expanded params in pie test
-- nss_esr: 3.79.4 -> 3.90
-- nss: drop now-unused patches and conditions
-- python310Packages.sqlalchemy: 2.0.15 -> 2.0.17
-- vim: 9.0.1562 -> 9.0.1642
-- python3Packages.zstd: 1.5.4.0 -> 1.5.5.1
-- libtiff: 4.5.0 -> 4.5.1
-- flac: 1.4.2 -> 1.4.3
-- hardening flags: enable fortify3 by default
-- orc: 0.4.33 -> 0.4.34
-- fluidsynth: 2.3.2 -> 2.3.3
-- libassuan: 2.5.5 -> 2.5.6
-- orc: add changelog to meta
-- xorg.libXau: 1.0.9 -> 1.0.11
-- python310Packages.constantly: run tests
-- mesa: build i915 driver
-- pipewire: 0.3.71 -> 0.3.72
-- pypy3Packages.cryptography: fix build under pypy
-- ghostscript: fix dynamic linking of gsx on darwin
-- linuxHeaders: 6.3 -> 6.4
-- rust-bindgen: 0.66.0 -> 0.66.1
-- python310Packages.matplotlib: add setuptools to nativeBuildInputs
-- nixos/no-x-libs: add python3.pkgs.matplotlib
-- s2n-tls: 1.3.45 -> 1.3.46
-- tpm2-tss: 3.2.0 -> 4.0.1
-- curl: 8.1.1 -> 8.1.2
-- pypy3Packages.execnet: disable tests as they randomly crash, cleanup
-- libfido2: disable fortify3 hardening flag
-- python310Packages.pytest-timeout: remove dependency on pytest-cov
-- bundler: 2.4.14 -> 2.4.15
-- ruby.rubygems: 3.4.14 -> 3.4.15
-- python310Packages.pluggy: 1.0.0 -> 1.2.0
-- python310Packages.pluggy: run tests
-- graphviz: 7.1.0 -> 8.0.5
-- gnupg: remove systemd user config
-- Revert "Revert "gnupg: 2.4.0 -> 2.4.1""
-- importCargoLock: fix git dep config file
-- pot: remove the workground for different branch of the same git dep
-- jq: fix build with clang 16 on Darwin
-- boost{175,176,177,178,179,180}: fix build with libc++ 15+
-- boost{175,176,177,178,179,180}: fix build with clang 16
-- opensp: fix build with clang 16
-- libde265: 1.0.11 -> 1.0.12
-- xterm: 382 -> 383
-- Revert "gcc: kludge to prevent mass-rebuild"
-- python310Packages.yarl: 1.8.2 -> 1.9.2
-- configd: fix build with clang 16
-- cctools-port: fix build with clang 16 on x86_64-darwin
-- cups: 2.4.5 -> 2.4.6
-- libuv: 1.45.0 -> 1.46.0
-- xmlto: fix build with clang 16
-- srt: 1.5.1 -> 1.5.2
-- p11-kit: 0.24.1 -> 0.25.0
-- libwebp: 1.3.0 -> 1.3.1
-- bluez: remove sap feature from build
-- linux_6_1: 6.1.36 -> 6.1.37
-- linux_6_3: 6.3.10 -> 6.3.11
-- linux_6_4: 6.4 -> 6.4.1
-- cctools: make cctools-llvm the default on Darwin
-- db: fix build with clang 16
-- db: fix build with clang 16 on Darwin
-- darwin.stdenv: refactor stdenv definition
-- swift-corelibs: fix build with clang 16
-- swift-corelibs: switch build system to cmake
-- swift-corelibs: switch to nixpkgs icu
-- swift-corelibs: don’t link against libcurl
-- swift-corelibs: actually provide and use the hook
-- xorg.*: update to latest version
-- python310Packages.django_3: 3.2.19 -> 3.2.20
-- vala: Merge graphviz patches into one
-- vala: 0.56.7 → 0.56.9
-- diffutils: disable hanging test on x86_64-darwin
-- xorg.xorgcffiles: drop upstreamed patch
-- xorg.xkeyboardconfig: build with meson
-- openresolv: 3.12.0 -> 3.13.2
-- xorg.xf86inputkeyboard: set meta.platforms
-- openexr: increase test timeout
-- zimg: 3.0.4 -> 3.0.5
-- python310Packages.exceptiongroup: 1.1.0 -> 1.1.2
-- libxcrypt: Fix building with -march=native
-- iproute2: 6.3.0 -> 6.4.0
-- python311Packages.asgiref: 3.6.0 -> 3.7.2
-- libxslt: 1.1.37 → 1.1.38
-- libxml2: 2.10.4 → 2.11.4
-- itstool: 2.0.6 → 2.0.7
-- openldap: drop unused db
-- libxcrypt: 4.4.35 -> 4.4.36
-- python310Packages.numpy: run tests correct so that the build can fail
-- gjs: 1.76.0 → 1.76.2
-- glib-networking: 2.76.0 → 2.76.1
-- gupnp_1_6: 1.6.3 → 1.6.4
-- tracker: 3.5.1 → 3.5.3
-- networkmanager: 1.42.6 → 1.42.8
-- libqmi: 1.32.2 → 1.32.4
-- librsvg: 2.55.1 → 2.56.2
-- stoken: Clean up
-- stoken: 0.92 → 0.93
-- umockdev: Move libgudev tests into passthru
-- python310Packages.pillow: 9.4.0 -> 9.5.0
-- python310Packages.sqlalchemy: 2.0.17 -> 2.0.18
-- python310Packages.Cython: 0.29.34 -> 0.29.36
-- libgudev: Enable tests
-- libgudev: 237 → 238
-- mutest: unstable-2019-08-26 → 0-unstable-2023-02-24
-- pipewire: 0.3.72 -> 0.3.73
-- librdf_raptor2: backport fix for `libxml2-2.11`
-- db: make patches and autoreconfHook unconditional
-- python310Packages.orjson: 3.8.11 -> 3.9.2
-- gcc: fix build on x86_64-darwin
-- gcc: restore 'Configured with:' output on 'gcc -v' output
-- rustc: link libc++abi on Darwin
-- luarocks: can be embedded with lua.withPackages
-- glib: 2.76.3 → 2.76.4
-- cctools-llvm: match binutils targetPrefix definition
-- python3Packages.torch: disable fortify3 hardening flag
-- darwin.rewrite-tbd: 20201114 -> unstable-2023-03-27
-- linbox: disable fortify3 hardening flag
-- apptainer: disable fortify3 hardening flag
-- root5: disable fortify3 hardening flags
-- minijail: disable fortify3 hardening flag
-- nanomq: disable fortify3 hardening flag for idl_serial build
-- gvm-libs: disable fortify3 hardening flag
-- libevdevc: disable fortify3 hardening flag
-- python310Packages.requests-mock: 1.10.0 -> 1.11.0
-- mympd: disable fortify3 hardening flag
-- nix-prefetch-git: add sri-hash to output
-- yubihsm-shell: disable fortify3 hardening flag
-- hash_extender: disable fortify3 hardening flag
-- cctools-llvm: use cctools assembler on x86_64-darwin and LLVM 11
-- Revert "gcc: fix build on x86_64-darwin"
-- nextcloud-client: disable fortify3 hardening flag
-- intel-graphics-compiler: disable fortify3 hardening flag
-- beep: disable fortify3 hardening flag
-- pypy3Packages.protobuf: fix build
-- darwin.stdenv: allow `patchShebangs` during the bootstrap
-- buildenv: Limit exclusion of info/dir
-- util-linux: fix linking login and swap tools to bin output
-- fluidsynth: Fix CMake config
-- ragel: enableParallelBuilding
-- rustc: remove Darwin special-casing
-- gupnp: Fix build against libxml2 2.11
-- openldap: 2.6.4 -> 2.6.5
-- ruby.rubygems: 3.4.15 -> 3.4.16
-- bundler: 2.4.15 -> 2.4.16
-- mercurial: 6.4.5 -> 6.5
-- pipewire: 0.3.73 -> 0.3.74
-- pipewire: disable ffado support when cross compiling
-- SDL2: 2.28.0 -> 2.28.1
-- libnftnl: 1.2.5 -> 1.2.6
-- wayland-protocols: 1.31 -> 1.32
-- alsa-scarlett-gui: disable fortify3 hardening flag
-- cdogs-sdl: disable fortify3 hardening flag
-- foxotron: disable fortify3 hardening flag
-- kitty: disable fortify3 hardening flag
-- libxlsxwriter: disable fortify3 hardening flag
-- libffi_3_3: disable fortify3 hardening flag
-- pythonPackages.importlib-metadata: 6.0.0 -> 6.6.0
-- pythonPackages.importlib-metadata: 6.6.0 -> 6.8.0
-- yapf: 0.32.0 -> 0.40.1
-- ergoscf: disable fortify3 hardening flag
-- go_1_20: 1.20.5 -> 1.20.6
-- libretro.pcsx2: disable fortify3 hardening flag
-- mmc-utils: disable fortify3 hardening flag
-- sgx-psw: disable fortify3 hardening flag
-- sparse: disable fortify3 hardening flag
-- tgt: disable fortify3 hardening flag on aarch64
-- x86info: disable fortify3 hardening flag
-- upower: Clean up
-- upower: 1.90.0 → 1.90.2
-- systemd: 253.5 -> 253.6
-- hwdata: 0.371 -> 0.372
-- upower: Add installed tests
-- treewide: go-modules -> goModules
-- ghostscript: 10.01.1 -> 10.01.2
-- libbpf: 1.2.0 -> 1.2.2
-- gnat11: avoid the new "fortify3" hardening
-- intel-compute-runtime: disable fortify3 hardening flag
-- rbdoom-3-bfg: disable fortify3 hardening flag
-- build2: use lld from llvm 16 to link on darwin
-- boost: 1.79 -> 1.81
-- swayimg: patch build with libwebp-1.3.1
-- chafa: fixup build with libwebp-1.3.1
-- openresolv: fix openresolv -R command
+Diff: https://github.com/django/asgiref/compare/refs/tags/3.6.0...3.7.2
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/django/asgiref/blob/refs/tags/3.7.2/CHANGELOG.txt
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243688
-base-commit: be2968a03a811605bbd7f800d477a337b4974e6a
+ pkgs/development/python-modules/asgiref/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asgiref/default.nix b/pkgs/development/python-modules/asgiref/default.nix
+index dca0cfff0e48..b9275db05d92 100644
+--- a/pkgs/development/python-modules/asgiref/default.nix
++++ b/pkgs/development/python-modules/asgiref/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "3.6.0";
++  version = "3.7.2";
+   pname = "asgiref";
+   format = "setuptools";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "asgiref";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Kl4483rfuFKbnD7pBSTND1QAtBsZP6jKsrDlpVCZLDs=";
++    hash = "sha256-VW1PBh6+nLMD7qxmL83ymuxCPYKVY3qGKsB7ZiMqMu8=";
+   };
+ 
+   propagatedBuildInputs = [
