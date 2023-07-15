@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.virtualenv: 20.19.0 -> 20.24.0
-Date: Sat, 15 Jul 2023 20:04:33 +0000
-Message-ID: <243706.c1636875364@nixpkgs.nixlore.dev>
-In-Reply-To: <243706@nixpkgs.nixlore.dev>
-References: <243706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin: put packages in a different scope
+Date: Sat, 15 Jul 2023 20:05:13 +0000
+Message-ID: <243679.rc1264550619@nixpkgs.nixlore.dev>
+In-Reply-To: <243679@nixpkgs.nixlore.dev>
+References: <243679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243706#issuecomment-1636875364
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243679#discussion_r1264550619
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.virtualenv python310Packages.virtualenv
+> diff --git a/pkgs/top-level/pidgin-packages.nix b/pkgs/top-level/pidgin-packages.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  let callPackage = self.callPackage;
+> +  in {
+> +    inherit callPackage;
+> +    pidgin = callPackage ../applications/networking/instant-messengers/pidgin {
+> +      withOpenssl = config.pidgin.openssl or true;
+> +      withGnutls = config.pidgin.gnutls or false;
+> +      plugins = [];
+> +      inherit (self) pidgin;
+
+probably not needed because callPackage calls with self
