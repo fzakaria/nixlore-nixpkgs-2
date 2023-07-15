@@ -1,18 +1,22 @@
-From: "hulr" <hulr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stone-kingdoms: init at 0.5.0
-Date: Sat, 15 Jul 2023 20:38:27 +0000
-Message-ID: <240975.c1636882431@nixpkgs.nixlore.dev>
-In-Reply-To: <240975@nixpkgs.nixlore.dev>
-References: <240975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hypre: init at 2.28.0, add as a dependency to petsc
+Date: Sat, 15 Jul 2023 21:44:31 +0000
+Message-ID: <240611.rc1264572177@nixpkgs.nixlore.dev>
+In-Reply-To: <240611.patch.016e0f889fed@nixpkgs.nixlore.dev>
+References: <240611@nixpkgs.nixlore.dev> <240611.patch.016e0f889fed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240975#issuecomment-1636882431
-X-GitHub-Login: hulr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240611#discussion_r1264572177
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your explanations.
-I had a look at the source code and I don't think it makes sense to split up the assets to another expression file. The game itself and assets are tightly coupled.
-To my understanding, quads are created in `object_quads.lua` based on images in `stronghold_assets_packed_v8-hd.dds` and those quads are then referenced throughout the game. 
-See the following commit: https://gitlab.com/stone-kingdoms/stone-kingdoms/-/commit/8f483dc851788532e462c3b1cc34894153570054
+> diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+> @@ -68,6 +69,10 @@ stdenv.mkDerivation rec {
+>        ''}
+>        "--with-blas=1"
+>        "--with-lapack=1"
+> +      ${lib.optionalString withHypre ''
+
+Can you convert this to use configureFlags nix attribute instead of the bash variable?
