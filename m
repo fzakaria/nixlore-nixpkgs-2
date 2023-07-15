@@ -1,17 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] python3Packages.nix-prefetch-github: 6.0.1 -> 7.0.0
-Date: Sat, 15 Jul 2023 23:30:18 +0000
-Message-ID: <243018.c1636914615@nixpkgs.nixlore.dev>
-In-Reply-To: <243018@nixpkgs.nixlore.dev>
-References: <243018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-crt-cpp: 0.20.2 -> 0.20.3
+Date: Sat, 15 Jul 2023 23:44:38 +0000
+Message-ID: <242939.c1636917682@nixpkgs.nixlore.dev>
+In-Reply-To: <242939@nixpkgs.nixlore.dev>
+References: <242939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018#issuecomment-1636914615
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242939#issuecomment-1636917682
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @adisbladis If you have time, can you review the two lemmy commits that touch the update script?
-
-Those parts LGTM.
+https://github.com/NixOS/nixpkgs/pull/243733
