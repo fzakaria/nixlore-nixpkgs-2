@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/../haskell.section.md: Make a bit clearer and more beginner friendly
-Date: Sat, 15 Jul 2023 09:36:47 +0000
-Message-ID: <243559.merged.1689413807@nixpkgs.nixlore.dev>
-In-Reply-To: <243559@nixpkgs.nixlore.dev>
-References: <243559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oath-toolkit: 2.6.7 -> 2.6.10
+Date: Sat, 15 Jul 2023 09:40:03 +0000
+Message-ID: <243606.r1531327736@nixpkgs.nixlore.dev>
+In-Reply-To: <243606@nixpkgs.nixlore.dev>
+References: <243606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243559
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243606#pullrequestreview-1531327736
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46ed466081b9cad1125b11f11a2af5cc40b942c7.
+Approved.
+
+Reviewed-by: schnusch <schnusch@users.noreply.github.com>
