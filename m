@@ -1,38 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/patroni: use Python 3.10
-Date: Sat, 15 Jul 2023 01:21:21 +0000
-Message-ID: <243570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/patroni: use Python 3.10
+Date: Sat, 15 Jul 2023 01:21:22 +0000
+Message-ID: <243570.patch.c9e8e912cb35@nixpkgs.nixlore.dev>
+In-Reply-To: <243570@nixpkgs.nixlore.dev>
+References: <243570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243570/commits/c9e8e912cb359360c31c22f2eb1a7da5cba62625
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243570
-base-commit: a0892e08588058ab1cc3e1911ae7178806a623c4
+ nixos/modules/services/cluster/patroni/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/cluster/patroni/default.nix b/nixos/modules/services/cluster/patroni/default.nix
+index 83b372f59497..9bf3a285836c 100644
+--- a/nixos/modules/services/cluster/patroni/default.nix
++++ b/nixos/modules/services/cluster/patroni/default.nix
+@@ -6,9 +6,6 @@ let
+   defaultGroup = "patroni";
+   format = pkgs.formats.yaml { };
+ 
+-  #boto doesn't support python 3.10 yet
+-  patroni = pkgs.patroni.override { pythonPackages = pkgs.python39Packages; };
+-
+   configFileName = "patroni-${cfg.scope}-${cfg.name}.yaml";
+   configFile = format.generate configFileName cfg.settings;
+ in
+@@ -224,7 +221,7 @@ in
+ 
+         script = ''
+           ${concatStringsSep "\n" (attrValues (mapAttrs (name: path: ''export ${name}="$(< ${escapeShellArg path})"'') cfg.environmentFiles))}
+-          exec ${patroni}/bin/patroni ${configFile}
++          exec ${pkgs.patroni}/bin/patroni ${configFile}
+         '';
+ 
+         serviceConfig = mkMerge [
+@@ -252,7 +249,7 @@ in
+     '';
+ 
+     environment.systemPackages = [
+-      patroni
++      pkgs.patroni
+       cfg.postgresqlPackage
+       (mkIf cfg.raft pkgs.python310Packages.pysyncobj)
+     ];
