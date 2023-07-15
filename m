@@ -1,43 +1,102 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python311Packages.app-model: 0.1.4 -> 0.2.0
-Date: Sat, 15 Jul 2023 17:19:45 +0000
-Message-ID: <243684.patch.787ac3b02891@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python311Packages.azure-core: 1.26.3 -> 1.28.0
+Date: Sat, 15 Jul 2023 17:19:46 +0000
+Message-ID: <243684.patch.8b6dd73c0412@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/787ac3b028917517e00ae36d29c72248595f9085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/8b6dd73c041219832052ebc58eccccffc63411e6
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyapp-kit/app-model/compare/refs/tags/v0.1.4...v0.2.0
-
-Changelog: https://github.com/pyapp-kit/app-model/blob/v0.2.0/CHANGELOG.md
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/core/azure-core/CHANGELOG.md
 ---
- pkgs/development/python-modules/app-model/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/azure-core/default.nix     | 27 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/app-model/default.nix b/pkgs/development/python-modules/app-model/default.nix
-index 14ed5bc4060a..c906b316d46e 100644
---- a/pkgs/development/python-modules/app-model/default.nix
-+++ b/pkgs/development/python-modules/app-model/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
+index 1206bf48710c..44f3c1b81085 100644
+--- a/pkgs/development/python-modules/azure-core/default.nix
++++ b/pkgs/development/python-modules/azure-core/default.nix
+@@ -14,19 +14,22 @@
+ , requests
+ , six
+ , trio
+-, typing-extensions }:
++, typing-extensions
++}:
  
  buildPythonPackage rec {
-   pname = "app-model";
--  version = "0.1.4";
-+  version = "0.2.0";
-   format = "pyproject";
+-  version = "1.26.3";
++  version = "1.28.0";
+   pname = "azure-core";
+-  disabled = pythonOlder "3.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "pyapp-kit";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GvMPWIvDydJ8C7wDR5DjmEGhVt0jd5e4WzP10a7mGm8=";
-+    hash = "sha256-4I0lDL6B+8f/lj09zT14lvbGATuHIfjKwwABXi6OIvE=";
+   __darwinAllowLocalNetworking = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    hash = "sha256-rL0NqpZ1zohiPaNcgNgZza+pFzHe5rJpXGTXyp2oLbQ=";
++    hash = "sha256-6e78Zvwf3lbatvBNTl0SxgdU1an6Sb3P2FNPyW7ZNr0=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   propagatedBuildInputs = [
+@@ -35,9 +38,14 @@ buildPythonPackage rec {
+     typing-extensions
+   ];
+ 
++  passthru.optional-dependencies = {
++    aio = [
++      aiohttp
++    ];
++  };
++
+   nativeCheckInputs = [
+     aiodns
+-    aiohttp
+     flask
+     mock
+     pytest
+@@ -45,14 +53,17 @@ buildPythonPackage rec {
+     pytest-asyncio
+     pytestCheckHook
+     trio
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   # test server needs to be available
+   preCheck = ''
+     export PYTHONPATH=tests/testserver_tests/coretestserver:$PYTHONPATH
+   '';
+ 
+-  pytestFlagsArray = [ "tests/" ];
++  pytestFlagsArray = [
++    "tests/"
++  ];
++
+   # disable tests which touch network
+   disabledTests = [
+     "aiohttp"
+@@ -68,6 +79,7 @@ buildPythonPackage rec {
+   ] ++ lib.optionals stdenv.isDarwin [
+     "location_polling_fail"
+   ];
++
+   disabledTestPaths = [
+     # requires testing modules which aren't published, and likely to create cyclic dependencies
+     "tests/test_connection_string_parsing.py"
+@@ -88,6 +100,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Microsoft Azure Core Library for Python";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/core/azure-core/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
+   };
