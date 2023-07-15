@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] guile-fibers: improve build
-Date: Fri, 07 Jul 2023 20:21:38 +0000
-Message-ID: <188250.c1626031602@nixpkgs.nixlore.dev>
-In-Reply-To: <188250@nixpkgs.nixlore.dev>
-References: <188250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils-unwrapped: install gcc LTO plugin
+Date: Sat, 15 Jul 2023 07:39:27 +0000
+Message-ID: <188544.c1636699821@nixpkgs.nixlore.dev>
+In-Reply-To: <188544@nixpkgs.nixlore.dev>
+References: <188544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188250#issuecomment-1626031602
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188544#issuecomment-1636699821
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From your commit message I get what you did but not why. We could surely merge the three commits into one with a short description what this improves. I think cross compilation is better supported after this.
+I'm dropping the ball on that.
