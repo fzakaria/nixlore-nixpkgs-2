@@ -1,21 +1,44 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "godalming123" <godalming123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin: put packages in a different scope
-Date: Sat, 15 Jul 2023 16:39:30 +0000
-Message-ID: <243679.c1636820656@nixpkgs.nixlore.dev>
-In-Reply-To: <243679@nixpkgs.nixlore.dev>
-References: <243679@nixpkgs.nixlore.dev>
+Subject: Swift package error
+Date: Sat, 15 Jul 2023 16:42:10 +0000
+Message-ID: <243681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243679#issuecomment-1636820656
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243681
+X-GitHub-Login: godalming123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243679` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+When running `swift package` the following error is produced:
+```
+/nix/store/mvdqpiimfqrv44ihhd4aq104w89qca6i-swift-wrapper-5.8/bin/swift: line 33: exec: swift-package: not found
+```
 
-  3 packages built:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install nix on fedora after disabling selinux
+2. Run `nix-shell -p swift`
+3. Withen that shell run `swift package`
 
-- chatty
-- pidgin
-- telepathy-haze
+### Expected behavior
+The swift package command works.
+
+### Notify maintainers
+@stephank
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.11-200.fc38.x86_64, Fedora Linux, 38 (Workstation Edition), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243681
