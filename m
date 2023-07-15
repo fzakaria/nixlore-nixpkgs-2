@@ -1,18 +1,18 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doctest: fix build with clang 16
-Date: Sat, 15 Jul 2023 00:08:34 +0000
-Message-ID: <243547.c1636574560@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jul 2023 00:08:50 +0000
+Message-ID: <243547.c1636574705@nixpkgs.nixlore.dev>
 In-Reply-To: <243547@nixpkgs.nixlore.dev>
 References: <243547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243547#issuecomment-1636574560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243547#issuecomment-1636574705
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243547` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 243547` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   21 packages marked as broken and skipped:
 
