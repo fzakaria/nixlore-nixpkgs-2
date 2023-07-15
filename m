@@ -1,42 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] openldap: drop unused db
-Date: Sat, 15 Jul 2023 17:49:33 +0000
-Message-ID: <243688.patch.9e2f0bed3f59@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] Merge pull request #235780 from fabaff/asgiref-bump
+Date: Sat, 15 Jul 2023 17:49:34 +0000
+Message-ID: <243688.patch.a29c9a4d42e7@nixpkgs.nixlore.dev>
 In-Reply-To: <243688@nixpkgs.nixlore.dev>
 References: <243688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/9e2f0bed3f59a9b1c0d889ad06d669005338d2f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/a29c9a4d42e7010a770ad76bdf74d4797c9ce61f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openldap/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index 0f659654e243..e5394734835a 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -1,11 +1,9 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- 
- # dependencies
- , cyrus_sasl
--, db
- , groff
- , libsodium
- , libtool
-@@ -46,7 +44,6 @@ stdenv.mkDerivation rec {
-     (cyrus_sasl.override {
-       inherit openssl;
-     })
--    db
-     libsodium
-     libtool
-     openssl
+[nixlore: commit a29c9a4d42e7010a770ad76bdf74d4797c9ce61f is a merge and has no patch of its own.]
