@@ -1,37 +1,53 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_089/100]_glib:_2.76.3_=E2=86=92_2.76.4?=
-Date: Sat, 15 Jul 2023 17:50:53 +0000
-Message-ID: <243688.patch.55032e712fe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] cctools-llvm: match binutils targetPrefix definition
+Date: Sat, 15 Jul 2023 17:50:54 +0000
+Message-ID: <243688.patch.6ebedaddb657@nixpkgs.nixlore.dev>
 In-Reply-To: <243688@nixpkgs.nixlore.dev>
 References: <243688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/55032e712fe1669aa4c43e771d729f01d7f7a5f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/6ebedaddb657e8d72b837b3398462866d5a86cc6
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glib/-/compare/2.76.3...2.76.4
 ---
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/cctools/llvm.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index c3955bc10e30..8a1ba46f50eb 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -56,11 +56,11 @@ in
+diff --git a/pkgs/os-specific/darwin/cctools/llvm.nix b/pkgs/os-specific/darwin/cctools/llvm.nix
+index 290ded7920c1..dcaca355af5e 100644
+--- a/pkgs/os-specific/darwin/cctools/llvm.nix
++++ b/pkgs/os-specific/darwin/cctools/llvm.nix
+@@ -1,9 +1,11 @@
+ # Create a cctools-compatible bintools that uses equivalent tools from LLVM in place of the ones
+ # from cctools when possible.
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glib";
--  version = "2.76.3";
-+  version = "2.76.4";
+-{ lib, stdenv, makeWrapper, cctools-port, llvmPackages, enableManpages ? true }:
++{ lib, stdenv, makeWrapper, cctools-port, llvmPackages, enableManpages ? stdenv.targetPlatform == stdenv.hostPlatform }:
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
--    sha256 = "wL5ETkA9fDGE0fOU+J8LZEcQtekzG1T6TotQN4E60yo=";
-+    sha256 = "WloZHJaDbhZqd3H36myisAacYDx9o8uhzTjRaUo5Xdo=";
-   };
+ let
++  inherit (stdenv) targetPlatform hostPlatform;
++
+   cctoolsVersion = lib.getVersion cctools-port;
+   llvmVersion = llvmPackages.release_version;
  
-   patches = lib.optionals stdenv.isDarwin [
+@@ -52,7 +54,7 @@ let
+   ++ lib.optional (!useLLVMOtool) "otool"
+   ++ lib.optional (!useLLVMStrip) "strip";
+ 
+-  inherit (stdenv.cc) targetPrefix;
++  targetPrefix = lib.optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-";
+ 
+   linkManPages = pkg: source: target: lib.optionalString enableManpages ''
+     sourcePath=${pkg}/share/man/man1/${source}.1.gz
+@@ -81,7 +83,7 @@ stdenv.mkDerivation {
+     makeWrapper "${lib.getBin llvmPackages.clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
+       --add-flags "-x assembler -integrated-as -c"
+ 
+-    ln -s "${lib.getBin llvmPackages.bintools-unwrapped}/bin/llvm-ar" "$out/bin/${targetPrefix}ar"
++    ln -s "${lib.getBin llvmPackages.bintools-unwrapped}/bin/${targetPrefix}llvm-ar" "$out/bin/${targetPrefix}ar"
+     ${linkManPages llvmPackages.llvm-manpages "llvm-ar" "ar"}
+ 
+     for tool in ${toString llvm_bins}; do
