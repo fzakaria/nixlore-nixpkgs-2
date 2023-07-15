@@ -1,36 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python310Packages.pypresence: 4.2.1 -> 4.3.0
-Date: Sat, 15 Jul 2023 17:19:55 +0000
-Message-ID: <243684.patch.7cc85d2d7cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] pdfhummus: 4.5.6 -> 4.5.8
+Date: Sat, 15 Jul 2023 17:19:56 +0000
+Message-ID: <243684.patch.3afd8e03e585@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/7cc85d2d7cc14c960abdc7e7264406ee3bbd0fb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/3afd8e03e5858ad60355174c1939dee1d6cee9db
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pypresence/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/pdfhummus/default.nix           | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypresence/default.nix b/pkgs/development/python-modules/pypresence/default.nix
-index c21692f7f2a9..e400956aaf49 100644
---- a/pkgs/development/python-modules/pypresence/default.nix
-+++ b/pkgs/development/python-modules/pypresence/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/pdfhummus/default.nix b/pkgs/development/libraries/pdfhummus/default.nix
+index 9c19e544c919..61c4d7b134c2 100644
+--- a/pkgs/development/libraries/pdfhummus/default.nix
++++ b/pkgs/development/libraries/pdfhummus/default.nix
+@@ -3,17 +3,22 @@
+ , fetchFromGitHub
+ , cmake
+ , qtbase
++, zlib
++, freetype
++, libjpeg
++, libtiff
++, libpng
+ }:
  
- buildPythonPackage rec {
-   pname = "pypresence";
--  version = "4.2.1";
-+  version = "4.3.0";
+ stdenv.mkDerivation rec {
+   pname = "pdfhummus";
+-  version = "4.5.6";
++  version = "4.5.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "691daf98c8189fd216d988ebfc67779e0f664211512d9843f37ab0d51d4de066";
-+    sha256 = "sha256-phkaOvM6lmfypO8BhVd8hrli7nCqgmQ8Rydopv7R+/M=";
+   src = fetchFromGitHub {
+     owner = "galkahana";
+     repo = "PDF-Writer";
+     rev = "v${version}";
+-    hash = "sha256-F195hyUia6o+7PKPqNANf/Ixr8OYpj1HMaB0dqxyMBI=";
++    hash = "sha256-aL/icjoP0SQIWXiR0pCrSevkQYDdzPfZGx4xjmPr0AU=";
    };
  
-   doCheck = false; # tests require internet connection
+   nativeBuildInputs = [
+@@ -24,8 +29,22 @@ stdenv.mkDerivation rec {
+     qtbase
+   ];
+ 
++  propagatedBuildInputs = [
++    zlib
++    freetype
++    libjpeg
++    libtiff
++    libpng
++  ];
++
+   dontWrapQtApps = true;
+ 
++  cmakeFlags = [
++    "-DUSE_BUNDLED=OFF"
++    # Use bundled LibAesgm
++    "-DUSE_UNBUNDLED_FALLBACK_BUNDLED=ON"
++  ];
++
+   meta = with lib; {
+     description = "A Fast and Free C++ Library for Creating, Parsing an Manipulating PDF Files and Streams";
+     homepage = "https://www.pdfhummus.com";
