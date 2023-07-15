@@ -1,24 +1,34 @@
-From: "bradzacher" <bradzacher@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NodeJS + Linux - IPC via webpack thread-loader is incorrectly received
-Date: Sat, 15 Jul 2023 04:13:02 +0000
-Message-ID: <243374.c1636654324@nixpkgs.nixlore.dev>
-In-Reply-To: <243374@nixpkgs.nixlore.dev>
-References: <243374@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install Python3Full OpenAI module
+Date: Sat, 15 Jul 2023 04:21:56 +0000
+Message-ID: <243294.c1636655961@nixpkgs.nixlore.dev>
+In-Reply-To: <243294@nixpkgs.nixlore.dev>
+References: <243294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243374#issuecomment-1636654324
-X-GitHub-Login: bradzacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243294#issuecomment-1636655961
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Investigating my local install of node 18:
+@thelabcat haha, sorry for bombarding you with a ton of output, nix at first can be very overwhelming.
+
+I was just trying to reproduce the issue using information you've provided
+
+from output of nix-info -m
+```
+23.05.1935.98da3dd0de6
+```
+
+I then checked out commit `98da3dd0de6`
+and then ran ( dont worry much about what the command is )
+```
+nix-shell -I nixpkgs=. -p '(pkgs.python3Full.withPackages(ps: with ps; [ pydub pygame pyautogui openai ]))'
+```
+
+can you try in your shell ?
 
 ```
-$ node -e 'console.log(process.version, process.versions.uv)'
-v18.16.1 1.44.2
+nix-shell -p '(pkgs.python3Full.withPackages(ps: with ps; [ pydub pygame pyautogui openai ]))'
 ```
-
-So that is probably why the non-nix version works - because it's using 1.44.2; whereas the nix version for 18.16.1 uses libuv 1.45.0.
-
-It was only a minor version bump - so nothing should have broken?
