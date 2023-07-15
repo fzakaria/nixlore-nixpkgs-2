@@ -1,71 +1,40 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] url-parser: init at 1.0.4
-Date: Sat, 15 Jul 2023 08:39:07 +0000
-Message-ID: <243609.patch.69e6541912c9@nixpkgs.nixlore.dev>
-In-Reply-To: <243609@nixpkgs.nixlore.dev>
-References: <243609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-datacatalog: 3.13.1 -> 3.14.0
+Date: Sat, 15 Jul 2023 08:41:27 +0000
+Message-ID: <243610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243609/commits/69e6541912c91505407f319ba3f31dd90f224c0d
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243610
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/url-parser/default.nix | 32 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/misc/url-parser/default.nix
+Changelog: https://github.com/googleapis/python-datacatalog/blob/v3.14.0/CHANGELOG.md
 
-diff --git a/pkgs/tools/misc/url-parser/default.nix b/pkgs/tools/misc/url-parser/default.nix
-new file mode 100644
-index 000000000000..d5655324a0a5
---- /dev/null
-+++ b/pkgs/tools/misc/url-parser/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "url-parser";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "thegeeklab";
-+    repo = "url-parser";
-+    rev = "v${version}";
-+    hash = "sha256-rOL6merwQ6CQkdsYGOpFttkJIy2EXCKMGIbAqqmYdvM=";
-+  };
-+
-+  vendorHash = "sha256-ZaZlIGk44eX0ER2sdLdSvN2qdKVyEPsXjfCuJzJGspE=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X" "main.BuildVersion=${version}"
-+    "-X" "main.BuildDate=1970-01-01"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Simple command-line URL parser";
-+    homepage = "https://github.com/thegeeklab/url-parser";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ doronbehar ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f23ca4524ab5..6c478b7797a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13756,6 +13756,8 @@ with pkgs;
- 
-   urlview = callPackage ../applications/misc/urlview { };
- 
-+  url-parser = callPackage ../tools/misc/url-parser { };
-+
-   urn-timer = callPackage ../tools/misc/urn-timer { };
- 
-   ursadb = callPackage ../servers/ursadb { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243610
+base-commit: b1db2c5a91d1188a352f1c812918acd8c321ddaa
