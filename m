@@ -1,43 +1,81 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python311Packages.json-schema-for-humans: 0.44.5 -> 0.44.6
-Date: Sat, 15 Jul 2023 17:19:53 +0000
-Message-ID: <243684.patch.184c924872d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] pdfhummus: init at 4.5.6
+Date: Sat, 15 Jul 2023 17:19:54 +0000
+Message-ID: <243684.patch.dc190f969f11@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/184c924872d91ce12362bd7ee5a5ba7d105f3899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/dc190f969f1138f3053037340880eadb7f130846
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/coveooss/json-schema-for-humans/compare/refs/tags/v0.44.5...v0.44.6
-
-Changelog: https://github.com/coveooss/json-schema-for-humans/releases/tag/v0.44.6
 ---
- .../python-modules/json-schema-for-humans/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/pdfhummus/default.nix           | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 ++-
+ 2 files changed, 41 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/pdfhummus/default.nix
 
-diff --git a/pkgs/development/python-modules/json-schema-for-humans/default.nix b/pkgs/development/python-modules/json-schema-for-humans/default.nix
-index 54cfac9c259c..ee26c7a99f55 100644
---- a/pkgs/development/python-modules/json-schema-for-humans/default.nix
-+++ b/pkgs/development/python-modules/json-schema-for-humans/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/libraries/pdfhummus/default.nix b/pkgs/development/libraries/pdfhummus/default.nix
+new file mode 100644
+index 000000000000..9c19e544c919
+--- /dev/null
++++ b/pkgs/development/libraries/pdfhummus/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, qtbase
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pdfhummus";
++  version = "4.5.6";
++
++  src = fetchFromGitHub {
++    owner = "galkahana";
++    repo = "PDF-Writer";
++    rev = "v${version}";
++    hash = "sha256-F195hyUia6o+7PKPqNANf/Ixr8OYpj1HMaB0dqxyMBI=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    qtbase
++  ];
++
++  dontWrapQtApps = true;
++
++  meta = with lib; {
++    description = "A Fast and Free C++ Library for Creating, Parsing an Manipulating PDF Files and Streams";
++    homepage = "https://www.pdfhummus.com";
++    license = licenses.asl20;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ rewine ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 862c6bca7e3e..097e94680c4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23949,9 +23949,11 @@ with pkgs;
  
- buildPythonPackage rec {
-   pname = "json-schema-for-humans";
--  version = "0.44.5";
-+  version = "0.44.6";
-   format = "pyproject";
+   pcre2 = callPackage ../development/libraries/pcre2 { };
  
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "coveooss";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+RsJdlGMrjW2GFFLUcQBMwBnBlhST0knCleh2e3d10A=";
-+    hash = "sha256-Sxk6n+ufTR0ZoGzLQWbriHYyXTCBz39Ls3UkfGr4kOw=";
-   };
+-  pdal = callPackage ../development/libraries/pdal { } ;
++  pdal = callPackage ../development/libraries/pdal { };
  
-   postPatch = ''
+-  pdf2xml = callPackage ../development/libraries/pdf2xml {} ;
++  pdf2xml = callPackage ../development/libraries/pdf2xml { };
++
++  pdfhummus = libsForQt5.callPackage ../development/libraries/pdfhummus { };
+ 
+   pe-parse = callPackage ../development/libraries/pe-parse { };
+ 
