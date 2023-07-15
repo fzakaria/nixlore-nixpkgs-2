@@ -1,15 +1,15 @@
-From: "htngr" <htngr@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] OpenJDK: init 20.0.1, temurin-bin: add 20
-Date: Fri, 14 Jul 2023 09:17:59 +0000
-Message-ID: <232022.closed.1689326279@nixpkgs.nixlore.dev>
-In-Reply-To: <232022@nixpkgs.nixlore.dev>
-References: <232022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-auth: 0.6.26 -> 0.6.27
+Date: Sat, 15 Jul 2023 23:44:35 +0000
+Message-ID: <231847.c1636917666@nixpkgs.nixlore.dev>
+In-Reply-To: <231847@nixpkgs.nixlore.dev>
+References: <231847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232022
-X-GitHub-Login: htngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231847#issuecomment-1636917666
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/243733
