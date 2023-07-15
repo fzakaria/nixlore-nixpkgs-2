@@ -1,34 +1,50 @@
-From: "Matti" <adamczyk@finf.uni-hannover.de>
+From: "jonathan-conder" <jonathan-conder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/swraid: Add missing mkRenamedOption
-Date: Sat, 15 Jul 2023 02:09:30 +0000
-Message-ID: <243577.patch.162039a2336d@nixpkgs.nixlore.dev>
-In-Reply-To: <243577@nixpkgs.nixlore.dev>
-References: <243577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lvm2: fix libdevmapper SONAME when onlyLib is on
+Date: Sat, 15 Jul 2023 02:22:33 +0000
+Message-ID: <243578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243577/commits/162039a2336d88affd2542cb67f82672078ae029
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243578
+X-GitHub-Login: jonathan-conder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/swraid.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/tasks/swraid.nix b/nixos/modules/tasks/swraid.nix
-index 9dca230ac0d5..f624294565b0 100644
---- a/nixos/modules/tasks/swraid.nix
-+++ b/nixos/modules/tasks/swraid.nix
-@@ -3,6 +3,11 @@
-   cfg = config.boot.swraid;
- 
- in {
-+  imports = [
-+    (lib.mkRenamedOptionModule [ "boot" "initrd" "services" "swraid" "enable" ] [ "boot" "swraid" "enable" ])
-+    (lib.mkRenamedOptionModule [ "boot" "initrd" "services" "swraid" "mdadmConf" ] [ "boot" "swraid" "mdadmConf" ])
-+  ];
-+
- 
-   options.boot.swraid = {
-     enable = lib.mkEnableOption (lib.mdDoc "swraid support using mdadm") // {
+Building `cryptsetup` with `onlyLib` on leads to linker errors, because the SONAME of `libdevmapper` includes a version number, and the library is installed without one.
+
+To check this you can build [this branch](https://github.com/NixOS/nixpkgs/compare/master...jonathan-conder:nixpkgs:broken/lvm2-onlyLib) on `x86_64-linux` (or probably any dynamically linked platform):
+```console
+$ nix build github:jonathan-conder/nixpkgs/broken/lvm2-onlyLib#cryptsetup
+```
+This patch fixes that by delegating more of the install to make. That uncovered another issue, where invalid placeholder strings were being passed to the build, so I fixed that as well.
+
+Tested on `x86_64-linux` by building `.#cryptsetup`, which succeeds. The shared libraries are identical, but the new one is now a symlink to `libdevmapper.so.1.02`. The store paths in the `pkgconfig` file also changed (as expected).
+
+After building `.#pkgsStatic.cryptsetup`, the only difference are the paths in `pkgconfig` file (one of which was a placeholder anyway).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243578
+base-commit: 1de0f269e9f9ff525dced6e71b7e014a491f93be
