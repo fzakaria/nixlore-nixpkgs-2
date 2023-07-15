@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.clize: 5.0.0 -> 5.0.2
-Date: Sat, 15 Jul 2023 13:07:36 +0000
-Message-ID: <243643.patch.61bb4823feed@nixpkgs.nixlore.dev>
-In-Reply-To: <243643@nixpkgs.nixlore.dev>
-References: <243643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.package-list: dont report broken packages to Hackage
+Date: Sat, 15 Jul 2023 13:18:41 +0000
+Message-ID: <243601.c1636763437@nixpkgs.nixlore.dev>
+In-Reply-To: <243601@nixpkgs.nixlore.dev>
+References: <243601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243643/commits/61bb4823feedc78539fef19698ab52209f57be54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243601#issuecomment-1636763437
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/clize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You can simply check if `meta.hydraPlatforms or null == []`.On 15. Jul 2023, at 14:40, Joachim Breitner ***@***.***> wrote:﻿
+Should I keep the existing workflow, and extend hackage2tex to put a transitivelyBroken attribute into meta?
+Or should I just parse ./pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml directly from ./pkgs/development/haskell-modules/package-list.nix?
 
-diff --git a/pkgs/development/python-modules/clize/default.nix b/pkgs/development/python-modules/clize/default.nix
-index 91c362237f41..d708cd93a4ae 100644
---- a/pkgs/development/python-modules/clize/default.nix
-+++ b/pkgs/development/python-modules/clize/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "clize";
--  version = "5.0.0";
-+  version = "5.0.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/cFpEvAN/Movd38xaE53Y+D9EYg/SFyHeqtlVUo1D0I=";
-+    hash = "sha256-BH9aRHNgJxirG4VnKn4VMDOHF41agcJ13EKd+sHstRA=";
-   };
- 
-   nativeBuildInputs = [
+—Reply to this email directly, view it on GitHub, or unsubscribe.You are receiving this because your review was requested.Message ID: ***@***.***>
