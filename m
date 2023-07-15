@@ -1,23 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bond-async: 0.1.23 -> 0.2.1
-Date: Sat, 15 Jul 2023 22:05:21 +0000
-Message-ID: <243720.c1636898890@nixpkgs.nixlore.dev>
-In-Reply-To: <243720@nixpkgs.nixlore.dev>
-References: <243720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.DevelOverrideGlobalRequire: init at 0.001
+Date: Sat, 15 Jul 2023 22:05:47 +0000
+Message-ID: <243667.rc1264576424@nixpkgs.nixlore.dev>
+In-Reply-To: <243667.patch.f678708bd4de@nixpkgs.nixlore.dev>
+References: <243667@nixpkgs.nixlore.dev> <243667.patch.f678708bd4de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243720#issuecomment-1636898890
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243667#discussion_r1264576424
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243720` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -7304,6 +7304,20 @@ let
+> [...]
+> +    pname = "Devel-OverrideGlobalRequire";
+> +    version = "0.001";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/Devel-OverrideGlobalRequire-0.001.tar.gz";
+> +      sha256 = "0791892de3ae292af4a94e382f21db1ee88210875031851e6ea82c3410785ef9";
+> +    };
+> +    meta = {
+> +      homepage = "https://metacpan.org/release/Devel-OverrideGlobalRequire";
 
-  5 packages built:
-
-- home-assistant-component-tests.bond
-- python310Packages.bond-async
-- python310Packages.bond-async.dist
-- python311Packages.bond-async
-- python311Packages.bond-async.dist
+This redirects to https://metacpan.org/dist/Devel-OverrideGlobalRequire. I'm not familiar with CPAN so not sure which is the one to use, just a heads up
