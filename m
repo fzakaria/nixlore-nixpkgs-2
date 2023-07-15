@@ -1,44 +1,35 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "April John" <waterdev@galaxycrow.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.trelay: init at 22.03.5
-Date: Sat, 15 Jul 2023 15:43:01 +0000
-Message-ID: <243673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aprl
+Date: Sat, 15 Jul 2023 15:43:02 +0000
+Message-ID: <243673.patch.db19d3e9d138@nixpkgs.nixlore.dev>
+In-Reply-To: <243673@nixpkgs.nixlore.dev>
+References: <243673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243673/commits/db19d3e9d13830f365c19f3221705d720916218b
 X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added kernel module trelay.
-Trelay is a kernel module that relays ethernet packets between two devices (similar to a bridge), but without any MAC address checks.
-This makes it possible to bridge client mode or ad-hoc mode wifi devices to ethernet VLANs, assuming the remote end uses the same source MAC address as the device that packets are supposed to exit from.
-
-Related to https://github.com/NixOS/nixpkgs/issues/241991
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243673
-base-commit: b49c4f87f9db35ec29ab53534890de14dee8d36b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 53f162af62ab..dd5724d381fb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1231,6 +1231,12 @@
+     githubId = 914687;
+     name = "Alexis Praga";
+   };
++  aprl = {
++    email = "aprl@acab.dev";
++    github = "cutestnekoaqua";
++    githubId = 30842467;
++    name = "April John";
++  };
+   ar1a = {
+     email = "aria@ar1as.space";
+     github = "ar1a";
