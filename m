@@ -1,17 +1,17 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redis: use system jemalloc
-Date: Sat, 15 Jul 2023 14:04:03 +0000
-Message-ID: <243398.c1636777828@nixpkgs.nixlore.dev>
-In-Reply-To: <243398@nixpkgs.nixlore.dev>
-References: <243398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
+Date: Sat, 15 Jul 2023 14:07:10 +0000
+Message-ID: <243459.c1636778565@nixpkgs.nixlore.dev>
+In-Reply-To: <243459@nixpkgs.nixlore.dev>
+References: <243459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243398#issuecomment-1636777828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#issuecomment-1636778565
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  IIRC Redis uses a custom jemalloc for active defragmentation, which is experimental and disabled by default; but some people might rely on it.
+> I suggest opening an upstream issue about the mismatch between GitHub and the sdist (also the missing version on PyPI).
 
-Added an option to switch back to vendored jemalloc, and added a release notes entry describing this.
+`py-radix-sr` is a fork of `py-radix` and does not seem to have an issue tracker. our best hope is that the upstream (`py-radix`) get their shit together and merge the improvements and make a new release, and then we can switch to `py-radix`.
