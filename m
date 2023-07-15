@@ -1,43 +1,41 @@
-From: "James Williams" <jamesphwilliams@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.DevelOverrideGlobalRequire: init at 0.001
-Date: Sat, 15 Jul 2023 15:20:00 +0000
-Message-ID: <243667.patch.f678708bd4de@nixpkgs.nixlore.dev>
-In-Reply-To: <243667@nixpkgs.nixlore.dev>
-References: <243667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vivaldi-ffmpeg-codecs: 104.0.5112.101 -> 112.0.5615.49
+Date: Sat, 15 Jul 2023 15:20:56 +0000
+Message-ID: <243668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243667/commits/f678708bd4de85adeb079fed86febdcdcf8ba68f
-X-GitHub-Login: jamespwilliams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243668
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6a5806736e91..3dc3b6f0935b 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7304,6 +7304,20 @@ let
-     };
-   };
- 
-+  DevelOverrideGlobalRequire = buildPerlPackage {
-+    pname = "Devel-OverrideGlobalRequire";
-+    version = "0.001";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/Devel-OverrideGlobalRequire-0.001.tar.gz";
-+      hash = "sha256-B5GJLeOuKSr0qU44LyHbHuiCEIdQMYUebqgsNBB4Xvk=";
-+    };
-+    meta = {
-+      homepage = "https://metacpan.org/release/Devel-OverrideGlobalRequire";
-+      description = "Override CORE::GLOBAL::require safely";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   DevelPartialDump = buildPerlPackage {
-     pname = "Devel-PartialDump";
-     version = "0.20";
+- Update to version 112.0.5615.49
+- Fix a typo in the vivaldi update script
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243668
+base-commit: 7e281993bbc6f09832c2018b3838fc4da14b32d6
