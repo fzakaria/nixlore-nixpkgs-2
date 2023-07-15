@@ -1,42 +1,52 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rke2: 1.27.2+rke2r1 -> 1.27.3+rke2r1
-Date: Sat, 15 Jul 2023 19:54:13 +0000
-Message-ID: <243712.patch.e8075c764ebf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rke2: fix embedded versions
+Date: Sat, 15 Jul 2023 19:54:14 +0000
+Message-ID: <243712.patch.90cf9a89baea@nixpkgs.nixlore.dev>
 In-Reply-To: <243712@nixpkgs.nixlore.dev>
 References: <243712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243712/commits/e8075c764ebfa5ddb695f45ad9e501cb8ca43d5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243712/commits/90cf9a89baeab1255d16b6bd4ab74fe674396ce7
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use the provided scripts to build the project, in order to minimize the
+differences between the Nix and the upstream distribution.
+
+Among other things, our build wasn't embedding the docker image tags in
+the binary, and that resulted in the binary trying to load "latest"
+images, failing in the process.
 ---
- pkgs/applications/networking/cluster/rke2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/rke2/default.nix          | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
-index c9ce55b0b19e..49a565c6dffc 100644
+index 49a565c6dffc..4f02fce37d27 100644
 --- a/pkgs/applications/networking/cluster/rke2/default.nix
 +++ b/pkgs/applications/networking/cluster/rke2/default.nix
-@@ -2,16 +2,16 @@
+@@ -13,9 +13,21 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "rke2";
--  version = "1.27.2+rke2r1";
-+  version = "1.27.3+rke2r1";
+   vendorHash = "sha256-7Za8PQr22kvZBvoYRVbI4bXUvGWkfILQC+kAmw9ZCro=";
  
-   src = fetchFromGitHub {
-     owner = "rancher";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-jzm2tYwsomLifAfmb0w1+/FpCgtOk+O8DRmy1OgzfmE=";
-+    hash = "sha256-M/3F97iNeXdMMhs0eoPODeBC6Jp+yo/PwlPiG28SfYU=";
-   };
+-  subPackages = [ "." ];
++  postPatch = ''
++    # Patch the build scripts so they work in the Nix build environment.
++    patchShebangs ./scripts
  
--  vendorHash = "sha256-VVc1IgeR+LWEexTyIXtCcF6TtdDzsgP4U4kqArIKdU4=";
-+  vendorHash = "sha256-7Za8PQr22kvZBvoYRVbI4bXUvGWkfILQC+kAmw9ZCro=";
+-  ldflags = [ "-s" "-w" "-X github.com/k3s-io/k3s/pkg/version.Version=v${version}" ];
++    # Disable the static build as it breaks.
++    sed -e 's/STATIC_FLAGS=.*/STATIC_FLAGS=/g' -i scripts/build-binary
++  '';
++
++  buildPhase = ''
++    DRONE_TAG="v${version}" ./scripts/build-binary
++  '';
++
++  installPhase = ''
++    install -D ./bin/rke2 $out/bin/rke2
++  '';
  
-   subPackages = [ "." ];
- 
+   meta = with lib; {
+     homepage = "https://github.com/rancher/rke2";
