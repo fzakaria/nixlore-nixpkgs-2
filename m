@@ -1,42 +1,35 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] buf: 1.23.1 -> 1.24.0
-Date: Sat, 15 Jul 2023 17:19:57 +0000
-Message-ID: <243684.patch.8a2273b058a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] asterisk: apply patch for pjsip CVE-2023-27585
+Date: Sat, 15 Jul 2023 17:19:58 +0000
+Message-ID: <243684.patch.2a3d3107090e@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/8a2273b058a4d62097fd54b96d8c385696726893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/2a3d3107090ef1e54773925ff6f109c820b2a6f0
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pjsip/pjproject/security/advisories/GHSA-q9cp-8wcq-7pfr
 ---
- pkgs/development/tools/buf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/asterisk/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/tools/buf/default.nix b/pkgs/development/tools/buf/default.nix
-index 02feb124c519..82f67523389f 100644
---- a/pkgs/development/tools/buf/default.nix
-+++ b/pkgs/development/tools/buf/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
+index c49e5696a676..6d0b4c5805ea 100644
+--- a/pkgs/servers/asterisk/default.nix
++++ b/pkgs/servers/asterisk/default.nix
+@@ -48,6 +48,11 @@ let
+       url = "https://github.com/pjsip/pjproject/commit/bc4812d31a67d5e2f973fbfaf950d6118226cf36.patch";
+       sha256 = "sha256-bpc8e8VAQpfyl5PX96G++6fzkFpw3Or1PJKNPKl7N5k=";
+     })
++    (fetchpatch {
++      name = "CVE-2023-27585.patch";
++      url = "https://github.com/pjsip/pjproject/commit/d1c5e4da5bae7f220bc30719888bb389c905c0c5.patch";
++      hash = "sha256-+yyKKTKG2FnfyLWnc4S80vYtDzmiu9yRmuqb5eIulPg=";
++    })
+   ];
  
- buildGoModule rec {
-   pname = "buf";
--  version = "1.23.1";
-+  version = "1.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-6Zp4QuH0wJQCt8w2230Ugrds8tFmnCcICxgWJiqTBWc=";
-+    hash = "sha256-DMZYjtIuN8b03UOAEtz32+Cj2MaE46v2k0IHT7YiZfk=";
-   };
- 
--  vendorHash = "sha256-e4frrLrG6OxOUcr5iqY+QEokdy95glmc3Rw2HPWUPEI=";
-+  vendorHash = "sha256-uBM5r3cT0c4NUOfWaqkxRJ06p2GtOwvSOQfvP77ivTA=";
- 
-   patches = [
-     # Skip a test that requires networking to be available to work.
+   common = { version, sha256, externals, pjsip_patches ? [ ] }: stdenv.mkDerivation {
