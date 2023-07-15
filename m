@@ -1,39 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scilla: add changelog to meta
-Date: Sat, 15 Jul 2023 06:43:24 +0000
-Message-ID: <243596.patch.ea7c05b9837e@nixpkgs.nixlore.dev>
-In-Reply-To: <243596@nixpkgs.nixlore.dev>
-References: <243596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libredirect: fix build with clang 16
+Date: Sat, 15 Jul 2023 06:51:03 +0000
+Message-ID: <243558.c1636690962@nixpkgs.nixlore.dev>
+In-Reply-To: <243558@nixpkgs.nixlore.dev>
+References: <243558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243596/commits/ea7c05b9837ecaa5b811dab3958e8878dca32304
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243558#issuecomment-1636690962
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/scilla/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This LGTM based on observing the code and some fiddling around locally. I unfortunately can't test this end-to-end on my aarch64-darwin machine, because the libredirect that I build doesn't work (either on master or staging-next), perhaps because I'm on Ventura. If you're curious, the error is:
 
-diff --git a/pkgs/tools/security/scilla/default.nix b/pkgs/tools/security/scilla/default.nix
-index 3ad2b03fd42d..79f743ea0ce8 100644
---- a/pkgs/tools/security/scilla/default.nix
-+++ b/pkgs/tools/security/scilla/default.nix
-@@ -10,7 +10,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "edoardottt";
-     repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-gZuNXQaxHJYLsEaOpNYo7ybg3f0GhkpiaLrex5lkDu4=";
-   };
- 
-@@ -24,6 +24,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Information gathering tool for DNS, ports and more";
-     homepage = "https://github.com/edoardottt/scilla";
-+    changelog = "https://github.com/edoardottt/scilla/releases/tag/v${version}";
-     license = with licenses; [ gpl3Plus ];
-     maintainers = with maintainers; [ fab ];
-   };
+```
+ld: warning: object file /private/tmp/nix-build-libredirect-0.drv-0/libredirect-a669ca/libredirect-arm64e.o was built with an incompatible arm64e ABI compiler
+installing
+install: creating directory '/nix/store/i581add8b5bpq77xh7fggasahsv0a546-libredirect-0'
+install: creating directory '/nix/store/i581add8b5bpq77xh7fggasahsv0a546-libredirect-0/lib'
+'libredirect.dylib' -> '/nix/store/i581add8b5bpq77xh7fggasahsv0a546-libredirect-0/lib/libredirect.dylib'
+post-installation fixup
+checking for references to /private/tmp/nix-build-libredirect-0.drv-0/ in /nix/store/i581add8b5bpq77xh7fggasahsv0a546-libredirect-0...
+patching script interpreter paths in /nix/store/i581add8b5bpq77xh7fggasahsv0a546-libredirect-0
+checking for references to /private/tmp/nix-build-libredirect-0.drv-0/ in /nix/store/sjwwfashb117ja91b5y7b96amb0dnjb6-libredirect-0-hook...
+patching script interpreter paths in /nix/store/sjwwfashb117ja91b5y7b96amb0dnjb6-libredirect-0-hook
+running install tests
+dyld[21261]: terminating because inserted dylib '/nix/store/i581add8b5bpq77xh7fggasahsv0a546-libredirect-0/lib/libredirect.dylib' could not be loaded: tried: '/nix/store/i581add8b5bpq77xh7fggasahsv0a546-libredirect-0/lib/libredirect.dylib' (fat file, but missing compatible architecture (have 'x86_64,arm64,arm64e', need ''))
+dyld[21261]: tried: '/nix/store/i581add8b5bpq77xh7fggasahsv0a546-libredirect-0/lib/libredirect.dylib' (fat file, but missing compatible architecture (have 'x86_64,arm64,arm64e', need ''))
+Assertion failed: (system(TESTPATH) == 0), function test_system, file test.c, line 41.
+/nix/store/rjbx6izmqnczdb457glllns8asdal4kn-stdenv-darwin/setup: line 1610: 21258 Abort trap: 6           ( source "$hook/nix-support/setup-hook"; NIX_REDIRECTS="/foo/bar/test=/nix/store/n2qigpad2qj3fqnjq86ldlwzjy5fcy0i-coreutils-9.3/bin/true:/bar/baz=$(mktemp -d)" ./test )
+```
