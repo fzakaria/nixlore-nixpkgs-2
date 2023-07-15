@@ -1,45 +1,88 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dendrite 0.13.1 - level=panic msg="failed to connect to room server db" error="unable to insert executed migrations: unable to prepare insert statement: database is locked"
-Date: Sat, 15 Jul 2023 13:36:16 +0000
-Message-ID: <243621.c1636771654@nixpkgs.nixlore.dev>
-In-Reply-To: <243621@nixpkgs.nixlore.dev>
-References: <243621@nixpkgs.nixlore.dev>
+Subject: atuin requires postgresql 14
+Date: Sat, 15 Jul 2023 13:38:54 +0000
+Message-ID: <243647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243621#issuecomment-1636771654
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243647
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works :partying_face: thanks a lot for the quick fix !! :hugs:
+### Describe the bug
+The `atuin` module currently fails to start as it uses the default postgresql version - 11 - while atuin requires 14.
 
-```@console
-systemd[1]: Starting Dendrite Matrix homeserver...
-systemd[1]: Started Dendrite Matrix homeserver.
-dendrite[3876561]: time="2023-07-15T13:32:27.417739333Z" level=info msg="Dendrite version 0.13.1"
-dendrite[3876561]: time="2023-07-15T13:32:28.177982412Z" level=info msg="Starting nats-server" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178176452Z" level=info msg="  Version:  2.9.19" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178222003Z" level=info msg="  Git:      [not set]" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178290293Z" level=info msg="  Name:     monolith" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178334578Z" level=info msg="  Node:     XXXXXXXXX" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178373548Z" level=info msg="  ID:       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178481413Z" level=warning msg="Maximum payloads over 8.00 MB are generally discouraged and could lead to poor performance" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178659449Z" level=info msg="Starting JetStream" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.179785942Z" level=info msg="    _ ___ _____ ___ _____ ___ ___   _   __  __" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.179898778Z" level=info msg=" _ | | __|_   _/ __|_   _| _ \\ __| /_\\ |  \\/  |" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.179987333Z" level=info msg="| || | _|  | | \\__ \\ | | |   / _| / _ \\| |\\/| |" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180069833Z" level=info msg=" \\__/|___| |_| |___/ |_| |_|_\\___/_/ \\_\\_|  |_|" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180151228Z" level=info component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180231444Z" level=info msg="         https://docs.nats.io/jetstream" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180334524Z" level=info component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180405479Z" level=info msg="---------------- JETSTREAM ----------------" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180497954Z" level=info msg="  Max Memory:      94.28 GB" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180582510Z" level=info msg="  Max Storage:     44.43 GB" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180675160Z" level=info msg="  Store Directory: \"/tmp/nats/jetstream\"" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180755715Z" level=info msg=------------------------------------------- component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.181674128Z" level=info msg="Server is ready" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.336907628Z" level=info msg="Enabling shared secret registration at /_synapse/admin/v1/register"
-dendrite[3876561]: time="2023-07-15T13:32:28.400687387Z" level=info msg="Starting external listener on :8448"
-dendrite[3876561]: time="2023-07-15T13:32:28.400907388Z" level=info msg="Starting external listener on :8008"
+Related upstream issue: https://github.com/ellie/atuin/issues/1031
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. enable the atuin server
+
+### Expected behavior
+Atuin should start
+
+### Additional context
+The logs for where my instance chokes:
 ```
+[609897.412467] postgres[272]: [272] ERROR:  syntax error at or near "trigger" at character 766
+[609897.412561] postgres[272]: [272] STATEMENT:  -- We do not need to run the trigger on deletes, as the only time we are deleting history is when the user
+[609897.412630] postgres[272]:  -- has already been deleted
+[609897.412666] postgres[272]:  -- This actually slows down deleting all the history a good bit!
+[609897.412702] postgres[272]:
+[609897.412940] postgres[272]:  create or replace function user_history_count()
+[609897.412981] postgres[272]:  returns trigger as
+[609897.413023] postgres[272]:  $func$
+[609897.413056] postgres[272]:  begin
+[609897.413087] postgres[272]:          if (TG_OP='INSERT') then
+[609897.413146] postgres[272]:                  update total_history_count_user set total = total + 1 where user_id = new.user_id;
+[609897.413183] postgres[272]:
+[609897.413212] postgres[272]:                  if not found then
+[609897.413248] postgres[272]:                          insert into total_history_count_user(user_id, total)
+[609897.413287] postgres[272]:                          values (
+[609897.413325] postgres[272]:                                  new.user_id,
+[609897.413362] postgres[272]:                                  (select count(1) from history where user_id = new.user_id)
+[609897.413401] postgres[272]:                          );
+[609897.413437] postgres[272]:                  end if;
+[609897.413472] postgres[272]:          end if;
+[609897.413508] postgres[272]:
+[609897.413537] postgres[272]:          return NEW; -- this is actually ignored for an after trigger, but oh well
+[609897.413570] postgres[272]:  end;
+[609897.413602] postgres[272]:  $func$
+[609897.413635] postgres[272]:  language plpgsql volatile -- pldfplplpflh
+[609897.413667] postgres[272]:  cost 100; -- default value
+[609897.413699] postgres[272]:
+[609897.413811] postgres[272]:  create or replace trigger tg_user_history_count
+[609897.413851] postgres[272]:          after insert on history
+[609897.413884] postgres[272]:          for each row
+[609897.413918] postgres[272]:          execute procedure user_history_count();
+[609897.413954] postgres[272]:
+[609897.414736] postgres[272]: [272] LOG:  could not send data to client: Broken pipe
+[609897.415643] atuin[267]: Error: failed to connect to db: postgresql:///atuin
+[609897.415916] atuin[267]: Caused by:
+[609897.415962] atuin[267]:    0: while executing migrations: error returned from database: syntax error at or near "trigger"
+[609897.415994] atuin[267]:    1: while executing migrations: error returned from database: syntax error at or near "trigger"
+[609897.416065] atuin[267]:    2: error returned from database: syntax error at or near "trigger"
+[609897.416390] atuin[267]:    3: syntax error at or near "trigger"
+[609897.416436] atuin[267]: Location:
+[609897.416484] atuin[267]:     /build/source/atuin-server/src/lib.rs:25:10
+[609897.418149] postgres[272]: [272] FATAL:  connection to client lost
+[609897.421973] systemd[1]: atuin.service: Main process exited, code=exited, status=1/FAILURE
+[609897.422110] systemd[1]: atuin.service: Failed with result 'exit-code'.                                                                                                                                                                                     
+```
+### Notify maintainers
+
+@0x4A6F @devusb
+
+### Metadata
+```console
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.1.37, NixOS, 23.05 (Stoat), 23.05.20230704.62fed67`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.15.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243647
