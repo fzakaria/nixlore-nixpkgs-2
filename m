@@ -1,52 +1,17 @@
-From: "David Arnold" <david.arnold@iohk.io>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.typing-extensions: 4.5.0 -> 4.7.1
-Date: Sat, 15 Jul 2023 20:05:31 +0000
-Message-ID: <243715.patch.ebccac00dbf2@nixpkgs.nixlore.dev>
-In-Reply-To: <243715@nixpkgs.nixlore.dev>
-References: <243715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] url-parser: init at 1.0.4
+Date: Sat, 15 Jul 2023 20:07:27 +0000
+Message-ID: <243609.r1531602850@nixpkgs.nixlore.dev>
+In-Reply-To: <243609@nixpkgs.nixlore.dev>
+References: <243609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243715/commits/ebccac00dbf2301b08cc5aa67504e65743b24325
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243609#pullrequestreview-1531602850
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python/typing_extensions/blob/main/CHANGELOG.md
----
- .../python-modules/typing-extensions/default.nix         | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
-index de6512b3e41b..7065d6a493ad 100644
---- a/pkgs/development/python-modules/typing-extensions/default.nix
-+++ b/pkgs/development/python-modules/typing-extensions/default.nix
-@@ -8,15 +8,15 @@
- 
- buildPythonPackage rec {
-   pname = "typing-extensions";
--  version = "4.5.0";
-+  version = "4.7.1";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "typing_extensions";
-     inherit version;
--    hash = "sha256-XLX0p5E51plgez72IqHe2vqE4RWrACTg2cBEqUecp8s=";
-+    hash = "sha256-t13cJk8LpWFdt7ohfa65lwGtKVNTxF+elZYzN87u/7I=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,7 +32,8 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "Backported and Experimental Type Hints for Python 3.5+";
-+    description = "Backported and Experimental Type Hints for Python";
-+    changelog = "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md";
-     homepage = "https://github.com/python/typing";
-     license = licenses.psfl;
-     maintainers = with maintainers; [ pmiddend ];
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
