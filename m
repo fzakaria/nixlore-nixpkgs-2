@@ -1,41 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] aws-crt-cpp: 0.20.2 -> 0.20.3
-Date: Sat, 15 Jul 2023 23:48:17 +0000
-Message-ID: <243745.patch.126943039a72@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] aws-c-sdkutils: 0.1.9 -> 0.1.11
+Date: Sat, 15 Jul 2023 23:48:18 +0000
+Message-ID: <243745.patch.0c2ee7b4ca5d@nixpkgs.nixlore.dev>
 In-Reply-To: <243745@nixpkgs.nixlore.dev>
 References: <243745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243745/commits/126943039a727e37c093246daf7923cfa8f03c73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243745/commits/0c2ee7b4ca5dd0ee8252b1c6453b7293a84d4c19
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-crt-cpp/compare/v0.20.2...v0.20.3
+Diff: https://github.com/awslabs/aws-c-sdkutils/compare/v0.1.9...v0.1.11
 ---
- pkgs/development/libraries/aws-crt-cpp/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-sdkutils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-crt-cpp/default.nix b/pkgs/development/libraries/aws-crt-cpp/default.nix
-index 5928b5eaf8c7..0f44dab59db4 100644
---- a/pkgs/development/libraries/aws-crt-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-crt-cpp/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/libraries/aws-c-sdkutils/default.nix b/pkgs/development/libraries/aws-c-sdkutils/default.nix
+index ed931a1190a3..df43976e6cf0 100644
+--- a/pkgs/development/libraries/aws-c-sdkutils/default.nix
++++ b/pkgs/development/libraries/aws-c-sdkutils/default.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "aws-crt-cpp";
--  version = "0.20.2";
-+  version = "0.20.3";
+   pname = "aws-c-sdkutils";
+-  version = "0.1.9";
++  version = "0.1.11";
  
-   outputs = [ "out" "dev" ];
- 
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-crt-cpp";
+     repo = "aws-c-sdkutils";
      rev = "v${version}";
--    sha256 = "sha256-6oRVAL4pn+1+/LqLijKiBV6fZy3k9fZySwMwYHB1aUY=";
-+    sha256 = "sha256-70AchkuhuyumwpBYaj9mOVPJ8+6VSLTLtr3ghwqG3wM=";
+-    sha256 = "sha256-iKHO8awWWB8tvYCr+/R6hhK8a/PnanYYEAJ7zNOJC3w=";
++    sha256 = "sha256-xwPMuaaKzypxJK9mTKD4tJZjzl19pu60seGtS2QFjgI=";
    };
  
-   patches = [
+   nativeBuildInputs = [
