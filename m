@@ -1,15 +1,17 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Rampoina" <Rampoina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hexstring: unbreak
-Date: Sat, 15 Jul 2023 13:08:32 +0000
-Message-ID: <242528.c1636761284@nixpkgs.nixlore.dev>
-In-Reply-To: <242528@nixpkgs.nixlore.dev>
-References: <242528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boswars: init at 2.8
+Date: Sat, 15 Jul 2023 13:49:50 +0000
+Message-ID: <242488.c1636774595@nixpkgs.nixlore.dev>
+In-Reply-To: <242488@nixpkgs.nixlore.dev>
+References: <242488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242528#issuecomment-1636761284
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242488#issuecomment-1636774595
+X-GitHub-Login: Rampoina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout The patch does no apply on the upstream project... The source hosted on Cabal must be ever so slightly (I think whitespaces, because was not able to spot the difference ?) different than the one on Github.
+> You might consider erasing boswars/engine/tolua/tolua.cpp and regenerate it with boswars/engine/tolua/runtolua.sh after adding toluapp as a dependency. I think it would be preferable, but I can imagine situations where the project might have "fix" a problem with tolua by manually editing something in tolua.cpp. [I guess it is good to know if it is the case].
+
+@dufresnep That's definitely an option. I talked to the main dev and he was thinking of adding that to the main build.
