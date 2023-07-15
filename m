@@ -1,40 +1,53 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadowfox: fix build
-Date: Sat, 15 Jul 2023 05:12:07 +0000
-Message-ID: <243591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadowfox: fix build
+Date: Sat, 15 Jul 2023 05:12:08 +0000
+Message-ID: <243591.patch.e989daa65f2d@nixpkgs.nixlore.dev>
+In-Reply-To: <243591@nixpkgs.nixlore.dev>
+References: <243591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243591/commits/e989daa65f2dd9827d56bee6a14a1965471f0597
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-fix build
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243591
-base-commit: 2534a7ff3c87439e8a775e4b3fdb440eb38fc2b0
+ pkgs/tools/networking/shadowfox/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/shadowfox/default.nix b/pkgs/tools/networking/shadowfox/default.nix
+index 109188d0b1b5..5b0eae5a595f 100644
+--- a/pkgs/tools/networking/shadowfox/default.nix
++++ b/pkgs/tools/networking/shadowfox/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ lib, fetchFromGitHub, buildGoModule, fetchpatch }:
+ 
+ buildGoModule rec {
+   pname = "shadowfox";
+@@ -11,7 +11,16 @@ buildGoModule rec {
+     sha256 = "125mw70jidbp436arhv77201jdp6mpgqa2dzmrpmk55f9bf29sg6";
+   };
+ 
+-  vendorSha256 = null; #vendorSha256 = "";
++  patches = [
++    # get vendoring to work with go1.20
++    # https://github.com/arguablykomodo/shadowfox-updater/pull/70
++    (fetchpatch {
++      url = "https://github.com/arguablykomodo/shadowfox-updater/commit/c16be00829373e0de7de47d6fb4d4c341fc36f75.patch";
++      hash = "sha256-buijhFLI8Sf9qBDntf689Xcpr6me+aVDoRqwSIcKKEw=";
++    })
++  ];
++
++  vendorHash = "sha256-3pHwyktSGxNM7mt0nPOe6uixS+bBJH9R8xqCyY6tlb0=";
+ 
+   doCheck = false;
+ 
+@@ -27,6 +36,5 @@ buildGoModule rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ infinisil ];
+     mainProgram = "shadowfox-updater";
+-    broken = true; # vendor isn't reproducible with go > 1.17: nix-build -A $name.go-modules --check
+   };
+ }
