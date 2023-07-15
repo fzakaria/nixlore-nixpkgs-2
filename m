@@ -1,40 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python311Packages.azure-storage-file-share: 12.12.0 -> 12.13.0
-Date: Sat, 15 Jul 2023 17:19:48 +0000
-Message-ID: <243684.patch.20859e8f1493@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python311Packages.azure-containerregistry: 1.1.0 -> 1.2.0
+Date: Sat, 15 Jul 2023 17:19:49 +0000
+Message-ID: <243684.patch.39a2263bb052@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/20859e8f14931cd71d19e1653b09847ed21052be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/39a2263bb0524bb397ea5b771e80d2001c4bec8d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-storage-file-share/default.nix       | 4 ++--
+ .../python-modules/azure-containerregistry/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-storage-file-share/default.nix b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-index df5ab11e6c93..1582ea52bc9d 100644
---- a/pkgs/development/python-modules/azure-storage-file-share/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/azure-containerregistry/default.nix b/pkgs/development/python-modules/azure-containerregistry/default.nix
+index 5bc1bde1ad83..7b6d8ba17915 100644
+--- a/pkgs/development/python-modules/azure-containerregistry/default.nix
++++ b/pkgs/development/python-modules/azure-containerregistry/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "azure-storage-file-share";
--  version = "12.12.0";
-+  version = "12.13.0";
+   pname = "azure-containerregistry";
+-  version = "1.1.0";
++  version = "1.2.0";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ 
    src = fetchPypi {
      inherit pname version;
+-    hash = "sha256-6IU+fzMIL8HJv4rCrWlcJSuYre6cdBa7BjS9KrIbIRU=";
++    hash = "sha256-Ss0ygh0IZVPqvV3f7Lsh+5FbXRPvg3XRWvyyyAvclqM=";
      extension = "zip";
--    hash = "sha256-z35H90n8Buy5m2RhKrS9lCJ7mTFJekwnwoZXF8PaoIk=";
-+    hash = "sha256-ozqVIWPvAl0doaqK77P+VBhx9q+6Ljk/q7WrAP2ZPm8=";
    };
  
-   propagatedBuildInputs = [
