@@ -1,42 +1,45 @@
-From: "jamespwilliams" <jamespwilliams@users.noreply.github.com>
+From: "James Williams" <jamesphwilliams@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.CompilerLexer: init at 0.23
-Date: Sat, 15 Jul 2023 15:13:30 +0000
-Message-ID: <243666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.CompilerLexer: init at 0.23
+Date: Sat, 15 Jul 2023 15:13:31 +0000
+Message-ID: <243666.patch.146f775fe693@nixpkgs.nixlore.dev>
+In-Reply-To: <243666@nixpkgs.nixlore.dev>
+References: <243666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243666/commits/146f775fe693625e77e4ea713b92af550e0c67c0
 X-GitHub-Login: jamespwilliams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds the `Compiler::Lexer` perl package at version 0.23.
-
-I'm adding this package as it's one of the dependencies of Perl::LanguageServer, which I plan on adding once its dependencies all get merged (to address https://github.com/NixOS/nixpkgs/issues/243306). I'm submitting separate PRs for each dependency - I think that's the right way of doing it?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243666
-base-commit: 21c9f7de2240cdb2391591ae929f64501be33fa9
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6a5806736e91..389461d1e835 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -3803,6 +3803,22 @@ let
+     };
+   };
+ 
++  CompilerLexer = buildPerlModule {
++    pname = "Compiler-Lexer";
++    version = "0.23";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/G/GO/GOCCY/Compiler-Lexer-0.23.tar.gz";
++      hash = "sha256-YDHOSv67+k9JKidJSb57gjIxTpECOCjEOOR5gf8Kmds=";
++    };
++    nativeBuildInputs = [ pkgs.ld-is-cc-hook ];
++    buildInputs = [ ModuleBuildXSUtil ];
++    meta = {
++      homepage = "https://github.com/goccy/p5-Compiler-Lexer";
++      description = "Lexical Analyzer for Perl5";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   CompressBzip2 = buildPerlPackage {
+     pname = "Compress-Bzip2";
+     version = "2.28";
