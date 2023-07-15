@@ -1,38 +1,156 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] openresolv: fix openresolv -R command
-Date: Sat, 15 Jul 2023 17:19:28 +0000
-Message-ID: <243684@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] threadsCross: factor out copy-and-pasted code
+Date: Sat, 15 Jul 2023 17:19:29 +0000
+Message-ID: <243684.patch.ffd7dbc6dd40@nixpkgs.nixlore.dev>
+In-Reply-To: <243684@nixpkgs.nixlore.dev>
+References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/ffd7dbc6dd40e2aeb80f367d0997106e7c22b07b
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-which relies on sed
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In https://github.com/NixOS/nixpkgs/pull/236598 a chunk of code was
+simply copy-pasted-tweaked.  The more often this happens, the more
+unmaintainable nixpkgs becomes.  Let's use the wonderful functions
+and conditionals that Nix gives us to avoid this duplication.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243684
-base-commit: 407ebc6fd7427429d70b439a339efc366fec1ca9
+ pkgs/top-level/all-packages.nix | 42 ++++++++++++++-------------------
+ 1 file changed, 18 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 87ca7b7d29b6..8a2e717ac5ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15404,7 +15404,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "4.8" else { };
+ 
+     isl = if !stdenv.isDarwin then isl_0_14 else null;
+     cloog = if !stdenv.isDarwin then cloog else null;
+@@ -15418,7 +15418,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "4.9" else { };
+ 
+     isl = if !stdenv.isDarwin then isl_0_11 else null;
+ 
+@@ -15435,7 +15435,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "6" else { };
+ 
+     # gcc 10 is too strict to cross compile gcc <= 8
+     stdenv = if (stdenv.targetPlatform != stdenv.buildPlatform) && stdenv.cc.isGNU then gcc7Stdenv else stdenv;
+@@ -15454,7 +15454,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "7" else { };
+ 
+     # gcc 10 is too strict to cross compile gcc <= 8
+     stdenv = if (stdenv.targetPlatform != stdenv.buildPlatform) && stdenv.cc.isGNU then gcc7Stdenv else stdenv;
+@@ -15469,7 +15469,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "8" else { };
+ 
+     # gcc 10 is too strict to cross compile gcc <= 8
+     stdenv = if (stdenv.targetPlatform != stdenv.buildPlatform) && stdenv.cc.isGNU then gcc7Stdenv else stdenv;
+@@ -15484,7 +15484,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "9" else { };
+ 
+     isl = if !stdenv.isDarwin then isl_0_20 else null;
+   }));
+@@ -15496,7 +15496,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "10" else { };
+ 
+     isl = if !stdenv.isDarwin then isl_0_20 else null;
+   }));
+@@ -15508,7 +15508,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "11" else { };
+ 
+     isl = if !stdenv.isDarwin then isl_0_20 else null;
+   }));
+@@ -15520,7 +15520,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "12" else { };
+ 
+     isl = if !stdenv.isDarwin then isl_0_20 else null;
+   }));
+@@ -15532,7 +15532,7 @@ with pkgs;
+     profiledCompiler = false;
+ 
+     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
+-    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross else { };
++    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "13" else { };
+ 
+     isl = if !stdenv.isDarwin then isl_0_20 else null;
+   }));
+@@ -17140,10 +17140,7 @@ with pkgs;
+       # want the C++ library to be explicitly chosen by the caller, and null by
+       # default.
+       libcxx ? null
+-    , extraPackages ? lib.optional (cc.isGNU or false && stdenv.targetPlatform.isMinGW)
+-                                    (if lib.versionAtLeast cc.version "13"
+-                                     then threadsCross.package
+-                                     else threadsCross_pre_gcc_13.package)
++    , extraPackages ? lib.optional (cc.isGNU or false && stdenv.targetPlatform.isMinGW) ((threadsCrossFor cc.version).package)
+     , nixSupport ? {}
+     , ...
+     } @ extraArgs:
+@@ -21173,20 +21170,17 @@ with pkgs;
+ 
+   libcCross = assert stdenv.targetPlatform != stdenv.buildPlatform; libcCrossChooser stdenv.targetPlatform.libc;
+ 
+-  threadsCross_pre_gcc_13 = if stdenv.targetPlatform.isMinGW && !(stdenv.targetPlatform.useLLVM or false)
++  threadsCross = threadsCrossFor null;
++  threadsCrossFor = cc_version:
++    if stdenv.targetPlatform.isMinGW && !(stdenv.targetPlatform.useLLVM or false)
+     then {
+       # other possible values: win32 or posix
+       model = "mcf";
+       # For win32 or posix set this to null
+-      package = targetPackages.windows.mcfgthreads_pre_gcc_13 or windows.mcfgthreads_pre_gcc_13;
+-    } else { };
+-
+-  threadsCross = if stdenv.targetPlatform.isMinGW && !(stdenv.targetPlatform.useLLVM or false)
+-    then {
+-      # other possible values: win32 or posix
+-      model = "mcf";
+-      # For win32 or posix set this to null
+-      package = targetPackages.windows.mcfgthreads or windows.mcfgthreads;
++      package =
++        if cc_version == null || lib.versionAtLeast cc_version "13"
++        then targetPackages.windows.mcfgthreads or windows.mcfgthreads
++        else targetPackages.windows.mcfgthreads_pre_gcc_13 or windows.mcfgthreads_pre_gcc_13;
+     } else { };
+ 
+   wasilibc = callPackage ../development/libraries/wasilibc {
