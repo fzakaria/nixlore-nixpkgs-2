@@ -1,42 +1,42 @@
-From: "jamespwilliams" <jamespwilliams@users.noreply.github.com>
+From: "James Williams" <jamesphwilliams@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.HashSafeKeys: init at 0.04
-Date: Sat, 15 Jul 2023 15:21:52 +0000
-Message-ID: <243669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.HashSafeKeys: init at 0.04
+Date: Sat, 15 Jul 2023 15:21:53 +0000
+Message-ID: <243669.patch.cc6f21d752af@nixpkgs.nixlore.dev>
+In-Reply-To: <243669@nixpkgs.nixlore.dev>
+References: <243669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243669/commits/cc6f21d752afd64c746c9a45e9e8eb619a9f1fe6
 X-GitHub-Login: jamespwilliams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds the `Hash::SafeKeys` perl package at version 0.04.
-
-I'm adding this package as it's one of the dependencies of Perl::LanguageServer, which I plan on adding once its dependencies all get merged (to address https://github.com/NixOS/nixpkgs/issues/243306).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243669
-base-commit: 21c9f7de2240cdb2391591ae929f64501be33fa9
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6a5806736e91..b4216ba4dbf6 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10799,6 +10799,19 @@ let
+     };
+   };
+ 
++  HashSafeKeys = buildPerlPackage {
++    pname = "Hash-SafeKeys";
++    version = "0.04";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MO/MOB/Hash-SafeKeys-0.04.tar.gz";
++      hash = "sha256-pSStO/naZ3wfi+bhWXG3ZXVAj3RJI9onZHro8dPDfMw=";
++    };
++    meta = {
++      description = "Get hash contents without resetting each iterator";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   HashSharedMem = buildPerlModule {
+     pname = "Hash-SharedMem";
+     version = "0.005";
