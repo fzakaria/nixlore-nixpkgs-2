@@ -1,156 +1,77 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] threadsCross: factor out copy-and-pasted code
-Date: Sat, 15 Jul 2023 17:19:29 +0000
-Message-ID: <243684.patch.ffd7dbc6dd40@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] test.cross.sanity: init
+Date: Sat, 15 Jul 2023 17:19:30 +0000
+Message-ID: <243684.patch.fb26d16e99a2@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/ffd7dbc6dd40e2aeb80f367d0997106e7c22b07b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/fb26d16e99a2ac71377297d9d37867d9d31f115e
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/236598 a chunk of code was
-simply copy-pasted-tweaked.  The more often this happens, the more
-unmaintainable nixpkgs becomes.  Let's use the wonderful functions
-and conditionals that Nix gives us to avoid this duplication.
----
- pkgs/top-level/all-packages.nix | 42 ++++++++++++++-------------------
- 1 file changed, 18 insertions(+), 24 deletions(-)
+This commit adds `pkgs.test.cross.sanity`, which is meant to be a
+carefully curated list of builds/packages that tend to break when
+refactoring our cross-compilation infrastructure.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87ca7b7d29b6..8a2e717ac5ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15404,7 +15404,7 @@ with pkgs;
-     profiledCompiler = false;
+It should strike a balance between being small enough to fit in
+a single eval (i.e. not so large that hydra-eval-jobs is needed)
+so we can ask @ofborg to check it, yet should have good examples
+of things that often break.  So, no buckshot `mapTestOnCross`
+calls here.
+---
+ pkgs/test/cross/default.nix | 34 ++++++++++++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+index a5144fe2cef6..f31d6aefbdda 100644
+--- a/pkgs/test/cross/default.nix
++++ b/pkgs/test/cross/default.nix
+@@ -107,10 +107,6 @@ let
+     '';
+   };
  
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "4.8" else { };
- 
-     isl = if !stdenv.isDarwin then isl_0_14 else null;
-     cloog = if !stdenv.isDarwin then cloog else null;
-@@ -15418,7 +15418,7 @@ with pkgs;
-     profiledCompiler = false;
- 
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "4.9" else { };
- 
-     isl = if !stdenv.isDarwin then isl_0_11 else null;
- 
-@@ -15435,7 +15435,7 @@ with pkgs;
-     profiledCompiler = false;
- 
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "6" else { };
- 
-     # gcc 10 is too strict to cross compile gcc <= 8
-     stdenv = if (stdenv.targetPlatform != stdenv.buildPlatform) && stdenv.cc.isGNU then gcc7Stdenv else stdenv;
-@@ -15454,7 +15454,7 @@ with pkgs;
-     profiledCompiler = false;
- 
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "7" else { };
- 
-     # gcc 10 is too strict to cross compile gcc <= 8
-     stdenv = if (stdenv.targetPlatform != stdenv.buildPlatform) && stdenv.cc.isGNU then gcc7Stdenv else stdenv;
-@@ -15469,7 +15469,7 @@ with pkgs;
-     profiledCompiler = false;
- 
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "8" else { };
- 
-     # gcc 10 is too strict to cross compile gcc <= 8
-     stdenv = if (stdenv.targetPlatform != stdenv.buildPlatform) && stdenv.cc.isGNU then gcc7Stdenv else stdenv;
-@@ -15484,7 +15484,7 @@ with pkgs;
-     profiledCompiler = false;
- 
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "9" else { };
- 
-     isl = if !stdenv.isDarwin then isl_0_20 else null;
-   }));
-@@ -15496,7 +15496,7 @@ with pkgs;
-     profiledCompiler = false;
- 
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "10" else { };
- 
-     isl = if !stdenv.isDarwin then isl_0_20 else null;
-   }));
-@@ -15508,7 +15508,7 @@ with pkgs;
-     profiledCompiler = false;
- 
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "11" else { };
- 
-     isl = if !stdenv.isDarwin then isl_0_20 else null;
-   }));
-@@ -15520,7 +15520,7 @@ with pkgs;
-     profiledCompiler = false;
- 
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross_pre_gcc_13 else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "12" else { };
- 
-     isl = if !stdenv.isDarwin then isl_0_20 else null;
-   }));
-@@ -15532,7 +15532,7 @@ with pkgs;
-     profiledCompiler = false;
- 
-     libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then libcCross else null;
--    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross else { };
-+    threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor "13" else { };
- 
-     isl = if !stdenv.isDarwin then isl_0_20 else null;
-   }));
-@@ -17140,10 +17140,7 @@ with pkgs;
-       # want the C++ library to be explicitly chosen by the caller, and null by
-       # default.
-       libcxx ? null
--    , extraPackages ? lib.optional (cc.isGNU or false && stdenv.targetPlatform.isMinGW)
--                                    (if lib.versionAtLeast cc.version "13"
--                                     then threadsCross.package
--                                     else threadsCross_pre_gcc_13.package)
-+    , extraPackages ? lib.optional (cc.isGNU or false && stdenv.targetPlatform.isMinGW) ((threadsCrossFor cc.version).package)
-     , nixSupport ? {}
-     , ...
-     } @ extraArgs:
-@@ -21173,20 +21170,17 @@ with pkgs;
- 
-   libcCross = assert stdenv.targetPlatform != stdenv.buildPlatform; libcCrossChooser stdenv.targetPlatform.libc;
- 
--  threadsCross_pre_gcc_13 = if stdenv.targetPlatform.isMinGW && !(stdenv.targetPlatform.useLLVM or false)
-+  threadsCross = threadsCrossFor null;
-+  threadsCrossFor = cc_version:
-+    if stdenv.targetPlatform.isMinGW && !(stdenv.targetPlatform.useLLVM or false)
-     then {
-       # other possible values: win32 or posix
-       model = "mcf";
-       # For win32 or posix set this to null
--      package = targetPackages.windows.mcfgthreads_pre_gcc_13 or windows.mcfgthreads_pre_gcc_13;
--    } else { };
+-in {
+-  gcc = (lib.mapAttrs (_: mapMultiPlatformTest (system: system // {useLLVM = false;})) tests);
+-  llvm = (lib.mapAttrs (_: mapMultiPlatformTest (system: system // {useLLVM = true;})) tests);
 -
--  threadsCross = if stdenv.targetPlatform.isMinGW && !(stdenv.targetPlatform.useLLVM or false)
--    then {
--      # other possible values: win32 or posix
--      model = "mcf";
--      # For win32 or posix set this to null
--      package = targetPackages.windows.mcfgthreads or windows.mcfgthreads;
-+      package =
-+        if cc_version == null || lib.versionAtLeast cc_version "13"
-+        then targetPackages.windows.mcfgthreads or windows.mcfgthreads
-+        else targetPackages.windows.mcfgthreads_pre_gcc_13 or windows.mcfgthreads_pre_gcc_13;
-     } else { };
- 
-   wasilibc = callPackage ../development/libraries/wasilibc {
+   # see https://github.com/NixOS/nixpkgs/issues/213453
+   # this is a good test of a lot of tricky glibc/libgcc corner cases
+   mbuffer = let
+@@ -120,4 +116,34 @@ in {
+     pkgs.runCommand "test-mbuffer" {} ''
+       echo hello | ${emulator} ${mbuffer}/bin/mbuffer
+     '';
++
++  # This is meant to be a carefully curated list of builds/packages
++  # that tend to break when refactoring our cross-compilation
++  # infrastructure.
++  #
++  # It should strike a balance between being small enough to fit in
++  # a single eval (i.e. not so large that hydra-eval-jobs is needed)
++  # so we can ask @ofborg to check it, yet should have good examples
++  # of things that often break.  So, no buckshot `mapTestOnCross`
++  # calls here.
++  sanity = [
++    #pkgs.mbuffer              # https://github.com/NixOS/nixpkgs/issues/213453
++    #pkgs.pkgsCross.gnu64.bash # https://github.com/NixOS/nixpkgs/issues/243164
++    pkgs.gcc_multi.cc
++    pkgs.pkgsMusl.stdenv
++    pkgs.pkgsLLVM.stdenv
++    pkgs.pkgsStatic.bash
++    pkgs.pkgsCross.arm-embedded.stdenv
++    pkgs.pkgsCross.aarch64-multiplatform.pkgsBuildTarget.gcc
++    #pkgs.pkgsCross.powernv.pkgsBuildTarget.gcc
++    pkgs.pkgsCross.mips64el-linux-gnuabi64.stdenv
++    pkgs.pkgsCross.mips64el-linux-gnuabin32.stdenv
++    pkgs.pkgsCross.mingwW64.stdenv
++  ];
++
++in {
++  gcc = (lib.mapAttrs (_: mapMultiPlatformTest (system: system // {useLLVM = false;})) tests);
++  llvm = (lib.mapAttrs (_: mapMultiPlatformTest (system: system // {useLLVM = true;})) tests);
++
++  inherit mbuffer sanity;
+ }
