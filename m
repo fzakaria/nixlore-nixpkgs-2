@@ -1,387 +1,75 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "wexder" <wexder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libredirect: fix build with clang 16
-Date: Sat, 15 Jul 2023 12:49:39 +0000
-Message-ID: <243558.c1636757288@nixpkgs.nixlore.dev>
-In-Reply-To: <243558@nixpkgs.nixlore.dev>
-References: <243558@nixpkgs.nixlore.dev>
+Subject: Build failure: Netmaker
+Date: Sat, 15 Jul 2023 13:00:55 +0000
+Message-ID: <243641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243558#issuecomment-1636757288
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243641
+X-GitHub-Login: wexder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243558` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  119 packages marked as broken and skipped:
+Steps to reproduce the behavior:
+1. build *netmaker-full*
 
-- almanah
-- btrbk
-- buildbot
-- buildbot-full
-- buildbot-ui
-- buildbot.dist
-- cloud-init
-- cloud-init.dist
-- datalad
-- datalad.dist
-- dvc
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist
-- forgejo
-- forgejo.data
-- gcr_4
-- gcr_4.bin
-- gcr_4.dev
-- gcr_4.devdoc
-- gitea
-- gitea.data
-- gnome-recipes
-- gnome.gnome-music
-- gnome.gvfs
-- grilo-plugins
-- guardian-agent
-- krunner-pass
-- manilaclient
-- manilaclient.dist
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse.dist
-- mautrix-facebook
-- mautrix-facebook.dist
-- mojave-gtk-theme
-- nixops
-- nixops.dist
-- onboard
-- onboard.dist
-- openssh_gssapi
-- pass-wayland
-- pykms
-- python310Packages.clustershell
-- python310Packages.clustershell.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python310Packages.fenics
-- python310Packages.fenics.dist
-- python310Packages.heudiconv
-- python310Packages.heudiconv.dist
-- python310Packages.homeassistant-pyozw
-- python310Packages.homeassistant-pyozw.dist
-- python310Packages.journalwatch
-- python310Packages.journalwatch.dist
-- python310Packages.optuna
-- python310Packages.optuna.dist
-- python310Packages.oslo-concurrency
-- python310Packages.oslo-concurrency.dist
-- python310Packages.oslo-db
-- python310Packages.oslo-db.dist
-- python310Packages.oslo-log
-- python310Packages.oslo-log.dist
-- python310Packages.python-manilaclient
-- python310Packages.python-manilaclient.dist
-- python310Packages.subunit2sql
-- python310Packages.subunit2sql.dist
-- python310Packages.systemd
-- python310Packages.systemd.dist
-- python310Packages.tempest
-- python310Packages.tempest.dist
-- python311Packages.clustershell
-- python311Packages.clustershell.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.fenics
-- python311Packages.fenics.dist
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python311Packages.homeassistant-pyozw
-- python311Packages.homeassistant-pyozw.dist
-- python311Packages.journalwatch
-- python311Packages.journalwatch.dist
-- python311Packages.oslo-concurrency
-- python311Packages.oslo-concurrency.dist
-- python311Packages.oslo-db
-- python311Packages.oslo-db.dist
-- python311Packages.oslo-log
-- python311Packages.oslo-log.dist
-- python311Packages.python-manilaclient
-- python311Packages.python-manilaclient.dist
-- python311Packages.subunit2sql
-- python311Packages.subunit2sql.dist
-- python311Packages.systemd
-- python311Packages.systemd.dist
-- python311Packages.tempest
-- python311Packages.tempest.dist
-- qemu_full
-- qemu_xen
-- qemu_xen_4_15
-- rex
-- sanoid
-- ssh-askpass-fullscreen
-- sshlatex
-- surf
-- telepresence
-- telepresence.dist
-- tightvnc
-- vimix-gtk-themes
-- waagent
-- waagent.dist
-- whitesur-gtk-theme
-- xyce-parallel
-- xyce-parallel.doc
+### Build log
 
-  47 packages failed to build:
+```
+installing
+building '/nix/store/92b1dawip64idhpzawgbi7cknmjnf4rf-netmaker-0.20.3.drv'...
+unpacking sources
+unpacking source archive /nix/store/wwrpi7kf38wn1nk2pg197f69h233zxd3-source
+source root is source
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+building
+Building subPackage ./.
+Building subPackage ./netclient
+no Go files in /build/source/netclient
+running tests
+?       github.com/gravitl/netmaker     [no test files]
+no Go files in /build/source/netclient
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/g5w12f2pfsr3xczc82ci6rzfdnbq4yfn-netmaker-0.20.3
+shrinking /nix/store/g5w12f2pfsr3xczc82ci6rzfdnbq4yfn-netmaker-0.20.3/bin/netmaker
+checking for references to /build/ in /nix/store/g5w12f2pfsr3xczc82ci6rzfdnbq4yfn-netmaker-0.20.3...
+patching script interpreter paths in /nix/store/g5w12f2pfsr3xczc82ci6rzfdnbq4yfn-netmaker-0.20.3
+stripping (with command strip and flags -S -p) in  /nix/store/g5w12f2pfsr3xczc82ci6rzfdnbq4yfn-netmaker-0.20.3/bin
+building '/nix/store/ajx408s7aprdjfh604acbqjjlh6v8ccd-user-environment.drv'...
+```
 
-- borgbackup
-- borgbackup.dist
-- borgbackup.doc
-- borgbackup.man
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- emborg (python310Packages.emborg)
-- emborg.dist (python310Packages.emborg.dist)
-- heatclient (python310Packages.python-heatclient)
-- heatclient.dist (python310Packages.python-heatclient.dist)
-- ironicclient (python310Packages.python-ironicclient)
-- ironicclient.dist (python310Packages.python-ironicclient.dist)
-- openstackclient (python310Packages.python-openstackclient)
-- openstackclient.dist (python310Packages.python-openstackclient.dist)
-- passExtensions.pass-import
-- passExtensions.pass-import.dist
-- python310Packages.ansible-kernel
-- python310Packages.ansible-kernel.dist
-- python310Packages.ansible-runner
-- python310Packages.ansible-runner.dist
-- python310Packages.dvc-ssh
-- python310Packages.dvc-ssh.dist
-- python310Packages.habitipy
-- python310Packages.habitipy.dist
-- python310Packages.osc-lib
-- python310Packages.osc-lib.dist
-- python310Packages.sshfs
-- python310Packages.sshfs.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.ansible-runner
-- python311Packages.ansible-runner.dist
-- python311Packages.dvc-ssh
-- python311Packages.dvc-ssh.dist
-- python311Packages.emborg
-- python311Packages.emborg.dist
-- python311Packages.osc-lib
-- python311Packages.osc-lib.dist
-- python311Packages.python-heatclient
-- python311Packages.python-heatclient.dist
-- python311Packages.python-ironicclient
-- python311Packages.python-ironicclient.dist
-- python311Packages.python-openstackclient
-- python311Packages.python-openstackclient.dist
-- python311Packages.sshfs
-- python311Packages.sshfs.dist
+### Additional context
 
-  197 packages built:
+The netmaker package installs. But netclient subpackages fails to install.
+Note:
+This happens also on totally clean Nixos installation, not just on Arch.
 
-- adenum
-- assh
-- autossh
-- backintime (backintime-qt)
-- backintime-common
-- bosh-cli
-- buildkite-agent
-- copier
-- copier.dist
-- diskrsync
-- evolution-data-server (gnome.evolution-data-server)
-- evolution-data-server-gtk4
-- evolution-data-server-gtk4.dev
-- evolution-data-server.dev (gnome.evolution-data-server.dev)
-- flexget
-- flexget.dist
-- folks
-- folks.dev
-- folks.devdoc
-- gcr
-- gcr.dev
-- gcr.devdoc
-- git-annex (haskellPackages.git-annex)
-- git-annex.doc (haskellPackages.git-annex.doc)
-- git-credential-manager
-- git-doc (git-doc.doc ,gitFull.doc)
-- gitRepo (git-repo)
-- gitFull
-- glanceclient (python310Packages.python-glanceclient)
-- glanceclient.dist (python310Packages.python-glanceclient.dist)
-- gnome-online-accounts
-- gnome-online-accounts.dev
-- gnome.gnome-calendar
-- gnudatalanguage
-- gogs
-- gvfs
-- ham (perl536Packages.ham)
-- hercules-ci-agent
-- hercules-ci-agent.data
-- hound
-- hss
-- k3sup
-- keychain
-- libredirect
-- libredirect.hook
-- morph
-- morph.lib
-- mosh
-- mpich
-- neuron-full (python310Packages.neuronpy)
-- neuron-mpi
-- nix-simple-deploy
-- openssh
-- openssh_hpn
-- pass (pass-nodmenu)
-- pdsh
-- perl534Packages.NetSCP
-- perl534Packages.NetSCP.devdoc
-- perl534Packages.NetSFTPForeign
-- perl534Packages.NetSFTPForeign.devdoc
-- perl534Packages.NetSSH
-- perl534Packages.NetSSH.devdoc
-- perl534Packages.ham
-- perl536Packages.NetSCP
-- perl536Packages.NetSCP.devdoc
-- perl536Packages.NetSFTPForeign
-- perl536Packages.NetSFTPForeign.devdoc
-- perl536Packages.NetSSH
-- perl536Packages.NetSSH.devdoc
-- pssh
-- pssh.dist
-- pwndbg
-- pwntools (python310Packages.pwntools)
-- pwntools.dist (python310Packages.pwntools.dist)
-- python310Packages.aioasuswrt
-- python310Packages.aioasuswrt.dist
-- python310Packages.angr
-- python310Packages.angr.dist
-- python310Packages.angrcli
-- python310Packages.angrcli.dist
-- python310Packages.angrop
-- python310Packages.angrop.dist
-- python310Packages.asyncssh
-- python310Packages.asyncssh.dist
-- python310Packages.baselines
-- python310Packages.baselines.dist
-- python310Packages.dask-mpi
-- python310Packages.dask-mpi.dist
-- python310Packages.deploykit
-- python310Packages.deploykit.dist
-- python310Packages.fipy
-- python310Packages.fipy.dist
-- python310Packages.git-annex-adapter
-- python310Packages.git-annex-adapter.dist
-- python310Packages.h5py-mpi
-- python310Packages.h5py-mpi.dist
-- python310Packages.keystoneauth1
-- python310Packages.keystoneauth1.dist
-- python310Packages.mpi4py
-- python310Packages.mpi4py.dist
-- python310Packages.openstacksdk
-- python310Packages.openstacksdk.dist
-- python310Packages.oslo-serialization
-- python310Packages.oslo-serialization.dist
-- python310Packages.oslo-utils
-- python310Packages.oslo-utils.dist
-- python310Packages.plumbum
-- python310Packages.plumbum.dist
-- python310Packages.pymilter
-- python310Packages.pymilter.dist
-- python310Packages.pyprecice
-- python310Packages.pyprecice.dist
-- python310Packages.python-cinderclient
-- python310Packages.python-cinderclient.dist
-- python310Packages.python-keystoneclient
-- python310Packages.python-keystoneclient.dist
-- python310Packages.python-novaclient
-- python310Packages.python-novaclient.dist
-- swiftclient (python310Packages.python-swiftclient)
-- swiftclient.dist (python310Packages.python-swiftclient.dist)
-- python310Packages.rpyc
-- python310Packages.rpyc.dist
-- python310Packages.scmrepo
-- python310Packages.scmrepo.dist
-- python310Packages.sfepy
-- python310Packages.sfepy.dist
-- python310Packages.swift
-- python310Packages.swift.dist
-- python311Packages.aioasuswrt
-- python311Packages.aioasuswrt.dist
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python311Packages.asyncssh
-- python311Packages.asyncssh.dist
-- python311Packages.dask-mpi
-- python311Packages.dask-mpi.dist
-- python311Packages.deploykit
-- python311Packages.deploykit.dist
-- python311Packages.fipy
-- python311Packages.fipy.dist
-- python311Packages.git-annex-adapter
-- python311Packages.git-annex-adapter.dist
-- python311Packages.h5py-mpi
-- python311Packages.h5py-mpi.dist
-- python311Packages.habitipy
-- python311Packages.habitipy.dist
-- python311Packages.keystoneauth1
-- python311Packages.keystoneauth1.dist
-- python311Packages.mpi4py
-- python311Packages.mpi4py.dist
-- python311Packages.neuronpy
-- python311Packages.openstacksdk
-- python311Packages.openstacksdk.dist
-- python311Packages.oslo-serialization
-- python311Packages.oslo-serialization.dist
-- python311Packages.oslo-utils
-- python311Packages.oslo-utils.dist
-- python311Packages.plumbum
-- python311Packages.plumbum.dist
-- python311Packages.pwntools
-- python311Packages.pwntools.dist
-- python311Packages.pymilter
-- python311Packages.pymilter.dist
-- python311Packages.pyprecice
-- python311Packages.pyprecice.dist
-- python311Packages.python-cinderclient
-- python311Packages.python-cinderclient.dist
-- python311Packages.python-glanceclient
-- python311Packages.python-glanceclient.dist
-- python311Packages.python-keystoneclient
-- python311Packages.python-keystoneclient.dist
-- python311Packages.python-novaclient
-- python311Packages.python-novaclient.dist
-- python311Packages.python-swiftclient
-- python311Packages.python-swiftclient.dist
-- python311Packages.rpyc
-- python311Packages.rpyc.dist
-- python311Packages.scmrepo
-- python311Packages.scmrepo.dist
-- python311Packages.swift
-- python311Packages.swift.dist
-- qtpass
-- radicle-cli
-- rdocker
-- rset
-- spf-engine
-- spf-engine.dist
-- ssh-copy-id
-- ssh-ident
-- sshuttle
-- sshuttle.dist
-- xxh
-- xxh.dist
+### Notify maintainers
+@urandom2
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+these 2 paths will be fetched (1.10 MiB download, 6.93 MiB unpacked):
+  /nix/store/148x9bca5p18var9kj79pc3d589djrk8-bash-interactive-5.2-p15
+  /nix/store/k57fgpvjv1z5lk7w5p5lhp9ikvj04i0i-nix-info
+copying path '/nix/store/148x9bca5p18var9kj79pc3d589djrk8-bash-interactive-5.2-p15' from 'https://cache.nixos.org'...
+copying path '/nix/store/k57fgpvjv1z5lk7w5p5lhp9ikvj04i0i-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.2-zen1-1-zen, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - nixpkgs: `/home/wexder/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243641
