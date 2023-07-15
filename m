@@ -1,42 +1,58 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gcc: if isM68k, look for libgcc_s.so.2 (instead of .so.1)
-Date: Sat, 15 Jul 2023 09:25:32 +0000
-Message-ID: <243615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gcc: if isM68k, look for libgcc_s.so.2 (instead of .so.1)
+Date: Sat, 15 Jul 2023 09:25:33 +0000
+Message-ID: <243615.patch.a35e1694a897@nixpkgs.nixlore.dev>
+In-Reply-To: <243615@nixpkgs.nixlore.dev>
+References: <243615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243615/commits/a35e1694a8970f82ff4fcbd9142cb4960350c0e0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Closes #243613
-
-Currently verifying the fix.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243615
-base-commit: 46ed466081b9cad1125b11f11a2af5cc40b942c7
+ pkgs/development/compilers/gcc/common/libgcc.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
+index 626b14835c9a..b14d111e361f 100644
+--- a/pkgs/development/compilers/gcc/common/libgcc.nix
++++ b/pkgs/development/compilers/gcc/common/libgcc.nix
+@@ -46,6 +46,13 @@ lib.optional (lib.versionAtLeast version "11.0")
+     enableShared
+     ;
+ 
++    # For some reason libgcc_s.so has major-version "2" on m68k but
++    # "1" everywhere else.  Might be worth changing this to "*".
++    libgcc_s-version-major =
++      if targetPlatform.isM68k
++      then "2"
++      else "1";
++
+ in
+ (pkg: pkg.overrideAttrs (previousAttrs: lib.optionalAttrs ((!langC) || langJit || enableLibGccOutput) {
+   outputs = previousAttrs.outputs ++ lib.optionals enableLibGccOutput [ "libgcc" ];
+@@ -75,9 +82,9 @@ in
+       # move libgcc from lib to its own output (libgcc)
+       mkdir -p $libgcc/lib
+       mv    $lib/${targetPlatformSlash}lib/libgcc_s.so      $libgcc/lib/
+-      mv    $lib/${targetPlatformSlash}lib/libgcc_s.so.1    $libgcc/lib/
++      mv    $lib/${targetPlatformSlash}lib/libgcc_s.so.${libgcc_s-version-major}    $libgcc/lib/
+       ln -s $libgcc/lib/libgcc_s.so   $lib/${targetPlatformSlash}lib/
+-      ln -s $libgcc/lib/libgcc_s.so.1 $lib/${targetPlatformSlash}lib/
++      ln -s $libgcc/lib/libgcc_s.so.${libgcc_s-version-major} $lib/${targetPlatformSlash}lib/
+     ''
+     #
+     # Nixpkgs ordinarily turns dynamic linking into pseudo-static linking:
+@@ -134,7 +141,7 @@ in
+     #    another eliminates the ability to make these queries.
+     #
+     + ''
+-      patchelf --set-rpath "" $libgcc/lib/libgcc_s.so.1
++      patchelf --set-rpath "" $libgcc/lib/libgcc_s.so.${libgcc_s-version-major}
+     '');
+ }))))
+ 
