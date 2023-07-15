@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.fix: Improve doc
-Date: Fri, 14 Jul 2023 23:11:11 +0000
-Message-ID: <242318.c1636542861@nixpkgs.nixlore.dev>
-In-Reply-To: <242318@nixpkgs.nixlore.dev>
-References: <242318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zigHook: init
+Date: Sat, 15 Jul 2023 03:20:15 +0000
+Message-ID: <242397.rc1264305001@nixpkgs.nixlore.dev>
+In-Reply-To: <242397.rc1261240368@nixpkgs.nixlore.dev>
+References: <242397@nixpkgs.nixlore.dev> <242397.rc1261240368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242318#issuecomment-1636542861
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242397#discussion_r1264305001
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/zig/0.10.nix b/pkgs/development/compilers/zig/0.10.nix
+> @@ -81,6 +81,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook postInstallCheck
+>    '';
+>  
+> +  setupHooks = [
 
-https://discourse.nixos.org/t/2023-07-13-documentation-team-meeting-notes-63/30450/1
+You say,  like `wafHook`?
+
+P.S.: nice idea!
