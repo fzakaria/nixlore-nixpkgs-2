@@ -1,82 +1,27 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mqttx: init at 1.9.8
-Date: Sat, 15 Jul 2023 09:54:19 +0000
-Message-ID: <243622.patch.960683630f74@nixpkgs.nixlore.dev>
-In-Reply-To: <243622@nixpkgs.nixlore.dev>
-References: <243622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: deduplicate top-level expressions
+Date: Sat, 15 Jul 2023 09:54:27 +0000
+Message-ID: <243607.rc1264370675@nixpkgs.nixlore.dev>
+In-Reply-To: <243607.patch.c2d1d8b7519b@nixpkgs.nixlore.dev>
+References: <243607@nixpkgs.nixlore.dev> <243607.patch.c2d1d8b7519b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243622/commits/960683630f74b059d972009900d68c470235ce60
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243607#discussion_r1264370675
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mq/mqttx/package.nix | 57 +++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/mq/mqttx/package.nix
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15411,145 +15411,41 @@ with pkgs;
+> [...]
+> +          } // lib.optionalAttrs (!(atLeast "6")) {
+> +            cloog = if stdenv.isDarwin
+> +                    then null
+> +                    else if atLeast "4.9" then cloog_0_18_0
+> +                    else          /* 4.8 */    cloog;
+> +          } // lib.optionalAttrs (atLeast "6" && !(atLeast "9")) {
+> +            # gcc 10 is too strict to cross compile gcc <= 8
+> +            stdenv = if (stdenv.targetPlatform != stdenv.buildPlatform) && stdenv.cc.isGNU then gcc7Stdenv else stdenv;
 
-diff --git a/pkgs/by-name/mq/mqttx/package.nix b/pkgs/by-name/mq/mqttx/package.nix
-new file mode 100644
-index 000000000000..ac3758584662
---- /dev/null
-+++ b/pkgs/by-name/mq/mqttx/package.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, appimageTools
-+, imagemagick
-+}:
-+
-+let
-+  pname = "mqttx";
-+  version = "1.9.8";
-+
-+  suffixedUrl = suffix: "https://github.com/emqx/MQTTX/releases/download/v${version}/MQTTX-${version}${suffix}.AppImage";
-+  sources = {
-+    "aarch64-linux" = fetchurl {
-+      url = suffixedUrl "-arm64";
-+      hash = "sha256-pdR9LwWgFdO0Dtn7ByyYKpLrfoBnl75TzQ31aIAJ/gs=";
-+    };
-+    "x86_64-linux" = fetchurl {
-+      url = suffixedUrl "";
-+      hash = "sha256-XHAroiFuUcK0aUleNDskI1bfVX7HfTvIvSup9gKJj1w=";
-+    };
-+  };
-+
-+  src = sources.${stdenv.hostPlatform.system}
-+    or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  appimageContents = appimageTools.extractType2 {
-+    inherit pname version src;
-+  };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraPkgs = pkgs: [ ];
-+
-+  extraInstallCommands = ''
-+    mv $out/bin/${pname}-${version} $out/bin/${pname}
-+    install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
-+    install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/1024x1024/apps/${pname}.png
-+
-+    ${imagemagick}/bin/convert ${appimageContents}/mqttx.png -resize 512x512 ${pname}_512.png
-+    install -m 444 -D ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
-+
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace 'Exec=AppRun' 'Exec=${pname}'
-+  '';
-+
-+  meta = with lib; {
-+    description = "Powerful cross-platform MQTT 5.0 Desktop, CLI, and WebSocket client tools";
-+    homepage = "https://mqttx.app/";
-+    changelog = "https://github.com/emqx/MQTTX/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ gaelreyrol ];
-+    mainProgram = "mqttx";
-+  };
-+}
+> when cross-compiling, gcc6,7,8 override stdenv to gcc7Stdenv    because "gcc 10 is too strict to cross compile gcc <= 8" yet this   override was not applied to any other versions of gcc which are   "<= 8".  It's also odd that gcc7Stdenv is used rather than gcc8Stdenv.
