@@ -1,23 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
-Date: Sat, 15 Jul 2023 09:34:14 +0000
-Message-ID: <242084.c1636720770@nixpkgs.nixlore.dev>
-In-Reply-To: <242084@nixpkgs.nixlore.dev>
-References: <242084@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: davinci-resolve: > curl: (3) URL rejected: Malformed input to a URL function
+Date: Sat, 15 Jul 2023 10:33:19 +0000
+Message-ID: <242091.c1636731591@nixpkgs.nixlore.dev>
+In-Reply-To: <242091@nixpkgs.nixlore.dev>
+References: <242091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#issuecomment-1636720770
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242091#issuecomment-1636731591
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The emoji was more meant as a frown.
+> Should be able to build off of: `NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:jshcmpbll/nixpkgs/jc/davinci_registration_payload#davinci-resolve`
 
-I also agree that this export/backup functionality is desirable; especially given that upstream includes a tool for that purpose.
-
-As long as it works and is maintained, I don't see why we shouldn't include it.
-
-> If the service also takes care of stopping and restarting paperless, that would be quite convenient (and more correct than what I currently rely on) :)
-
-Does the document_exporter not take care of locking etc. to export a consistent state? If so, I'd honestly consider that a bug.
+Thanks, I confirm that works, I can build davinci-resolve (now I just need to find a suitable GPU.... 😅)
