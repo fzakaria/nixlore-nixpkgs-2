@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.geonames: init at 0.3.0
-Date: Sat, 15 Jul 2023 15:47:33 +0000
-Message-ID: <241259.r1531501854@nixpkgs.nixlore.dev>
-In-Reply-To: <241259@nixpkgs.nixlore.dev>
-References: <241259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] transmission_4: init at 4.0.3
+Date: Sat, 15 Jul 2023 17:25:51 +0000
+Message-ID: <241146.c1636832380@nixpkgs.nixlore.dev>
+In-Reply-To: <241146@nixpkgs.nixlore.dev>
+References: <241146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241259#pullrequestreview-1531501854
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241146#issuecomment-1636832380
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Thanks!
