@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-local-registry: 0.2.3 -> 0.2.5
-Date: Sat, 15 Jul 2023 01:56:54 +0000
-Message-ID: <243498.merged.1689386214@nixpkgs.nixlore.dev>
-In-Reply-To: <243498@nixpkgs.nixlore.dev>
-References: <243498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mhcflurry: init at 2.0.6
+Date: Sat, 15 Jul 2023 01:57:34 +0000
+Message-ID: <243406.c1636621291@nixpkgs.nixlore.dev>
+In-Reply-To: <243406@nixpkgs.nixlore.dev>
+References: <243406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243498
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243406#issuecomment-1636621291
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 156f477182147286a85ebf7ffb8a6a4d5ce931c3.
+I'll merge tomorrow unless anyone objects?
