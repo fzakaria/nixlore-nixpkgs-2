@@ -1,49 +1,19 @@
-From: "Industrial" <Industrial@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [tor-browser] Opening Tor Browser twice results in an error and unusable window
-Date: Sat, 15 Jul 2023 08:04:17 +0000
-Message-ID: <243605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wuzz: unbreak
+Date: Sat, 15 Jul 2023 08:12:40 +0000
+Message-ID: <243592.c1636706316@nixpkgs.nixlore.dev>
+In-Reply-To: <243592@nixpkgs.nixlore.dev>
+References: <243592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243605
-X-GitHub-Login: Industrial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243592#issuecomment-1636706316
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Tor Browser crashes when you execute the command twice
+Result of `nixpkgs-review pr 243592` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1.
+  1 package built:
 
-    services.tor.client.enable = true;
-    services.tor.enable = true;
-    services.tor.openFirewall = true;
-  
-    environment.systemPackages = with pkgs; [
-      tor-browser-bundle-bin
-    ];
-2. `tor-browser`
-3. `tor-browser`
-4. Tor Browser is already running, but is not responding. To use Tor Browser, you must first close the existing Tor Browser process, restart your device, or use a different profile.
-
-### Expected behavior
-Two windows (or a new tab if you add `--new-tab` for example).
-
-### Notify maintainers
-@felschr @panicgh 
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.38, NixOS, 23.11 (Tapir), 23.11.20230712.2de8efe`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"home-manager, nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/243605
+- wuzz
