@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blisp: init at 0.0.4
-Date: Fri, 14 Jul 2023 06:07:20 +0000
-Message-ID: <227474.r1529665214@nixpkgs.nixlore.dev>
-In-Reply-To: <227474@nixpkgs.nixlore.dev>
-References: <227474@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python3Packages.pip_23.0.1_=E2=86=92_23.1?=
+Date: Sat, 15 Jul 2023 08:50:52 +0000
+Message-ID: <227364.c1636713177@nixpkgs.nixlore.dev>
+In-Reply-To: <227364@nixpkgs.nixlore.dev>
+References: <227364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227474#pullrequestreview-1529665214
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227364#issuecomment-1636713177
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Mostly formatting nitpicks. I just flashed a pinecil v2 and it worked like a charm :smile:
+For anyone subscribed this may be relevant: A setup hook for `pypa/build` is added in #239969 .
