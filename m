@@ -1,18 +1,18 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.yfinance: 0.2.22 -> 0.2.24
-Date: Sat, 15 Jul 2023 01:29:03 +0000
-Message-ID: <243526.c1636612151@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jul 2023 01:29:57 +0000
+Message-ID: <243526.c1636612353@nixpkgs.nixlore.dev>
 In-Reply-To: <243526@nixpkgs.nixlore.dev>
 References: <243526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243526#issuecomment-1636612151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243526#issuecomment-1636612353
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243526` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 243526` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   6 packages marked as broken and skipped:
 
