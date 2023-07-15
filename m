@@ -1,48 +1,32 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] darwin.rewrite-tbd: 20201114 -> unstable-2023-03-27
-Date: Sat, 15 Jul 2023 17:51:01 +0000
-Message-ID: <243688.patch.5d100b06f6c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] linbox: disable fortify3 hardening flag
+Date: Sat, 15 Jul 2023 17:51:02 +0000
+Message-ID: <243688.patch.b6186e18b818@nixpkgs.nixlore.dev>
 In-Reply-To: <243688@nixpkgs.nixlore.dev>
 References: <243688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/5d100b06f6c590f5428c6c9706015e16b712d2cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/b6186e18b8180b0315f7cc84490f1bc7f3a2d918
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/rewrite-tbd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/linbox/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/rewrite-tbd/default.nix b/pkgs/os-specific/darwin/rewrite-tbd/default.nix
-index 5cf63754dfbb..7a5467dc92a4 100644
---- a/pkgs/os-specific/darwin/rewrite-tbd/default.nix
-+++ b/pkgs/os-specific/darwin/rewrite-tbd/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/linbox/default.nix b/pkgs/development/libraries/linbox/default.nix
+index 0f650e7474ff..6367b93b1a21 100644
+--- a/pkgs/development/libraries/linbox/default.nix
++++ b/pkgs/development/libraries/linbox/default.nix
+@@ -52,6 +52,9 @@ stdenv.mkDerivation rec {
+     "--enable-sage"
+   ];
  
- stdenv.mkDerivation {
-   pname = "rewrite-tbd";
--  version = "20201114";
-+  version = "unstable-2023-03-27";
++  # https://github.com/linbox-team/linbox/issues/304
++  hardeningDisable = [ "fortify3" ];
++
+   doCheck = true;
  
-   src = fetchFromGitHub {
-     owner = "thefloweringash";
-     repo = "rewrite-tbd";
--    rev = "988f29c6ccbca9b883966225263d8d78676da6a3";
--    sha256 = "08sk91zwj6n9x2ymwid2k7y0rwv5b7p6h1b25ipx1dv0i43p6v1a";
-+    rev = "d7852691762635028d237b7d00c3dc6a6613de79";
-+    hash = "sha256-syxioFiGvEv4Ypk5hlIjLQth5YmdFdr+NC+aXSXzG4k=";
-   };
- 
-   # Nix takes care of these paths. Avoiding the use of `pkg-config` prevents an infinite recursion.
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     homepage = "https://github.com/thefloweringash/rewrite-tbd/";
-     description = "Rewrite filepath in .tbd to Nix applicable format";
--    platforms = platforms.darwin;
-+    platforms = platforms.unix;
-     license = licenses.mit;
-   };
- }
+   enableParallelBuilding = true;
