@@ -1,217 +1,489 @@
 From: "Alex Tunstall" <alex@tunstall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] haskell.compiler.ghc*: don't configure --host
-Date: Sat, 15 Jul 2023 09:32:31 +0000
-Message-ID: <243619.patch.f0653bb85e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] haskell.compiler.ghc*: use target CC in settings
+Date: Sat, 15 Jul 2023 09:32:32 +0000
+Message-ID: <243619.patch.b0379b4e1638@nixpkgs.nixlore.dev>
 In-Reply-To: <243619@nixpkgs.nixlore.dev>
 References: <243619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619/commits/f0653bb85e4b59a1063e85b3d883f06aabfff8e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619/commits/b0379b4e1638352196c645f2605b813bc5afc011
 X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.10.7.nix | 7 +++++--
- pkgs/development/compilers/ghc/9.0.2.nix  | 7 +++++--
- pkgs/development/compilers/ghc/9.2.5.nix  | 7 +++++--
- pkgs/development/compilers/ghc/9.2.6.nix  | 7 +++++--
- pkgs/development/compilers/ghc/9.2.7.nix  | 7 +++++--
- pkgs/development/compilers/ghc/9.2.8.nix  | 7 +++++--
- pkgs/development/compilers/ghc/9.4.5.nix  | 7 +++++--
- pkgs/development/compilers/ghc/9.4.6.nix  | 7 +++++--
- pkgs/development/compilers/ghc/9.4.7.nix  | 7 +++++--
- pkgs/development/compilers/ghc/9.4.8.nix  | 7 +++++--
- 10 files changed, 50 insertions(+), 20 deletions(-)
+ pkgs/development/compilers/ghc/8.10.7.nix       | 16 +++++++++-------
+ pkgs/development/compilers/ghc/9.0.2.nix        | 16 +++++++++-------
+ pkgs/development/compilers/ghc/9.2.5.nix        | 16 +++++++++-------
+ pkgs/development/compilers/ghc/9.2.6.nix        | 16 +++++++++-------
+ pkgs/development/compilers/ghc/9.2.7.nix        | 16 +++++++++-------
+ pkgs/development/compilers/ghc/9.2.8.nix        | 16 +++++++++-------
+ pkgs/development/compilers/ghc/9.4.5.nix        | 16 +++++++++-------
+ pkgs/development/compilers/ghc/9.4.6.nix        | 16 +++++++++-------
+ pkgs/development/compilers/ghc/9.4.7.nix        | 16 +++++++++-------
+ pkgs/development/compilers/ghc/9.4.8.nix        | 16 +++++++++-------
+ .../compilers/ghc/common-hadrian.nix            | 17 +++++++++++++----
+ 11 files changed, 103 insertions(+), 74 deletions(-)
 
 diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index 3de2f40e2b83..139168d85509 100644
+index 139168d85509..2f00aac5f656 100644
 --- a/pkgs/development/compilers/ghc/8.10.7.nix
 +++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -316,9 +316,12 @@ stdenv.mkDerivation (rec {
-       done
+@@ -131,6 +131,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -168,13 +169,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "8.10.7";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -393,6 +387,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
- 
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
- 
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
 diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
-index b0e77a9375da..43a9d5d5d441 100644
+index 43a9d5d5d441..445d0257e345 100644
 --- a/pkgs/development/compilers/ghc/9.0.2.nix
 +++ b/pkgs/development/compilers/ghc/9.0.2.nix
-@@ -292,9 +292,12 @@ stdenv.mkDerivation (rec {
-       done
+@@ -131,6 +131,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -168,13 +169,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "9.0.2";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -373,6 +367,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
- 
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
- 
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
 diff --git a/pkgs/development/compilers/ghc/9.2.5.nix b/pkgs/development/compilers/ghc/9.2.5.nix
-index 90ed58b08b37..876bdddb2d3e 100644
+index 876bdddb2d3e..e57ce8fc8131 100644
 --- a/pkgs/development/compilers/ghc/9.2.5.nix
 +++ b/pkgs/development/compilers/ghc/9.2.5.nix
-@@ -293,9 +293,12 @@ stdenv.mkDerivation (rec {
-       done
+@@ -131,6 +131,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -168,13 +169,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "9.2.5";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -370,6 +364,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
- 
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
- 
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
 diff --git a/pkgs/development/compilers/ghc/9.2.6.nix b/pkgs/development/compilers/ghc/9.2.6.nix
-index c7c603a6b6a9..b07d38f1256e 100644
+index b07d38f1256e..73d4a373d623 100644
 --- a/pkgs/development/compilers/ghc/9.2.6.nix
 +++ b/pkgs/development/compilers/ghc/9.2.6.nix
-@@ -293,9 +293,12 @@ stdenv.mkDerivation (rec {
-       done
+@@ -131,6 +131,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -168,13 +169,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "9.2.6";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -370,6 +364,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
- 
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
- 
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
 diff --git a/pkgs/development/compilers/ghc/9.2.7.nix b/pkgs/development/compilers/ghc/9.2.7.nix
-index 64fd2995c26e..ddce0419009f 100644
+index ddce0419009f..3d9e9cdcbd58 100644
 --- a/pkgs/development/compilers/ghc/9.2.7.nix
 +++ b/pkgs/development/compilers/ghc/9.2.7.nix
-@@ -293,9 +293,12 @@ stdenv.mkDerivation (rec {
-       done
+@@ -131,6 +131,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -168,13 +169,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "9.2.7";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -370,6 +364,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
- 
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
- 
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
 diff --git a/pkgs/development/compilers/ghc/9.2.8.nix b/pkgs/development/compilers/ghc/9.2.8.nix
-index 9a8b5e049e56..c7a4f98abb95 100644
+index c7a4f98abb95..b28f6142aa7e 100644
 --- a/pkgs/development/compilers/ghc/9.2.8.nix
 +++ b/pkgs/development/compilers/ghc/9.2.8.nix
-@@ -293,9 +293,12 @@ stdenv.mkDerivation (rec {
-       done
+@@ -131,6 +131,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -168,13 +169,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "9.2.8";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -370,6 +364,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
- 
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
- 
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
 diff --git a/pkgs/development/compilers/ghc/9.4.5.nix b/pkgs/development/compilers/ghc/9.4.5.nix
-index 38d85d0e6199..bef601f8babf 100644
+index bef601f8babf..883a4cb41668 100644
 --- a/pkgs/development/compilers/ghc/9.4.5.nix
 +++ b/pkgs/development/compilers/ghc/9.4.5.nix
-@@ -299,9 +299,12 @@ stdenv.mkDerivation (rec {
-       'MinBootGhcVersion="8.10"'
+@@ -133,6 +133,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -170,13 +171,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "9.4.5";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -376,6 +370,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
- 
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
- 
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
 diff --git a/pkgs/development/compilers/ghc/9.4.6.nix b/pkgs/development/compilers/ghc/9.4.6.nix
-index 0685e5e5e60e..1ea39ed1dd16 100644
+index 1ea39ed1dd16..bc0b7407b88e 100644
 --- a/pkgs/development/compilers/ghc/9.4.6.nix
 +++ b/pkgs/development/compilers/ghc/9.4.6.nix
-@@ -295,9 +295,12 @@ stdenv.mkDerivation (rec {
-       'MinBootGhcVersion="8.10"'
+@@ -133,6 +133,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -170,13 +171,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "9.4.6";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -372,6 +366,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
- 
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
- 
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
 diff --git a/pkgs/development/compilers/ghc/9.4.7.nix b/pkgs/development/compilers/ghc/9.4.7.nix
-index 8fe3269616fe..7d0c7af41507 100644
+index 7d0c7af41507..63aab7a6a7ff 100644
 --- a/pkgs/development/compilers/ghc/9.4.7.nix
 +++ b/pkgs/development/compilers/ghc/9.4.7.nix
-@@ -291,9 +291,12 @@ stdenv.mkDerivation (rec {
-       'MinBootGhcVersion="8.10"'
+@@ -133,6 +133,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -170,13 +171,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "9.4.7";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -368,6 +362,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
- 
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
- 
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
 diff --git a/pkgs/development/compilers/ghc/9.4.8.nix b/pkgs/development/compilers/ghc/9.4.8.nix
-index 745cd44a33cb..643078618a91 100644
+index 643078618a91..426b25b0bfb7 100644
 --- a/pkgs/development/compilers/ghc/9.4.8.nix
 +++ b/pkgs/development/compilers/ghc/9.4.8.nix
-@@ -291,9 +291,12 @@ stdenv.mkDerivation (rec {
-       'MinBootGhcVersion="8.10"'
+@@ -133,6 +133,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -170,13 +171,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "9.4.8";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -368,6 +362,14 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+   '';
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index c8072dc63eb3..79bfa3fed6b9 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -218,6 +218,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
+   # derivation for certain tools depending on the platform.
+@@ -253,6 +254,9 @@ let
+     then targetPackages.libffi
+     else pkgsHostTarget.libffi;
+ 
++  # Our Cabal compiler name
++  haskellCompilerName = "ghc-${version}";
++
+ in
+ 
+ # C compiler, bintools and LLVM are used at build time, but will also leak into
+@@ -512,19 +516,24 @@ stdenv.mkDerivation ({
+     # leave bindist directory
+     popd
+ 
++    # Make the installed GHC use the host platform's tools.
++    sed -i $out/lib/${targetPrefix}${haskellCompilerName}/lib/settings \
++      -e "s!$CC!${installCC}/bin/${installCC.targetPrefix}cc!g" \
++      -e "s!$CXX!${installCC}/bin/${installCC.targetPrefix}c++!g" \
++      -e "s!$LD!${installCC.bintools}/bin/${installCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}!g" \
++      -e "s!$AR!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ar!g" \
++      -e "s!$RANLIB!${installCC.bintools.bintools}/bin/${installCC.bintools.targetPrefix}ranlib!g"
++
+     # Install the bash completion file.
+     install -Dm 644 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
    '';
  
-+  # Although it is usually correct to pass --host, we don't do that here because
-+  # GHC's usage of build, host, and target is non-standard.
-+  # See https://gitlab.haskell.org/ghc/ghc/-/wikis/building/cross-compiling
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+  configurePlatforms = [ "build" ]
-+    ++ lib.optional (buildPlatform != hostPlatform || targetPlatform != hostPlatform) "target";
+   passthru = {
+-    inherit bootPkgs targetPrefix;
++    inherit bootPkgs targetPrefix haskellCompilerName;
  
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
+     inherit llvmPackages;
+     inherit enableShared;
+ 
+-    # Our Cabal compiler name
+-    haskellCompilerName = "ghc-${version}";
+-
+     # Expose hadrian used for bootstrapping, for debugging purposes
+     inherit hadrian;
+ 
