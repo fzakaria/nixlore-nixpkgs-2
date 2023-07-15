@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egglog: unstable-2023-06-26 -> unstable-2023-07-11
-Date: Sat, 15 Jul 2023 01:58:54 +0000
-Message-ID: <243499.merged.1689386334@nixpkgs.nixlore.dev>
-In-Reply-To: <243499@nixpkgs.nixlore.dev>
-References: <243499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mypy-boto3-builder: 7.14.5 -> 7.14.6
+Date: Sat, 15 Jul 2023 02:01:29 +0000
+Message-ID: <243421.merged.1689386489@nixpkgs.nixlore.dev>
+In-Reply-To: <243421@nixpkgs.nixlore.dev>
+References: <243421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243421
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95f018587f213f580b0946b591e8482ffe64f27b.
+Merged into master as b16202fe5de99897f3f36c171098a583a6d6aaf6.
