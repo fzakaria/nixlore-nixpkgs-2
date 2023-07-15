@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keyd: keyboard specific configuration
-Date: Sat, 15 Jul 2023 11:59:59 +0000
-Message-ID: <241867.closed.1689422399@nixpkgs.nixlore.dev>
-In-Reply-To: <241867@nixpkgs.nixlore.dev>
-References: <241867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Sat, 15 Jul 2023 15:36:47 +0000
+Message-ID: <241741.closed.1689435407@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241867
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
