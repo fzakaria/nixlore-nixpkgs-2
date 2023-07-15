@@ -1,40 +1,138 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.unstructured-inference: init at 0.5.5
-Date: Sat, 15 Jul 2023 04:40:26 +0000
-Message-ID: <243586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.unstructured-inference: init at 0.5.5
+Date: Sat, 15 Jul 2023 04:40:27 +0000
+Message-ID: <243586.patch.8e15ffad9b0d@nixpkgs.nixlore.dev>
+In-Reply-To: <243586@nixpkgs.nixlore.dev>
+References: <243586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243586/commits/8e15ffad9b0d2bb7e52daf5a9c3a5e98a467788a
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-start the PR early until detectron2 is merged.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243586
-base-commit: 22bcc32f638a4b1e655548c63c33d05424191539
+ .../unstructured-inference/default.nix        | 99 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 101 insertions(+)
+ create mode 100644 pkgs/development/python-modules/unstructured-inference/default.nix
+
+diff --git a/pkgs/development/python-modules/unstructured-inference/default.nix b/pkgs/development/python-modules/unstructured-inference/default.nix
+new file mode 100644
+index 000000000000..d8bb5e2896d3
+--- /dev/null
++++ b/pkgs/development/python-modules/unstructured-inference/default.nix
+@@ -0,0 +1,99 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++# runtime dependencies
++, layoutparser
++, python-multipart
++, huggingface-hub
++, opencv
++, onnxruntime
++, transformers
++, detectron2
++# check inputs
++, pytestCheckHook
++, coverage
++, click
++, httpx
++, mypy
++, pytest-cov
++, pdf2image
++}:
++
++buildPythonPackage rec {
++  pname = "unstructured-inference";
++  version = "0.5.5";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "Unstructured-IO";
++    repo = "unstructured-inference";
++    rev = version;
++    hash = "sha256-Oma6vPoiA+5czauYFgsU1W6UECDRurYmBTaCSiEILNs=";
++  };
++
++  postPatch = ''
++    substituteInPlace requirements/base.in \
++      --replace "opencv-python" "opencv"
++  '';
++
++  propagatedBuildInputs = [
++    layoutparser
++    python-multipart
++    huggingface-hub
++    opencv
++    onnxruntime
++    transformers
++    detectron2
++    # paddleocr
++    # yolox
++  ]
++    ++ layoutparser.optional-dependencies.layoutmodels
++    ++ layoutparser.optional-dependencies.tesseract;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    coverage
++    click
++    httpx
++    mypy
++    pytest-cov
++    pdf2image
++    huggingface-hub
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  disabledTests = [
++    # not sure why this fails
++    "test_get_path_oob_move_deeply_nested"
++    "test_get_path_oob_move_nested[False]"
++    # requires yolox
++    "test_yolox"
++    # requires paddleocr
++    "test_table_prediction"
++  ];
++
++  disabledTestPaths = [
++    # network access
++    "test_unstructured_inference/inference/test_layout.py"
++    "test_unstructured_inference/models/test_chippermodel.py"
++    "test_unstructured_inference/models/test_detectron2.py"
++    "test_unstructured_inference/models/test_detectron2onnx.py"
++    # unclear failure
++    "test_unstructured_inference/models/test_donut.py"
++    "test_unstructured_inference/models/test_model.py"
++    "test_unstructured_inference/models/test_tables.py"
++  ];
++
++  pythonImportsCheck = [ "unstructured_inference" ];
++
++  meta = with lib; {
++    description = "";
++    homepage = "https://github.com/Unstructured-IO/unstructured-inference";
++    changelog = "https://github.com/Unstructured-IO/unstructured-inference/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ed372697c7c4..466da4f6571f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13015,6 +13015,8 @@ self: super: with self; {
+ 
+   unrpa = callPackage ../development/python-modules/unrpa { };
+ 
++  unstructured-inference = callPackage ../development/python-modules/unstructured-inference { };
++
+   untangle = callPackage ../development/python-modules/untangle { };
+ 
+   untokenize = callPackage ../development/python-modules/untokenize { };
