@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Sat, 15 Jul 2023 14:08:18 +0000
-Message-ID: <225401.c1636778853@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jul 2023 15:29:14 +0000
+Message-ID: <225401.c1636801387@nixpkgs.nixlore.dev>
 In-Reply-To: <225401@nixpkgs.nixlore.dev>
 References: <225401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#issuecomment-1636778853
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#issuecomment-1636801387
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still looking for people to review and test... In the meantime, I'm trying to keep this PR up to date.
+If its ready for review (and merging if it all checks out) it might be beneficial to mark it "Ready for review" to remove the "Draft - Work in Progress" status of the PR.
 
-Are you willing to give a review ?
+Been watching this for a bit now, only waiting for it to be formally announced as ready for review/merging.
