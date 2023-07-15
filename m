@@ -1,15 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildNodePackage produces `ENOTCACHED` when referring to the same package via different hashes (?)
-Date: Wed, 12 Jul 2023 09:20:40 +0000
-Message-ID: <223964.c1632154623@nixpkgs.nixlore.dev>
-In-Reply-To: <223964@nixpkgs.nixlore.dev>
-References: <223964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aws-sam-cli: 1.53.0 -> 1.78.0
+Date: Sat, 15 Jul 2023 01:35:33 +0000
+Message-ID: <224039.c1636613787@nixpkgs.nixlore.dev>
+In-Reply-To: <224039@nixpkgs.nixlore.dev>
+References: <224039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223964#issuecomment-1632154623
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224039#issuecomment-1636613787
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oddlama Do you have a working derivation for running immich on NixOS? I'm looking into setting it up
+Anything I can do to help move this forward? I view this as a pretty important PR, given this adds support for the node 18 runtime to `sam local`, and node 16 is marked unsafe in nixpkgs 23, which we're all supposed to be upgrading to right now.
