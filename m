@@ -1,19 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: simplify building nix store image
-Date: Fri, 14 Jul 2023 20:37:07 +0000
-Message-ID: <241373.r1531011948@nixpkgs.nixlore.dev>
-In-Reply-To: <241373@nixpkgs.nixlore.dev>
-References: <241373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
+Date: Sat, 15 Jul 2023 06:19:25 +0000
+Message-ID: <241537.rc1264340676@nixpkgs.nixlore.dev>
+In-Reply-To: <241537.rc1257389707@nixpkgs.nixlore.dev>
+References: <241537@nixpkgs.nixlore.dev> <241537.rc1257389707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241373#pullrequestreview-1531011948
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1264340676
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/orange-canvas-core/default.nix b/pkgs/development/python-modules/orange-canvas-core/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  disabledTestPaths = [
+> +    "orangecanvas/canvas/items/tests/test_graphicstextitem.py"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Orange framework for building graphical user interfaces for editing workflows";
+> +    homepage = "https://github.com/pavlin-policar/openTSNE";
+> +    license = [ lib.licenses.bsd3 ];
 
-LGTM, @roberth anything left on that PR or are you okay with me merging?
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+@lucasew was this solved?
