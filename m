@@ -1,47 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devbox: 0.5.6 -> 0.5.7
-Date: Sat, 15 Jul 2023 15:57:34 +0000
-Message-ID: <243675.patch.470bc2739f92@nixpkgs.nixlore.dev>
-In-Reply-To: <243675@nixpkgs.nixlore.dev>
-References: <243675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yandex-browser: 23.5.1.754-1 -> 23.5.4.682-1
+Date: Sat, 15 Jul 2023 16:05:07 +0000
+Message-ID: <243676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243675/commits/470bc2739f92ef2d8881f5f4d9f2b583921cc365
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243676
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/devbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Description:
+ - yandex-browser-beta is updated to: 23.5.4.682-1
 
-diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
-index 03f4d3c918be..5e62da0bafb6 100644
---- a/pkgs/development/tools/devbox/default.nix
-+++ b/pkgs/development/tools/devbox/default.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "devbox";
--  version = "0.5.6";
-+  version = "0.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "jetpack-io";
-     repo = pname;
-     rev = version;
--    hash = "sha256-GDOp6gmkRXwUJ0x+o1VzwCR0PZ6nmG0/FGstBhwU8OY=";
-+    hash = "sha256-dGBkLWF/lzE1WxC7BG52N2zJZJNL+wZGI/H+9Dy9zZk=";
-   };
- 
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule rec {
-   # integration tests want file system access
-   doCheck = false;
- 
--  vendorHash = "sha256-HgGqCCcIv/sE51GnUTsOpblZZAfp31BpU+u4JFfYiLU=";
-+  vendorHash = "sha256-wsVJZEaLdx/rhVcl0LQwc7fw2H6S336kfP3eFuGd4tA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Change-Id: I826a05fa61bcc77ea7e0c8009f1ae417427a5212
+
+###### Description of changes
+
+yandex-browser: 23.5.1.754-1 -> 23.5.4.682-1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243676
+base-commit: 680a714e16070622be9ca8ba4dddf015c0466ebb
