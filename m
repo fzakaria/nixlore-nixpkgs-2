@@ -1,36 +1,39 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] terraform-providers.huaweicloud: 1.51.0 -> 1.52.0
-Date: Sat, 15 Jul 2023 17:20:43 +0000
-Message-ID: <243684.patch.ea1a65bd342b@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] terraform-providers.postgresql: 1.19.0 -> 1.20.0
+Date: Sat, 15 Jul 2023 17:20:44 +0000
+Message-ID: <243684.patch.50f2048830d0@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/ea1a65bd342b59f1aa3ea08f88c9f60691197e2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/50f2048830d02405244af838abbda1628543fc5b
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f71db59ca482..784522743aaa 100644
+index 784522743aaa..7eda46592e0b 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -547,11 +547,11 @@
-     "vendorHash": "sha256-hxT9mpKifb63wlCUeUzgVo4UB2TnYZy9lXF4fmGYpc4="
+@@ -908,13 +908,13 @@
+     "vendorHash": "sha256-sV6JPKzpA1+uoUBmdWpUSk70cl9ofQqr7USbK+4RVDs="
    },
-   "huaweicloud": {
--    "hash": "sha256-aGivt0XfePNvac+YDS85CfsCiu4NXoah/M+sMfsnWi4=",
-+    "hash": "sha256-/KVQU0n91mltVE8UHDb6fpGn3CBPY1ubEP02DVg7eIY=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.51.0",
-+    "rev": "v1.52.0",
+   "postgresql": {
+-    "hash": "sha256-VQu0NrBbBx951V+H10Q1/pmYjtwg2vuFW25mNXZ3NoI=",
++    "hash": "sha256-8ihu/qnPknrHeZjZ0MNcUL3qjH/gvEsOnZKDI93Hdh4=",
+     "homepage": "https://registry.terraform.io/providers/cyrilgdn/postgresql",
+     "owner": "cyrilgdn",
+     "repo": "terraform-provider-postgresql",
+-    "rev": "v1.19.0",
++    "rev": "v1.20.0",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-JsKxNS2JlYIfTsiV/2WVB51i2OuZI1PNZDrxOuloaX0="
++    "vendorHash": "sha256-zsjx61qUV7nB26ghpl3T2AcXVMHblUQ0JNQ0xUnO+6Y="
    },
+   "powerdns": {
+     "hash": "sha256-NtJs2oNJbjUYNFsbrfo2RYhqOlKA15GJt9gi1HuTIw0=",
