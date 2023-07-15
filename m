@@ -1,37 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] betterbird: inherit from correct thunderbird
-Date: Sat, 15 Jul 2023 00:14:56 +0000
-Message-ID: <243557.patch.85de27f037d4@nixpkgs.nixlore.dev>
-In-Reply-To: <243557@nixpkgs.nixlore.dev>
-References: <243557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libredirect: fix build with clang 16
+Date: Sat, 15 Jul 2023 00:20:32 +0000
+Message-ID: <243558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243557/commits/85de27f037d43de4b4ad0711abd508ce948da505
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243558
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a9010bfb42d4f9d4ad082fde409e39255f174a9)
----
- .../networking/mailreaders/betterbird/default.nix             | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/mailreaders/betterbird/default.nix b/pkgs/applications/networking/mailreaders/betterbird/default.nix
-index 1b08cc3eb082..d08bd5dfcc4a 100644
---- a/pkgs/applications/networking/mailreaders/betterbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/betterbird/default.nix
-@@ -6,10 +6,12 @@
- , git
- , libdbusmenu-gtk3
- , runtimeShell
--, thunderbird-unwrapped
-+, thunderbirdPackages
- }:
- 
- let
-+  thunderbird-unwrapped = thunderbirdPackages.thunderbird-102;
-+
-   version = "102.12.0";
-   majVer = lib.versions.major version;
- 
+* Preferentially use the stdenv clang if it is new enough to produce arm64e binaries; and
+* Fix incompatible function pointer conversions (results in an error with clang 16).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243558
+base-commit: 407ebc6fd7427429d70b439a339efc366fec1ca9
