@@ -1,12 +1,12 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsCross.mingwW64.windows.mcfgthreads: add gcc13 compatible version
-Date: Sat, 15 Jul 2023 07:25:12 +0000
-Message-ID: <236598.rc1264350677@nixpkgs.nixlore.dev>
+Date: Sat, 15 Jul 2023 08:31:51 +0000
+Message-ID: <236598.rc1264360278@nixpkgs.nixlore.dev>
 In-Reply-To: <236598.rc1263310665@nixpkgs.nixlore.dev>
 References: <236598@nixpkgs.nixlore.dev> <236598.rc1263310665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236598#discussion_r1264350677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236598#discussion_r1264360278
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      package = targetPackages.windows.mcfgthreads_pre_gcc_13 or windows.mcfgthreads_pre_gcc_13;
 > +    } else { };
 
-I consider a bit if I should stop contributing at all. Thanks.
+Removed myself from the org.
