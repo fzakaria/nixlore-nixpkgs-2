@@ -1,39 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] aws-c-event-stream: 0.2.20 -> 0.3.1
-Date: Sat, 15 Jul 2023 22:04:53 +0000
-Message-ID: <243733.patch.8c58c7193d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] aws-c-http: 0.7.6 -> 0.7.11
+Date: Sat, 15 Jul 2023 22:04:54 +0000
+Message-ID: <243733.patch.de83ac7a3361@nixpkgs.nixlore.dev>
 In-Reply-To: <243733@nixpkgs.nixlore.dev>
 References: <243733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243733/commits/8c58c7193d072fcd6895c7db6181f8827b5119bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243733/commits/de83ac7a3361f60aac0a7486fe81a18c0d3c7404
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-event-stream/compare/v0.2.20...v0.3.1
+Diff: https://github.com/awslabs/aws-c-http/compare/v0.7.6...v0.7.11
 ---
- pkgs/development/libraries/aws-c-event-stream/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-http/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-event-stream/default.nix b/pkgs/development/libraries/aws-c-event-stream/default.nix
-index fb857a3f316c..6b3c8af43f50 100644
---- a/pkgs/development/libraries/aws-c-event-stream/default.nix
-+++ b/pkgs/development/libraries/aws-c-event-stream/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/aws-c-http/default.nix b/pkgs/development/libraries/aws-c-http/default.nix
+index 8cb2703147ef..045f5f97a806 100644
+--- a/pkgs/development/libraries/aws-c-http/default.nix
++++ b/pkgs/development/libraries/aws-c-http/default.nix
+@@ -11,13 +11,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-event-stream";
--  version = "0.2.20";
-+  version = "0.3.1";
+   pname = "aws-c-http";
+-  version = "0.7.6";
++  version = "0.7.11";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = pname;
+     repo = "aws-c-http";
      rev = "v${version}";
--    sha256 = "sha256-UDACkGqTtyLablSzePMmMk4iGpgfdtZU/SEv0RCSFfA=";
-+    sha256 = "sha256-2MPTr1vSUPuemdlQIalZTp6eGXJl3Xr1eUEnZjikBzg=";
+-    sha256 = "sha256-pJGzGbIuz8UJkfmTQEZgXSOMuYixMezNZmgaRlcnmfg=";
++    sha256 = "sha256-gKuWhXxWHqTS66yANdKLsCZRk7jeDmyYMlme4WXT5Wc=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [
