@@ -1,31 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.lists.{findFirstIndex,commonPrefix}`: init
-Date: Sat, 15 Jul 2023 20:46:16 +0000
-Message-ID: <243520.rc1264557704@nixpkgs.nixlore.dev>
-In-Reply-To: <243520.patch.7f61b01600ec@nixpkgs.nixlore.dev>
-References: <243520@nixpkgs.nixlore.dev> <243520.patch.7f61b01600ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
+Date: Sat, 15 Jul 2023 20:46:38 +0000
+Message-ID: <243533.rc1264557862@nixpkgs.nixlore.dev>
+In-Reply-To: <243533.rc1264544170@nixpkgs.nixlore.dev>
+References: <243533@nixpkgs.nixlore.dev> <243533.rc1264544170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243520#discussion_r1264557704
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#discussion_r1264557862
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -637,6 +637,76 @@ rec {
+> diff --git a/pkgs/applications/editors/jetbrains/linux.nix b/pkgs/applications/editors/jetbrains/linux.nix
+> @@ -119,6 +123,18 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
 > [...]
-> +        shorter: longer:
-> +        let
-> +          # We fold over the shorter list, no need to check elements of the
-> +          # longer list that couldn't be matched by the shorter one
+> +          --prefix PATH : "$out/libexec/$pname:${lib.makeBinPath [ jdk coreutils gnugrep which git ]}" \
+> +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath ([ stdenv.cc.cc.lib libsecret e2fsprogs libnotify ])}" \
+> +          --set-default JDK_HOME "${jdk}" \
+> +          --set-default JAVA_HOME "${jdk}"
+> +      fi
+> +    fi
+> +  '';
 > +
-> +          # index invariant:
-> +          # - if index < 0 then (- index - 1) is the first index that differs between the two lists
-> +          # - if index >= 0 then all elements below that index match and s == elemAt shorter index
 
-```suggestion
-          # - if index >= 0 then all elements below that index match and `s == elemAt shorter index` holds
-```
-
-That was hard to parse otherwise
+No, I mean instead of wrapping `$out/clion/bin/clion` and putting the result in `$out/bin/clion`, move `$out/clion/bin/clion` to  `$out/clion/bin/.clion_wrapped`, put the wrapper at  `$out/clion/bin/clion` (so the remote ide launch script uses it) and make `$out/bin/clion` a symlink to `$out/clion/bin/clion`
