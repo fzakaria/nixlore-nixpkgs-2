@@ -1,38 +1,64 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doggo: unpin go
-Date: Sat, 15 Jul 2023 07:26:50 +0000
-Message-ID: <243602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doggo: unpin go
+Date: Sat, 15 Jul 2023 07:26:51 +0000
+Message-ID: <243602.patch.9d4dab5df84d@nixpkgs.nixlore.dev>
+In-Reply-To: <243602@nixpkgs.nixlore.dev>
+References: <243602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243602/commits/9d4dab5df84d0ee1d973d563415d9bf6de8563bd
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243602
-base-commit: 50f2048830d02405244af838abbda1628543fc5b
+ pkgs/tools/networking/doggo/default.nix | 12 +++++++++++-
+ pkgs/top-level/all-packages.nix         |  4 +---
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/doggo/default.nix b/pkgs/tools/networking/doggo/default.nix
+index 10d2fef2ef3a..ebebb1fcca05 100644
+--- a/pkgs/tools/networking/doggo/default.nix
++++ b/pkgs/tools/networking/doggo/default.nix
+@@ -2,6 +2,7 @@
+ , buildGoModule
+ , fetchFromGitHub
+ , installShellFiles
++, fetchpatch
+ }:
+ 
+ buildGoModule rec {
+@@ -15,7 +16,16 @@ buildGoModule rec {
+     sha256 = "sha256-qc6RYz2bVaY/IBGIXUYO6wyh7iUDAJ1ASCK0dFwZo6s=";
+   };
+ 
+-  vendorHash = "sha256-UhSdYpK54c4+BAP/d/zU91LIBE05joOLHoV1XkNMYNw=";
++  patches = [
++    # go 1.20 support
++    # https://github.com/mr-karan/doggo/pull/66
++    (fetchpatch {
++      url = "https://github.com/mr-karan/doggo/commit/7db5c2144fa4a3f18afe1c724b9367b03f84aed7.patch";
++      hash = "sha256-cx8s23e02zIvJOtuqTz8XC9ApYODh96Ubl1KhsFUZ9g=";
++    })
++  ];
++
++  vendorHash = "sha256-GVLfPK1DFVSfNSdIxYSaspHFphd8ft2HUK0SMeWiVUg=";
+   nativeBuildInputs = [ installShellFiles ];
+   subPackages = [ "cmd/doggo" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ecd3c1373b1..b476e60a3ce6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7186,9 +7186,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  doggo = callPackage ../tools/networking/doggo {
+-    buildGoModule = buildGo119Module; # build fails with 1.20
+-  };
++  doggo = callPackage ../tools/networking/doggo { };
+ 
+   dool = callPackage ../tools/system/dool { };
+ 
