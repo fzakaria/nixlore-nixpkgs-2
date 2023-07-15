@@ -1,146 +1,83 @@
 From: "dariof4" <dazedtank@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lisp-modules: remove version name from nyxt dependecies
-Date: Sat, 15 Jul 2023 16:28:15 +0000
-Message-ID: <243678.patch.911a0a4aa1e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lisp-modules: unpin nyxt's quri dependecy
+Date: Sat, 15 Jul 2023 16:28:16 +0000
+Message-ID: <243678.patch.10648f3694be@nixpkgs.nixlore.dev>
 In-Reply-To: <243678@nixpkgs.nixlore.dev>
 References: <243678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243678/commits/911a0a4aa1e35d7bbbb5c01fbe3ec3d2309418ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243678/commits/10648f3694be3ed529079e97cd2f2f23fd61c46f
 X-GitHub-Login: dariof4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since nyxt's internal dependecies are no longer on quicklisp there's
-no reason to keep the version number in their attribute
-name (nasdf-unstable has also been renamed since it is also no longer
-on quicklistp).
+Since quri is now up-to date in quicklisp's repository there's no
+longer a need to have the pinned version attribute for nyxt.
 ---
- pkgs/development/lisp-modules/packages.nix | 44 +++++++++++-----------
- 1 file changed, 22 insertions(+), 22 deletions(-)
+ pkgs/development/lisp-modules/packages.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index e70500d98639..e5ab7d7025b9 100644
+index e5ab7d7025b9..ba0021aaabc2 100644
 --- a/pkgs/development/lisp-modules/packages.nix
 +++ b/pkgs/development/lisp-modules/packages.nix
-@@ -255,7 +255,7 @@ let
- 
-     lispLibs = [
-       self.cl-containers
--      self.nclasses_0_5_0
-+      self.nclasses
-       super.alexandria
-       super.calispel
-       super.closer-mop
-@@ -268,7 +268,7 @@ let
- 
+@@ -207,18 +207,6 @@ let
+     lispLibs = super.mathkit.lispLibs ++ [ super.sb-cga ];
    };
  
--  nasdf-unstable = build-asdf-system {
-+  nasdf = build-asdf-system {
-     pname = "nasdf";
-     version = "20230524-git";
-     src = pkgs.fetchFromGitHub {
-@@ -279,7 +279,7 @@ let
-     };
-   };
- 
--  njson_1_0_0 = build-asdf-system {
-+  njson = build-asdf-system {
-     pname = "njson";
-     version = "1.0.0";
-     src = pkgs.fetchFromGitHub {
-@@ -288,11 +288,11 @@ let
-       rev = "1.0.0";
-       sha256 = "sha256-zeOxkoi5cPl1sw1oEOaMsKhhs3Pb8EzzKTjvuDNj/Ko=";
-     };
--    lispLibs = [ self.nasdf-unstable super.cl-json ];
-+    lispLibs = [ self.nasdf super.cl-json ];
-     systems = [ "njson" "njson/cl-json" ];
-   };
- 
--  nsymbols_0_3_1 = build-asdf-system {
-+  nsymbols = build-asdf-system {
-     pname = "nsymbols";
-     version = "0.3.1";
-     src = pkgs.fetchFromGitHub {
-@@ -306,7 +306,7 @@ let
- 
-   };
- 
--  nclasses_0_5_0 = build-asdf-system {
-+  nclasses = build-asdf-system {
-     pname = "nclasses";
-     version = "0.5.0";
-     src = pkgs.fetchFromGitHub {
-@@ -315,10 +315,10 @@ let
-       rev = "0.5.0";
-       sha256 = "sha256-UcavZ0fCA2hkVU/CqUZfyCqJ8gXKPpXTCP0WLUIF1Ss=";
-     };
--    lispLibs = [ self.nasdf-unstable super.moptilities ];
-+    lispLibs = [ self.nasdf super.moptilities ];
-   };
- 
--  nfiles_1_1_2 = build-asdf-system {
-+  nfiles = build-asdf-system {
-     pname = "nfiles";
-     version = "1.1.2";
-     src = pkgs.fetchFromGitHub {
-@@ -328,9 +328,9 @@ let
+-  quri_7_0 = build-asdf-system {
+-    inherit (super.quri) pname systems lispLibs;
+-    version = "0.7.0";
+-
+-    src = pkgs.fetchFromGitHub {
+-      owner = "fukamachi";
+-      repo = "quri";
+-      rev = "0.7.0";
+-      sha256 = "sha256-/9p67rfbkdrx5nn4kXEUAM9MzV7NYUsRcKsrP/e2MlA=";
+-    };
+-  };
+-
+   cl-colors2_0_5_4 = build-asdf-system {
+     inherit (super.cl-colors2) pname systems lispLibs;
+     version = "0.5.4";
+@@ -328,9 +316,9 @@ let
        sha256 = "sha256-YsVcCFrJIFL9Z4wQNAv6chiz6wB/eB8v/EUMXPLs3fw=";
      };
      lispLibs = [
--      self.nasdf-unstable
--      self.nclasses_0_5_0
-       self.quri_7_0
-+      self.nasdf
-+      self.nclasses
+-      self.quri_7_0
+       self.nasdf
+       self.nclasses
++      super.quri
        super.alexandria
        super.iolib
        super.serapeum
-@@ -372,8 +372,8 @@ let
-       alexandria
-       cl-custom-hash-table
-       local-time
--      nasdf-unstable
--      nclasses_0_5_0
-+      nasdf
-+      nclasses
-       trivial-package-local-nicknames
-     ];
-   };
-@@ -383,16 +383,6 @@ let
-     version = "3.3.0";
- 
-     lispLibs = (with super; [
--      self.nasdf-unstable
--      self.prompter
--      self.cl-colors2_0_5_4
--      self.njson_1_0_0
--      self.nsymbols_0_3_1
--      self.nclasses_0_5_0
--      self.nfiles_1_1_2
--      self.quri_7_0
--      self.cl-webkit2_3_5_8
--      self.swank
-       alexandria
-       bordeaux-threads
-       calispel
-@@ -444,6 +434,16 @@ let
+@@ -396,7 +384,6 @@ let
+       cl-qrencode
+       cl-tld
+       closer-mop
+-      cl-containers
+       dissect
+       moptilities
+       dexador
+@@ -430,11 +417,11 @@ let
+       cluffer
+       cl-cffi-gtk
+       cl-gobject-introspection
++      quri
+     ]) ++ (with self; [
        history-tree
        nhooks
        nkeymaps
-+      quri_7_0
-+      nasdf
-+      prompter
-+      cl-colors2_0_5_4
-+      njson
-+      nsymbols
-+      nclasses
-+      nfiles
-+      cl-webkit2_3_5_8
-+      swank
+-      quri_7_0
+       nasdf
+       prompter
+       cl-colors2_0_5_4
+@@ -444,6 +431,7 @@ let
+       nfiles
+       cl-webkit2_3_5_8
+       swank
++      cl-containers
      ]);
  
      src = pkgs.fetchFromGitHub {
