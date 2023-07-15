@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] terraform-providers.github: 5.30.1 -> 5.31.0
-Date: Sat, 15 Jul 2023 17:20:42 +0000
-Message-ID: <243684.patch.77c1ece60836@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] terraform-providers.huaweicloud: 1.51.0 -> 1.52.0
+Date: Sat, 15 Jul 2023 17:20:43 +0000
+Message-ID: <243684.patch.ea1a65bd342b@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/77c1ece6083693f575e11df9c0ab18b3bc7c6213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/ea1a65bd342b59f1aa3ea08f88c9f60691197e2f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index faa51ced6c47..f71db59ca482 100644
+index f71db59ca482..784522743aaa 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -427,11 +427,11 @@
-     "vendorHash": "sha256-uWTY8cFztXFrQQ7GW6/R+x9M6vHmsb934ldq+oeW5vk="
+@@ -547,11 +547,11 @@
+     "vendorHash": "sha256-hxT9mpKifb63wlCUeUzgVo4UB2TnYZy9lXF4fmGYpc4="
    },
-   "github": {
--    "hash": "sha256-MgyeUcNZVLUKjy6ZaUXbFkZd/gokywLE4eTDXshCJUc=",
-+    "hash": "sha256-xPxrHOuvOT8VO0D7M1TI39i0B1GIQ4Z2F1UckGsU/1A=",
-     "homepage": "https://registry.terraform.io/providers/integrations/github",
-     "owner": "integrations",
-     "repo": "terraform-provider-github",
--    "rev": "v5.30.1",
-+    "rev": "v5.31.0",
-     "spdx": "MIT",
+   "huaweicloud": {
+-    "hash": "sha256-aGivt0XfePNvac+YDS85CfsCiu4NXoah/M+sMfsnWi4=",
++    "hash": "sha256-/KVQU0n91mltVE8UHDb6fpGn3CBPY1ubEP02DVg7eIY=",
+     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
+     "owner": "huaweicloud",
+     "repo": "terraform-provider-huaweicloud",
+-    "rev": "v1.51.0",
++    "rev": "v1.52.0",
+     "spdx": "MPL-2.0",
      "vendorHash": null
    },
