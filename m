@@ -1,51 +1,38 @@
-From: "ahirner" <ahirner@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dioxus-cli: 0.1.4 -> 0.3.2
-Date: Sat, 15 Jul 2023 17:50:09 +0000
-Message-ID: <243689@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python310Packages.Cython: 0.29.34 -> 0.29.36
+Date: Sat, 15 Jul 2023 17:50:10 +0000
+Message-ID: <243688.patch.1faabed23a59@nixpkgs.nixlore.dev>
+In-Reply-To: <243688@nixpkgs.nixlore.dev>
+References: <243688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243689
-X-GitHub-Login: ahirner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/1faabed23a59dddc10549d5fe0585ed55bafbff9
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* update src
-* add cacert as native dependecy (via rustls)
-* skip tests that require bin: https://github.com/DioxusLabs/dioxus/pull/1138
-
-[Release Notes](https://github.com/DioxusLabs/dioxus/releases).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-```
-nix shell .#dioxus-cli
-dioxus
-dioxus -V
-# further commands require rust toolchain
-```
-
+https://github.com/cython/cython/blob/0.29.36/CHANGES.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243689
-base-commit: 7d6e9edbd68cc1ff61ef620df140eefdc6de61a5
+ pkgs/development/python-modules/Cython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+index 4f4cfea37c34..c2bb5811336d 100644
+--- a/pkgs/development/python-modules/Cython/default.nix
++++ b/pkgs/development/python-modules/Cython/default.nix
+@@ -24,12 +24,12 @@ let
+ 
+ in buildPythonPackage rec {
+   pname = "cython";
+-  version = "0.29.34";
++  version = "0.29.36";
+ 
+   src = fetchPypi {
+     pname = "Cython";
+     inherit version;
+-    hash = "sha256-GQloj117Uhpgw5bSC7qeR6Gy0nhL+whUAeHh59KaKag=";
++    hash = "sha256-QcDP0tdU44PJ7rle/8mqSrhH0Ml0cHfd18Dctow7wB8=";
+   };
+ 
+   nativeBuildInputs = [
