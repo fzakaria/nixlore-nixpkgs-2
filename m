@@ -1,17 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: 3.7.0 -> 3.7.1 and add package tests
-Date: Sat, 15 Jul 2023 11:14:38 +0000
-Message-ID: <243422.c1636738245@nixpkgs.nixlore.dev>
-In-Reply-To: <243422@nixpkgs.nixlore.dev>
-References: <243422@nixpkgs.nixlore.dev>
+Subject: Re: List of available haskell packages at hackage should not contain broken packages
+Date: Sat, 15 Jul 2023 11:37:30 +0000
+Message-ID: <243512.c1636742930@nixpkgs.nixlore.dev>
+In-Reply-To: <243512@nixpkgs.nixlore.dev>
+References: <243512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243422#issuecomment-1636738245
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243512#issuecomment-1636742930
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the reason for the backport label?
+> We intend to support all package. We just need haskell maintainer
 
-It is bug fix release and it meets [backporting criteria](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+No, we don't. We only intend to support packages which have value to our users. Hackage is append only and contains a lot of dead or niche packages.
