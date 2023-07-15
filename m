@@ -1,17 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gql: 0.3.0 -> 0.4.0
-Date: Sat, 15 Jul 2023 00:15:50 +0000
-Message-ID: <243480.r1531180428@nixpkgs.nixlore.dev>
-In-Reply-To: <243480@nixpkgs.nixlore.dev>
-References: <243480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: use latest python for update script
+Date: Sat, 15 Jul 2023 00:19:33 +0000
+Message-ID: <243491.r1531181551@nixpkgs.nixlore.dev>
+In-Reply-To: <243491@nixpkgs.nixlore.dev>
+References: <243491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243480#pullrequestreview-1531180428
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243491#pullrequestreview-1531181551
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
