@@ -1,47 +1,38 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: fix db lockup
-Date: Sat, 15 Jul 2023 14:04:21 +0000
-Message-ID: <243634.r1531407348@nixpkgs.nixlore.dev>
-In-Reply-To: <243634@nixpkgs.nixlore.dev>
-References: <243634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flatpak-external-data-checker: init at 0-unstable-2023-04-27
+Date: Sat, 15 Jul 2023 14:11:33 +0000
+Message-ID: <243652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243634#pullrequestreview-1531407348
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243652
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-```@console
-systemd[1]: Starting Dendrite Matrix homeserver...
-systemd[1]: Started Dendrite Matrix homeserver.
-dendrite[3876561]: time="2023-07-15T13:32:27.417739333Z" level=info msg="Dendrite version 0.13.1"
-dendrite[3876561]: time="2023-07-15T13:32:28.177982412Z" level=info msg="Starting nats-server" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178176452Z" level=info msg="  Version:  2.9.19" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178222003Z" level=info msg="  Git:      [not set]" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178290293Z" level=info msg="  Name:     monolith" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178334578Z" level=info msg="  Node:     XXXXXXXXX" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178373548Z" level=info msg="  ID:       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178481413Z" level=warning msg="Maximum payloads over 8.00 MB are generally discouraged and could lead to poor performance" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.178659449Z" level=info msg="Starting JetStream" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.179785942Z" level=info msg="    _ ___ _____ ___ _____ ___ ___   _   __  __" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.179898778Z" level=info msg=" _ | | __|_   _/ __|_   _| _ \\ __| /_\\ |  \\/  |" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.179987333Z" level=info msg="| || | _|  | | \\__ \\ | | |   / _| / _ \\| |\\/| |" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180069833Z" level=info msg=" \\__/|___| |_| |___/ |_| |_|_\\___/_/ \\_\\_|  |_|" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180151228Z" level=info component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180231444Z" level=info msg="         https://docs.nats.io/jetstream" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180334524Z" level=info component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180405479Z" level=info msg="---------------- JETSTREAM ----------------" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180497954Z" level=info msg="  Max Memory:      94.28 GB" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180582510Z" level=info msg="  Max Storage:     44.43 GB" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180675160Z" level=info msg="  Store Directory: \"/tmp/nats/jetstream\"" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.180755715Z" level=info msg=------------------------------------------- component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.181674128Z" level=info msg="Server is ready" component=jetstream
-dendrite[3876561]: time="2023-07-15T13:32:28.336907628Z" level=info msg="Enabling shared secret registration at /_synapse/admin/v1/register"
-dendrite[3876561]: time="2023-07-15T13:32:28.400687387Z" level=info msg="Starting external listener on :8448"
-dendrite[3876561]: time="2023-07-15T13:32:28.400907388Z" level=info msg="Starting external listener on :8008"
-```
+###### Things done
 
-Reviewed-by: sanderhollaar <sanderhollaar@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243652
+base-commit: fc66814d6f1ce6eb8cbe8787592414df686ad35d
