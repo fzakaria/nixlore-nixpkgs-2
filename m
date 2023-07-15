@@ -1,110 +1,88 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] lib/modules.nix: Apply argument `attr` of old byName
-Date: Sat, 15 Jul 2023 01:12:32 +0000
-Message-ID: <243569.patch.4ea4489b4622@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] lib/modules.nix: Apply argument `f` of old old byName
+Date: Sat, 15 Jul 2023 01:12:33 +0000
+Message-ID: <243569.patch.07524716c900@nixpkgs.nixlore.dev>
 In-Reply-To: <243569@nixpkgs.nixlore.dev>
 References: <243569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243569/commits/4ea4489b462201669253a63e11c0a39147085df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243569/commits/07524716c900b43ea03f9ec2cc54f0876154a505
 X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 46 +++++++++++++++-------------------------------
- 1 file changed, 15 insertions(+), 31 deletions(-)
+ lib/modules.nix | 36 +++++++++++++++++++++---------------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 730d30576f1d..84715a5b1bb8 100644
+index 84715a5b1bb8..b97d288228a8 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -540,34 +540,26 @@ let
+@@ -540,7 +540,7 @@ let
    mergeModules' = prefix: options: configs:
      let
        # an attrset 'name' => list of submodules that declare ‘name’.
--      declsByName = (attr: f: modules:
-+      declsByName = (f: modules:
+-      declsByName = (f: modules:
++      declsByName = (modules:
          zipAttrsWith (n: concatLists)
--          (map (module: let subtree = module.${attr}; in
-+          (map (module: let subtree = module.options; in
+           (map (module: let subtree = module.options; in
                if !(builtins.isAttrs subtree) then
--                throw (if attr == "config" then ''
--                  You're trying to define a value of type `${builtins.typeOf subtree}'
--                  rather than an attribute set for the option
--                  `${builtins.concatStringsSep "." prefix}'!
--
--                  This usually happens if `${builtins.concatStringsSep "." prefix}' has option
--                  definitions inside that are not matched. Please check how to properly define
--                  this option by e.g. referring to `man 5 configuration.nix'!
--                '' else ''
-+                throw ''
-                   An option declaration for `${builtins.concatStringsSep "." prefix}' has type
-                   `${builtins.typeOf subtree}' rather than an attribute set.
+@@ -550,12 +550,14 @@ let
                    Did you mean to define this outside of `options'?
--                '')
-+                ''
+                 ''
                else
-                 mapAttrs (n: f module) subtree
--              ) modules)) "options" (module: option:
-+              ) modules)) (module: option:
-           [{ inherit (module) _file; options = option; }]
-         ) options;
+-                mapAttrs (n: f module) subtree
+-              ) modules)) (module: option:
+-          [{ inherit (module) _file; options = option; }]
+-        ) options;
++                mapAttrs
++                  (n: (module: option:
++                        [{ inherit (module) _file; options = option; }]
++                      ) module)
++                  subtree
++              ) modules))  options;
        # an attrset 'name' => list of submodules that define ‘name’.
--      defnsByName = (attr: f: modules:
-+      defnsByName = (f: modules:
+-      defnsByName = (f: modules:
++      defnsByName = (modules:
          zipAttrsWith (n: concatLists)
--          (map (module: let subtree = module.${attr}; in
-+          (map (module: let subtree = module.config; in
+           (map (module: let subtree = module.config; in
                if !(builtins.isAttrs subtree) then
--                throw (if attr == "config" then ''
-+                throw ''
-                   You're trying to define a value of type `${builtins.typeOf subtree}'
-                   rather than an attribute set for the option
-                   `${builtins.concatStringsSep "." prefix}'!
-@@ -575,22 +567,18 @@ let
-                   This usually happens if `${builtins.concatStringsSep "." prefix}' has option
-                   definitions inside that are not matched. Please check how to properly define
+@@ -569,12 +571,14 @@ let
                    this option by e.g. referring to `man 5 configuration.nix'!
--                '' else ''
--                  An option declaration for `${builtins.concatStringsSep "." prefix}' has type
--                  `${builtins.typeOf subtree}' rather than an attribute set.
--                  Did you mean to define this outside of `options'?
--                '')
-+                ''
+                 ''
                else
-                 mapAttrs (n: f module) subtree
--              ) modules)) "config" (module: value:
-+              ) modules)) (module: value:
-           map (config: { inherit (module) file; inherit config; }) (pushDownProperties value)
-         ) configs;
+-                mapAttrs (n: f module) subtree
+-              ) modules)) (module: value:
+-          map (config: { inherit (module) file; inherit config; }) (pushDownProperties value)
+-        ) configs;
++                mapAttrs
++                  (n: (module: value:
++                        map (config: { inherit (module) file; inherit config; }) (pushDownProperties value)
++                      ) module)
++                  subtree
++              ) modules)) configs;
        # extract the definitions for each loc
--      defnsByName' = (attr: f: modules:
-+      defnsByName' = (f: modules:
+-      defnsByName' = (f: modules:
++      defnsByName' = (modules:
          zipAttrsWith (n: concatLists)
--          (map (module: let subtree = module.${attr}; in
-+          (map (module: let subtree = module.config; in
+           (map (module: let subtree = module.config; in
                if !(builtins.isAttrs subtree) then
--                throw (if attr == "config" then ''
-+                throw ''
-                   You're trying to define a value of type `${builtins.typeOf subtree}'
-                   rather than an attribute set for the option
-                   `${builtins.concatStringsSep "." prefix}'!
-@@ -598,14 +586,10 @@ let
-                   This usually happens if `${builtins.concatStringsSep "." prefix}' has option
-                   definitions inside that are not matched. Please check how to properly define
+@@ -588,10 +592,12 @@ let
                    this option by e.g. referring to `man 5 configuration.nix'!
--                '' else ''
--                  An option declaration for `${builtins.concatStringsSep "." prefix}' has type
--                  `${builtins.typeOf subtree}' rather than an attribute set.
--                  Did you mean to define this outside of `options'?
--                '')
-+                ''
+                 ''
                else
-                 mapAttrs (n: f module) subtree
--              ) modules)) "config" (module: value:
-+              ) modules)) (module: value:
-           [{ inherit (module) file; inherit value; }]
-         ) configs;
+-                mapAttrs (n: f module) subtree
+-              ) modules)) (module: value:
+-          [{ inherit (module) file; inherit value; }]
+-        ) configs;
++                mapAttrs
++                  (n: (module: value:
++                        [{ inherit (module) file; inherit value; }]
++                      ) module)
++                subtree
++              ) modules))  configs;
  
+       # Convert an option tree decl to a submodule option decl
+       optionTreeToOption = decl:
