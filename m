@@ -1,26 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: use a response file with llvm-ar
-Date: Sat, 15 Jul 2023 18:01:00 +0000
-Message-ID: <243683.rc1264520001@nixpkgs.nixlore.dev>
-In-Reply-To: <243683.rc1264517938@nixpkgs.nixlore.dev>
-References: <243683@nixpkgs.nixlore.dev> <243683.rc1264517938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmctl: 7.10.3 -> 7.10.4
+Date: Sat, 15 Jul 2023 18:02:42 +0000
+Message-ID: <243635.c1636845303@nixpkgs.nixlore.dev>
+In-Reply-To: <243635@nixpkgs.nixlore.dev>
+References: <243635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243683#discussion_r1264520001
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243635#issuecomment-1636845303
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -160,9 +160,14 @@ let
->        ${if stdenv.buildPlatform.isGnu then ''
->          ar -cqs $libv8/lib/libv8.a @files
->        '' else ''
-> -        cat files | while read -r file; do
-> -          ar -cqS $libv8/lib/libv8.a $file
-> -        done
-> +        # llvm-ar supports response files, so take advantage of it if it’s available.
-> +        if [ "$(basename $(readlink -f $(command -v ar)))" = "llvm-ar" ]; then
+Result of `nixpkgs-review pr 243635` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Ideally we would set `isLLVM`, but Darwin isn’t a pure-LLVM platform. Maybe someday, but that’s still a ways off.
+  1 package built:
+
+- mmctl
