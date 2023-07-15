@@ -1,38 +1,46 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pict-rs: add non-standard data & storage directories to RequiresMountsFor
-Date: Sat, 15 Jul 2023 23:26:33 +0000
-Message-ID: <243742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pict-rs: add non-standard data & storage directories to RequiresMountsFor
+Date: Sat, 15 Jul 2023 23:26:34 +0000
+Message-ID: <243742.patch.4e8d9b908f84@nixpkgs.nixlore.dev>
+In-Reply-To: <243742@nixpkgs.nixlore.dev>
+References: <243742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243742/commits/4e8d9b908f84df200fd7db6b8b281e16b4291847
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243742
-base-commit: 25488b9e6e77178a68d6529adb892e7a684e429c
+ nixos/modules/services/web-apps/pict-rs.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/pict-rs.nix b/nixos/modules/services/web-apps/pict-rs.nix
+index e1b8c8333553..23f6d841d110 100644
+--- a/nixos/modules/services/web-apps/pict-rs.nix
++++ b/nixos/modules/services/web-apps/pict-rs.nix
+@@ -1,7 +1,8 @@
+-{ lib, pkgs, config, ... }:
++{ lib, pkgs, config, options, ... }:
+ 
+ let
+   cfg = config.services.pict-rs;
++  opt = options.services.pict-rs;
+   inherit (lib) maintainers mkOption types;
+ 
+   is03 = lib.versionOlder cfg.package.version "0.4.0";
+@@ -100,6 +101,13 @@ in
+         StateDirectory = "pict-rs";
+         ExecStart = if is03 then "${lib.getBin cfg.package}/bin/pict-rs" else "${lib.getBin cfg.package}/bin/pict-rs run";
+       };
++      unitConfig = {
++        RequiresMountsFor = [ ]
++          ++ lib.optional (cfg.dataDir != opt.dataDir.default) cfg.dataDir
++          ++ lib.optional (cfg.repoPath != null) cfg.repoPath
++          ++ lib.optional (cfg.storePath != null) cfg.storePath
++        ;
++      };
+     };
+   };
+ 
