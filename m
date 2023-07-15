@@ -1,19 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: temporal-cli lacks Hydra job for Darwin
-Date: Sat, 15 Jul 2023 05:55:48 +0000
-Message-ID: <243087.c1636676932@nixpkgs.nixlore.dev>
-In-Reply-To: <243087@nixpkgs.nixlore.dev>
-References: <243087@nixpkgs.nixlore.dev>
+Subject: Re: List of available haskell packages at hackage should not contain broken packages
+Date: Sat, 15 Jul 2023 05:58:40 +0000
+Message-ID: <243512.c1636677337@nixpkgs.nixlore.dev>
+In-Reply-To: <243512@nixpkgs.nixlore.dev>
+References: <243512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243087#issuecomment-1636676932
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243512#issuecomment-1636677337
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see the issue on master as well—perhaps you had it already built locally?
-
-Yes.
-
-I tried again, and this time both branches were successful. wat.
+Oh, absolutely! Maybe I shouldn't say “supported” but “available”.
