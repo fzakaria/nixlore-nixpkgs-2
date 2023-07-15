@@ -1,30 +1,21 @@
-From: "Stanislav Asunkin" <1353637+stasjok@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildNpmPackage: remove redundant passthru.npmDeps
-Date: Sat, 15 Jul 2023 07:40:38 +0000
-Message-ID: <243604.patch.38ca04ed64bb@nixpkgs.nixlore.dev>
-In-Reply-To: <243604@nixpkgs.nixlore.dev>
-References: <243604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxmp: 4.5.0 -> 4.6.0
+Date: Sat, 15 Jul 2023 08:00:11 +0000
+Message-ID: <243571.c1636703496@nixpkgs.nixlore.dev>
+In-Reply-To: <243571@nixpkgs.nixlore.dev>
+References: <243571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243604/commits/38ca04ed64bbd732c951f5926288a9ad80f941f0
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243571#issuecomment-1636703496
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/node/build-npm-package/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Result of `nixpkgs-review pr 243571` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 357a0bd07322..0a988cbbaf3f 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -57,7 +57,5 @@ stdenv.mkDerivation (args // {
-   # Stripping takes way too long with the amount of files required by a typical Node.js project.
-   dontStrip = args.dontStrip or true;
- 
--  passthru = { inherit npmDeps; } // (args.passthru or { });
--
-   meta = (args.meta or { }) // { platforms = args.meta.platforms or nodejs.meta.platforms; };
- })
+  3 packages built:
+
+- libxmp
+- quakespasm
+- xmp
