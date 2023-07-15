@@ -1,15 +1,37 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] Merge branch 'master' into staging
-Date: Sat, 15 Jul 2023 17:49:35 +0000
-Message-ID: <243688.patch.d507f1d4a666@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] libxcrypt: 4.4.35 -> 4.4.36
+Date: Sat, 15 Jul 2023 17:49:36 +0000
+Message-ID: <243688.patch.d45279b3a8bb@nixpkgs.nixlore.dev>
 In-Reply-To: <243688@nixpkgs.nixlore.dev>
 References: <243688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/d507f1d4a666c3b7adb8baf057e7354795c275e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/d45279b3a8bbe37a07b008e2e4e2cef224335e7f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d507f1d4a666c3b7adb8baf057e7354795c275e0 is a merge and has no patch of its own.]
+https://github.com/besser82/libxcrypt/blob/v4.4.36/NEWS
+---
+ pkgs/development/libraries/libxcrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+index 60e8168f7fd4..0c0259a538c2 100644
+--- a/pkgs/development/libraries/libxcrypt/default.nix
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxcrypt";
+-  version = "4.4.35";
++  version = "4.4.36";
+ 
+   src = fetchurl {
+     url = "https://github.com/besser82/libxcrypt/releases/download/v${finalAttrs.version}/libxcrypt-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-qMk1UFtV8d8NF/i/1ZRox8Zwmh0xgxsPjj4EWrj9RV0=";
++    hash = "sha256-5eH0yu4KAd4q7ibjE4gH1tPKK45nKHlm0f79ZeH9iUM=";
+   };
+ 
+   outputs = [
