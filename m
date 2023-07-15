@@ -1,38 +1,74 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/46] Comp
-Date: Sat, 15 Jul 2023 22:18:34 +0000
-Message-ID: <243735@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/46] python3.pkgs.django-shortuuidfield: init at 0.1.3
+Date: Sat, 15 Jul 2023 22:18:35 +0000
+Message-ID: <243735.patch.9a47130d569d@nixpkgs.nixlore.dev>
+In-Reply-To: <243735@nixpkgs.nixlore.dev>
+References: <243735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243735/commits/9a47130d569d22d42a86cf3383601621f3cf0c00
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243735
-base-commit: b5cf3001627f740351402adbba5e8b94e709d02f
+ .../django-shortuuidfield/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-shortuuidfield/default.nix
+
+diff --git a/pkgs/development/python-modules/django-shortuuidfield/default.nix b/pkgs/development/python-modules/django-shortuuidfield/default.nix
+new file mode 100644
+index 000000000000..b8184ef3d43c
+--- /dev/null
++++ b/pkgs/development/python-modules/django-shortuuidfield/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, django
++, fetchPypi
++, shortuuid
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "django-shortuuidfield";
++  version = "0.1.3";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-opLA/lU4q+lHsTHiuRTt2axEr8xqQOrscUSOYjGj7wA=";
++  };
++
++  propagatedBuildInputs = [
++    django
++    shortuuid
++    six
++  ];
++
++  pythonImportsCheck = [
++    "shortuuidfield"
++  ];
++
++  meta = with lib; {
++    description = "Short UUIDField for Django. Good for use in urls & file names.";
++    homepage = "https://github.com/benrobster/django-shortuuidfield";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ derdennisop ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2594f7e87272..acfb988bcdc7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2707,6 +2707,8 @@ self: super: with self; {
+ 
+   django-scim2 = callPackage ../development/python-modules/django-scim2 { };
+ 
++  django-shortuuidfield = callPackage ../development/python-modules/django-shortuuidfield { };
++
+   djangoql = callPackage ../development/python-modules/djangoql { };
+ 
+   django-ranged-response = callPackage ../development/python-modules/django-ranged-response { };
