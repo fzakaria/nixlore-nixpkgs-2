@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ogre: 13.6.4 -> 14.0.1
-Date: Sat, 15 Jul 2023 19:55:37 +0000
-Message-ID: <243330.c1636873902@nixpkgs.nixlore.dev>
-In-Reply-To: <243330@nixpkgs.nixlore.dev>
-References: <243330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] musescore: 4.0.2 -> 4.1.0
+Date: Sat, 15 Jul 2023 19:56:43 +0000
+Message-ID: <243298.rc1264546858@nixpkgs.nixlore.dev>
+In-Reply-To: <243298.patch.8895d5561454@nixpkgs.nixlore.dev>
+References: <243298@nixpkgs.nixlore.dev> <243298.patch.8895d5561454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243330#issuecomment-1636873902
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298#discussion_r1264546858
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build stuntrally
+> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+> @@ -54,6 +54,9 @@ in stdenv'.mkDerivation rec {
+>      rev = "v${version}";
+>      sha256 = "sha256-CqW1f0VsF2lW79L3FY2ev+6FoHLbYOJ9LWHeBlWegeU=";
+>    };
+> +  patches = [
+> +    ./darwin-fix-install.patch
+
+Can you please add a comment on why this patch is required?
