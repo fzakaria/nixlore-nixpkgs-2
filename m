@@ -1,41 +1,42 @@
-From: "Jeremy Parker" <jeremyp@booktopia.com.au>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.dissect-target: disable failing tests
-Date: Sat, 15 Jul 2023 17:20:24 +0000
-Message-ID: <243684.patch.bbd16e798cdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] netdata-go-plugins: 0.53.2 -> 0.54.0
+Date: Sat, 15 Jul 2023 17:20:25 +0000
+Message-ID: <243684.patch.dfd30dea6f4a@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/bbd16e798cdb7bb1bfdbae1c293f688813e19de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/dfd30dea6f4a3451ac86a1dcc8e2ad25da23617a
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dissect-target/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/tools/system/netdata/go.d.plugin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-target/default.nix b/pkgs/development/python-modules/dissect-target/default.nix
-index 3440c2449dcc..1a5bc7756f86 100644
---- a/pkgs/development/python-modules/dissect-target/default.nix
-+++ b/pkgs/development/python-modules/dissect-target/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , asn1crypto
- , buildPythonPackage
- , defusedxml
-@@ -109,7 +110,11 @@ buildPythonPackage rec {
-     "test_tar_sensitive_drive_letter"
-     # Tests compare dates and times
-     "yum"
--  ];
-+    # Filesystem access, windows defender tests
-+    "test_defender_quarantine_recovery"
-+  ] ++
-+  # test is broken on Darwin
-+  lib.optional stdenv.hostPlatform.isDarwin "test_fs_attrs_no_os_listxattr";
+diff --git a/pkgs/tools/system/netdata/go.d.plugin.nix b/pkgs/tools/system/netdata/go.d.plugin.nix
+index 756d0d0b7f93..b852fa868673 100644
+--- a/pkgs/tools/system/netdata/go.d.plugin.nix
++++ b/pkgs/tools/system/netdata/go.d.plugin.nix
+@@ -2,16 +2,16 @@
  
-   disabledTestPaths = [
-     # Tests are using Windows paths
+ buildGoModule rec {
+   pname = "netdata-go-plugins";
+-  version = "0.53.2";
++  version = "0.54.0";
+ 
+   src = fetchFromGitHub {
+     owner = "netdata";
+     repo = "go.d.plugin";
+     rev = "v${version}";
+-    hash = "sha256-8xb9so+RZoH4MlB2htaFqT5Xlk/EnTSIqlFn1WGghe0=";
++    hash = "sha256-lfehYMBAIKy9sK/dzmVewbOazgc7Yt9qAJsUdQyTTHA=";
+   };
+ 
+-  vendorHash = "sha256-YVk5P5bols3tTEWWUp4aQOq2SGX0JUsN7pwMkamg2WY=";
++  vendorHash = "sha256-lVYnL88adyrb0i5o9GXPsddD9i/lKYg/kw0+tNlgjt0=";
+ 
+   doCheck = false;
+ 
