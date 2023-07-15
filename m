@@ -1,27 +1,27 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
-Date: Sat, 15 Jul 2023 21:44:51 +0000
-Message-ID: <243533.rc1264572888@nixpkgs.nixlore.dev>
-In-Reply-To: <243533.rc1264544170@nixpkgs.nixlore.dev>
-References: <243533@nixpkgs.nixlore.dev> <243533.rc1264544170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netease-cloud-music: init at 1.2.1
+Date: Sat, 15 Jul 2023 22:02:22 +0000
+Message-ID: <243429.rc1264576090@nixpkgs.nixlore.dev>
+In-Reply-To: <243429.patch.2337d09366d9@nixpkgs.nixlore.dev>
+References: <243429@nixpkgs.nixlore.dev> <243429.patch.2337d09366d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#discussion_r1264572888
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243429#discussion_r1264576090
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/linux.nix b/pkgs/applications/editors/jetbrains/linux.nix
-> @@ -119,6 +123,18 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
+> diff --git a/pkgs/applications/audio/netease-cloud-music/default.nix b/pkgs/applications/audio/netease-cloud-music/default.nix
+> @@ -0,0 +1,156 @@
 > [...]
-> +          --prefix PATH : "$out/libexec/$pname:${lib.makeBinPath [ jdk coreutils gnugrep which git ]}" \
-> +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath ([ stdenv.cc.cc.lib libsecret e2fsprogs libnotify ])}" \
-> +          --set-default JDK_HOME "${jdk}" \
-> +          --set-default JAVA_HOME "${jdk}"
-> +      fi
-> +    fi
-> +  '';
-> +
+> +  installPhase = ''
+> +    install -D opt/netease/netease-cloud-music/netease-cloud-music -t $out/bin
+> +    install -Dm644 \
+> +      opt/netease/netease-cloud-music/libs/libdouble-conversion.so.1 \
+> +      opt/netease/netease-cloud-music/libs/libFLAC.so.8 \
+> +      opt/netease/netease-cloud-music/libs/libjpeg.so.8 \
+> +      opt/netease/netease-cloud-music/libs/libpulsecommon-11.1.so \
+> +      opt/netease/netease-cloud-music/libs/libqcef.so.1.1.4 \
 
-The `remote-dev-server.sh` script calls the normal `$out/clion/bin/clion.sh` script, just with some extra args. I doubt any of the bash scripts need any of the programs added by the wrapper, so if we wrap `$out/clion/bin/clion.sh`, everything gets the extra programs in one place
+Many of these libraries are security critical so they should not be vendored.
