@@ -1,185 +1,184 @@
 From: "Alex Tunstall" <alex@tunstall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] haskell.compiler.ghc*: assert cross is possible
-Date: Sat, 15 Jul 2023 09:32:35 +0000
-Message-ID: <243619.patch.1801e2756b00@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] haskell.compiler.ghc*: allow all platforms
+Date: Sat, 15 Jul 2023 09:32:36 +0000
+Message-ID: <243619.patch.640b562659af@nixpkgs.nixlore.dev>
 In-Reply-To: <243619@nixpkgs.nixlore.dev>
 References: <243619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619/commits/1801e2756b0092c2b7121e0c163b18fa3465a122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619/commits/640b562659af9ade041705be250e6a766165b55a
 X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Propagating the supported platforms of the boot compiler doesn't make
+much sense when unregistered cross-compilation is possible.
 ---
- pkgs/development/compilers/ghc/8.10.7.nix         | 3 +++
- pkgs/development/compilers/ghc/9.0.2.nix          | 3 +++
- pkgs/development/compilers/ghc/9.2.5.nix          | 3 +++
- pkgs/development/compilers/ghc/9.2.6.nix          | 3 +++
- pkgs/development/compilers/ghc/9.2.7.nix          | 3 +++
- pkgs/development/compilers/ghc/9.2.8.nix          | 3 +++
- pkgs/development/compilers/ghc/9.4.5.nix          | 3 +++
- pkgs/development/compilers/ghc/9.4.6.nix          | 3 +++
- pkgs/development/compilers/ghc/9.4.7.nix          | 3 +++
- pkgs/development/compilers/ghc/9.4.8.nix          | 3 +++
- pkgs/development/compilers/ghc/common-hadrian.nix | 6 ++++++
- 11 files changed, 36 insertions(+)
+ pkgs/development/compilers/ghc/8.10.7.nix         | 3 ++-
+ pkgs/development/compilers/ghc/9.0.2.nix          | 3 ++-
+ pkgs/development/compilers/ghc/9.2.5.nix          | 3 ++-
+ pkgs/development/compilers/ghc/9.2.6.nix          | 3 ++-
+ pkgs/development/compilers/ghc/9.2.7.nix          | 3 ++-
+ pkgs/development/compilers/ghc/9.2.8.nix          | 3 ++-
+ pkgs/development/compilers/ghc/9.4.5.nix          | 3 ++-
+ pkgs/development/compilers/ghc/9.4.6.nix          | 3 ++-
+ pkgs/development/compilers/ghc/9.4.7.nix          | 3 ++-
+ pkgs/development/compilers/ghc/9.4.8.nix          | 3 ++-
+ pkgs/development/compilers/ghc/common-hadrian.nix | 3 ++-
+ 11 files changed, 22 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index b2816e0865cd..9e8349013785 100644
+index 9e8349013785..c2dcf2bad196 100644
 --- a/pkgs/development/compilers/ghc/8.10.7.nix
 +++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -71,6 +71,9 @@ assert !enableIntegerSimple -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -432,7 +432,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
-index 53b22a50e5eb..419c42b051df 100644
+index 419c42b051df..4080798154a7 100644
 --- a/pkgs/development/compilers/ghc/9.0.2.nix
 +++ b/pkgs/development/compilers/ghc/9.0.2.nix
-@@ -73,6 +73,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -412,7 +412,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.2.5.nix b/pkgs/development/compilers/ghc/9.2.5.nix
-index 079b104b26b2..6aa224875d10 100644
+index 6aa224875d10..36ede2a27aa7 100644
 --- a/pkgs/development/compilers/ghc/9.2.5.nix
 +++ b/pkgs/development/compilers/ghc/9.2.5.nix
-@@ -75,6 +75,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -411,7 +411,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.2.6.nix b/pkgs/development/compilers/ghc/9.2.6.nix
-index 520a0e6856be..801322c27e8f 100644
+index 801322c27e8f..af3a231baf4a 100644
 --- a/pkgs/development/compilers/ghc/9.2.6.nix
 +++ b/pkgs/development/compilers/ghc/9.2.6.nix
-@@ -75,6 +75,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -411,7 +411,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.2.7.nix b/pkgs/development/compilers/ghc/9.2.7.nix
-index 824013820666..10e78d1eff4c 100644
+index 10e78d1eff4c..a9f8cc4bf680 100644
 --- a/pkgs/development/compilers/ghc/9.2.7.nix
 +++ b/pkgs/development/compilers/ghc/9.2.7.nix
-@@ -75,6 +75,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -411,7 +411,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.2.8.nix b/pkgs/development/compilers/ghc/9.2.8.nix
-index 5c5b36baa3f3..1c6ea908e36e 100644
+index 1c6ea908e36e..c8ca7f5c1d60 100644
 --- a/pkgs/development/compilers/ghc/9.2.8.nix
 +++ b/pkgs/development/compilers/ghc/9.2.8.nix
-@@ -75,6 +75,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -411,7 +411,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.4.5.nix b/pkgs/development/compilers/ghc/9.4.5.nix
-index 0cd649f38ad2..c1756ee56116 100644
+index c1756ee56116..3060a91a85c9 100644
 --- a/pkgs/development/compilers/ghc/9.4.5.nix
 +++ b/pkgs/development/compilers/ghc/9.4.5.nix
-@@ -77,6 +77,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -417,7 +417,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.4.6.nix b/pkgs/development/compilers/ghc/9.4.6.nix
-index e9fd9839dca6..685cb185e700 100644
+index 685cb185e700..82dcbbebf214 100644
 --- a/pkgs/development/compilers/ghc/9.4.6.nix
 +++ b/pkgs/development/compilers/ghc/9.4.6.nix
-@@ -77,6 +77,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -413,7 +413,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.4.7.nix b/pkgs/development/compilers/ghc/9.4.7.nix
-index 8ff90e7b2fd2..d00d890bc1c5 100644
+index d00d890bc1c5..0ea5eca3ce9c 100644
 --- a/pkgs/development/compilers/ghc/9.4.7.nix
 +++ b/pkgs/development/compilers/ghc/9.4.7.nix
-@@ -77,6 +77,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -409,7 +409,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/9.4.8.nix b/pkgs/development/compilers/ghc/9.4.8.nix
-index 7414adc42311..6dfc3e20e280 100644
+index 6dfc3e20e280..56f41620198e 100644
 --- a/pkgs/development/compilers/ghc/9.4.8.nix
 +++ b/pkgs/development/compilers/ghc/9.4.8.nix
-@@ -77,6 +77,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -409,7 +409,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index b8924f25aad8..ac3963b7b429 100644
+index ac3963b7b429..c5eeb1001761 100644
 --- a/pkgs/development/compilers/ghc/common-hadrian.nix
 +++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -184,6 +184,12 @@
- 
- assert !enableNativeBignum -> gmp != null;
- 
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
-+# It is currently impossible to cross-compile GHC with Hadrian.
-+assert stdenv.buildPlatform == stdenv.hostPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+@@ -564,7 +564,8 @@ stdenv.mkDerivation ({
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+     # https://github.com/NixOS/nixpkgs/issues/208959
+     broken =
+       (lib.versionAtLeast version "9.6" && lib.versionOlder version "9.8")
