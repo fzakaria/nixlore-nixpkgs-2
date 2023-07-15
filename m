@@ -1,39 +1,58 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_021/100]_tracker:_3.5.1_=E2=86=92_3.5.3?=
-Date: Sat, 15 Jul 2023 17:49:45 +0000
-Message-ID: <243688.patch.1b499400c0e8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_022/100]_networkmanager:_1.42.6_=E2=86=92_1.42.8?=
+Date: Sat, 15 Jul 2023 17:49:46 +0000
+Message-ID: <243688.patch.72f9a50f5b21@nixpkgs.nixlore.dev>
 In-Reply-To: <243688@nixpkgs.nixlore.dev>
 References: <243688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/1b499400c0e815a4ce1c0a95f7717a3fda25065c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243688/commits/72f9a50f5b21397141833e419fce8be3a0bd877a
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/tracker/-/compare/3.5.1...3.5.3
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/compare/1.42.6...1.42.8
 ---
- pkgs/development/libraries/tracker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/networkmanager/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-index 1df7553e6c69..25049440c6ca 100644
---- a/pkgs/development/libraries/tracker/default.nix
-+++ b/pkgs/development/libraries/tracker/default.nix
-@@ -32,13 +32,13 @@
- 
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index a5cdc383f9ad..ab747df01f86 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -4,7 +4,6 @@
+ , substituteAll
+ , gettext
+ , pkg-config
+-, fetchpatch
+ , dbus
+ , gnome
+ , systemd
+@@ -58,11 +57,11 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "tracker";
--  version = "3.5.1";
-+  version = "3.5.3";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "networkmanager";
+-  version = "1.42.6";
++  version = "1.42.8";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "+XLVCse6/czxE7HrmdyuNUBGhameVb/vFvOsg7Tel00=";
-+    sha256 = "FGbIsIl75dngVth+EK1YkntYgDPwGvLxplaokhw6KO4=";
+     url = "mirror://gnome/sources/NetworkManager/${lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
+-    sha256 = "sha256-jDiKw3daxrzrYF+uIb4sPiYcr+YGeZSonw36RhDtAnk=";
++    sha256 = "sha256-AzfnWD0uxa3iui6MYl0vCe7M2h0ig27imqcpJdOZw1M=";
    };
  
-   patches = [
+   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+@@ -126,12 +125,6 @@ stdenv.mkDerivation rec {
+     # Meson does not support using different directories during build and
+     # for installation like Autotools did with flags passed to make install.
+     ./fix-install-paths.patch
+-
+-    # Support for building with ppp 2.5.0
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/commit/5df19f5b26c5921a401e63fb329e844a02d6b1f2.diff";
+-      hash = "sha256-BDm0P2U4HENAtq7OowWVDxqALNbG0nr9k/CLdE61Sck=";
+-    })
+   ];
+ 
+   buildInputs = [
