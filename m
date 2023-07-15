@@ -1,34 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install Python3Full OpenAI module
-Date: Sat, 15 Jul 2023 04:21:56 +0000
-Message-ID: <243294.c1636655961@nixpkgs.nixlore.dev>
-In-Reply-To: <243294@nixpkgs.nixlore.dev>
-References: <243294@nixpkgs.nixlore.dev>
+Subject: Re: Calibre - invalid style override 'kvantum'
+Date: Sat, 15 Jul 2023 04:30:57 +0000
+Message-ID: <243329.c1636657740@nixpkgs.nixlore.dev>
+In-Reply-To: <243329@nixpkgs.nixlore.dev>
+References: <243329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243294#issuecomment-1636655961
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243329#issuecomment-1636657740
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thelabcat haha, sorry for bombarding you with a ton of output, nix at first can be very overwhelming.
-
-I was just trying to reproduce the issue using information you've provided
-
-from output of nix-info -m
-```
-23.05.1935.98da3dd0de6
-```
-
-I then checked out commit `98da3dd0de6`
-and then ran ( dont worry much about what the command is )
-```
-nix-shell -I nixpkgs=. -p '(pkgs.python3Full.withPackages(ps: with ps; [ pydub pygame pyautogui openai ]))'
-```
-
-can you try in your shell ?
-
-```
-nix-shell -p '(pkgs.python3Full.withPackages(ps: with ps; [ pydub pygame pyautogui openai ]))'
-```
+Apologies then, I was using home manager. I guess there must be an issue with qt6 on their side then, kvantum was working fine though HM with qt5.
