@@ -1,39 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] aws-c-cal: 0.5.21 -> 0.6.0
-Date: Sat, 15 Jul 2023 23:48:19 +0000
-Message-ID: <243745.patch.7df07b059dd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] aws-sdk-cpp: 1.11.37 -> 1.11.118
+Date: Sat, 15 Jul 2023 23:48:20 +0000
+Message-ID: <243745.patch.213fb14d1f90@nixpkgs.nixlore.dev>
 In-Reply-To: <243745@nixpkgs.nixlore.dev>
 References: <243745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243745/commits/7df07b059dd34b17c7533ac4416c312f93ec3988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243745/commits/213fb14d1f90ce6e81edee897adf6f618f2fa6fd
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-cal/compare/v0.5.21...v0.6.0
+Diff: https://github.com/aws/aws-sdk-cpp/compare/1.11.37...1.11.118
 ---
- pkgs/development/libraries/aws-c-cal/default.nix | 4 ++--
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-cal/default.nix b/pkgs/development/libraries/aws-c-cal/default.nix
-index 3abca9378060..a76ee7ab003c 100644
---- a/pkgs/development/libraries/aws-c-cal/default.nix
-+++ b/pkgs/development/libraries/aws-c-cal/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index 68ea44122836..24b1dc681f04 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -24,13 +24,13 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-cal";
--  version = "0.5.21";
-+  version = "0.6.0";
+   pname = "aws-sdk-cpp";
+-  version = "1.11.37";
++  version = "1.11.118";
  
    src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-WMCLVwRrgwFsaqoKtbQNt0bHVYi1LUZt5r0i3oAfWFE=";
-+    sha256 = "sha256-qsYQViMto5j6piCg6gBjzFfPJlLkJt4949o217QsV6Q=";
+     owner = "aws";
+     repo = "aws-sdk-cpp";
+     rev = version;
+-    sha256 = "sha256-C1PdLNagoIMk9/AAV2Pp7kWcspasJtN9Tx679FnEprc=";
++    sha256 = "sha256-jqGXh8xLD2gIjV9kSvlldrxA5TxTTXQoC/B66FVprvk=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   patches = [
