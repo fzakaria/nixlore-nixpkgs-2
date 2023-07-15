@@ -1,120 +1,43 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.slack-bolt: init at 1.18.0
-Date: Sat, 15 Jul 2023 05:51:07 +0000
-Message-ID: <243593.patch.9aff2cad80a6@nixpkgs.nixlore.dev>
-In-Reply-To: <243593@nixpkgs.nixlore.dev>
-References: <243593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuxedo-keyboard: set it as broken for kernel <= 5.4
+Date: Sat, 15 Jul 2023 05:53:01 +0000
+Message-ID: <243594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243593/commits/9aff2cad80a635bee007a47833ca1255f7327c69
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243594
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/slack-bolt/default.nix     | 81 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/development/python-modules/slack-bolt/default.nix
+- Switch to `finalAttrs` pattern
+- Add missing phase hooks
+- Sort `meta` attribute
+- Update `meta.broken` attribute
 
-diff --git a/pkgs/development/python-modules/slack-bolt/default.nix b/pkgs/development/python-modules/slack-bolt/default.nix
-new file mode 100644
-index 000000000000..ca360eb0bd46
---- /dev/null
-+++ b/pkgs/development/python-modules/slack-bolt/default.nix
-@@ -0,0 +1,81 @@
-+{ buildPythonPackage
-+, chalice
-+, cherrypy
-+, django
-+, falcon
-+, fastapi
-+, fetchFromGitHub
-+, flask
-+, flask-sockets
-+, lib
-+, moto
-+, numpy
-+, pyramid
-+, pytest-asyncio
-+, pytestCheckHook
-+, sanic
-+, sanic-testing
-+, slack-sdk
-+, starlette
-+, tornado
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "slack-bolt";
-+  version = "1.18.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "slackapi";
-+    repo = "bolt-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-s9djd/MDNnyNkjkeApY6Fb1mhI6iop8RghaSJdi4eAs=";
-+  };
-+
-+  propagatedBuildInputs = [ slack-sdk ];
-+
-+  nativeCheckInputs = [
-+    chalice
-+    cherrypy
-+    django
-+    falcon
-+    fastapi
-+    flask
-+    flask-sockets
-+    moto
-+    pyramid
-+    pytest-asyncio
-+    pytestCheckHook
-+    sanic
-+    sanic-testing
-+    starlette
-+    tornado
-+  ];
-+
-+  # Work around "Read-only file system: '/homeless-shelter'" errors
-+  preCheck = ''
-+    export HOME="$(mktemp -d)"
-+  '';
-+
-+  disabledTestPaths = [
-+    # boddle is not packaged as of 2023-07-15
-+    "tests/adapter_tests/bottle/"
-+  ];
-+
-+  disabledTests = [
-+    # Require network access
-+    "test_events"
-+    "test_interactions"
-+    "test_lazy_listener_calls"
-+    "test_lazy_listeners"
-+  ];
-+
-+  pythonImportsCheck = [ "slack_bolt" ];
-+
-+  meta = with lib; {
-+    description = "A framework to build Slack apps using Python";
-+    homepage = "https://github.com/slackapi/bolt-python";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ samuela ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 52f5d9859b4e..2793665e4109 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11527,6 +11527,8 @@ self: super: with self; {
- 
-   skytemple-ssb-debugger = callPackage ../development/python-modules/skytemple-ssb-debugger { };
- 
-+  slack-bolt = callPackage ../development/python-modules/slack-bolt { };
-+
-   slack-sdk = callPackage ../development/python-modules/slack-sdk { };
- 
-   slackclient = callPackage ../development/python-modules/slackclient { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243594
+base-commit: 27f58aceb0d46a1aad9a1ff93e868e4b7d1af615
