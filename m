@@ -1,44 +1,114 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] linuxPackages.trelay: init at 22.03.5
-Date: Sat, 15 Jul 2023 01:12:30 +0000
-Message-ID: <243569@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] lib/modules.nix: Inline byName
+Date: Sat, 15 Jul 2023 01:12:31 +0000
+Message-ID: <243569.patch.7ca355bcae21@nixpkgs.nixlore.dev>
+In-Reply-To: <243569@nixpkgs.nixlore.dev>
+References: <243569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243569/commits/7ca355bcae210fe861a494a5a101388f2ad56ee0
 X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added kernel module trelay.
-Trelay is a kernel module that relays ethernet packets between two devices (similar to a bridge), but without any MAC address checks.
-This makes it possible to bridge client mode or ad-hoc mode wifi devices to ethernet VLANs, assuming the remote end uses the same source MAC address as the device that packets are supposed to exit from.
-
-Related to #241991
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+byName is not an abstraction. This is the first commit in a series
+that refactors it away.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243569
-base-commit: fc66814d6f1ce6eb8cbe8787592414df686ad35d
+ lib/modules.nix | 70 ++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 43 insertions(+), 27 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 0bedd28e877e..730d30576f1d 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -539,28 +539,8 @@ let
+ 
+   mergeModules' = prefix: options: configs:
+     let
+-     /* byName is like foldAttrs, but will look for attributes to merge in the
+-        specified attribute name.
+-
+-        byName "foo" (module: value: ["module.hidden=${module.hidden},value=${value}"])
+-        [
+-          {
+-            hidden="baz";
+-            foo={qux="bar"; gla="flop";};
+-          }
+-          {
+-            hidden="fli";
+-            foo={qux="gne"; gli="flip";};
+-          }
+-        ]
+-        ===>
+-        {
+-          gla = [ "module.hidden=baz,value=flop" ];
+-          gli = [ "module.hidden=fli,value=flip" ];
+-          qux = [ "module.hidden=baz,value=bar" "module.hidden=fli,value=gne" ];
+-        }
+-      */
+-      byName = attr: f: modules:
++      # an attrset 'name' => list of submodules that declare ‘name’.
++      declsByName = (attr: f: modules:
+         zipAttrsWith (n: concatLists)
+           (map (module: let subtree = module.${attr}; in
+               if !(builtins.isAttrs subtree) then
+@@ -579,17 +559,53 @@ let
+                 '')
+               else
+                 mapAttrs (n: f module) subtree
+-              ) modules);
+-      # an attrset 'name' => list of submodules that declare ‘name’.
+-      declsByName = byName "options" (module: option:
++              ) modules)) "options" (module: option:
+           [{ inherit (module) _file; options = option; }]
+         ) options;
+       # an attrset 'name' => list of submodules that define ‘name’.
+-      defnsByName = byName "config" (module: value:
++      defnsByName = (attr: f: modules:
++        zipAttrsWith (n: concatLists)
++          (map (module: let subtree = module.${attr}; in
++              if !(builtins.isAttrs subtree) then
++                throw (if attr == "config" then ''
++                  You're trying to define a value of type `${builtins.typeOf subtree}'
++                  rather than an attribute set for the option
++                  `${builtins.concatStringsSep "." prefix}'!
++
++                  This usually happens if `${builtins.concatStringsSep "." prefix}' has option
++                  definitions inside that are not matched. Please check how to properly define
++                  this option by e.g. referring to `man 5 configuration.nix'!
++                '' else ''
++                  An option declaration for `${builtins.concatStringsSep "." prefix}' has type
++                  `${builtins.typeOf subtree}' rather than an attribute set.
++                  Did you mean to define this outside of `options'?
++                '')
++              else
++                mapAttrs (n: f module) subtree
++              ) modules)) "config" (module: value:
+           map (config: { inherit (module) file; inherit config; }) (pushDownProperties value)
+         ) configs;
+       # extract the definitions for each loc
+-      defnsByName' = byName "config" (module: value:
++      defnsByName' = (attr: f: modules:
++        zipAttrsWith (n: concatLists)
++          (map (module: let subtree = module.${attr}; in
++              if !(builtins.isAttrs subtree) then
++                throw (if attr == "config" then ''
++                  You're trying to define a value of type `${builtins.typeOf subtree}'
++                  rather than an attribute set for the option
++                  `${builtins.concatStringsSep "." prefix}'!
++
++                  This usually happens if `${builtins.concatStringsSep "." prefix}' has option
++                  definitions inside that are not matched. Please check how to properly define
++                  this option by e.g. referring to `man 5 configuration.nix'!
++                '' else ''
++                  An option declaration for `${builtins.concatStringsSep "." prefix}' has type
++                  `${builtins.typeOf subtree}' rather than an attribute set.
++                  Did you mean to define this outside of `options'?
++                '')
++              else
++                mapAttrs (n: f module) subtree
++              ) modules)) "config" (module: value:
+           [{ inherit (module) file; inherit value; }]
+         ) configs;
+ 
