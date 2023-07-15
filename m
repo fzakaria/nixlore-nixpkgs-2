@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kgalkowski@comscore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python310Packages.yfinance: 0.2.22 -> 0.2.24
-Date: Sat, 15 Jul 2023 17:20:13 +0000
-Message-ID: <243684.patch.a347027ace06@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] sbcl.pkgs: update to Quicklisp dist from June 2023
+Date: Sat, 15 Jul 2023 17:20:14 +0000
+Message-ID: <243684.patch.0d84933bfe2f@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/a347027ace06cabc55e56df57e07ab3ba18e41ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/0d84933bfe2fec2a5de540c07287ab69428409da
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yfinance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../lisp-modules/import/database/sqlite.lisp  |    2 -
+ .../import/repository/quicklisp.lisp          |    9 +-
+ pkgs/development/lisp-modules/imported.nix    | 6658 ++++++++++-------
+ pkgs/development/lisp-modules/packages.nix    |   67 +-
+ .../patches/log4cl-fix-build.patch            |    5 -
+ pkgs/development/lisp-modules/ql.nix          |    3 -
+ 6 files changed, 3957 insertions(+), 2787 deletions(-)
+ delete mode 100644 pkgs/development/lisp-modules/patches/log4cl-fix-build.patch
 
-diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
-index 6ab647eaaca8..dcdbb578d18a 100644
---- a/pkgs/development/python-modules/yfinance/default.nix
-+++ b/pkgs/development/python-modules/yfinance/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "yfinance";
--  version = "0.2.22";
-+  version = "0.2.24";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "ranaroussi";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-+a972VZuNgf666VitrPSfRbcZbA49zlTIXbGWioKROc=";
-+    hash = "sha256-V8yPB01HR+DGrKRXnmERFeC0WZal0nG3lMNVKTa519k=";
-   };
- 
-   propagatedBuildInputs = [
+[nixlore: this patch is 596655 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/lisp-modules/import/database/sqlite.lisp b/pkgs/development/lisp-modules/import/database/sqlite.lisp
+diff --git a/pkgs/development/lisp-modules/import/repository/quicklisp.lisp b/pkgs/development/lisp-modules/import/repository/quicklisp.lisp
+diff --git a/pkgs/development/lisp-modules/imported.nix b/pkgs/development/lisp-modules/imported.nix
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+diff --git a/pkgs/development/lisp-modules/patches/log4cl-fix-build.patch b/pkgs/development/lisp-modules/patches/log4cl-fix-build.patch
+diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0d84933bfe2fec2a5de540c07287ab69428409da.patch
