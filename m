@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytorch-lightning: 2.0.4 -> 2.0.5
-Date: Sat, 15 Jul 2023 18:36:59 +0000
-Message-ID: <243013.merged.1689446219@nixpkgs.nixlore.dev>
-In-Reply-To: <243013@nixpkgs.nixlore.dev>
-References: <243013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] python3Packages.nix-prefetch-github: 6.0.1 -> 7.0.0
+Date: Sat, 15 Jul 2023 20:35:22 +0000
+Message-ID: <243018.c1636881982@nixpkgs.nixlore.dev>
+In-Reply-To: <243018@nixpkgs.nixlore.dev>
+References: <243018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243013
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243018#issuecomment-1636881982
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b850d857e09719b76d85425af2c9a3bc9819d123.
+@adisbladis If you have time, can you review the two lemmy commits that touch the update script?
