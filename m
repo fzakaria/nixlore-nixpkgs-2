@@ -1,156 +1,42 @@
-From: "happysalada" <raphael@megzari.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.tf2onnx: init at 1.14.0
-Date: Sat, 15 Jul 2023 00:59:52 +0000
-Message-ID: <243567.patch.0de43aa448f5@nixpkgs.nixlore.dev>
-In-Reply-To: <243567@nixpkgs.nixlore.dev>
-References: <243567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchsvn: support hash parameter alongside sha256
+Date: Sat, 15 Jul 2023 01:09:53 +0000
+Message-ID: <243568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243567/commits/0de43aa448f51466351c843c973fc6caa882c2d8
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243568
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tf2onnx/default.nix        | 86 +++++++++++++++++++
- .../python-modules/transformers/default.nix   |  5 +-
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 91 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/tf2onnx/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/tf2onnx/default.nix b/pkgs/development/python-modules/tf2onnx/default.nix
-new file mode 100644
-index 000000000000..b1fe7abfae25
---- /dev/null
-+++ b/pkgs/development/python-modules/tf2onnx/default.nix
-@@ -0,0 +1,86 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonRelaxDepsHook
-+, pytest-runner
-+# runtime dependencies
-+, numpy
-+, onnx
-+, requests
-+, six
-+, flatbuffers
-+, protobuf
-+, tensorflow
-+# check dependencies
-+, pytestCheckHook
-+, graphviz
-+, parameterized
-+, pytest-cov
-+, pyyaml
-+, timeout-decorator
-+, onnxruntime
-+, keras
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tf2onnx";
-+  version = "1.14.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "onnx";
-+    repo = "tensorflow-onnx";
-+    rev = "v${version}";
-+    hash = "sha256-JpXwf+GLjn0krsb5KnEhVuemWa0V2+wF10neDsdtOfI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+    pytest-runner
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "flatbuffers"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    onnx
-+    requests
-+    six
-+    flatbuffers
-+    protobuf
-+    tensorflow
-+    onnxruntime
-+  ];
-+
-+  pythonImportsCheck = [ "tf2onnx" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    graphviz
-+    parameterized
-+    pytest-cov
-+    pyyaml
-+    timeout-decorator
-+    keras
-+  ];
-+
-+  # TODO investigate the failures
-+  disabledTestPaths = [
-+    "tests/test_backend.py"
-+    "tests/test_einsum_helper.py"
-+    "tests/test_einsum_optimizers.py"
-+  ];
-+
-+  disabledTests = [
-+    "test_profile_conversion_time"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Convert TensorFlow, Keras, Tensorflow.js and Tflite models to ONNX";
-+    homepage = "https://github.com/onnx/tensorflow-onnx";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ happysalada ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 8855637016c6..dbeb2a01ca09 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -18,6 +18,7 @@
- , scikit-learn
- , tensorflow
- , onnxconverter-common
-+, tf2onnx
- , torch
- , accelerate
- , faiss
-@@ -99,7 +100,7 @@ buildPythonPackage rec {
-     tf = [
-       tensorflow
-       onnxconverter-common
--      # tf2onnx
-+      tf2onnx
-       # tensorflow-text
-       # keras-nlp
-     ];
-@@ -119,7 +120,7 @@ buildPythonPackage rec {
-     ];
-     onnx = [
-       onnxconverter-common
--      # tf2onnx
-+      tf2onnx
-       onnxruntime
-     ];
-     modelcreation = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 828108c74c8f..e504ea458924 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12377,6 +12377,8 @@ self: super: with self; {
- 
-   textx = callPackage ../development/python-modules/textx { };
- 
-+  tf2onnx = callPackage ../development/python-modules/tf2onnx { };
-+
-   tflearn = callPackage ../development/python-modules/tflearn { };
- 
-   tftpy = callPackage ../development/python-modules/tftpy { };
+Copied the implementation from https://github.com/NixOS/nixpkgs/pull/144693.
+
+Resolves https://github.com/NixOS/nixpkgs/issues/116357.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243568
+base-commit: 9995a5d59c59fde96f4ad7d811a8ed832357440f
