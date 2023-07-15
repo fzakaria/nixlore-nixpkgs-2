@@ -1,44 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] complgen: unstable-2023-07-05 -> unstable-2023-07-10
-Date: Sat, 15 Jul 2023 17:20:12 +0000
-Message-ID: <243684.patch.c44f64c50835@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python310Packages.yfinance: 0.2.22 -> 0.2.24
+Date: Sat, 15 Jul 2023 17:20:13 +0000
+Message-ID: <243684.patch.a347027ace06@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/c44f64c508359d4c6da418a565d356df04147893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/a347027ace06cabc55e56df57e07ab3ba18e41ce
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adaszko/complgen/compare/e23474c3bd4544a8e6f7b51947616dbdb18fe1dd...6b1fbc50d56061c74e3324362b23ba5211aaff25
 ---
- pkgs/development/tools/misc/complgen/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/yfinance/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/complgen/default.nix b/pkgs/development/tools/misc/complgen/default.nix
-index ab091655dd56..5dbdaf6c863b 100644
---- a/pkgs/development/tools/misc/complgen/default.nix
-+++ b/pkgs/development/tools/misc/complgen/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
+index 6ab647eaaca8..dcdbb578d18a 100644
+--- a/pkgs/development/python-modules/yfinance/default.nix
++++ b/pkgs/development/python-modules/yfinance/default.nix
+@@ -16,7 +16,7 @@
  
- rustPlatform.buildRustPackage {
-   pname = "complgen";
--  version = "unstable-2023-07-05";
-+  version = "unstable-2023-07-10";
+ buildPythonPackage rec {
+   pname = "yfinance";
+-  version = "0.2.22";
++  version = "0.2.24";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "adaszko";
-     repo = "complgen";
--    rev = "e23474c3bd4544a8e6f7b51947616dbdb18fe1dd";
--    hash = "sha256-Ura4/yMLVRlgTiNiXNPMtKu4cPWge0bLQp/n+tgeDiM=";
-+    rev = "6b1fbc50d56061c74e3324362b23ba5211aaff25";
-+    hash = "sha256-y94DOMW3w+/YJ4uNvEM4y/dZXZuwFPYhDuh2TOyBn8U=";
+   disabled = pythonOlder "3.7";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "ranaroussi";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-+a972VZuNgf666VitrPSfRbcZbA49zlTIXbGWioKROc=";
++    hash = "sha256-V8yPB01HR+DGrKRXnmERFeC0WZal0nG3lMNVKTa519k=";
    };
  
--  cargoHash = "sha256-P7wHKrRUVlrLAaLYhVH/p3oOc7UCGP3aQZotVxyeJTs=";
-+  cargoHash = "sha256-fzLM1vxY1FBpw/5JDp4+VO9SVfCQCH8Et5a0WTYSHwk=";
- 
-   meta = with lib; {
-     description = "Generate {bash,fish,zsh} completions from a single EBNF-like grammar";
+   propagatedBuildInputs = [
