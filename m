@@ -1,27 +1,20 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylogout: init at unstable-2023-06-09
-Date: Sat, 15 Jul 2023 08:18:24 +0000
-Message-ID: <242774.rc1264358834@nixpkgs.nixlore.dev>
-In-Reply-To: <242774.rc1263382624@nixpkgs.nixlore.dev>
-References: <242774@nixpkgs.nixlore.dev> <242774.rc1263382624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reftools: unstable-2019-12-21 -> unstable-2021-02-13
+Date: Sat, 15 Jul 2023 08:20:01 +0000
+Message-ID: <243033.c1636707820@nixpkgs.nixlore.dev>
+In-Reply-To: <243033@nixpkgs.nixlore.dev>
+References: <243033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242774#discussion_r1264358834
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243033#issuecomment-1636707820
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/waylogout/default.nix b/pkgs/tools/wayland/waylogout/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +, wayland-protocols
-> +, libxkbcommon
-> +, cairo
-> +, gdk-pixbuf
-> +, scdoc
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+Result of `nixpkgs-review pr 243033` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I removed the `rec`.
+  2 packages built:
+
+- reftools
+- vimPlugins.vim-go
