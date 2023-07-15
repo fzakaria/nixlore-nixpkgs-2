@@ -1,31 +1,20 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/trust-dns: init
-Date: Sat, 15 Jul 2023 09:04:54 +0000
-Message-ID: <243244.rc1264364201@nixpkgs.nixlore.dev>
-In-Reply-To: <243244.rc1262392866@nixpkgs.nixlore.dev>
-References: <243244@nixpkgs.nixlore.dev> <243244.rc1262392866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: 10.01.1 -> 10.01.2
+Date: Sat, 15 Jul 2023 09:05:44 +0000
+Message-ID: <243316.c1636715689@nixpkgs.nixlore.dev>
+In-Reply-To: <243316@nixpkgs.nixlore.dev>
+References: <243316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243244#discussion_r1264364201
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243316#issuecomment-1636715689
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/trust-dns.nix b/nixos/modules/services/networking/trust-dns.nix
-> @@ -0,0 +1,175 @@
-> [...]
-> +          - [Example settings](https://github.com/bluejekyll/trust-dns/blob/main/tests/test-data/test_configs/example.toml)
-> +        '';
-> +        type = types.submodule {
-> +          freeformType = toml.type;
-> +          options = {
-> +            listen_addrs_ipv4 = mkOption {
-> +              type = types.listOf types.str;
-> +              default = [];
+Is it my responsibility to merge this to staging-next, and then master after some time? From 
+![image](https://github.com/NixOS/nixpkgs/assets/752510/a046c6e1-8d71-4657-935e-59a3bcfe1d3c)
 
-i've made trust-dns listen on all interfaces by default, as that's the same behavior we use for [bind](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/bind.nix#L176).
+(https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-branches)
 
-on the other hand, i decided not to add `openFirewall`, as it'd be difficult to write the rule which reliably opens all ports the user wants, and only those ports: some deployments will be just UDP port 53, others TCP and UDP, still more will add DNS over TLS (default 853), etc.
-
-i don't have a strong preference on either of these though, happy to change if there's disagreement.
+I can see that the process is manual. And if not me, then who does it?
