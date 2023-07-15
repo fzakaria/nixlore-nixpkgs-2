@@ -1,40 +1,31 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "Elliot" <hack00mind@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2raya: 2.0.2 -> 2.0.5
-Date: Sat, 15 Jul 2023 09:28:45 +0000
-Message-ID: <243617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2raya: 2.0.2 -> 2.0.5
+Date: Sat, 15 Jul 2023 09:28:46 +0000
+Message-ID: <243617.patch.b2a78a21ecef@nixpkgs.nixlore.dev>
+In-Reply-To: <243617@nixpkgs.nixlore.dev>
+References: <243617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243617/commits/b2a78a21ecef72efa0b58d8398a940ee3ae0cb42
 X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-update https://github.com/NixOS/nixpkgs/issues/243020
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243617
-base-commit: 66c990850b878437510cc6096e6babce86de5dcb
+ pkgs/tools/networking/v2raya/default.nix  |    28 +-
+ pkgs/tools/networking/v2raya/package.json |    31 +-
+ pkgs/tools/networking/v2raya/yarn.lock    |  9381 ------------------
+ pkgs/tools/networking/v2raya/yarn.nix     | 10101 --------------------
+ 4 files changed, 37 insertions(+), 19504 deletions(-)
+ delete mode 100644 pkgs/tools/networking/v2raya/yarn.lock
+ delete mode 100644 pkgs/tools/networking/v2raya/yarn.nix
+
+[nixlore: this patch is 872841 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/networking/v2raya/default.nix b/pkgs/tools/networking/v2raya/default.nix
+diff --git a/pkgs/tools/networking/v2raya/package.json b/pkgs/tools/networking/v2raya/package.json
+diff --git a/pkgs/tools/networking/v2raya/yarn.lock b/pkgs/tools/networking/v2raya/yarn.lock
+diff --git a/pkgs/tools/networking/v2raya/yarn.nix b/pkgs/tools/networking/v2raya/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b2a78a21ecef72efa0b58d8398a940ee3ae0cb42.patch
