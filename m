@@ -1,40 +1,15 @@
-From: "Charles Hall" <charles@computer.surgery>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] fulcrum: pin older rocksdb
-Date: Sat, 15 Jul 2023 17:20:33 +0000
-Message-ID: <243684.patch.adf22d21c9d4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_066/100]_Merge_pull_request_#243594_from_NixOS/tuxedo-ke?= =?utf-8?q?yboard/fix-meta-broken=E2=80=A6?=
+Date: Sat, 15 Jul 2023 17:20:34 +0000
+Message-ID: <243684.patch.23fae57632e8@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/adf22d21c9d428f42f90e66c187e25708bbd519e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/23fae57632e8eba6689fada2216eb922cf4b6b00
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/fulcrum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/fulcrum/default.nix b/pkgs/applications/blockchains/fulcrum/default.nix
-index 4676eb5b7766..c26efb5d4e60 100644
---- a/pkgs/applications/blockchains/fulcrum/default.nix
-+++ b/pkgs/applications/blockchains/fulcrum/default.nix
-@@ -5,7 +5,7 @@
- , qmake
- , python3
- , qtbase
--, rocksdb
-+, rocksdb_7_10
- , zeromq
- }:
- 
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   dontWrapQtApps = true; # no GUI
- 
--  buildInputs = [ python3 qtbase rocksdb zeromq ];
-+  buildInputs = [ python3 qtbase rocksdb_7_10 zeromq ];
- 
-   meta = with lib; {
-     description = "Fast & nimble SPV server for Bitcoin Cash & Bitcoin BTC";
+[nixlore: commit 23fae57632e8eba6689fada2216eb922cf4b6b00 is a merge and has no patch of its own.]
