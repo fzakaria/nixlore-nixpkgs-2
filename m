@@ -1,92 +1,47 @@
-From: "dariof4" <dazedtank@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nyxt: 3.3.0 -> 3.4.0
-Date: Sat, 15 Jul 2023 16:28:17 +0000
-Message-ID: <243678.patch.605441fb4fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <243678@nixpkgs.nixlore.dev>
-References: <243678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pidgin: put packages in a different scope
+Date: Sat, 15 Jul 2023 16:30:35 +0000
+Message-ID: <243679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243678/commits/605441fb4fa0d8d8a81af9bc9bbd0dc024d2f8dd
-X-GitHub-Login: dariof4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243679
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also updates a few dependecies of nyxt which were updated in the
-nyxt's upstreams submodules.
+###### Description of changes
+Moved pidgin plugins to its own scope like how it works with python and many others.
 
-Release notes:
-https://nyxt.atlas.engineer/article/release-3.4.0.org
+Basically I exposed the scope through pidgin passthru like how it works with `python3.pkgs` and then added aliases for `pidgin` and `pidginPackages` and the original packages so existent configs should not break, also added a `withPlugins` that works basically the same as `python3.withPackages`.
+
+I also added myself as a maintainer.
+
+It might cache miss because I worked in the dependency orders for `buildInputs` for example.
+
+**NOTE**: scope work might be wrong, this is my first attempt doing something like this
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/lisp-modules/packages.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index ba0021aaabc2..950a7e0dc590 100644
---- a/pkgs/development/lisp-modules/packages.nix
-+++ b/pkgs/development/lisp-modules/packages.nix
-@@ -218,15 +218,15 @@ let
-     };
-   };
- 
--  cl-webkit2_3_5_8 = build-asdf-system {
-+  cl-webkit2_3_5_9 = build-asdf-system {
-     inherit (super.cl-webkit2) pname systems nativeLibs lispLibs;
--    version = "3.5.8";
-+    version = "3.5.9";
- 
-     src = pkgs.fetchFromGitHub {
-       owner = "joachifm";
-       repo = "cl-webkit";
--      rev = "3.5.8";
--      sha256 = "sha256-wZ/zRRJlTiOIny4BsU+wsFtxtS5YKx3WalwpCVQPFSY=";
-+      rev = "3.5.9";
-+      sha256 = "sha256-YJo5ahL6+HLeJrxFBuZZjuK3OfA6DnAu82vvXMsNBgI=";
-     };
-   };
- 
-@@ -308,12 +308,12 @@ let
- 
-   nfiles = build-asdf-system {
-     pname = "nfiles";
--    version = "1.1.2";
-+    version = "20230705-git";
-     src = pkgs.fetchFromGitHub {
-       owner = "atlas-engineer";
-       repo = "nfiles";
--      rev = "1.1.2";
--      sha256 = "sha256-YsVcCFrJIFL9Z4wQNAv6chiz6wB/eB8v/EUMXPLs3fw=";
-+      rev = "3626e8d512a84efc12479ceb3969d194511757f7";
-+      sha256 = "sha256-MoJdbTOVfw2rJk4cf/rEnR55BxdXkoqqu9Txd/R9OYQ=";
-     };
-     lispLibs = [
-       self.nasdf
-@@ -368,7 +368,7 @@ let
- 
-   nyxt-gtk = build-asdf-system {
-     pname = "nyxt";
--    version = "3.3.0";
-+    version = "3.4.0";
- 
-     lispLibs = (with super; [
-       alexandria
-@@ -429,7 +429,7 @@ let
-       nsymbols
-       nclasses
-       nfiles
--      cl-webkit2_3_5_8
-+      cl-webkit2_3_5_9
-       swank
-       cl-containers
-     ]);
-@@ -437,8 +437,8 @@ let
-     src = pkgs.fetchFromGitHub {
-       owner = "atlas-engineer";
-       repo = "nyxt";
--      rev = "3.3.0";
--      sha256 = "sha256-hSu+XGb87yzZPbJgcUhU81VGhNdMiN6GKspGQJU+SxY=";
-+      rev = "3.4.0";
-+      sha256 = "sha256-o+GAMHKi+9q+EGY6SEZrxKCEO4IxdOiB4oPpJPGYO0w=";
-     };
- 
-     nativeBuildInputs = [ pkgs.makeWrapper ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/243679
+base-commit: b49c4f87f9db35ec29ab53534890de14dee8d36b
