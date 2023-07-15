@@ -1,22 +1,19 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "fr33zing" <fr33zing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go_1_21: init at 1.21rc3
-Date: Sat, 15 Jul 2023 12:51:50 +0000
-Message-ID: <238100.rc1264404941@nixpkgs.nixlore.dev>
-In-Reply-To: <238100.patch.c90465a408b0@nixpkgs.nixlore.dev>
-References: <238100@nixpkgs.nixlore.dev> <238100.patch.c90465a408b0@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch on unstable
+Date: Sat, 15 Jul 2023 22:22:51 +0000
+Message-ID: <238101.c1636901475@nixpkgs.nixlore.dev>
+In-Reply-To: <238101@nixpkgs.nixlore.dev>
+References: <238101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100#discussion_r1264404941
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1636901475
+X-GitHub-Login: fr33zing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -85,6 +87,7 @@ let
->        runHook preConfigure
->        export GOCACHE=$TMPDIR/go-cache
->        export GOPATH="$TMPDIR/go"
-> +      export GOPROXY="''${GOPROXY:-direct}" # respect impureEnvVars
-
-Personally I think keeping it default (and making it overridable is better. Having sumdb backed checking seems like a win to me.
+@x10an14 That didn't work for me, is there something I'm missing here?
+```
+nix flake update nixpkgs
+sudo nixos-rebuild switch
+```
