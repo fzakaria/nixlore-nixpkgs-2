@@ -1,39 +1,31 @@
-From: "Janik H" <janik@aq0.de>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] circup: 1.2.1 -> 1.2.3
-Date: Sat, 15 Jul 2023 17:19:37 +0000
-Message-ID: <243684.patch.128974965fb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] mapcache: fix build on linux
+Date: Sat, 15 Jul 2023 17:19:38 +0000
+Message-ID: <243684.patch.a1ea146f5b58@nixpkgs.nixlore.dev>
 In-Reply-To: <243684@nixpkgs.nixlore.dev>
 References: <243684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/128974965fb93ea6419f8d0cf6264a3e3b85156a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243684/commits/a1ea146f5b5846b0c4bb40d819f09246dadce8f1
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/circup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/geospatial/mapcache/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/circup/default.nix b/pkgs/development/tools/circup/default.nix
-index 4767e638eca7..71b5864fdb6e 100644
---- a/pkgs/development/tools/circup/default.nix
-+++ b/pkgs/development/tools/circup/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/servers/geospatial/mapcache/default.nix b/pkgs/servers/geospatial/mapcache/default.nix
+index e9ac6e834979..e4326e920ced 100644
+--- a/pkgs/servers/geospatial/mapcache/default.nix
++++ b/pkgs/servers/geospatial/mapcache/default.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     "-DAPACHE_MODULE_DIR=${placeholder "out"}/modules"
+   ];
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "circup";
--  version = "1.2.1";
-+  version = "1.2.3";
-   format = "setuptools";
+-  env.NIX_CFLAGS_COMPILE = "-std=c99";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-std=c99";
  
-   src = fetchFromGitHub {
-     owner = "adafruit";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-a1s5a1AhZZ06lBvFjm5E0IuWXE4flLvwVjDgViXI62c=";
-+    hash = "sha256-6RjZHMZBL8p72+JeZOzyD/x1qiZay2ApJEmp9IXXpDA=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   meta = with lib; {
+     description = "A server that implements tile caching to speed up access to WMS layers";
