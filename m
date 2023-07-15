@@ -1,27 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin: put packages in a different scope
-Date: Sat, 15 Jul 2023 20:12:12 +0000
-Message-ID: <243679.rc1264552499@nixpkgs.nixlore.dev>
-In-Reply-To: <243679.patch.900215ca9159@nixpkgs.nixlore.dev>
-References: <243679@nixpkgs.nixlore.dev> <243679.patch.900215ca9159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.trelay: init at 22.03.5
+Date: Sat, 15 Jul 2023 20:17:33 +0000
+Message-ID: <243673.c1636878446@nixpkgs.nixlore.dev>
+In-Reply-To: <243673@nixpkgs.nixlore.dev>
+References: <243673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243679#discussion_r1264552499
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243673#issuecomment-1636878446
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-> @@ -1,99 +1,150 @@
-> [...]
-> +        echo "Testing: $f --help"
-> +        "$f" --help
-> +      done
-> +    '';
-> +
-> +    passthru = rec {
-> +      makePluginPath = lib.makeSearchPathOutput "lib" "lib/purple-${lib.versions.major version}";
-> +      pkgs = callPackage ../../../../top-level/pidgin-packages.nix { inherit pidgin; };
+> Cross-compilation (`pkgsCross.gnu64.linuxPackages.trelay` on aarch64-linux) fails: https://termbin.com/mvc1 Let me know if you need me to test anything since this requires cross-compiling the entire distro kernel
 
-let's not add this, instead lets make people use pidginPackages to save some complexity
+Hmm...
+> make[1]: *** No rule to make target '/nix/store/s9g19mcasy6y28jayc9mwpwbwd5mkkpd-linux-x86_64-unknown-linux-gnu-6.1.38-dev/lib/modules/6.1.38/source/arch/arm64/Makefile'.  Stop.
+
+I am not that familar with cross compiling, but the logs read like there is a Makefile missing, which seems to not be trelay's, 
+If possible can you give me a overview of the directory tree? Something seems wrong here, and that doesnt seem to be a issue with source code
