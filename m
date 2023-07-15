@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages3.poppler-qt5: 21.1.0 -> 21.3.0
-Date: Sat, 15 Jul 2023 10:07:59 +0000
-Message-ID: <243036.merged.1689415679@nixpkgs.nixlore.dev>
-In-Reply-To: <243036@nixpkgs.nixlore.dev>
-References: <243036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernelshark: 2.2.0 -> 2.2.1
+Date: Sat, 15 Jul 2023 10:30:26 +0000
+Message-ID: <242922.c1636731131@nixpkgs.nixlore.dev>
+In-Reply-To: <242922@nixpkgs.nixlore.dev>
+References: <242922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243036
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242922#issuecomment-1636731131
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1a82c1e406192859ef6b94b158573c4e45835a9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2427
