@@ -1,44 +1,22 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
-Date: Sat, 15 Jul 2023 15:01:17 +0000
-Message-ID: <241537.c1636794343@nixpkgs.nixlore.dev>
-In-Reply-To: <241537@nixpkgs.nixlore.dev>
-References: <241537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lomiri.geonames: init at 0.3.0
+Date: Sat, 15 Jul 2023 15:46:59 +0000
+Message-ID: <241259.c1636806107@nixpkgs.nixlore.dev>
+In-Reply-To: <241259@nixpkgs.nixlore.dev>
+References: <241259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#issuecomment-1636794343
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241259#issuecomment-1636806107
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 241259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  26 packages built:
+  4 packages built:
 
-- python310Packages.anyqt
-- python310Packages.anyqt.dist
-- python310Packages.baycomp
-- python310Packages.baycomp.dist
-- python310Packages.opentsne
-- python310Packages.opentsne.dist
-- python310Packages.orange-canvas-core
-- python310Packages.orange-canvas-core.dist
-- python310Packages.orange-widget-base
-- python310Packages.orange-widget-base.dist
-- python310Packages.orange3
-- python310Packages.orange3.dist
-- python310Packages.qasync
-- python310Packages.qasync.dist
-- python310Packages.serverfiles
-- python310Packages.serverfiles.dist
-- python311Packages.anyqt
-- python311Packages.anyqt.dist
-- python311Packages.baycomp
-- python311Packages.baycomp.dist
-- python311Packages.opentsne
-- python311Packages.opentsne.dist
-- python311Packages.qasync
-- python311Packages.qasync.dist
-- python311Packages.serverfiles
-- python311Packages.serverfiles.dist
+- lomiri.geonames
+- lomiri.geonames.bin
+- lomiri.geonames.dev
+- lomiri.geonames.doc
