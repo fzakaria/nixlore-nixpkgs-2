@@ -1,25 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 1.39.1 -> 1.40.0
-Date: Sat, 15 Jul 2023 11:06:59 +0000
-Message-ID: <238073.c1636737021@nixpkgs.nixlore.dev>
-In-Reply-To: <238073@nixpkgs.nixlore.dev>
-References: <238073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go_1_21: init at 1.21rc3
+Date: Sat, 15 Jul 2023 12:51:50 +0000
+Message-ID: <238100.rc1264404941@nixpkgs.nixlore.dev>
+In-Reply-To: <238100.patch.c90465a408b0@nixpkgs.nixlore.dev>
+References: <238100@nixpkgs.nixlore.dev> <238100.patch.c90465a408b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238073#issuecomment-1636737021
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100#discussion_r1264404941
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+> @@ -85,6 +87,7 @@ let
+>        runHook preConfigure
+>        export GOCACHE=$TMPDIR/go-cache
+>        export GOPATH="$TMPDIR/go"
+> +      export GOPROXY="''${GOPROXY:-direct}" # respect impureEnvVars
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-238073-to-release-23.05 origin/release-23.05
-cd .worktree/backport-238073-to-release-23.05
-git checkout -b backport-238073-to-release-23.05
-ancref=$(git merge-base d403dd77cedc41b31bfe99564c08fdcfddcc05aa 701679e94e40ab4c3e08c4246e4ec9ee173e0e7a)
-git cherry-pick -x $ancref..701679e94e40ab4c3e08c4246e4ec9ee173e0e7a
-```
+Personally I think keeping it default (and making it overridable is better. Having sumdb backed checking seems like a win to me.
