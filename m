@@ -1,41 +1,128 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Paddlepaddle init
-Date: Sat, 15 Jul 2023 03:48:45 +0000
-Message-ID: <243583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.paddlepaddle: init at 2.5.0
+Date: Sat, 15 Jul 2023 03:48:46 +0000
+Message-ID: <243583.patch.5940fb26cad4@nixpkgs.nixlore.dev>
+In-Reply-To: <243583@nixpkgs.nixlore.dev>
+References: <243583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243583/commits/5940fb26cad424b661ea19e2d7f16951d7f51148
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-having an initial stab at paddlepaddle.
-This is far from perfect.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243583
-base-commit: 01cccba7ec9fd9b48ec5c218cb25dde8111be05d
+ .../paddlepaddle/binary-hashes.nix            | 24 ++++++++
+ .../python-modules/paddlepaddle/default.nix   | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/paddlepaddle/binary-hashes.nix
+ create mode 100644 pkgs/development/python-modules/paddlepaddle/default.nix
+
+diff --git a/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix b/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix
+new file mode 100644
+index 000000000000..a07e4e611089
+--- /dev/null
++++ b/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix
+@@ -0,0 +1,24 @@
++{ pythonVersion, system }:
++let
++  all = {
++    x86_64-linux = {
++      platform = "manylinux1_x86_64";
++      hashes = {
++        cp39 = "sha256-Yu/FWoMhYp+behAth/jH0FKlf2LJr8TyvL9MBwmuews=";
++        cp310 = "sha256-O7d/5LY2dEMf5gW5WrN3xzIIEi2vT0RWoMeVOk5lATk=";
++      };
++    };
++    x86_64-darwin = {
++      platform = "macosx_10_9_x86_64";
++      hashes = {
++        cp39 = "sha256-5g9b2gC6uosMpoJiobpj8yToIS6ifAFRvLEqnc/o/QQ=";
++        cp310 = "sha256-2c1hjwNCOOOx9tVfBk+Pyk/pF0m/2tAmRsBH91834eM=";
++      };
++    };
++  };
++  selected = all."${system}";
++in
++{
++  hash = selected.hashes."${pythonVersion}";
++  platform = selected.platform;
++}
+diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
+new file mode 100644
+index 000000000000..13aa1abf6ba2
+--- /dev/null
++++ b/pkgs/development/python-modules/paddlepaddle/default.nix
+@@ -0,0 +1,57 @@
++{ stdenv
++, lib
++, buildPythonPackage
++, fetchPypi
++, python
++, pythonOlder
++, pythonAtLeast
++# runtime dependencies
++, httpx
++, numpy
++, protobuf
++, pillow
++, decorator
++, astor
++, paddle-bfloat
++, opt-einsum
++}:
++
++let
++  pname = "paddlepaddle";
++  version = "2.5.0";
++  format = "wheel";
++  pyShortVersion = "cp${builtins.replaceStrings ["."] [""] python.pythonVersion}";
++  hashAndPlatform = import ./binary-hashes.nix { pythonVersion = pyShortVersion; system = stdenv.system; };
++  src = fetchPypi ({
++    inherit pname version format;
++    dist = pyShortVersion;
++    python = pyShortVersion;
++    abi = pyShortVersion;
++  } // hashAndPlatform);
++in
++buildPythonPackage {
++  inherit pname version format src;
++
++  disabled = pythonOlder "3.9" || pythonAtLeast "3.11";
++
++  propagatedBuildInputs = [
++    httpx
++    numpy
++    protobuf
++    pillow
++    decorator
++    astor
++    paddle-bfloat
++    opt-einsum
++  ];
++
++  pythonImportsCheck = [ "paddle" ];
++
++  meta = with lib; {
++    description = "PArallel Distributed Deep LEarning: Machine Learning Framework from Industrial Practice （『飞桨』核心框架，深度学习&机器学习高性能单机、分布式训练和跨平台部署";
++    homepage = "https://github.com/PaddlePaddle/Paddle";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ happysalada ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4a0a5594983f..6772178237aa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1173,6 +1173,8 @@ self: super: with self; {
+ 
+   paddle2onnx = callPackage ../development/python-modules/paddle2onnx { };
+ 
++  paddlepaddle = callPackage ../development/python-modules/paddlepaddle { };
++
+   pulumi = callPackage ../development/python-modules/pulumi { inherit (pkgs) pulumi; };
+ 
+   pulumi-aws = callPackage ../development/python-modules/pulumi-aws { };
