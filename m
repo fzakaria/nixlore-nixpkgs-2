@@ -1,74 +1,30 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python310Packages.requests-mock: 1.10.0 -> 1.11.0
-Date: Sun, 16 Jul 2023 21:07:52 +0000
-Message-ID: <243863.patch.67d8fed633fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] nix-prefetch-git: add sri-hash to output
+Date: Sun, 16 Jul 2023 21:07:53 +0000
+Message-ID: <243863.patch.0142902fc47c@nixpkgs.nixlore.dev>
 In-Reply-To: <243863@nixpkgs.nixlore.dev>
 References: <243863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/67d8fed633fbbefa33e22a7997ffacc59eae440c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/0142902fc47c001e00a27309255a86b8e75697d0
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/requests-mock/default.nix  | 29 ++++++++++++-------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ pkgs/build-support/fetchgit/nix-prefetch-git | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/requests-mock/default.nix b/pkgs/development/python-modules/requests-mock/default.nix
-index 031bf93faa6f..4e72ce67364a 100644
---- a/pkgs/development/python-modules/requests-mock/default.nix
-+++ b/pkgs/development/python-modules/requests-mock/default.nix
-@@ -1,33 +1,40 @@
--{ lib, buildPythonPackage, fetchPypi, python
--, mock
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fixtures
- , purl
-+, pytestCheckHook
-+, python
- , requests
-+, requests-futures
- , six
--, testrepository
- , testtools
--, pytest
- }:
- 
- buildPythonPackage rec {
-   pname = "requests-mock";
--  version = "1.10.0";
-+  version = "1.11.0";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WcnDJBmp+xroPsJC2Y6InEW9fXpl1IN1zCQ+wIRBZYs=";
-+    hash = "sha256-7xC1crSJpfKOCbcIaXIIxKOyuJ74Cp8BWENA6jV+w8Q=";
-   };
- 
--  patchPhase = ''
--    sed -i 's@python@${python.interpreter}@' .testr.conf
--  '';
--
-   propagatedBuildInputs = [ requests six ];
- 
--  nativeCheckInputs = [ mock purl testrepository testtools pytest ];
-+  nativeCheckInputs = [
-+    fixtures
-+    purl
-+    pytestCheckHook
-+    requests-futures
-+    testtools
-+  ];
- 
-   meta = with lib; {
-     description = "Mock out responses from the requests package";
-     homepage = "https://requests-mock.readthedocs.io";
-+    changelog = "https://github.com/jamielennox/requests-mock/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = [ ];
-   };
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index ae2e3600800b..79ab699bcc25 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -390,6 +390,7 @@ print_results() {
+   "date": "$(json_escape "$commitDateStrict8601")",
+   "path": "$(json_escape "$finalPath")",
+   "$(json_escape "$hashType")": "$(json_escape "$hash")",
++  "hash": "$(nix-hash --to-sri --type $hashType $hash)",
+   "fetchLFS": $([[ -n "$fetchLFS" ]] && echo true || echo false),
+   "fetchSubmodules": $([[ -n "$fetchSubmodules" ]] && echo true || echo false),
+   "deepClone": $([[ -n "$deepClone" ]] && echo true || echo false),
