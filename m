@@ -1,10 +1,12 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inadyn: explicitly set localstatedir & sysconfdir
-Date: Sun, 16 Jul 2023 08:59:51 +0000
-Message-ID: <243785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inadyn: explicitly set localstatedir & sysconfdir
+Date: Sun, 16 Jul 2023 08:59:52 +0000
+Message-ID: <243785.patch.6d49e50f5f25@nixpkgs.nixlore.dev>
+In-Reply-To: <243785@nixpkgs.nixlore.dev>
+References: <243785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243785/commits/6d49e50f5f25ec1325da8ac622f32795fac5355c
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +16,24 @@ Otherwise this service will fail to start with:
 
   inadyn[600988]: No write permission to /nix/store/pw5mi9rcrfwihwp4yr8azn91lvqzh07q-inadyn-2.11.0/var/run, aborting.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Rouven Czerwinski <rouven@czerwinskis.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243785
-base-commit: 16c3a09e829f338303ed210c984c0dc7b9e33cef
+ pkgs/tools/networking/inadyn/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/networking/inadyn/default.nix b/pkgs/tools/networking/inadyn/default.nix
+index 202f3cb2c89a..bf33bd4d2a36 100644
+--- a/pkgs/tools/networking/inadyn/default.nix
++++ b/pkgs/tools/networking/inadyn/default.nix
+@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ gnutls libite libconfuse ];
+ 
++  configureFlags = [
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++  ];
++
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
