@@ -1,62 +1,40 @@
-From: "James Williams" <jamesphwilliams@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-generate-from-cpan: generate SRI hashes
-Date: Sun, 16 Jul 2023 08:24:05 +0000
-Message-ID: <243781.patch.9aabc9f7f3e0@nixpkgs.nixlore.dev>
-In-Reply-To: <243781@nixpkgs.nixlore.dev>
-References: <243781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pict-rs: Use main ffmpeg attribute
+Date: Sun, 16 Jul 2023 08:35:10 +0000
+Message-ID: <243782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243781/commits/9aabc9f7f3e07ebb07537b6c95fb954af4c3a9a0
-X-GitHub-Login: jamespwilliams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243782
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/nix-generate-from-cpan.pl | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/maintainers/scripts/nix-generate-from-cpan.pl b/maintainers/scripts/nix-generate-from-cpan.pl
-index ce0599dda0e7..6754f79009ec 100755
---- a/maintainers/scripts/nix-generate-from-cpan.pl
-+++ b/maintainers/scripts/nix-generate-from-cpan.pl
-@@ -6,6 +6,7 @@ use warnings;
- 
- use CPAN::Meta();
- use CPANPLUS::Backend();
-+use MIME::Base64;
- use Module::CoreList;
- use Getopt::Long::Descriptive qw( describe_options );
- use JSON::PP qw( encode_json );
-@@ -354,6 +355,11 @@ sub render_license {
-     return $license_line;
- }
- 
-+sub sha256_to_sri {
-+    my ($sha256) = @_;
-+    return "sha256-" . encode_base64(pack("H*", $sha256), '');
-+}
-+
- my ( $opt, $module_name ) = handle_opts();
- 
- Log::Log4perl->easy_init(
-@@ -380,8 +386,9 @@ INFO( "package: ", $module->package, " (", "$pkg_name-$pkg_version", ", ", $attr
- INFO( "path: ",    $module->path );
- 
- my $tar_path = $module->fetch();
-+my $sri_hash = sha256_to_sri($module->status->checksum_value);
- INFO( "downloaded to: ", $tar_path );
--INFO( "sha-256: ",       $module->status->checksum_value );
-+INFO( "hash: ", $sri_hash );
- 
- my $pkg_path = $module->extract();
- INFO( "unpacked to: ", $pkg_path );
-@@ -436,7 +443,7 @@ print <<EOF;
-     version = "$pkg_version";
-     src = fetchurl {
-       url = "mirror://cpan/${\$module->path}/${\$module->package}";
--      sha256 = "${\$module->status->checksum_value}";
-+      hash = "$sri_hash";
-     };
- EOF
- print <<EOF if scalar @build_deps > 0;
+Don't build against ffmpeg-4.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243782
+base-commit: 9f57f0f31df8e35a40c2cbb3346f41c33cef8914
