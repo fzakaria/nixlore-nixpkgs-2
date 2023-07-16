@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotemup" <dotemup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylogout: init at unstable-2023-06-09
-Date: Sun, 16 Jul 2023 19:50:32 +0000
-Message-ID: <242774.merged.1689537032@nixpkgs.nixlore.dev>
-In-Reply-To: <242774@nixpkgs.nixlore.dev>
-References: <242774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaac: init at 1.0-beta182
+Date: Sun, 16 Jul 2023 19:58:59 +0000
+Message-ID: <242764.c1637177618@nixpkgs.nixlore.dev>
+In-Reply-To: <242764@nixpkgs.nixlore.dev>
+References: <242764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242774
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242764#issuecomment-1637177618
+X-GitHub-Login: dotemup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 584f1323d98d13bfb34768caf404eef79056ea90.
+Updated with combined commit for adding package to top-level.
