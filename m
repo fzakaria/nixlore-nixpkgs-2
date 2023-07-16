@@ -1,38 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docs/python: clarify allowance of using toosl to autogenerate packages
-Date: Sun, 16 Jul 2023 19:57:29 +0000
-Message-ID: <243848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docs/python: clarify allowance of using toosl to autogenerate packages
+Date: Sun, 16 Jul 2023 19:57:30 +0000
+Message-ID: <243848.patch.0a47d548015e@nixpkgs.nixlore.dev>
+In-Reply-To: <243848@nixpkgs.nixlore.dev>
+References: <243848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243848/commits/0a47d548015ec7a2306c545ec1cf060348e7885e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243848
-base-commit: 1b54927c85f63a5f8c2180de730f89c96540c018
+ doc/languages-frameworks/python.section.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 23c8526787b7..947ce6028659 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1514,11 +1514,11 @@ Note: There is a boolean value `lib.inNixShell` set to `true` if nix-shell is in
+ 
+ ### Tools {#tools}
+ 
+-Packages inside nixpkgs are written by hand. However many tools exist in
+-community to help save time. No tool is preferred at the moment.
++Packages inside nixpkgs must use the `buildPythonPackage` or `buildPythonApplication` function directly,
++because we can only provide security support for non-vendored dependencies.
+ 
+-- [nixpkgs-pytools](https://github.com/nix-community/nixpkgs-pytools)
+-- [poetry2nix](https://github.com/nix-community/poetry2nix)
++We recommend [nix-init](https://github.com/nix-community/nix-init) for creating new python packages within nixpkgs,
++as it already prefetches the source, parses dependencies for common formats and prefills most things in `meta`.
+ 
+ ### Deterministic builds {#deterministic-builds}
+ 
