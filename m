@@ -1,27 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: 3.7.0 -> 3.7.1 and add package tests
-Date: Sun, 16 Jul 2023 20:57:35 +0000
-Message-ID: <243422.rc1264746369@nixpkgs.nixlore.dev>
-In-Reply-To: <243422.patch.bfe4db82ae0c@nixpkgs.nixlore.dev>
-References: <243422@nixpkgs.nixlore.dev> <243422.patch.bfe4db82ae0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
+Date: Sun, 16 Jul 2023 22:15:12 +0000
+Message-ID: <243071.rc1264755078@nixpkgs.nixlore.dev>
+In-Reply-To: <243071.rc1264417012@nixpkgs.nixlore.dev>
+References: <243071@nixpkgs.nixlore.dev> <243071.rc1264417012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243422#discussion_r1264746369
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#discussion_r1264755078
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/tests.nix b/pkgs/development/libraries/gdal/tests.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+> @@ -28,27 +32,32 @@ stdenv.mkDerivation rec {
 > [...]
-> +  inherit (gdal) pname version;
-> +
-> +in
-> +runCommand "${pname}-tests" {
-> +  nativeBuildInputs = [ gdal ];
-> +  meta.timeout = 60;
-> +} ''
-> +    # test version
+> -    libjpeg libgphoto2 libraw libftdi1 libdc1394 ffmpeg fftw
+> +    libjpeg libgphoto2 libraw.dev libraw.lib libftdi1 libdc1394 ffmpeg fftw
+> +    limesuite libraw1394 udev
+>    ] ++ lib.optionals withFirmware [
+>      firmware
+>    ];
+>  
+> +  patches = [
 
-Is there an implicit `errexit` here, or should it be set?
+Ahhh sorry, you've added it in indi-firmware which actually fixes the issue much more elegantly. Should have checked first. Have changed it according to your suggestion! :)
