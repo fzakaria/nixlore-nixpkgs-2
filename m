@@ -1,15 +1,22 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: adapt and update to 3.0.7
-Date: Sun, 16 Jul 2023 09:31:31 +0000
-Message-ID: <243779.c1637035892@nixpkgs.nixlore.dev>
-In-Reply-To: <243779@nixpkgs.nixlore.dev>
-References: <243779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fairscale: remove python ref to ninja
+Date: Sun, 16 Jul 2023 09:46:06 +0000
+Message-ID: <243773.rc1264650777@nixpkgs.nixlore.dev>
+In-Reply-To: <243773.patch.8383d6bc5f37@nixpkgs.nixlore.dev>
+References: <243773@nixpkgs.nixlore.dev> <243773.patch.8383d6bc5f37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243779#issuecomment-1637035892
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243773#discussion_r1264650777
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this update changed icon name from lunarclient.png to a very generic launcher.png, not sure if this will conflict with anything but I left it as it is
+> diff --git a/pkgs/development/python-modules/fairscale/default.nix b/pkgs/development/python-modules/fairscale/default.nix
+> @@ -30,10 +30,13 @@ buildPythonPackage {
+>      hash = "sha256-L2Rl/qL6l0OLAofygzJBGQdp/2ZrgDFarwZRjyAR3dw=";
+>    };
+>  
+> +  # setup.py dependends on ninja python dependency, but we have the binary in nixpkgs
+
+dependends => depends
