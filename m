@@ -1,38 +1,39 @@
 From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] vulkan-tools-lunarg: 1.3.250 -> 1.3.257
-Date: Sun, 16 Jul 2023 08:22:20 +0000
-Message-ID: <243780.patch.2b9305b82791@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] spirv-headers: 1.3.250 -> 1.3.257
+Date: Sun, 16 Jul 2023 08:22:21 +0000
+Message-ID: <243780.patch.bf8d8ea7c826@nixpkgs.nixlore.dev>
 In-Reply-To: <243780@nixpkgs.nixlore.dev>
 References: <243780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780/commits/2b9305b8279116a35b9c7528bfaa143e01135d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780/commits/bf8d8ea7c82628b54d3fc36cee10618639145318
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/vulkan-tools-lunarg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/spirv-headers/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
-index 8dec2e5130e7..a9947c40a85b 100644
---- a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
-+++ b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/development/libraries/spirv-headers/default.nix b/pkgs/development/libraries/spirv-headers/default.nix
+index 431bb3e4d0db..c45de5a8eea3 100644
+--- a/pkgs/development/libraries/spirv-headers/default.nix
++++ b/pkgs/development/libraries/spirv-headers/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "vulkan-tools-lunarg";
--  version = "1.3.250";
+   pname = "spirv-headers";
+-  version = "1.3.250.1";
 +  version = "1.3.257";
  
    src = fetchFromGitHub {
-    owner = "LunarG";
-    repo = "VulkanTools";
-    rev = "v${version}";
--   hash = "sha256-oI2ITvciuE/f8ojFpIwcH+HnYCasz43nKkER3wJxX+c=";
-+   hash = "sha256-I3H47DCxVlbHjl+2plmqIJdgnpXfnGESJgrsZ8CcmD0=";
-    fetchSubmodules = true;
-  };
+     owner = "KhronosGroup";
+     repo = "SPIRV-Headers";
+-    rev = "sdk-${version}";
+-    hash = "sha256-5mVcbOAuzux/Yuo0NMwZRTsdQr46UxjrtMhT5mPHyCQ=";
++    rev = "tmp-${version}";
++    hash = "sha256-PcUC9kF+NrzQrb82/GuubrSOqq504TA0uxla39Sxn5w=";
+   };
  
+   nativeBuildInputs = [ cmake ];
