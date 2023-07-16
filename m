@@ -1,17 +1,22 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
-Date: Sun, 16 Jul 2023 14:04:25 +0000
-Message-ID: <243533.r1531748698@nixpkgs.nixlore.dev>
-In-Reply-To: <243533@nixpkgs.nixlore.dev>
-References: <243533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitea-actions-runner: 0.1.8 -> 0.2.3
+Date: Sun, 16 Jul 2023 14:29:56 +0000
+Message-ID: <243539.r1531752642@nixpkgs.nixlore.dev>
+In-Reply-To: <243539@nixpkgs.nixlore.dev>
+References: <243539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#pullrequestreview-1531748698
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243539#pullrequestreview-1531752642
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-After this, I think the only things needed before merge are squashing/splitting the commits into two, one for adding yourself as a maintainer and one for everything else, then it'll be ready for merge (in my view)
+Thanks.
+
+I went ahead and manually verified that the runner registers properly. 
+Really looking forward to merging #228815 soon (as v1.20 seems to be around the corner).
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
