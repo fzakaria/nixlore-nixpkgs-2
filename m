@@ -1,60 +1,50 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nimPackages.ws: init 0.5.0
-Date: Sun, 16 Jul 2023 13:27:36 +0000
-Message-ID: <243803.patch.5618a3ee6607@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nimPackages.regex: eeefb4f -> 0.20.2
+Date: Sun, 16 Jul 2023 13:27:37 +0000
+Message-ID: <243803.patch.2517cc70db45@nixpkgs.nixlore.dev>
 In-Reply-To: <243803@nixpkgs.nixlore.dev>
 References: <243803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243803/commits/5618a3ee66074d10ba8e91c4e36a28c9f52848cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243803/commits/2517cc70db4520430d5972f35d0b1733fb92718b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/nim-packages/ws/default.nix | 21 ++++++++++++++++++++
- pkgs/top-level/nim-packages.nix              |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/nim-packages/ws/default.nix
+ .../nim-packages/regex/default.nix            | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/nim-packages/ws/default.nix b/pkgs/development/nim-packages/ws/default.nix
-new file mode 100644
-index 000000000000..704d6d936bda
---- /dev/null
-+++ b/pkgs/development/nim-packages/ws/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildNimPackage, fetchFromGitHub }:
-+
+diff --git a/pkgs/development/nim-packages/regex/default.nix b/pkgs/development/nim-packages/regex/default.nix
+index 091377eb1f2e..03e4315a2c80 100644
+--- a/pkgs/development/nim-packages/regex/default.nix
++++ b/pkgs/development/nim-packages/regex/default.nix
+@@ -1,8 +1,20 @@
+-{ fetchFromGitHub }:
++{ lib, buildNimPackage, fetchFromGitHub, unicodedb }:
+ 
+-fetchFromGitHub {
+-  owner = "nitely";
+-  repo = "nim-regex";
+-  rev = "eeefb4f";
+-  sha256 = "13gn0qhnxz07474kv94br5qlac9j8pz2555fk83538fiq83vgbm5";
+-}
 +buildNimPackage (finalAttrs: {
-+  pname = "ws";
-+  version = "0.5.0";
++  pname = "regex";
++  version = "0.20.2";
 +  src = fetchFromGitHub {
-+    owner = "treeform";
-+    repo = "ws";
-+    rev = finalAttrs.version;
-+    hash = "sha256-3wVi6CjMTjcc5MJEozJN6W3TuYDb53w2MDCsv6lMH0k=";
++    owner = "nitely";
++    repo = "nim-regex";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-VViDf0uD6bj9WOO827NRbLUt+PgBPEmz/A/DDRCrHpc=";
 +  };
-+  preCheck = ''
-+    rm tests/test_ws.nim tests/test_timeout.nim
-+  '';
++  propagatedBuildInputs = [ unicodedb ];
++  doCheck = false;
 +  meta = finalAttrs.src.meta // {
-+    description = "Simple WebSocket library for Nim";
-+    homepage = "https://github.com/treeform/ws";
++    description = "Pure Nim regex engine";
++    homepage = "https://github.com/nitely/nim-regex";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ ehmry ];
 +  };
 +})
-diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index 9b45284b5e88..9bd4db77d2e9 100644
---- a/pkgs/top-level/nim-packages.nix
-+++ b/pkgs/top-level/nim-packages.nix
-@@ -132,6 +132,8 @@ lib.makeScope newScope (self:
- 
-     vmath = callPackage ../development/nim-packages/vmath { };
- 
-+    ws = callPackage ../development/nim-packages/ws { };
-+
-     x11 = callPackage ../development/nim-packages/x11 { };
- 
-     zippy = callPackage ../development/nim-packages/zippy { };
