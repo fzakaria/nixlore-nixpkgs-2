@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] submitting-changes.chapter.md: explain *why* we have three branches
-Date: Wed, 12 Jul 2023 20:06:04 +0000
-Message-ID: <225920.c1633136691@nixpkgs.nixlore.dev>
-In-Reply-To: <225920@nixpkgs.nixlore.dev>
-References: <225920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [WIP] SuperSlicer 2.4.58.5 and SuperSlicer 2.5.59.2
+Date: Sun, 16 Jul 2023 02:17:54 +0000
+Message-ID: <225817.c1636952465@nixpkgs.nixlore.dev>
+In-Reply-To: <225817@nixpkgs.nixlore.dev>
+References: <225817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225920#issuecomment-1633136691
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225817#issuecomment-1636952465
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I panic-reverted this thinking that I had broken CI on master, but on closer inspection it seems GitHub was putting big red Xes in my notifications list for stale versions of this PR.
-
-Resubmitted as https://github.com/NixOS/nixpkgs/pull/243140
+When this gets merged please mark [#222788](https://github.com/NixOS/nixpkgs/issues/222788) as closed.
