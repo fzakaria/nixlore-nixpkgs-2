@@ -1,25 +1,42 @@
-From: "akho" <akho@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcl: fix #243831
-Date: Sun, 16 Jul 2023 19:41:09 +0000
-Message-ID: <243838.c1637173746@nixpkgs.nixlore.dev>
-In-Reply-To: <243838@nixpkgs.nixlore.dev>
-References: <243838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm2-tss: remove space from patch name
+Date: Sun, 16 Jul 2023 19:43:41 +0000
+Message-ID: <243846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243838#issuecomment-1637173746
-X-GitHub-Login: akho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243846
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reading and your comments!
+###### Description of changes
 
-> 1. A personal opinion that this would be better as a patch file. The patch can have more surrounding context and in some cases can warn us if upstream changes their code in such a way that requires updating it.
+This seems unintentional and can even cause subtle issues in certain scenarios:
 
-I thought about this a bit and looked at prior art (`rg zoneinfo pkgs/`). It seems that both approaches are present in Nixpkgs, and I found it easier to use `substituteInPlace` once, rather than having a patch with `@tzdata@` or smth and then a `substituteAll` on top.
+> error: store path '5ck2cr1kqkkkv2qbr7iz7bi4qky5jpdm-skip-test-fapi-fix-provisioning-with template-if-no-certificate-available.patch' contains illegal character ' '
 
-I may be wrong though.
+###### Things done
 
-> 2. How difficult would it be to write a test that can check the output from the repro?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I don’t have experience writing tests in Nixpkgs. Shouldn’t be hard though. Is there a helpful blog post I could read to learn?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243846
+base-commit: 6cee3b5893090b0f5f0a06b4cf42ca4e60e5d222
