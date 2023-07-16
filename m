@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] fluidsynth: 2.3.2 -> 2.3.3
-Date: Sun, 16 Jul 2023 21:06:34 +0000
-Message-ID: <243863.patch.caa52ee13b8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] libassuan: 2.5.5 -> 2.5.6
+Date: Sun, 16 Jul 2023 21:06:35 +0000
+Message-ID: <243863.patch.1fe50e1e56de@nixpkgs.nixlore.dev>
 In-Reply-To: <243863@nixpkgs.nixlore.dev>
 References: <243863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/caa52ee13b8e5528c92e7d02a89fe1cf7b83c44d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/1fe50e1e56dea88de09dc8e8ecb9dbef2a55d22a
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/fluidsynth/default.nix | 4 ++--
+ pkgs/development/libraries/libassuan/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
-index 41ee34847a84..07cde156db68 100644
---- a/pkgs/applications/audio/fluidsynth/default.nix
-+++ b/pkgs/applications/audio/fluidsynth/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/libraries/libassuan/default.nix b/pkgs/development/libraries/libassuan/default.nix
+index a807226f75ab..60c13040ae5e 100644
+--- a/pkgs/development/libraries/libassuan/default.nix
++++ b/pkgs/development/libraries/libassuan/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "fluidsynth";
--  version = "2.3.2";
-+  version = "2.3.3";
+   pname = "libassuan";
+-  version = "2.5.5";
++  version = "2.5.6";
  
-   src = fetchFromGitHub {
-     owner = "FluidSynth";
-     repo = "fluidsynth";
-     rev = "v${version}";
--    sha256 = "sha256-BSJu3jB7b5G2ThXBUHUNnBGl55EXe3nIzdBdgfOWDSM=";
-+    sha256 = "sha256-RqhlpvMbRSwdcY2uuFAdJnihN3aObcLVMuvCZ294dgo=";
+   src = fetchurl {
+     url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-jowvzJgvnKZ9y7HZXi3HRrFzmkZovCCzo8W+Yy7bNOQ=";
++    sha256 = "sha256-6f0nIY1TlJBOTjl4j5sXQnEcPmtBaJoxqjOAvVqk9CY=";
    };
  
-   outputs = [ "out" "dev" "man" ];
+   outputs = [ "out" "dev" "info" ];
