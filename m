@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin: put packages in a different scope
-Date: Sun, 16 Jul 2023 00:05:16 +0000
-Message-ID: <243679.rc1264586187@nixpkgs.nixlore.dev>
-In-Reply-To: <243679.rc1264583080@nixpkgs.nixlore.dev>
-References: <243679@nixpkgs.nixlore.dev> <243679.rc1264583080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgrx: 0.9.7 -> 0.9.8
+Date: Sun, 16 Jul 2023 00:08:09 +0000
+Message-ID: <243702.merged.1689466089@nixpkgs.nixlore.dev>
+In-Reply-To: <243702@nixpkgs.nixlore.dev>
+References: <243702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243679#discussion_r1264586187
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243702
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/pidgin-packages.nix b/pkgs/top-level/pidgin-packages.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +lib.makeScope newScope (self:
-> +  let callPackage = self.callPackage;
-> +  in {
-> +    pidgin = callPackage ../applications/networking/instant-messengers/pidgin {
-> +      withOpenssl = config.pidgin.openssl or true;
-> +      withGnutls = config.pidgin.gnutls or false;
-> +      plugins = [];
-
-passed as a scope element like how it is in lua instead of passing as callPackage argument
+Merged into master as 94d1f330eee4c26e42ec04789f417b5c96418d41.
