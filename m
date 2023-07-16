@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Rotaerk" <Rotaerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Sun, 16 Jul 2023 19:05:05 +0000
-Message-ID: <177578.c1637164790@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jul 2023 19:21:16 +0000
+Message-ID: <177578.c1637168922@nixpkgs.nixlore.dev>
 In-Reply-To: <177578@nixpkgs.nixlore.dev>
 References: <177578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1637164790
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1637168922
+X-GitHub-Login: Rotaerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually we would make the alias throw an error saying the package was renamed.
+That seems like a good idea; how do you do that?
