@@ -1,55 +1,43 @@
-From: "Basile Henry" <bjm.henry@gmail.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raylib: Fix audio
-Date: Sun, 16 Jul 2023 20:04:29 +0000
-Message-ID: <243851.patch.6fc1dc08de8e@nixpkgs.nixlore.dev>
-In-Reply-To: <243851@nixpkgs.nixlore.dev>
-References: <243851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rio: 0.0.8 -> 0.0.9
+Date: Sun, 16 Jul 2023 20:04:36 +0000
+Message-ID: <243852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243851/commits/6fc1dc08de8e63188888cb0dff0b28c53886181d
-X-GitHub-Login: basile-henry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243852
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When upgrading from `4.2.0` to `4.5.0` in #243155 the audio fix was
-removed. This fix didn't apply properly any more, because the `cmake`
-build in `4.5.0` is producing shared objects with the wrong version in
-the name.
+###### Description of changes
 
-The commit https://github.com/raysan5/raylib/commit/0d4db7ad7f6fd442ed165ebf8ab8b3f4033b04e7
-which fixes the versioning issue does not appear to have made it into
-the `4.5.0` tag.
+- rio: 0.0.8 -> 0.0.9
+- rio: add nixosTests support using terminal-emulators existing set
+- rio: install new terminfo file
+- rio: replace gitUpdater with nix-update-script
 
-Removing the audio fix did actually makes the project compile, however
-when running games built against `raylib`, no audio device was found.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/raylib/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
-index 7dbd272e436f..5af34139f930 100644
---- a/pkgs/development/libraries/raylib/default.nix
-+++ b/pkgs/development/libraries/raylib/default.nix
-@@ -37,6 +37,21 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.tests = [ raylib-games ];
- 
-+  patches = [
-+    # Patch version in CMakeList to 4.5.0
-+    # Remove this when updating to a new revision
-+    (fetchpatch {
-+      url = "https://github.com/raysan5/raylib/commit/0d4db7ad7f6fd442ed165ebf8ab8b3f4033b04e7.patch";
-+      hash = "sha256-RGokbQAwJAZm2FU2VNwraE3xko8E+RLLFjUfDRXeKhA=";
-+    })
-+  ];
-+
-+  # fix libasound.so/libpulse.so not being found
-+  preFixup = ''
-+    ${lib.optionalString alsaSupport "patchelf --add-needed ${alsa-lib}/lib/libasound.so $out/lib/libraylib.so.${finalAttrs.version}"}
-+    ${lib.optionalString pulseSupport "patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/libraylib.so.${finalAttrs.version}"}
-+  '';
-+
-   meta = with lib; {
-     description = "A simple and easy-to-use library to enjoy videogames programming";
-     homepage = "https://www.raylib.com/";
+GitHub: https://github.com/NixOS/nixpkgs/pull/243852
+base-commit: 898c616e0dd7f650ee6eb30b01b670a42ed33caa
