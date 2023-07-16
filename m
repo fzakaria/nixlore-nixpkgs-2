@@ -1,21 +1,25 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "LuciusofLegend" <LuciusofLegend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrcpy: make server display nicer in nix store diff-closure
-Date: Sun, 16 Jul 2023 17:55:47 +0000
-Message-ID: <243832.r1531778479@nixpkgs.nixlore.dev>
-In-Reply-To: <243832@nixpkgs.nixlore.dev>
-References: <243832@nixpkgs.nixlore.dev>
+Subject: Package request: atlauncher
+Date: Sun, 16 Jul 2023 17:59:15 +0000
+Message-ID: <243836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243832#pullrequestreview-1531778479
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243836
+X-GitHub-Login: LuciusofLegend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-TIL you can name and version a fetchurl call :)
+ATLauncher is a custom Minecraft launcher that allows players to create and install various modpacks.  It's an essential tool for anyone who wants to modify Minecraft.  ATLauncher offers packages for other Linux distributions, so hopefully it's not too big a hassle.
 
-LGTM
+**Metadata**
 
-Reviewed-by: msfjarvis <msfjarvis@users.noreply.github.com>
+* homepage URL: https://atlauncher.com/
+* source URL: https://github.com/ATLauncher/ATLauncher
+* license: GPL-3.0
+* platforms: Windows, MacOSX, Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243836
