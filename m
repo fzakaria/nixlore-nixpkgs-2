@@ -1,42 +1,62 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "dxo" <hi@d-xo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] koka: 2.4.0 -> 2.4.2
-Date: Sun, 16 Jul 2023 20:08:11 +0000
-Message-ID: <243854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koka: 2.4.0 -> 2.4.2
+Date: Sun, 16 Jul 2023 20:08:12 +0000
+Message-ID: <243854.patch.d41ce360cbf7@nixpkgs.nixlore.dev>
+In-Reply-To: <243854@nixpkgs.nixlore.dev>
+References: <243854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243854/commits/d41ce360cbf70c115f793f578a823574b32b2cb6
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumps to the latest version of koka: https://github.com/koka-lang/koka/releases/tag/v2.4.2
-
-I removed the patch to mimalloc for macos, since it no longer applied cleanly, and the version of `random.c` in the mimalloc vendored into 2.4.2 no longer even contains the ifdefs for macos that the old patch targeted. Unfortunately I don't have a macos machine available to test whether patching is still required.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243854
-base-commit: 584f1323d98d13bfb34768caf404eef79056ea90
+ pkgs/development/compilers/koka/default.nix            |  5 ++---
+ .../compilers/koka/kklib-mimalloc-macos-fix.diff       | 10 ----------
+ 2 files changed, 2 insertions(+), 13 deletions(-)
+ delete mode 100644 pkgs/development/compilers/koka/kklib-mimalloc-macos-fix.diff
+
+diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
+index 901830ffb70e..aec856e47d68 100644
+--- a/pkgs/development/compilers/koka/default.nix
++++ b/pkgs/development/compilers/koka/default.nix
+@@ -4,19 +4,18 @@
+ , parsec, process, regex-compat, text, time }:
+ 
+ let
+-  version = "2.4.0";
++  version = "2.4.2";
+   src = fetchFromGitHub {
+     owner = "koka-lang";
+     repo = "koka";
+     rev = "v${version}";
+-    sha256 = "sha256-+evs5g0qrplUMr8zC51GvUx2JXQBYJb39IaI4rC6CSA=";
++    sha256 = "sha256-sVjaIzOxNuBtDswpDl5gLB10Sw945TQAf2ywrKumqqk=";
+     fetchSubmodules = true;
+   };
+   kklib = stdenv.mkDerivation {
+     pname = "kklib";
+     inherit version;
+     src = "${src}/kklib";
+-    patches = [ ./kklib-mimalloc-macos-fix.diff ];
+     nativeBuildInputs = [ cmake ];
+     outputs = [ "out" "dev" ];
+     postInstall = ''
+diff --git a/pkgs/development/compilers/koka/kklib-mimalloc-macos-fix.diff b/pkgs/development/compilers/koka/kklib-mimalloc-macos-fix.diff
+deleted file mode 100644
+index 7d77bfd18afb..000000000000
+--- a/pkgs/development/compilers/koka/kklib-mimalloc-macos-fix.diff
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- kklib/mimalloc/src/random.c	1969-12-31 18:00:01.000000000 -0600
+-+++ kklib/mimalloc/src/random.c.new	2022-01-16 19:43:54.000000000 -0600
+-@@ -195,6 +195,7 @@
+- #elif defined(__APPLE__)
+- #include <AvailabilityMacros.h>
+- #if defined(MAC_OS_X_VERSION_10_10) && MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_10
+-+#include <CommonCrypto/CommonCryptoError.h>
+- #include <CommonCrypto/CommonRandom.h>
+- #endif
+- static bool os_random_buf(void* buf, size_t buf_len) {
