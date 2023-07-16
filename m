@@ -1,15 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: inadyn
-Date: Sun, 16 Jul 2023 14:55:00 +0000
-Message-ID: <242330.c1637113228@nixpkgs.nixlore.dev>
-In-Reply-To: <242330@nixpkgs.nixlore.dev>
-References: <242330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: 2.0.0 -> 2.1.0
+Date: Sun, 16 Jul 2023 16:14:36 +0000
+Message-ID: <242171.merged.1689524076@nixpkgs.nixlore.dev>
+In-Reply-To: <242171@nixpkgs.nixlore.dev>
+References: <242171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242330#issuecomment-1637113228
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242171
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it does. Looking at [inadyn.conf(5)](https://man.archlinux.org/man/inadyn.conf.5.en), inadyn will only update the ip if changed every `period` seconds and always update it every `forced-update` seconds. I'm not clear on how those options behave in oneshot mode.
+Merged into master as 349171e9d18c6848dda4ea25371b58ff8ab79c2b.
