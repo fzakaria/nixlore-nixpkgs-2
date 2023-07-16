@@ -1,25 +1,27 @@
-From: "tymscar" <tymscar@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
-Date: Sun, 16 Jul 2023 15:13:22 +0000
-Message-ID: <243533.rc1264700254@nixpkgs.nixlore.dev>
-In-Reply-To: <243533.rc1264690041@nixpkgs.nixlore.dev>
-References: <243533@nixpkgs.nixlore.dev> <243533.rc1264690041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.speechbrain: init at 0.5.14
+Date: Sun, 16 Jul 2023 15:40:06 +0000
+Message-ID: <243290.rc1264703932@nixpkgs.nixlore.dev>
+In-Reply-To: <243290.rc1263048791@nixpkgs.nixlore.dev>
+References: <243290@nixpkgs.nixlore.dev> <243290.rc1263048791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#discussion_r1264700254
-X-GitHub-Login: tymscar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243290#discussion_r1264703932
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/linux.nix b/pkgs/applications/editors/jetbrains/linux.nix
-> @@ -99,7 +103,9 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
->      jdk=${jdk.home}
->      item=${desktopItem}
->  
-> -    makeWrapper "$out/$pname/bin/${loName}.sh" "$out/bin/${pname}" \
-> +    mv $out/$pname/bin/${loName}.sh $out/$pname/bin/${loName}_wrapped.sh
+> diff --git a/pkgs/development/python-modules/speechbrain/default.nix b/pkgs/development/python-modules/speechbrain/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +, torchaudio
+> +, tqdm
+> +}:
 > +
-> +    makeWrapper "$out/$pname/bin/${loName}_wrapped.sh" "$out/$pname/bin/${loName}.sh" \
+> +buildPythonPackage rec {
+> +  pname = "speechbrain";
+> +  version = "0.5.14";
+> +
 
-I didn't know about wrapProgram. That's very useful! I learned a lot during this PR! Thank you!
+I came to a different conclusion in https://github.com/NixOS/nixpkgs/pull/240234#discussion_r1245021614.
