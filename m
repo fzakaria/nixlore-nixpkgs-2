@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocketbase: 0.16.7 -> 0.16.8
-Date: Sun, 16 Jul 2023 01:16:04 +0000
-Message-ID: <243756.patch.ae38d7dff85b@nixpkgs.nixlore.dev>
-In-Reply-To: <243756@nixpkgs.nixlore.dev>
-References: <243756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin: put packages in a different scope
+Date: Sun, 16 Jul 2023 01:19:46 +0000
+Message-ID: <243679.c1636939937@nixpkgs.nixlore.dev>
+In-Reply-To: <243679@nixpkgs.nixlore.dev>
+References: <243679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243756/commits/ae38d7dff85b3d9c94c5c6561ddc690f0b57c03b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243679#issuecomment-1636939937
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pocketbase/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 243679` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/pocketbase/default.nix b/pkgs/servers/pocketbase/default.nix
-index 43ef21b9ac8f..f65d83c08896 100644
---- a/pkgs/servers/pocketbase/default.nix
-+++ b/pkgs/servers/pocketbase/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "pocketbase";
--  version = "0.16.7";
-+  version = "0.16.8";
- 
-   src = fetchFromGitHub {
-     owner = "pocketbase";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZP1NaxQ7avg4ftLh9PXIEAN8iLrjsc+LcJlrIguIEN0=";
-+    sha256 = "sha256-wZp7WfSdKN9oF6mZsT4QsKvY53MsggbEmBS8TkCFkuU=";
-   };
- 
--  vendorHash = "sha256-d1YGRULQh1LwQaH/44ZrBq2p8E63BhqnWzvpv7RVaqw=";
-+  vendorHash = "sha256-h3lkmpHEMr/aueP+lJpa9HJCidEpm7xSKws28+ZSeQA=";
- 
-   # This is the released subpackage from upstream repo
-   subPackages = [ "examples/base" ];
+  1 package marked as broken and skipped:
+
+- pidginPackages.tdlib-purple
+
+  27 packages built:
+
+- chatty
+- pidgin
+- pidginPackages.pidgin-carbons
+- pidginPackages.pidgin-indicator
+- pidginPackages.pidgin-latex
+- pidginPackages.pidgin-mra
+- pidginPackages.pidgin-msn-pecan
+- pidginPackages.pidgin-opensteamworks
+- pidginPackages.pidgin-osd
+- pidginPackages.pidgin-otr
+- pidginPackages.pidgin-sipe
+- pidginPackages.pidgin-skypeweb
+- pidginPackages.pidgin-window-merge
+- pidginPackages.pidgin-xmpp-receipts
+- pidginPackages.purple-discord
+- pidginPackages.purple-facebook
+- pidginPackages.purple-googlechat
+- pidginPackages.purple-hangouts
+- pidginPackages.purple-lurch
+- pidginPackages.purple-matrix
+- pidginPackages.purple-mm-sms
+- pidginPackages.purple-plugin-pack
+- pidginPackages.purple-signald
+- pidginPackages.purple-slack
+- pidginPackages.purple-vk-plugin
+- pidginPackages.purple-xmpp-http-upload
+- telepathy-haze
