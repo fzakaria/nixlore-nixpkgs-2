@@ -1,37 +1,42 @@
-From: "David Arnold" <david.arnold@iohk.io>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] matrix-synapse-plugins.matrix-http-rendezvous-synapse: fix maturin hook use
-Date: Sun, 16 Jul 2023 20:52:59 +0000
-Message-ID: <243859.patch.670a15018d8e@nixpkgs.nixlore.dev>
-In-Reply-To: <243859@nixpkgs.nixlore.dev>
-References: <243859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiny: 0.10.0 -> 0.11.0
+Date: Sun, 16 Jul 2023 20:56:38 +0000
+Message-ID: <243860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243859/commits/670a15018d8e13af208c1913b48ae250fe7c9ffe
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243860
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/plugins/rendezvous.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+Diff: https://github.com/osa1/tiny/compare/v0.10.0...v0.11.0
 
-diff --git a/pkgs/servers/matrix-synapse/plugins/rendezvous.nix b/pkgs/servers/matrix-synapse/plugins/rendezvous.nix
-index fe1f2469ef2d..c15c24681a2c 100644
---- a/pkgs/servers/matrix-synapse/plugins/rendezvous.nix
-+++ b/pkgs/servers/matrix-synapse/plugins/rendezvous.nix
-@@ -29,13 +29,8 @@ buildPythonPackage rec {
-     maturinBuildHook
-   ]);
- 
--  preBuild = ''
--    cd synapse
--  '';
-+  buildAndTestSubdir = "synapse";
- 
--  postBuild = ''
--    cd ..
--  '';
- 
-   pythonImportsCheck = [ "matrix_http_rendezvous_synapse" ];
- 
+Changelog: https://github.com/osa1/tiny/raw/v0.11.0/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243860
+base-commit: 66d1574195e471e13b39080f5b08faaecab9986d
