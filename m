@@ -1,70 +1,42 @@
-From: "leiserfg" <leiserfg@gmail.com>
+From: "jamespwilliams" <jamespwilliams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] vulkan-validation-layer: 1.3.254 -> 1.3.257
-Date: Sun, 16 Jul 2023 08:22:23 +0000
-Message-ID: <243780.patch.e0aa468565fd@nixpkgs.nixlore.dev>
-In-Reply-To: <243780@nixpkgs.nixlore.dev>
-References: <243780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-generate-from-cpan: generate SRI hashes
+Date: Sun, 16 Jul 2023 08:24:04 +0000
+Message-ID: <243781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780/commits/e0aa468565fd020a34563bdbc2869ae584152147
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243781
+X-GitHub-Login: jamespwilliams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vulkan-validation-layers/default.nix      | 24 +++----------------
- 1 file changed, 3 insertions(+), 21 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-index 2d500eb9eba4..93e8cfddecda 100644
---- a/pkgs/development/tools/vulkan-validation-layers/default.nix
-+++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
-@@ -19,28 +19,10 @@
- 
- let
-   robin-hood-hashing = callPackage ./robin-hood-hashing.nix {};
--
--  # Current VVL version requires a newer spirv-headers than the latest release tag.
--  # This should hopefully not be too common and the override should be removed after
--  # the next SPIRV headers release.
--  # FIXME: if this ever becomes common, figure out a way to pull revisions directly
--  # from upstream known-good.json
--  spirv-headers' = spirv-headers.overrideAttrs(_: {
--    version = "unstable-2023-04-27";
--
--    src = fetchFromGitHub {
--      owner = "KhronosGroup";
--      repo = "SPIRV-Headers";
--      rev = "7f1d2f4158704337aff1f739c8e494afc5716e7e";
--      hash = "sha256-DHOYIZQqP5uWDYdb+vePpMBaQDOCB5Pcg8wPBMF8itk=";
--    };
--
--    postPatch = "";
--  });
- in
- stdenv.mkDerivation rec {
-   pname = "vulkan-validation-layers";
--  version = "1.3.254";
-+  version = "1.3.257";
- 
-   # If we were to use "dev" here instead of headers, the setupHook would be
-   # placed in that output instead of "out".
-@@ -51,7 +33,7 @@ stdenv.mkDerivation rec {
-     owner = "KhronosGroup";
-     repo = "Vulkan-ValidationLayers";
-     rev = "v${version}";
--    hash = "sha256-hh/lCXSKq8xmygVsFFOGu79DvBvBPcc1l1e5wQskK7M=";
-+    hash = "sha256-YsFhSgL/2YPq0Cbs9rFWzUf17UCfwrqLnhx7AmNNR1M=";
-   };
- 
-   nativeBuildInputs = [
-@@ -73,7 +55,7 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DGLSLANG_INSTALL_DIR=${glslang}"
--    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers'}"
-+    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers}"
-     "-DROBIN_HOOD_HASHING_INSTALL_DIR=${robin-hood-hashing}"
-     "-DBUILD_LAYER_SUPPORT_FILES=ON"
-     "-DPKG_CONFIG_EXECUTABLE=${pkg-config}/bin/pkg-config"
+This PR changes `nix-generate-cpan-to-nix` so that it uses SRI hashes in the derivations it outputs, rather than raw sha256 hashes as it did before.
+
+This brings the generated derivations in line with the conventional structure in  `pkgs/top-level/perl-packages.nix` (which only uses SRI hashes).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243781
+base-commit: 0c31721447ef3f80dbc23d53123308d2c77e37cf
