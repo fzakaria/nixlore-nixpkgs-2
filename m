@@ -1,17 +1,29 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Netclient: init at 0.20.3
-Date: Sun, 16 Jul 2023 17:53:20 +0000
-Message-ID: <243726.c1637151276@nixpkgs.nixlore.dev>
-In-Reply-To: <243726@nixpkgs.nixlore.dev>
-References: <243726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin: put packages in a different scope
+Date: Sun, 16 Jul 2023 17:53:48 +0000
+Message-ID: <243679.rc1264721427@nixpkgs.nixlore.dev>
+In-Reply-To: <243679.rc1264597171@nixpkgs.nixlore.dev>
+References: <243679@nixpkgs.nixlore.dev> <243679.rc1264597171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243726#issuecomment-1637151276
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243679#discussion_r1264721427
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @eclairevoyant I think that this post install is completely not necessary, since we are making completely new service definition. But I might be missing somethings
+> diff --git a/pkgs/top-level/pidgin-packages.nix b/pkgs/top-level/pidgin-packages.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +      withOpenssl = config.pidgin.openssl or true;
+> +      withGnutls = config.pidgin.gnutls or false;
+> +      plugins = [];
+> +    };
+> +
+> +    pidginPackages = self;
+> +
+> +    pidgin-indicator = callPackage ../applications/networking/instant-messengers/pidgin-plugins/pidgin-indicator { };
 
-All the postInstall is doing is copying a file and creating a dir. Nothing else. It can safely be dropped
+The top level emacs packages are in top-level
+
+Only stuff about the different sources like ELPA and MELPA are in emacs folder
