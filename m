@@ -1,22 +1,19 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.discordpy: fix libopus path on Darwin
-Date: Sun, 16 Jul 2023 05:09:19 +0000
-Message-ID: <243765.c1636983102@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jul 2023 05:10:47 +0000
+Message-ID: <243765.r1531657498@nixpkgs.nixlore.dev>
 In-Reply-To: <243765@nixpkgs.nixlore.dev>
 References: <243765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243765#issuecomment-1636983102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243765#pullrequestreview-1531657498
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243765` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM. I verified too that libopus.so is a symlink to libopus.so.0 on Linux.
 
-- python310Packages.discordpy
-- python310Packages.discordpy.dist
-- python311Packages.discordpy
-- python311Packages.discordpy.dist
+Reviewed-by: tjni <tjni@users.noreply.github.com>
