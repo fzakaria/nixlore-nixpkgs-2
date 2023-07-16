@@ -1,31 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ebpf-verifier: init at 2023-07-15
-Date: Sun, 16 Jul 2023 13:27:46 +0000
-Message-ID: <243651.rc1264684955@nixpkgs.nixlore.dev>
-In-Reply-To: <243651.patch.94fbc5b695c5@nixpkgs.nixlore.dev>
-References: <243651@nixpkgs.nixlore.dev> <243651.patch.94fbc5b695c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: 3.10.6.0 -> 3.10.7.0
+Date: Sun, 16 Jul 2023 13:28:30 +0000
+Message-ID: <243788.c1637085007@nixpkgs.nixlore.dev>
+In-Reply-To: <243788@nixpkgs.nixlore.dev>
+References: <243788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243651#discussion_r1264684955
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243788#issuecomment-1637085007
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ebpf-verifier/default.nix b/pkgs/tools/networking/ebpf-verifier/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +      src = ./remove-fetchcontent-usage.patch;
-> +      # Replace with catch2_3 when merged: https://github.com/NixOS/nixpkgs/pull/243485
-> +      catch2_src = fetchFromGitHub {
-> +        owner = "catchorg";
-> +        repo = "Catch2";
-> +        rev = "ac93f1943762f6fc92f0dc5bac0d720a33a27530";
-> +        hash = "sha256-2N+PJEfU3A2HY4AARR+PHiENTSlvzlJoObDARDJl15A=";
-> +      };
+Result of `nixpkgs-review pr 243788` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-My suggestion would be to put this on all-packages.nix:
+  2 packages marked as broken and skipped:
 
-```suggestion
-      catch2Src = catch2.src;
-```
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+
+  3 packages built:
+
+- gnuradio
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradioPackages.gnuradio
