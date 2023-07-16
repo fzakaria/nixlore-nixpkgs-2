@@ -1,37 +1,56 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nimPackages.cbor: 20230310 -> 20230619
-Date: Sun, 16 Jul 2023 19:16:19 +0000
-Message-ID: <243843.patch.f3b8f95be655@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nimPackages.hashlib: init 1.0.1
+Date: Sun, 16 Jul 2023 19:16:20 +0000
+Message-ID: <243843.patch.2233aeb0c89d@nixpkgs.nixlore.dev>
 In-Reply-To: <243843@nixpkgs.nixlore.dev>
 References: <243843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243843/commits/f3b8f95be655ab71728f4fe1419cdd4bb50439f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243843/commits/2233aeb0c89d8b5a48f36c8de1a2a8722d3a0e08
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/nim-packages/cbor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../nim-packages/hashlib/default.nix            | 17 +++++++++++++++++
+ pkgs/top-level/nim-packages.nix                 |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/nim-packages/hashlib/default.nix
 
-diff --git a/pkgs/development/nim-packages/cbor/default.nix b/pkgs/development/nim-packages/cbor/default.nix
-index 1688d1f6a107..2949f4c1c853 100644
---- a/pkgs/development/nim-packages/cbor/default.nix
-+++ b/pkgs/development/nim-packages/cbor/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/nim-packages/hashlib/default.nix b/pkgs/development/nim-packages/hashlib/default.nix
+new file mode 100644
+index 000000000000..67fff072c182
+--- /dev/null
++++ b/pkgs/development/nim-packages/hashlib/default.nix
+@@ -0,0 +1,17 @@
++{ lib, buildNimPackage, fetchFromGitHub }:
++
++buildNimPackage rec {
++  pname = "hashlib";
++  version = "1.0.1";
++  src = fetchFromGitHub {
++    owner = "khchen";
++    repo = pname;
++    rev = "84e0247555e4488594975900401baaf5bbbfb531";
++    hash = "sha256-nWNThelCh0LPVU7ryZgS/23hRRvJDVL2xWbQibb+zN0=";
++  };
++  meta = src.meta // {
++    description = "Hash Library for Nim";
++    maintainers = with lib.maintainers; [ ehmry ];
++    license = lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
+index da443780e6f8..9b45284b5e88 100644
+--- a/pkgs/top-level/nim-packages.nix
++++ b/pkgs/top-level/nim-packages.nix
+@@ -45,6 +45,8 @@ lib.makeScope newScope (self:
+     getdns = callPackage ../development/nim-packages/getdns {
+       inherit (pkgs) getdns; };
  
- buildNimPackage rec {
-   pname = "cbor";
--  version = "20230310";
-+  version = "20230619";
-   src = fetchFromSourcehut {
-     owner = "~ehmry";
-     repo = "nim_${pname}";
-     rev = version;
--    hash = "sha256-VmSYWgXDJLB2D2m3/ymrEytT2iW5JE56WmDz2MPHAqQ=";
-+    hash = "sha256-F6T/5bUwrJyhRarTWO9cjbf7UfEOXPNWu6mfVKNZsQA=";
-   };
-   meta = with lib;
-     src.meta // {
++    hashlib = callPackage ../development/nim-packages/hashlib { };
++
+     hts-nim = callPackage ../development/nim-packages/hts-nim { };
+ 
+     illwill = callPackage ../development/nim-packages/illwill { };
