@@ -1,45 +1,46 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dysk: 2.6.1 -> 2.7.1
-Date: Sun, 16 Jul 2023 17:49:22 +0000
-Message-ID: <243835.patch.3790f40a40d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dysk: install man page and shell completions
+Date: Sun, 16 Jul 2023 17:49:23 +0000
+Message-ID: <243835.patch.51aae8647b0d@nixpkgs.nixlore.dev>
 In-Reply-To: <243835@nixpkgs.nixlore.dev>
 References: <243835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243835/commits/3790f40a40d9cc7aed1f51acadf04dc6c4e3312e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243835/commits/51aae8647b0d7aa2cb19ab519656d115bd437a8b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Canop/dysk/compare/v2.6.1...v2.7.1
-
-Changelog: https://github.com/Canop/dysk/blob/v2.7.1/CHANGELOG.md
 ---
- pkgs/tools/filesystems/dysk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/dysk/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/tools/filesystems/dysk/default.nix b/pkgs/tools/filesystems/dysk/default.nix
-index 6e9af03fdb93..54990bd41441 100644
+index 54990bd41441..c1e7f5b2332d 100644
 --- a/pkgs/tools/filesystems/dysk/default.nix
 +++ b/pkgs/tools/filesystems/dysk/default.nix
-@@ -5,16 +5,16 @@
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, installShellFiles
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "dysk";
--  version = "2.6.1";
-+  version = "2.7.1";
+@@ -16,6 +17,15 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = "dysk";
-     rev = "v${version}";
--    hash = "sha256-rSnj38U4Rt5Wh+3A610tTeT2Q1BVGvpMa7rpDf4YzTI=";
-+    hash = "sha256-5KUTb2mSYQdkT3K5BrBCQqq45q0MzFYG1UmE+5eBnuc=";
-   };
+   cargoHash = "sha256-YmA1Qx3oKHXlXs3FWoLMRAnFdIQaFdLJaNwj/FxIS5Q=";
  
--  cargoHash = "sha256-or1vLbtA2tPnGJ3tYWrmaXmPCIutojBlIWMLRNpxpY4=";
-+  cargoHash = "sha256-YmA1Qx3oKHXlXs3FWoLMRAnFdIQaFdLJaNwj/FxIS5Q=";
- 
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = ''
++    installManPage $releaseDir/build/*/out/dysk.1
++    installShellCompletion $releaseDir/build/*/out/{dysk.bash,dysk.fish,_dysk}
++  '';
++
    meta = with lib; {
      description = "Get information on your mounted disks";
+     homepage = "https://github.com/Canop/dysk";
