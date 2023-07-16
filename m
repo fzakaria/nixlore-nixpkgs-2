@@ -1,211 +1,78 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] Revert "gcc: kludge to prevent mass-rebuild"
-Date: Sun, 16 Jul 2023 21:06:42 +0000
-Message-ID: <243863.patch.c04c1a177758@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python310Packages.yarl: 1.8.2 -> 1.9.2
+Date: Sun, 16 Jul 2023 21:06:43 +0000
+Message-ID: <243863.patch.74a5fa10cd82@nixpkgs.nixlore.dev>
 In-Reply-To: <243863@nixpkgs.nixlore.dev>
 References: <243863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/c04c1a1777586016d8f3bec1d84df6122107d495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/74a5fa10cd822f478edfac7418acafdcaf978240
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 8dce1f7383b064ae5adee7702a8eeed06346dd24.
----
- pkgs/development/compilers/gcc/10/default.nix  | 5 +----
- pkgs/development/compilers/gcc/11/default.nix  | 5 +----
- pkgs/development/compilers/gcc/12/default.nix  | 5 +----
- pkgs/development/compilers/gcc/13/default.nix  | 5 +----
- pkgs/development/compilers/gcc/4.8/default.nix | 5 +----
- pkgs/development/compilers/gcc/4.9/default.nix | 5 +----
- pkgs/development/compilers/gcc/6/default.nix   | 5 +----
- pkgs/development/compilers/gcc/7/default.nix   | 5 +----
- pkgs/development/compilers/gcc/8/default.nix   | 5 +----
- pkgs/development/compilers/gcc/9/default.nix   | 5 +----
- pkgs/development/compilers/gcc/builder.sh      | 4 ++--
- 11 files changed, 12 insertions(+), 42 deletions(-)
+Hopefully fixes segfaults on aarch64,
+https://github.com/aio-libs/yarl/issues/835
 
-diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
-index 739b6d2e2c1d..c61093c67c03 100644
---- a/pkgs/development/compilers/gcc/10/default.nix
-+++ b/pkgs/development/compilers/gcc/10/default.nix
-@@ -214,10 +214,7 @@ lib.pipe (stdenv.mkDerivation ({
-             )
-           '';
+Also apply upstream patch to aiohttp to make it work with this
+version of yarl.
+
+Changelog: https://github.com/aio-libs/yarl/blob/v1.9.2/CHANGES.rst
+
+Co-Authored-By: Robert Schütz <nix@dotlambda.de>
+---
+ pkgs/development/python-modules/aiohttp/default.nix | 6 ++++++
+ pkgs/development/python-modules/yarl/default.nix    | 8 ++------
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 75449c9f625c..92f1fbd53828 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -48,6 +48,12 @@ buildPythonPackage rec {
+       url = "https://github.com/aio-libs/aiohttp/commit/5718879cdb6a98bf48810a994b78bc02abaf3e07.patch";
+       hash = "sha256-4UynkTZOzWzusQ2+MPZszhFA8I/PJNLeT/hHF/fASy8=";
+     })
++    (fetchpatch {
++      # https://github.com/aio-libs/aiohttp/pull/7260
++      # Merged upstream, should likely be dropped post-3.8.4
++      url = "https://github.com/aio-libs/aiohttp/commit/7dcc235cafe0c4521bbbf92f76aecc82fee33e8b.patch";
++      hash = "sha256-ZzhlE50bmA+e2XX2RH1FuWQHZIAa6Dk/hZjxPoX5t4g=";
++    })
+   ];
  
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
+index 1a1295d29bee..ca4ab078cdb6 100644
+--- a/pkgs/development/python-modules/yarl/default.nix
++++ b/pkgs/development/python-modules/yarl/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "yarl";
+-  version = "1.8.2";
++  version = "1.9.2";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-SdQ0AsbjATrQl4YCv2v1MoU1xI0ZIwS5G5ejxnkLFWI=";
++    hash = "sha256-BKudS59YfAbYAcKr/pMXt3zfmWxlqQ1ehOzEUBCCNXE=";
+   };
+ 
+   postPatch = ''
+@@ -42,10 +42,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = lib.optionals (pythonAtLeast "3.11") [
+-    "test_not_a_scheme2"
+-  ];
 -
--  inherit noSysDirs staticCompiler
-+  inherit noSysDirs staticCompiler withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { })
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index ca4540b8c713..f61e51e2cabe 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -227,10 +227,7 @@ lib.pipe (stdenv.mkDerivation ({
-             )
-           '';
- 
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
--
--  inherit noSysDirs staticCompiler
-+  inherit noSysDirs staticCompiler withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { })
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index ebc1796ec385..9665c2a9fe85 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -271,10 +271,7 @@ lib.pipe (stdenv.mkDerivation ({
-             )
-           '';
- 
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
--
--  inherit noSysDirs staticCompiler
-+  inherit noSysDirs staticCompiler withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { }) depsBuildBuild nativeBuildInputs depsBuildTarget buildInputs depsTargetTarget;
-diff --git a/pkgs/development/compilers/gcc/13/default.nix b/pkgs/development/compilers/gcc/13/default.nix
-index 5fb78cfd7b40..1b73c251ce6f 100644
---- a/pkgs/development/compilers/gcc/13/default.nix
-+++ b/pkgs/development/compilers/gcc/13/default.nix
-@@ -265,10 +265,7 @@ lib.pipe (stdenv.mkDerivation ({
-             )
-           '';
- 
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
--
--  inherit noSysDirs staticCompiler
-+  inherit noSysDirs staticCompiler withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { }) depsBuildBuild nativeBuildInputs depsBuildTarget buildInputs depsTargetTarget;
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 3625257efe9a..fa856eff96e5 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -232,10 +232,7 @@ lib.pipe (stdenv.mkDerivation ({
-         ''
-     else null;
- 
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
--
--  inherit noSysDirs staticCompiler langJava
-+  inherit noSysDirs staticCompiler langJava withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { })
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index e433e66b9f69..bab79f968db3 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -253,10 +253,7 @@ lib.pipe (stdenv.mkDerivation ({
-         ''
-     else null;
- 
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
--
--  inherit noSysDirs staticCompiler langJava
-+  inherit noSysDirs staticCompiler langJava withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { })
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index f64963b906cf..f443babb4b70 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -269,10 +269,7 @@ lib.pipe (stdenv.mkDerivation ({
-         ))
-     );
- 
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
--
--  inherit noSysDirs staticCompiler langJava
-+  inherit noSysDirs staticCompiler langJava withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { })
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 90785143f05e..5b6ea7ead50a 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -218,10 +218,7 @@ lib.pipe (stdenv.mkDerivation ({
-         )
-       '';
- 
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
--
--  inherit noSysDirs staticCompiler
-+  inherit noSysDirs staticCompiler withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { })
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 29f0a88c9551..f903e264b0af 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -199,10 +199,7 @@ lib.pipe (stdenv.mkDerivation ({
-             )
-           '';
- 
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
--
--  inherit noSysDirs staticCompiler
-+  inherit noSysDirs staticCompiler withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { })
-diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-index 29e4117fc6a7..289212a13635 100644
---- a/pkgs/development/compilers/gcc/9/default.nix
-+++ b/pkgs/development/compilers/gcc/9/default.nix
-@@ -213,10 +213,7 @@ lib.pipe (stdenv.mkDerivation ({
-           )
-         '';
- 
--  # kludge to prevent a mass-rebuild; will be removed in a PR sent to staging
--  crossStageStatic = withoutTargetLibc;
--
--  inherit noSysDirs staticCompiler
-+  inherit noSysDirs staticCompiler withoutTargetLibc
-     libcCross crossMingw;
- 
-   inherit (callFile ../common/dependencies.nix { })
-diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-index 75ff2a1317a6..d9016c45e579 100644
---- a/pkgs/development/compilers/gcc/builder.sh
-+++ b/pkgs/development/compilers/gcc/builder.sh
-@@ -135,7 +135,7 @@ if test "$noSysDirs" = "1"; then
-         )
-     fi
- 
--    if test "$crossStageStatic" == 1; then
-+    if test "$withoutTargetLibc" == 1; then
-         # We don't want the gcc build to assume there will be a libc providing
-         # limits.h in this stage
-         makeFlagsArray+=(
-@@ -167,7 +167,7 @@ preConfigure() {
-         rm -Rf zlib
-     fi
- 
--    if test -n "$crossMingw" -a -n "$crossStageStatic"; then
-+    if test -n "$crossMingw" -a -n "$withoutTargetLibc"; then
-         mkdir -p ../mingw
-         # --with-build-sysroot expects that:
-         cp -R $libcCross/include ../mingw
+   postCheck = ''
+     popd
+   '';
