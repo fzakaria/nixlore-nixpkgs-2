@@ -1,15 +1,30 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc: 1.24.1 -> 1.24.2
-Date: Sun, 16 Jul 2023 13:16:09 +0000
-Message-ID: <243743.merged.1689513369@nixpkgs.nixlore.dev>
-In-Reply-To: <243743@nixpkgs.nixlore.dev>
-References: <243743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pat: init at 0.15.0
+Date: Sun, 16 Jul 2023 13:16:47 +0000
+Message-ID: <243769.rc1264683024@nixpkgs.nixlore.dev>
+In-Reply-To: <243769.patch.d893530e3a49@nixpkgs.nixlore.dev>
+References: <243769@nixpkgs.nixlore.dev> <243769.patch.d893530e3a49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243743
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243769#discussion_r1264683024
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1da9ca3d95e1e4382cc0ea7e2553c579060faa1e.
+> diff --git a/pkgs/applications/radio/pat/default.nix b/pkgs/applications/radio/pat/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    owner = "la5nta";
+> +    repo = "pat";
+> +    rev = "v${version}";
+> +    hash = "sha256-ydv7RQ6MJ+ifWr+babdsDRnaS7DSAU+jiFJkQszy/Ro=";
+> +  };
+> +
+> +  vendorHash = "sha256-TMi5l9qzhhtdJKMkKdy7kiEJJ5UPPJLkfholl+dm/78=";
+> +
+
+```suggestion
+
+  ldflags = [ "-s" "-w" ];
+```
