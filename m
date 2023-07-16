@@ -1,10 +1,12 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Naxdy" <naxdy@polskalemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kio-extras: add libX11 and libXcursor to buildInputs
-Date: Sun, 16 Jul 2023 14:57:37 +0000
-Message-ID: <243816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kio-extras: add libX11 and libXcursor to buildInputs
+Date: Sun, 16 Jul 2023 14:57:38 +0000
+Message-ID: <243816.patch.0015d8a4d8fe@nixpkgs.nixlore.dev>
+In-Reply-To: <243816@nixpkgs.nixlore.dev>
+References: <243816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243816/commits/0015d8a4d8feaccfd8a478cb024b4701358b48cf
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 libX11 and libXcursor are required for Dolphin to be able to generate thumbnails for X cursor files
 
 see https://invent.kde.org/network/kio-extras/-/commit/55d370392efa7d114cca648bde4109453fa760f8
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243816
-base-commit: 0c31721447ef3f80dbc23d53123308d2c77e37cf
+ pkgs/applications/kde/kio-extras.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
+index cb2ccbb22c18..880fba59b1cb 100644
+--- a/pkgs/applications/kde/kio-extras.nix
++++ b/pkgs/applications/kde/kio-extras.nix
+@@ -3,7 +3,7 @@
+   exiv2, kactivities, kactivities-stats, karchive, kbookmarks, kconfig, kconfigwidgets,
+   kcoreaddons, kdbusaddons, kdsoap, kguiaddons, kdnssd, kiconthemes, ki18n, kio,
+   khtml, kpty, syntax-highlighting, libmtp, libssh, openexr, libtirpc,
+-  ilmbase, phonon, qtsvg, samba, solid, gperf, taglib
++  ilmbase, phonon, qtsvg, samba, solid, gperf, taglib, libX11, libXcursor
+ }:
+ 
+ mkDerivation {
+@@ -17,7 +17,7 @@ mkDerivation {
+     exiv2 kactivities kactivities-stats karchive kbookmarks kconfig kconfigwidgets kcoreaddons
+     kdbusaddons kdsoap kguiaddons kdnssd kiconthemes ki18n kio khtml
+     kpty syntax-highlighting libmtp libssh openexr libtirpc
+-    phonon qtsvg samba solid gperf taglib
++    phonon qtsvg samba solid gperf taglib libX11 libXcursor
+   ];
+ 
+   # org.kde.kmtpd5 DBUS service launches kiod5 binary from kio derivation, not from kio-extras
