@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.64.1 -> 0.64.4
-Date: Sun, 16 Jul 2023 13:19:04 +0000
-Message-ID: <243525.merged.1689513544@nixpkgs.nixlore.dev>
-In-Reply-To: <243525@nixpkgs.nixlore.dev>
-References: <243525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: fix remote dev server for IDEs
+Date: Sun, 16 Jul 2023 13:32:29 +0000
+Message-ID: <243533.rc1264685696@nixpkgs.nixlore.dev>
+In-Reply-To: <243533.rc1264672020@nixpkgs.nixlore.dev>
+References: <243533@nixpkgs.nixlore.dev> <243533.rc1264672020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243525
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243533#discussion_r1264685696
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e89e614086fabef3ff2ee7a39ff8aa79d4069471.
+> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+> @@ -17,6 +17,13 @@
+> [...]
+>  , libxcrypt-legacy
+> +, coreutils
+> +, gnugrep
+> +, which
+> +, git
+> +, libsecret
+> +, e2fsprogs
+> +, libnotify
+
+Great catch! I have removed them now, and tested just to be sure!
