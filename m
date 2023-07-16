@@ -1,40 +1,67 @@
-From: "rtimush" <rtimush@users.noreply.github.com>
+From: "Roman Timushev" <rtimush@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protofetch: init at 0.0.28
-Date: Sun, 16 Jul 2023 11:46:33 +0000
-Message-ID: <243792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protofetch: init at 0.0.28
+Date: Sun, 16 Jul 2023 11:46:34 +0000
+Message-ID: <243792.patch.0b590f72befa@nixpkgs.nixlore.dev>
+In-Reply-To: <243792@nixpkgs.nixlore.dev>
+References: <243792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243792/commits/0b590f72befa1804ed03ab48934582748e777c06
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a [protofetch](https://github.com/coralogix/protofetch) package.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243792
-base-commit: 55c91c44e51ee7ae78a20212d2ee29e01c088dcb
+ pkgs/development/tools/protofetch/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/protofetch/default.nix
+
+diff --git a/pkgs/development/tools/protofetch/default.nix b/pkgs/development/tools/protofetch/default.nix
+new file mode 100644
+index 000000000000..de384e9ca907
+--- /dev/null
++++ b/pkgs/development/tools/protofetch/default.nix
+@@ -0,0 +1,26 @@
++{ lib, rustPlatform, fetchCrate, pkg-config, libgit2, openssl, zlib, stdenv
++, Security }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "protofetch";
++  version = "0.0.28";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-1DiiBJxdtedfe9uaswcDjK+RkEXxs9n3EPX2ibc2Kis=";
++  };
++
++  cargoHash = "sha256-ytJK14JV9ZzZiygwgeDRpfb8F6unQFQWSaKD0u70QTo=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ libgit2 openssl zlib ]
++    ++ lib.optionals stdenv.isDarwin [ Security ];
++
++  meta = with lib; {
++    description = "A source dependency management tool for Protobuf";
++    homepage = "https://crates.io/crates/protofetch";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ rtimush ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d5029170dc9..a71e333bc902 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -786,6 +786,10 @@ with pkgs;
+ 
+   protoc-gen-validate = callPackage ../development/tools/protoc-gen-validate { };
+ 
++  protofetch = callPackage ../development/tools/protofetch {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   protolint = callPackage ../development/tools/protolint { };
+ 
+   ptags = callPackage ../development/tools/misc/ptags { };
