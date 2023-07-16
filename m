@@ -1,31 +1,17 @@
-From: "networkException" <git@nwex.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: add networkexception as maintainer
-Date: Sun, 16 Jul 2023 21:36:37 +0000
-Message-ID: <243866.patch.acd943e1bf89@nixpkgs.nixlore.dev>
-In-Reply-To: <243866@nixpkgs.nixlore.dev>
-References: <243866@nixpkgs.nixlore.dev>
+Subject: Re: stage-final-gcc: Cross-compiled libgcc_s.so.1 retains debug info
+Date: Sun, 16 Jul 2023 21:51:44 +0000
+Message-ID: <243642.c1637197794@nixpkgs.nixlore.dev>
+In-Reply-To: <243642@nixpkgs.nixlore.dev>
+References: <243642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243866/commits/acd943e1bf8957589e415abde42b0306845ba1e3
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243642#issuecomment-1637197794
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/browser.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> The library should be stripped. This used to be the case, but changed in one of these commits: [63305d0](https://github.com/NixOS/nixpkgs/commit/63305d00d32e8c743e36155a7d8cd544dc676d5b), [443dfc4](https://github.com/NixOS/nixpkgs/commit/443dfc4b05360794aa0304459177557107274559), [2affd45](https://github.com/NixOS/nixpkgs/commit/2affd455a40a28825f356307ce5bd8fa2f202217)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-index 7678d87ccff5..f943e3f12606 100644
---- a/pkgs/applications/networking/browsers/chromium/browser.nix
-+++ b/pkgs/applications/networking/browsers/chromium/browser.nix
-@@ -86,7 +86,7 @@ mkChromiumDerivation (base: rec {
-       else "https://www.chromium.org/";
-     maintainers = with lib.maintainers; if ungoogled
-       then [ squalus primeos michaeladler networkexception ]
--      else [ primeos thefloweringash ];
-+      else [ primeos thefloweringash networkexception ];
-     license = if enableWideVine then lib.licenses.unfree else lib.licenses.bsd3;
-     platforms = lib.platforms.linux;
-     mainProgram = "chromium";
+Prior to those commits, we were shipping a *simply broken* cross-compiler which would produce `glibc`s that were unable to find `libgcc_s` *at all*.  That's why the closures were smaller before those commits -- they were missing essential libraries!
