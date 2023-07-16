@@ -1,63 +1,15 @@
-From: "siph" <dawkins.chris.dev@gmail.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diesel-cli-ext: init at 0.3.13
-Date: Sun, 16 Jul 2023 19:59:15 +0000
-Message-ID: <243849.patch.75e44fae3128@nixpkgs.nixlore.dev>
-In-Reply-To: <243849@nixpkgs.nixlore.dev>
-References: <243849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer: 2023.621.0 -> 2023.717.0
+Date: Sun, 16 Jul 2023 19:59:39 +0000
+Message-ID: <243842.c1637177740@nixpkgs.nixlore.dev>
+In-Reply-To: <243842@nixpkgs.nixlore.dev>
+References: <243842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243849/commits/75e44fae31281cedab6a8af201be220ba7e74573
-X-GitHub-Login: siph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243842#issuecomment-1637177740
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/diesel-cli-ext/default.nix          | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/tools/diesel-cli-ext/default.nix
-
-diff --git a/pkgs/development/tools/diesel-cli-ext/default.nix b/pkgs/development/tools/diesel-cli-ext/default.nix
-new file mode 100644
-index 000000000000..3e784090398b
---- /dev/null
-+++ b/pkgs/development/tools/diesel-cli-ext/default.nix
-@@ -0,0 +1,24 @@
-+{ lib
-+, rustPlatform
-+, fetchCrate
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "diesel-cli-ext";
-+  version = "0.3.13";
-+
-+  src = fetchCrate {
-+    pname = "diesel_cli_ext";
-+    inherit version;
-+    hash = "sha256-5AIzMxEcxL/vYWx3D/meA///Zo+1210HUMEE4dFBhkc=";
-+  };
-+
-+  cargoHash = "sha256-Ya7RL3TuQjKkEkggK/ANChtVZRuTaooM+lE3KBZnvYU=";
-+
-+  meta = with lib; {
-+    description = "Provides different tools for projects using the diesel_cli";
-+    homepage = "https://crates.io/crates/diesel_cli_ext";
-+    license = with licenses; [ asl20 mit ];
-+    maintainers = with maintainers; [ siph ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb598ddda402..3049f01ec45a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4791,6 +4791,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-+  diesel-cli-ext = callPackage ../development/tools/diesel-cli-ext { };
-+
-   refinery-cli = callPackage ../development/tools/refinery-cli { };
- 
-   digitemp = callPackage ../tools/misc/digitemp { };
+https://github.com/ppy/osu/releases/tag/2023.717.0 was released just a moment ago
