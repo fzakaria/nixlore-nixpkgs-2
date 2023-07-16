@@ -1,131 +1,51 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] db: make patches and autoreconfHook unconditional
-Date: Sun, 16 Jul 2023 21:07:35 +0000
-Message-ID: <243863.patch.a76023f25608@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python310Packages.orjson: 3.8.11 -> 3.9.2
+Date: Sun, 16 Jul 2023 21:07:36 +0000
+Message-ID: <243863.patch.84b0836cb06e@nixpkgs.nixlore.dev>
 In-Reply-To: <243863@nixpkgs.nixlore.dev>
 References: <243863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/a76023f25608951bd0e4a5193e959976d0bc05ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/84b0836cb06e23f0b8e2e11dc575d4a545c0d44e
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/db/db-4.8.nix  |  7 +++++--
- pkgs/development/libraries/db/db-5.3.nix  |  7 +++++--
- pkgs/development/libraries/db/db-6.0.nix  |  7 +++++--
- pkgs/development/libraries/db/db-6.2.nix  |  7 +++++--
- pkgs/development/libraries/db/generic.nix | 11 ++++-------
- 5 files changed, 24 insertions(+), 15 deletions(-)
+https://github.com/ijl/orjson/releases/tag/3.9.2
+https://github.com/ijl/orjson/compare/3.8.11...3.9.2
 
-diff --git a/pkgs/development/libraries/db/db-4.8.nix b/pkgs/development/libraries/db/db-4.8.nix
-index 9f2a916317e4..81705374381e 100644
---- a/pkgs/development/libraries/db/db-4.8.nix
-+++ b/pkgs/development/libraries/db/db-4.8.nix
-@@ -3,8 +3,11 @@
- import ./generic.nix (args // {
-   version = "4.8.30";
-   sha256 = "0ampbl2f0hb1nix195kz1syrqqxpmvnvnfvphambj7xjrl3iljg0";
--  extraPatches = [ ./clang-4.8.patch ./CVE-2017-10140-4.8-cwd-db_config.patch ]
--    ++ lib.optionals stdenv.isDarwin [ ./darwin-mutexes-4.8.patch ];
-+  extraPatches = [
-+    ./clang-4.8.patch
-+    ./CVE-2017-10140-4.8-cwd-db_config.patch
-+    ./darwin-mutexes-4.8.patch
-+  ];
+Changelog: https://github.com/ijl/orjson/blob/3.9.2/CHANGELOG.md
+---
+ pkgs/development/python-modules/orjson/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index dc081c385d6c..bdcd70526869 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -16,7 +16,7 @@
  
-   drvArgs.hardeningDisable = [ "format" ];
-   drvArgs.doCheck = false;
-diff --git a/pkgs/development/libraries/db/db-5.3.nix b/pkgs/development/libraries/db/db-5.3.nix
-index 3fd08c510c27..2362cc9eecb0 100644
---- a/pkgs/development/libraries/db/db-5.3.nix
-+++ b/pkgs/development/libraries/db/db-5.3.nix
-@@ -3,6 +3,9 @@
- import ./generic.nix (args // {
-   version = "5.3.28";
-   sha256 = "0a1n5hbl7027fbz5lm0vp0zzfp1hmxnz14wx3zl9563h83br5ag0";
--  extraPatches = [ ./clang-5.3.patch ./CVE-2017-10140-cwd-db_config.patch ]
--    ++ lib.optionals stdenv.isDarwin [ ./darwin-mutexes.patch ];
-+  extraPatches = [
-+    ./clang-5.3.patch
-+    ./CVE-2017-10140-cwd-db_config.patch
-+    ./darwin-mutexes.patch
-+  ];
- })
-diff --git a/pkgs/development/libraries/db/db-6.0.nix b/pkgs/development/libraries/db/db-6.0.nix
-index a9b748e34905..94c8d8976131 100644
---- a/pkgs/development/libraries/db/db-6.0.nix
-+++ b/pkgs/development/libraries/db/db-6.0.nix
-@@ -4,6 +4,9 @@ import ./generic.nix (args // {
-   version = "6.0.20";
-   sha256 = "00r2aaglq625y8r9xd5vw2y070plp88f1mb2gbq3kqsl7128lsl0";
-   license = lib.licenses.agpl3;
--  extraPatches = [ ./clang-6.0.patch ./CVE-2017-10140-cwd-db_config.patch ]
--    ++ lib.optionals stdenv.isDarwin [ ./darwin-mutexes.patch ];
-+  extraPatches = [
-+    ./clang-6.0.patch
-+    ./CVE-2017-10140-cwd-db_config.patch
-+    ./darwin-mutexes.patch
-+  ];
- })
-diff --git a/pkgs/development/libraries/db/db-6.2.nix b/pkgs/development/libraries/db/db-6.2.nix
-index 4b3a3c6129a7..e526555b06e1 100644
---- a/pkgs/development/libraries/db/db-6.2.nix
-+++ b/pkgs/development/libraries/db/db-6.2.nix
-@@ -4,6 +4,9 @@ import ./generic.nix (args // {
-   version = "6.2.23";
-   sha256 = "1isxx4jfmnh913jzhp8hhfngbk6dsg46f4kjpvvc56maj64jqqa7";
-   license = lib.licenses.agpl3;
--  extraPatches = [ ./clang-6.0.patch ./CVE-2017-10140-cwd-db_config.patch ]
--    ++ lib.optionals stdenv.isDarwin [ ./darwin-mutexes.patch ];
-+  extraPatches = [
-+    ./clang-6.0.patch
-+    ./CVE-2017-10140-cwd-db_config.patch
-+    ./darwin-mutexes.patch
-+  ];
- })
-diff --git a/pkgs/development/libraries/db/generic.nix b/pkgs/development/libraries/db/generic.nix
-index 5bd5ed44b343..d715c1ffc8b1 100644
---- a/pkgs/development/libraries/db/generic.nix
-+++ b/pkgs/development/libraries/db/generic.nix
-@@ -10,9 +10,6 @@
- , drvArgs ? {}
- }:
+ buildPythonPackage rec {
+   pname = "orjson";
+-  version = "3.8.11";
++  version = "3.9.2";
+   format = "pyproject";
  
--let
--  shouldReconfigure = stdenv.cc.isClang;
--in
- stdenv.mkDerivation (rec {
-   pname = "db";
-   inherit version;
-@@ -24,16 +21,16 @@ stdenv.mkDerivation (rec {
+   disabled = pythonOlder "3.7";
+@@ -25,13 +25,13 @@ buildPythonPackage rec {
+     owner = "ijl";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-TFoagWUtd/nJceNaptgPp4aTR/tBCmxpiZIVJwOlia4=";
++    hash = "sha256-uEwlrWPQbctCMiIz4fdXe2GDr2SSHaMzmYzzrECerxg=";
+   };
  
-   # The provided configure script features `main` returning implicit `int`, which causes
-   # configure checks to work incorrectly with clang 16.
--  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook ];
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-/x+0/I3WFxPwVu2LliTgr42SuJX7VjOLe/SGai5OgAw=";
++    hash = "sha256-U/WenkO7ecZQOGEppBlLtlXGtbpbS7e+Ic1hg/AnKSk=";
+   };
  
-   patches = extraPatches;
- 
-   outputs = [ "bin" "out" "dev" ];
- 
-   # Required when regenerated the configure script to make sure the vendored macros are found.
--  autoreconfFlags = lib.optionalString shouldReconfigure [ "-fi" "-Iaclocal" "-Iaclocal_java" ];
-+  autoreconfFlags = [ "-fi" "-Iaclocal" "-Iaclocal_java" ];
- 
--  preAutoreconf = lib.optionalString shouldReconfigure ''
-+  preAutoreconf = ''
-     pushd dist
-     # Upstream’s `dist/s_config` cats everything into `aclocal.m4`, but that doesn’t work with
-     # autoreconfHook, so cat `config.m4` to another file. Otherwise, it won’t be found by `aclocal`.
-@@ -43,7 +40,7 @@ stdenv.mkDerivation (rec {
-   # This isn’t pretty. The version information is kept separate from the configure script.
-   # After the configure script is regenerated, the version information has to be replaced with the
-   # contents of `dist/RELEASE`.
--  postAutoreconf = lib.optionalString shouldReconfigure ''
-+  postAutoreconf = ''
-     (
-       declare -a vars=(
-         "DB_VERSION_FAMILY"
+   nativeBuildInputs = [
