@@ -1,37 +1,34 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ruby.rubygems: 3.4.16 -> 3.4.17
-Date: Sun, 16 Jul 2023 21:23:45 +0000
-Message-ID: <243865.patch.742eef7c3083@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bundler: 2.4.16 -> 2.4.17
+Date: Sun, 16 Jul 2023 21:23:46 +0000
+Message-ID: <243865.patch.ef619b5e3b6e@nixpkgs.nixlore.dev>
 In-Reply-To: <243865@nixpkgs.nixlore.dev>
 References: <243865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243865/commits/742eef7c3083387c557146a4cff07ab3a182a55c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243865/commits/ef619b5e3b6e07c358784e1d7ba8790e3ae4cc7f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rubygems/rubygems/blob/v3.4.17/CHANGELOG.md
+Changelog: https://github.com/rubygems/rubygems/blob/bundler-v2.4.17/bundler/CHANGELOG.md
 ---
- pkgs/development/interpreters/ruby/rubygems/default.nix | 4 ++--
+ pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
-index 54293b376883..e99155f0f3a7 100644
---- a/pkgs/development/interpreters/ruby/rubygems/default.nix
-+++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
+index bcfd2ff6c49d..da157c30a150 100644
+--- a/pkgs/development/ruby-modules/bundler/default.nix
++++ b/pkgs/development/ruby-modules/bundler/default.nix
+@@ -4,8 +4,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "2.4.16";
+-  source.sha256 = "sha256-FjRuBn1YnZUgCoDzPFEbMLii6JASiFJbLTKS4hdenWk=";
++  version = "2.4.17";
++  source.sha256 = "sha256-2EV6XnbJ0VPUuw/R/9Kj9Y+/CQyzRIub16Ah0T8ORK0=";
+   dontPatchShebangs = true;
  
- stdenv.mkDerivation rec {
-   pname = "rubygems";
--  version = "3.4.16";
-+  version = "3.4.17";
- 
-   src = fetchurl {
-     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
--    hash = "sha256-T58wDLMOCPPwoPuXdZvpXeF7yERXvW1lPxVqe8zFs6M=";
-+    hash = "sha256-SvqqlGPiqHeZQ0Mvulbgc5bM7E1O3HK7BtnbiscG0vE=";
-   };
- 
-   patches = [
+   postFixup = ''
