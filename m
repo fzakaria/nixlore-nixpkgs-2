@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Sun, 16 Jul 2023 16:09:04 +0000
-Message-ID: <243459.rc1264708653@nixpkgs.nixlore.dev>
+Date: Sun, 16 Jul 2023 16:22:25 +0000
+Message-ID: <243459.rc1264710239@nixpkgs.nixlore.dev>
 In-Reply-To: <243459.rc1264584065@nixpkgs.nixlore.dev>
 References: <243459@nixpkgs.nixlore.dev> <243459.rc1264584065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264708653
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264710239
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    shopt -s extglob
 > +    rm -rf tests/!(test_lru_cache.py|test_parsers.py|test_retry.py|test_utils.py)
 
-In that case, you could only pass those working test files to `pytestFlagsArray`.
+Done
