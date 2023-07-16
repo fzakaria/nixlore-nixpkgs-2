@@ -1,15 +1,15 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 7.10.2 -> 8.3.2
-Date: Sat, 15 Jul 2023 18:25:23 +0000
-Message-ID: <223343.closed.1689445523@nixpkgs.nixlore.dev>
-In-Reply-To: <223343@nixpkgs.nixlore.dev>
-References: <223343@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs stack uses different hpack than upstream binary release
+Date: Sun, 16 Jul 2023 13:47:25 +0000
+Message-ID: <223390.c1637089046@nixpkgs.nixlore.dev>
+In-Reply-To: <223390@nixpkgs.nixlore.dev>
+References: <223390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223343
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223390#issuecomment-1637089046
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I implemented the check for the upstream stack/hpack version in #243798
