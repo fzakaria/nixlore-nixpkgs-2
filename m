@@ -1,23 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: use -fwrapv instead of -fno-strict-overflow in clang
-Date: Sun, 16 Jul 2023 21:16:00 +0000
-Message-ID: <243595.rc1264748712@nixpkgs.nixlore.dev>
-In-Reply-To: <243595.patch.acb182363b50@nixpkgs.nixlore.dev>
-References: <243595@nixpkgs.nixlore.dev> <243595.patch.acb182363b50@nixpkgs.nixlore.dev>
+Subject: Re: Unifi Controller wants MongoDB 4.2 which was dropped.
+Date: Sun, 16 Jul 2023 21:23:04 +0000
+Message-ID: <243819.c1637193193@nixpkgs.nixlore.dev>
+In-Reply-To: <243819@nixpkgs.nixlore.dev>
+References: <243819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243595#discussion_r1264748712
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243819#issuecomment-1637193193
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -327,9 +327,13 @@ stdenv.mkDerivation {
->      ++ lib.optional (cc.langFortran or false) ./fortran-hook.sh;
->  
->    postFixup =
-> +    ''
-> +      export isClang=${if isClang then "true" else "false"}
+Yes master has 4_4 specified and unstable has 4_4 and the update is already live on unstable. And 4_2 is still available on 23.11 So I think we can close this ^^ 
+https://nixpk.gs/pr-tracker.html?pr=236259
 
-Please use `env = { inherit isClang; };` instead.
+When did you encounter that? You might want to update the system state version at some point.
