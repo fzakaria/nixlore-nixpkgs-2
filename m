@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nifoc" <nifoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python310Packages.fixtures: 3.0.0 -> 4.1.0
-Date: Sun, 16 Jul 2023 13:49:00 +0000
-Message-ID: <242587.r1531746940@nixpkgs.nixlore.dev>
-In-Reply-To: <242587@nixpkgs.nixlore.dev>
-References: <242587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: fix linking login and swap tools to bin output
+Date: Sun, 16 Jul 2023 14:43:34 +0000
+Message-ID: <242647.c1637110708@nixpkgs.nixlore.dev>
+In-Reply-To: <242647@nixpkgs.nixlore.dev>
+References: <242647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242587#pullrequestreview-1531746940
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242647#issuecomment-1637110708
+X-GitHub-Login: nifoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have the same problem with the latest `nixpkgs-unstable` (from today). I used `disko` to set up/configure ZFS and have `boot.kernelPackages` set to `pkgs.zfs.latestCompatibleLinuxPackages`.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```
+error: output '/nix/store/ibzgyvbn19ddwf40j49rsqxcyiy7bxzp-extra-utils' is not allowed to refer to the following paths:
+         /nix/store/qhvwgvvm60s6df4samryixrrzblrlnha-util-linux-2.39-mount
+```
