@@ -1,68 +1,71 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python310Packages.pluggy: run tests
-Date: Sun, 16 Jul 2023 21:06:40 +0000
-Message-ID: <243863.patch.2a376a59a343@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] libde265: 1.0.11 -> 1.0.12
+Date: Sun, 16 Jul 2023 21:06:41 +0000
+Message-ID: <243863.patch.be82b8b8035d@nixpkgs.nixlore.dev>
 In-Reply-To: <243863@nixpkgs.nixlore.dev>
 References: <243863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/2a376a59a343364d3dbcff5a28ff29493c4fbc0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/be82b8b8035d0c77b83369bd8d39b874e9a7e77a
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/strukturag/libde265/compare/v1.0.11...v1.0.12
 ---
- .../python-modules/pluggy/default.nix         |  4 ++++
- .../python-modules/pluggy/tests.nix           | 20 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/pluggy/tests.nix
+ .../libraries/libde265/default.nix            | 22 ++++---------------
+ 1 file changed, 4 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pluggy/default.nix b/pkgs/development/python-modules/pluggy/default.nix
-index a3ae368379ac..e6473e98a282 100644
---- a/pkgs/development/python-modules/pluggy/default.nix
-+++ b/pkgs/development/python-modules/pluggy/default.nix
-@@ -4,6 +4,7 @@
- , setuptools-scm
- , pythonOlder
- , importlib-metadata
-+, callPackage
+diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
+index c7a5a85ae6b6..9c1a10f9f5b1 100644
+--- a/pkgs/development/libraries/libde265/default.nix
++++ b/pkgs/development/libraries/libde265/default.nix
+@@ -1,13 +1,12 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , autoreconfHook
+ , pkg-config
+ 
+ , callPackage
+ 
+-# for passthru.tests
++  # for passthru.tests
+ , imagemagick
+ , libheif
+ , imlib2Full
+@@ -15,29 +14,16 @@
  }:
  
- buildPythonPackage rec {
-@@ -28,6 +29,9 @@ buildPythonPackage rec {
+ stdenv.mkDerivation (finalAttrs: rec {
+-  version = "1.0.11";
++  version = "1.0.12";
+   pname = "libde265";
  
-   # To prevent infinite recursion with pytest
-   doCheck = false;
-+  passthru.tests = {
-+    pytest = callPackage ./tests.nix { };
-+  };
+   src = fetchFromGitHub {
+     owner = "strukturag";
+     repo = "libde265";
+-    rev = "v${version}";
+-    sha256 = "sha256-0aRUh5h49fnjBjy42A5fWYHnhnQ4CFoeSIXZilZewW8=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-pl1r3n4T4FcJ4My/wCE54R2fmTdrlJOvgb2U0MZf1BI=";
+   };
  
-   meta = {
-     changelog = "https://github.com/pytest-dev/pluggy/blob/${src.rev}/CHANGELOG.rst";
-diff --git a/pkgs/development/python-modules/pluggy/tests.nix b/pkgs/development/python-modules/pluggy/tests.nix
-new file mode 100644
-index 000000000000..dc6e16e7b2d7
---- /dev/null
-+++ b/pkgs/development/python-modules/pluggy/tests.nix
-@@ -0,0 +1,20 @@
-+{ buildPythonPackage
-+, pluggy
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage {
-+  pname = "pluggy-tests";
-+  inherit (pluggy) version;
-+  format = "other";
-+
-+  inherit (pluggy) src;
-+
-+  dontBuild = true;
-+  dontInstall = true;
-+
-+  nativeCheckInputs = [
-+    pluggy
-+    pytestCheckHook
-+  ];
-+}
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2023-27102.patch";
+-      url = "https://github.com/strukturag/libde265/commit/0b1752abff97cb542941d317a0d18aa50cb199b1.patch";
+-      sha256 = "sha256-q0NKuk2r5RQT9MJpRO3CTPj6VqYRBnffs9yZ+GM+lNc=";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2023-27103.patch";
+-      url = "https://github.com/strukturag/libde265/commit/d6bf73e765b7a23627bfd7a8645c143fd9097995.patch";
+-      sha256 = "sha256-vxciVzSuVCVDpdz+TKg2tMWp2ArubYji5GLaR9VP4F0=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   enableParallelBuilding = true;
