@@ -1,31 +1,38 @@
 From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] siprv-headers: 1.3.250.0 -> 1.3.250.1
-Date: Sun, 16 Jul 2023 08:22:19 +0000
-Message-ID: <243780.patch.ca7010309d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] vulkan-tools-lunarg: 1.3.250 -> 1.3.257
+Date: Sun, 16 Jul 2023 08:22:20 +0000
+Message-ID: <243780.patch.2b9305b82791@nixpkgs.nixlore.dev>
 In-Reply-To: <243780@nixpkgs.nixlore.dev>
 References: <243780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780/commits/ca7010309d06b32abb7c250f736632627f1d956a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780/commits/2b9305b8279116a35b9c7528bfaa143e01135d62
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/spirv-headers/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/graphics/vulkan-tools-lunarg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/spirv-headers/default.nix b/pkgs/development/libraries/spirv-headers/default.nix
-index dc85ac20bf6a..431bb3e4d0db 100644
---- a/pkgs/development/libraries/spirv-headers/default.nix
-+++ b/pkgs/development/libraries/spirv-headers/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
+index 8dec2e5130e7..a9947c40a85b 100644
+--- a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
++++ b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
+@@ -24,13 +24,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "spirv-headers";
--  version = "1.3.250.0";
-+  version = "1.3.250.1";
+   pname = "vulkan-tools-lunarg";
+-  version = "1.3.250";
++  version = "1.3.257";
  
    src = fetchFromGitHub {
-     owner = "KhronosGroup";
+    owner = "LunarG";
+    repo = "VulkanTools";
+    rev = "v${version}";
+-   hash = "sha256-oI2ITvciuE/f8ojFpIwcH+HnYCasz43nKkER3wJxX+c=";
++   hash = "sha256-I3H47DCxVlbHjl+2plmqIJdgnpXfnGESJgrsZ8CcmD0=";
+    fetchSubmodules = true;
+  };
+ 
