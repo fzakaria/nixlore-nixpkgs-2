@@ -1,15 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fleimgruber" <fleimgruber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyrainbird: 2.1.0 -> 3.0.0
-Date: Sun, 16 Jul 2023 07:14:30 +0000
-Message-ID: <243719.merged.1689491670@nixpkgs.nixlore.dev>
-In-Reply-To: <243719@nixpkgs.nixlore.dev>
-References: <243719@nixpkgs.nixlore.dev>
+Subject: Package request: python-sourcery + VS Code extension
+Date: Sun, 16 Jul 2023 07:33:41 +0000
+Message-ID: <243774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243719
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243774
+X-GitHub-Login: fleimgruber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90b1aa3e4d12b073dc32af59a4fdf0944df1e86c.
+**Project description**
+
+Automatically review and improve your Python code.
+
+**Metadata**
+
+* homepage URL: https://sourcery.ai/
+* source URL: https://github.com/sourcery-ai/sourcery
+* license: mit
+* platforms: unix, linux, darwin
+
+**Analysis**
+
+Naively installing the package with python works, but at runtime this error is shown
+
+```
+/home/fps/lg/.venv/lib/python3.10/site-packages/sourcery/sourcery: error while loading shared libraries: libcrypt.so.1: cannot open shared object file: No such file or directory
+```
+
+most likely because it is a generic linux binary and we need to patchelf it. Is this analysis correct?
+
+**Pointers**
+
+Ideally the associated VS Code [extension](https://marketplace.visualstudio.com/items?itemName=sourcery.sourcery) should be available as well. Related PR is [#141772](https://github.com/NixOS/nixpkgs/pull/141772).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243774
