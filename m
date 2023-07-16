@@ -1,15 +1,15 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_obs-studio_29.0.2_=E2=86=92_29.1?=
-Date: Sun, 16 Jul 2023 18:56:42 +0000
-Message-ID: <242636.c1637163157@nixpkgs.nixlore.dev>
-In-Reply-To: <242636@nixpkgs.nixlore.dev>
-References: <242636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylogout: init at unstable-2023-06-09
+Date: Sun, 16 Jul 2023 19:50:32 +0000
+Message-ID: <242774.merged.1689537032@nixpkgs.nixlore.dev>
+In-Reply-To: <242774@nixpkgs.nixlore.dev>
+References: <242774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242636#issuecomment-1637163157
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242774
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feel welcome to review / test the PR :)
+Merged into master as 584f1323d98d13bfb34768caf404eef79056ea90.
