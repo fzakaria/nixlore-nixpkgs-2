@@ -1,41 +1,37 @@
 From: "David Arnold" <david.arnold@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustPlatform.maturinBuildHook: fix postBuild hook to use ./dist contract
-Date: Sun, 16 Jul 2023 20:52:58 +0000
-Message-ID: <243859.patch.b3d27652719c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] matrix-synapse-plugins.matrix-http-rendezvous-synapse: fix maturin hook use
+Date: Sun, 16 Jul 2023 20:52:59 +0000
+Message-ID: <243859.patch.670a15018d8e@nixpkgs.nixlore.dev>
 In-Reply-To: <243859@nixpkgs.nixlore.dev>
 References: <243859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243859/commits/b3d27652719cb09053b35bb6f51820f7045e6417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243859/commits/670a15018d8e13af208c1913b48ae250fe7c9ffe
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/hooks/maturin-build-hook.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/servers/matrix-synapse/plugins/rendezvous.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-index 41b313280d70..62d5619660c6 100644
---- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-+++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-@@ -24,8 +24,6 @@ maturinBuildHook() {
-         ${maturinBuildFlags-}
-     )
+diff --git a/pkgs/servers/matrix-synapse/plugins/rendezvous.nix b/pkgs/servers/matrix-synapse/plugins/rendezvous.nix
+index fe1f2469ef2d..c15c24681a2c 100644
+--- a/pkgs/servers/matrix-synapse/plugins/rendezvous.nix
++++ b/pkgs/servers/matrix-synapse/plugins/rendezvous.nix
+@@ -29,13 +29,8 @@ buildPythonPackage rec {
+     maturinBuildHook
+   ]);
  
--    runHook postBuild
--
-     if [ ! -z "${buildAndTestSubdir-}" ]; then
-         popd
-     fi
-@@ -34,6 +32,9 @@ maturinBuildHook() {
-     mkdir -p dist
-     mv target/wheels/*.whl dist/
+-  preBuild = ''
+-    cd synapse
+-  '';
++  buildAndTestSubdir = "synapse";
  
-+    # These are python build hooks and may depend on ./dist
-+    runHook postBuild
-+
-     echo "Finished maturinBuildHook"
- }
+-  postBuild = ''
+-    cd ..
+-  '';
+ 
+   pythonImportsCheck = [ "matrix_http_rendezvous_synapse" ];
  
