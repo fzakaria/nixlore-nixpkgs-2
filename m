@@ -1,27 +1,19 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Netclient: init at 0.20.3
-Date: Sun, 16 Jul 2023 12:23:49 +0000
-Message-ID: <243726.r1531733941@nixpkgs.nixlore.dev>
-In-Reply-To: <243726@nixpkgs.nixlore.dev>
-References: <243726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstfmt: rename from typst-fmt, update
+Date: Sun, 16 Jul 2023 12:30:11 +0000
+Message-ID: <243760.c1637072205@nixpkgs.nixlore.dev>
+In-Reply-To: <243760@nixpkgs.nixlore.dev>
+References: <243760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243726#pullrequestreview-1531733941
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243760#issuecomment-1637072205
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 243760` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-See comment on the default.nix in postInstall
-Malformed install command
+  1 package built:
 
-Also, from  [discord](https://discord.com/channels/568306982717751326/570351733780381697/1130112971138404402)
-
-NobbZ
->To get services working, you need to write a module that covers that.
-If unit files are provided by the build, it is good to put them to ~$out/share/systemd IIRC~
-
-mr_headroom
-> the correct place for systemd unit files seems to be $out/lib/systemd/system/
+- typstfmt
