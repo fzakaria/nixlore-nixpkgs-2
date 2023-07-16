@@ -1,27 +1,17 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-youtube: init at 0.9.0
-Date: Sun, 16 Jul 2023 22:47:17 +0000
-Message-ID: <242567.rc1264758535@nixpkgs.nixlore.dev>
-In-Reply-To: <242567.rc1264754772@nixpkgs.nixlore.dev>
-References: <242567@nixpkgs.nixlore.dev> <242567.rc1264754772@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud deployement fails with caching.apcu set to false
+Date: Sun, 16 Jul 2023 22:47:19 +0000
+Message-ID: <242675.c1637208186@nixpkgs.nixlore.dev>
+In-Reply-To: <242675@nixpkgs.nixlore.dev>
+References: <242675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242567#discussion_r1264758535
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242675#issuecomment-1637208186
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-youtube/default.nix b/pkgs/development/python-modules/python-youtube/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    pytest-cov
-> +  ];
-> +
-> +  disabledTests = [
-> +    # On both tests, upstream compares a string to an integer
-> +
-> +    /*
-> +      python3.10-python-youtube> >       self.assertEqual(m.viewCount, "160361638")
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/sns-sdks/python-youtube/pull/160
+https://discourse.nixos.org/t/how-to-get-beyond-the-current-nextcloud-module/30533/1
