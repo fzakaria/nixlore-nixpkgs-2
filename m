@@ -1,19 +1,30 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin: put packages in a different scope
+Subject: [PATCH 3/3] x16-emulator: mark as broken on ARM
 Date: Sun, 16 Jul 2023 00:19:50 +0000
-Message-ID: <243679.r1531641951@nixpkgs.nixlore.dev>
-In-Reply-To: <243679@nixpkgs.nixlore.dev>
-References: <243679@nixpkgs.nixlore.dev>
+Message-ID: <243748.patch.c6d45e46393d@nixpkgs.nixlore.dev>
+In-Reply-To: <243748@nixpkgs.nixlore.dev>
+References: <243748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243679#pullrequestreview-1531641951
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243748/commits/c6d45e46393d66400c147f94527936a00addec8c
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/applications/emulators/commanderx16/emulator.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-merge after ci done and 2 suggestions applied
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+diff --git a/pkgs/applications/emulators/commanderx16/emulator.nix b/pkgs/applications/emulators/commanderx16/emulator.nix
+index f452817036c0..37d995334af0 100644
+--- a/pkgs/applications/emulators/commanderx16/emulator.nix
++++ b/pkgs/applications/emulators/commanderx16/emulator.nix
+@@ -51,6 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ AndersonTorres ];
+     mainProgram = "x16emu";
+     inherit (SDL2.meta) platforms;
+-    broken = stdenv.isDarwin && stdenv.isAarch64;
++    broken = stdenv.isAarch64; # ofborg fails to compile it
+   };
+ })
