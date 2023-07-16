@@ -1,43 +1,50 @@
-From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
+From: "marble" <git@computer-in.love>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] minichlink: init at version bbe0e83
-Date: Sun, 16 Jul 2023 16:59:06 +0000
-Message-ID: <243828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add marble
+Date: Sun, 16 Jul 2023 16:59:07 +0000
+Message-ID: <243828.patch.6c6c961dd4e2@nixpkgs.nixlore.dev>
+In-Reply-To: <243828@nixpkgs.nixlore.dev>
+References: <243828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243828/commits/6c6c961dd4e27ae3ead5df45ee6c2312fcccd163
 X-GitHub-Login: cyber-murmel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently there is no explicit versioning, as it is part of a bigger repo
-
-###### Description of changes
-this add the ch32v003 debugging tool by cnlohr
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I managed to flash the blink program to the IC using this.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243828
-base-commit: f0e4cf997fcf2dea3d8ae3783c639bb1f099a806
+ maintainers/maintainer-list.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix | 2 ++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 371a839de295..79aaebc9eb0e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10090,6 +10090,13 @@
+     githubId = 1651325;
+     name = "maralorn";
+   };
++  marble = {
++    email = "marble@computer-in.love";
++    matrix = "@marble:chaos.jetzt";
++    github = "cyber-murmel";
++    githubId = 30078229;
++    name = "marble";
++  };
+   marcus7070 = {
+     email = "marcus@geosol.com.au";
+     github = "marcus7070";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30dd839efe0d..b27f996ccfbd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18855,6 +18855,8 @@ with pkgs;
+ 
+   md-tangle = callPackage ../development/tools/literate-programming/md-tangle { };
+ 
++  minichlink = callPackage ../development/embedded/minichlink { };
++
+   # NOTE: Override and set useIcon = false to use Awk instead of Icon.
+   noweb = callPackage ../development/tools/literate-programming/noweb { };
+ 
