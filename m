@@ -1,17 +1,25 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwru: init at 1.0.0
-Date: Sun, 16 Jul 2023 11:48:55 +0000
-Message-ID: <243638.r1531729112@nixpkgs.nixlore.dev>
-In-Reply-To: <243638@nixpkgs.nixlore.dev>
-References: <243638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpkg: fix for git v2.38
+Date: Sun, 16 Jul 2023 11:52:18 +0000
+Message-ID: <243751.rc1264669209@nixpkgs.nixlore.dev>
+In-Reply-To: <243751.patch.33376d8e454e@nixpkgs.nixlore.dev>
+References: <243751@nixpkgs.nixlore.dev> <243751.patch.33376d8e454e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243638#pullrequestreview-1531729112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243751#discussion_r1264669209
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/build2/bpkg.nix b/pkgs/development/tools/build-managers/build2/bpkg.nix
+> @@ -22,6 +22,15 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-3F4Pv8YX++cNa6aKhPM67mrt/5oE1IeoZUSmljHqBfI=";
+>    };
+>  
+> +  patches = [
+> +    # Patch git tests for git v2.38+
+> +    # Remove when bumping to v0.16.0 or greater
+> +    (fetchurl {
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+why not fetchpatch?
