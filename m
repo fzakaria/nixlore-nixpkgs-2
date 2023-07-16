@@ -1,45 +1,43 @@
 From: "James Williams" <jamesphwilliams@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.ClassRefresh: init at 0.07
-Date: Sun, 16 Jul 2023 13:38:06 +0000
-Message-ID: <243804.patch.0c2d93482f91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.PerlLanguageServer: init at 2.5.0
+Date: Sun, 16 Jul 2023 13:38:07 +0000
+Message-ID: <243804.patch.5f05773cacd4@nixpkgs.nixlore.dev>
 In-Reply-To: <243804@nixpkgs.nixlore.dev>
 References: <243804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243804/commits/0c2d93482f91b1e8e819785cb9449ac730d26ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243804/commits/5f05773cacd4b346e523f99c67ccb7f416b8cdd0
 X-GitHub-Login: jamespwilliams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b79c2cd99bfc..f8c44cd72234 100644
+index f8c44cd72234..2217a2d544f6 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3541,6 +3541,22 @@ with self; {
+@@ -19769,6 +19769,20 @@ with self; {
      };
    };
  
-+  ClassRefresh = buildPerlPackage {
-+    pname = "Class-Refresh";
-+    version = "0.07";
++  PerlLanguageServer = buildPerlPackage {
++    pname = "Perl-LanguageServer";
++    version = "2.5.0";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/D/DO/DOY/Class-Refresh-0.07.tar.gz";
-+      hash = "sha256-47ADU1XLs1oq7j8iNojVeJRqenxXCs05iyjN2x/UvrM=";
++      url = "mirror://cpan/authors/id/G/GR/GRICHTER/Perl-LanguageServer-2.5.0.tar.gz";
++      hash = "sha256-LQYcIkepqAT1JMkSuIN6mxivz6AZkpShcRsVD1oTmQQ=";
 +    };
-+    buildInputs = [ TestFatal TestRequires ];
-+    propagatedBuildInputs = [ ClassLoad ClassUnload DevelOverrideGlobalRequire TryTiny ];
++    propagatedBuildInputs = [ AnyEvent AnyEventAIO ClassRefresh CompilerLexer Coro DataDump HashSafeKeys IOAIO JSON Moose PadWalker ];
 +    meta = {
-+      homepage = "http://metacpan.org/release/Class-Refresh";
-+      description = "Refresh your classes during runtime";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      description = "Language Server and Debug Protocol Adapter for Perl";
++      license = lib.licenses.artistic2;
 +    };
 +  };
 +
-   ClassReturnValue = buildPerlPackage {
-     pname = "Class-ReturnValue";
-     version = "0.55";
+   perlldap = buildPerlPackage {
+     pname = "perl-ldap";
+     version = "0.68";
