@@ -1,15 +1,25 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-generate-from-cpan: generate SRI hashes
-Date: Sun, 16 Jul 2023 17:37:08 +0000
-Message-ID: <243781.merged.1689529028@nixpkgs.nixlore.dev>
-In-Reply-To: <243781@nixpkgs.nixlore.dev>
-References: <243781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpkg: fix for git v2.38
+Date: Sun, 16 Jul 2023 17:45:37 +0000
+Message-ID: <243751.rc1264720458@nixpkgs.nixlore.dev>
+In-Reply-To: <243751.rc1264669209@nixpkgs.nixlore.dev>
+References: <243751@nixpkgs.nixlore.dev> <243751.rc1264669209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243781
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243751#discussion_r1264720458
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5df6872808719606e1a4217534a587cc57ee405.
+> diff --git a/pkgs/development/tools/build-managers/build2/bpkg.nix b/pkgs/development/tools/build-managers/build2/bpkg.nix
+> @@ -22,6 +22,15 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-3F4Pv8YX++cNa6aKhPM67mrt/5oE1IeoZUSmljHqBfI=";
+>    };
+>  
+> +  patches = [
+> +    # Patch git tests for git v2.38+
+> +    # Remove when bumping to v0.16.0 or greater
+> +    (fetchurl {
+
+I've been told to use fetchurl in the past, when the .patch is usable as-is without any post-fetch fetchpatch operations
