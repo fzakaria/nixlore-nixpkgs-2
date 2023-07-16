@@ -1,15 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.HashSafeKeys: init at 0.04
-Date: Sun, 16 Jul 2023 12:51:48 +0000
-Message-ID: <243669.c1637077037@nixpkgs.nixlore.dev>
-In-Reply-To: <243669@nixpkgs.nixlore.dev>
-References: <243669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: 3.10.6.0 -> 3.10.7.0
+Date: Sun, 16 Jul 2023 12:52:52 +0000
+Message-ID: <243788.r1531738550@nixpkgs.nixlore.dev>
+In-Reply-To: <243788@nixpkgs.nixlore.dev>
+References: <243788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243669#issuecomment-1637077037
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243788#pullrequestreview-1531738550
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perlPackages.HashSafeKeys
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
