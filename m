@@ -1,27 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Sat, 15 Jul 2023 23:55:25 +0000
-Message-ID: <243459.rc1264585484@nixpkgs.nixlore.dev>
-In-Reply-To: <243459.patch.fd18043cc185@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev> <243459.patch.fd18043cc185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.lists.{findFirstIndex,commonPrefix}`: init
+Date: Sun, 16 Jul 2023 00:03:22 +0000
+Message-ID: <243520.c1636921681@nixpkgs.nixlore.dev>
+In-Reply-To: <243520@nixpkgs.nixlore.dev>
+References: <243520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264585484
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243520#issuecomment-1636921681
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/irrd/default.nix b/pkgs/servers/misc/irrd/default.nix
-> @@ -0,0 +1,150 @@
-> [...]
-> +    export IRRD_REDIS_URL="redis://localhost/1"
-> +  '';
-> +
-> +  # skip tests that require internet access
-> +  pytestFlagsArray = [
-> +    "--deselect=irrd/scripts/tests/test_irr_rpsl_submit.py::Test900Command::test_020_dash_o_noop"
-> +    "--deselect=irrd/scripts/tests/test_irr_rpsl_submit.py::Test900Command::test_050_non_json_response"
-> +  ];
+Thinking about this a little more, the following can also be a route if `commonPrefixLength` is otherwise not too useful by itself (which I am unsure about but think it might be only useful as a helper function for `commonPrefix`):
 
-If the test names are unique, using `disabledTests` can simplify this a lot.
+We use your algorithm and create the more general:
+```
+findFirstWithIndex = predicate: list:
+    return first { index, value } matching predicate
+```
+and then use that to define:
+```
+takeWhile = predicate: list:
+    let sentinel = findFirstWithIndex (elem: !(predicate elem)) list in
+    if sentinel != null then
+        take sentinel.index list
+    else
+        list
+```
+and finally:
+```
+commonPrefix = list1: list2:
+    takeWhile (predicate comparing list1[i] with list2[i])
+```
+where forming that last predicate depends on some design decisions (like does `predicate` accept the index, do we use `zipLists`, do we first get the shorter list and take over it explicitly).
