@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
-Date: Sun, 16 Jul 2023 15:49:45 +0000
-Message-ID: <241534.c1637124527@nixpkgs.nixlore.dev>
-In-Reply-To: <241534@nixpkgs.nixlore.dev>
-References: <241534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/user-groups: Add to $NIX_PROFILES paths
+Date: Sun, 16 Jul 2023 19:30:04 +0000
+Message-ID: <241518.c1637171656@nixpkgs.nixlore.dev>
+In-Reply-To: <241518@nixpkgs.nixlore.dev>
+References: <241518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1637124527
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241518#issuecomment-1637171656
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr Sorry, I have a question: I don't know much about the details of these parameters, but I do use `boot.loader.raspberryPi.firmwareConfig` to append some options to `/boot/config.txt` (which indeed appends these lines, and the lines do actually do something). What would be the new way to do this? This is on a Raspberry Pi 4 by the way.
+renamed PR and commit to be more clear
