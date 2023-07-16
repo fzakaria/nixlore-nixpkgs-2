@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.trelay: init at 22.03.5
-Date: Sun, 16 Jul 2023 17:50:07 +0000
-Message-ID: <243673.r1531777896@nixpkgs.nixlore.dev>
-In-Reply-To: <243673@nixpkgs.nixlore.dev>
-References: <243673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Netclient: init at 0.20.3
+Date: Sun, 16 Jul 2023 17:53:20 +0000
+Message-ID: <243726.c1637151276@nixpkgs.nixlore.dev>
+In-Reply-To: <243726@nixpkgs.nixlore.dev>
+References: <243726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243673#pullrequestreview-1531777896
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243726#issuecomment-1637151276
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @eclairevoyant I think that this post install is completely not necessary, since we are making completely new service definition. But I might be missing somethings
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+All the postInstall is doing is copying a file and creating a dir. Nothing else. It can safely be dropped
