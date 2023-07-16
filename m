@@ -1,45 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildNimPackage does not respect hardening settings
-Date: Sun, 16 Jul 2023 02:19:21 +0000
-Message-ID: <243759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mygui: 3.4.1 -> 3.4.2
+Date: Sun, 16 Jul 2023 02:21:07 +0000
+Message-ID: <243725.r1531647930@nixpkgs.nixlore.dev>
+In-Reply-To: <243725@nixpkgs.nixlore.dev>
+References: <243725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243759
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243725#pullrequestreview-1531647930
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-Setting `hardeningEnable = ["pie"];` or `hardeningDisable = ["all"];` in a `nimPackages.buildNimPackage`-based package results in the same output binary (partial RELRO, no PIE, as per `checksec`).
-
-### Steps To Reproduce
-`nix build github:eclairevoyant/pacclean` (which includes `hardeningEnable = ["pie"];`)
-
-### Expected behavior
-Respect hardening settings
-
-### Screenshots
-n/a
-
-### Additional context
-The only way currently to pass flags is via `nimFlags`, e.g. for enabling PIE, one must use
-
-```nim
-nimFlags = [
-  "--passC:'-fPIE'"
-  "--passL:'-fPIE -pie'"
-];
-```
-
-But this is a rather clunky workaround and [is incorrectly documented](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/nim.section.md?plain=1#L76).
-
-### Notify maintainers
-@ehmry
-
-### Metadata
-n/a
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/243759
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
