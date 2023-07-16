@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: add wrapper
-Date: Sun, 16 Jul 2023 04:35:58 +0000
-Message-ID: <240639.merged.1689482158@nixpkgs.nixlore.dev>
-In-Reply-To: <240639@nixpkgs.nixlore.dev>
-References: <240639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stone-kingdoms: init at 0.5.0
+Date: Sun, 16 Jul 2023 17:25:14 +0000
+Message-ID: <240975.r1531775418@nixpkgs.nixlore.dev>
+In-Reply-To: <240975@nixpkgs.nixlore.dev>
+References: <240975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240639
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240975#pullrequestreview-1531775418
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a35621603c2d8417ca3f371f0e3bcc66a58f2aad.
+Approved.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
