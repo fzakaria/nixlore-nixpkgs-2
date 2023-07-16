@@ -1,27 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xorg.*: update to latest version
-Date: Sun, 16 Jul 2023 02:42:31 +0000
-Message-ID: <241220.rc1264596850@nixpkgs.nixlore.dev>
-In-Reply-To: <241220.rc1264507698@nixpkgs.nixlore.dev>
-References: <241220@nixpkgs.nixlore.dev> <241220.rc1264507698@nixpkgs.nixlore.dev>
+Subject: Re: coreutils not on scope at install-grub.pl
+Date: Sun, 16 Jul 2023 10:25:09 +0000
+Message-ID: <241356.c1637046424@nixpkgs.nixlore.dev>
+In-Reply-To: <241356@nixpkgs.nixlore.dev>
+References: <241356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241220#discussion_r1264596850
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356#issuecomment-1637046424
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -419,7 +419,11 @@ self: super:
-> [...]
->    });
->  
-> -  xf86inputkeyboard = brokenOnDarwin super.xf86inputkeyboard; # never worked: https://hydra.nixos.org/job/nixpkgs/trunk/xorg.xf86inputkeyboard.x86_64-darwin
-> +  xf86inputkeyboard = super.xf86inputkeyboard.overrideAttrs (attrs: {
-> +    meta = attrs.meta // {
-> +      platforms = lib.platforms.freebsd ++ lib.platforms.netbsd ++ lib.platforms.openbsd;
-> +    };
-> +  });
+First I'd like to apologize for my late response.
 
-Ref: https://gitlab.freedesktop.org/xorg/driver/xf86-input-keyboard/-/blob/master/configure.ac#L61
+I remember trying to track the error and found that install-grub.pl is the only place where it happens.
+
+I will look again when I come back to my deployment script. 
+Back then I worked around the error by using systemd-boot. 
+
+When I come back to this error I am not sure if I will be able to reproduce this error because my fedora installation does not exist anymore.
