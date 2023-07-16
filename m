@@ -1,25 +1,17 @@
-From: "gBasil" <gBasil@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Unnamed SDVX clone
-Date: Sun, 16 Jul 2023 13:44:33 +0000
-Message-ID: <243805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.haskell.upstreamStackHpackVersion: init
+Date: Sun, 16 Jul 2023 13:45:18 +0000
+Message-ID: <243798.r1531746423@nixpkgs.nixlore.dev>
+In-Reply-To: <243798@nixpkgs.nixlore.dev>
+References: <243798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243805
-X-GitHub-Login: gBasil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243798#pullrequestreview-1531746423
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-A rhythm game game based on KShootMania and SOUND VOLTEX.
-
-**Metadata**
-
-* homepage URL: https://github.com/Drewol/unnamed-sdvx-clone
-* source URL: https://github.com/Drewol/unnamed-sdvx-clone
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/243805
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
