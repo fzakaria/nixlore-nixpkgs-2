@@ -1,15 +1,25 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filen-desktop: init at 2.0.22
-Date: Sun, 16 Jul 2023 12:03:11 +0000
-Message-ID: <243693.r1531729765@nixpkgs.nixlore.dev>
-In-Reply-To: <243693@nixpkgs.nixlore.dev>
-References: <243693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.duct-py: init at 0.6.4
+Date: Sun, 16 Jul 2023 12:04:09 +0000
+Message-ID: <243696.rc1264671162@nixpkgs.nixlore.dev>
+In-Reply-To: <243696.patch.d35ec011247a@nixpkgs.nixlore.dev>
+References: <243696@nixpkgs.nixlore.dev> <243696.patch.d35ec011247a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243693#pullrequestreview-1531729765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243696#discussion_r1264671162
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/duct-py/default.nix b/pkgs/development/python-modules/duct-py/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +# tests
+
+```suggestion
+```
+
+`x = y+1; #x is now the successor of y`
