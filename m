@@ -1,15 +1,19 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XKB extraLayouts: Makefile.am: No such file or directory
-Date: Sun, 16 Jul 2023 19:24:55 +0000
-Message-ID: <243837.c1637170869@nixpkgs.nixlore.dev>
-In-Reply-To: <243837@nixpkgs.nixlore.dev>
-References: <243837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcl: fix #243831
+Date: Sun, 16 Jul 2023 19:25:18 +0000
+Message-ID: <243838.c1637170921@nixpkgs.nixlore.dev>
+In-Reply-To: <243838@nixpkgs.nixlore.dev>
+References: <243838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243837#issuecomment-1637170869
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243838#issuecomment-1637170921
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breakage happened with #241220 with the update of `xkeyboardconfig` as they have switched to the meson build system.
+Thank you for tackling this!
+
+1. A personal opinion that this would be better as a patch file. The patch can have more surrounding context and in some cases can warn us if upstream changes their code in such a way that requires updating it.
+
+2. How difficult would it be to write a test that can check the output from the repro?
