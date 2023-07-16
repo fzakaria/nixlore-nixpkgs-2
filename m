@@ -1,27 +1,27 @@
 From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pat: init at 0.15.0
-Date: Sun, 16 Jul 2023 17:01:26 +0000
-Message-ID: <243769.rc1264715413@nixpkgs.nixlore.dev>
-In-Reply-To: <243769.rc1264683024@nixpkgs.nixlore.dev>
-References: <243769@nixpkgs.nixlore.dev> <243769.rc1264683024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tijolo: init at 0.7.3
+Date: Sun, 16 Jul 2023 17:02:51 +0000
+Message-ID: <243768.rc1264715598@nixpkgs.nixlore.dev>
+In-Reply-To: <243768.rc1264682656@nixpkgs.nixlore.dev>
+References: <243768@nixpkgs.nixlore.dev> <243768.rc1264682656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243769#discussion_r1264715413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243768#discussion_r1264715598
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/pat/default.nix b/pkgs/applications/radio/pat/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/applications/editors/tijolo/default.nix b/pkgs/applications/editors/tijolo/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +    owner = "la5nta";
-> +    repo = "pat";
-> +    rev = "v${version}";
-> +    hash = "sha256-ydv7RQ6MJ+ifWr+babdsDRnaS7DSAU+jiFJkQszy/Ro=";
-> +  };
+> +  nativeBuildInputs = [ wrapGAppsHook ]
+> +    ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
+> +  buildInputs = [ vte libgit2 gtksourceview4 editorconfig-core-c ];
 > +
-> +  vendorHash = "sha256-TMi5l9qzhhtdJKMkKdy7kiEJJ5UPPJLkfholl+dm/78=";
+> +  format = "make";
+> +  shardsFile = ./tijolo-shards.nix;
 > +
+> +  doCheck = false;
 
-waiting for ci...
+I can't help further with this, it tried building the package locally but it takes way too long to build crystal itself.
