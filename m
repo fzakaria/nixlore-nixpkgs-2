@@ -1,84 +1,45 @@
-From: "akho" <akho@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tcl: can't find tzdata
-Date: Sun, 16 Jul 2023 17:30:18 +0000
-Message-ID: <243831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scrcpy: make server display nicer in nix store diff-closure
+Date: Sun, 16 Jul 2023 17:33:27 +0000
+Message-ID: <243832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243831
-X-GitHub-Login: akho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243832
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Before it was displayed as:
+scrcpy-server-v2.1: ε → ∅, -55.7 KiB
+scrcpy-server-v2.1.1: ∅ → ε, +55.8 KiB
 
-On current NixOs unstable:
+Now the version number is correct:
+scrcpy-server: ∅ → 2.1.1, +55.8 KiB
 
-```console
-> nix run nixpkgs#eltclsh                                   
+###### Description of changes
 
-              eltclsh1.18 - Copyright (C) 2001-2020 LAAS-CNRS
+###### Things done
 
-eltclsh > set t [clock scan {2004-10-30 05:00:00} \
--format {%Y-%m-%d %H:%M:%S} \
--timezone :America/New_York]
-
-time zone ":America/New_York" not found
-```
-
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-As above
-
-### Expected behavior
-
-Correct handling of timezone
-
-### Additional context
-
-Tcl can either use system tzdata from a list of directories, or install its own. Installation of  Tcl’s own tzdata is disabled in nixpkgs via commit 02bae3913260296447fe80ffb44276f48239e317, as NixOs installs its own tzdata.
-
-However, `clock.tcl` [uses](https://core.tcl-lang.org/tcl/file?name=library/clock.tcl) a fixed list of paths to look for tzdata:
-
-```tcl
-    # Paths at which binary time zone data for the Olson libraries are known
-    # to reside on various operating systems
-
-    variable ZoneinfoPaths {}
-    foreach path {
-	/usr/share/zoneinfo
-	/usr/share/lib/zoneinfo
-	/usr/lib/zoneinfo
-	/usr/local/etc/zoneinfo
-    } {
-	if { [file isdirectory $path] } {
-	    lappend ZoneinfoPaths $path
-	}
-    }
-```
-
-This list, unsurprisingly, does not include `${pkgs.tzdata}/share/zoneinfo`. So on NixOs clock does not see any tzdata, and on non-NixOs it sees tzdata from outside the store, which may be a reproducibility issue.
-
-### Notify maintainers
-
-@siraben (I don’t see any maintainers listed, mentioning author of last version bump)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-> nix-shell -p nix-info --run "nix-info -m"                     
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.2, NixOS, 23.11 (Tapir), 23.11.20230713.e74e684`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos, nixos-hardware"`
- - channels(akho): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/243831
+GitHub: https://github.com/NixOS/nixpkgs/pull/243832
+base-commit: 934817ce9e80302a6779d448eb88da1ff5a5b158
