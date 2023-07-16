@@ -1,27 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
-Date: Sun, 16 Jul 2023 18:00:02 +0000
-Message-ID: <243071.rc1264722204@nixpkgs.nixlore.dev>
-In-Reply-To: <243071.rc1264414960@nixpkgs.nixlore.dev>
-References: <243071@nixpkgs.nixlore.dev> <243071.rc1264414960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
+Date: Sun, 16 Jul 2023 18:29:53 +0000
+Message-ID: <243459.rc1264726062@nixpkgs.nixlore.dev>
+In-Reply-To: <243459.patch.d8e740ab9ebb@nixpkgs.nixlore.dev>
+References: <243459@nixpkgs.nixlore.dev> <243459.patch.d8e740ab9ebb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#discussion_r1264722204
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1264726062
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-> @@ -28,27 +32,32 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/coredis/default.nix b/pkgs/development/python-modules/coredis/default.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +
->    postPatch = ''
-> -    for f in indi-qsi/CMakeLists.txt \
-> -             indi-dsi/CMakeLists.txt \
-> -             indi-armadillo-platypus/CMakeLists.txt \
-> -             indi-orion-ssg3/CMakeLists.txt
-> -    do
-> +    for f in $(find . -name "CMakeLists.txt"); do
+> +    async-timeout
+> +    deprecated
+> +    typing-extensions
+> +    packaging
+> +    pympler
+> +    wrapt
+> +    versioneer
+> +  ] ++ versioneer.optional-dependencies.toml;
 
-Yeah I know :grimacing:  I thought the sledgehammer approach was suitable here as I completely lost track about which cmake files contained references to udev and which not so I wanted to stop bothering. I could also use patch files in the patchPhase. Not sure which the best approach would be.
+This includes `nativeBuildInputs`. https://github.com/alisaifee/coredis/blob/master/pyproject.toml#L3-L9
