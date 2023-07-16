@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.8.6 -> 0.9.0
-Date: Sun, 16 Jul 2023 14:06:54 +0000
-Message-ID: <243789.merged.1689516414@nixpkgs.nixlore.dev>
-In-Reply-To: <243789@nixpkgs.nixlore.dev>
-References: <243789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solaar: 1.1.8 -> 1.1.9
+Date: Sun, 16 Jul 2023 14:06:58 +0000
+Message-ID: <243807.c1637093716@nixpkgs.nixlore.dev>
+In-Reply-To: <243807@nixpkgs.nixlore.dev>
+References: <243807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243789
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243807#issuecomment-1637093716
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c06841ba0f7292ec2de4a8d453f69c5f88870c14.
+Result of `nixpkgs-review pr 243807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- solaar.udev (logitech-udev-rules)
+- solaar
+- solaar.dist
