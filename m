@@ -1,28 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Netclient: init at 0.20.3
-Date: Sun, 16 Jul 2023 14:05:38 +0000
-Message-ID: <243726.rc1264690688@nixpkgs.nixlore.dev>
-In-Reply-To: <243726.r1531747509@nixpkgs.nixlore.dev>
-References: <243726@nixpkgs.nixlore.dev> <243726.r1531747509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.8.6 -> 0.9.0
+Date: Sun, 16 Jul 2023 14:06:54 +0000
+Message-ID: <243789.merged.1689516414@nixpkgs.nixlore.dev>
+In-Reply-To: <243789@nixpkgs.nixlore.dev>
+References: <243789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243726#discussion_r1264690688
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243789
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -33430,8 +33432,8 @@ with pkgs;
->  
->    nerd-font-patcher = callPackage ../applications/misc/nerd-font-patcher { };
->  
-> -  netmaker = callPackage ../applications/networking/netmaker {subPackages = ["."];};
-> -  netmaker-full = callPackage ../applications/networking/netmaker { };
-> +  netmaker = callPackage ../applications/networking/netmaker { };
-> +  netclient = callPackage ../applications/networking/netclient {};
-
-```suggestion
-
-  netclient = callPackage ../applications/networking/netclient { };
-```
+Merged into master as c06841ba0f7292ec2de4a8d453f69c5f88870c14.
