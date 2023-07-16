@@ -1,27 +1,22 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydantic-core: init at 2.3.0
-Date: Sun, 16 Jul 2023 22:23:32 +0000
-Message-ID: <243864.rc1264755970@nixpkgs.nixlore.dev>
-In-Reply-To: <243864.rc1264755260@nixpkgs.nixlore.dev>
-References: <243864@nixpkgs.nixlore.dev> <243864.rc1264755260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] haskell.compiler.ghc*: fix cross-built native GHC
+Date: Sun, 16 Jul 2023 22:25:31 +0000
+Message-ID: <243619.c1637204671@nixpkgs.nixlore.dev>
+In-Reply-To: <243619@nixpkgs.nixlore.dev>
+References: <243619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243864#discussion_r1264755970
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619#issuecomment-1637204671
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    typing-extensions
-> +  ];
-> +
-> +  pythonRelaxDeps = [
-> +    # NOTE: bumping typing-extensions to 4.7.1 would
+> @amjoseph-nixpkgs I assume by this you mean split it up by change (e.g. apply X change to each version) and not split it up by version (e.g. fix 9.4.5), right? Sure.
 
-Removed in [force-push](https://github.com/NixOS/nixpkgs/compare/951c4557822991b5c27b5d4819a091b9b956618a..4902a0946c02feef94b1a3b5578a13a611925694)
+Correct!
+
+
+> My goal with this isn't to build a fully-functional GHC, but just something to bootstrap GHC on otherwise unsupported platforms.
+
+Ah, thanks, now I get it!  Yes this will be very useful, because the ancient GHC-supplied binaries we've been using to bootstrap on `powerpc64le` have ceased working.  So I'd like to use this there too.  Awesome!
