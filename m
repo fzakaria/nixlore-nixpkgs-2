@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] openresolv: 3.12.0 -> 3.13.2
-Date: Sun, 16 Jul 2023 21:06:47 +0000
-Message-ID: <243863.patch.fe0b00287c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python310Packages.exceptiongroup: 1.1.0 -> 1.1.2
+Date: Sun, 16 Jul 2023 21:06:48 +0000
+Message-ID: <243863.patch.b6d093238c39@nixpkgs.nixlore.dev>
 In-Reply-To: <243863@nixpkgs.nixlore.dev>
 References: <243863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/fe0b00287c11dc6ce8c050d45071097b59c22940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/b6d093238c3980219b05c7e715ec72d2408fa2a7
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/agronholm/exceptiongroup/blob/1.1.2/CHANGES.rst
 ---
- pkgs/tools/networking/openresolv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/exceptiongroup/default.nix          | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/networking/openresolv/default.nix b/pkgs/tools/networking/openresolv/default.nix
-index eb97e24b1f7c..e937c6bcdf60 100644
---- a/pkgs/tools/networking/openresolv/default.nix
-+++ b/pkgs/tools/networking/openresolv/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
+index e6f40fa90ebd..61eef0a05abe 100644
+--- a/pkgs/development/python-modules/exceptiongroup/default.nix
++++ b/pkgs/development/python-modules/exceptiongroup/default.nix
+@@ -9,7 +9,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "openresolv";
--  version = "3.12.0";
-+  version = "3.13.2";
+ buildPythonPackage rec {
+   pname = "exceptiongroup";
+-  version = "1.1.0";
++  version = "1.1.2";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "NetworkConfiguration";
-     repo = "openresolv";
-     rev = "v${version}";
--    sha256 = "sha256-lEyqOf2NGWnH44pDVNVSWZeuhXx7z0ru4KuXu2RuyIg=";
-+    sha256 = "sha256-rpfzAIzuiO+QTFhN+tHND+OQOyX/GUPvLLX3CSSwqA4=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "agronholm";
+     repo = "exceptiongroup";
+     rev = version;
+-    hash = "sha256-XQcYYz4MOxWj9QlgM6KuwBaCHjYzGRkQw3cN5WBSnAo=";
++    hash = "sha256-19taP6adzmO4zH2As1OTXeYNFj6KwjhxBr09X+SrZRk=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [
+@@ -33,12 +33,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = if (pythonAtLeast "3.11") then [
+-    # regression in 3.11.4
+-    # https://github.com/agronholm/exceptiongroup/issues/64
+-    "test_catch_handler_raises"
+-  ] else null;
+-
+   pythonImportsCheck = [
+     "exceptiongroup"
+   ];
