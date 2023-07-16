@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcl: fix #243831
-Date: Sun, 16 Jul 2023 18:56:07 +0000
-Message-ID: <243838.c1637163070@nixpkgs.nixlore.dev>
-In-Reply-To: <243838@nixpkgs.nixlore.dev>
-References: <243838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin: put packages in a different scope
+Date: Sun, 16 Jul 2023 18:56:51 +0000
+Message-ID: <243679.rc1264730602@nixpkgs.nixlore.dev>
+In-Reply-To: <243679.rc1264723702@nixpkgs.nixlore.dev>
+References: <243679@nixpkgs.nixlore.dev> <243679.rc1264723702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243838#issuecomment-1637163070
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243679#discussion_r1264730602
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+> @@ -1,99 +1,149 @@
+> [...]
+> +      "--disable-meanwhile"
+> +      "--disable-nm"
+> +      "--disable-tcl"
+> +      "--disable-gevolution"
+> +    ]
+> +    ++ lib.optionals withCyrus_sasl [ "--enable-cyrus-sasl=yes" ]
+> +    ++ lib.optionals withGnutls ["--enable-gnutls=yes" "--enable-nss=no"]
+> +    ++ lib.optionals stdenv.isDarwin ["--disable-gtkspell" "--disable-vv"];
 
-https://discourse.nixos.org/t/tcls-timezoneinfo-in-nixos/30320/4
+Done
