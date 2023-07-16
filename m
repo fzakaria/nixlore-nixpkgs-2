@@ -1,27 +1,40 @@
-From: "jamespwilliams" <jamespwilliams@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DevelOverrideGlobalRequire: init at 0.001
-Date: Sun, 16 Jul 2023 07:39:06 +0000
-Message-ID: <243667.rc1264628026@nixpkgs.nixlore.dev>
-In-Reply-To: <243667.rc1264576424@nixpkgs.nixlore.dev>
-References: <243667@nixpkgs.nixlore.dev> <243667.rc1264576424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quickwit: 0.6.1 -> 0.6.2
+Date: Sun, 16 Jul 2023 07:40:22 +0000
+Message-ID: <243775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243667#discussion_r1264628026
-X-GitHub-Login: jamespwilliams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243775
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -7304,6 +7304,20 @@ let
-> [...]
-> +    pname = "Devel-OverrideGlobalRequire";
-> +    version = "0.001";
-> +    src = fetchurl {
-> +      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/Devel-OverrideGlobalRequire-0.001.tar.gz";
-> +      sha256 = "0791892de3ae292af4a94e382f21db1ee88210875031851e6ea82c3410785ef9";
-> +    };
-> +    meta = {
-> +      homepage = "https://metacpan.org/release/Devel-OverrideGlobalRequire";
+###### Description of changes
 
-/release is what `nix-generate-from-cpan` generates, and it seems like almost all the other links in `perl-packages.nix` also use the /release path, so I think /release is fine to leave
+I've confirmed upstream that the new test is flaky.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243775
+base-commit: e7059632c66003bc12d81559e471519a24481585
