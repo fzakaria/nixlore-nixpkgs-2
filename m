@@ -1,15 +1,29 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Sun, 16 Jul 2023 16:22:51 +0000
-Message-ID: <243459.c1637131887@nixpkgs.nixlore.dev>
-In-Reply-To: <243459@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] musescore: 4.0.2 -> 4.1.0
+Date: Sun, 16 Jul 2023 16:49:19 +0000
+Message-ID: <243298.rc1264713459@nixpkgs.nixlore.dev>
+In-Reply-To: <243298.rc1264657850@nixpkgs.nixlore.dev>
+References: <243298@nixpkgs.nixlore.dev> <243298.rc1264657850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#issuecomment-1637131887
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298#discussion_r1264713459
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build irrd
+> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+> @@ -1,65 +1,140 @@
+> [...]
+> +  ] ++ lib.optionals stdenv.isLinux [
+> +    alsa-lib
+>    ];
+>  
+> +  # Upstream assumes the user has x86_64, and not aarch64
+> +  postPatch = lib.optionalString stdenv.isDarwin ''
+> +    substituteInPlace build/cmake/SetupBuildEnvironment.cmake \
+> +      --replace 'set(CMAKE_OSX_ARCHITECTURES x86_64)' 'set(CMAKE_OSX_ARCHITECTURES ${stdenv.hostPlatform.darwinArch})'
+
+There is `BUILD_MACOS_APPLE_SILICON`, which can be set to `ON`. It works by clearing out `CMAKE_OSX_ARCHITECTURES`, which (as I understand it) means to build for the native host only. That should also work normally, but I’m not sure what it would do in a cross build.
+
+I tried cross-building musescore (because x86_64-darwin to aarch64-darwin should work), but it appears waf needs an emulator for an aarch64-darwin cross-build, and there isn’t one available.
