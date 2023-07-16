@@ -1,40 +1,38 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fetchers: remove md5 argument
-Date: Sun, 16 Jul 2023 06:34:51 +0000
-Message-ID: <243770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] fetchurl: clean up md5 references
+Date: Sun, 16 Jul 2023 06:34:52 +0000
+Message-ID: <243770.patch.6f30e0a90626@nixpkgs.nixlore.dev>
+In-Reply-To: <243770@nixpkgs.nixlore.dev>
+References: <243770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243770/commits/6f30e0a9062685bd7aa3b9cf025b31f32af0463f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-For fetchers that have been throwing an error for years when they receive md5 as an argument, clean up that code. At this point, I don't personally think any additional notice or documentation is necessary, but I'll also add anything reasonable that folks request to mitigate concerns.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243770
-base-commit: 12ecdc253bc6ed081268e3eaef86cd1a5c533773
+ pkgs/build-support/fetchurl/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 28d2519f4232..bcab54e273dc 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -67,7 +67,6 @@ in
+ , # Legacy ways of specifying the hash.
+   outputHash ? ""
+ , outputHashAlgo ? ""
+-, md5 ? ""
+ , sha1 ? ""
+ , sha256 ? ""
+ , sha512 ? ""
+@@ -125,7 +124,6 @@ let
+     if hash != "" && sha256 != "" then throw "multiple hashes passed to fetchurl" else
+ 
+     if hash != "" then { outputHashAlgo = null; outputHash = hash; }
+-    else if md5 != "" then throw "fetchurl does not support md5 anymore, please use sha256 or sha512"
+     else if (outputHash != "" && outputHashAlgo != "") then { inherit outputHashAlgo outputHash; }
+     else if sha512 != "" then { outputHashAlgo = "sha512"; outputHash = sha512; }
+     else if sha256 != "" then { outputHashAlgo = "sha256"; outputHash = sha256; }
