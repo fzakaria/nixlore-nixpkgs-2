@@ -1,15 +1,29 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaac: init at 1.0-beta182
-Date: Sun, 16 Jul 2023 19:58:59 +0000
-Message-ID: <242764.c1637177618@nixpkgs.nixlore.dev>
-In-Reply-To: <242764@nixpkgs.nixlore.dev>
-References: <242764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-youtube: init at 0.9.0
+Date: Sun, 16 Jul 2023 22:11:13 +0000
+Message-ID: <242567.rc1264754688@nixpkgs.nixlore.dev>
+In-Reply-To: <242567.patch.1ea6bd071f9f@nixpkgs.nixlore.dev>
+References: <242567@nixpkgs.nixlore.dev> <242567.patch.1ea6bd071f9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242764#issuecomment-1637177618
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242567#discussion_r1264754688
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with combined commit for adding package to top-level.
+> diff --git a/pkgs/development/python-modules/python-youtube/default.nix b/pkgs/development/python-modules/python-youtube/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "pyyoutube" ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    responses
+> +    pytest
+
+```suggestion
+```
+Included in pytestCheckHook
