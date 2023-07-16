@@ -1,54 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python310Packages.exceptiongroup: 1.1.0 -> 1.1.2
-Date: Sun, 16 Jul 2023 21:06:48 +0000
-Message-ID: <243863.patch.b6d093238c39@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_018/100]_libxslt:_1.1.37_=E2=86=92_1.1.38?=
+Date: Sun, 16 Jul 2023 21:06:49 +0000
+Message-ID: <243863.patch.f4dc0763b8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <243863@nixpkgs.nixlore.dev>
 References: <243863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/b6d093238c3980219b05c7e715ec72d2408fa2a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/f4dc0763b8b4010efac145d06aa1b4c8138f9c47
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/exceptiongroup/blob/1.1.2/CHANGES.rst
+https://gitlab.gnome.org/GNOME/libxslt/-/compare/v1.1.37...v1.1.38
 ---
- .../python-modules/exceptiongroup/default.nix          | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/libxslt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
-index e6f40fa90ebd..61eef0a05abe 100644
---- a/pkgs/development/python-modules/exceptiongroup/default.nix
-+++ b/pkgs/development/python-modules/exceptiongroup/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index 054e0c4b9fda..3a5c89557459 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -17,14 +17,14 @@
  
- buildPythonPackage rec {
-   pname = "exceptiongroup";
--  version = "1.1.0";
-+  version = "1.1.2";
-   format = "pyproject";
+ stdenv.mkDerivation rec {
+   pname = "libxslt";
+-  version = "1.1.37";
++  version = "1.1.38";
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "agronholm";
-     repo = "exceptiongroup";
-     rev = version;
--    hash = "sha256-XQcYYz4MOxWj9QlgM6KuwBaCHjYzGRkQw3cN5WBSnAo=";
-+    hash = "sha256-19taP6adzmO4zH2As1OTXeYNFj6KwjhxBr09X+SrZRk=";
+   outputs = [ "bin" "dev" "out" "doc" "devdoc" ] ++ lib.optional pythonSupport "py";
+   outputMan = "bin";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "Oksn3IAnzNYUZyWVAzbx7FIJKPMg8UTrX6eZCuYSOrQ=";
++    sha256 = "HzJFBCWBmgmsr/Krelp/ii7HlW5QXXvutF6EPQ4eyrE=";
    };
  
-   nativeBuildInputs = [
-@@ -33,12 +33,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = if (pythonAtLeast "3.11") then [
--    # regression in 3.11.4
--    # https://github.com/agronholm/exceptiongroup/issues/64
--    "test_catch_handler_raises"
--  ] else null;
--
-   pythonImportsCheck = [
-     "exceptiongroup"
-   ];
+   strictDeps = true;
