@@ -1,84 +1,79 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_030/100]_librsvg:_2.55.1_=E2=86=92_2.56.2?=
-Date: Sun, 16 Jul 2023 21:07:01 +0000
-Message-ID: <243863.patch.32fcf619c831@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] stoken: Clean up
+Date: Sun, 16 Jul 2023 21:07:02 +0000
+Message-ID: <243863.patch.cd94a00aa744@nixpkgs.nixlore.dev>
 In-Reply-To: <243863@nixpkgs.nixlore.dev>
 References: <243863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/32fcf619c831f7df6f642a078c2a48ed49fefe32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/cd94a00aa7447246854fcc859cb07b59d2a73d36
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/librsvg/-/compare/2.55.1...2.56.2
+- Format the expression.
+- Use static repo name.
+- Use autoreconfHook.
 ---
- .../development/libraries/librsvg/default.nix | 27 ++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ pkgs/tools/security/stoken/default.nix | 38 ++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 57ed620fbf8d..9520dda51c48 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -30,30 +30,32 @@
- , nix
- }:
+diff --git a/pkgs/tools/security/stoken/default.nix b/pkgs/tools/security/stoken/default.nix
+index 04e47dcb8409..7d3709ed2f37 100644
+--- a/pkgs/tools/security/stoken/default.nix
++++ b/pkgs/tools/security/stoken/default.nix
+@@ -1,30 +1,38 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config
+-, libxml2, nettle
+-, withGTK3 ? true, gtk3 }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, libxml2
++, nettle
++, withGTK3 ? true
++, gtk3
++}:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "librsvg";
--  version = "2.55.1";
-+  version = "2.56.2";
- 
-   outputs = [ "out" "dev" ] ++ lib.optionals withIntrospection [
-     "devdoc"
-   ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "a69IqdOlb9E7v7ufH3Z1myQLcKH6Ig/SOEdNZqkm+Yw=";
-+    url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
-+    sha256 = "PsPE2Pc+C6S5EwAmlp6DccCStzQpjTbi/bPrSvzsEgA=";
+ stdenv.mkDerivation rec {
+   pname = "stoken";
+   version = "0.92";
++
+   src = fetchFromGitHub {
+     owner = "cernekee";
+-    repo = pname;
++    repo = "stoken";
+     rev = "v${version}";
+     sha256 = "0q7cv8vy5b2cslm57maqb6jsm7s4rwacjyv6gplwp26yhm38hw7y";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit src;
--    name = "${pname}-${version}";
--    hash = "sha256-nRmOB9Jo+mmB0+wXrQvoII4e0ucV7bNCDeuk6CbcPdk=";
-+    inherit (finalAttrs) src;
-+    name = "librsvg-deps-${finalAttrs.version}";
-+    hash = "sha256-GIEpZ5YMvmYQLcaLXseXQ6gIF7ICtUKq28JCVJ3PEYk=";
-     # TODO: move this to fetchCargoTarball
-     dontConfigure = true;
-   };
- 
+-  preConfigure = ''
+-    aclocal
+-    libtoolize --automake --copy
+-    autoheader
+-    automake --add-missing --copy
+-    autoconf
+-  '';
+-
    strictDeps = true;
- 
--  depsBuildBuild = [ pkg-config ];
-+  depsBuildBuild = [
+-  nativeBuildInputs = [ pkg-config autoconf automake libtool ];
++
++  nativeBuildInputs = [
++    autoreconfHook
 +    pkg-config
 +  ];
- 
-   nativeBuildInputs = [
-     gdk-pixbuf
-@@ -137,6 +139,13 @@ stdenv.mkDerivation rec {
-     # Merge gdkpixbuf and librsvg loaders
-     cat ${lib.getLib gdk-pixbuf}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache $GDK_PIXBUF/loaders.cache > $GDK_PIXBUF/loaders.cache.tmp
-     mv $GDK_PIXBUF/loaders.cache.tmp $GDK_PIXBUF/loaders.cache
 +
-+    mkdir -p "$out/share/bash-completion/completions/"
-+    $out/bin/rsvg-convert --completion bash > "$out/share/bash-completion/completions/rsvg-convert"
-+    mkdir -p "$out/share/zsh/site-functions/"
-+    $out/bin/rsvg-convert --completion zsh > "$out/share/zsh/site-functions/_rsvg-convert"
-+    mkdir -p "$out/share/fish/vendor_completions.d/"
-+    $out/bin/rsvg-convert --completion fish > "$out/share/fish/vendor_completions.d/rsvg-convert.fish"
-   '';
+   buildInputs = [
+-    libxml2 nettle
+-  ] ++ lib.optional withGTK3 gtk3;
++    libxml2
++    nettle
++  ] ++ lib.optionals withGTK3 [
++    gtk3
++  ];
  
-   postFixup = lib.optionalString withIntrospection ''
-@@ -189,4 +198,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "rsvg-convert";
-     platforms = platforms.unix;
-   };
--}
-+})
+   meta = with lib; {
+     description = "Software Token for Linux/UNIX";
