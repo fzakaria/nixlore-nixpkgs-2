@@ -1,53 +1,56 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] gcc: restore 'Configured with:' output on 'gcc -v' output
-Date: Sun, 16 Jul 2023 21:07:43 +0000
-Message-ID: <243863.patch.41b146ff40ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] luarocks: can be embedded with lua.withPackages
+Date: Sun, 16 Jul 2023 21:07:44 +0000
+Message-ID: <243863.patch.d87a6a99f6dc@nixpkgs.nixlore.dev>
 In-Reply-To: <243863@nixpkgs.nixlore.dev>
 References: <243863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/41b146ff40ade8fea42addebc2f5bc7a36a154f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243863/commits/d87a6a99f6dca40f54ec8e325c045afcb450066f
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When reporting 'gcc' bugs upstream I'm occasionally asked for the actual
-configure flags I used to build gcc.
-
-Before the change `gcc -v` always reported empty string:
-
-    $ gcc -v
-    ...
-    Target: x86_64-unknown-linux-gnu
-    Configured with:
-
-After the change `gcc -v` contains original options with slightly
-mangled nix store paths to avoid build-only dependency retention:
-
-    $ gcc -v
-    ...
-    Target: x86_64-unknown-linux-gnu
-    Configured with: ../source/configure --prefix=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-14.0.0 --with-gmp-include=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gmp-6.2.1-dev/include --with-gmp-lib=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gmp-6.2.1/lib --with-mpfr-include=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-mpfr-4.2.0-dev/include --with-mpfr-lib=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-mpfr-4.2.0/lib --with-mpc=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libmpc-1.3.1 --with-native-system-header-dir=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-glibc-2.37-8-dev/include --with-build-sysroot=/ --program-prefix= --enable-lto --disable-libstdcxx-pch --without-included-gettext --with-system-zlib --enable-checking=release --enable-static --enable-languages=c,c++ --disable-multilib --enable-plugin --disable-libcc1 --with-isl=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-isl-0.20 --disable-bootstrap --build=x86_64-unknown-linux-gnu --host=x86_64-unknown-linux-gnu --target=x86_64-unknown-linux-gnu
-
-While a bit verbose I think it's useful to see how we build gcc.
+lua.withPackages only brings packages that have passthru.luaModule, which was not the case of luarocks (because it's built differently than other lua packages). We call toLuaModule on luarocks so that it is brought in a lua.withPackages call
 ---
- pkgs/development/compilers/gcc/builder.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/lua-modules/lib.nix | 8 +++++++-
+ pkgs/top-level/lua-packages.nix      | 4 ++--
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-index 5147df1e4cc0..75ff2a1317a6 100644
---- a/pkgs/development/compilers/gcc/builder.sh
-+++ b/pkgs/development/compilers/gcc/builder.sh
-@@ -185,8 +185,9 @@ preConfigure() {
+diff --git a/pkgs/development/lua-modules/lib.nix b/pkgs/development/lua-modules/lib.nix
+index bdf363fb4799..7c7ffcccf263 100644
+--- a/pkgs/development/lua-modules/lib.nix
++++ b/pkgs/development/lua-modules/lib.nix
+@@ -89,7 +89,13 @@ rec {
+     , rocksSubdir
+     }: let
+       rocksTrees = lib.imap0
+-        (i: dep: { name = "dep-${toString i}"; root = "${dep}"; rocks_dir = "${dep}/${dep.rocksSubdir}"; })
++        (i: dep: {
++          name = "dep-${toString i}";
++          root = "${dep}";
++          # packages built by buildLuaPackage or luarocks doesn't contain rocksSubdir
++          # hence a default here
++          rocks_dir = if dep ? rocksSubdir then "${dep}/${dep.rocksSubdir}" else "${dep.pname}-${dep.version}-rocks";
++        })
+         requiredLuaRocks;
  
+       # Explicitly point luarocks to the relevant locations for multiple-output
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index ecb022e715d5..bdfa5f60586d 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -54,10 +54,10 @@ rec {
+     inherit (pkgs.buildPackages) makeSetupHook makeWrapper;
+   };
  
- postConfigure() {
--    # Don't store the configure flags in the resulting executables.
--    sed -e '/TOPLEVEL_CONFIGURE_ARGUMENTS=/d' -i Makefile
-+    # Avoid store paths when embedding ./configure flags into gcc.
-+    # Mangled arguments are still useful when reporting bugs upstream.
-+    sed -e "/TOPLEVEL_CONFIGURE_ARGUMENTS=/ s|$NIX_STORE/[a-z0-9]\{32\}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" -i Makefile
- }
+-  luarocks = callPackage ../development/tools/misc/luarocks/default.nix { };
++  luarocks = toLuaModule (callPackage ../development/tools/misc/luarocks/default.nix { });
  
+   # a fork of luarocks used to generate nix lua derivations from rockspecs
+-  luarocks-nix = callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { };
++  luarocks-nix = toLuaModule (callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { });
  
+  lua-resty-core = callPackage ({ fetchFromGitHub }: buildLuaPackage rec {
+     pname = "lua-resty-core";
