@@ -1,40 +1,43 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swww: 0.7.3 -> 0.8.1
-Date: Sun, 16 Jul 2023 20:06:56 +0000
-Message-ID: <243853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swww: 0.7.3 -> 0.8.1
+Date: Sun, 16 Jul 2023 20:06:57 +0000
+Message-ID: <243853.patch.59077f0b65c6@nixpkgs.nixlore.dev>
+In-Reply-To: <243853@nixpkgs.nixlore.dev>
+References: <243853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243853/commits/59077f0b65c6e4900549a78bbe344bdadd944b49
 X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/Horus645/swww/compare/refs/tags/v0.7.3...v0.8.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243853
-base-commit: 584f1323d98d13bfb34768caf404eef79056ea90
+ pkgs/tools/wayland/swww/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/wayland/swww/default.nix b/pkgs/tools/wayland/swww/default.nix
+index 34b43347afbf..2bd2dbcf7e38 100644
+--- a/pkgs/tools/wayland/swww/default.nix
++++ b/pkgs/tools/wayland/swww/default.nix
+@@ -1,16 +1,16 @@
+ { config, lib, pkgs, fetchFromGitHub, rustPlatform, pkg-config, lz4, libxkbcommon }:
+ rustPlatform.buildRustPackage rec {
+   pname = "swww";
+-  version = "0.7.3";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Horus645";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-58zUi6tftTvNoc/R/HO4RDC7n+NODKOrBCHH8QntKSY=";
++    hash = "sha256-9c/qBmk//NpfvPYjK2QscubFneiQYBU/7PLtTvVRmTA=";
+   };
+ 
+-  cargoSha256 = "sha256-hL5rOf0G+UBO8kyRXA1TqMCta00jGSZtF7n8ibjGi9k=";
++  cargoSha256 = "sha256-AE9bQtW5r1cjIsXA7YEP8TR94wBjaM7emOroVFq9ldE=";
+   buildInputs = [ lz4 libxkbcommon ];
+   doCheck = false; # Integration tests do not work in sandbox environment
+   nativeBuildInputs = [ pkg-config ];
