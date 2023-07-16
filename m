@@ -1,32 +1,42 @@
-From: "meppu" <meppu@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir_1_15: 1.15.2 -> 1.15.4
-Date: Sun, 16 Jul 2023 19:27:23 +0000
-Message-ID: <243844.patch.853be7c712ac@nixpkgs.nixlore.dev>
-In-Reply-To: <243844@nixpkgs.nixlore.dev>
-References: <243844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.nvidia-ml-py: 11.525.131 -> 12.535.77
+Date: Sun, 16 Jul 2023 19:30:45 +0000
+Message-ID: <243845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243844/commits/853be7c712ac4a8b747ea590c54760422647c949
-X-GitHub-Login: meppu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243845
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/elixir/1.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/elixir/1.15.nix b/pkgs/development/interpreters/elixir/1.15.nix
-index f7871f654675..6c23d3d326f4 100644
---- a/pkgs/development/interpreters/elixir/1.15.nix
-+++ b/pkgs/development/interpreters/elixir/1.15.nix
-@@ -1,7 +1,7 @@
- { mkDerivation }:
- mkDerivation {
--  version = "1.15.2";
--  sha256 = "sha256-JLDjLO78p1i3FqGCbgl22SZFGPxJxKGKskzAJhHV8NE=";
-+  version = "1.15.4";
-+  sha256 = "sha256-0DrfKQPyFX+zurCIZ6RVj9vm1lHSkJSfhiUaRpa3FFo=";
-   # https://hexdocs.pm/elixir/1.15.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-   minimumOTPVersion = "24";
-   escriptPath = "lib/elixir/scripts/generate_app.escript";
+Update nvidia-ml-py to the latest version.
+I needed to do a separate PR because some extra changes were required.
+-> https://github.com/NixOS/nixpkgs/pull/243686 has been closed.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243845
+base-commit: 6cee3b5893090b0f5f0a06b4cf42ca4e60e5d222
