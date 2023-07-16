@@ -1,49 +1,37 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nimPackages.unicodeplus: do check
-Date: Sun, 16 Jul 2023 13:27:39 +0000
-Message-ID: <243803.patch.5ff207caae06@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] compilers/nim: do not modify hardening flags
+Date: Sun, 16 Jul 2023 13:27:40 +0000
+Message-ID: <243803.patch.37175f76c8da@nixpkgs.nixlore.dev>
 In-Reply-To: <243803@nixpkgs.nixlore.dev>
 References: <243803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243803/commits/5ff207caae069fc3e02401251084549a87245027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243803/commits/37175f76c8da6ed07717b742283a191173071b3b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nim-packages/unicodeplus/default.nix      | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+Hardening can set -O𝑛 flags that contradict $CC flags added by
+the Nim compiler but this should be resolved later in the wrapper
+script.
 
-diff --git a/pkgs/development/nim-packages/unicodeplus/default.nix b/pkgs/development/nim-packages/unicodeplus/default.nix
-index 772524eaf94b..8efb1fee7ec0 100644
---- a/pkgs/development/nim-packages/unicodeplus/default.nix
-+++ b/pkgs/development/nim-packages/unicodeplus/default.nix
-@@ -1,8 +1,19 @@
--{ fetchFromGitHub }:
-+{ lib, buildNimPackage, fetchFromGitHub, segmentation }:
+Fix #243759
+---
+ pkgs/development/compilers/nim/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+index 692f5331d0b8..131a27b6f544 100644
+--- a/pkgs/development/compilers/nim/default.nix
++++ b/pkgs/development/compilers/nim/default.nix
+@@ -285,9 +285,6 @@ in {
  
--fetchFromGitHub {
--  owner = "nitely";
--  repo = "nim-unicodeplus";
--  rev = "v0.8.0";
--  sha256 = "181wzwivfgplkqn5r4crhnaqgsza7x6fi23i86djb2dxvm7v6qxk";
--}
-+buildNimPackage (finalAttrs: {
-+  pname = "unicodeplus";
-+  version = "0.8.0";
-+  src = fetchFromGitHub {
-+    owner = "nitely";
-+    repo = "nim-unicodeplus";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "181wzwivfgplkqn5r4crhnaqgsza7x6fi23i86djb2dxvm7v6qxk";
-+  };
-+  propagatedBuildInputs = [ segmentation ];
-+  meta = finalAttrs.src.meta // {
-+    description = "Common unicode operations";
-+    homepage = "https://github.com/nitely/nim-unicodeplus";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ehmry ];
-+  };
-+})
+         "--set NIM_CONFIG_PATH ${placeholder "out"}/etc/nim"
+         # Use the custom configuration
+-
+-        ''--set NIX_HARDENING_ENABLE "''${NIX_HARDENING_ENABLE/fortify}"''
+-        # Fortify hardening appends -O2 to gcc flags which is unwanted for unoptimized nim builds.
+       ];
+ 
+       installPhase = ''
