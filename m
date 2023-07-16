@@ -1,23 +1,27 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] haskell.compiler.ghc*: fix cross-built native GHC
-Date: Sun, 16 Jul 2023 22:09:42 +0000
-Message-ID: <243619.c1637201221@nixpkgs.nixlore.dev>
-In-Reply-To: <243619@nixpkgs.nixlore.dev>
-References: <243619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydantic-core: init at 2.3.0
+Date: Sun, 16 Jul 2023 22:16:37 +0000
+Message-ID: <243864.rc1264755260@nixpkgs.nixlore.dev>
+In-Reply-To: <243864.patch.a679e38851e7@nixpkgs.nixlore.dev>
+References: <243864@nixpkgs.nixlore.dev> <243864.patch.a679e38851e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619#issuecomment-1637201221
-X-GitHub-Login: AlexandreTunstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243864#discussion_r1264755260
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> would you mind breaking it up into a separate commit for each mechanical change (like "search and replace FOO with BAR" or "replace libffi with targetPackages.libffi")?
+> diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    typing-extensions
+> +  ];
+> +
+> +  pythonRelaxDeps = [
+> +    # NOTE: bumping typing-extensions to 4.7.1 would
 
-@amjoseph-nixpkgs I assume by this you mean split it up by change (e.g. apply X change to each version) and not split it up by version (e.g. fix 9.4.5), right? Sure.
-
-> Also, have you tried building anything that uses Template Haskell?
-
-I have encountered a few errors that mentioned `-fexternal-interpreter` while trying to use a riscv64 cross-compiled GHC to bootstrap GHC 9.6.2 natively, but so far they've all been in test suites (so I disabled checks to get around them). My goal with this isn't to build a fully-functional GHC, but just something to bootstrap GHC on otherwise unsupported platforms. As far as I'm aware, building GHC does not require TH support.
-
-I haven't tried using the cross-compilers to build any TH-using code. As sternenseemann mentioned, this is more about fixing cross-compiling GHC itself. I assume Nixpkgs already supports building GHC as a cross-compiler, but if it doesn't, this PR also makes that possible.
+We usually don't comment those things at all
