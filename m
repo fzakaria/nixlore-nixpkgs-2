@@ -1,37 +1,44 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/gitea: explicitly set CHUNKED_UPLOAD_PATH to writable location
-Date: Mon, 17 Jul 2023 01:31:56 +0000
-Message-ID: <243883.patch.42105b2ba37a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/gitea: fix
+Date: Mon, 17 Jul 2023 01:31:57 +0000
+Message-ID: <243883.patch.b8a8e973b079@nixpkgs.nixlore.dev>
 In-Reply-To: <243883@nixpkgs.nixlore.dev>
 References: <243883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243883/commits/42105b2ba37a5f98b0996c34aa5dc3979975c6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243883/commits/b8a8e973b079978d1af22ba043516e7985fd3809
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for Gitea 1.20.0.
-
-Without this being set, e.g. a `git push` (or `ssh` to `git@` in general) fails like this:
-
-    2023/07/17 09:27:05 ...s/setting/setting.go:109:LoadCommonSettings() [F] Unable to load settings from config: unable to create chunked upload directory: /nix/store/yna9nf66wl2n9hlnhxi2g7fdgawk2kxl-gitea-1.20.0/bin/data/tmp/package-upload (mkdir /nix/store/yna9nf66wl2n9hlnhxi2g7fdgawk2kxl-gitea-1.20.0/bin/data: read-only file system)
-    Connection to git.mbosch.me closed.
+* Since Gitea 1.20 the request to `/commits` requires at least one retry
+  because it appears to take a moment until Gitea actually knows that
+  this repo isn't empty anymore (previously on 1.20 this failed with
+  HTTP 409 which occurs when the requested repo is empty).
+* Remove `*.shutdown()`, for some reason they hang regularly for unknown
+  reasons.
 ---
- nixos/modules/services/misc/gitea.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/gitea.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 945009f00580..3cc0e54723d9 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -439,6 +439,8 @@ in
-       lfs = mkIf cfg.lfs.enable {
-         PATH = cfg.lfs.contentDir;
-       };
-+
-+      packages.CHUNKED_UPLOAD_PATH = "${cfg.stateDir}/tmp/package-upload";
-     };
+diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+index 2285bb5a4252..b8926cfa3546 100644
+--- a/nixos/tests/gitea.nix
++++ b/nixos/tests/gitea.nix
+@@ -121,14 +121,10 @@ let
+       client2.succeed(f"GIT_SSH_COMMAND='{GIT_SSH_COMMAND}' git clone {REPO}")
+       client2.succeed('test "$(cat repo/testfile | xargs echo -n)" = "hello world"')
  
-     services.postgresql = optionalAttrs (usePostgresql && cfg.database.createDatabase) {
+-      server.succeed(
++      server.wait_until_succeeds(
+           'test "$(curl http://localhost:3000/api/v1/repos/test/repo/commits '
+           + '-H "Accept: application/json" | jq length)" = "1"'
+       )
+-
+-      client1.shutdown()
+-      client2.shutdown()
+-      server.shutdown()
+     '';
+   });
+ in
