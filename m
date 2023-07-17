@@ -1,44 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/gitea: fix
-Date: Mon, 17 Jul 2023 01:31:57 +0000
-Message-ID: <243883.patch.b8a8e973b079@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/gitea: set service type to `notify`
+Date: Mon, 17 Jul 2023 01:31:58 +0000
+Message-ID: <243883.patch.b61919e5e0b4@nixpkgs.nixlore.dev>
 In-Reply-To: <243883@nixpkgs.nixlore.dev>
 References: <243883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243883/commits/b8a8e973b079978d1af22ba043516e7985fd3809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243883/commits/b61919e5e0b4a6ad12eededfee4af703a9182c4e
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Since Gitea 1.20 the request to `/commits` requires at least one retry
-  because it appears to take a moment until Gitea actually knows that
-  this repo isn't empty anymore (previously on 1.20 this failed with
-  HTTP 409 which occurs when the requested repo is empty).
-* Remove `*.shutdown()`, for some reason they hang regularly for unknown
-  reasons.
 ---
- nixos/tests/gitea.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ nixos/modules/services/misc/gitea.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
-index 2285bb5a4252..b8926cfa3546 100644
---- a/nixos/tests/gitea.nix
-+++ b/nixos/tests/gitea.nix
-@@ -121,14 +121,10 @@ let
-       client2.succeed(f"GIT_SSH_COMMAND='{GIT_SSH_COMMAND}' git clone {REPO}")
-       client2.succeed('test "$(cat repo/testfile | xargs echo -n)" = "hello world"')
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 3cc0e54723d9..89a6d0151620 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -577,7 +577,7 @@ in
+       '';
  
--      server.succeed(
-+      server.wait_until_succeeds(
-           'test "$(curl http://localhost:3000/api/v1/repos/test/repo/commits '
-           + '-H "Accept: application/json" | jq length)" = "1"'
-       )
--
--      client1.shutdown()
--      client2.shutdown()
--      server.shutdown()
-     '';
-   });
- in
+       serviceConfig = {
+-        Type = "simple";
++        Type = "notify";
+         User = cfg.user;
+         Group = cfg.group;
+         WorkingDirectory = cfg.stateDir;
