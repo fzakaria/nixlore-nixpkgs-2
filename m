@@ -1,19 +1,15 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "magnouvean" <magnouvean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-studio: 29.0.2 -> 29.1.3
-Date: Mon, 17 Jul 2023 09:40:27 +0000
-Message-ID: <242814.c1637706133@nixpkgs.nixlore.dev>
-In-Reply-To: <242814@nixpkgs.nixlore.dev>
-References: <242814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g4music: init at 2.4
+Date: Mon, 17 Jul 2023 13:37:40 +0000
+Message-ID: <242943.c1638163806@nixpkgs.nixlore.dev>
+In-Reply-To: <242943@nixpkgs.nixlore.dev>
+References: <242943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242814#issuecomment-1637706133
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242943#issuecomment-1638163806
+X-GitHub-Login: magnouvean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on the 29.1.3 update @fpletz 
-
-While you're here, could you also add the fix to enable hardware acceleration for browser sources?
-
- - https://github.com/NixOS/nixpkgs/issues/226468#issuecomment-1512079448
+Any chance this could be merged? Nothing too special going on in the package and it build/works well on my machine.
