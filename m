@@ -1,106 +1,41 @@
-From: "Gerg-L" <GregLeyda@proton.me>
+From: "schra" <schra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nvidia: add Dynamic Boost support
-Date: Mon, 17 Jul 2023 21:45:21 +0000
-Message-ID: <244060.patch.4ca2a16390d7@nixpkgs.nixlore.dev>
-In-Reply-To: <244060@nixpkgs.nixlore.dev>
-References: <244060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/vaultwarden: Fix Markdown syntax of link
+Date: Mon, 17 Jul 2023 21:46:29 +0000
+Message-ID: <244061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244060/commits/4ca2a16390d73d68d4262a45d892ffab6e28f6bc
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244061
+X-GitHub-Login: schra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/video/nvidia.nix       | 27 +++++++++++++++++++
- pkgs/os-specific/linux/nvidia-x11/builder.sh  |  5 +++-
- pkgs/os-specific/linux/nvidia-x11/generic.nix |  1 +
- 3 files changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index eef85953a911..67c3afcf320a 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -31,6 +31,12 @@ in {
-         the NVIDIA docs, on Chapter 22. PCI-Express Runtime D3 (RTD3) Power Management.
-       '');
- 
-+      dynamicBoost.enable = lib.mkEnableOption (lib.mdDoc ''
-+        dynamic Boost balances power between the CPU and the GPU for improved
-+        performance on supported laptops using the nvidia-powerd daemon. For more
-+        information, see the NVIDIA docs, on Chapter 23. Dynamic Boost on Linux.
-+      '');
-+
-       modesetting.enable = lib.mkEnableOption (lib.mdDoc ''
-         kernel modesetting when using the NVIDIA proprietary driver.
- 
-@@ -238,6 +244,11 @@ in {
-           assertion = cfg.open -> (cfg.package ? open && cfg.package ? firmware);
-           message = "This version of NVIDIA driver does not provide a corresponding opensource kernel driver";
-         }
-+
-+        {
-+          assertion = cfg.dynamicBoost.enable -> lib.versionAtLeast nvidia_x11.version "510.39.01";
-+          message = "NVIDIA's Dynamic Boost feature only exists on versions >= 510.39.01";
-+        }
-       ];
- 
-       # If Optimus/PRIME is enabled, we:
-@@ -394,10 +405,26 @@ in {
-               };
-             };
-           })
-+          (lib.mkIf cfg.dynamicBoost.enable {
-+            "nvidia-powerd" = {
-+              description = "nvidia-powerd service";
-+              path = [
-+                pkgs.util-linux # nvidia-powerd wants lscpu
-+              ];
-+              wantedBy = ["multi-user.target"];
-+              serviceConfig = {
-+                Type = "dbus";
-+                BusName = "nvidia.powerd.server";
-+                ExecStart = "${nvidia_x11.bin}/bin/nvidia-powerd";
-+              };
-+            };
-+          })
-         ];
- 
-       services.acpid.enable = true;
- 
-+      services.dbus.packages = lib.optional cfg.dynamicBoost.enable nvidia_x11.bin;
-+
-       hardware.firmware = lib.optional cfg.open nvidia_x11.firmware;
- 
-       systemd.tmpfiles.rules =
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 2b0f55c03879..07a9961a1bab 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-@@ -196,9 +196,12 @@ installPhase() {
-         mkdir -p $bin/share/man/man1
-         cp -p *.1.gz $bin/share/man/man1
-         rm -f $bin/share/man/man1/{nvidia-xconfig,nvidia-settings,nvidia-persistenced}.1.gz
-+        if [ -e "nvidia-dbus.conf" ]; then
-+            install -Dm644 nvidia-dbus.conf $bin/share/dbus-1/system.d/nvidia-dbus.conf
-+        fi
- 
-         # Install the programs.
--        for i in nvidia-cuda-mps-control nvidia-cuda-mps-server nvidia-smi nvidia-debugdump; do
-+        for i in nvidia-cuda-mps-control nvidia-cuda-mps-server nvidia-smi nvidia-debugdump nvidia-powerd; do
-             if [ -e "$i" ]; then
-                 install -Dm755 $i $bin/bin/$i
-                 # unmodified binary backup for mounting in containers
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 2571812b9645..792fda42ca9c 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -51,6 +51,7 @@ let
-     libdrm xorg.libXext xorg.libX11
-     xorg.libXv xorg.libXrandr xorg.libxcb zlib stdenv.cc.cc
-     wayland mesa libGL openssl
-+    dbus # for nvidia-powerd
-   ]);
- 
-   self = stdenv.mkDerivation {
+###### Description of changes
+
+The typo was introduced in 1d41cff3dc4c8f37bb5841f51fcbff705e169178
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244061
+base-commit: dbf9f5c0db56b00589b21d273628992cedb8b0cd
