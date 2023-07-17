@@ -1,15 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] X16: updates
-Date: Mon, 17 Jul 2023 04:58:05 +0000
-Message-ID: <243748.merged.1689569885@nixpkgs.nixlore.dev>
-In-Reply-To: <243748@nixpkgs.nixlore.dev>
-References: <243748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] ocamlPackages: small cleanup for OCaml 5.0
+Date: Mon, 17 Jul 2023 04:59:55 +0000
+Message-ID: <243905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243748
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243905
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a28f30282ff4bde6e2f1a8d0a9bf67c350093099.
+Bot-based backport to `release-23.05`, triggered by a label in #242127.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243905
+base-commit: 52a856474032f0441ad3e0855c3a9848b2ed7944
