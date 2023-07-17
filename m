@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] musescore: 4.0.2 -> 4.1.0
-Date: Mon, 17 Jul 2023 16:08:47 +0000
-Message-ID: <243298.rc1265590818@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2023 16:11:57 +0000
+Message-ID: <243298.rc1265594371@nixpkgs.nixlore.dev>
 In-Reply-To: <243298.rc1265581515@nixpkgs.nixlore.dev>
 References: <243298@nixpkgs.nixlore.dev> <243298.rc1265581515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298#discussion_r1265590818
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298#discussion_r1265594371
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  stdenv' = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
 
-Wait no, I get "unsupported platform" errors with this change, because `darwin.apple_sdk_11_0.stdenv.isDarwin` is always `true`.
+Do you need the `stdenv'` at all if the package is `apple_sdk_11_0.callPackage`?
