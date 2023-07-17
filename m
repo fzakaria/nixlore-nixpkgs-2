@@ -1,27 +1,22 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] musescore: 4.0.2 -> 4.1.0
-Date: Mon, 17 Jul 2023 16:11:57 +0000
-Message-ID: <243298.rc1265594371@nixpkgs.nixlore.dev>
-In-Reply-To: <243298.rc1265581515@nixpkgs.nixlore.dev>
-References: <243298@nixpkgs.nixlore.dev> <243298.rc1265581515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pianoteq.standard-8: init at 8.1.1
+Date: Mon, 17 Jul 2023 16:17:32 +0000
+Message-ID: <243116.rc1265600359@nixpkgs.nixlore.dev>
+In-Reply-To: <243116.rc1265575332@nixpkgs.nixlore.dev>
+References: <243116@nixpkgs.nixlore.dev> <243116.rc1265575332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298#discussion_r1265594371
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243116#discussion_r1265600359
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-> @@ -1,65 +1,146 @@
-> [...]
-> +, qtx11extras
->  , nixosTests
-> +, darwin
->  }:
->  
-> -mkDerivation rec {
-> +let
-> +  stdenv' = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+> diff --git a/pkgs/applications/audio/pianoteq/default.nix b/pkgs/applications/audio/pianoteq/default.nix
+> @@ -41,18 +82,26 @@ let
+>              }
+>            fi
+>          done
+> +        install -Dm644 ${./pianoteq.svg} $out/share/icons/hicolor/scalable/apps/pianoteq.svg
 
-Do you need the `stdenv'` at all if the package is `apple_sdk_11_0.callPackage`?
+It's on the Modartt forum behind a URL that doesn't look too stable.
