@@ -1,40 +1,45 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitolite: 3.6.12 -> 3.6.13
-Date: Mon, 17 Jul 2023 13:40:05 +0000
-Message-ID: <243975.patch.a70fcf244ac9@nixpkgs.nixlore.dev>
-In-Reply-To: <243975@nixpkgs.nixlore.dev>
-References: <243975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesuite: fix darwin build
+Date: Mon, 17 Jul 2023 13:40:09 +0000
+Message-ID: <243817.c1638168346@nixpkgs.nixlore.dev>
+In-Reply-To: <243817@nixpkgs.nixlore.dev>
+References: <243817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243975/commits/a70fcf244ac93d6b30570757e08689cdaf86ab61
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243817#issuecomment-1638168346
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/sitaramc/gitolite/blob/v3.6.13/CHANGELOG
----
- pkgs/applications/version-management/gitolite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 243817` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/gitolite/default.nix b/pkgs/applications/version-management/gitolite/default.nix
-index 4912dae3233a..6e7a627f9cba 100644
---- a/pkgs/applications/version-management/gitolite/default.nix
-+++ b/pkgs/applications/version-management/gitolite/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gitolite";
--  version = "3.6.12";
-+  version = "3.6.13";
- 
-   src = fetchFromGitHub {
-     owner = "sitaramc";
-     repo = "gitolite";
-     rev = "v${version}";
--    sha256 = "05xw1pmagvkrbzga5pgl3xk9qyc6b5x73f842454f3w9ijspa8zy";
-+    hash = "sha256-/VBu+aepIrxWc2padPa/WoXbIdKfIwqmA/M8d1GE5FI=";
-   };
- 
-   buildInputs = [ nettools perl ];
+  2 packages marked as broken and skipped:
+
+- openwebrx
+- openwebrx.dist
+
+  1 package failed to build:
+
+- welle-io
+
+  16 packages built:
+
+- cubicsdr
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.osmosdr.dev
+- gnuradio3_9Packages.osmosdr
+- gnuradio3_9Packages.osmosdr.dev
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- limesuite
+- python310Packages.soapysdr-with-plugins
+- python311Packages.soapysdr-with-plugins
+- rtl_433
+- sdrangel
+- sigdigger
+- soapysdr-with-plugins
+- suscan
+
+welle-io tries to write in `/Applications` during the build process, so the failure is definitely not related to this change.
