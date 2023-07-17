@@ -1,40 +1,74 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libgit2: 1.6.4 -> 1.7.0
-Date: Mon, 17 Jul 2023 14:12:57 +0000
-Message-ID: <243981.patch.078ebb0fe8c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pygit2: pin libgit2 to libgit2, run tests again
+Date: Mon, 17 Jul 2023 14:12:58 +0000
+Message-ID: <243981.patch.de3e686cc895@nixpkgs.nixlore.dev>
 In-Reply-To: <243981@nixpkgs.nixlore.dev>
 References: <243981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243981/commits/078ebb0fe8c9c30639fdf3fb1e8af8a582319c9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243981/commits/de3e686cc895d81d6fa53f60463bb4eb6db9677e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libgit2/libgit2/compare/v1.6.4...v1.7.0
 ---
- pkgs/development/libraries/libgit2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pygit2/default.nix         | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
-index 3d7b6ff9e012..ff7cefa5267a 100644
---- a/pkgs/development/libraries/libgit2/default.nix
-+++ b/pkgs/development/libraries/libgit2/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
+index 0ce6dc642448..e7360816691d 100644
+--- a/pkgs/development/python-modules/pygit2/default.nix
++++ b/pkgs/development/python-modules/pygit2/default.nix
+@@ -4,6 +4,7 @@
+ , cacert
+ , cached-property
+ , cffi
++, fetchFromGitHub
+ , fetchPypi
+ , isPyPy
+ , libgit2
+@@ -12,6 +13,19 @@
+ , pythonOlder
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libgit2";
--  version = "1.6.4";
-+  version = "1.7.0";
-   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
++let
++  libgit2' = libgit2.overrideAttrs (_: rec {
++    version = "1.6.4";
++
++    src = fetchFromGitHub {
++      owner = "libgit2";
++      repo = "libgit2";
++      rev = "v${version}";
++      hash = "sha256-lW3mokVKsbknVj2xsxEbeZH4IdKZ0aIgGutzenS0Eh0=";
++    };
++  });
++in
++
+ buildPythonPackage rec {
+   pname = "pygit2";
+   version = "1.12.2";
+@@ -29,7 +43,7 @@ buildPythonPackage rec {
+   '';
  
-   src = fetchFromGitHub {
-     owner = "libgit2";
-     repo = "libgit2";
-     rev = "v${version}";
--    hash = "sha256-lW3mokVKsbknVj2xsxEbeZH4IdKZ0aIgGutzenS0Eh0=";
-+    hash = "sha256-3ZVBGd2T5DQKsDEc5a7pS0yz01+rDCszU9ZK0zxvfyQ=";
-   };
+   buildInputs = [
+-    libgit2
++    libgit2'
+   ];
  
-   cmakeFlags = [
+   propagatedBuildInputs = [
+@@ -58,14 +72,6 @@ buildPythonPackage rec {
+   # https://github.com/NixOS/nixpkgs/pull/72544#issuecomment-582674047
+   SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+ 
+-  # setup.py check is broken
+-  # https://github.com/libgit2/pygit2/issues/868
+-  dontUseSetuptoolsCheck = true;
+-
+-  # TODO: Test collection is failing
+-  # https://github.com/NixOS/nixpkgs/pull/72544#issuecomment-582681068
+-  doCheck = false;
+-
+   pythonImportsCheck = [
+     "pygit2"
+   ];
