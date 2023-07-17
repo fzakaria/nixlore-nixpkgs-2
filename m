@@ -1,15 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnftnl: 1.2.5 -> 1.2.6
-Date: Mon, 17 Jul 2023 14:50:46 +0000
-Message-ID: <243054.c1638307918@nixpkgs.nixlore.dev>
-In-Reply-To: <243054@nixpkgs.nixlore.dev>
-References: <243054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nickel: fix darwin build
+Date: Mon, 17 Jul 2023 14:56:23 +0000
+Message-ID: <242966.c1638317374@nixpkgs.nixlore.dev>
+In-Reply-To: <242966@nixpkgs.nixlore.dev>
+References: <242966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243054#issuecomment-1638307918
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242966#issuecomment-1638317374
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nftables follow-up in #243985
+Let's break this, then?
+Or it's best to wait for an official fixup?
