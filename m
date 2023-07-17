@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.59 -> 1.0.61
-Date: Mon, 17 Jul 2023 03:30:30 +0000
-Message-ID: <243884.merged.1689564630@nixpkgs.nixlore.dev>
-In-Reply-To: <243884@nixpkgs.nixlore.dev>
-References: <243884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayst: unstable-2021-04-05 -> unstable-2023-07-16
+Date: Mon, 17 Jul 2023 03:31:01 +0000
+Message-ID: <243882.merged.1689564661@nixpkgs.nixlore.dev>
+In-Reply-To: <243882@nixpkgs.nixlore.dev>
+References: <243882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243882
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c20aaceaa467f9793bed4fc4f072beb852a9fc3c.
+Merged into master as f8abbfba3d25191beaf74296974636590cd1be3d.
