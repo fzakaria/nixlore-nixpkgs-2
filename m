@@ -1,15 +1,22 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] installShellFiles: ensure shell completion has more than 256 bytes
-Date: Mon, 17 Jul 2023 12:08:56 +0000
-Message-ID: <239587.r1532629288@nixpkgs.nixlore.dev>
-In-Reply-To: <239587@nixpkgs.nixlore.dev>
-References: <239587@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2023 15:10:11 +0000
+Message-ID: <239587.rc1265517600@nixpkgs.nixlore.dev>
+In-Reply-To: <239587.rc1265254930@nixpkgs.nixlore.dev>
+References: <239587@nixpkgs.nixlore.dev> <239587.rc1265254930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239587#pullrequestreview-1532629288
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239587#discussion_r1265517600
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/setup-hooks/install-shell-files.sh b/pkgs/build-support/setup-hooks/install-shell-files.sh
+> @@ -219,6 +219,12 @@ installShellCompletion() {
+>          else
+>              install -Dm644 -T "$arg" "$outPath"
+>          fi || return
+> +        # Sanity check file size to avoid assuming completion has succeed but it generate an invalid file.
+
+Fixed.
