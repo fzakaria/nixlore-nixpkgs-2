@@ -1,15 +1,91 @@
-From: "jakub-pravda" <jakub-pravda@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] questdb: 7.2 -> 7.2.1
-Date: Mon, 17 Jul 2023 06:51:23 +0000
-Message-ID: <243897.c1637474025@nixpkgs.nixlore.dev>
-In-Reply-To: <243897@nixpkgs.nixlore.dev>
-References: <243897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CertDump: init at 2023-07-12
+Date: Mon, 17 Jul 2023 06:51:39 +0000
+Message-ID: <243921.c1637474287@nixpkgs.nixlore.dev>
+In-Reply-To: <243921@nixpkgs.nixlore.dev>
+References: <243921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243897#issuecomment-1637474025
-X-GitHub-Login: jakub-pravda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243921#issuecomment-1637474287
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested. Works without trouble
+cc @RaitoBezarius for no reasons what so ever.
+
+```
+[nix-shell:~/Downloads/shim]$ /nix/store/armsix481fi6qgmgbr6cxjrz50zf0mrl-CertDump-unstable-2023-07-12/bin/CertDump -f ./usr/lib/shim/shimx64.efi.signed
+
+[nix-shell:~/Downloads/shim]$ openssl pkcs7 -inform der -in cert.dump  -print_certs
+subject=C = US, ST = Washington, L = Redmond, O = Microsoft Corporation, CN = Microsoft Windows UEFI Driver Publisher
+issuer=C = US, ST = Washington, L = Redmond, O = Microsoft Corporation, CN = Microsoft Corporation UEFI CA 2011
+-----BEGIN CERTIFICATE-----
+MIIFGDCCBACgAwIBAgITMwAAAFArPrQOo7EhbwABAAAAUDANBgkqhkiG9w0BAQsF
+ADCBgTELMAkGA1UEBhMCVVMxEzARBgNVBAgTCldhc2hpbmd0b24xEDAOBgNVBAcT
+B1JlZG1vbmQxHjAcBgNVBAoTFU1pY3Jvc29mdCBDb3Jwb3JhdGlvbjErMCkGA1UE
+AxMiTWljcm9zb2Z0IENvcnBvcmF0aW9uIFVFRkkgQ0EgMjAxMTAeFw0yMjA1MDUx
+OTI0MDhaFw0yMzA1MDQxOTI0MDhaMIGGMQswCQYDVQQGEwJVUzETMBEGA1UECBMK
+V2FzaGluZ3RvbjEQMA4GA1UEBxMHUmVkbW9uZDEeMBwGA1UEChMVTWljcm9zb2Z0
+IENvcnBvcmF0aW9uMTAwLgYDVQQDEydNaWNyb3NvZnQgV2luZG93cyBVRUZJIERy
+aXZlciBQdWJsaXNoZXIwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQD1
+77vpll9fFWL9uGwW9dYqqIYrD55K8/l0kcWB3ZJE5T+LhYvV67KqVUf+ZObPVcdB
+sksV832XHM8rRvetnhcFyDRi/ZvVTr+Lq0jYQFf9wAKzDBYU2xXi4WuXpIWunnD+
+CarJ7oeXtVq70BiS2fiLQ/d3YvcdeN01WGdEtLl6Tc+JnjkPNvqz1UkuwzfARqPG
+FWdPRLsaarbCHCgeuzD+yqsSKodi9gs4l/TVgh2QeeyVBJtgK/xWWMLvztAGKBa1
+/814oVqF00JxDh/Huu8Bpefx81rqqCfAx6mIwI5ozCldG1n/Ik4E+FGW3gjxoBf6
+iFhkQg4mFHtUkt48b60PAgMBAAGjggGAMIIBfDAfBgNVHSUEGDAWBgorBgEEAYI3
+UAIBBggrBgEFBQcDAzAdBgNVHQ4EFgQURkz8AnisnpTZp1m15yg8wCcZYnkwVAYD
+VR0RBE0wS6RJMEcxLTArBgNVBAsTJE1pY3Jvc29mdCBJcmVsYW5kIE9wZXJhdGlv
+bnMgTGltaXRlZDEWMBQGA1UEBRMNMjI5OTExKzQ3MDAyODAfBgNVHSMEGDAWgBQT
+rb9DCb2CcJyM1U8xbtUimIob1DBTBgNVHR8ETDBKMEigRqBEhkJodHRwOi8vd3d3
+Lm1pY3Jvc29mdC5jb20vcGtpb3BzL2NybC9NaWNDb3JVRUZDQTIwMTFfMjAxMS0w
+Ni0yNy5jcmwwYAYIKwYBBQUHAQEEVDBSMFAGCCsGAQUFBzAChkRodHRwOi8vd3d3
+Lm1pY3Jvc29mdC5jb20vcGtpb3BzL2NlcnRzL01pY0NvclVFRkNBMjAxMV8yMDEx
+LTA2LTI3LmNydDAMBgNVHRMBAf8EAjAAMA0GCSqGSIb3DQEBCwUAA4IBAQBI9jgR
+uA+CvNgL32D1Qte1XZlrxuSr8tytEGlESUU7QOUobh2oBxMQ26moyccaR+rq1Uz0
+bhKBtifKT0t4JyFhSYLj7/7JkeQJIvyBqP7NBpn22QVBw53W2dQEdLDRJOcMOy1l
+Xz1XDSED1skW2OClQ7nKhoEsYSLg/df5Ok7HRQ4Z5xjQwiXAJLUkSjT0MeNq0G3V
+B0sx36QSJ3gf+su/qNTB4HYm1Ldc9kZ0zGc7zeyhYN9ybf7hTtmZSqicI69Axxin
+2MiHZov/4+UdTpQXYrBE3Igaxbn7uwhiYkhy5lJIbzjHmcccc5P1ffLZkp7Bp+2h
+6/+zMqEShc4KPzz6
+-----END CERTIFICATE-----
+
+subject=C = US, ST = Washington, L = Redmond, O = Microsoft Corporation, CN = Microsoft Corporation UEFI CA 2011
+issuer=C = US, ST = Washington, L = Redmond, O = Microsoft Corporation, CN = Microsoft Corporation Third Party Marketplace Root
+-----BEGIN CERTIFICATE-----
+MIIGEDCCA/igAwIBAgIKYQjTxAAAAAAABDANBgkqhkiG9w0BAQsFADCBkTELMAkG
+A1UEBhMCVVMxEzARBgNVBAgTCldhc2hpbmd0b24xEDAOBgNVBAcTB1JlZG1vbmQx
+HjAcBgNVBAoTFU1pY3Jvc29mdCBDb3Jwb3JhdGlvbjE7MDkGA1UEAxMyTWljcm9z
+b2Z0IENvcnBvcmF0aW9uIFRoaXJkIFBhcnR5IE1hcmtldHBsYWNlIFJvb3QwHhcN
+MTEwNjI3MjEyMjQ1WhcNMjYwNjI3MjEzMjQ1WjCBgTELMAkGA1UEBhMCVVMxEzAR
+BgNVBAgTCldhc2hpbmd0b24xEDAOBgNVBAcTB1JlZG1vbmQxHjAcBgNVBAoTFU1p
+Y3Jvc29mdCBDb3Jwb3JhdGlvbjErMCkGA1UEAxMiTWljcm9zb2Z0IENvcnBvcmF0
+aW9uIFVFRkkgQ0EgMjAxMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB
+AKUIbEzHRQlqSwykwId/BnUMQwFUZOAWfwftkn0LsnO/DArGSkVhoMUWLZbT9Sug
++01Jm0GAkDy5VP3mvNGdxKQYin9BilxZg2gyu4xHye5xvCFPmop8/0Q/jY8ysiZI
+rnW17slMHkoZfuSCmh14d00MsL32D9MW07z6K6VROF31+7rbeALb/+wKG5bVg7gZ
+E+m2wHtAe+EfKCfJ+u9WXhzmfpR+wPBEsnk55dqyYotNvzhw4mgkFMkzpAg31Vhp
+XtN87cEEUwjnTrAqh2MIYW9jFVnqsit51wxhZ4pb/V6th3+6hmdPcVgSIgQiIs6L
+71RxAM5QNVh2lQjuarGiAdUCAwEAAaOCAXYwggFyMBIGCSsGAQQBgjcVAQQFAgMB
+AAEwIwYJKwYBBAGCNxUCBBYEFPjBa7d/d1NK8yU3HU6hJnsPIHCAMB0GA1UdDgQW
+BBQTrb9DCb2CcJyM1U8xbtUimIob1DAZBgkrBgEEAYI3FAIEDB4KAFMAdQBiAEMA
+QTALBgNVHQ8EBAMCAYYwDwYDVR0TAQH/BAUwAwEB/zAfBgNVHSMEGDAWgBRFZlJD
+4X5YEb/WTp4jVQg7OiJqqDBcBgNVHR8EVTBTMFGgT6BNhktodHRwOi8vY3JsLm1p
+Y3Jvc29mdC5jb20vcGtpL2NybC9wcm9kdWN0cy9NaWNDb3JUaGlQYXJNYXJSb29f
+MjAxMC0xMC0wNS5jcmwwYAYIKwYBBQUHAQEEVDBSMFAGCCsGAQUFBzAChkRodHRw
+Oi8vd3d3Lm1pY3Jvc29mdC5jb20vcGtpL2NlcnRzL01pY0NvclRoaVBhck1hclJv
+b18yMDEwLTEwLTA1LmNydDANBgkqhkiG9w0BAQsFAAOCAgEANQhC/zDMzvd2DK0Q
+aFg1KUYydid87xJBJ0IbSqptgThIWRNV8+lYNKYWC4KqXa2C2oCDQQaPtB3yA7nz
+Gl0b8VCQ+bNVhEIoHCC9sq5RFMXArJeVIRyQ2w/8d56Vc5GIyr29UrkFUA3fV56g
+Ye0N5W0l2UAPF0DIzqNKwk2vmhIdCFSPvce8uSs9SSsfMvxqIWlPm8h+QjT8NgYX
+i48gQMCzmiV1J83JA6P2XdHnNlR6uVC10xLRB7+7dN/cHo+A1e0Y9C8UFmsv3maM
+sCPlx4TY7erBM4KtVksYLfFolQfNz/By8K673YaFmCwhTDMr8A9K8GiHtZJVMnWh
+aoJqPKMlEaTtrdcErsvYQFmghNGVTGKRIhp0HYw9Rw5EpuSwmzQ1sfq2U6gsgeyk
+BXHInbi66BtEZuRHVA6OVn+znxaYsobQaD6QI7UvXo9QhY3GjYJfQaH0Lg3gmdJs
+deS2abUhhvoH0fbiTdHarSx3Ux4lMjfHbFJylYaw8TVhahn1sjuBUFamMi3+oon5
+QoYnGFWhgspam/gwmFQUpkeWJS/IJuRBlBpcAj/lluOFWzw+P7tHFnJV4iUisdl7
+5wMGKqP3HpBGwwAN1hmJ4w41J2IDcRWm79AnoKBZN2D4OJS44Hhw+LpMhoeU9uCu
+AkXuZcK2o35pFnUHkpv1prxZg1g=
+-----END CERTIFICATE-----
+```
