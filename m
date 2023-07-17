@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maaslalani" <maaslalani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] movit: 1.6.3 -> 1.7.0
-Date: Mon, 17 Jul 2023 13:49:31 +0000
-Message-ID: <243978.patch.0ff1541fefb3@nixpkgs.nixlore.dev>
-In-Reply-To: <243978@nixpkgs.nixlore.dev>
-References: <243978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pop: init at 0.1.0
+Date: Mon, 17 Jul 2023 13:51:39 +0000
+Message-ID: <243973.r1532850238@nixpkgs.nixlore.dev>
+In-Reply-To: <243973@nixpkgs.nixlore.dev>
+References: <243973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243978/commits/0ff1541fefb3d4121abce01922caa75e680a525f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243973#pullrequestreview-1532850238
+X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/movit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/movit/default.nix b/pkgs/development/libraries/movit/default.nix
-index a8dd555cb9b9..9507d3fce6d6 100644
---- a/pkgs/development/libraries/movit/default.nix
-+++ b/pkgs/development/libraries/movit/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "movit";
--  version = "1.6.3";
-+  version = "1.7.0";
- 
-   src = fetchurl {
-     url = "https://movit.sesse.net/${pname}-${version}.tar.gz";
--    sha256 = "164lm5sg95ca6k546zf775g3s79mgff0az96wl6hbmlrxh4z26gb";
-+    sha256 = "sha256-I1l7k+pTdi1E33Y+zCtwIwj3b8Fzggmek4UiAIHOZhA=";
-   };
- 
-   outputs = [ "out" "dev" ];
+Reviewed-by: maaslalani <maaslalani@users.noreply.github.com>
