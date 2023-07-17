@@ -1,17 +1,24 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pytorch on darwin with GPU (MPS) support
-Date: Mon, 17 Jul 2023 01:44:05 +0000
-Message-ID: <243868.c1637273494@nixpkgs.nixlore.dev>
-In-Reply-To: <243868@nixpkgs.nixlore.dev>
-References: <243868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typing-extensions: 4.5.0 -> 4.7.1
+Date: Mon, 17 Jul 2023 01:44:25 +0000
+Message-ID: <243861.rc1264784868@nixpkgs.nixlore.dev>
+In-Reply-To: <243861.rc1264780271@nixpkgs.nixlore.dev>
+References: <243861@nixpkgs.nixlore.dev> <243861.rc1264780271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243868#issuecomment-1637273494
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243861#discussion_r1264784868
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yup, that makes for two TODOs
-- [ ] Add MPS support to the source build `python3Packages.torch`
-- [ ] Add python 3.11, 3.12 support to torch-bin
+> diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
+> @@ -32,7 +32,8 @@ buildPythonPackage rec {
+>    ];
+>  
+>    meta = with lib; {
+> -    description = "Backported and Experimental Type Hints for Python 3.5+";
+> +    description = "Backported and Experimental Type Hints for Python";
+> +    changelog = "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md";
+
+Adopted in [force-push](https://github.com/NixOS/nixpkgs/compare/c34b82d178df53ac5beb6ae59a51644cef203971..538e8e2d1834ada53b51f7a31494d2b00fe8aa5a). Thx!
