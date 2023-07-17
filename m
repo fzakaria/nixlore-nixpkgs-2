@@ -1,40 +1,38 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2ray-domain-list-community: 20230707041058 -> 20230717050659
-Date: Mon, 17 Jul 2023 08:38:38 +0000
-Message-ID: <243937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2ray-domain-list-community: 20230707041058 -> 20230717050659
+Date: Mon, 17 Jul 2023 08:38:39 +0000
+Message-ID: <243937.patch.d77d48074020@nixpkgs.nixlore.dev>
+In-Reply-To: <243937@nixpkgs.nixlore.dev>
+References: <243937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243937/commits/d77d48074020b16884211af0b47ef55c7c7da146
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/v2fly/domain-list-community/compare/20230707041058...20230717050659
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243937
-base-commit: 1211e44d5b89641d47cedbec89dd2210a0a1aca8
+ pkgs/data/misc/v2ray-domain-list-community/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+index 24d51100887d..a7232c08ef3c 100644
+--- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
++++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+@@ -3,12 +3,12 @@
+ let
+   generator = pkgsBuildBuild.buildGoModule rec {
+     pname = "v2ray-domain-list-community";
+-    version = "20230707041058";
++    version = "20230717050659";
+     src = fetchFromGitHub {
+       owner = "v2fly";
+       repo = "domain-list-community";
+       rev = version;
+-      hash = "sha256-Utfi5eoFukpnB/JP9bsiVYBvh3REPt4CZUW+BRCiCpo=";
++      hash = "sha256-HmP5V02TUL48vlQ9bFRePV5l1J0ECszVzQ48UENDvuQ=";
+     };
+     vendorHash = "sha256-dYaGR5ZBORANKAYuPAi9i+KQn2OAGDGTZxdyVjkcVi8=";
+     meta = with lib; {
