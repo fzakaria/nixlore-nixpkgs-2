@@ -1,39 +1,42 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform: 1.5.2 -> 1.5.3
-Date: Mon, 17 Jul 2023 14:53:16 +0000
-Message-ID: <243988.patch.0c6b8c7ba77a@nixpkgs.nixlore.dev>
-In-Reply-To: <243988@nixpkgs.nixlore.dev>
-References: <243988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nickel: disable checks on Darwin
+Date: Mon, 17 Jul 2023 14:57:41 +0000
+Message-ID: <243989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243988/commits/0c6b8c7ba77a329d7b82b01b2b9b1ce8407ae62c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243989
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hashicorp/terraform/compare/v1.5.2...v1.5.3
 
-Changelog: https://github.com/hashicorp/terraform/blob/v1.5.3/CHANGELOG.md
-(cherry picked from commit b7cc5afe4c0669d85a29aa80516dd4b1bda9f566)
+###### Description of changes
+
+Workaround to address build issue introduced in 1.1.1 update.
+Upstream issue: https://github.com/tweag/nickel/pull/1454
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/cluster/terraform/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 111ec28dfaab..1aff80d275f2 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -166,9 +166,9 @@ rec {
-   mkTerraform = attrs: pluggable (generic attrs);
- 
-   terraform_1 = mkTerraform {
--    version = "1.5.2";
--    hash = "sha256-Ri2nWLjPPBINXyPIQSbnd1L+t7QLgXiTOgqX8Dk/rXg=";
--    vendorHash = "sha256-tfCfJj39VP+P4qhJTpEIAi4XB+6VYtVKkV/bTrtnFA0=";
-+    version = "1.5.3";
-+    hash = "sha256-4TnTYzjy8v5+mcV/JIiMPLCTPSanfmbTGzwlMovwlOo=";
-+    vendorHash = "sha256-lQgWNMBf+ioNxzAV7tnTQSIS840XdI9fg9duuwoK+U4=";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = {
-       inherit plugins;
+GitHub: https://github.com/NixOS/nixpkgs/pull/243989
+base-commit: 897f5b1ad1850539ff47172396211a5592a9cffb
