@@ -1,40 +1,112 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.image-nvim: init at 2023-07-17
-Date: Mon, 17 Jul 2023 19:42:18 +0000
-Message-ID: <244038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.image-nvim: init at 2023-07-17
+Date: Mon, 17 Jul 2023 19:42:19 +0000
+Message-ID: <244038.patch.8f44c170343a@nixpkgs.nixlore.dev>
+In-Reply-To: <244038@nixpkgs.nixlore.dev>
+References: <244038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244038/commits/8f44c170343a67868649cda4ee4d4e1dee640d09
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds https://github.com/3rd/image.nvim
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Depends on https://github.com/NixOS/nixpkgs/pull/243687
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244038
-base-commit: c273be7088c73207154966ba54299b6163727677
+ .../editors/vim/plugins/generated.nix         | 12 ++++++++++++
+ .../editors/vim/plugins/overrides.nix         | 19 +++++++++++++++++++
+ .../plugins/patches/image-nvim/magick.patch   | 11 +++++++++++
+ .../editors/vim/plugins/vim-plugin-names      |  1 +
+ 4 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/editors/vim/plugins/patches/image-nvim/magick.patch
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index ccd11c80c39b..bfa5710cd021 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4244,6 +4244,18 @@ final: prev:
+     meta.homepage = "https://github.com/edwinb/idris2-vim/";
+   };
+ 
++  image-nvim = buildVimPluginFrom2Nix {
++    pname = "image.nvim";
++    version = "2023-07-17";
++    src = fetchFromGitHub {
++      owner = "3rd";
++      repo = "image.nvim";
++      rev = "24c312191ca6bc04e45610a7bcb984d3bf208820";
++      sha256 = "1fy024nd01wryrasibc4b8divcfzx3a7xxfzx968l4a4l1q3l6vc";
++    };
++    meta.homepage = "https://github.com/3rd/image.nvim/";
++  };
++
+   impatient-nvim = buildVimPluginFrom2Nix {
+     pname = "impatient.nvim";
+     version = "2023-05-05";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 6b6040bddeab..0577bdae2d12 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -125,6 +125,7 @@
+ 
+   # must be lua51Packages
+ , luaPackages
++, luajitPackages
+ }:
+ 
+ self: super: {
+@@ -600,6 +601,24 @@ self: super: {
+ 
+   };
+ 
++  image-nvim = super.image-nvim.overrideAttrs {
++    dependencies = with self; [
++      nvim-treesitter
++      nvim-treesitter-parsers.markdown_inline
++      nvim-treesitter-parsers.norg
++    ];
++
++    # Add magick to package.path
++    patches = [ ./patches/image-nvim/magick.patch ];
++
++    postPatch = ''
++      substituteInPlace lua/image/magick.lua \
++        --replace @nix_magick@ ${luajitPackages.magick}
++    '';
++
++    nvimRequireCheck = "image";
++  };
++
+   jedi-vim = super.jedi-vim.overrideAttrs {
+     # checking for python3 support in vim would be neat, too, but nobody else seems to care
+     buildInputs = [ python3.pkgs.jedi ];
+diff --git a/pkgs/applications/editors/vim/plugins/patches/image-nvim/magick.patch b/pkgs/applications/editors/vim/plugins/patches/image-nvim/magick.patch
+new file mode 100644
+index 000000000000..43d93ddbd77e
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/patches/image-nvim/magick.patch
+@@ -0,0 +1,11 @@
++diff --git a/lua/image/magick.lua b/lua/image/magick.lua
++index a0c5a64..e3b57d4 100644
++--- a/lua/image/magick.lua
+++++ b/lua/image/magick.lua
++@@ -1,3 +1,6 @@
+++package.path = package.path .. ";@nix_magick@/share/lua/5.1/?/init.lua;"
+++package.path = package.path .. ";@nix_magick@/share/lua/5.1/?.lua;"
+++
++ local has_magick, magick = pcall(require, "magick")
++ 
++ ---@return MagickImage
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4f541e7a2f94..0577fb46ec6b 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -355,6 +355,7 @@ https://github.com/mboughaba/i3config.vim/,,
+ https://github.com/cocopon/iceberg.vim/,,
+ https://github.com/idris-hackers/idris-vim/,,
+ https://github.com/edwinb/idris2-vim/,,
++https://github.com/3rd/image.nvim/,HEAD,
+ https://github.com/lewis6991/impatient.nvim/,,
+ https://github.com/smjonas/inc-rename.nvim/,HEAD,
+ https://github.com/nishigori/increment-activator/,,
