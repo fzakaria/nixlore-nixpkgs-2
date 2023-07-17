@@ -1,15 +1,17 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] SuperSlicer 2.4.58.5 and SuperSlicer 2.5.59.2
-Date: Sun, 16 Jul 2023 02:17:54 +0000
-Message-ID: <225817.c1636952465@nixpkgs.nixlore.dev>
-In-Reply-To: <225817@nixpkgs.nixlore.dev>
-References: <225817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] submitting-changes.chapter.md: explain *why* we have three branches
+Date: Mon, 17 Jul 2023 16:56:37 +0000
+Message-ID: <225920.c1638521432@nixpkgs.nixlore.dev>
+In-Reply-To: <225920@nixpkgs.nixlore.dev>
+References: <225920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225817#issuecomment-1636952465
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225920#issuecomment-1638521432
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When this gets merged please mark [#222788](https://github.com/NixOS/nixpkgs/issues/222788) as closed.
+Did this intentionally revert @pennae's diff from https://github.com/NixOS/nixpkgs/pull/239636/files#diff-ba881223dddc816723e79c2ee074df7b18a08b6520273c22665143b700f3f52dL217-R221 that moved the graphviz dot file out of the markdown?
+
+The graph currently is not rendered on https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-branches as a result of this change
