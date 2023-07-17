@@ -1,19 +1,20 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230707 -> 20230716
-Date: Mon, 17 Jul 2023 18:06:24 +0000
-Message-ID: <244014.c1638627003@nixpkgs.nixlore.dev>
-In-Reply-To: <244014@nixpkgs.nixlore.dev>
-References: <244014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] python310Packages.pylsp-mypy: 0.6.6 -> 0.6.7
+Date: Mon, 17 Jul 2023 18:07:32 +0000
+Message-ID: <244018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244014#issuecomment-1638627003
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244018
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244014` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #237476.
 
-  1 package built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- signalbackup-tools
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244018
+base-commit: b7d8c9761981ead31a7c0620ae036525fc8a184f
