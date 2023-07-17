@@ -1,19 +1,53 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "diegueins680" <diegueins680@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vintagestory .net 7 experimental build
-Date: Mon, 17 Jul 2023 15:56:26 +0000
-Message-ID: <243716.c1638424171@nixpkgs.nixlore.dev>
-In-Reply-To: <243716@nixpkgs.nixlore.dev>
-References: <243716@nixpkgs.nixlore.dev>
+Subject: Problems upgrading nixos
+Date: Mon, 17 Jul 2023 16:03:42 +0000
+Message-ID: <243997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243716#issuecomment-1638424171
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243997
+X-GitHub-Login: diegueins680
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #243996
+### Describe the bug
+I can't upgrade nixos due to the following errors:
+```
+[think@nixos:~]$ sudo nixos-rebuild switch --upgrade --show-trace
+unpacking channels...
+error:
+       … while realising the context of a path
 
-That works too :)
+       at «string»:1:6:
 
-Would you like me to add myself as a maintainer when I'm on the list?
+            1| with import <nixpkgs/nixos> {}; config.system.build.nixos-rebuild
+             |      ^
+
+       error: failed to open archive: Unrecognized archive format
+building Nix...
+error: failed to open archive: Unrecognized archive format
+error: failed to open archive: Unrecognized archive format
+error: failed to open archive: Unrecognized archive format
+/tmp/nixos-rebuild.lhpCjD/nix
+error: failed to open archive: Unrecognized archive format
+building the system configuration...
+error: failed to open archive: Unrecognized archive format
+
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run sudo nixos-rebuild switch --upgrade
+
+### Expected behavior
+The system gets upgraded
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[think@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+error: failed to open archive: Unrecognized archive format
+(use '--show-trace' to show detailed location information)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243997
