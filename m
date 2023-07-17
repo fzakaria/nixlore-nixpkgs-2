@@ -1,15 +1,16 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: init at 5.7.18, nixos/firefly-iii: init
-Date: Sat, 15 Jul 2023 06:15:52 +0000
-Message-ID: <184362.c1636680812@nixpkgs.nixlore.dev>
-In-Reply-To: <184362@nixpkgs.nixlore.dev>
-References: <184362@nixpkgs.nixlore.dev>
+Subject: Re: How to properly setup labwc in nixos ?
+Date: Mon, 17 Jul 2023 21:46:01 +0000
+Message-ID: <184324.c1638929922@nixpkgs.nixlore.dev>
+In-Reply-To: <184324@nixpkgs.nixlore.dev>
+References: <184324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184362#issuecomment-1636680812
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184324#issuecomment-1638929922
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't find the time to work on this, the original creator of the upstream package also added a lavarell post install script call in a recent version which might be difficult to replicate in nix..
+What is your difficulty?
+For me I just execute it on Linux term and it launches.
