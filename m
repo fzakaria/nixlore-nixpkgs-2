@@ -1,38 +1,50 @@
-From: "jonathan-conder" <jonathan-conder@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stage-final-gcc: Cross-compiled libgcc_s.so.1 retains debug info
-Date: Mon, 17 Jul 2023 12:32:22 +0000
-Message-ID: <243642.c1638040947@nixpkgs.nixlore.dev>
-In-Reply-To: <243642@nixpkgs.nixlore.dev>
-References: <243642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwru: init at 1.0.0
+Date: Mon, 17 Jul 2023 12:33:29 +0000
+Message-ID: <243638.rc1265290157@nixpkgs.nixlore.dev>
+In-Reply-To: <243638.rc1265235142@nixpkgs.nixlore.dev>
+References: <243638@nixpkgs.nixlore.dev> <243638.rc1265235142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243642#issuecomment-1638040947
-X-GitHub-Login: jonathan-conder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243638#discussion_r1265290157
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I'm now thinking this might just be a symptom of another issue.~~ EDIT: nope, this was dumb, I was comparing a cross compiler with a native ARM compiler.
+> diff --git a/pkgs/tools/networking/pwru/default.nix b/pkgs/tools/networking/pwru/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +
+> +    mv vendor/github.com/cilium/ebpf/internal/cpu.go{.bak,}
+> +  '';
+> +
+> +  ldflags = [
+> +    "-w"
+> +    "-s"
+> +    "-linkmode=external"
 
-
-For example:
-
-```console
-$ nix develop -i nixpkgs/45ae0efbbce2aada6d5e8de6ace0c803b08ac9c7#pkgsCross.armv7l-hf-multiplatform.hello
-bash-5.2$ command -v $CC
-/nix/store/n2yr445hpc1pmdngfzz3c45qhhqxmpfi-armv7l-unknown-linux-gnueabihf-stage-final-gcc-wrapper-12.3.0/bin/armv7l-unknown-linux-gnueabihf-gcc
-bash-5.2$ exit
-
-$ nix derivation show /nix/store/n2yr445hpc1pmdngfzz3c45qhhqxmpfi-armv7l-unknown-linux-gnueabihf-stage-final-gcc-wrapper-12.3.0 | jq -r 'keys_unsorted[0]'
-/nix/store/x9qp4qs32afjkzisk7qrwccncr9458nd-armv7l-unknown-linux-gnueabihf-stage-final-gcc-wrapper-12.3.0.drv
-$ nix derivation show nixpkgs/45ae0efbbce2aada6d5e8de6ace0c803b08ac9c7#pkgsCross.armv7l-hf-multiplatform.gcc | jq -r 'keys_unsorted[0]'
-/nix/store/3lr834wkr3mw2zshs9d03f7vcq91ysqk-gcc-wrapper-12.3.0.drv
+If I don't use it I get these errors on amd64:
 ```
-It looks to me like the compiler used by `nix develop` is further down the bootstrapping chain than the final one:
-```console
-$ nix derivation show /nix/store/3lr834wkr3mw2zshs9d03f7vcq91ysqk-gcc-wrapper-12.3.0.drv | jq '.[].inputDrvs' | grep gcc
-  "/nix/store/n3vznslgl5dbin9m627mh3672jvxgk6s-gcc-armv7l-unknown-linux-gnueabihf-12.3.0.drv": [
-$ nix derivation show /nix/store/n3vznslgl5dbin9m627mh3672jvxgk6s-gcc-armv7l-unknown-linux-gnueabihf-12.3.0.drv | jq '.[].inputDrvs' | grep x9
-  "/nix/store/x9qp4qs32afjkzisk7qrwccncr9458nd-armv7l-unknown-linux-gnueabihf-stage-final-gcc-wrapper-12.3.0.drv": [
+runtime.gcdata: missing Go type information for global symbol .dynsym: size 72
+runtime/cgo(.text): relocation target stderr not defined
+runtime/cgo(.text): relocation target fwrite not defined
+runtime/cgo(.text): relocation target __vfprintf_chk not defined
+runtime/cgo(.text): relocation target fputc not defined
+runtime/cgo(.text): relocation target abort not defined
+runtime/cgo(.text): relocation target pthread_mutex_lock not defined
+runtime/cgo(.text): relocation target pthread_cond_wait not defined
+runtime/cgo(.text): relocation target pthread_mutex_unlock not defined
+runtime/cgo(.text): relocation target pthread_cond_broadcast not defined
+runtime/cgo(.text): relocation target pthread_create not defined
+runtime/cgo(.text): relocation target nanosleep not defined
+runtime/cgo(.text): relocation target pthread_detach not defined
+runtime/cgo(.text): relocation target strerror not defined
+runtime/cgo(.text): relocation target stderr not defined
+runtime/cgo(.text): relocation target __fprintf_chk not defined
+runtime/cgo(.text): relocation target abort not defined
+runtime/cgo(.text): relocation target free not defined
+runtime/cgo(.text): relocation target malloc not defined
+runtime/cgo(.text): relocation target pthread_attr_init not defined
+runtime/cgo(.text): relocation target pthread_attr_getstacksize not defined
 ```
-It's probably OK that this compiler has some extra runtime deps as long as the final one doesn't. Not sure why `nix develop` is picking it though.
