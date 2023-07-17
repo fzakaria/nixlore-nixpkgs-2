@@ -1,17 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2023.9 -> 1.2023.10
-Date: Mon, 17 Jul 2023 21:40:57 +0000
-Message-ID: <243980.r1533748857@nixpkgs.nixlore.dev>
-In-Reply-To: <243980@nixpkgs.nixlore.dev>
-References: <243980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 4d-minesweeper: init at 2.0
+Date: Mon, 17 Jul 2023 21:41:58 +0000
+Message-ID: <244054.c1638926075@nixpkgs.nixlore.dev>
+In-Reply-To: <244054@nixpkgs.nixlore.dev>
+References: <244054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243980#pullrequestreview-1533748857
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244054#issuecomment-1638926075
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+ci fails because of trailing white spaces:
+```
+pkgs/games/4d-minesweeper/default.nix:
+	67: Trailing whitespace
+	73: Trailing whitespace
+```
