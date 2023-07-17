@@ -1,19 +1,19 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: davinci-resolve
-Date: Mon, 17 Jul 2023 21:09:00 +0000
-Message-ID: <244049.c1638885749@nixpkgs.nixlore.dev>
-In-Reply-To: <244049@nixpkgs.nixlore.dev>
-References: <244049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] smb3-foundry: init at 1.2
+Date: Mon, 17 Jul 2023 21:13:28 +0000
+Message-ID: <244023.rc1265909968@nixpkgs.nixlore.dev>
+In-Reply-To: <244023.rc1265893802@nixpkgs.nixlore.dev>
+References: <244023@nixpkgs.nixlore.dev> <244023.rc1265893802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244049#issuecomment-1638885749
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244023#discussion_r1265909968
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should resolve it:
+> diff --git a/pkgs/applications/misc/smb3-foundry/fix-relative-dirs.patch b/pkgs/applications/misc/smb3-foundry/fix-relative-dirs.patch
+> @@ -0,0 +1,34 @@
+> +diff --git a/foundry/gui/WarningList.py b/foundry/gui/WarningList.py
 
-https://github.com/NixOS/nixpkgs/pull/242751
-
-Also related issue: https://github.com/NixOS/nixpkgs/issues/242091
+It could be, I'll open a PR
