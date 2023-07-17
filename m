@@ -1,53 +1,45 @@
-From: "diegueins680" <diegueins680@users.noreply.github.com>
+From: "e-minguez" <e-minguez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Problems upgrading nixos
-Date: Mon, 17 Jul 2023 16:03:42 +0000
-Message-ID: <243997@nixpkgs.nixlore.dev>
+Subject: Build failure: python3.10-maxminddb-2.4.0
+Date: Mon, 17 Jul 2023 16:04:47 +0000
+Message-ID: <243998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243997
-X-GitHub-Login: diegueins680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243998
+X-GitHub-Login: e-minguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I can't upgrade nixos due to the following errors:
-```
-[think@nixos:~]$ sudo nixos-rebuild switch --upgrade --show-trace
-unpacking channels...
-error:
-       … while realising the context of a path
-
-       at «string»:1:6:
-
-            1| with import <nixpkgs/nixos> {}; config.system.build.nixos-rebuild
-             |      ^
-
-       error: failed to open archive: Unrecognized archive format
-building Nix...
-error: failed to open archive: Unrecognized archive format
-error: failed to open archive: Unrecognized archive format
-error: failed to open archive: Unrecognized archive format
-/tmp/nixos-rebuild.lhpCjD/nix
-error: failed to open archive: Unrecognized archive format
-building the system configuration...
-error: failed to open archive: Unrecognized archive format
-
-```
 ### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run sudo nixos-rebuild switch --upgrade
 
-### Expected behavior
-The system gets upgraded
+Steps to reproduce the behavior:
+1. Try to install ansible on OSX 13.4 (via fleek)
+
+### Build log
+
+https://gist.github.com/e-minguez/b8ad1a50d67fc07ce6cf52d250fd1bc3
+
+### Additional context
+
+I'm not using nix vanilla but fleek
+
+### Notify maintainers
+
+@fabaff
 
 ### Metadata
+
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
-[think@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
-error: failed to open archive: Unrecognized archive format
-(use '--show-trace' to show detailed location information)
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.5.0, macOS 13.4.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/store/b63zicy7mkwlp4vmca056kawsrmxfr36-source`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/243997
+GitHub: https://github.com/NixOS/nixpkgs/issues/243998
