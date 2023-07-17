@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.19 -> 0.0.20
-Date: Mon, 17 Jul 2023 21:59:53 +0000
-Message-ID: <243611.merged.1689631193@nixpkgs.nixlore.dev>
-In-Reply-To: <243611@nixpkgs.nixlore.dev>
-References: <243611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] vulkan-sdk: 1.3.254 -> 1.3.257
+Date: Mon, 17 Jul 2023 22:07:35 +0000
+Message-ID: <243780.rc1265948805@nixpkgs.nixlore.dev>
+In-Reply-To: <243780.rc1265573686@nixpkgs.nixlore.dev>
+References: <243780@nixpkgs.nixlore.dev> <243780.rc1265573686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243611
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780#discussion_r1265948805
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57695599bdc4f7bfe5d28cfa23f14b3d8bdf8a5f.
+> diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
+> @@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+>      owner = "KhronosGroup";
+>      repo = "Vulkan-ValidationLayers";
+>      rev = "v${version}";
+> -    hash = "sha256-hh/lCXSKq8xmygVsFFOGu79DvBvBPcc1l1e5wQskK7M=";
+> +    hash = "sha256-YsFhSgL/2YPq0Cbs9rFWzUf17UCfwrqLnhx7AmNNR1M=";
+
+Ended up upgrading the other libs by hand.
