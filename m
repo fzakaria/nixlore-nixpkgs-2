@@ -1,12 +1,12 @@
 From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nickel: disable checks on Darwin
-Date: Mon, 17 Jul 2023 14:57:42 +0000
-Message-ID: <243989.patch.a40bd9c7484b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nls: disable checks on Darwin
+Date: Mon, 17 Jul 2023 14:57:43 +0000
+Message-ID: <243989.patch.d597b6faa404@nixpkgs.nixlore.dev>
 In-Reply-To: <243989@nixpkgs.nixlore.dev>
 References: <243989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243989/commits/a40bd9c7484b0cf3d9cc66093aee29f17d78741f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243989/commits/d597b6faa404d23492cb4f13702ca6687c9f0e05
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Workaround to address build issue introduced in 1.1.1 update.
 ---
- pkgs/development/interpreters/nickel/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/tools/language-servers/nls/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/interpreters/nickel/default.nix b/pkgs/development/interpreters/nickel/default.nix
-index d74bfbc4f380..ea69852b7ab5 100644
---- a/pkgs/development/interpreters/nickel/default.nix
-+++ b/pkgs/development/interpreters/nickel/default.nix
-@@ -3,13 +3,14 @@
- , fetchFromGitHub
- , python3
- , nix-update-script
+diff --git a/pkgs/development/tools/language-servers/nls/default.nix b/pkgs/development/tools/language-servers/nls/default.nix
+index 9b9fea87b30e..9b6ff7804739 100644
+--- a/pkgs/development/tools/language-servers/nls/default.nix
++++ b/pkgs/development/tools/language-servers/nls/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , nickel
 +, stdenv
  }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "nickel";
-   version = "1.1.1";
+ rustPlatform.buildRustPackage {
+@@ -12,6 +13,9 @@ rustPlatform.buildRustPackage {
  
--  src  = fetchFromGitHub {
-+  src = fetchFromGitHub {
-     owner = "tweag";
-     repo = pname;
-     rev = "refs/tags/${version}";
-@@ -24,6 +25,9 @@ rustPlatform.buildRustPackage rec {
-     python3
-   ];
+   cargoBuildFlags = [ "-p nickel-lang-lsp" ];
  
 +  # Disable checks on Darwin because of issue described in https://github.com/tweag/nickel/pull/1454
 +  doCheck = !stdenv.isDarwin;
 +
-   passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
+   meta = {
+     inherit (nickel.meta) homepage changelog license maintainers;
+     description = "A language server for the Nickel programming language";
