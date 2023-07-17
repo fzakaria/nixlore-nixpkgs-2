@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv: assertion '(final).hasSharedLibraries' failed
-Date: Mon, 17 Jul 2023 21:40:45 +0000
-Message-ID: <244045.c1638924184@nixpkgs.nixlore.dev>
-In-Reply-To: <244045@nixpkgs.nixlore.dev>
-References: <244045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2023.9 -> 1.2023.10
+Date: Mon, 17 Jul 2023 21:40:57 +0000
+Message-ID: <243980.r1533748857@nixpkgs.nixlore.dev>
+In-Reply-To: <243980@nixpkgs.nixlore.dev>
+References: <243980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244045#issuecomment-1638924184
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243980#pullrequestreview-1533748857
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue in https://github.com/NixOS/nix/issues/8701
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
