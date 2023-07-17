@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nodejs: fix cross-compilation from aarch64-linux to x86_64-linux
-Date: Mon, 17 Jul 2023 13:56:54 +0000
-Message-ID: <238377.rc1265403293@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2023 14:10:02 +0000
+Message-ID: <238377.rc1265426598@nixpkgs.nixlore.dev>
 In-Reply-To: <238377.rc1264760224@nixpkgs.nixlore.dev>
 References: <238377@nixpkgs.nixlore.dev> <238377.rc1264760224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377#discussion_r1265403293
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377#discussion_r1265426598
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 >      buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
 > +      ++ lib.optional isCross runtimeShellPackage # for patchShebangs
 
-A bash dependency is fine, I'm just meaning why would it only be relevant for cross?
-
-If it is just pulling in the implicit bash from `nativeBuildInputs` for non-cross since `strictDeps == false`, we should be uncoditionally adding it rather than relying on implicit sharing of build+host dependencies for non-cross
+Agreed, should I also set `strictDeps = true`?
