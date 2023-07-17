@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pwru: init at 1.0.0
-Date: Mon, 17 Jul 2023 13:53:44 +0000
-Message-ID: <243638.rc1265398825@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2023 13:54:30 +0000
+Message-ID: <243638.rc1265399874@nixpkgs.nixlore.dev>
 In-Reply-To: <243638.patch.48510f7b3c72@nixpkgs.nixlore.dev>
 References: <243638@nixpkgs.nixlore.dev> <243638.patch.48510f7b3c72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243638#discussion_r1265398825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243638#discussion_r1265399874
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pwru/fix-pcap-cmake.patch b/pkgs/tools/networking/pwru/fix-pcap-cmake.patch
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/tools/networking/pwru/default.nix b/pkgs/tools/networking/pwru/default.nix
+> @@ -0,0 +1,110 @@
 > [...]
-> +-        install_manpage_symlink(pcap_major_version.3pcap pcap_minor_version.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_next_ex.3pcap pcap_next.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_open_dead.3pcap pcap_open_dead_with_tstamp_precision.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_open_offline.3pcap pcap_open_offline_with_tstamp_precision.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_open_offline.3pcap pcap_fopen_offline.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_open_offline.3pcap pcap_fopen_offline_with_tstamp_precision.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_tstamp_type_val_to_name.3pcap pcap_tstamp_type_val_to_description.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_setnonblock.3pcap pcap_getnonblock.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
+> +  buildInputs = [ stdenv.cc.libc.static libpcap ];
+> +
+> +  preBuild = ''
+> +    echo "0-3" > system-cpu-possible
+> +    sed -i.bak vendor/github.com/cilium/ebpf/internal/cpu.go \
+> +      -e "s|/sys/devices/system/cpu/possible|$(realpath system-cpu-possible)|"
+> +
+> +    env TARGET_GOARCH=${goArch} \
 
-Why don't we want the man pages?
+Do we really need to set go arch? I got away with not setting it
