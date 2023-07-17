@@ -1,27 +1,16 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: fzf-tab-completion
-Date: Mon, 17 Jul 2023 03:06:39 +0000
-Message-ID: <243895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gocardless-pro: init at 1.45.0
+Date: Mon, 17 Jul 2023 03:08:06 +0000
+Message-ID: <243891.r1531875107@nixpkgs.nixlore.dev>
+In-Reply-To: <243891@nixpkgs.nixlore.dev>
+References: <243891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243895
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243891#pullrequestreview-1531875107
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Tab completion using fzf in zsh, bash, GNU readline apps (e.g. python, php -a etc.)
-
-This is distinct from fzf's own implementation for completion, in that it works with the existing completion mechanisms rather than creating a new mechanism.
-
-**Metadata**
-
-* homepage URL: https://github.com/lincheney/fzf-tab-completion
-* source URL: https://github.com/lincheney/fzf-tab-completion
-* license: gpl3
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/243895
+Would you please use `nixpkgs-fmt` for formatting?
+Besides this, LGTM.
