@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
-Date: Mon, 17 Jul 2023 18:27:27 +0000
-Message-ID: <241537.rc1265751713@nixpkgs.nixlore.dev>
-In-Reply-To: <241537.patch.67effe018b80@nixpkgs.nixlore.dev>
-References: <241537@nixpkgs.nixlore.dev> <241537.patch.67effe018b80@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2023 19:41:50 +0000
+Message-ID: <241537.rc1265821324@nixpkgs.nixlore.dev>
+In-Reply-To: <241537.rc1265751713@nixpkgs.nixlore.dev>
+References: <241537@nixpkgs.nixlore.dev> <241537.rc1265751713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1265751713
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1265821324
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    updateScript = nix-update-script {};
 > +    tests.pytest = buildPythonPackage {
 
-Can't we run them inline?
+That's how I started this package but there was a error about cyclic imports and I only got it working when I moved that part to another derivation removing all but the tests passing the library as dependency for it to find the library.
