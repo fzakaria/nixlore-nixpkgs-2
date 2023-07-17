@@ -1,40 +1,509 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "Zebreus" <lennarteichhorn@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bambu: init at 2024.03
-Date: Mon, 17 Jul 2023 21:48:04 +0000
-Message-ID: <244062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bambu: init at 2024.03
+Date: Mon, 17 Jul 2023 21:48:05 +0000
+Message-ID: <244062.patch.845c55531fdd@nixpkgs.nixlore.dev>
+In-Reply-To: <244062@nixpkgs.nixlore.dev>
+References: <244062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244062/commits/845c55531fdd0cb15d87ff923679b757fe17cfe0
 X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-PandA bambu is an academic [high-level synthesis](https://en.wikipedia.org/wiki/High-level_synthesis) tool. It can be used to generate Verilog or VHDL from descriptions written in C++ or C. Bambu is the most capable free HLS tool. [github repo](https://github.com/ferrandi/PandA-bambu),  [website](https://panda.deib.polimi.it/)
-
-Bambu can use either clang or GCC as a front end for processing C++/C input. It achieves this by including GCC and clang plugins. The compiler versions for which plugins are build have to be decided during configuration. The configuration script finds the tools for each compiler versions by their path relative to the main compiler executable (i.e. it looks for LLVM 7 tools relative to the clang 7 executable). For this reason all the plugin compilers are wrapped together with their build tools. Bambu only supports 32-bit compilers as front ends.
-
-Another problem is that bambu depends on a lot of executables at runtime. This PR solves that by adding a wrapper that sets a `PATH` which contains the dependencies.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244062
-base-commit: f56313f886d2b4af5c6d6a42777ead451c5c489e
+ pkgs/by-name/ba/bambu-unwrapped/package.nix | 361 ++++++++++++++++++++
+ pkgs/by-name/ba/bambu/package.nix           | 115 +++++++
+ 2 files changed, 476 insertions(+)
+ create mode 100644 pkgs/by-name/ba/bambu-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/ba/bambu/package.nix
+
+diff --git a/pkgs/by-name/ba/bambu-unwrapped/package.nix b/pkgs/by-name/ba/bambu-unwrapped/package.nix
+new file mode 100644
+index 000000000000..561e87b2478b
+--- /dev/null
++++ b/pkgs/by-name/ba/bambu-unwrapped/package.nix
+@@ -0,0 +1,361 @@
++{
++  runCommand,
++  makeWrapper,
++  buildEnv,
++  fetchFromGitHub,
++  gcc12Stdenv,
++  lib,
++  pkgsi686Linux,
++  pugixml,
++  libmpc,
++  gmp,
++  mpfr,
++  boost,
++  libxml2,
++  xz,
++  zlib,
++  icu,
++  suitesparse,
++  mpfi,
++  glpk,
++  autoconf,
++  autoconf-archive,
++  automake,
++  libtool,
++  bison,
++  doxygen,
++  flex,
++  graphviz,
++  verilog,
++  verilator,
++  gmpxx,
++  buddy,
++  bash,
++  git,
++  # 32bit Clang with a supported major version
++  clangFrontends ? [ pkgsi686Linux.llvmPackages_16 ],
++  # 32bit GCC with a supported major version
++  gccFrontends ? [ pkgsi686Linux.gcc8 ],
++}:
++let
++  # bambu supports many different GCC and clang versions as frontends.
++  # See: https://github.com/ferrandi/PandA-bambu/blob/04123a3edb37040db52c44f6591006391cf4a90b/configure.ac#L1218-L1236
++  #
++  # However many of the older versions appear currently broken. This package
++  # only supports versions newer than clang 7 or gcc 6 which are verified to
++  # actually work. Clang 14 and 15 were never supported and clang 9 is broken.
++  supportedLlvmMajorVersions = [
++    "7"
++    "8"
++    "10"
++    "11"
++    "12"
++    "13"
++    "16"
++  ];
++  supportedGccMajorVersions = [
++    "6"
++    "7"
++    "8"
++  ];
++
++  pugixmlWithHeaderOnlySupport = pugixml.overrideAttrs (oldAttrs: {
++    # The pugixml library includes the pugixml.cpp file from the pugixml.hpp header
++    # file if the PUGIXML_HEADER_ONLY macro is defined.
++    postInstall = ''
++      cp $src/src/pugixml.cpp $out/include
++    '';
++  });
++
++  wrapBinFiles = gcc32bit: extraLib: extraDev: ''
++    for f in $out/bin/*; do
++        if [ -f "$f" ]; then
++            wrapProgram "$f" \
++              --set AR_FOR_TARGET ar \
++              --set AS_FOR_TARGET as \
++              --set CC_FOR_TARGET gcc \
++              --set CXX_FOR_TARGET g++ \
++              --set LD_FOR_TARGET ld \
++              --set NIX_BINTOOLS_FOR_TARGET ${gcc32bit.bintools} \
++              --set NIX_BINTOOLS_WRAPPER_TARGET_TARGET_i686_unknown_linux_gnu 1 \
++              --set NIX_CC_FOR_TARGET ${gcc32bit} \
++              --set NIX_CC_WRAPPER_TARGET_TARGET_i686_unknown_linux_gnu 1 \
++              --set NM_FOR_TARGET nm \
++              --set OBJCOPY_FOR_TARGET objcopy \
++              --set OBJDUMP_FOR_TARGET objdump \
++              --set RANLIB_FOR_TARGET ranlib \
++              --set READELF_FOR_TARGET readelf \
++              --set SIZE_FOR_TARGET size \
++              --set STRINGS_FOR_TARGET strings \
++              --set STRIP_FOR_TARGET strip \
++              --prefix HOST_PATH ":" ${gcc32bit.bintools}/bin \
++              --prefix HOST_PATH ":" ${gcc32bit}/bin \
++              --prefix PATH ":" ${gcc32bit.bintools}/bin \
++              --prefix PATH ":" ${gcc32bit}/bin \
++              --prefix NIX_LDFLAGS_FOR_TARGET " " "${
++                lib.concatStringsSep " " (
++                  map (x: "-L${lib.getLib x}/lib") (
++                    extraLib
++                    ++ [
++                      pkgsi686Linux.buddy
++                      libmpc
++                      gmp
++                      mpfr
++                      boost
++                      libxml2
++                      xz
++                      zlib
++                      icu
++                      suitesparse
++                      mpfi
++                      glpk
++                    ]
++                  )
++                )
++              }" \
++              --prefix NIX_CFLAGS_COMPILE_FOR_TARGET " " "${
++                lib.concatStringsSep " " (
++                  map (x: "-I${lib.getDev x}/include") (
++                    extraDev
++                    ++ [
++                      pkgsi686Linux.buddy
++                      libmpc
++                      gmp
++                      mpfr
++                      boost
++                      libxml2
++                      xz
++                      zlib
++                      icu
++                      suitesparse
++                      mpfi
++                      glpk
++                      pugixmlWithHeaderOnlySupport
++                      gcc32bit.cc
++                    ]
++                  )
++                )
++              }"
++        fi
++      done
++  '';
++  wrapGcc =
++    gcc:
++    runCommand (gcc.name + "-with-libs") { nativeBuildInputs = [ makeWrapper ]; } ''
++      mkdir $out
++      ln -s ${gcc}/* $out
++      rm $out/bin
++      mkdir $out/bin
++      ln -s ${gcc}/bin/* $out/bin
++
++      ${wrapBinFiles gcc [ gcc.cc ] [ ]}
++    '';
++
++  # GCC used for libs and bintools for clang frontends
++  i686gcc = if gccFrontends != [ ] then builtins.head gccFrontends else pkgsi686Linux.gcc8;
++
++  # Combines clang and llvm binaries into the same directory
++  # This is necessary because bambu finds the LLVM tools by searching in the llvm directory
++  combineClangAndLLVM =
++    llvmPackages:
++    buildEnv {
++      name = "clang-with-llvm-" + llvmPackages.release_version;
++      paths = [
++        llvmPackages.clang
++        llvmPackages.clang.cc.libllvm
++      ];
++
++      nativeBuildInputs = [ makeWrapper ];
++
++      postBuild = ''
++        ln -s ${llvmPackages.clang}/bin/clang++ $out/bin/clang-cpp
++
++        ${wrapBinFiles i686gcc
++          [
++            llvmPackages.clang
++            llvmPackages.clang.cc.libllvm
++          ]
++          [
++            llvmPackages.clang.cc
++            llvmPackages.clang.cc.libllvm
++          ]
++        }
++      '';
++    };
++
++  clangFrontendsFlags = builtins.map (
++    llvmPackages:
++    ''--with-clang${lib.versions.major llvmPackages.clang.version}=${combineClangAndLLVM llvmPackages}/bin/clang ''
++  ) clangFrontends;
++  gccFrontendsFlags = builtins.map (
++    gcc: ''--with-gcc${lib.versions.major gcc.version}=${wrapGcc gcc}/bin/gcc ''
++  ) gccFrontends;
++in
++
++# Assert that there is at least one clang and GCC frontend specified
++assert lib.assertMsg (
++  builtins.length clangFrontendsFlags != 0
++) "There needs to be at least one clang frontend specified";
++assert lib.assertMsg (
++  builtins.length gccFrontendsFlags != 0
++) "There needs to be at least one GCC frontend specified";
++
++# Assert that the passed clang and GCC frontends are i686
++assert builtins.all (
++  llvmPackages:
++  lib.assertMsg (llvmPackages.clang.stdenv.hostPlatform.system == "i686-linux")
++    "Bambu frontends have to be i686 but ${llvmPackages.clang.name} is ${llvmPackages.clang.stdenv.hostPlatform.system}"
++) clangFrontends;
++assert builtins.all (
++  gcc:
++  lib.assertMsg (
++    gcc.stdenv.hostPlatform.system == "i686-linux"
++  ) "Bambu frontends have to be i686 but ${gcc.name} is ${gcc.stdenv.hostPlatform.system}"
++) gccFrontends;
++
++# Assert that the clang and GCC frontends versions are compatible with bambu
++assert builtins.all (
++  llvmPackages:
++  lib.assertMsg (builtins.elem (lib.versions.major llvmPackages.clang.version) supportedLlvmMajorVersions) "Clang version ${llvmPackages.clang.version} is not supported as a frontend by bambu. The following major clang versions are supported: ${builtins.concatStringsSep " " supportedLlvmMajorVersions}"
++) clangFrontends;
++assert builtins.all (
++  gcc:
++  lib.assertMsg (builtins.elem (lib.versions.major gcc.version) supportedGccMajorVersions) "GCC version ${gcc.version} is not supported as a frontend by bambu. The following major GCC versions are supported: ${builtins.concatStringsSep " " supportedGccMajorVersions}"
++) gccFrontends;
++
++# Assert that there is only one compiler frontend for each major version of the compiler
++let
++  passedClangVersions = builtins.map (llvmPackages: llvmPackages.clang.version) clangFrontends;
++  duplicateClangVersion = lib.lists.findFirst (
++    clangVersion:
++    (builtins.length (
++      builtins.filter (
++        otherClangVersion: (lib.versions.major clangVersion) == (lib.versions.major otherClangVersion)
++      ) passedClangVersions
++    )) > 1
++  ) null passedClangVersions;
++  passedGccVersions = builtins.map (gcc: gcc.version) gccFrontends;
++  duplicateGccVersion = lib.lists.findFirst (
++    gccVersion:
++    (builtins.length (
++      builtins.filter (
++        otherGccVersion: (lib.versions.major gccVersion) == (lib.versions.major otherGccVersion)
++      ) passedGccVersions
++    )) > 1
++  ) null passedGccVersions;
++in
++assert lib.assertMsg (duplicateClangVersion == null)
++  "Multiple clang frontends with the same major version (${lib.versions.major duplicateClangVersion}) are not supported by bambu. You passed packages with the following versions: ${
++    builtins.concatStringsSep " " (
++      builtins.filter (
++        clangVersion: (lib.versions.major clangVersion) == (lib.versions.major duplicateClangVersion)
++      ) passedClangVersions
++    )
++  }";
++
++assert lib.assertMsg (duplicateGccVersion == null)
++  "Multiple gcc frontends with the same major version (${lib.versions.major duplicateGccVersion}) are not supported by bambu. You passed packages with the following versions: ${
++    builtins.concatStringsSep " " (
++      builtins.filter (
++        gccVersion: (lib.versions.major gccVersion) == (lib.versions.major duplicateGccVersion)
++      ) passedGccVersions
++    )
++  }";
++
++gcc12Stdenv.mkDerivation rec {
++  pname = "bambu-unwrapped";
++  version = "2024.03";
++
++  src = fetchFromGitHub {
++    owner = "ferrandi";
++    repo = "PandA-bambu";
++    rev = "v${version}";
++    hash = "sha256-TPcVrQqk2SHHTYrBwpl1f8YM5qONEpRwcAetmFAfFWM=";
++    leaveDotGit = true;
++  };
++
++  nativeBuildInputs = [
++    autoconf
++    autoconf-archive
++    automake
++    libtool
++    bison
++    doxygen
++    flex
++    graphviz
++    verilog
++    verilator
++    git
++  ];
++
++  buildInputs = [
++    boost
++    buddy
++    libmpc
++    mpfr
++    libxml2
++    xz
++    mpfi
++    zlib
++    icu
++    suitesparse
++    glpk
++    gmp
++    gmpxx
++    pugixmlWithHeaderOnlySupport
++  ];
++
++  configureFlags = [
++    "--enable-shared=yes"
++    "--disable-allstatic"
++    "--enable-bambu"
++    "--disable-flopoco"
++    "--program-prefix="
++    "--program-suffix="
++  ] ++ gccFrontendsFlags ++ clangFrontendsFlags;
++  configureScript = "../configure";
++  dontFixLibtool = true;
++  dontAddDisableDepTrack = true;
++  enableParallelBuilding = true;
++
++  prePatch = ''
++    NIX_BUILD_CORES=4
++    export NIX_BUILD_CORES=4
++
++    git branch -m '${version}'
++  '';
++
++  postPatch = ''
++    # There are also some calls to /bin/bash that are in strings used to generated
++    # scripts that will be executed at runtime. These are patched here.
++    find . -type f -exec sed -i 's|/bin/bash|${bash}/bin/bash|g' {} +
++    # Patch all remaining shebangs
++    patchShebangs --host .
++  '';
++
++  preConfigure = ''
++    NIX_BUILD_CORES=4
++    export NIX_BUILD_CORES=4
++
++    make -f Makefile.init
++    mkdir -p ./build
++    cd ./build
++  '';
++
++  preBuild = ''
++    NIX_BUILD_CORES=4
++    export NIX_BUILD_CORES=4
++  '';
++
++  meta = with lib; {
++    description = "A research environment for high-level synthesis";
++    longDescription = ''
++      A research environment to experiment with new ideas across HLS, high-level verification and debugging, FPGA/ASIC design, design flow space exploration, and parallel hardware accelerator design.
++    '';
++    homepage = "https://panda.dei.polimi.it/";
++    license = licenses.gpl3Plus;
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "bambu";
++    maintainers = with maintainers; [ zebreus ];
++  };
++}
+diff --git a/pkgs/by-name/ba/bambu/package.nix b/pkgs/by-name/ba/bambu/package.nix
+new file mode 100644
+index 000000000000..1907ff3b33d1
+--- /dev/null
++++ b/pkgs/by-name/ba/bambu/package.nix
+@@ -0,0 +1,115 @@
++{
++  stdenv,
++  pkgsi686Linux,
++  makeWrapper,
++  lib,
++  glibc,
++  bambu-unwrapped,
++  verilator,
++  bash,
++  gawk,
++  coreutils,
++  findutils,
++  gnumake,
++  gnused,
++  gnugrep,
++  verilog,
++  which,
++}:
++
++stdenv.mkDerivation {
++  pname = "bambu";
++  inherit (bambu-unwrapped) meta version;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  doCheck = true;
++
++  unpackPhase = ''
++    # Test if this builds on ofborg with less cores
++    # Setting this once in the overwritten unpackPhase should be enough but I want to make sure that this gets set in any case
++    NIX_BUILD_CORES=4
++    export NIX_BUILD_CORES=4
++
++    #:
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Test if this builds on ofborg with less cores
++    # Setting this once in the overwritten unpackPhase should be enough but I want to make sure that this gets set in any case
++    NIX_BUILD_CORES=4
++    export NIX_BUILD_CORES=4
++
++    mkdir $out
++    ln -s ${bambu-unwrapped}/* $out
++    rm $out/bin
++    mkdir $out/bin
++    ln -s ${bambu-unwrapped}/bin/* $out/bin
++    for f in $out/bin/*; do
++      if [ -f "$f" ]; then
++          wrapProgram "$f" \
++            --suffix LDFLAGS " " "-L${glibc.static}/lib" \
++            --set PATH ${
++              lib.makeBinPath [
++                pkgsi686Linux.gcc
++                verilator
++                bash
++                gawk
++                findutils
++                coreutils
++                gnumake
++                gnused
++                gnugrep
++                verilog
++                which
++              ]
++            }
++      fi
++    done
++
++    runHook postBuild
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++
++    # Test if this builds on ofborg with less cores
++    # Setting this once in the overwritten unpackPhase should be enough but I want to make sure that this gets set in any case
++    NIX_BUILD_CORES=4
++    export NIX_BUILD_CORES=4
++
++    # Check that bambu can synthesize and verilate a simple program
++    cat <<EOT >> min_max.cpp
++    void min_max(int* numbers, int numbers_length, int* out_max, int* out_min)
++    {
++       int local_max = numbers[0];
++       int local_min = numbers[0];
++       int i = 0;
++       for(i = 0; i < numbers_length; i++)
++       {
++          if(numbers[i] > local_max)
++          {
++             local_max = numbers[i];
++          }
++          if(numbers[i] < local_min)
++          {
++             local_min = numbers[i];
++          }
++       }
++       *out_max = local_max;
++       *out_min = local_min;
++    }
++    EOT
++    cat <<EOT >> testbench.xml
++    <?xml version="1.0"?>
++    <function>
++      <testbench numbers_length="5" numbers="{31, 73, 69, 54, 10}" out_max="{0}" out_min="{0}" />
++    </function>
++    EOT
++    $out/bin/bambu min_max.cpp --top-fname=min_max --generate-tb=testbench.xml --simulate --simulator=VERILATOR -v4 --compiler=I386_CLANG16 -O5
++
++    runHook postCheck
++  '';
++}
