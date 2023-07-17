@@ -1,30 +1,41 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.detectron2: cleanup
-Date: Mon, 17 Jul 2023 13:40:34 +0000
-Message-ID: <243873.rc1265374983@nixpkgs.nixlore.dev>
-In-Reply-To: <243873.patch.c58a147c50f8@nixpkgs.nixlore.dev>
-References: <243873@nixpkgs.nixlore.dev> <243873.patch.c58a147c50f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foot: 1.14.0 -> 1.15.0
+Date: Mon, 17 Jul 2023 13:40:46 +0000
+Message-ID: <243976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243873#discussion_r1265374983
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243976
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/detectron2/default.nix b/pkgs/development/python-modules/detectron2/default.nix
-> @@ -79,14 +83,27 @@ buildPythonPackage {
-> [...]
-> +    pytestCheckHook
-> +    black
-> +    torchvision
-> +  ];
-> +
-> +  preCheck = ''
-> +    substituteInPlace setup.py --replace "black==" "black>="
-> +    cd tests
+Changelog: https://codeberg.org/dnkl/foot/releases/tag/1.15.0
+Diff: https://codeberg.org/dnkl/foot/compare/1.14.0...1.15.0
 
-```suggestion
-    # prevent import errors for C extension modules
-    rm -r detectron2
-```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243976
+base-commit: 7daca95f6ba1613c51c89a73f363a086ce16990c
