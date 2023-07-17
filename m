@@ -1,17 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Mon, 17 Jul 2023 16:04:24 +0000
-Message-ID: <243459.r1533146447@nixpkgs.nixlore.dev>
-In-Reply-To: <243459@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] musescore: 4.0.2 -> 4.1.0
+Date: Mon, 17 Jul 2023 16:06:17 +0000
+Message-ID: <243298.rc1265587976@nixpkgs.nixlore.dev>
+In-Reply-To: <243298.rc1265581515@nixpkgs.nixlore.dev>
+References: <243298@nixpkgs.nixlore.dev> <243298.rc1265581515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#pullrequestreview-1533146447
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243298#discussion_r1265587976
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+> @@ -1,65 +1,146 @@
+> [...]
+> +, qtx11extras
+>  , nixosTests
+> +, darwin
+>  }:
+>  
+> -mkDerivation rec {
+> +let
+> +  stdenv' = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+> the implementation is already doing this
+
+I thought so too but I wasn't sure. Thanks!
