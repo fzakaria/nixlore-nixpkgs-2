@@ -1,23 +1,32 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vulkan-sdk: 1.3.254 -> 1.3.257
-Date: Mon, 17 Jul 2023 22:07:35 +0000
-Message-ID: <243780.rc1265948805@nixpkgs.nixlore.dev>
-In-Reply-To: <243780.rc1265573686@nixpkgs.nixlore.dev>
-References: <243780@nixpkgs.nixlore.dev> <243780.rc1265573686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create a Readme in `lib`
+Date: Mon, 17 Jul 2023 22:13:23 +0000
+Message-ID: <244044.rc1265952609@nixpkgs.nixlore.dev>
+In-Reply-To: <244044.patch.03431f1244a9@nixpkgs.nixlore.dev>
+References: <244044@nixpkgs.nixlore.dev> <244044.patch.03431f1244a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780#discussion_r1265948805
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244044#discussion_r1265952609
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-> @@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
->      owner = "KhronosGroup";
->      repo = "Vulkan-ValidationLayers";
->      rev = "v${version}";
-> -    hash = "sha256-hh/lCXSKq8xmygVsFFOGu79DvBvBPcc1l1e5wQskK7M=";
-> +    hash = "sha256-YsFhSgL/2YPq0Cbs9rFWzUf17UCfwrqLnhx7AmNNR1M=";
+> diff --git a/lib/README.md b/lib/README.md
+> @@ -0,0 +1,72 @@
+> [...]
+> +```bash
+> +nix-build tests/release.nix
+> +```
+> +
+> +Some commands for quicker iteration over parts of the test suite are also available:
+> +
+> +```bash
+> +# Run all evaluation unit tests in tests/misc.nix
 
-Ended up upgrading the other libs by hand.
+```suggestion
+# Run all evaluation unit tests in tests/misc.nix
+# if the resulting list is empty, all tests passed
+```
+
+See the file.
