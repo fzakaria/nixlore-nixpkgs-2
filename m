@@ -1,42 +1,81 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] systemd-sysupdate: init
-Date: Mon, 17 Jul 2023 15:50:12 +0000
-Message-ID: <243995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/tests: refactor gpg-keyring test utility
+Date: Mon, 17 Jul 2023 15:50:13 +0000
+Message-ID: <243995.patch.7e522a81ef99@nixpkgs.nixlore.dev>
+In-Reply-To: <243995@nixpkgs.nixlore.dev>
+References: <243995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243995/commits/7e522a81ef99a2e7ce0b86bd2c5fd33233e464fe
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Introduces systemd-sysupdate. Among other things, this enables partition based A/B updates for NixOS appliances that do not rely on the traditional NixOS generations mechanism.
-
-The first commit factors the generation of a gpg-keyring out of `nixos/tests/systemd-nspawn` into `nixos/tests/common/gpg-keyring.nix` so it can be re-used for testing systemd-sysupdate.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243995
-base-commit: 78df3591ec67310b8cc4b753e1496999da2678cf
+ nixos/tests/common/gpg-keyring.nix | 23 +++++++++++++++++++++++
+ nixos/tests/systemd-nspawn.nix     | 22 +---------------------
+ 2 files changed, 24 insertions(+), 21 deletions(-)
+ create mode 100644 nixos/tests/common/gpg-keyring.nix
+
+diff --git a/nixos/tests/common/gpg-keyring.nix b/nixos/tests/common/gpg-keyring.nix
+new file mode 100644
+index 000000000000..50b5846b0965
+--- /dev/null
++++ b/nixos/tests/common/gpg-keyring.nix
+@@ -0,0 +1,23 @@
++{ pkgs, ... }:
++
++pkgs.runCommand "gpg-keyring" { nativeBuildInputs = [ pkgs.gnupg ]; } ''
++  mkdir -p $out
++  export GNUPGHOME=$out
++  cat > foo <<EOF
++    %echo Generating a basic OpenPGP key
++    %no-protection
++    Key-Type: DSA
++    Key-Length: 1024
++    Subkey-Type: ELG-E
++    Subkey-Length: 1024
++    Name-Real: Bob Foobar
++    Name-Email: bob@foo.bar
++    Expire-Date: 0
++    # Do a commit here, so that we can later print "done"
++    %commit
++    %echo done
++  EOF
++  gpg --batch --generate-key foo
++  rm $out/S.gpg-agent $out/S.gpg-agent.*
++  gpg --export bob@foo.bar -a > $out/pubkey.gpg
++''
+diff --git a/nixos/tests/systemd-nspawn.nix b/nixos/tests/systemd-nspawn.nix
+index bc77ee2a4d15..1a4251ef069e 100644
+--- a/nixos/tests/systemd-nspawn.nix
++++ b/nixos/tests/systemd-nspawn.nix
+@@ -1,26 +1,6 @@
+ import ./make-test-python.nix ({pkgs, lib, ...}:
+ let
+-  gpgKeyring = (pkgs.runCommand "gpg-keyring" { buildInputs = [ pkgs.gnupg ]; } ''
+-    mkdir -p $out
+-    export GNUPGHOME=$out
+-    cat > foo <<EOF
+-      %echo Generating a basic OpenPGP key
+-      %no-protection
+-      Key-Type: DSA
+-      Key-Length: 1024
+-      Subkey-Type: ELG-E
+-      Subkey-Length: 1024
+-      Name-Real: Bob Foobar
+-      Name-Email: bob@foo.bar
+-      Expire-Date: 0
+-      # Do a commit here, so that we can later print "done"
+-      %commit
+-      %echo done
+-    EOF
+-    gpg --batch --generate-key foo
+-    rm $out/S.gpg-agent $out/S.gpg-agent.*
+-    gpg --export bob@foo.bar -a > $out/pubkey.gpg
+-  '');
++  gpgKeyring = import ./common/gpg-keyring.nix { inherit pkgs; };
+ 
+   nspawnImages = (pkgs.runCommand "localhost" { buildInputs = [ pkgs.coreutils pkgs.gnupg ]; } ''
+     mkdir -p $out
