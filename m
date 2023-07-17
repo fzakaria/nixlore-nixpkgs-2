@@ -1,23 +1,34 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl-impersonate-bin: 0.5.3 -> 0.5.4; follow upstream on platforms
-Date: Mon, 17 Jul 2023 16:15:54 +0000
-Message-ID: <243827.c1638457567@nixpkgs.nixlore.dev>
-In-Reply-To: <243827@nixpkgs.nixlore.dev>
-References: <243827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw-wayland-minecraft: init at unstable-2023-06-01
+Date: Mon, 17 Jul 2023 16:21:21 +0000
+Message-ID: <243950.c1638465471@nixpkgs.nixlore.dev>
+In-Reply-To: <243950@nixpkgs.nixlore.dev>
+References: <243950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243827#issuecomment-1638457567
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243950#issuecomment-1638465471
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fingerprinting in the tests is fully comprehensive for all TLS handshake client hello parameters aside from the client random value and is also somewhat comprehensive for initial HTTP/2 frame settings. You can see some details on what upstream does to test this against actual browser captures at https://github.com/lwthiker/ts1 and in some of the linked blog posts
+> Can you provide a nix expression that I can use to test this with prismlauncher?
 
-Since those tests are how the author confirms that their own binary builds have identical fingerprints to the actual browsers it attempts to impersonate, is there any other data you think should be used for that comparison? Perhaps if there is something missing in those tests, we can work with upstream to improve theres
+```shell
+$ nix build --impure --expr 'with import (builtins.getFlake "github:NixOS/nixpkgs/c59dad9a74e37d27be4b028e3ef008be5b5a8ca1") {}; pkgs.prismlauncher.override {glfw = pkgs.glfw-wayland-minecraft;}'
+```
 
-Otherwise the upstream build may itself be distinguishable from the actual browsers and testing against it would not be helpful for determining impersonation properties
+In Prism Launcher, you need to add a JVM arg if you want to test newer versions (the checkbox for overriding GLFW doesn't work for LWJGL 3.3.1 or newer)
 
-Does that make sense?
+Add a JVM arg like this:
+```
+-Dorg.lwjgl.glfw.libname=/nix/store/4ccccfy2dqzjs6wfnyhi8yy4p050aq0c-glfw-wayland-minecraft-unstable-2023-06-01/lib/libglfw.so.3.4
+```
 
-Unless I'm misunderstanding, I really just feel like if the upstream tests are unable to catch a fingerprint problem, then testing our arbitrary build of curl-impersonate against another arbitrary build of curl-impersonate (instead of testing against the actual browsers it is supposed to be impersonating) does not help here
+---
+
+But as Prism doesn't do anything with glfw in its `LD_LIBRARY_PATH` anyway, you can also use your existing Prism Launcher install and add the JVM arg above after builing this package
+
+```shell
+$ nix build github:NixOS/nixpkgs/c59dad9a74e37d27be4b028e3ef008be5b5a8ca1#glfw-wayland-minecraft
+```
