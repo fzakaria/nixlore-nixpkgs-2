@@ -1,19 +1,28 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] kernelshark: 2.2.0 -> 2.2.1
-Date: Mon, 17 Jul 2023 20:48:46 +0000
-Message-ID: <243730.r1533676674@nixpkgs.nixlore.dev>
-In-Reply-To: <243730@nixpkgs.nixlore.dev>
-References: <243730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] smb3-foundry: init at 1.2
+Date: Mon, 17 Jul 2023 20:49:20 +0000
+Message-ID: <244023.rc1265889280@nixpkgs.nixlore.dev>
+In-Reply-To: <244023.patch.9538a7b3681c@nixpkgs.nixlore.dev>
+References: <244023@nixpkgs.nixlore.dev> <244023.patch.9538a7b3681c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243730#pullrequestreview-1533676674
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244023#discussion_r1265889280
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/smb3-foundry/default.nix b/pkgs/applications/misc/smb3-foundry/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, python3
+> +, makeWrapper
+> +}:
+> +let
+> +  pythonEnv = (python3.withPackages (ps: with ps;[
 
-I use this extensively for some days without problems. Qualifies for backporting because it fixes a segfault when reading the trace data file.
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+```suggestion
+  pythonEnv = (python3.withPackages (ps: with ps; [
+```
