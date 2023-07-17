@@ -1,76 +1,61 @@
 From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib: add fetchFromShitHub
-Date: Mon, 17 Jul 2023 03:57:01 +0000
-Message-ID: <243902.patch.c2752aaa5450@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] unstableGitUpdater: add deepClone argument for non shallow clones
+Date: Mon, 17 Jul 2023 03:57:02 +0000
+Message-ID: <243902.patch.4735f8603fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <243902@nixpkgs.nixlore.dev>
 References: <243902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243902/commits/c2752aaa54505b04155cb79053d61082114c0516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243902/commits/4735f8603fc15b69b17b73ac2f64c1a0ed6a471e
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchshithub/default.nix | 37 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/build-support/fetchshithub/default.nix
+ pkgs/common-updater/unstable-updater.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchshithub/default.nix b/pkgs/build-support/fetchshithub/default.nix
-new file mode 100644
-index 000000000000..7b613b4c5d44
---- /dev/null
-+++ b/pkgs/build-support/fetchshithub/default.nix
-@@ -0,0 +1,37 @@
-+{ fetchgit, fetchzip, lib }:
-+
-+lib.makeOverridable (
-+  { owner
-+  , repo
-+  , rev
-+  , protocol ? "git"
-+  , domain ? "shithub.us"
-+  , name ? "source"
-+  , leaveDotGit ? false
-+  , deepClone ? false
-+  , ... # For hash agility
-+  } @ args:
-+
-+  let
-+    passthruAttrs = removeAttrs args [ "protocol" "domain" "owner" "repo" "rev" "leaveDotGit" "deepClone" ];
-+
-+    useFetchGit = leaveDotGit || deepClone;
-+    fetcher = if useFetchGit then fetchgit else fetchzip;
-+
-+    gitRepoUrl = "${protocol}://${domain}/${owner}/${repo}";
-+
-+    fetcherArgs = (if useFetchGit then {
-+      # git9 does not support shallow fetches
-+      inherit rev leaveDotGit;
-+      url = gitRepoUrl;
-+    } else {
-+      url = "https://${domain}/${owner}/${repo}/${rev}/snap.tar.gz";
-+
-+      passthru = {
-+        inherit gitRepoUrl;
-+      };
-+    }) // passthruAttrs // { inherit name; };
-+  in
-+
-+  fetcher fetcherArgs // { meta.homepage = "https://${domain}/${owner}/${repo}/HEAD/info.html"; inherit rev; }
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6194bb7a42aa..958ec1f62f07 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1122,6 +1122,8 @@ with pkgs;
+diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
+index f8944222a8d5..65b1f8e60da5 100644
+--- a/pkgs/common-updater/unstable-updater.nix
++++ b/pkgs/common-updater/unstable-updater.nix
+@@ -12,6 +12,7 @@
+ , branch ? null
+ , stableVersion ? false # Use version format according to RFC 107 (i.e. LAST_TAG+date=YYYY-MM-DD)
+ , tagPrefix ? "" # strip this prefix from a tag name when using stable version
++, deepClone ? false
+ }:
  
-   fetchFromGitiles = callPackage ../build-support/fetchgitiles { };
+ let
+@@ -39,6 +40,9 @@ let
+           --tag-prefix=*)
+             tag_prefix="''${flag#*=}"
+             ;;
++          --deep-clone)
++            deep_clone=1
++            ;;
+           *)
+             echo "$0: unknown option ‘''${flag}’"
+             exit 1
+@@ -58,9 +62,12 @@ let
  
-+  fetchFromShitHub = callPackage ../build-support/fetchshithub { };
+     cloneArgs=(
+       --bare
+-      --depth=1
+     )
+ 
++    if [[ "$deep_clone" != "1" ]]; then
++        cloneArgs+=(--depth=1)
++    fi
 +
-   fetchFromRepoOrCz = callPackage ../build-support/fetchrepoorcz { };
- 
-   fetchgx = callPackage ../build-support/fetchgx { };
+     if [[ -n "$branch" ]]; then
+         cloneArgs+=(--branch="$branch")
+     fi
+@@ -109,4 +116,6 @@ in [
+ ] ++ lib.optionals stableVersion [
+   "--use-stable-version"
+   "--tag-prefix=${tagPrefix}"
++] ++ lib.optionals deepClone [
++  "--deep-clone"
+ ]
