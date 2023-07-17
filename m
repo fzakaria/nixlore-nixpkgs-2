@@ -1,41 +1,39 @@
-From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
+From: "COLAMAroro" <github@rondier.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulsar: 1.106.0 -> 1.107.1
-Date: Mon, 17 Jul 2023 12:59:09 +0000
-Message-ID: <243972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulsar: 1.106.0 -> 1.107.1
+Date: Mon, 17 Jul 2023 12:59:10 +0000
+Message-ID: <243972.patch.a88798a9907d@nixpkgs.nixlore.dev>
+In-Reply-To: <243972@nixpkgs.nixlore.dev>
+References: <243972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243972/commits/a88798a9907dbd61bcd7780e079cc6b75ef13374
 X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update Pulsar to 1.107.1
-Release note: https://github.com/pulsar-edit/pulsar/releases/tag/v1.107.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243972
-base-commit: da4daed57aef4e790b1dbebbf72811eb617791a3
+ pkgs/applications/editors/pulsar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+index fe850a8f427f..0cdc2d81e75b 100644
+--- a/pkgs/applications/editors/pulsar/default.nix
++++ b/pkgs/applications/editors/pulsar/default.nix
+@@ -23,13 +23,13 @@
+ 
+ let
+   pname = "pulsar";
+-  version = "1.106.0";
++  version = "1.107.1";
+ 
+   sourcesPath = {
+     x86_64-linux.tarname = "Linux.${pname}-${version}.tar.gz";
+-    x86_64-linux.hash = "sha256-Wd0z6kHd6qZgrgZBxZQjwVC1dDqYtJ94L7aAnbuJoO8=";
++    x86_64-linux.hash = "sha256-stY/sutbFVWQuN6C/tkT/G5MMVypgm3Um78jk8RHF6k=";
+     aarch64-linux.tarname = "ARM.Linux.${pname}-${version}-arm64.tar.gz";
+-    aarch64-linux.hash = "sha256-Xadjqw8PRrq0ksif6te0gxn8xeYTCYnJcsrezfl2SYs=";
++    aarch64-linux.hash = "sha256-umL60+FJKT8ThnzxgzzVzsY0nhJwsNF4YvrKoruxz7U=";
+   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   additionalLibs = lib.makeLibraryPath [
