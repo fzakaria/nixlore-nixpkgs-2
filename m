@@ -1,27 +1,19 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minify: 2.11.1 -> 2.12.7
-Date: Mon, 17 Jul 2023 15:26:54 +0000
-Message-ID: <243945.rc1265540609@nixpkgs.nixlore.dev>
-In-Reply-To: <243945.rc1265364034@nixpkgs.nixlore.dev>
-References: <243945@nixpkgs.nixlore.dev> <243945.rc1265364034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallust 2.4.1 -> 2.5.0
+Date: Mon, 17 Jul 2023 15:28:03 +0000
+Message-ID: <243886.r1533079569@nixpkgs.nixlore.dev>
+In-Reply-To: <243886@nixpkgs.nixlore.dev>
+References: <243886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243945#discussion_r1265540609
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243886#pullrequestreview-1533079569
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/minify/update-go-version-mod.patch b/pkgs/development/web/minify/update-go-version-mod.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index cebe363..f9ae9c8 100644
-> +--- a/go.mod
-> ++++ b/go.mod
-> +@@ -1,6 +1,6 @@
-> + module github.com/tdewolff/minify/v2
-> + 
-> +-go 1.13
-> ++go 1.18
+Approved.
 
-Yep
+Looks good to me, @iynaix.
+
+Reviewed-by: onemoresuza <onemoresuza@users.noreply.github.com>
