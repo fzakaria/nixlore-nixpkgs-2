@@ -1,56 +1,55 @@
 From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rc-9front: use fetchFrom9Front
-Date: Mon, 17 Jul 2023 17:21:49 +0000
-Message-ID: <244010.patch.a978e48e5201@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] drawterm: use fetchFrom9Front
+Date: Mon, 17 Jul 2023 17:21:50 +0000
+Message-ID: <244010.patch.a0839b51017c@nixpkgs.nixlore.dev>
 In-Reply-To: <244010@nixpkgs.nixlore.dev>
 References: <244010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244010/commits/a978e48e52011048325b0b0f8380d6100fc1f44a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244010/commits/a0839b51017c93a099723c1787635b7f03eba93b
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/rc-9front/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/tools/admin/drawterm/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/shells/rc-9front/default.nix b/pkgs/shells/rc-9front/default.nix
-index e68674dfb3d0..2c3d565db5b9 100644
---- a/pkgs/shells/rc-9front/default.nix
-+++ b/pkgs/shells/rc-9front/default.nix
+diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
+index 8451d8b687ff..32421a62da59 100644
+--- a/pkgs/tools/admin/drawterm/default.nix
++++ b/pkgs/tools/admin/drawterm/default.nix
 @@ -1,6 +1,7 @@
- { lib
- , stdenv
+ { stdenv
+ , lib
 -, fetchgit
 +, fetchFrom9Front
 +, unstableGitUpdater
- , byacc
  , installShellFiles
- }:
-@@ -9,8 +10,10 @@ stdenv.mkDerivation {
-   pname = "rc-9front";
-   version = "unstable-2022-11-01";
+ , makeWrapper
+ , xorg
+@@ -19,10 +20,11 @@ stdenv.mkDerivation {
+   pname = "drawterm";
+   version = "unstable-2023-06-27";
  
 -  src = fetchgit {
--    url = "git://shithub.us/cinap_lenrek/rc";
+-    url = "git://git.9front.org/plan9front/drawterm";
 +  src = fetchFrom9Front {
-+    domain = "shithub.us";
-+    owner = "cinap_lenrek";
-+    repo = "rc";
-     rev = "69041639483e16392e3013491fcb382efd2b9374";
-     hash = "sha256-xc+EfC4bc9ZA97jCQ6CGCzeLGf+Hx3/syl090/x4ew4=";
++    owner = "plan9front";
++    repo = "drawterm";
+     rev = "36debf46ac184a22c6936345d22e4cfad995948c";
+-    sha256 = "ebqw1jqeRC0FWeUIO/HaEovuwzU6+B48TjZbVJXByvA=";
++    hash = "sha256-ebqw1jqeRC0FWeUIO/HaEovuwzU6+B48TjZbVJXByvA=";
    };
-@@ -31,7 +34,10 @@ stdenv.mkDerivation {
-     install -m644 rcmain.unix $out/lib/rcmain
+ 
+   enableParallelBuilding = true;
+@@ -54,6 +56,8 @@ stdenv.mkDerivation {
+     installManPage drawterm.1
    '';
  
--  passthru.shellPath = "/bin/rc";
-+  passthru = {
-+    shellPath = "/bin/rc";
-+    updateScript = unstableGitUpdater { shallowClone = false; };
-+  };
- 
++  passthru.updateScript = unstableGitUpdater { shallowClone = false; };
++
    meta = with lib; {
-     description = "The 9front shell";
+     description = "Connect to Plan 9 CPU servers from other operating systems.";
+     homepage = "https://drawterm.9front.org/";
