@@ -1,15 +1,15 @@
-From: "magnouvean" <magnouvean@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g4music: init at 2.4
-Date: Mon, 17 Jul 2023 13:37:40 +0000
-Message-ID: <242943.c1638163806@nixpkgs.nixlore.dev>
-In-Reply-To: <242943@nixpkgs.nixlore.dev>
-References: <242943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.prophet: init at 1.1.4
+Date: Mon, 17 Jul 2023 14:28:44 +0000
+Message-ID: <242952.c1638265870@nixpkgs.nixlore.dev>
+In-Reply-To: <242952@nixpkgs.nixlore.dev>
+References: <242952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242943#issuecomment-1638163806
-X-GitHub-Login: magnouvean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242952#issuecomment-1638265870
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance this could be merged? Nothing too special going on in the package and it build/works well on my machine.
+I don't know why darwin is failing, and also can't really debug it without setting up a vm (is there a simpler way?). Should I just mark the package as linux-only for now?
