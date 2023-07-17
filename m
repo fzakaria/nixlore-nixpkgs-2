@@ -1,37 +1,37 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] keycloak: 22.0.0 -> 22.0.1
-Date: Mon, 17 Jul 2023 23:03:51 +0000
-Message-ID: <244069.patch.4caaf340315a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] keycloak.plugins.keycloak-metrics-spi: 3.0.0 -> 4.0.0
+Date: Mon, 17 Jul 2023 23:03:52 +0000
+Message-ID: <244069.patch.f677b440640b@nixpkgs.nixlore.dev>
 In-Reply-To: <244069@nixpkgs.nixlore.dev>
 References: <244069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244069/commits/4caaf340315a08ab2ce73b8d38c80b2eb0d97fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244069/commits/f677b440640b7e4f72fb5e0ff8cb84ff10dc2a81
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/keycloak/keycloak/compare/22.0.0...22.0.1
+Diff: https://github.com/aerogear/keycloak-metrics-spi/compare/3.0.0...4.0.0
 ---
- pkgs/servers/keycloak/default.nix | 4 ++--
+ pkgs/servers/keycloak/keycloak-metrics-spi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index a39f18c799b7..b2bd54c56b2c 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
+index 28eaec2d5f65..65fd0934baec 100644
+--- a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
++++ b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "keycloak";
--  version = "22.0.0";
-+  version = "22.0.1";
+   pname = "keycloak-metrics-spi";
+-  version = "3.0.0";
++  version = "4.0.0";
  
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    hash = "sha256-wXNLGm1oKw6tHDL3ILhC7jxZDF1H+ifERyMdb9WQdeo=";
-+    hash = "sha256-I0tmCcXqS1nfA7ZQd0qUsSWEUYvNa/caCZU8AYWSO7Y=";
+   src = fetchurl {
+     url = "https://github.com/aerogear/keycloak-metrics-spi/releases/download/${version}/keycloak-metrics-spi-${version}.jar";
+-    sha256 = "1r06xjnvd7wxl64jqpms6jnl4csfwigb9n9lxcjpkgh2jzfs43sp";
++    sha256 = "sha256-D0NNBuc9YBiywGoq5hG4dcoiunyG/C2ZX73p4lS5v4s=";
    };
  
-   nativeBuildInputs = [ makeWrapper jre ];
+   dontUnpack = true;
