@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.pikepdf: 7.2.0 -> 8.1.1
-Date: Mon, 17 Jul 2023 18:05:15 +0000
-Message-ID: <243408.c1638625116@nixpkgs.nixlore.dev>
-In-Reply-To: <243408@nixpkgs.nixlore.dev>
-References: <243408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restish: init at 0.17.0
+Date: Mon, 17 Jul 2023 18:50:25 +0000
+Message-ID: <243465.c1638690362@nixpkgs.nixlore.dev>
+In-Reply-To: <243465@nixpkgs.nixlore.dev>
+References: <243465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243408#issuecomment-1638625116
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243465#issuecomment-1638690362
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
+Result of `nixpkgs-review pr 243465` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- restish
