@@ -1,51 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-show-asm: 0.2.19 -> 0.2.20
-Date: Mon, 17 Jul 2023 12:51:32 +0000
-Message-ID: <243969.patch.32610b4ecb53@nixpkgs.nixlore.dev>
-In-Reply-To: <243969@nixpkgs.nixlore.dev>
-References: <243969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.29.0 -> 0.29.1
+Date: Mon, 17 Jul 2023 12:52:58 +0000
+Message-ID: <243970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243969/commits/32610b4ecb5348f488e43eb4ffd71b9a9ef5deb6
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243970
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/cargo-show-asm/0.2.19/0.2.20
+###### Description of changes
 
-Changelog: https://github.com/pacak/cargo-show-asm/blob/0.2.20/Changelog.md
+https://github.com/kovidgoyal/kitty/blob/v0.29.1/docs/changelog.rst#0291-2023-07-17
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/cargo-show-asm/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-index eee42285b098..d0ec880ac2e3 100644
---- a/pkgs/development/tools/rust/cargo-show-asm/default.nix
-+++ b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-show-asm";
--  version = "0.2.19";
-+  version = "0.2.20";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-bIaEXlMIEQ2pnzjp7ll6iJFGAQjGb3HVBTbfGSPHrvg=";
-+    hash = "sha256-uLF/xDRxw8sLWXkxxHa2cQ6MVMhcN5dop/qfWNEdyIE=";
-   };
- 
--  cargoHash = "sha256-qmxd6qt8pL/5TWPDCiBQrvqb6r7VAJOrSR1OSpibQFU=";
-+  cargoHash = "sha256-HDHsTc7JKvLp5Ezaxctjlhd304TXdcVndkuiE9GBSZ0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -39,6 +39,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "Cargo subcommand showing the assembly, LLVM-IR and MIR generated for Rust code";
-     homepage = "https://github.com/pacak/cargo-show-asm";
-+    changelog = "https://github.com/pacak/cargo-show-asm/blob/${version}/Changelog.md";
-     license = with licenses; [ asl20 mit ];
-     maintainers = with maintainers; [ figsoda oxalica ];
-     mainProgram = "cargo-asm";
+GitHub: https://github.com/NixOS/nixpkgs/pull/243970
+base-commit: da4daed57aef4e790b1dbebbf72811eb617791a3
