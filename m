@@ -1,38 +1,31 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim-qt: fix desktop icon passthrough
-Date: Mon, 17 Jul 2023 12:57:01 +0000
-Message-ID: <243971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim-qt: fix desktop icon passthrough
+Date: Mon, 17 Jul 2023 12:57:02 +0000
+Message-ID: <243971.patch.1c52dbd0f1a4@nixpkgs.nixlore.dev>
+In-Reply-To: <243971@nixpkgs.nixlore.dev>
+References: <243971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243971/commits/1c52dbd0f1a46f6a0eec88f2d54f746ee90aa020
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243971
-base-commit: da4daed57aef4e790b1dbebbf72811eb617791a3
+ pkgs/applications/editors/neovim/qt.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
+index 1da7e7e966e3..728c364d4006 100644
+--- a/pkgs/applications/editors/neovim/qt.nix
++++ b/pkgs/applications/editors/neovim/qt.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+     # link .desktop file
+     mkdir -p $out/share/pixmaps
+     ln -s ${unwrapped}/share/applications $out/share/applications
+-    ln -s ${unwrapped}/share/pixmaps/nvim-qt.png $out/share/pixmaps/nvim-qt.png
++    ln -s ${unwrapped}/share/icons $out/share/icons
+   '';
+ 
+   preferLocalBuild = true;
