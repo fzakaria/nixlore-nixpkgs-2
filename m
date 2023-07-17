@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "blanky0230" <blanky0230@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: provide pkg-config alias files for libtinfo / libtic
-Date: Mon, 17 Jul 2023 08:59:25 +0000
-Message-ID: <241336.merged.1689584365@nixpkgs.nixlore.dev>
-In-Reply-To: <241336@nixpkgs.nixlore.dev>
-References: <241336@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tuxedo-keyboard
+Date: Mon, 17 Jul 2023 14:20:03 +0000
+Message-ID: <241423.c1638250855@nixpkgs.nixlore.dev>
+In-Reply-To: <241423@nixpkgs.nixlore.dev>
+References: <241423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241336
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241423#issuecomment-1638250855
+X-GitHub-Login: blanky0230
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a9cfd9289f24cea4cc49aa8fb32a3814a14ef19f.
+
+@chronicc As I see you have found a workaround for now. As @Occhioverde stated the issue has been fixed wih tuxedo-keyboard 3.2.7 Is this info sufficient for you for now?
