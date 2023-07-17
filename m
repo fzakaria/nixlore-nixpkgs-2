@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: use -fwrapv instead of -fno-strict-overflow in clang
-Date: Mon, 17 Jul 2023 04:12:03 +0000
-Message-ID: <243595.c1637349752@nixpkgs.nixlore.dev>
-In-Reply-To: <243595@nixpkgs.nixlore.dev>
-References: <243595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jujutsu: update to 0.8.0, many build expression tweaks
+Date: Mon, 17 Jul 2023 04:16:10 +0000
+Message-ID: <243889.merged.1689567370@nixpkgs.nixlore.dev>
+In-Reply-To: <243889@nixpkgs.nixlore.dev>
+References: <243889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243595#issuecomment-1637349752
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243889
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm marking this as ready for review now because I think it could be committed. On aarch64-darwin, I built `kitty` without disabling strictoverflow hardening, and the warning is no longer emitted. I'm still open to feedback on the implementation.
+Merged into master as 50068e0caae4f78183c4bbd1464e81930b33a1ee.
