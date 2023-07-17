@@ -1,27 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 4d-minesweeper: init at 2.0
-Date: Mon, 17 Jul 2023 21:33:39 +0000
-Message-ID: <244054.rc1265924947@nixpkgs.nixlore.dev>
-In-Reply-To: <244054.patch.c575b378c9ee@nixpkgs.nixlore.dev>
-References: <244054@nixpkgs.nixlore.dev> <244054.patch.c575b378c9ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.magick: init at 1.6.0
+Date: Mon, 17 Jul 2023 21:35:32 +0000
+Message-ID: <243687.c1638918851@nixpkgs.nixlore.dev>
+In-Reply-To: <243687@nixpkgs.nixlore.dev>
+References: <243687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244054#discussion_r1265924947
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243687#issuecomment-1638918851
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10651,6 +10651,12 @@
-> [...]
->      githubId = 4850908;
->    };
-> +  merspieler = {
-> +    email = "merspieler@airmail.cc";
-> +    name = "merspieler";
-> +    github = "merspieler";
-> +    githubId = 29063255;
-> +  };
-
-this should be it's own commit called: `maintainers: add merspieler`
+Was able to patch this successfully thanks to some help from @3rd
