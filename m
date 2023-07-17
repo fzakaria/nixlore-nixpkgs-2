@@ -1,19 +1,15 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fish: useOperatingSystemEtc should load conf.d snippets and functions as well as config.fish
-Date: Mon, 17 Jul 2023 20:12:46 +0000
-Message-ID: <244043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: fix mount replacement in extra-utils
+Date: Mon, 17 Jul 2023 20:13:40 +0000
+Message-ID: <244033.r1533599261@nixpkgs.nixlore.dev>
+In-Reply-To: <244033@nixpkgs.nixlore.dev>
+References: <244033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244043
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244033#pullrequestreview-1533599261
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In our Fish package, the sysconf dir is points to the Nix store, since Fish, like everything, gets its own unique prefix. However, to meet user expectations, we have an option when building the Fish package to have it read from the normal operating system configuration directories (`/etc/fish`) as well. Unfortunately, this setting only plugs into the built-in sysconfdir's `etc/fish/config.fish` file, and doesn't load paths in `/etc/fish/conf.d` or `/etc/fish/functions` correctly.
-
-I would like to find time to fix this bug in the next day or two. :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/244043
+Seems like a reasonable fix (EDIT: if this fixes it at all), though it would probably be better if copy_bin_and_libs were to chase symlinks. I'll open an alternative PR.
