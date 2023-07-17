@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 4.34.1 -> 4.34.2
-Date: Mon, 17 Jul 2023 17:23:54 +0000
-Message-ID: <243993.merged.1689614634@nixpkgs.nixlore.dev>
-In-Reply-To: <243993@nixpkgs.nixlore.dev>
-References: <243993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] update aws packages
+Date: Mon, 17 Jul 2023 17:26:45 +0000
+Message-ID: <243745.c1638570566@nixpkgs.nixlore.dev>
+In-Reply-To: <243745@nixpkgs.nixlore.dev>
+References: <243745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243993
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243745#issuecomment-1638570566
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84a907b9c68d68d2d87638a950fe95b348956e86.
+@ofborg eval
+
+no rebuild count label, weird
