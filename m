@@ -1,15 +1,15 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] haskell.compiler.ghc*: fix cross-built native GHC
-Date: Mon, 17 Jul 2023 03:25:09 +0000
-Message-ID: <243619.c1637323777@nixpkgs.nixlore.dev>
-In-Reply-To: <243619@nixpkgs.nixlore.dev>
-References: <243619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saml2aws: 2.36.9 -> 2.36.10
+Date: Mon, 17 Jul 2023 03:28:33 +0000
+Message-ID: <243892.merged.1689564513@nixpkgs.nixlore.dev>
+In-Reply-To: <243892@nixpkgs.nixlore.dev>
+References: <243892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619#issuecomment-1637323777
-X-GitHub-Login: AlexandreTunstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243892
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsCross.aarch64-multiplatform.pkgsBuildHost.haskell.compiler.native-bignum.ghc945` seems to build fine on Nixpkgs already, so I've amended the PR description.
+Merged into master as b9cf062883f4eb789aa9f71047c4081596473fd7.
