@@ -1,19 +1,29 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: revert change to RuntimeDirectoryMode
-Date: Mon, 17 Jul 2023 16:50:08 +0000
-Message-ID: <242863.c1638511723@nixpkgs.nixlore.dev>
-In-Reply-To: <242863@nixpkgs.nixlore.dev>
-References: <242863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: init at 3.5.0
+Date: Mon, 17 Jul 2023 16:52:24 +0000
+Message-ID: <242681.rc1265645559@nixpkgs.nixlore.dev>
+In-Reply-To: <242681.rc1261590273@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev> <242681.rc1261590273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242863#issuecomment-1638511723
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1265645559
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @RaitoBezarius @mweinelt @Janik-Haag just to be clear, you prefer this PR as solution, correct?
-> 
-> I just thought about this and I decided, that I don't have a strong opinion about which approach I prefer, but we should agree on a solution because we have to do _something_ since upgrading and wondering why the reverse proxy can't talk to the socket anymore is rather unpleasant.
+> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +    lockFile = ./gi-crystal/gi-crystal-shard.lock;
+> +    patches = [./gi-crystal/gi-crystal.patch];
+> +
+> +    nativeBuildInputs = [ gobject-introspection ];
+> +    buildInputs = [ libadwaita ];
+> +
+> +    doCheck = false;
+> +    doInstallCheck = false;
 
-I am in favor of this solution, I just wish it was generalized, but we don't have the right abstraction to reason about the UNIX socket permissions and all that stuff.
+> This happens because `make test-binding` set `GI_TYPELIB_PATH="./spec/build"` for binding generator
+
+Just remove this and see if it works.
