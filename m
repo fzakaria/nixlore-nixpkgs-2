@@ -1,34 +1,27 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "maaslalani" <maaslalani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwru: init at 1.0.0
-Date: Mon, 17 Jul 2023 15:19:18 +0000
-Message-ID: <243638.rc1265530532@nixpkgs.nixlore.dev>
-In-Reply-To: <243638.rc1265398825@nixpkgs.nixlore.dev>
-References: <243638@nixpkgs.nixlore.dev> <243638.rc1265398825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pop: init at 0.1.0
+Date: Mon, 17 Jul 2023 15:21:52 +0000
+Message-ID: <243973.rc1265534081@nixpkgs.nixlore.dev>
+In-Reply-To: <243973.rc1265506411@nixpkgs.nixlore.dev>
+References: <243973@nixpkgs.nixlore.dev> <243973.rc1265506411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243638#discussion_r1265530532
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243973#discussion_r1265534081
+X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pwru/fix-pcap-cmake.patch b/pkgs/tools/networking/pwru/fix-pcap-cmake.patch
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/applications/misc/pop/default.nix b/pkgs/applications/misc/pop/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +-        install_manpage_symlink(pcap_major_version.3pcap pcap_minor_version.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_next_ex.3pcap pcap_next.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_open_dead.3pcap pcap_open_dead_with_tstamp_precision.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_open_offline.3pcap pcap_open_offline_with_tstamp_precision.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_open_offline.3pcap pcap_fopen_offline.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_open_offline.3pcap pcap_fopen_offline_with_tstamp_precision.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_tstamp_type_val_to_name.3pcap pcap_tstamp_type_val_to_description.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
-> +-        install_manpage_symlink(pcap_setnonblock.3pcap pcap_getnonblock.3pcap ${CMAKE_INSTALL_MANDIR}/man3)
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Send emails from your terminal";
+> +    homepage = "https://github.com/charmbracelet/pop";
+> +    changelog = "https://github.com/charmbracelet/pop/releases/tag/v${version}";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ caarlos0 maaslalani ];
 
-Because it seems the man path is wrongly build:
-```
-CMake Error at cmake_install.cmake:176 (message):
-  Could not create symbolic link from
-  /nix/store/jn69b316l09rmci02jh4h7rmps2f2mqq-pwru-pcap-1.0.0//nix/store/jn69b316l09rmci02jh4h7rmps2f2mqq-pwru-pcap-1.0.0/share/man/man3/pcap_d
-atalink_val_to_name.3pcap
-  to pcap_datalink_val_to_description.3pcap
-```
+Not an issue at all! Thank you
