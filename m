@@ -1,40 +1,70 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jujutsu: update to 0.8.0, many build expression tweaks
-Date: Mon, 17 Jul 2023 02:25:41 +0000
-Message-ID: <243889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jujutsu: 0.7.0 -> 0.8.0
+Date: Mon, 17 Jul 2023 02:25:42 +0000
+Message-ID: <243889.patch.77a325b03372@nixpkgs.nixlore.dev>
+In-Reply-To: <243889@nixpkgs.nixlore.dev>
+References: <243889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243889/commits/77a325b033724a2ca464342373656cf764bbeb2c
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See commit message for details on the overhaul, but TL;DR things should generally build faster and include man pages, now.
+Now with an update script.
 
-It also adds me as a maintainer, as I'm working on Jujutsu upstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243889
-base-commit: da5286cd2b23e080b383594d6069e4487ef233de
+ .../version-management/jujutsu/default.nix     | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/version-management/jujutsu/default.nix b/pkgs/applications/version-management/jujutsu/default.nix
+index 36c67568020c..eea11c062fad 100644
+--- a/pkgs/applications/version-management/jujutsu/default.nix
++++ b/pkgs/applications/version-management/jujutsu/default.nix
+@@ -9,22 +9,23 @@
+ , Security
+ , SystemConfiguration
+ , libiconv
++, nix-update-script
+ , testers
+ , jujutsu
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jujutsu";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "martinvonz";
+     repo = "jj";
+     rev = "v${version}";
+-    sha256 = "sha256-FczlSBlLhLIamLiY4cGVAoHx0/sxx+tykICzedFbbx8=";
++    sha256 = "sha256-kbJWkCnb77VRKemA8WejaChaQYCxNiVMbqW5PCrDoE8=";
+   };
+ 
+-  cargoHash = "sha256-PydDgXp47KUSLvAQgfO+09lrzTnBjzGd+zA5f/jZfRc=";
++  cargoHash = "sha256-qbCOVcKpNGWGonRAwPsr3o3yd+7qUTy3IVmC3Ifn4xE=";
+ 
+   # Needed to get openssl-sys to use pkg-config.
+   OPENSSL_NO_VENDOR = 1;
+@@ -43,10 +44,13 @@ rustPlatform.buildRustPackage rec {
+     libiconv
+   ];
+ 
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = jujutsu;
+-      command = "jj --version";
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      version = testers.testVersion {
++        package = jujutsu;
++        command = "jj --version";
++      };
+     };
+   };
+ 
