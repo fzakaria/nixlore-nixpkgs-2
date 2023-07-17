@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-common: 0.8.15 -> 0.8.23
-Date: Mon, 17 Jul 2023 21:26:38 +0000
-Message-ID: <244051.patch.6a71275d85d8@nixpkgs.nixlore.dev>
-In-Reply-To: <244051@nixpkgs.nixlore.dev>
-References: <244051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] libreoffice-bin: 7.4.3 -> 7.4.7
+Date: Mon, 17 Jul 2023 21:27:53 +0000
+Message-ID: <244052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244051/commits/6a71275d85d81e9a61c545fc54745ba143196373
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244052
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-common/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #243021.
 
-diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
-index 93ac1df04652..1df8bef5be12 100644
---- a/pkgs/development/libraries/aws-c-common/default.nix
-+++ b/pkgs/development/libraries/aws-c-common/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-common";
--  version = "0.8.15";
-+  version = "0.8.23";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-AemFZZwfHdjqX/sXUw1fpusICOa3C7rT6Ofsz5bGYOQ=";
-+    sha256 = "sha256-HkRaQnlasayg5Nu2KaEA18360rxAH/tdJ1iqzoi6i2E=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+Fixes CVE-2023-1183.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244052
+base-commit: b7d8c9761981ead31a7c0620ae036525fc8a184f
