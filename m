@@ -1,17 +1,27 @@
-From: "Jingles52" <Jingles52@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] level-zero: 1.12.0 -> 1.13.1
-Date: Mon, 17 Jul 2023 18:44:06 +0000
-Message-ID: <243887.r1533455755@nixpkgs.nixlore.dev>
-In-Reply-To: <243887@nixpkgs.nixlore.dev>
-References: <243887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nanoemoji: init at 0.15.1
+Date: Mon, 17 Jul 2023 18:49:49 +0000
+Message-ID: <243967.rc1265772846@nixpkgs.nixlore.dev>
+In-Reply-To: <243967.rc1265657274@nixpkgs.nixlore.dev>
+References: <243967@nixpkgs.nixlore.dev> <243967.rc1265657274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243887#pullrequestreview-1533455755
-X-GitHub-Login: Jingles52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243967#discussion_r1265772846
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ninja/default.nix b/pkgs/development/python-modules/ninja/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest
+> +    pytest-cov
+> +    pytest-runner
+> +    pytest-virtualenv
+> +    codecov
+> +    coverage
 
-Reviewed-by: Jingles52 <Jingles52@users.noreply.github.com>
+Just remove the options from setup.cfg, we do that all the time
