@@ -1,22 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.paddle_bfloat: build from source
-Date: Mon, 17 Jul 2023 03:40:56 +0000
-Message-ID: <243898.rc1264812728@nixpkgs.nixlore.dev>
-In-Reply-To: <243898.patch.e2b823a8fa9e@nixpkgs.nixlore.dev>
-References: <243898@nixpkgs.nixlore.dev> <243898.patch.e2b823a8fa9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dysk: 2.6.1 -> 2.7.1
+Date: Mon, 17 Jul 2023 03:41:11 +0000
+Message-ID: <243835.merged.1689565271@nixpkgs.nixlore.dev>
+In-Reply-To: <243835@nixpkgs.nixlore.dev>
+References: <243835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243898#discussion_r1264812728
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243835
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddle_bfloat/default.nix b/pkgs/development/python-modules/paddle_bfloat/default.nix
-> @@ -4,34 +4,37 @@
->  , pythonOlder
->  , pythonAtLeast
->  , python
-
-```suggestion
-```
+Merged into master as fb7115c76e0d7fe7f6b931e480d9dcfae4279c53.
