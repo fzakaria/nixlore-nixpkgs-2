@@ -1,24 +1,34 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "galenhuntington" <galenhuntington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typing-extensions: 4.5.0 -> 4.7.1
-Date: Mon, 17 Jul 2023 01:44:25 +0000
-Message-ID: <243861.rc1264784868@nixpkgs.nixlore.dev>
-In-Reply-To: <243861.rc1264780271@nixpkgs.nixlore.dev>
-References: <243861@nixpkgs.nixlore.dev> <243861.rc1264780271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xv: 4.1.1 -> 4.2.0
+Date: Mon, 17 Jul 2023 01:45:21 +0000
+Message-ID: <243885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243861#discussion_r1264784868
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243885
+X-GitHub-Login: galenhuntington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
-> @@ -32,7 +32,8 @@ buildPythonPackage rec {
->    ];
->  
->    meta = with lib; {
-> -    description = "Backported and Experimental Type Hints for Python 3.5+";
-> +    description = "Backported and Experimental Type Hints for Python";
-> +    changelog = "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md";
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Adopted in [force-push](https://github.com/NixOS/nixpkgs/compare/c34b82d178df53ac5beb6ae59a51644cef203971..538e8e2d1834ada53b51f7a31494d2b00fe8aa5a). Thx!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243885
+base-commit: 78386f6b895bb3afb33732dbf8d0eb6dae809194
