@@ -1,32 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.paddle_bfloat: build from source
-Date: Mon, 17 Jul 2023 03:46:32 +0000
-Message-ID: <243898.rc1264814443@nixpkgs.nixlore.dev>
-In-Reply-To: <243898.patch.e2b823a8fa9e@nixpkgs.nixlore.dev>
-References: <243898@nixpkgs.nixlore.dev> <243898.patch.e2b823a8fa9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gocardless-pro: init at 1.45.0
+Date: Mon, 17 Jul 2023 03:48:13 +0000
+Message-ID: <243891.c1637335523@nixpkgs.nixlore.dev>
+In-Reply-To: <243891@nixpkgs.nixlore.dev>
+References: <243891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243898#discussion_r1264814443
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243891#issuecomment-1637335523
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddle_bfloat/default.nix b/pkgs/development/python-modules/paddle_bfloat/default.nix
-> @@ -4,34 +4,37 @@
-> [...]
-> +    sed '1i#include <memory>' -i bfloat16.cc # gcc12
-> +  '';
-> 
->    disabled = pythonOlder "3.9" || pythonAtLeast "3.12";
-> 
->    propagatedBuildInputs = [
-> +    numpy
->    ];
+>  nixpkgs-fmt for formatting
 
-```suggestion
-  ];
-  
-  # upstream has no tests
-  doCheck = false;
-```
+Copy-paste oversight from a different repo with different policy, fixed in [force-push](https://github.com/NixOS/nixpkgs/compare/19a737705b468aea8a56dbeb4f53d4474f4df19d..939ee5ea3bbef68d20507a35b0b4fd33128258a7). Thx!
