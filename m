@@ -1,29 +1,19 @@
-From: "proofconstruction" <proofconstruction@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create a Readme in `lib`
-Date: Mon, 17 Jul 2023 20:47:38 +0000
-Message-ID: <244044.rc1265887895@nixpkgs.nixlore.dev>
-In-Reply-To: <244044.patch.03431f1244a9@nixpkgs.nixlore.dev>
-References: <244044@nixpkgs.nixlore.dev> <244044.patch.03431f1244a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] kernelshark: 2.2.0 -> 2.2.1
+Date: Mon, 17 Jul 2023 20:48:46 +0000
+Message-ID: <243730.r1533676674@nixpkgs.nixlore.dev>
+In-Reply-To: <243730@nixpkgs.nixlore.dev>
+References: <243730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244044#discussion_r1265887895
-X-GitHub-Login: proofconstruction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243730#pullrequestreview-1533676674
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/README.md b/lib/README.md
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +All library tests can run by building the derivation in [`tests/release.nix`](tests/release.nix):
-> +
-> +```bash
-> +nix-build tests/release.nix
-> +```
-> +
-> +Some commands for quicker iteration over parts are also available:
+Approved.
 
-```suggestion
-Some commands for quicker iteration over parts of the test suite are also available:
-```
+I use this extensively for some days without problems. Qualifies for backporting because it fixes a segfault when reading the trace data file.
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
