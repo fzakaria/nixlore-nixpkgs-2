@@ -1,41 +1,42 @@
-From: "XaydBayeck" <XaydBayeck@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Udisk2 config need be changed
-Date: Mon, 17 Jul 2023 10:04:21 +0000
-Message-ID: <243944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minify: 2.11.1 -> 2.12.7
+Date: Mon, 17 Jul 2023 10:05:56 +0000
+Message-ID: <243945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243944
-X-GitHub-Login: XaydBayeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243945
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The links in  `libblockdev/conf.d` has been broken.
-Them link from `${pkgs.libblockdev}/etc/libblockdev/conf.d/*`, but in fact should be `${pkgs.libblockdev}/etc/3/libblockdev/conf.d/*`
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. write `services.udisk2.enable = true` in your NixOS configuration.
-2. rebuild your NixOS
-3. check the `udisk2.service`
-4. check `journalctl -xeu udisks2.service`, you will be told an error when opening `conf.d`
-5. check the links in `/etc/static/libblockdev/conf.d`
-![图片](https://github.com/NixOS/nixpkgs/assets/47596385/5b8658da-1836-45d0-932b-be4e016bd7a0)
+This PR update minify to its latest relase: https://github.com/tdewolff/minify/releases/tag/v2.12.7
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.2-zen1, NixOS, 23.11 (Tapir), 23.11.20230712.2de8efe`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(sid): `"nixos"`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+I also made a few adjustments and add bash shell completion.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/243944
+GitHub: https://github.com/NixOS/nixpkgs/pull/243945
+base-commit: b4c0a4370ea1afc0696650c32005253f550a31d0
