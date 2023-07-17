@@ -1,24 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Paddlepaddle init
-Date: Mon, 17 Jul 2023 02:35:34 +0000
-Message-ID: <243583.c1637298801@nixpkgs.nixlore.dev>
-In-Reply-To: <243583@nixpkgs.nixlore.dev>
-References: <243583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: remove space from patch name
+Date: Mon, 17 Jul 2023 02:38:05 +0000
+Message-ID: <243846.r1531864334@nixpkgs.nixlore.dev>
+In-Reply-To: <243846@nixpkgs.nixlore.dev>
+References: <243846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243583#issuecomment-1637298801
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243846#pullrequestreview-1531864334
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243583` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages failed to build:
-
-- python310Packages.paddle_bfloat
-- python310Packages.paddle_bfloat.dist
-- python310Packages.paddlepaddle
-- python310Packages.paddlepaddle.dist
-- python311Packages.paddle_bfloat
-- python311Packages.paddle_bfloat.dist
+Reviewed-by: tjni <tjni@users.noreply.github.com>
