@@ -1,19 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tp_smapi
-Date: Mon, 17 Jul 2023 20:31:00 +0000
-Message-ID: <243830.c1638826713@nixpkgs.nixlore.dev>
-In-Reply-To: <243830@nixpkgs.nixlore.dev>
-References: <243830@nixpkgs.nixlore.dev>
+Subject: Re: stdenv: assertion '(final).hasSharedLibraries' failed
+Date: Mon, 17 Jul 2023 20:32:23 +0000
+Message-ID: <244045.c1638828450@nixpkgs.nixlore.dev>
+In-Reply-To: <244045@nixpkgs.nixlore.dev>
+References: <244045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243830#issuecomment-1638826713
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244045#issuecomment-1638828450
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Casul51 greetings !
-
-are you able to test https://github.com/NixOS/nixpkgs/pull/243933 ?
-
-an other workaround is to stick to < 6.4 kernel
+With something like https://github.com/NixOS/nix/pull/8711 we can deterministically crash the eval:
+```
+$ NIX_VALIDATE_EVAL_NONDETERMINISM=1 nix-instantiate -E 'with import <nixpkgs> {}; nix'
+error:
+...
+       error: assertion '(final).hasSharedLibraries' failed
+```
