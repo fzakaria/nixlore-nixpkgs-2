@@ -1,42 +1,76 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add fetchshithub
-Date: Mon, 17 Jul 2023 03:57:00 +0000
-Message-ID: <243902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib: add fetchFromShitHub
+Date: Mon, 17 Jul 2023 03:57:01 +0000
+Message-ID: <243902.patch.c2752aaa5450@nixpkgs.nixlore.dev>
+In-Reply-To: <243902@nixpkgs.nixlore.dev>
+References: <243902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243902/commits/c2752aaa54505b04155cb79053d61082114c0516
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds a `fetchFromShitHub`, which is the software used for various 9front hosted git servers.
-This updates two packages to use this new fetcher.
-These git servers do not support shallow clones, so in order to facilitate `passthru.updateScript` these I added a argument to disable the shallow clones for `unstableGitUpdater`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243902
-base-commit: fb7115c76e0d7fe7f6b931e480d9dcfae4279c53
+ pkgs/build-support/fetchshithub/default.nix | 37 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/build-support/fetchshithub/default.nix
+
+diff --git a/pkgs/build-support/fetchshithub/default.nix b/pkgs/build-support/fetchshithub/default.nix
+new file mode 100644
+index 000000000000..7b613b4c5d44
+--- /dev/null
++++ b/pkgs/build-support/fetchshithub/default.nix
+@@ -0,0 +1,37 @@
++{ fetchgit, fetchzip, lib }:
++
++lib.makeOverridable (
++  { owner
++  , repo
++  , rev
++  , protocol ? "git"
++  , domain ? "shithub.us"
++  , name ? "source"
++  , leaveDotGit ? false
++  , deepClone ? false
++  , ... # For hash agility
++  } @ args:
++
++  let
++    passthruAttrs = removeAttrs args [ "protocol" "domain" "owner" "repo" "rev" "leaveDotGit" "deepClone" ];
++
++    useFetchGit = leaveDotGit || deepClone;
++    fetcher = if useFetchGit then fetchgit else fetchzip;
++
++    gitRepoUrl = "${protocol}://${domain}/${owner}/${repo}";
++
++    fetcherArgs = (if useFetchGit then {
++      # git9 does not support shallow fetches
++      inherit rev leaveDotGit;
++      url = gitRepoUrl;
++    } else {
++      url = "https://${domain}/${owner}/${repo}/${rev}/snap.tar.gz";
++
++      passthru = {
++        inherit gitRepoUrl;
++      };
++    }) // passthruAttrs // { inherit name; };
++  in
++
++  fetcher fetcherArgs // { meta.homepage = "https://${domain}/${owner}/${repo}/HEAD/info.html"; inherit rev; }
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6194bb7a42aa..958ec1f62f07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1122,6 +1122,8 @@ with pkgs;
+ 
+   fetchFromGitiles = callPackage ../build-support/fetchgitiles { };
+ 
++  fetchFromShitHub = callPackage ../build-support/fetchshithub { };
++
+   fetchFromRepoOrCz = callPackage ../build-support/fetchrepoorcz { };
+ 
+   fetchgx = callPackage ../build-support/fetchgx { };
