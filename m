@@ -1,20 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gocardless-pro: init at 1.45.0
-Date: Mon, 17 Jul 2023 03:04:43 +0000
-Message-ID: <243891.c1637313702@nixpkgs.nixlore.dev>
-In-Reply-To: <243891@nixpkgs.nixlore.dev>
-References: <243891@nixpkgs.nixlore.dev>
+Subject: Package request: rl_custom_isearch
+Date: Mon, 17 Jul 2023 03:04:51 +0000
+Message-ID: <243893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243891#issuecomment-1637313702
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243893
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+Hack to customise readline history search.
 
-- python310Packages.gocardless-pro
-- python311Packages.gocardless-pro
+History search is delegated to a script instead, which receives history lines on stdin and outputs the selected line on stdout.
+
+**Metadata**
+
+* homepage URL: https://github.com/lincheney/rl_custom_isearch
+* source URL: https://github.com/lincheney/rl_custom_isearch
+* license: gpl3
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/243893
