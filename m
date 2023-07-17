@@ -1,40 +1,80 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "Carlos Alexandro Becker" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pop: init at 0.1.0
-Date: Mon, 17 Jul 2023 13:18:46 +0000
-Message-ID: <243973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pop: init at 0.1.0
+Date: Mon, 17 Jul 2023 13:18:47 +0000
+Message-ID: <243973.patch.d8d751233834@nixpkgs.nixlore.dev>
+In-Reply-To: <243973@nixpkgs.nixlore.dev>
+References: <243973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243973/commits/d8d751233834d511ed5c5be6c6cd2e2d36a168cc
 X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-added new package: pop
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>
+Co-authored-by: Maas Lalani <maas@lalani.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243973
-base-commit: 5799b3d4dd10ca7b6eea32cca5a3d085ec97b45c
+ pkgs/applications/misc/pop/default.nix | 40 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  1 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/misc/pop/default.nix
+
+diff --git a/pkgs/applications/misc/pop/default.nix b/pkgs/applications/misc/pop/default.nix
+new file mode 100644
+index 000000000000..52329034a077
+--- /dev/null
++++ b/pkgs/applications/misc/pop/default.nix
+@@ -0,0 +1,40 @@
++{ lib, buildGoModule, installShellFiles, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "pop";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "charmbracelet";
++    repo = "pop";
++    rev = "v${version}";
++    sha256 = "VzSPQZfapB44hzGumy8JKe+v+n6af9fRSlAq1F7olCo=";
++  };
++
++  vendorSha256 = "VowqYygRKxpDJPfesJXBp00sBiHb57UMR/ZV//v7+90=";
++
++  GOWORK = "off";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
++
++  postInstall = ''
++    $out/bin/pop man > pop.1
++    installManPage pop.1
++    installShellCompletion --cmd pop \
++      --bash <($out/bin/pop completion bash) \
++      --fish <($out/bin/pop completion fish) \
++      --zsh <($out/bin/pop completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "Send emails from your terminal";
++    homepage = "https://github.com/charmbracelet/pop";
++    changelog = "https://github.com/charmbracelet/pop/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ caarlos0 maaslalani ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9396693bd5c0..76e82720064a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31577,6 +31577,7 @@ with pkgs;
+   gtk-pipe-viewer = perlPackages.callPackage ../applications/video/pipe-viewer { withGtk3 = true; };
+ 
+   gum = callPackage ../applications/misc/gum { };
++  pop = callPackage ../applications/misc/pop { };
+ 
+   hydrus = python3Packages.callPackage ../applications/graphics/hydrus {
+     inherit miniupnpc swftools;
