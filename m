@@ -1,101 +1,78 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "vkryachko" <vkryachko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/tests: Unify documentation of individual testable files
-Date: Mon, 17 Jul 2023 20:28:16 +0000
-Message-ID: <244044.patch.581d7c88bea4@nixpkgs.nixlore.dev>
-In-Reply-To: <244044@nixpkgs.nixlore.dev>
-References: <244044@nixpkgs.nixlore.dev>
+Subject: stdenv: assertion '(final).hasSharedLibraries' failed
+Date: Mon, 17 Jul 2023 20:28:31 +0000
+Message-ID: <244045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244044/commits/581d7c88bea4216fb47c2a98f38af59f2d14485d
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244045
+X-GitHub-Login: vkryachko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/path/tests/prop.sh |  7 +++++--
- lib/tests/misc.nix     | 18 +++++++++++++++---
- lib/tests/modules.sh   |  8 +++++++-
- lib/tests/sources.sh   |  7 +++++++
- 4 files changed, 34 insertions(+), 6 deletions(-)
+### Describe the bug
+Nix fails to build `nix` on nixpkgs master.
 
-diff --git a/lib/path/tests/prop.sh b/lib/path/tests/prop.sh
-index e48c6667fa08..d6021cfcd5fe 100755
---- a/lib/path/tests/prop.sh
-+++ b/lib/path/tests/prop.sh
-@@ -1,9 +1,12 @@
- #!/usr/bin/env bash
- 
--# Property tests for the `lib.path` library
--#
-+# Property tests for lib/path/default.nix
- # It generates random path-like strings and runs the functions on
- # them, checking that the expected laws of the functions hold
-+# Run:
-+# [nixpkgs]$ lib/path/tests/prop.sh
-+# or:
-+# [nixpkgs]$ nix-build lib/tests/release.nix
- 
- set -euo pipefail
- shopt -s inherit_errexit
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 231f19c513eb..6dc0d391fb4b 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -1,6 +1,18 @@
--# to run these tests:
--# nix-instantiate --eval --strict nixpkgs/lib/tests/misc.nix
--# if the resulting list is empty, all tests passed
-+/*
-+Nix evaluation tests for various lib functions.
-+
-+Since these tests are implemented with Nix evaluation, error checking is limited to what `builtins.tryEval` can detect, which is `throw`'s and `abort`'s, without error messages.
-+If you need to test error messages or more complex evaluations, see ./modules.sh, ./sources.sh or ./filesystem.sh as examples.
-+
-+To run these tests:
-+
-+  [nixpkgs]$ nix-instantiate --eval --strict lib/tests/misc.nix
-+
-+If the resulting list is empty, all tests passed.
-+Alternatively, to run all `lib` tests:
-+
-+  [nixpkgs]$ nix-build lib/tests/release.nix
-+*/
- with import ../default.nix;
- 
- let
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 7aebba6b589e..5c596b5a6687 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -1,7 +1,13 @@
- #!/usr/bin/env bash
--#
-+
- # This script is used to test that the module system is working as expected.
-+# Executing it runs tests for `lib.modules`, `lib.options` and `lib.types`.
- # By default it test the version of nixpkgs which is defined in the NIX_PATH.
-+#
-+# Run:
-+# [nixpkgs]$ lib/tests/modules.sh
-+# or:
-+# [nixpkgs]$ nix-build lib/tests/release.nix
- 
- set -o errexit -o noclobber -o nounset -o pipefail
- shopt -s failglob inherit_errexit
-diff --git a/lib/tests/sources.sh b/lib/tests/sources.sh
-index cda77aa96b28..079c7eea5657 100755
---- a/lib/tests/sources.sh
-+++ b/lib/tests/sources.sh
-@@ -1,4 +1,11 @@
- #!/usr/bin/env bash
-+
-+# Tests lib/sources.nix
-+# Run:
-+# [nixpkgs]$ lib/tests/sources.sh
-+# or:
-+# [nixpkgs]$ nix-build lib/tests/release.nix
-+
- set -euo pipefail
- shopt -s inherit_errexit
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. on unstable channel
+2. nix-channel --update
+3. This works: `nix-build -E 'with import <nixpkgs> {}; nix'`
+4. This fails: `nix-build -E 'with import <nixpkgs> {}; let unused = {whatever.extensions =[];}; in nix' --show-trace`
+5. Assertion failure:
+```console
+error: assertion '(final).hasSharedLibraries' failed
+
+       at /nix/store/v63vjk8lz2fsj52qkfgbbw1mbgplcdmc-nixpkgs/nixpkgs/lib/systems/default.nix:89:25:
+
+           88|       extensions = rec {
+           89|         sharedLibrary = assert final.hasSharedLibraries;
+             |                         ^
+           90|           /**/ if final.isDarwin  then ".dylib"
+```
+### Expected behavior
+Both invocations should succeed as they are isomorphic, i.e. `4.` has an unused let binding that causes `nix` to fail.
+
+### Additional context
+
+Looks like this PR may have introduced the assert that causes the problem #238154 , [commit](https://github.com/NixOS/nixpkgs/commit/6980e6b35aacccd4e75a76a384f9dec30f31fa55)
+
+After some investigation a colleague pointed out that the issue may have to do with the instability of attrset comparison due to laziness in nix, comparison happens here https://github.com/NixOS/nixpkgs/blob/5136088b472fb723588f62df6f59467d36b0e2c2/pkgs/stdenv/booter.nix#L105-L108
+
+and looks like invocation in `4.` somehow cause a different evaluation order of attrset attribute comparison:
+- if isStatic is compared first we don't see the assert
+- If extensions compares first we stumble on the assert and fail.
+```console
+nix-repl> pkgs.stdenv.hostPlatform.extensions
+{ executable = ""; library = ".so"; sharedLibrary = ".so"; staticLibrary = ".a"; }
+
+nix-repl> pkgsStatic.stdenv.hostPlatform.extensions
+{ executable = ""; library = ".a"; sharedLibrary = «error: error: assertion '(final).hasSharedLibraries' failed
+
+       at /nix/store/v63vjk8lz2fsj52qkfgbbw1mbgplcdmc-nixpkgs/nixpkgs/lib/systems/default.nix:89:25:
+
+           88|       extensions = rec {
+           89|         sharedLibrary = assert final.hasSharedLibraries;
+             |                         ^
+           90|           /**/ if final.isDarwin  then ".dylib"»; staticLibrary = ".a"; }
+```
+### Notify maintainers
+
+@amjoseph-nixpkgs who added the assert that fails
+@edolstra @lovesegfault @Artturin nix package maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.25-1rodete1-amd64`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.16.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244045
