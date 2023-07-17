@@ -1,40 +1,47 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] uptime-kuma: apply patch for CVE-2023-36821 and CVE-2023-36822
-Date: Mon, 17 Jul 2023 21:58:33 +0000
-Message-ID: <244064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uptime-kuma: apply patch for CVE-2023-36821 and CVE-2023-36822
+Date: Mon, 17 Jul 2023 21:58:34 +0000
+Message-ID: <244064.patch.d0ff7e29266a@nixpkgs.nixlore.dev>
+In-Reply-To: <244064@nixpkgs.nixlore.dev>
+References: <244064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244064/commits/d0ff7e29266abdaf941582949ceedb88d9bb72d5
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Applied the patch for [CVE-2023-36821](https://github.com/louislam/uptime-kuma/security/advisories/GHSA-7grx-f945-mj96) and [CVE-2023-36822](https://github.com/louislam/uptime-kuma/security/advisories/GHSA-vr8x-74pm-6vj7) as the 1.22.x might be a bit too big to backport.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244064
-base-commit: 5f6211931372b1fb0c4ada2602ffb4d421893c06
+ pkgs/servers/monitoring/uptime-kuma/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/uptime-kuma/default.nix b/pkgs/servers/monitoring/uptime-kuma/default.nix
+index 705a9665b5e9..5a96ef9499c5 100644
+--- a/pkgs/servers/monitoring/uptime-kuma/default.nix
++++ b/pkgs/servers/monitoring/uptime-kuma/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, buildNpmPackage, python3, nodejs, nixosTests }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, buildNpmPackage, python3, nodejs, nixosTests }:
+ 
+ buildNpmPackage rec {
+   pname = "uptime-kuma";
+@@ -11,12 +11,17 @@ buildNpmPackage rec {
+     sha256 = "sha256-hNtD8R8nDwO+uJ5WD8TxaCyYD7ESvBPmcv7iT7NAu6s=";
+   };
+ 
+-  npmDepsHash = "sha256-yPUVLtqfowSuvrzp4Edcsussaxao5Ti1/sLsd9lmiSM=";
++  npmDepsHash = "sha256-GEYu04yZkLNwFG4sYujqIRU4ZCTXm4OYAydXEy4lEiA=";
+ 
+   patches = [
+     # Fixes the permissions of the database being not set correctly
+     # See https://github.com/louislam/uptime-kuma/pull/2119
+     ./fix-database-permissions.patch
++    (fetchpatch {
++      name = "CVE-2023-36821-CVE-2023-36822.patch";
++      url = "https://github.com/louislam/uptime-kuma/commit/a0736e04b2838aae198c2110db244eab6f87757b.patch";
++      hash = "sha256-uTgxc1U/ILdSzZda8XQZlxRT5vY2qVkj1J1WcOali/0=";
++    })
+   ];
+ 
+   nativeBuildInputs = [ python3 ];
