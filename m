@@ -1,15 +1,16 @@
-From: "ReneHollander" <ReneHollander@users.noreply.github.com>
+From: "N00byEdge" <N00byEdge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_rpi4,linuxKernel.kernels.linux_rpi3,linuxKernel.kernels.linux_rpi2,linuxKernel.kernels.linux_rpi1: Disable KUNIT when building the Raspberry Pi kernel
-Date: Sat, 15 Jul 2023 08:04:04 +0000
-Message-ID: <239633.c1636704497@nixpkgs.nixlore.dev>
-In-Reply-To: <239633@nixpkgs.nixlore.dev>
-References: <239633@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sublime4 failed to build , caused by openssl_1_1 being marked insecure
+Date: Mon, 17 Jul 2023 10:54:52 +0000
+Message-ID: <239615.c1637888470@nixpkgs.nixlore.dev>
+In-Reply-To: <239615@nixpkgs.nixlore.dev>
+References: <239615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239633#issuecomment-1636704497
-X-GitHub-Login: ReneHollander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239615#issuecomment-1637888470
+X-GitHub-Login: N00byEdge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovesegfault, can you take a look?
+@jtojnar 
+If I can "safely" disable a package marked as **insecure**, then something must be really wrong. I don't think anyone wants these to give them false positives. I also don't want to add an exclusion for this which later would give me a false sense of security, or I may forget to remove said exclusion.
