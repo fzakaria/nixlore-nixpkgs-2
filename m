@@ -1,24 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gitea: 1.19.4 -> 1.20.0
-Date: Mon, 17 Jul 2023 16:15:24 +0000
-Message-ID: <243883.c1638456821@nixpkgs.nixlore.dev>
-In-Reply-To: <243883@nixpkgs.nixlore.dev>
-References: <243883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate-bin: 0.5.3 -> 0.5.4; follow upstream on platforms
+Date: Mon, 17 Jul 2023 16:15:54 +0000
+Message-ID: <243827.c1638457567@nixpkgs.nixlore.dev>
+In-Reply-To: <243827@nixpkgs.nixlore.dev>
+References: <243827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243883#issuecomment-1638456821
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243827#issuecomment-1638457567
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> or should we use https://blog.gitea.com/release-of-1.20.0/#-systemd-notify-support-21151 ?
+The fingerprinting in the tests is fully comprehensive for all TLS handshake client hello parameters aside from the client random value and is also somewhat comprehensive for initial HTTP/2 frame settings. You can see some details on what upstream does to test this against actual browser captures at https://github.com/lwthiker/ts1 and in some of the linked blog posts
 
-Sounds like a good idea! @techknowlogick would you mind adding that to this PR?
+Since those tests are how the author confirms that their own binary builds have identical fingerprints to the actual browsers it attempts to impersonate, is there any other data you think should be used for that comparison? Perhaps if there is something missing in those tests, we can work with upstream to improve theres
 
-> Do we need https://github.com/NixOS/nixpkgs/pull/241497/files#diff-8fc27249c6db4db29555807acb61dd85c6118492c05b1696ff92183dd4266277R18 ?
+Otherwise the upstream build may itself be distinguishable from the actual browsers and testing against it would not be helpful for determining impersonation properties
 
-Not sure, my personal instance is now running with 1.20 and I haven't spotted any issues so far.
-However, @bendlas sorry, I'm not sure if I fully understand the problem you had in #241497. Is it possible to provide a minimal reproducer?
+Does that make sense?
 
-In fact, I had to do a similar fix, though: For some reason, `AppDataPath` (that's used for `CHUNKED_UPLOAD_PATH`) pointed to the store-path even though it should've been overridden by the module. While manually declaring CHUNKED_UPLOAD_PATH solved the issue for me, I'm not sure if that's actually a bug somewhere. @techknowlogick since you seem to also work on the upstream code-base, would you mind taking a closer look? :)
+Unless I'm misunderstanding, I really just feel like if the upstream tests are unable to catch a fingerprint problem, then testing our arbitrary build of curl-impersonate against another arbitrary build of curl-impersonate (instead of testing against the actual browsers it is supposed to be impersonating) does not help here
