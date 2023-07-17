@@ -1,48 +1,179 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.dash: 2.10.2 -> 2.13.0
-Date: Mon, 17 Jul 2023 23:29:29 +0000
-Message-ID: <244072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.dash: 2.10.2 -> 2.13.0
+Date: Mon, 17 Jul 2023 23:29:30 +0000
+Message-ID: <244072.patch.c00f49d19ff3@nixpkgs.nixlore.dev>
+In-Reply-To: <244072@nixpkgs.nixlore.dev>
+References: <244072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244072/commits/c00f49d19ff3106eb356efd0f55028029fa5fda5
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR bumps the `dash` python package version.
-
-One of the bigger changes in this version is the merging of the `JupyterDash` module into the main repo. Sadly, the jupyter extension was not pushed to the repo already build (the Pypi source does have it though, but I tried to stay with the GitHub source)
-
-To build the Jupyter extension I had to use yarn and prefetch the deps.
-
-I grouped the used python packages by usage area and ordered them by how they appear in the requirements.txt list.
-
-I put `flask-compress` into `optional-dependencies.compress` which fixed the broken test.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244072
-base-commit: 6b153bfe2a84b69e3d655d1b8c3516e9758ce42a
+ .../python-modules/dash/default.nix           | 106 +++++++++++++-----
+ 1 file changed, 76 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
+index d990d710d639..46af9b77c124 100644
+--- a/pkgs/development/python-modules/dash/default.nix
++++ b/pkgs/development/python-modules/dash/default.nix
+@@ -1,27 +1,42 @@
+ { lib
+ , buildPythonPackage
+-, celery
+-, dash-core-components
++, pythonOlder
++, fetchFromGitHub
++
++, nodejs
++, yarn
++, fixup_yarn_lock
++, fetchYarnDeps
++
++, setuptools
++, flask
++, werkzeug
++, plotly
+ , dash-html-components
++, dash-core-components
+ , dash-table
++, typing-extensions
++, requests
++, retrying
++, ansi2html
++, nest-asyncio
++
++, celery
++, redis
+ , diskcache
+-, fetchFromGitHub
+-, flask
+-, flask-compress
+-, mock
+ , multiprocess
+-, plotly
+ , psutil
+-, pytest-mock
++, flask-compress
++
+ , pytestCheckHook
+-, pythonOlder
++, pytest-mock
++, mock
+ , pyyaml
+-, redis
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dash";
+-  version = "2.10.2";
++  version = "2.13.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -30,16 +45,51 @@ buildPythonPackage rec {
+     owner = "plotly";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-OcY4nEtIfR9nvBaBwpHeUJkHXwWZp+LZxjhEkwjRC9k=";
++    hash = "sha256-+pTxEPuXtcu+ZekphqXD/k2tQ5werH/1ueGJOxA8pZw=";
+   };
+ 
++  nativeBuildInputs = [
++    nodejs
++    yarn
++    fixup_yarn_lock
++  ];
++
++  yarnDeps = fetchYarnDeps {
++    yarnLock = src + "/@plotly/dash-jupyterlab/yarn.lock";
++    hash = "sha256-mkiyrA0jGiP0zbabSjgHFLEUX3f+LZdJ8eARI5QA8CU=";
++  };
++
++  preBuild = ''
++    pushd @plotly/dash-jupyterlab
++
++    export HOME=$(mktemp -d)
++
++    yarn config --offline set yarn-offline-mirror ${yarnDeps}
++    fixup_yarn_lock yarn.lock
++
++    substituteInPlace package.json --replace jlpm yarn
++    yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts
++    patchShebangs .
++
++    # Generates the jupyterlab extension files
++    yarn run build:pack
++
++    popd
++  '';
++
+   propagatedBuildInputs = [
+-    dash-core-components
+-    dash-html-components
+-    dash-table
++    setuptools # for importing pkg_resources
+     flask
+-    flask-compress
++    werkzeug
+     plotly
++    dash-html-components
++    dash-core-components
++    dash-table
++    typing-extensions
++    requests
++    retrying
++    ansi2html
++    nest-asyncio
+   ];
+ 
+   passthru.optional-dependencies = {
+@@ -52,35 +102,31 @@ buildPythonPackage rec {
+       multiprocess
+       psutil
+     ];
++    compress = [
++      flask-compress
++    ];
+   };
+ 
+   nativeCheckInputs = [
+-    mock
+-    pytest-mock
+     pytestCheckHook
++    pytest-mock
++    mock
+     pyyaml
+   ];
+ 
+   disabledTestPaths = [
+     "tests/unit/test_browser.py"
+-    "tests/unit/test_app_runners.py" # Use selenium
++    "tests/unit/test_app_runners.py" # Uses selenium
+     "tests/integration"
+   ];
+ 
+-  disabledTests = [
+-    # Failed: DID NOT RAISE <class 'ImportError'>
+-    "test_missing_flask_compress_raises"
+-  ];
+-
+-  pythonImportsCheck = [
+-    "dash"
+-  ];
++  pythonImportsCheck = [ "dash" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python framework for building analytical web applications";
+     homepage = "https://dash.plot.ly/";
+     changelog = "https://github.com/plotly/dash/blob/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ antoinerg ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ antoinerg tomasajt ];
+   };
+ }
