@@ -1,42 +1,60 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xastir: switch from imagemagick6 to graphicsmagick
-Date: Mon, 17 Jul 2023 16:21:57 +0000
-Message-ID: <244002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xastir: switch from imagemagick6 to graphicsmagick
+Date: Mon, 17 Jul 2023 16:21:58 +0000
+Message-ID: <244002.patch.663667801e21@nixpkgs.nixlore.dev>
+In-Reply-To: <244002@nixpkgs.nixlore.dev>
+References: <244002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244002/commits/663667801e21613eac08f116e48a6ae1b439f5cb
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the need for the CVE addled imagemagick6. This approach is similar to what is done on the BSDs:
+This removes the need for the CVE addled imagemagick6. This approach
+is similar to what is done on the BSDs:
 
 https://github.com/openbsd/ports/blob/master/comms/xastir/Makefile
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244002
-base-commit: 5799b3d4dd10ca7b6eea32cca5a3d085ec97b45c
+ pkgs/applications/misc/xastir/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix           | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/xastir/default.nix b/pkgs/applications/misc/xastir/default.nix
+index 899468fbb557..abb5d0b96096 100644
+--- a/pkgs/applications/misc/xastir/default.nix
++++ b/pkgs/applications/misc/xastir/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config
+ , curl, db, libgeotiff
+ , xorg, motif, pcre
+-, perl, proj, rastermagick, shapelib
++, perl, proj, graphicsmagick, shapelib
+ , libax25
+ }:
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     curl db libgeotiff
+     xorg.libXpm xorg.libXt motif pcre
+-    perl proj rastermagick shapelib
++    perl proj graphicsmagick shapelib
+     libax25
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9396693bd5c0..95d2bec386c9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35952,9 +35952,7 @@ with pkgs;
+ 
+   xaos = libsForQt5.callPackage ../applications/graphics/xaos { };
+ 
+-  xastir = callPackage ../applications/misc/xastir {
+-    rastermagick = imagemagick6;
+-  };
++  xastir = callPackage ../applications/misc/xastir { };
+ 
+   xautomation = callPackage ../tools/X11/xautomation { };
+ 
