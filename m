@@ -1,50 +1,63 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nodejs{,-slim}_14: drop as it has reached end of life since 2023-04-30
-Date: Mon, 17 Jul 2023 05:27:37 +0000
-Message-ID: <243908.patch.0362385425d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] playwright-test: regenerate with node2nix
+Date: Mon, 17 Jul 2023 05:27:38 +0000
+Message-ID: <243908.patch.05ae56fc3382@nixpkgs.nixlore.dev>
 In-Reply-To: <243908@nixpkgs.nixlore.dev>
 References: <243908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243908/commits/0362385425d4b202e38a2c90f5d4fd0a0e0a252b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243908/commits/05ae56fc3382805f18237b5e4ad7eca2d94c1849
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix      | 2 ++
- pkgs/top-level/all-packages.nix | 7 -------
- 2 files changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/web/playwright-test/default.nix       |  2 +-
+ pkgs/development/web/playwright-test/node-packages.nix | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 975caf8fb7ac..43813268f02b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1175,6 +1175,8 @@ mapAliases ({
-   nodejs-10_x = nodejs_10; # Added 2022-11-06
-   nodejs_12 = throw "nodejs-12_x has been removed. Use a newer version instead."; # Added 2022-07-04
-   nodejs-12_x = nodejs_12; # Added 2022-11-06
-+  nodejs_14 = throw "nodejs_14 has been removed. Use a newer version instead."; # Added 2023-07-17
-+  nodejs-slim_14 = throw "nodejs-slim_14 has been removed. Use a newer version instead."; # Added 2023-07-17
-   nodejs-14_x = nodejs_14; # Added 2022-11-06
-   nodejs-slim-14_x = nodejs-slim_14; # Added 2022-11-06
-   nodejs-16_x = nodejs_16; # Added 2022-11-06
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6194bb7a42aa..d905921d8ba7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9836,13 +9836,6 @@ with pkgs;
+diff --git a/pkgs/development/web/playwright-test/default.nix b/pkgs/development/web/playwright-test/default.nix
+index b795f708f189..d9c0daef7834 100644
+--- a/pkgs/development/web/playwright-test/default.nix
++++ b/pkgs/development/web/playwright-test/default.nix
+@@ -2,7 +2,7 @@
  
-   nodejs-slim = nodejs-slim_18;
+ {pkgs ? import <nixpkgs> {
+     inherit system;
+-  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_14"}:
++  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_18"}:
  
--  nodejs_14 = callPackage ../development/web/nodejs/v14.nix {
--    openssl = openssl_1_1;
--  };
--  nodejs-slim_14 = callPackage ../development/web/nodejs/v14.nix {
--    openssl = openssl_1_1;
--    enableNpm = false;
--  };
-   nodejs_16 = callPackage ../development/web/nodejs/v16.nix { };
-   nodejs-slim_16 = callPackage ../development/web/nodejs/v16.nix {
-     enableNpm = false;
+ let
+   nodeEnv = import ./node-env.nix {
+diff --git a/pkgs/development/web/playwright-test/node-packages.nix b/pkgs/development/web/playwright-test/node-packages.nix
+index 329452c14bee..7eed2b30e1a2 100644
+--- a/pkgs/development/web/playwright-test/node-packages.nix
++++ b/pkgs/development/web/playwright-test/node-packages.nix
+@@ -4,13 +4,13 @@
+ 
+ let
+   sources = {
+-    "@types/node-20.2.5" = {
++    "@types/node-20.4.2" = {
+       name = "_at_types_slash_node";
+       packageName = "@types/node";
+-      version = "20.2.5";
++      version = "20.4.2";
+       src = fetchurl {
+-        url = "https://registry.npmjs.org/@types/node/-/node-20.2.5.tgz";
+-        sha512 = "JJulVEQXmiY9Px5axXHeYGLSjhkZEnD+MDPDGbCbIAbMslkKwmygtZFy1X6s/075Yo94sf8GuSlFfPzysQrWZQ==";
++        url = "https://registry.npmjs.org/@types/node/-/node-20.4.2.tgz";
++        sha512 = "Dd0BYtWgnWJKwO1jkmTrzofjK2QXXcai0dmtzvIBhcA+RsG5h8R3xlyta0kGOZRNfL9GuRtb1knmPEhQrePCEw==";
+       };
+     };
+     "fsevents-2.3.2" = {
+@@ -43,7 +43,7 @@ in
+       sha512 = "zPLef6w9P6T/iT6XDYG3mvGOqOyb6eHaV9XtkunYs0+OzxBtrPAAaHotc0X+PJ00WPPnLfFBTl7mf45Mn8DBmw==";
+     };
+     dependencies = [
+-      sources."@types/node-20.2.5"
++      sources."@types/node-20.4.2"
+       sources."fsevents-2.3.2"
+       sources."playwright-core-1.34.3"
+     ];
