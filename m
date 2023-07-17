@@ -1,19 +1,27 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230707 -> 20230716
-Date: Mon, 17 Jul 2023 17:56:20 +0000
-Message-ID: <244014.c1638613550@nixpkgs.nixlore.dev>
-In-Reply-To: <244014@nixpkgs.nixlore.dev>
-References: <244014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nanoemoji: init at 0.15.1
+Date: Mon, 17 Jul 2023 17:56:38 +0000
+Message-ID: <243967.rc1265719750@nixpkgs.nixlore.dev>
+In-Reply-To: <243967.rc1265657274@nixpkgs.nixlore.dev>
+References: <243967@nixpkgs.nixlore.dev> <243967.rc1265657274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244014#issuecomment-1638613550
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243967#discussion_r1265719750
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244014` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/ninja/default.nix b/pkgs/development/python-modules/ninja/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest
+> +    pytest-cov
+> +    pytest-runner
+> +    pytest-virtualenv
+> +    codecov
+> +    coverage
 
-  1 package built:
-
-- signalbackup-tools
+`pytest-cov` is required due to the `setup.cfg`. I've removed the rest.
