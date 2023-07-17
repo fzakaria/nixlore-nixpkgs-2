@@ -1,27 +1,27 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "fomichevmi" <fomichevmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Mon, 17 Jul 2023 11:24:08 +0000
-Message-ID: <243459.rc1265208993@nixpkgs.nixlore.dev>
-In-Reply-To: <243459.rc1264585433@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev> <243459.rc1264585433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riemann-c-client: fix sources location
+Date: Mon, 17 Jul 2023 11:25:00 +0000
+Message-ID: <243239.rc1265209815@nixpkgs.nixlore.dev>
+In-Reply-To: <243239.rc1264297811@nixpkgs.nixlore.dev>
+References: <243239@nixpkgs.nixlore.dev> <243239.rc1264297811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1265208993
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243239#discussion_r1265209815
+X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/irrd/default.nix b/pkgs/servers/misc/irrd/default.nix
-> @@ -0,0 +1,150 @@
+> diff --git a/pkgs/tools/misc/riemann-c-client/default.nix b/pkgs/tools/misc/riemann-c-client/default.nix
+> @@ -1,14 +1,12 @@
 > [...]
-> +    while ! redis-cli --scan ; do
-> +      echo waiting for redis
-> +      sleep 1
-> +    done
-> +
-> +    export IRRD_DATABASE_URL="postgres:///$PGDATABASE"
-> +    export IRRD_REDIS_URL="redis://localhost/1"
-> +  '';
+>    version = "1.10.5";
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "algernon";
+> -    repo = "riemann-c-client";
+> -    rev = "riemann-c-client-${version}";
+> -    sha256 = "sha256-LuI9XFDPx0qw/+kkpXd0FOMESERAp31R1+ttkGuJnPA=";
+> +  src = fetchurl {
 
-Fixed.
+done
