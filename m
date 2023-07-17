@@ -1,26 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nodejs: fix cross-compilation from aarch64-linux to x86_64-linux
-Date: Mon, 17 Jul 2023 17:33:52 +0000
-Message-ID: <238377.rc1265688393@nixpkgs.nixlore.dev>
-In-Reply-To: <238377.rc1264760224@nixpkgs.nixlore.dev>
-References: <238377@nixpkgs.nixlore.dev> <238377.rc1264760224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmalltalk-vm: flatten at the top-level, use meta.platforms
+Date: Mon, 17 Jul 2023 19:04:52 +0000
+Message-ID: <238117.rc1265787791@nixpkgs.nixlore.dev>
+In-Reply-To: <238117.rc1232873289@nixpkgs.nixlore.dev>
+References: <238117@nixpkgs.nixlore.dev> <238117.rc1232873289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377#discussion_r1265688393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238117#discussion_r1265787791
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -50,9 +52,10 @@ let
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16678,7 +16678,8 @@ with pkgs;
 >  
->      CC_host = "cc";
->      CXX_host = "c++";
-> -    depsBuildBuild = [ buildPackages.stdenv.cc openssl libuv zlib ];
-> +    depsBuildBuild = [ buildPackages.stdenv.cc openssl libuv zlib icu ];
+>    ograc = callPackage ../development/tools/rust/ograc { };
 >  
->      buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
-> +      ++ lib.optional isCross runtimeShellPackage # for patchShebangs
+> -  opensmalltalk-vm = callPackage ../development/compilers/opensmalltalk-vm { };
+> +  inherit (callPackages ../development/compilers/opensmalltalk-vm { })
+> +    squeak-cog-spur squeak-stack-spur newspeak-cog-spur;
 
-Please make it unconditional so that we notice early if cross breaks in an update
+hmmm, not sure actually
