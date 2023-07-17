@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.10-maxminddb-2.4.0
-Date: Mon, 17 Jul 2023 21:50:24 +0000
-Message-ID: <243998.c1638934672@nixpkgs.nixlore.dev>
-In-Reply-To: <243998@nixpkgs.nixlore.dev>
-References: <243998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/hardened: remove gcc10 override
+Date: Mon, 17 Jul 2023 21:51:27 +0000
+Message-ID: <243600.c1638935831@nixpkgs.nixlore.dev>
+In-Reply-To: <243600@nixpkgs.nixlore.dev>
+References: <243600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243998#issuecomment-1638934672
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243600#issuecomment-1638935831
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do. The multiprocessing tests don’t work on Darwin. I was going to open a PR after my clang 16 test flake finished building, but I’ll cherry-pick and open one now since the issue is affecting users.
+had the conf the wrong way around (whenOlder instead of whenAtLeast)
