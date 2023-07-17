@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_coqPackages.compcert:_3.12_=E2=86=92_3.13_and_e?= =?utf-8?q?nable_for_Coq_8.17?=
-Date: Mon, 17 Jul 2023 05:47:51 +0000
-Message-ID: <242988.merged.1689572871@nixpkgs.nixlore.dev>
-In-Reply-To: <242988@nixpkgs.nixlore.dev>
-References: <242988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: init at 3.5.0
+Date: Mon, 17 Jul 2023 06:14:33 +0000
+Message-ID: <242681.c1637438547@nixpkgs.nixlore.dev>
+In-Reply-To: <242681@nixpkgs.nixlore.dev>
+References: <242681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242988
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#issuecomment-1637438547
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84637a672b32d8dd311d94afefd482366114a794.
+I packed the `gi-crystal`.
+https://github.com/NixOS/nixpkgs/pull/243914
+If this PR is approved, the `collision` issue is resolved
