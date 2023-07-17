@@ -1,40 +1,67 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] confetty: init at unstable-2022-11-05
-Date: Mon, 17 Jul 2023 15:37:24 +0000
-Message-ID: <243994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] confetty: init at unstable-2022-11-05
+Date: Mon, 17 Jul 2023 15:37:25 +0000
+Message-ID: <243994.patch.8a0d4e5106ea@nixpkgs.nixlore.dev>
+In-Reply-To: <243994@nixpkgs.nixlore.dev>
+References: <243994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243994/commits/8a0d4e5106ea4bf0d9dae020fe049251e3ff3a29
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/maaslalani/confetty
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243994
-base-commit: 5799b3d4dd10ca7b6eea32cca5a3d085ec97b45c
+ pkgs/applications/misc/confetty/default.nix | 27 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/misc/confetty/default.nix
+
+diff --git a/pkgs/applications/misc/confetty/default.nix b/pkgs/applications/misc/confetty/default.nix
+new file mode 100644
+index 000000000000..77269ef85354
+--- /dev/null
++++ b/pkgs/applications/misc/confetty/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule {
++  pname = "confetty";
++  version = "unstable-2022-11-05";
++
++  src = fetchFromGitHub {
++    owner = "maaslalani";
++    repo = "confetty";
++    rev = "6c6f1b5b605f78c3ed3bab2d2a1357c0dd794221";
++    hash = "sha256-1BAszv9I2JDflWyHuAlbJo7+oI7BI/TL10uFIYa8mLk=";
++  };
++
++  vendorHash = "sha256-RymdnueY674Zd231O8CIw/TEIDaWDzc+AaI6yk9hFgc=";
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = "Confetti in your TTY";
++    homepage = "https://github.com/maaslalani/confetty";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2f30496fdd6..51e0982ff867 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -509,6 +509,8 @@ with pkgs;
+ 
+   crc = callPackage ../applications/networking/cluster/crc { };
+ 
++  confetty = callPackage ../applications/misc/confetty { };
++
+   confy = callPackage ../applications/misc/confy { };
+ 
+   coordgenlibs  = callPackage ../development/libraries/coordgenlibs { };
