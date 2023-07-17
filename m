@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micronaut: 3.9.4 -> 4.0.0
-Date: Mon, 17 Jul 2023 18:56:55 +0000
-Message-ID: <244027.patch.422aa836426d@nixpkgs.nixlore.dev>
-In-Reply-To: <244027@nixpkgs.nixlore.dev>
-References: <244027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nanoemoji: init at 0.15.1
+Date: Mon, 17 Jul 2023 19:01:47 +0000
+Message-ID: <243967.r1533485938@nixpkgs.nixlore.dev>
+In-Reply-To: <243967@nixpkgs.nixlore.dev>
+References: <243967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244027/commits/422aa836426d18951e2a107d5eb0ffa78fdd44b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243967#pullrequestreview-1533485938
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/micronaut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
-index 0a97e8f96ef6..8a322533292f 100644
---- a/pkgs/development/tools/micronaut/default.nix
-+++ b/pkgs/development/tools/micronaut/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "micronaut";
--  version = "3.9.4";
-+  version = "4.0.0";
- 
-   src = fetchzip {
-     url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${version}/micronaut-cli-${version}.zip";
--    sha256 = "sha256-enMzwuvbh8C0xzPJTP2DiGc/h4VF5LR2EnM3TCNNmN4=";
-+    sha256 = "sha256-Ois5peY2Znj33wg/iVUa2r4U1dRU1R8KKvpptwK+o9w=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
+Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
