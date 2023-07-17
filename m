@@ -1,41 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Drawio >=21.5.0 crashing on wayland
-Date: Mon, 17 Jul 2023 08:14:00 +0000
-Message-ID: <243934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcm: 202302 -> 202307
+Date: Mon, 17 Jul 2023 08:15:29 +0000
+Message-ID: <243920.c1637576432@nixpkgs.nixlore.dev>
+In-Reply-To: <243920@nixpkgs.nixlore.dev>
+References: <243920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243934
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243920#issuecomment-1637576432
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-A segfault occurs when trying to start drawio on wayland.
-This seems to be due to the use of electron 25 as replacing it with electron 24 fixes the issue.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run drawio on a wayland setup
-
-### Expected behavior
-The program shall run.
-
-### Additional context
-This bug is mentioned in #239585. Other electron based packages are also impacted (#238416)
-@DarkOnion0 @alyssais 
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.9-xanmod1, NixOS, 23.11 (Tapir), 23.11.20230709.408c0e8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/243934
+Tested `pcm` and `pcm-core` tool on an i7-8565U. Works as expected.
