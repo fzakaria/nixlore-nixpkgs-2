@@ -1,38 +1,48 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.django-cacheops: fix on darwin
-Date: Mon, 17 Jul 2023 09:44:30 +0000
-Message-ID: <243941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.django-cacheops: fix on darwin
+Date: Mon, 17 Jul 2023 09:44:31 +0000
+Message-ID: <243941.patch.e86d7c2255cc@nixpkgs.nixlore.dev>
+In-Reply-To: <243941@nixpkgs.nixlore.dev>
+References: <243941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243941/commits/e86d7c2255cc01a7d684c7e608b138a1d8bdb770
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243941
-base-commit: 21b3094ca2de8906aa19f83c855959988e9b12e4
+ .../development/python-modules/django-cacheops/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-cacheops/default.nix b/pkgs/development/python-modules/django-cacheops/default.nix
+index f7ce71a84f64..566eb06f5043 100644
+--- a/pkgs/development/python-modules/django-cacheops/default.nix
++++ b/pkgs/development/python-modules/django-cacheops/default.nix
+@@ -55,12 +55,17 @@ buildPythonPackage rec {
+ 
+   preCheck = ''
+     redis-server &
++    REDIS_PID=$!
+     while ! redis-cli --scan ; do
+       echo waiting for redis to be ready
+       sleep 1
+     done
+   '';
+ 
++  postCheck = ''
++    kill $REDIS_PID
++  '';
++
+   DJANGO_SETTINGS_MODULE = "tests.settings";
+ 
+   meta = with lib; {
+@@ -69,7 +74,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/Suor/django-cacheops/blob/${version}/CHANGELOG";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ onny ];
+-    # Times out for unknown reasons
+-    broken = stdenv.isDarwin;
+   };
+ }
