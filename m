@@ -1,26 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.paddle_bfloat: build from source
-Date: Mon, 17 Jul 2023 08:05:05 +0000
-Message-ID: <243898.rc1265009904@nixpkgs.nixlore.dev>
-In-Reply-To: <243898.rc1264814057@nixpkgs.nixlore.dev>
-References: <243898@nixpkgs.nixlore.dev> <243898.rc1264814057@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2023 08:07:13 +0000
+Message-ID: <243898.c1637565392@nixpkgs.nixlore.dev>
+In-Reply-To: <243898@nixpkgs.nixlore.dev>
+References: <243898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243898#discussion_r1265009904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243898#issuecomment-1637565392
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddle_bfloat/default.nix b/pkgs/development/python-modules/paddle_bfloat/default.nix
-> @@ -4,34 +4,37 @@
->  , pythonOlder
->  , pythonAtLeast
->  , python
-> +, numpy
->  }:
->  let
->    pname = "paddle_bfloat";
-
-I kept it with the underscore, because you can only fetch the source on pypi with the underscore.
-Do you still think it's worth using the - instead ?
+@natsukium thanks a lot for coming! ❤️
