@@ -1,17 +1,19 @@
-From: "matthew-levan" <matthew-levan@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urbit: 2.10 -> 2.11
-Date: Mon, 17 Jul 2023 15:56:19 +0000
-Message-ID: <243991.r1533132564@nixpkgs.nixlore.dev>
-In-Reply-To: <243991@nixpkgs.nixlore.dev>
-References: <243991@nixpkgs.nixlore.dev>
+Subject: Re: Vintagestory .net 7 experimental build
+Date: Mon, 17 Jul 2023 15:56:26 +0000
+Message-ID: <243716.c1638424171@nixpkgs.nixlore.dev>
+In-Reply-To: <243716@nixpkgs.nixlore.dev>
+References: <243716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243991#pullrequestreview-1533132564
-X-GitHub-Login: matthew-levan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243716#issuecomment-1638424171
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> #243996
 
-Reviewed-by: matthew-levan <matthew-levan@users.noreply.github.com>
+That works too :)
+
+Would you like me to add myself as a maintainer when I'm on the list?
