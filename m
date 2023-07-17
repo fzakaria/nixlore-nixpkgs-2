@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] ferretdb: 1.4.0 -> 1.5.0
-Date: Mon, 17 Jul 2023 21:40:10 +0000
-Message-ID: <244053.merged.1689630010@nixpkgs.nixlore.dev>
-In-Reply-To: <244053@nixpkgs.nixlore.dev>
-References: <244053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.image-nvim: init at 2023-07-17
+Date: Mon, 17 Jul 2023 21:40:19 +0000
+Message-ID: <244038.c1638923688@nixpkgs.nixlore.dev>
+In-Reply-To: <244038@nixpkgs.nixlore.dev>
+References: <244038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244053
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244038#issuecomment-1638923688
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 5f6211931372b1fb0c4ada2602ffb4d421893c06.
+seems like magick is mandatory so this can't be merged before https://github.com/NixOS/nixpkgs/pull/243687 gets available. Waht would be nice afterwards is a check that it can load image.nvim (there are some examples in vim/overrides.nix)
