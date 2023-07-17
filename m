@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.webargs: 8.2.0 -> 8.3.0
-Date: Mon, 17 Jul 2023 12:50:16 +0000
-Message-ID: <243968.patch.167a5853acbe@nixpkgs.nixlore.dev>
-In-Reply-To: <243968@nixpkgs.nixlore.dev>
-References: <243968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-server: init at 1.1.8
+Date: Mon, 17 Jul 2023 12:50:49 +0000
+Message-ID: <243556.rc1265309761@nixpkgs.nixlore.dev>
+In-Reply-To: <243556.patch.1e0904de3443@nixpkgs.nixlore.dev>
+References: <243556@nixpkgs.nixlore.dev> <243556.patch.1e0904de3443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243968/commits/167a5853acbe8b2e4699d68b0d11bb2cdbf01b5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243556#discussion_r1265309761
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/webargs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/rustdesk-server/default.nix b/pkgs/servers/rustdesk-server/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "rustdesk";
+> +    repo = "rustdesk-server";
+> +    rev = version;
+> +    hash = "sha256-KzIylbPe+YN513UNFuisvDAIe4kICGYDUrfURDOw/no=";
+> +  };
+> +
+> +  cargoLock = {
 
-diff --git a/pkgs/development/python-modules/webargs/default.nix b/pkgs/development/python-modules/webargs/default.nix
-index b69ff310a271..91d62cf849b8 100644
---- a/pkgs/development/python-modules/webargs/default.nix
-+++ b/pkgs/development/python-modules/webargs/default.nix
-@@ -4,12 +4,12 @@
- 
- buildPythonPackage rec {
-   pname = "webargs";
--  version = "8.2.0";
-+  version = "8.3.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mdaJQMRS4HcmSFoV/vQ/EviubAxbORvLp2Bl1FJ/uF0=";
-+    hash = "sha256-yrIHlBsGhsTQhsgjYy3c1DQxUWRDQaMvz1C46qceMcc=";
-   };
- 
-   pythonImportsCheck = [
+Why not specify the cargo hash rather than vendoring the file and adding the hashes for the git deps?
