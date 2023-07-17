@@ -1,42 +1,83 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "David Arnold" <david.arnold@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gocardless-pro: init at 1.45.0
-Date: Mon, 17 Jul 2023 02:56:18 +0000
-Message-ID: <243891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gocardless-pro: init at 1.45.0
+Date: Mon, 17 Jul 2023 02:56:19 +0000
+Message-ID: <243891.patch.9b1bda6fffae@nixpkgs.nixlore.dev>
+In-Reply-To: <243891@nixpkgs.nixlore.dev>
+References: <243891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243891/commits/9b1bda6fffae0a2683e8c5381eeff9f7f0862b33
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-An official client for the GoCardless Pro API.
-
-Package used by `frappe/erpnext` (packaging ongoing).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243891
-base-commit: a8eaa43a38cd5e2e21268c5887da91a7cfc40637
+ .../python-modules/gocardless-pro/default.nix | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gocardless-pro/default.nix
+
+diff --git a/pkgs/development/python-modules/gocardless-pro/default.nix b/pkgs/development/python-modules/gocardless-pro/default.nix
+new file mode 100644
+index 000000000000..d2c6aebe221f
+--- /dev/null
++++ b/pkgs/development/python-modules/gocardless-pro/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++, six
++, pytestCheckHook
++, responses
++, nose
++}:
++
++buildPythonPackage rec {
++  pname = "gocardless-pro";
++  version = "1.45.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "gocardless";
++    repo = "gocardless-pro-python";
++    rev = "v${version}";
++    hash = "sha256-mzIEHm8roiVtrh84Oc+J87anMpr4zMp5yLFCmuljg8k=";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    six
++  ];
++
++  pythonImportsCheck = [ "gocardless_pro" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    responses
++    nose
++  ];
++
++  meta = with lib; {
++    description = "A client library for the GoCardless Pro API";
++    homepage = "https://github.com/gocardless/gocardless-pro-python";
++    changelog = "https://github.com/gocardless/gocardless-pro-python/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ blaggacao ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 566739c81717..d0079fdcd879 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4243,6 +4243,8 @@ self: super: with self; {
+ 
+   goalzero = callPackage ../development/python-modules/goalzero { };
+ 
++  gocardless-pro = callPackage ../development/python-modules/gocardless-pro { };
++
+   goobook = callPackage ../development/python-modules/goobook { };
+ 
+   goocalendar = callPackage ../development/python-modules/goocalendar { };
