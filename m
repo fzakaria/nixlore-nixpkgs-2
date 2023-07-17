@@ -1,55 +1,19 @@
-From: "Evan Goode" <mail@evangoo.de>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.tidalapi: 0.7.1 -> 0.7.2
-Date: Mon, 17 Jul 2023 16:42:03 +0000
-Message-ID: <244005.patch.b673a2eaeba6@nixpkgs.nixlore.dev>
-In-Reply-To: <244005@nixpkgs.nixlore.dev>
-References: <244005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitea: 1.19.4 -> 1.20.0
+Date: Mon, 17 Jul 2023 16:47:46 +0000
+Message-ID: <243883.c1638508076@nixpkgs.nixlore.dev>
+In-Reply-To: <243883@nixpkgs.nixlore.dev>
+References: <243883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244005/commits/b673a2eaeba61b331b475078eb244d9a3a28ecfe
-X-GitHub-Login: evan-goode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243883#issuecomment-1638508076
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes a critical bug; version 0.7.1 has not worked with the
-current version of the Tidal API for a couple weeks:
-https://github.com/tamland/python-tidal/issues/146
+> However, @bendlas sorry, I'm not sure if I fully understand the problem you had in #241497. Is it possible to provide a minimal reproducer?
 
-0.7.2 also changes the packaging method from setuptools to pyproject.
----
- pkgs/development/python-modules/tidalapi/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+I think we already have that: If the instance comes up, we don't need the patch.
 
-diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
-index 7d9ac9a6044a..87e84a43b916 100644
---- a/pkgs/development/python-modules/tidalapi/default.nix
-+++ b/pkgs/development/python-modules/tidalapi/default.nix
-@@ -3,19 +3,24 @@
- , buildPythonPackage
- , fetchPypi
- , python-dateutil
-+, poetry-core
- , requests
- }:
- 
- buildPythonPackage rec {
-   pname = "tidalapi";
--  version = "0.7.1";
--  format = "setuptools";
-+  version = "0.7.2";
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ttOjw6VXR36QL/GUQXjpPWrE617Bmdt0piUsA4O5W/g=";
-+    hash = "sha256-CyyvzhuDB9XgroeP+WPTJIufT3VU9fD6Pg2Q1prB0Mo=";
-   };
- 
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-   propagatedBuildInputs = [
-     requests
-     python-dateutil
+An earlier release candidate crashed for me on startup without it (because it tried to write to `app.ini`).
