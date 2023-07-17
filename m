@@ -1,38 +1,50 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nodejs{,-slim}_14: drop as it has reached end of life since 2023-04-30
-Date: Mon, 17 Jul 2023 05:27:36 +0000
-Message-ID: <243908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nodejs{,-slim}_14: drop as it has reached end of life since 2023-04-30
+Date: Mon, 17 Jul 2023 05:27:37 +0000
+Message-ID: <243908.patch.0362385425d4@nixpkgs.nixlore.dev>
+In-Reply-To: <243908@nixpkgs.nixlore.dev>
+References: <243908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243908/commits/0362385425d4b202e38a2c90f5d4fd0a0e0a252b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/243908
-base-commit: 7e212cc9752edacf28f3579440f9adf4c5e346ae
+ pkgs/top-level/aliases.nix      | 2 ++
+ pkgs/top-level/all-packages.nix | 7 -------
+ 2 files changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 975caf8fb7ac..43813268f02b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1175,6 +1175,8 @@ mapAliases ({
+   nodejs-10_x = nodejs_10; # Added 2022-11-06
+   nodejs_12 = throw "nodejs-12_x has been removed. Use a newer version instead."; # Added 2022-07-04
+   nodejs-12_x = nodejs_12; # Added 2022-11-06
++  nodejs_14 = throw "nodejs_14 has been removed. Use a newer version instead."; # Added 2023-07-17
++  nodejs-slim_14 = throw "nodejs-slim_14 has been removed. Use a newer version instead."; # Added 2023-07-17
+   nodejs-14_x = nodejs_14; # Added 2022-11-06
+   nodejs-slim-14_x = nodejs-slim_14; # Added 2022-11-06
+   nodejs-16_x = nodejs_16; # Added 2022-11-06
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6194bb7a42aa..d905921d8ba7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9836,13 +9836,6 @@ with pkgs;
+ 
+   nodejs-slim = nodejs-slim_18;
+ 
+-  nodejs_14 = callPackage ../development/web/nodejs/v14.nix {
+-    openssl = openssl_1_1;
+-  };
+-  nodejs-slim_14 = callPackage ../development/web/nodejs/v14.nix {
+-    openssl = openssl_1_1;
+-    enableNpm = false;
+-  };
+   nodejs_16 = callPackage ../development/web/nodejs/v16.nix { };
+   nodejs-slim_16 = callPackage ../development/web/nodejs/v16.nix {
+     enableNpm = false;
