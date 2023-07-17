@@ -1,15 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyramid-chameleon: unmark broken
-Date: Mon, 17 Jul 2023 20:23:11 +0000
-Message-ID: <243961.c1638816950@nixpkgs.nixlore.dev>
-In-Reply-To: <243961@nixpkgs.nixlore.dev>
-References: <243961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] vulkan-sdk: 1.3.254 -> 1.3.257
+Date: Mon, 17 Jul 2023 20:23:12 +0000
+Message-ID: <243780.rc1265860093@nixpkgs.nixlore.dev>
+In-Reply-To: <243780.rc1265573686@nixpkgs.nixlore.dev>
+References: <243780@nixpkgs.nixlore.dev> <243780.rc1265573686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243961#issuecomment-1638816950
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780#discussion_r1265860093
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  build python310Packages.pyramid_chameleon
+> diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
+> @@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+>      owner = "KhronosGroup";
+>      repo = "Vulkan-ValidationLayers";
+>      rev = "v${version}";
+> -    hash = "sha256-hh/lCXSKq8xmygVsFFOGu79DvBvBPcc1l1e5wQskK7M=";
+> +    hash = "sha256-YsFhSgL/2YPq0Cbs9rFWzUf17UCfwrqLnhx7AmNNR1M=";
+
+I fixed that dependency, but vulkan-validation-layers  depends  also in an unreleased glsang   built with an also unreleased spirv-tools :cry:
