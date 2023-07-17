@@ -1,46 +1,55 @@
-From: "evan-goode" <evan-goode@users.noreply.github.com>
+From: "Evan Goode" <mail@evangoo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.tidalapi: 0.7.1 -> 0.7.2
-Date: Mon, 17 Jul 2023 16:42:02 +0000
-Message-ID: <244005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tidalapi: 0.7.1 -> 0.7.2
+Date: Mon, 17 Jul 2023 16:42:03 +0000
+Message-ID: <244005.patch.b673a2eaeba6@nixpkgs.nixlore.dev>
+In-Reply-To: <244005@nixpkgs.nixlore.dev>
+References: <244005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244005/commits/b673a2eaeba61b331b475078eb244d9a3a28ecfe
 X-GitHub-Login: evan-goode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Release notes: https://github.com/tamland/python-tidal/releases/tag/v0.7.2
-
-This release fixes a critical bug; version 0.7.1 has not worked with the current version of the Tidal API for a couple weeks: https://github.com/tamland/python-tidal/issues/146
+This release fixes a critical bug; version 0.7.1 has not worked with the
+current version of the Tidal API for a couple weeks:
+https://github.com/tamland/python-tidal/issues/146
 
 0.7.2 also changes the packaging method from setuptools to pyproject.
-
-cc @rodrgz
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244005
-base-commit: 139259a37711f4a38371ef47c391535ea8d00e90
+ pkgs/development/python-modules/tidalapi/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
+index 7d9ac9a6044a..87e84a43b916 100644
+--- a/pkgs/development/python-modules/tidalapi/default.nix
++++ b/pkgs/development/python-modules/tidalapi/default.nix
+@@ -3,19 +3,24 @@
+ , buildPythonPackage
+ , fetchPypi
+ , python-dateutil
++, poetry-core
+ , requests
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tidalapi";
+-  version = "0.7.1";
+-  format = "setuptools";
++  version = "0.7.2";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ttOjw6VXR36QL/GUQXjpPWrE617Bmdt0piUsA4O5W/g=";
++    hash = "sha256-CyyvzhuDB9XgroeP+WPTJIufT3VU9fD6Pg2Q1prB0Mo=";
+   };
+ 
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
+   propagatedBuildInputs = [
+     requests
+     python-dateutil
