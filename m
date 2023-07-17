@@ -1,13 +1,13 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nodejs: fix cross-compilation from aarch64-linux to x86_64-linux
-Date: Mon, 17 Jul 2023 14:10:02 +0000
-Message-ID: <238377.rc1265426598@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2023 14:14:10 +0000
+Message-ID: <238377.rc1265431871@nixpkgs.nixlore.dev>
 In-Reply-To: <238377.rc1264760224@nixpkgs.nixlore.dev>
 References: <238377@nixpkgs.nixlore.dev> <238377.rc1264760224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377#discussion_r1265426598
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377#discussion_r1265431871
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >      buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
 > +      ++ lib.optional isCross runtimeShellPackage # for patchShebangs
 
-Agreed, should I also set `strictDeps = true`?
+If it works with `strictDeps = true`, then yeah generally I think it's a good idea (`strictDepsByDefault` when...)
