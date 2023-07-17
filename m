@@ -1,17 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: init at 3.5.0
-Date: Mon, 17 Jul 2023 06:14:33 +0000
-Message-ID: <242681.c1637438547@nixpkgs.nixlore.dev>
-In-Reply-To: <242681@nixpkgs.nixlore.dev>
-References: <242681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rauth: init at 0.7.2
+Date: Mon, 17 Jul 2023 06:55:02 +0000
+Message-ID: <242558.c1637477789@nixpkgs.nixlore.dev>
+In-Reply-To: <242558@nixpkgs.nixlore.dev>
+References: <242558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242681#issuecomment-1637438547
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242558#issuecomment-1637477789
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packed the `gi-crystal`.
-https://github.com/NixOS/nixpkgs/pull/243914
-If this PR is approved, the `collision` issue is resolved
+@ofborg build python310Packages.rauth
