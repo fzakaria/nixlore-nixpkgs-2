@@ -1,34 +1,42 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw-wayland-minecraft: init at unstable-2023-06-01
-Date: Mon, 17 Jul 2023 16:21:21 +0000
-Message-ID: <243950.c1638465471@nixpkgs.nixlore.dev>
-In-Reply-To: <243950@nixpkgs.nixlore.dev>
-References: <243950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xastir: switch from imagemagick6 to graphicsmagick
+Date: Mon, 17 Jul 2023 16:21:57 +0000
+Message-ID: <244002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243950#issuecomment-1638465471
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244002
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you provide a nix expression that I can use to test this with prismlauncher?
+This removes the need for the CVE addled imagemagick6. This approach is similar to what is done on the BSDs:
 
-```shell
-$ nix build --impure --expr 'with import (builtins.getFlake "github:NixOS/nixpkgs/c59dad9a74e37d27be4b028e3ef008be5b5a8ca1") {}; pkgs.prismlauncher.override {glfw = pkgs.glfw-wayland-minecraft;}'
-```
+https://github.com/openbsd/ports/blob/master/comms/xastir/Makefile
 
-In Prism Launcher, you need to add a JVM arg if you want to test newer versions (the checkbox for overriding GLFW doesn't work for LWJGL 3.3.1 or newer)
+###### Description of changes
 
-Add a JVM arg like this:
-```
--Dorg.lwjgl.glfw.libname=/nix/store/4ccccfy2dqzjs6wfnyhi8yy4p050aq0c-glfw-wayland-minecraft-unstable-2023-06-01/lib/libglfw.so.3.4
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-But as Prism doesn't do anything with glfw in its `LD_LIBRARY_PATH` anyway, you can also use your existing Prism Launcher install and add the JVM arg above after builing this package
-
-```shell
-$ nix build github:NixOS/nixpkgs/c59dad9a74e37d27be4b028e3ef008be5b5a8ca1#glfw-wayland-minecraft
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/244002
+base-commit: 5799b3d4dd10ca7b6eea32cca5a3d085ec97b45c
