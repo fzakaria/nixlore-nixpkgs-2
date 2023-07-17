@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: fix mount replacement in extra-utils
-Date: Mon, 17 Jul 2023 20:13:40 +0000
-Message-ID: <244033.r1533599261@nixpkgs.nixlore.dev>
-In-Reply-To: <244033@nixpkgs.nixlore.dev>
-References: <244033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sxhkd: apply patch for multiple layouts
+Date: Mon, 17 Jul 2023 20:22:37 +0000
+Message-ID: <243962.c1638816173@nixpkgs.nixlore.dev>
+In-Reply-To: <243962@nixpkgs.nixlore.dev>
+References: <243962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244033#pullrequestreview-1533599261
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243962#issuecomment-1638816173
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a reasonable fix (EDIT: if this fixes it at all), though it would probably be better if copy_bin_and_libs were to chase symlinks. I'll open an alternative PR.
+Indeed.
