@@ -1,17 +1,15 @@
-From: "ca5ua1" <ca5ua1@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tp_smapi
-Date: Mon, 17 Jul 2023 23:08:35 +0000
-Message-ID: <243830.c1639009448@nixpkgs.nixlore.dev>
-In-Reply-To: <243830@nixpkgs.nixlore.dev>
-References: <243830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/patroni: use Python 3.10
+Date: Mon, 17 Jul 2023 23:28:29 +0000
+Message-ID: <243570.merged.1689636509@nixpkgs.nixlore.dev>
+In-Reply-To: <243570@nixpkgs.nixlore.dev>
+References: <243570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243830#issuecomment-1639009448
-X-GitHub-Login: ca5ua1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243570
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy for now I can't test your commit since I'm newbie and asking you to teach me would take a lot of your time
-
-Gonna stick to < 6.4 kernel and try to test commit in free time
+Merged into master as d0299f7fa183f5e5d73bc117c96ddf3e2e5a8c86.
