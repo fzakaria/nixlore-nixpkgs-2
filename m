@@ -1,23 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: use -fwrapv instead of -fno-strict-overflow in clang
-Date: Mon, 17 Jul 2023 16:59:29 +0000
-Message-ID: <243595.rc1265652660@nixpkgs.nixlore.dev>
-In-Reply-To: <243595.rc1264748712@nixpkgs.nixlore.dev>
-References: <243595@nixpkgs.nixlore.dev> <243595.rc1264748712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gi-crystal: init at 0.17.0
+Date: Mon, 17 Jul 2023 16:59:55 +0000
+Message-ID: <243914.rc1265653155@nixpkgs.nixlore.dev>
+In-Reply-To: <243914.patch.594a3819ada0@nixpkgs.nixlore.dev>
+References: <243914@nixpkgs.nixlore.dev> <243914.patch.594a3819ada0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243595#discussion_r1265652660
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243914#discussion_r1265653155
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -327,9 +327,13 @@ stdenv.mkDerivation {
->      ++ lib.optional (cc.langFortran or false) ./fortran-hook.sh;
->  
->    postFixup =
-> +    ''
-> +      export isClang=${if isClang then "true" else "false"}
+> diff --git a/pkgs/development/tools/gi-crystal/default.nix b/pkgs/development/tools/gi-crystal/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  # when the package name happens to start with “lib”.
+> +  patches = [ ./src.patch ./store-friendly-library-name.patch ];
+> +
+> +  nativeBuildInputs = [ gobject-introspection ];
+> +  buildTargets = [ "generator" ];
+> +
+> +  doCheck = false;
+> +  doInstallCheck = false;
 
-Consider `if (( var ))` instead, which gives you the "0 is false, 1 is true" semantics.
+Please see if we can get tests working by not overwriting the env variable
