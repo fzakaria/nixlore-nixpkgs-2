@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydantic-core: init at 2.3.0
-Date: Mon, 17 Jul 2023 16:59:11 +0000
-Message-ID: <243864.rc1265652353@nixpkgs.nixlore.dev>
-In-Reply-To: <243864.rc1264755293@nixpkgs.nixlore.dev>
-References: <243864@nixpkgs.nixlore.dev> <243864.rc1264755293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: use -fwrapv instead of -fno-strict-overflow in clang
+Date: Mon, 17 Jul 2023 16:59:29 +0000
+Message-ID: <243595.rc1265652660@nixpkgs.nixlore.dev>
+In-Reply-To: <243595.rc1264748712@nixpkgs.nixlore.dev>
+References: <243595@nixpkgs.nixlore.dev> <243595.rc1264748712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243864#discussion_r1265652353
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243595#discussion_r1265652660
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "pydantic_core" ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    hypothesis
-> +    pytest-benchmark
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -327,9 +327,13 @@ stdenv.mkDerivation {
+>      ++ lib.optional (cc.langFortran or false) ./fortran-hook.sh;
+>  
+>    postFixup =
+> +    ''
+> +      export isClang=${if isClang then "true" else "false"}
 
-Just patch them out to not trigger unnecessary rebuilds
+Consider `if (( var ))` instead, which gives you the "0 is false, 1 is true" semantics.
