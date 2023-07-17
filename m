@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Imprecise meta.position with buildFHSEnv
-Date: Sun, 16 Jul 2023 12:50:25 +0000
-Message-ID: <242093.closed.1689511825@nixpkgs.nixlore.dev>
-In-Reply-To: <242093@nixpkgs.nixlore.dev>
-References: <242093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: small cleanup for OCaml 5.0
+Date: Mon, 17 Jul 2023 04:59:15 +0000
+Message-ID: <242127.merged.1689569955@nixpkgs.nixlore.dev>
+In-Reply-To: <242127@nixpkgs.nixlore.dev>
+References: <242127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242093
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242127
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7e212cc9752edacf28f3579440f9adf4c5e346ae.
