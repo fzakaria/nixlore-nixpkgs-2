@@ -1,16 +1,15 @@
-From: "blanky0230" <blanky0230@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tuxedo-keyboard
-Date: Mon, 17 Jul 2023 14:20:03 +0000
-Message-ID: <241423.c1638250855@nixpkgs.nixlore.dev>
-In-Reply-To: <241423@nixpkgs.nixlore.dev>
-References: <241423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-cachalot: init at 2.5.3
+Date: Mon, 17 Jul 2023 15:32:11 +0000
+Message-ID: <241299.c1638384752@nixpkgs.nixlore.dev>
+In-Reply-To: <241299@nixpkgs.nixlore.dev>
+References: <241299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241423#issuecomment-1638250855
-X-GitHub-Login: blanky0230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241299#issuecomment-1638384752
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-@chronicc As I see you have found a workaround for now. As @Occhioverde stated the issue has been fixed wih tuxedo-keyboard 3.2.7 Is this info sufficient for you for now?
+Coming here from #238407: while it's OK for people to make mistakes - even bigger ones - I'd like to emphasize that my main problem here is that you seem to actively ignore people bringing up these concerns @onny : this is _at least_ the second time you were doing questionable stuff and at least acknowledging that (and refraining from repeating that in the future) would help immensely.
