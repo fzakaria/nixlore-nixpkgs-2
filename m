@@ -1,129 +1,96 @@
 From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.ninja-python: init at 1.11.1
-Date: Mon, 17 Jul 2023 12:25:48 +0000
-Message-ID: <243967.patch.e8a723411272@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.picosvg: init at 0.22.0
+Date: Mon, 17 Jul 2023 12:25:49 +0000
+Message-ID: <243967.patch.aaef56b7baee@nixpkgs.nixlore.dev>
 In-Reply-To: <243967@nixpkgs.nixlore.dev>
 References: <243967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243967/commits/e8a723411272ce0a8ec21392f7541b1d39d6702d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243967/commits/aaef56b7baeea7b80941fd2d65895f0e84eb36d3
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ninja/default.nix          | 72 +++++++++++++++++++
- .../python-modules/ninja/no-download.patch    | 10 +++
+ .../python-modules/picosvg/default.nix        | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 84 insertions(+)
- create mode 100644 pkgs/development/python-modules/ninja/default.nix
- create mode 100644 pkgs/development/python-modules/ninja/no-download.patch
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/picosvg/default.nix
 
-diff --git a/pkgs/development/python-modules/ninja/default.nix b/pkgs/development/python-modules/ninja/default.nix
+diff --git a/pkgs/development/python-modules/picosvg/default.nix b/pkgs/development/python-modules/picosvg/default.nix
 new file mode 100644
-index 000000000000..d3ab12c29a55
+index 000000000000..a04479cfb414
 --- /dev/null
-+++ b/pkgs/development/python-modules/ninja/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/development/python-modules/picosvg/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
++, stdenv
 +, buildPythonPackage
 +, fetchFromGitHub
-+, fetchurl
-+, cmake
++, fetchpatch
 +, setuptools-scm
-+, scikit-build
++, absl-py
++, lxml
++, skia-pathops
 +, pytestCheckHook
-+, pytest-virtualenv
 +}:
-+let
-+  # these must match NinjaUrls.cmake
-+  ninja_src_url = "https://github.com/Kitware/ninja/archive/v1.11.1.g95dee.kitware.jobserver-1.tar.gz";
-+  ninja_src_sha256 = "7ba84551f5b315b4270dc7c51adef5dff83a2154a3665a6c9744245c122dd0db";
-+  ninja_src = fetchurl {
-+    url = ninja_src_url;
-+    sha256 = ninja_src_sha256;
-+  };
-+in
 +buildPythonPackage rec {
-+  pname = "ninja";
-+  version = "1.11.1";
-+  format = "pyproject";
++  pname = "picosvg";
++  version = "0.22.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "scikit-build";
-+    repo = "ninja-python-distributions";
-+    rev = version;
-+    hash = "sha256-scCYsSEyN+u3qZhNhWYqHpJCl+JVJJbKz+T34gOXGJM=";
++    owner = "googlefonts";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-J06ijF1c3ZKPqKiQha6yqfj8EjFZoZzA6i6UCCrexi8=";
 +  };
++
 +  patches = [
-+    # make sure cmake doesn't try to download the ninja sources
-+    ./no-download.patch
++    # see https://github.com/googlefonts/picosvg/issues/299
++    # this patch fixed a failing test case after the update to skia-pathops 0.8
++    # as soon as skia-pathops in nixpkgs is updated to 0.8, this patch should be removed
++    (fetchpatch {
++      url = "https://github.com/googlefonts/picosvg/commit/4e971ed6cd9afb412b2845d29296a0c24f086562.patch";
++      hash = "sha256-OZEipNPCSuuqcy4XggBiuGv4HN604dI4N9wlznyAwF0=";
++      revert = true;
++    })
 +  ];
-+
-+  inherit ninja_src;
-+  postUnpack = ''
-+    # assume that if the hash matches, the source should be fine
-+    if ! grep "${ninja_src_sha256}" $sourceRoot/NinjaUrls.cmake; then
-+      echo "ninja_src_sha256 doesn't match the hash in NinjaUrls.cmake!"
-+      exit 1
-+    fi
-+    mkdir -p "$sourceRoot/Ninja-src"
-+    pushd "$sourceRoot/Ninja-src"
-+    tar -xavf ${ninja_src} --strip-components 1
-+    popd
-+  '';
-+
-+  postPatch = ''
-+    sed -i '/cov/d' setup.cfg
-+  '';
-+
-+  dontUseCmakeConfigure = true;
 +
 +  nativeBuildInputs = [
 +    setuptools-scm
-+    scikit-build
-+    cmake
++  ];
++
++  propagatedBuildInputs = [
++    absl-py
++    lxml
++    skia-pathops
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-virtualenv
 +  ];
 +
++  # a few tests are failing on aarch64
++  doCheck = !stdenv.isAarch64;
++
 +  meta = with lib; {
-+    description = "A small build system with a focus on speed";
-+    homepage = "https://github.com/scikit-build/ninja-python-distributions";
++    description = "Tool to simplify SVGs";
++    homepage = "https://github.com/googlefonts/picosvg";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ _999eagle ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/ninja/no-download.patch b/pkgs/development/python-modules/ninja/no-download.patch
-new file mode 100644
-index 000000000000..0937a5fde1ea
---- /dev/null
-+++ b/pkgs/development/python-modules/ninja/no-download.patch
-@@ -0,0 +1,10 @@
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -64,6 +64,7 @@
-+   # Download selected source archive
-+   ExternalProject_add(download_ninja_source
-+     SOURCE_DIR ${Ninja_SOURCE_DIR}
-++    DOWNLOAD_COMMAND ""
-+     URL ${${src_archive}_url}
-+     URL_HASH SHA256=${${src_archive}_sha256}
-+     DOWNLOAD_DIR ${ARCHIVE_DOWNLOAD_DIR}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5840c7d3bbef..2d346eb268d6 100644
+index 2d346eb268d6..7ffe3f42daa5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6916,6 +6916,8 @@ self: super: with self; {
+@@ -7764,6 +7764,8 @@ self: super: with self; {
  
-   nine = callPackage ../development/python-modules/nine { };
+   picos = callPackage ../development/python-modules/picos { };
  
-+  ninja-python = callPackage ../development/python-modules/ninja { };
++  picosvg = callPackage ../development/python-modules/picosvg { };
 +
-   nipy = callPackage ../development/python-modules/nipy { };
+   piccolo-theme = callPackage ../development/python-modules/piccolo-theme { };
  
-   nipype = callPackage ../development/python-modules/nipype {
+   pid = callPackage ../development/python-modules/pid { };
