@@ -1,29 +1,27 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vcpkg: init at 2023-08-02
-Date: Mon, 17 Jul 2023 18:41:17 +0000
-Message-ID: <240543.c1638678511@nixpkgs.nixlore.dev>
-In-Reply-To: <240543@nixpkgs.nixlore.dev>
-References: <240543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add commonServerConfig option
+Date: Mon, 17 Jul 2023 19:29:41 +0000
+Message-ID: <240429.c1638745814@nixpkgs.nixlore.dev>
+In-Reply-To: <240429@nixpkgs.nixlore.dev>
+References: <240429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240543#issuecomment-1638678511
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240429#issuecomment-1638745814
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SebTM  Oops, my bad. Here's the link to my PR: https://github.com/Guekka/nixpkgs/pull/1
+> The NGINX module is too complicated to provide simple ad-hoc options IMHO, I'd accept an approach where you would have the capability to attach "common server config" to a group of servers rather than all servers.
 
-It makes vcpkg work in manifest mode, but it would need more work to make manifest work with custom registry. More detail here: https://github.com/microsoft/vcpkg/issues/29585
+If you know what you are doing then it isn't, for example I am doing:
 
-Basically, vcpkg assumes that the vcpkg root is a clone of the vcpkg repository and tries to checkout different version of itself. Before you could skip that step, but now they enforce it in the name of reproducible builds and is intended by design. ~~I tried matching the baseline version in the configs to the packaged version but vcpkg still tries to do git operations inside its own root directory.~~
-
-It's possible to fix the issue completely it seems. You can either ask vcpkg for a builtin baseline, or a git baseline. Using a git baseline makes vcpkg download the ports using a specific git commit from their own repo instead of checking out a local version. Using a config such as this one makes it work:
-
-```js
-"default-registry": {
-  "kind": "git",
-  "repository": "https://github.com/microsoft/vcpkg",
-  "baseline": "f6a5d4e8eb7476b8d7fc12a56dff300c1c986131"
-},
 ```
+commonServerConfig = ''
+  more_set_headers "Server: Internal Server Error";
+'';
+```
+
+> `commonServerConfig."*" = {...};` and for example, `virtualHosts.partOfGroup = "*"` or something.
+
+How isn't that making the module even more complicated? Also that is not solving my problem where I want to attach some common config to every virtualHost without touching every virtualHost.
