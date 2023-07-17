@@ -1,15 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ktaf" <ktaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: set GFORTRAN_FOR_TARGET on cross-built native compilers
-Date: Wed, 12 Jul 2023 19:37:58 +0000
-Message-ID: <231020.c1633103567@nixpkgs.nixlore.dev>
-In-Reply-To: <231020@nixpkgs.nixlore.dev>
-References: <231020@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager + fortisslvpn can no longer connect after update
+Date: Mon, 17 Jul 2023 11:04:35 +0000
+Message-ID: <231038.c1637903456@nixpkgs.nixlore.dev>
+In-Reply-To: <231038@nixpkgs.nixlore.dev>
+References: <231038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231020#issuecomment-1633103567
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231038#issuecomment-1637903456
+X-GitHub-Login: ktaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+Hi,
+I've added this to the `configuration.nix`, and issue solved for me.
+`  environment.etc."ppp/options".text = "ipcp-accept-remote";
+`
