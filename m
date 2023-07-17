@@ -1,21 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: fix for python 3.11
-Date: Mon, 17 Jul 2023 16:32:46 +0000
-Message-ID: <242877.r1533198310@nixpkgs.nixlore.dev>
-In-Reply-To: <242877@nixpkgs.nixlore.dev>
-References: <242877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: revert change to RuntimeDirectoryMode
+Date: Mon, 17 Jul 2023 16:46:15 +0000
+Message-ID: <242863.c1638505448@nixpkgs.nixlore.dev>
+In-Reply-To: <242863@nixpkgs.nixlore.dev>
+References: <242863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242877#pullrequestreview-1533198310
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242863#issuecomment-1638505448
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@RaitoBezarius @mweinelt @Janik-Haag just to be clear, you prefer this PR as solution, correct?
 
-LGTM, thank you!
-
-Note that the rebuild count has gone down, but only because this is targeting staging and https://github.com/NixOS/nixpkgs/pull/240604 was committed to staging recently.
-
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+I just thought about this and I decided, that I don't have a strong opinion about which approach I prefer, but we should agree on a solution because we have to do _something_ since upgrading and wondering why the reverse proxy can't talk to the socket anymore is rather unpleasant.
