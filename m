@@ -1,51 +1,42 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foot: 1.14.0 -> 1.15.0
-Date: Mon, 17 Jul 2023 13:40:47 +0000
-Message-ID: <243976.patch.29415e8dbcc5@nixpkgs.nixlore.dev>
-In-Reply-To: <243976@nixpkgs.nixlore.dev>
-References: <243976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-local-registry: 0.2.5 -> 0.2.6
+Date: Mon, 17 Jul 2023 13:40:50 +0000
+Message-ID: <243977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243976/commits/29415e8dbcc547db1c8866fef9e817c24bf31326
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243977
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/dnkl/foot/releases/tag/1.15.0
-Diff: https://codeberg.org/dnkl/foot/compare/1.14.0...1.15.0
----
- pkgs/applications/terminal-emulators/foot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/dhovart/cargo-local-registry/compare/0.2.5...0.2.6
 
-diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
-index b2b3526951a4..88400f5bcb10 100644
---- a/pkgs/applications/terminal-emulators/foot/default.nix
-+++ b/pkgs/applications/terminal-emulators/foot/default.nix
-@@ -26,7 +26,7 @@
- }:
- 
- let
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   # build stimuli file for PGO build and the script to generate it
-   # independently of the foot's build, so we can cache the result
-@@ -39,7 +39,7 @@ let
- 
-     src = fetchurl {
-       url = "https://codeberg.org/dnkl/foot/raw/tag/${version}/scripts/generate-alt-random-writes.py";
--      sha256 = "0w4d0rxi54p8lvbynypcywqqwbbzmyyzc0svjab27ngmdj1034ii";
-+      hash = "sha256-NvkKJ75n/OzgEd2WHX1NQIXPn9R0Z+YI1rpFmNxaDhk=";
-     };
- 
-     dontUnpack = true;
-@@ -98,7 +98,7 @@ stdenv.mkDerivation rec {
-     owner = "dnkl";
-     repo = pname;
-     rev = version;
--    sha256 = "1187805pxygyl547w75i4cl37kaw8y8ng11r5qqldv6fm74k31mk";
-+    hash = "sha256-ji0e5E2yy0wYbzw38nuQRoRcd83FsJh6E5TabtUP1g8=";
-   };
- 
-   depsBuildBuild = [
+Changelog: https://github.com/dhovart/cargo-local-registry/releases/tag/0.2.6
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/243977
+base-commit: 7daca95f6ba1613c51c89a73f363a086ce16990c
