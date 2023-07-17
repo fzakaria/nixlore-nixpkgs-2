@@ -1,23 +1,24 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodePackages.prisma: 4.13.0 -> 5.0.0
-Date: Mon, 17 Jul 2023 07:08:18 +0000
-Message-ID: <243100.c1637492674@nixpkgs.nixlore.dev>
-In-Reply-To: <243100@nixpkgs.nixlore.dev>
-References: <243100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: 3.7.0 -> 3.7.1 and add package tests
+Date: Mon, 17 Jul 2023 07:35:03 +0000
+Message-ID: <243422.c1637524942@nixpkgs.nixlore.dev>
+In-Reply-To: <243422@nixpkgs.nixlore.dev>
+References: <243422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243100#issuecomment-1637492674
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243422#issuecomment-1637524942
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (in the future, @ everyone on the list or they probably won't see it)
+> > > What's the reason for the backport label?
+> > 
+> > 
+> > It is bug fix release and it meets [backporting criteria](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+> 
+> as far as I can tell 3.7.0 was not backported, so backporting 3.7.1 only makes sense if 3.7.0 is already in 23.05
 
-Ah, got it, thanks for the tip.
+Unfortunately you are right. Thank you. I apologize @risicle . I somehow forgot that 3.7 hasn't made it to 23.05.
 
-FWIW, Julius (pimeys) is not working at Prisma anymore so I'm not sure if he's still interested in being a maintainer of the nix package (I can contact him and ask if he'd rather prefer to be removed from the list), and Tom is on sabbatical right now, so you are most probably the only maintainer who can review the PR at the moment.
-
-> This seems to be working fine for me on x86_64 NixOS 23.05, but I didn't test with NixOS master.
-
-I prepared the PR a bit hastily on darwin, I can test it properly on both aarch64 and x86_64 NixOS later today.
+Backport label was removed.
