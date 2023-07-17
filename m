@@ -1,22 +1,15 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow-lite: 2.5.0 -> 2.13.0, switch build to bazel
-Date: Mon, 17 Jul 2023 12:33:09 +0000
-Message-ID: <240333.rc1265289822@nixpkgs.nixlore.dev>
-In-Reply-To: <240333.rc1263064045@nixpkgs.nixlore.dev>
-References: <240333@nixpkgs.nixlore.dev> <240333.rc1263064045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pluggy: 1.0.0 -> 1.2.0
+Date: Mon, 17 Jul 2023 12:59:33 +0000
+Message-ID: <240480.c1638094163@nixpkgs.nixlore.dev>
+In-Reply-To: <240480@nixpkgs.nixlore.dev>
+References: <240480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240333#discussion_r1265289822
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240480#issuecomment-1638094163
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10977,6 +10977,11 @@
->      name = "Maxim Schuwalow";
->      email = "maxim.schuwalow@gmail.com";
->    };
-> +  mschwaig = {
-
-Added my email in b124565d16c3fdbe0e1294519012f567a7b9f8f6
+Reverted for now.
