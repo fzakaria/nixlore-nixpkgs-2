@@ -1,19 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230707 -> 20230716
-Date: Mon, 17 Jul 2023 18:01:28 +0000
-Message-ID: <244014.c1638620208@nixpkgs.nixlore.dev>
-In-Reply-To: <244014@nixpkgs.nixlore.dev>
-References: <244014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.package-list: dont report broken packages to Hackage
+Date: Mon, 17 Jul 2023 18:02:48 +0000
+Message-ID: <243601.c1638621950@nixpkgs.nixlore.dev>
+In-Reply-To: <243601@nixpkgs.nixlore.dev>
+References: <243601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244014#issuecomment-1638620208
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243601#issuecomment-1638621950
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244014` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Besides that I 100% agree that repology should ignore broken packages.
 
-  1 package built:
-
-- signalbackup-tools
+Repology doesn't agree, it seems: https://github.com/repology/repology-updater/issues/1340. Not sure if there are further good arguments.
