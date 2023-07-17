@@ -2,11 +2,11 @@ From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uptime-kuma: 1.22.0 -> 1.22.1
 Date: Mon, 17 Jul 2023 21:39:50 +0000
-Message-ID: <241484.c1638923175@nixpkgs.nixlore.dev>
+Message-ID: <241484.c1638923177@nixpkgs.nixlore.dev>
 In-Reply-To: <241484@nixpkgs.nixlore.dev>
 References: <241484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241484#issuecomment-1638923175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241484#issuecomment-1638923177
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
