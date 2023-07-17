@@ -1,39 +1,75 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.libcst: 0.4.9 -> 1.0.1
-Date: Mon, 17 Jul 2023 19:15:10 +0000
-Message-ID: <244034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.libcst: 0.4.9 -> 1.0.1
+Date: Mon, 17 Jul 2023 19:15:11 +0000
+Message-ID: <244034.patch.96576af5087c@nixpkgs.nixlore.dev>
+In-Reply-To: <244034@nixpkgs.nixlore.dev>
+References: <244034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244034/commits/96576af5087cff93878e394898265077f7886582
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-In 1.0.0 the default parser changed to the rust implementation
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/Instagram/LibCST/blob/v1.0.1/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244034
-base-commit: d41a4e2ebe10fa78490916bfc9c8abb7a8737fd8
+ .../python-modules/libcst/default.nix          | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
+index 6f3f2d3def64..0b20a803904f 100644
+--- a/pkgs/development/python-modules/libcst/default.nix
++++ b/pkgs/development/python-modules/libcst/default.nix
+@@ -19,31 +19,31 @@
+ 
+ buildPythonPackage rec {
+   pname = "libcst";
+-  version = "0.4.9";
++  version = "1.0.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "instagram";
+-    repo = pname;
++    repo = "libcst";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ikddvKsvXMNHMfA9jUhvyiDXII0tTs/rE97IGI/azgA=";
++    hash = "sha256-FgQE8ofRXQs/zHh7AKscXu0deN3IG+Nk/h+a09Co5R8=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     sourceRoot = "source/${cargoRoot}";
+     name = "${pname}-${version}";
+-    hash = "sha256-FWQGv3E5X+VEnTYD0uKN6W4USth8EQlEGbYgUAWZ5EQ=";
++    hash = "sha256-rPB3bAMdvjgsT3jkEDoWatW8LPwgIaFSbFPqiqANtBY=";
+   };
+ 
+   cargoRoot = "native";
+ 
+   postPatch = ''
+-    # test try to format files, which isn't necessary when consuming releases
+-    sed -i libcst/codegen/generate.py \
+-      -e '/ufmt/c\        pass'
++    # avoid infinite recursion by not formatting the release files
++    substituteInPlace libcst/codegen/generate.py \
++      --replace '"ufmt"' '"true"'
+   '';
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -70,8 +70,12 @@ buildPythonPackage rec {
+   ];
+ 
+   preCheck = ''
++    # otherwise import libcst.native fails
++    cp build/lib.*/libcst/native.* libcst/
++
+     ${python.interpreter} -m libcst.codegen.generate visitors
+     ${python.interpreter} -m libcst.codegen.generate return_types
++
+     # Can't run all tests due to circular dependency on hypothesmith -> libcst
+     rm -r {libcst/tests,libcst/codegen/tests,libcst/m*/tests}
+   '';
