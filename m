@@ -1,15 +1,27 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.paddle_bfloat: build from source
-Date: Mon, 17 Jul 2023 08:07:13 +0000
-Message-ID: <243898.c1637565392@nixpkgs.nixlore.dev>
-In-Reply-To: <243898@nixpkgs.nixlore.dev>
-References: <243898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.detectron2: cleanup
+Date: Mon, 17 Jul 2023 08:09:22 +0000
+Message-ID: <243873.rc1265013848@nixpkgs.nixlore.dev>
+In-Reply-To: <243873.rc1264840548@nixpkgs.nixlore.dev>
+References: <243873@nixpkgs.nixlore.dev> <243873.rc1264840548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243898#issuecomment-1637565392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243873#discussion_r1265013848
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium thanks a lot for coming! ❤️
+> diff --git a/pkgs/development/python-modules/detectron2/default.nix b/pkgs/development/python-modules/detectron2/default.nix
+> @@ -79,14 +83,27 @@ buildPythonPackage {
+> [...]
+> +    torchvision
+> +  ];
+> +
+> +  preCheck = ''
+> +    substituteInPlace setup.py --replace "black==" "black>="
+> +    cd tests
+> +  '';
+> +
+
+Would you mind leaving this though just in case someone ever comes around to actually fix the tests ?
