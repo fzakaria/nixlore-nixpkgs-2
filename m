@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud deployement fails with caching.apcu set to false
-Date: Mon, 17 Jul 2023 07:56:19 +0000
-Message-ID: <242675.closed.1689580579@nixpkgs.nixlore.dev>
-In-Reply-To: <242675@nixpkgs.nixlore.dev>
-References: <242675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio: 29.0.2 -> 29.1.3
+Date: Mon, 17 Jul 2023 09:40:27 +0000
+Message-ID: <242814.c1637706133@nixpkgs.nixlore.dev>
+In-Reply-To: <242814@nixpkgs.nixlore.dev>
+References: <242814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242675
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242814#issuecomment-1637706133
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for working on the 29.1.3 update @fpletz 
+
+While you're here, could you also add the fix to enable hardware acceleration for browser sources?
+
+ - https://github.com/NixOS/nixpkgs/issues/226468#issuecomment-1512079448
