@@ -1,17 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.package-list: dont report broken packages to Hackage
-Date: Mon, 17 Jul 2023 18:02:48 +0000
-Message-ID: <243601.c1638621950@nixpkgs.nixlore.dev>
-In-Reply-To: <243601@nixpkgs.nixlore.dev>
-References: <243601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.19 -> 0.0.20
+Date: Mon, 17 Jul 2023 18:04:22 +0000
+Message-ID: <243611.c1638623968@nixpkgs.nixlore.dev>
+In-Reply-To: <243611@nixpkgs.nixlore.dev>
+References: <243611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243601#issuecomment-1638621950
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243611#issuecomment-1638623968
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Besides that I 100% agree that repology should ignore broken packages.
-
-Repology doesn't agree, it seems: https://github.com/repology/repology-updater/issues/1340. Not sure if there are further good arguments.
+@ofborg build uutils-coreutils
