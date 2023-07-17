@@ -1,61 +1,51 @@
 From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] unstableGitUpdater: add deepClone argument for non shallow clones
-Date: Mon, 17 Jul 2023 03:57:02 +0000
-Message-ID: <243902.patch.4735f8603fc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rc-9front: use fetchFromShitHub
+Date: Mon, 17 Jul 2023 03:57:03 +0000
+Message-ID: <243902.patch.ff705b7d2e63@nixpkgs.nixlore.dev>
 In-Reply-To: <243902@nixpkgs.nixlore.dev>
 References: <243902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243902/commits/4735f8603fc15b69b17b73ac2f64c1a0ed6a471e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243902/commits/ff705b7d2e63a58f8583c792b82df96c33ef22ce
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/common-updater/unstable-updater.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/shells/rc-9front/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
-index f8944222a8d5..65b1f8e60da5 100644
---- a/pkgs/common-updater/unstable-updater.nix
-+++ b/pkgs/common-updater/unstable-updater.nix
-@@ -12,6 +12,7 @@
- , branch ? null
- , stableVersion ? false # Use version format according to RFC 107 (i.e. LAST_TAG+date=YYYY-MM-DD)
- , tagPrefix ? "" # strip this prefix from a tag name when using stable version
-+, deepClone ? false
+diff --git a/pkgs/shells/rc-9front/default.nix b/pkgs/shells/rc-9front/default.nix
+index e68674dfb3d0..4240eff9622e 100644
+--- a/pkgs/shells/rc-9front/default.nix
++++ b/pkgs/shells/rc-9front/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+-, fetchgit
++, fetchFromShitHub
++, unstableGitUpdater
+ , byacc
+ , installShellFiles
  }:
+@@ -9,8 +10,9 @@ stdenv.mkDerivation {
+   pname = "rc-9front";
+   version = "unstable-2022-11-01";
  
- let
-@@ -39,6 +40,9 @@ let
-           --tag-prefix=*)
-             tag_prefix="''${flag#*=}"
-             ;;
-+          --deep-clone)
-+            deep_clone=1
-+            ;;
-           *)
-             echo "$0: unknown option ‘''${flag}’"
-             exit 1
-@@ -58,9 +62,12 @@ let
+-  src = fetchgit {
+-    url = "git://shithub.us/cinap_lenrek/rc";
++  src = fetchFromShitHub {
++    owner = "cinap_lenrek";
++    repo = "rc";
+     rev = "69041639483e16392e3013491fcb382efd2b9374";
+     hash = "sha256-xc+EfC4bc9ZA97jCQ6CGCzeLGf+Hx3/syl090/x4ew4=";
+   };
+@@ -32,6 +34,7 @@ stdenv.mkDerivation {
+   '';
  
-     cloneArgs=(
-       --bare
--      --depth=1
-     )
+   passthru.shellPath = "/bin/rc";
++  passthru.updateScript = unstableGitUpdater { deepClone = true; };
  
-+    if [[ "$deep_clone" != "1" ]]; then
-+        cloneArgs+=(--depth=1)
-+    fi
-+
-     if [[ -n "$branch" ]]; then
-         cloneArgs+=(--branch="$branch")
-     fi
-@@ -109,4 +116,6 @@ in [
- ] ++ lib.optionals stableVersion [
-   "--use-stable-version"
-   "--tag-prefix=${tagPrefix}"
-+] ++ lib.optionals deepClone [
-+  "--deep-clone"
- ]
+   meta = with lib; {
+     description = "The 9front shell";
