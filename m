@@ -1,30 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NodeJS + Linux - IPC via webpack thread-loader is incorrectly received
-Date: Mon, 17 Jul 2023 04:27:31 +0000
-Message-ID: <243374.c1637359027@nixpkgs.nixlore.dev>
-In-Reply-To: <243374@nixpkgs.nixlore.dev>
-References: <243374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netease-cloud-music: init at 1.2.1
+Date: Mon, 17 Jul 2023 05:02:33 +0000
+Message-ID: <243429.c1637384805@nixpkgs.nixlore.dev>
+In-Reply-To: <243429@nixpkgs.nixlore.dev>
+References: <243429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243374#issuecomment-1637359027
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243429#issuecomment-1637384805
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for reporting and investigating this.
-Would you mind trying the following? 
-```diff
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -1,8 +1,8 @@
--{ callPackage, openssl, python3, enableNpm ? true }:
-+{ callPackage, quictls, python3, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
--    inherit openssl;
-+    openssl = quictls;
-     python = python3;
-   }; 
+Now, this is result:
+
+```
+$ tree -L 3 result/
+ result
+├──  bin
+│  └──  netease-cloud-music
+├──  lib
+│  └──  netease-cloud-music
+│     ├──  libdouble-conversion.so.1
+│     ├──  libjpeg.so.8
+│     ├──  libqcef.so.1 -> libqcef.so.1.1.4
+│     ├──  libqcef.so.1.1.4
+│     ├──  libQt5Core.so.5
+│     ├──  libQt5DBus.so.5
+│     ├──  libQt5EglFSDeviceIntegration.so.5
+│     ├──  libQt5Gui.so.5
+│     ├──  libQt5Network.so.5
+│     ├──  libQt5Qml.so.5
+│     ├──  libQt5Svg.so.5
+│     ├──  libQt5WebChannel.so.5
+│     ├──  libQt5Widgets.so.5
+│     ├──  libQt5X11Extras.so.5
+│     ├──  libQt5XcbQpa.so.5
+│     ├──  libQt5Xml.so.5
+│     ├──  libudev.so.1
+│     ├──  libXtst.so.6
+│     ├──  plugins
+│     └──  qcef
+└──  share
+   ├──  applications
+   │  └──  netease-cloud-music.desktop
+   ├──  doc
+   │  └──  netease-cloud-music
+   └──  icons
+      └──  hicolor
 ```
