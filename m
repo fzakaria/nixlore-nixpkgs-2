@@ -1,28 +1,75 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pytorch on darwin with GPU (MPS) support
-Date: Mon, 17 Jul 2023 01:37:36 +0000
-Message-ID: <243868.c1637270501@nixpkgs.nixlore.dev>
-In-Reply-To: <243868@nixpkgs.nixlore.dev>
-References: <243868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wandb: 0.15.3 -> 0.15.5
+Date: Mon, 17 Jul 2023 01:40:34 +0000
+Message-ID: <243752.c1637271958@nixpkgs.nixlore.dev>
+In-Reply-To: <243752@nixpkgs.nixlore.dev>
+References: <243752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243868#issuecomment-1637270501
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243752#issuecomment-1637271958
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what version of python are you using?
+Result of `nixpkgs-review pr 243752` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tried 39-311. I'm pinned to 23.05, I wonder if it's different in unstable?
+  24 packages failed to build:
 
-Yup, that was it!
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
 
-```console
-$ nix-shell -I nixpkgs=channel:nixpkgs-unstable -p 'python39.withPackages (ps: with ps; [ pytorch-bin ])' --command "python -c 'import torch; print(torch.backends.mps.is_available())'"
-True
-```
+  30 packages built:
 
-> import torch; print(torch.backends.mps.is_available())
-
-@samuela yes, I just patched this into the whisper code (in the `cli()` function) and confirmed my `nix` branch shows `False` and my `nix-gpu` branch shows the device as expected.
+- openai-full
+- openai-full.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.google-cloud-artifact-registry
+- python310Packages.google-cloud-artifact-registry.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python311Packages.google-cloud-artifact-registry
+- python311Packages.google-cloud-artifact-registry.dist
+- tts
+- tts.dist
