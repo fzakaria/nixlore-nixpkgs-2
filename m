@@ -1,17 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nvidia: clean up and add dynamic boost
-Date: Tue, 18 Jul 2023 19:20:14 +0000
-Message-ID: <244060.c1640857432@nixpkgs.nixlore.dev>
-In-Reply-To: <244060@nixpkgs.nixlore.dev>
-References: <244060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.xkeyboardconfig_custom: update for 2.39
+Date: Tue, 18 Jul 2023 19:20:33 +0000
+Message-ID: <244174.rc1267210342@nixpkgs.nixlore.dev>
+In-Reply-To: <244174.rc1267143142@nixpkgs.nixlore.dev>
+References: <244174@nixpkgs.nixlore.dev> <244174.rc1267143142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244060#issuecomment-1640857432
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244174#discussion_r1267210342
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Questions: should I be using lib.mdDoc and lib.options.mkPackageOptionMD here or not?
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -579,28 +579,6 @@ self: super:
+> [...]
+> -        .
+> -        w
+> -        EOF
+> -        done
+> -
+>          # add model description
+>          ${ed}/bin/ed -v rules/base.xml <<EOF
+>          /<\/modelList>
 
-I think you should use the `MD` variants because it makes backporting changes to the stable much easier and has no harm.
+I did a few years ago, IIRC without this the layout is not selectable from a DE, possibly not even from setxkbmap.
