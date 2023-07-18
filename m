@@ -1,42 +1,55 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] botan3: init at 3.1.1
-Date: Tue, 18 Jul 2023 20:06:29 +0000
-Message-ID: <244212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] botan3: init at 3.1.1
+Date: Tue, 18 Jul 2023 20:06:30 +0000
+Message-ID: <244212.patch.29d53c75294a@nixpkgs.nixlore.dev>
+In-Reply-To: <244212@nixpkgs.nixlore.dev>
+References: <244212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244212/commits/29d53c75294a51b9441cf43dd0a7ef0123e50ba8
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Use the existing generic botan file and add specialization
+for botan 3. Botan 3 most importantly adds support for
+TLS 1.3 and PQC algorithms. Introduce Botan 3 in parallel to
+Botan 2, as it is a major release and e.g. now uses C++20
+in contrast to C++11 of Botan 2.9.
 
-botan was released in version 3 earlier this year. Version 3 most importantly adds TLS 1.3 and support for PQC algorithms. Reuse existing generic botan file. Drop patching of C++ standard, which was added for botan 2.0.1 some time ago and is no longer needed.
-
-See: https://botan.randombit.net/news.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244212
-base-commit: 21061e4e4a0f46a6f487c7583be916e4e031ee4e
+ pkgs/development/libraries/botan/3.0.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix          | 4 ++++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/libraries/botan/3.0.nix
+
+diff --git a/pkgs/development/libraries/botan/3.0.nix b/pkgs/development/libraries/botan/3.0.nix
+new file mode 100644
+index 000000000000..bd996d002d80
+--- /dev/null
++++ b/pkgs/development/libraries/botan/3.0.nix
+@@ -0,0 +1,7 @@
++{ callPackage, fetchpatch, ... } @ args:
++
++callPackage ./generic.nix (args // {
++  baseVersion = "3.1";
++  revision = "1";
++  sha256 = "sha256-MMhP6RmTapj+9TMfJGxiqiwOTSCFstRREgf2ogr6Oms=";
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b38eed7e6f2a..85601972fe81 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20292,6 +20292,10 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
+ 
++  botan3 = callPackage ../development/libraries/botan/3.0.nix {
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
++  };
++
+   box2d = callPackage ../development/libraries/box2d { };
+ 
+   boxfort = callPackage ../development/libraries/boxfort { };
