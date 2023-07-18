@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldendict: fix wrong rev in fetchFromGitHub
-Date: Tue, 18 Jul 2023 22:47:44 +0000
-Message-ID: <244175.merged.1689720464@nixpkgs.nixlore.dev>
-In-Reply-To: <244175@nixpkgs.nixlore.dev>
-References: <244175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_legacy470: 470.182.03 -> 470.199.02
+Date: Tue, 18 Jul 2023 22:48:32 +0000
+Message-ID: <244170.r1536000560@nixpkgs.nixlore.dev>
+In-Reply-To: <244170@nixpkgs.nixlore.dev>
+References: <244170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244170#pullrequestreview-1536000560
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76b808bd80547dbe16409c1624caf70ec7d6a47e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
