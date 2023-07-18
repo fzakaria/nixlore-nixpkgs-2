@@ -1,41 +1,61 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ical: 4.5.4 -> 5.0.0
-Date: Tue, 18 Jul 2023 17:41:11 +0000
-Message-ID: <244199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ical: 4.5.4 -> 5.0.0
+Date: Tue, 18 Jul 2023 17:41:12 +0000
+Message-ID: <244199.patch.6a38b237044d@nixpkgs.nixlore.dev>
+In-Reply-To: <244199@nixpkgs.nixlore.dev>
+References: <244199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244199/commits/6a38b237044d8b20db66bb3de95aec46ae9d9115
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://github.com/allenporter/ical/compare/refs/tags/4.5.4...5.0.0
 
 Changelog: https://github.com/allenporter/ical/releases/tag/5.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244199
-base-commit: f0e4cf997fcf2dea3d8ae3783c639bb1f099a806
+ pkgs/development/python-modules/ical/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
+index 74f444485872..2f539c87524d 100644
+--- a/pkgs/development/python-modules/ical/default.nix
++++ b/pkgs/development/python-modules/ical/default.nix
+@@ -5,7 +5,6 @@
+ , fetchFromGitHub
+ , freezegun
+ , tzdata
+-, py
+ , pyparsing
+ , pydantic
+ , pytest-asyncio
+@@ -19,16 +18,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "ical";
+-  version = "4.5.4";
++  version = "5.0.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "allenporter";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-UcuJ23yzpRHDUFlwov692UyLXP/9Qb4F+IJIszo12/M=";
++    hash = "sha256-6xDbr/y9ZNT9thWMLHPi9/EXVXrUdMCVJdQAcd3G2vo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,7 +48,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     freezegun
+-    py
+     pytest-asyncio
+     pytest-benchmark
+     pytest-golden
