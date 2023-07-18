@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: add patches for many related CVEs
-Date: Sat, 08 Apr 2023 18:25:22 +0000
-Message-ID: <217557.c1500950458@nixpkgs.nixlore.dev>
-In-Reply-To: <217557@nixpkgs.nixlore.dev>
-References: <217557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python{2,3}Packages.bootstrapped-pip: remove extraneous entry from PYTHONPATH
+Date: Tue, 18 Jul 2023 13:38:18 +0000
+Message-ID: <217565.c1640246633@nixpkgs.nixlore.dev>
+In-Reply-To: <217565@nixpkgs.nixlore.dev>
+References: <217565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217557#issuecomment-1500950458
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217565#issuecomment-1640246633
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we never backported these.
+@FRidh @mweinelt could you review this?
