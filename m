@@ -1,15 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg.xkeyboardconfig_custom: update for 2.39
-Date: Tue, 18 Jul 2023 19:01:16 +0000
-Message-ID: <244174.c1640807684@nixpkgs.nixlore.dev>
-In-Reply-To: <244174@nixpkgs.nixlore.dev>
-References: <244174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cpyparsing: 2.4.7.2.1.1 -> 2.4.7.2.1.2
+Date: Tue, 18 Jul 2023 19:10:29 +0000
+Message-ID: <244173.merged.1689707429@nixpkgs.nixlore.dev>
+In-Reply-To: <244173@nixpkgs.nixlore.dev>
+References: <244173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244174#issuecomment-1640807684
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the issue for me, thank you.
+Merged into master as ddddcff73ede27d3fe7c21b7157447e4eaa5cabd.
