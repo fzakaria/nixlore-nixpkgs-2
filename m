@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dypgen:_init_at_0.2_for_OCaml_?= =?utf-8?q?=E2=89=A5_4.07?=
-Date: Tue, 18 Jul 2023 12:32:26 +0000
-Message-ID: <244113.c1640126860@nixpkgs.nixlore.dev>
-In-Reply-To: <244113@nixpkgs.nixlore.dev>
-References: <244113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud.generate.sh: update script
+Date: Tue, 18 Jul 2023 12:33:36 +0000
+Message-ID: <244057.c1640128428@nixpkgs.nixlore.dev>
+In-Reply-To: <244057@nixpkgs.nixlore.dev>
+References: <244057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244113#issuecomment-1640126860
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244057#issuecomment-1640128428
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I don’t get it. Is your comment specific to this PR or general about the `ocamlPackages` sets (in which this pattern is pervasive)?
+I would say this is a more robust approach as it makes sure everyone uses the same tools installed from the same nixpgs. As it stands if you dont have jq in PATH, the script fails. 
+
+What I would like to is to run nc4nix in parallels for the different nextcloud package sets. I suppose I could run a for loop and update NEXTCLOUD_VERSIONS to contain only one version each time but this feels hackish.
