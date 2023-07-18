@@ -1,30 +1,26 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 4d-minesweeper: init at 2.0
-Date: Tue, 18 Jul 2023 08:12:47 +0000
-Message-ID: <244054.rc1266400297@nixpkgs.nixlore.dev>
-In-Reply-To: <244054.patch.d15df7a01f38@nixpkgs.nixlore.dev>
-References: <244054@nixpkgs.nixlore.dev> <244054.patch.d15df7a01f38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nickel: disable checks on Darwin
+Date: Tue, 18 Jul 2023 08:41:29 +0000
+Message-ID: <243989.rc1266443105@nixpkgs.nixlore.dev>
+In-Reply-To: <243989.patch.a40bd9c7484b@nixpkgs.nixlore.dev>
+References: <243989@nixpkgs.nixlore.dev> <243989.patch.a40bd9c7484b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244054#discussion_r1266400297
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243989#discussion_r1266443105
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/4d-minesweeper/default.nix b/pkgs/games/4d-minesweeper/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +
-> +  dontInstall = true;
-> +  dontFixup = true;
-> +  dontStrip = true;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/gapophustu/4D-Minesweeper";
-> +    description = "A 4D Minesweeper game written in godot ";
+> diff --git a/pkgs/development/interpreters/nickel/default.nix b/pkgs/development/interpreters/nickel/default.nix
+> @@ -24,6 +24,9 @@ rustPlatform.buildRustPackage rec {
+>      python3
+>    ];
+>  
+> +  # Disable checks on Darwin because of issue described in https://github.com/tweag/nickel/pull/1454
+> +  doCheck = !rustPlatform.rust.rustc.stdenv.isDarwin;
 
 ```suggestion
-    description = "A 4D Minesweeper game written in godot";
+  doCheck = !stdenv.isDarwin;
 ```
-just a small nitpick
+and add `stdenv` to the arguments list.
