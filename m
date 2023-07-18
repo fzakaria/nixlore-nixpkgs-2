@@ -1,55 +1,59 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] poetry: fix build
-Date: Tue, 18 Jul 2023 08:34:35 +0000
-Message-ID: <244135.patch.4e7b3a4137ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python310Packages.botocore: 1.29.79 -> 1.31.9
+Date: Tue, 18 Jul 2023 08:34:36 +0000
+Message-ID: <244135.patch.57040932807c@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/4e7b3a4137edac2ee054f7a915473ca099a051d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/57040932807c563a4ea32b27f2ea8986aa92d751
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package-management/poetry/default.nix     | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/botocore/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
-index 69eab159c797..62c4ac599697 100644
---- a/pkgs/tools/package-management/poetry/default.nix
-+++ b/pkgs/tools/package-management/poetry/default.nix
-@@ -23,6 +23,14 @@ let
-           self.lockfile
-         ];
-       });
-+      keyring = super.keyring.overridePythonAttrs (old: rec {
-+        version = "23.13.1";
-+        src = fetchPypi {
-+          inherit (old) pname;
-+          inherit version;
-+          hash = "sha256-ui4VqbNeIZCNCq9OCkesxS1q4zRE3w2itJ1BpG721ng=";
-+        };
-+      });
-       poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
-         version = "1.6.1";
-         src = fetchFromGitHub {
-@@ -36,17 +44,6 @@ let
-           self.tomli-w
-         ];
-       });
--      virtualenv = super.virtualenv.overridePythonAttrs (old: rec {
--        version = "20.23.1";
--        src = fetchPypi {
--          inherit (old) pname;
--          inherit version;
--          hash = "sha256-j/GaOMECHHQhSO3E+By0PX+MaBbS7eKrcq9bhMdJreE=";
--        };
--        nativeCheckInputs = old.nativeCheckInputs ++ [
--          self.time-machine
--        ];
--      });
-     } // (plugins self);
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index f6d62659cdda..303074c1b3ef 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -3,7 +3,6 @@
+ , fetchPypi
+ , python-dateutil
+ , jmespath
+-, docutils
+ , urllib3
+ , pytestCheckHook
+ , jsonschema
+@@ -11,17 +10,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "botocore";
+-  version = "1.29.79"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.31.9"; # N.B: if you change this, change boto3 and awscli to a matching version
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-x97UQGK+07kolEz7CeFXjtP+0OTJjeTyM/PCBWqNSR4=";
++    hash = "sha256-vYSdOslfF4E4Xtgx11OgSj7IcKWdZZgXWq7dcdwrr18=";
    };
  
+   propagatedBuildInputs = [
+     python-dateutil
+     jmespath
+-    docutils
+     urllib3
+   ];
+ 
+@@ -30,8 +28,6 @@ buildPythonPackage rec {
+     jsonschema
+   ];
+ 
+-  doCheck = true;
+-
+   disabledTestPaths = [
+     # Integration tests require networking
+     "tests/integration"
