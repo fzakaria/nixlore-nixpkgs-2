@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okta-aws-cli: 1.0.2 -> 1.1.0
-Date: Tue, 18 Jul 2023 01:09:25 +0000
-Message-ID: <244012.merged.1689642565@nixpkgs.nixlore.dev>
-In-Reply-To: <244012@nixpkgs.nixlore.dev>
-References: <244012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgproxy: 3.18.1 -> 3.18.2
+Date: Tue, 18 Jul 2023 01:09:57 +0000
+Message-ID: <244011.r1533928109@nixpkgs.nixlore.dev>
+In-Reply-To: <244011@nixpkgs.nixlore.dev>
+References: <244011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244011#pullrequestreview-1533928109
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2def8bd9a401efbe1d66668f5b85268fbbe5bb12.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
