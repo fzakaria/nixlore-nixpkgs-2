@@ -1,27 +1,31 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Tue, 18 Jul 2023 22:09:31 +0000
-Message-ID: <240498.rc1267347732@nixpkgs.nixlore.dev>
-In-Reply-To: <240498.rc1266044269@nixpkgs.nixlore.dev>
-References: <240498@nixpkgs.nixlore.dev> <240498.rc1266044269@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 22:20:50 +0000
+Message-ID: <240498.rc1267354089@nixpkgs.nixlore.dev>
+In-Reply-To: <240498.rc1266045564@nixpkgs.nixlore.dev>
+References: <240498@nixpkgs.nixlore.dev> <240498.rc1266045564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1267347732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1267354089
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/redist/find_outputs/find_outputs/manifest.py b/pkgs/development/compilers/cudatoolkit/redist/find_outputs/find_outputs/manifest.py
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/compilers/cudatoolkit/redist/find_outputs/find_outputs/utilities.py b/pkgs/development/compilers/cudatoolkit/redist/find_outputs/find_outputs/utilities.py
+> @@ -0,0 +1,71 @@
 > [...]
-> +    sha256: str
-> +    md5: str
-> +    size: str
+> +    return NixStoreEntry.parse_raw(result.stdout)
 > +
 > +
-> +Package: TypeAlias = generic.Package[Release]
-> +
-> +URL_PREFIX = "https://developer.download.nvidia.com/compute/cuda/redist"
+> +def is_nonempty(it: Iterable[Any]) -> bool:
+> +    """
+> +    Returns True if the iterable is nonempty.
+> +    """
+> +    return any(True for _ in it)
 
-https://github.com/ConnorBaker/cuda-redist-find-features/commit/31ba5f591c8938995126cd27d5581b2c1fbf7234
+Serge is correct, I wanted to short-circuit evaluation to avoid processing the entirety of the iterator to get the total length.
+
+I used Iterators/Generators because I was dealing with multi-processing and wanted to avoid strict data structures. Most of the Path operations I'm using return an iterator of some kind, so that felt right as well.
+
+Unfortunately, that means implementing something to check if an iterator is empty. (How is this not part of the standard library?!)
