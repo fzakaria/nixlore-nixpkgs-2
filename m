@@ -1,210 +1,109 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python310Packages.jupyter-collaboration: init at 1.0.1
-Date: Tue, 18 Jul 2023 19:45:27 +0000
-Message-ID: <244209.patch.223f4934999e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python310Packages.jupyter-server: 2.0.6 -> 2.7.0
+Date: Tue, 18 Jul 2023 19:45:28 +0000
+Message-ID: <244209.patch.1f820d2c571e@nixpkgs.nixlore.dev>
 In-Reply-To: <244209@nixpkgs.nixlore.dev>
 References: <244209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244209/commits/223f4934999ea36f0bb87885c89867ab0775e179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244209/commits/1f820d2c571ecc6443dd0e43a475caf97e4e54e9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jupyter-server/jupyter_server/blob/v2.7.0/CHANGELOG.md
 ---
- .../jupyter-collaboration/default.nix         | 75 +++++++++++++++++++
- .../jupyter-server-ydoc/default.nix           | 66 ----------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  4 +-
- 4 files changed, 78 insertions(+), 68 deletions(-)
- create mode 100644 pkgs/development/python-modules/jupyter-collaboration/default.nix
- delete mode 100644 pkgs/development/python-modules/jupyter-server-ydoc/default.nix
+ .../python-modules/jupyter-server/default.nix | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-new file mode 100644
-index 000000000000..9f17874dfc32
---- /dev/null
-+++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-@@ -0,0 +1,75 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, hatch-jupyter-builder
-+, hatch-nodejs-version
-+, hatchling
-+, pythonRelaxDepsHook
-+, jupyter-events
-+, jupyter-server
-+, jupyter-server-fileid
-+, jupyter-ydoc
-+, ypy-websocket
-+, pytest-asyncio
-+, pytest-jupyter
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jupyter-collaboration";
-+  version = "1.0.1";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    pname = "jupyter_collaboration";
-+    inherit version;
-+    hash = "sha256-cf7BpF6WSoHQJQW0IXdpCAGTdkX9RNWZ4JovTHvcPho=";
-+  };
-+
-+  postPatch = ''
-+    sed -i "/^timeout/d" pyproject.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    hatch-jupyter-builder
-+    hatch-nodejs-version
-+    hatchling
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "ypy-websocket"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    jupyter-events
-+    jupyter-server
-+    jupyter-server-fileid
-+    jupyter-ydoc
-+    ypy-websocket
-+  ];
-+
-+  pythonImportsCheck = [ "jupyter_collaboration" ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-jupyter
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$TEMP
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/jupyterlab/jupyter_collaboration/blob/v${version}/CHANGELOG.md";
-+    description = "JupyterLab Extension enabling Real-Time Collaboration";
-+    homepage = "https://github.com/jupyterlab/jupyter_collaboration";
-+    license = lib.licenses.bsd3;
-+    maintainers = lib.teams.jupyter.members;
-+  };
-+}
-diff --git a/pkgs/development/python-modules/jupyter-server-ydoc/default.nix b/pkgs/development/python-modules/jupyter-server-ydoc/default.nix
-deleted file mode 100644
-index a60f74aefbdd..000000000000
---- a/pkgs/development/python-modules/jupyter-server-ydoc/default.nix
-+++ /dev/null
-@@ -1,66 +0,0 @@
--{ lib
--, buildPythonPackage
--, pythonOlder
--, fetchFromGitHub
--, hatchling
--, pythonRelaxDepsHook
--, jupyter-server-fileid
--, jupyter-ydoc
--, ypy-websocket
--, pytest-jupyter
--, pytestCheckHook
--}:
--
--buildPythonPackage rec {
--  pname = "jupyter-server-ydoc";
--  version = "0.8.0";
--
+diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
+index 317b42d8a17c..9532e5ca68a9 100644
+--- a/pkgs/development/python-modules/jupyter-server/default.nix
++++ b/pkgs/development/python-modules/jupyter-server/default.nix
+@@ -23,24 +23,27 @@
+ , jupyter-server-terminals
+ , nbformat
+ , nbconvert
++, packaging
+ , send2trash
+ , terminado
+ , prometheus-client
+ , anyio
+ , websocket-client
++, overrides
+ , requests
++, flaky
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "jupyter-server";
+-  version = "2.0.6";
++  version = "2.7.0";
+   format = "pyproject";
 -  disabled = pythonOlder "3.7";
--
--  format = "pyproject";
--
--  src = fetchFromGitHub {
--    owner = "jupyterlab";
--    repo = "jupyter_collaboration";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-KLb7kU5jsj6ihGO6HU3Y7uF+0PcwKoQlqQAhtO0oaJw=";
--  };
--
--  postPatch = ''
--    sed -i "/^timeout/d" pyproject.toml
--  '';
--
--  nativeBuildInputs = [
--    hatchling
--    pythonRelaxDepsHook
--  ];
--
--  pythonRelaxDeps = [
--    "ypy-websocket"
--  ];
--
--  propagatedBuildInputs = [
--    jupyter-server-fileid
--    jupyter-ydoc
--    ypy-websocket
--  ];
--
--  pythonImportsCheck = [ "jupyter_server_ydoc" ];
--
--  nativeCheckInputs = [
--    pytest-jupyter
--    pytestCheckHook
--  ];
--
--  preCheck = ''
--    export HOME=$TEMP
--  '';
--
--  meta = {
--    changelog = "https://github.com/jupyterlab/jupyter_collaboration/blob/${src.rev}/CHANGELOG.md";
--    description = "A Jupyter Server Extension Providing Y Documents";
--    homepage = "https://github.com/jupyterlab/jupyter_collaboration";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ dotlambda ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index a6ef2838bcb6..6ec506a14449 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -182,6 +182,7 @@ mapAliases ({
-   jupyter_client = jupyter-client; # added 2021-10-15
-   jupyter_core = jupyter-core; # added 2023-01-05
-   jupyter_server = jupyter-server; # added 2023-01-05
-+  jupyter-server-ydoc = jupyter-collaboration; # added 2023-07-18
-   Kajiki = kajiki; # added 2023-02-19
-   Keras = keras; # added 2021-11-25
-   larynx-train = piper-train; # added 2023-06-09
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 83b45cde21b3..998aa36cb6c4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5485,6 +5485,8 @@ self: super: with self; {
++  disabled = pythonOlder "3.8";
  
-   jupyter-client = callPackage ../development/python-modules/jupyter-client { };
+   src = fetchPypi {
+     pname = "jupyter_server";
+     inherit version;
+-    hash= "sha256-jddZkukLfKVWeUoe1cylEmPGl6vG0N9WGvV0qhwKAz8=";
++    hash = "sha256-NtoKJm0xpBrDNaNmyIkzwX36W7gXpI9cAsFtMDvJR38=";
+   };
  
-+  jupyter-collaboration = callPackage ../development/python-modules/jupyter-collaboration { };
-+
-   jupyter-contrib-core = callPackage ../development/python-modules/jupyter-contrib-core { };
+   nativeBuildInputs = [
+@@ -60,22 +63,23 @@ buildPythonPackage rec {
+     jupyter-server-terminals
+     nbformat
+     nbconvert
++    packaging
+     send2trash
+     terminado
+     prometheus-client
+     anyio
+     websocket-client
++    overrides
+   ];
  
-   jupyter-contrib-nbextensions = callPackage ../development/python-modules/jupyter-contrib-nbextensions { };
-@@ -5507,8 +5509,6 @@ self: super: with self; {
+   nativeCheckInputs = [
+     ipykernel
+-    pandoc
+     pytestCheckHook
+     pytest-console-scripts
+     pytest-jupyter
+     pytest-timeout
+-    pytest-tornasync
+     requests
++    flaky
+   ];
  
-   jupyter-server-terminals = callPackage ../development/python-modules/jupyter-server-terminals { };
+   preCheck = ''
+@@ -85,11 +89,16 @@ buildPythonPackage rec {
  
--  jupyter-server-ydoc = callPackage ../development/python-modules/jupyter-server-ydoc { };
--
-   jupyter-ui-poll = callPackage ../development/python-modules/jupyter-ui-poll { };
+   disabledTests = [
+     "test_cull_idle"
++    "test_server_extension_list"
+   ] ++ lib.optionals stdenv.isDarwin [
+     # attempts to use trashcan, build env doesn't allow this
+     "test_delete"
+     # test is presumable broken in sandbox
+     "test_authorized_requests"
++    # Insufficient access privileges for operation
++    "test_regression_is_hidden"
++  ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
++    "test_copy_big_dir"
+   ];
  
-   jupyter-ydoc = callPackage ../development/python-modules/jupyter-ydoc { };
+   disabledTestPaths = [
+@@ -103,9 +112,10 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with lib; {
++    changelog = "https://github.com/jupyter-server/jupyter_server/blob/v${version}/CHANGELOG.md";
+     description = "The backend—i.e. core services, APIs, and REST endpoints—to Jupyter web applications";
+     homepage = "https://github.com/jupyter-server/jupyter_server";
+     license = licenses.bsdOriginal;
+-    maintainers = [ maintainers.elohmeier ];
++    maintainers = lib.teams.jupyter.members;
+   };
+ }
