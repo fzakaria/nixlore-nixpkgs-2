@@ -1,31 +1,76 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2023-07-17
-Date: Tue, 18 Jul 2023 05:08:32 +0000
-Message-ID: <244111@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python310Packages.constantly: run tests
+Date: Tue, 18 Jul 2023 05:08:33 +0000
+Message-ID: <244111.patch.e30c15c90912@nixpkgs.nixlore.dev>
+In-Reply-To: <244111@nixpkgs.nixlore.dev>
+References: <244111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/e30c15c90912d3a206f1672284e3540dc03d62a9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/241951
-- - - 
-##### Mass breakages
-(will be edited based on progress; just a subset)
-- [x] `virtualbox`  ([link below](#issuecomment-1642521889))
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244111
-base-commit: 057d63a7970f7bee9590013c63864b0cafcfa40c
+ .../python-modules/constantly/default.nix     | 50 ++++++++++++-------
+ 1 file changed, 33 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/constantly/default.nix b/pkgs/development/python-modules/constantly/default.nix
+index b75eca716365..b88163506476 100644
+--- a/pkgs/development/python-modules/constantly/default.nix
++++ b/pkgs/development/python-modules/constantly/default.nix
+@@ -1,20 +1,36 @@
+-{ lib, buildPythonPackage, fetchPypi
+-}:
+-buildPythonPackage rec {
+-  pname = "constantly";
+-  version = "15.1.0";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0dgwdla5kfpqz83hfril716inm41hgn9skxskvi77605jbmp4qsq";
+-  };
++{ lib, buildPythonPackage, fetchFromGitHub, twisted }:
++
++let
++  self = buildPythonPackage rec {
++    pname = "constantly";
++    version = "15.1.0";
++
++    src = fetchFromGitHub {
++      owner = "twisted";
++      repo = "constantly";
++      rev = version;
++      hash = "sha256-0RPK5Vy0b6V4ubvm+vfNOAua7Qpa6j+G+QNExFuHgUU=";
++    };
++
++    # would create dependency loop with twisted
++    doCheck = false;
++
++    nativeCheckInputs = [ twisted ];
++
++    checkPhase = ''
++      trial constantly
++    '';
++
++    pythonImportsCheck = [ "constantly" ];
+ 
+-  pythonImportsCheck = [ "constantly" ];
++    passthru.tests.constantly = self.overrideAttrs (_: { doInstallCheck = true; });
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/twisted/constantly";
+-    description = "symbolic constant support";
+-    license = licenses.mit;
+-    maintainers = [ ];
++    meta = with lib; {
++      homepage = "https://github.com/twisted/constantly";
++      description = "symbolic constant support";
++      license = licenses.mit;
++      maintainers = [ ];
++    };
+   };
+-}
++in
++self
