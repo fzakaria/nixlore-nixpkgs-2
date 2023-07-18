@@ -1,79 +1,88 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python310Packages.a2wsgi: init at 1.7.0
-Date: Tue, 18 Jul 2023 08:34:00 +0000
-Message-ID: <244135.patch.39f9cc8ded7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python310Packages.uvicorn: 0.20.0 -> 0.23.1
+Date: Tue, 18 Jul 2023 08:34:01 +0000
+Message-ID: <244135.patch.802e5ab6f1c6@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/39f9cc8ded7dc9887b80edb268ed92081809a68c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/802e5ab6f1c68bec37985152721bbc3319799b7a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/a2wsgi/default.nix         | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/a2wsgi/default.nix
+ pkgs/development/python-modules/uvicorn/default.nix | 8 ++++----
+ pkgs/development/python-modules/uvicorn/tests.nix   | 8 ++------
+ 2 files changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/a2wsgi/default.nix b/pkgs/development/python-modules/a2wsgi/default.nix
-new file mode 100644
-index 000000000000..9a81321898cc
---- /dev/null
-+++ b/pkgs/development/python-modules/a2wsgi/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, asgiref
-+, httpx
-+, pdm-backend
-+, pdm-pep517
-+, pytest-asyncio
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "a2wsgi";
-+  version = "1.7.0";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-qQb2LAJQ6wIBEguTQX3QsSsQW12zWvQxv+hu8NxburI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pdm-backend
-+    pdm-pep517
-+  ];
-+
-+  nativeCheckInputs = [
-+    asgiref
-+    httpx
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "Convert WSGI app to ASGI app or ASGI app to WSGI app";
-+    homepage = "https://github.com/abersheeran/a2wsgi";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 75a57b701ed8..15f156b32bae 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12,6 +12,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
+index e48536e66359..9baa150afb71 100644
+--- a/pkgs/development/python-modules/uvicorn/default.nix
++++ b/pkgs/development/python-modules/uvicorn/default.nix
+@@ -17,8 +17,8 @@
  
-   setuptools = callPackage ../development/python-modules/setuptools { };
+ buildPythonPackage rec {
+   pname = "uvicorn";
+-  version = "0.20.0";
+-  disabled = pythonOlder "3.7";
++  version = "0.23.1";
++  disabled = pythonOlder "3.8";
  
-+  a2wsgi = callPackage ../development/python-modules/a2wsgi { };
-+
-   aadict = callPackage ../development/python-modules/aadict { };
+   format = "pyproject";
  
-   aafigure = callPackage ../development/python-modules/aafigure { };
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-yca6JI3/aqdZF7SxFeYr84GOeQnLBmbm1dIXjngX9Ng=";
++    hash = "sha256-X/G6K0X4G1EsMIBpvqy62zZ++8paTHNqgYLi+B7YK+0=";
+   };
+ 
+   outputs = [
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     click
+     h11
+-  ] ++ lib.optionals (pythonOlder "3.8") [
++  ] ++ lib.optionals (pythonOlder "3.11") [
+     typing-extensions
+   ];
+ 
+diff --git a/pkgs/development/python-modules/uvicorn/tests.nix b/pkgs/development/python-modules/uvicorn/tests.nix
+index 4ada58e1d992..805e8df1c710 100644
+--- a/pkgs/development/python-modules/uvicorn/tests.nix
++++ b/pkgs/development/python-modules/uvicorn/tests.nix
+@@ -1,12 +1,10 @@
+ { stdenv
+ , buildPythonPackage
+-, asgiref
++, a2wsgi
+ , uvicorn
+ , httpx
+-, pytest-asyncio
+ , pytestCheckHook
+ , pytest-mock
+-, requests
+ , trustme
+ , watchgod
+ , wsproto
+@@ -23,16 +21,14 @@ buildPythonPackage {
+   dontInstall = true;
+ 
+   nativeCheckInputs = [
+-    asgiref
+     uvicorn
+     httpx
+     pytestCheckHook
+-    pytest-asyncio
+     pytest-mock
+-    requests
+     trustme
+ 
+     # strictly optional dependencies
++    a2wsgi
+     watchgod
+     wsproto
+   ]
