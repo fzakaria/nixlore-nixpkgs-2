@@ -1,17 +1,15 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] realvnc-vnc-viewer: support darwin
-Date: Tue, 18 Jul 2023 01:58:12 +0000
-Message-ID: <242078.r1533976243@nixpkgs.nixlore.dev>
-In-Reply-To: <242078@nixpkgs.nixlore.dev>
-References: <242078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos: Disable nix-channel
+Date: Tue, 18 Jul 2023 13:27:24 +0000
+Message-ID: <242098.merged.1689686844@nixpkgs.nixlore.dev>
+In-Reply-To: <242098@nixpkgs.nixlore.dev>
+References: <242098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242078#pullrequestreview-1533976243
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242098
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jackyliu16 <jackyliu16@users.noreply.github.com>
+Merged into master as 8ad59ed1b2c41509e1ec7420bfd7bb18937aaa71.
