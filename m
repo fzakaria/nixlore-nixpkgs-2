@@ -1,119 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python310Packages.scikit-build: 0.16.7 -> 0.17.6
-Date: Tue, 18 Jul 2023 08:34:28 +0000
-Message-ID: <244135.patch.a37a318c536a@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] taskflow: 3.5.0 -> 3.6.0
+Date: Tue, 18 Jul 2023 08:34:29 +0000
+Message-ID: <244135.patch.39b5325a660f@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/a37a318c536ac1e4460878e3d1b65500587d63ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/39b5325a660f7e4a44019f38eede486b9a4419a4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/scikit-build/scikit-build/blob/0.17.6/CHANGES.rst
----
- .../python-modules/scikit-build/default.nix   | 40 ++++++++++---------
- 1 file changed, 22 insertions(+), 18 deletions(-)
+Diff: https://github.com/taskflow/taskflow/compare/v3.5.0...v3.6.0
 
-diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
-index f7a2c7e1b547..5b868bb42a6f 100644
---- a/pkgs/development/python-modules/scikit-build/default.nix
-+++ b/pkgs/development/python-modules/scikit-build/default.nix
-@@ -1,34 +1,37 @@
- { lib
- , buildPythonPackage
-+, pythonOlder
- , fetchPypi
-+, hatch-fancy-pypi-readme
-+, hatch-vcs
-+, hatchling
- , distro
- , packaging
--, python
- , setuptools
--, setuptools-scm
- , wheel
-+, tomli
-   # Test Inputs
- , cmake
- , cython
--, flake8
--, ninja
-+, git
- , path
- , pytestCheckHook
- , pytest-mock
--, pytest-virtualenv
- , requests
--, six
- , virtualenv
- }:
+Changelog: https://taskflow.github.io/taskflow/release-3-6-0.html
+---
+ pkgs/development/libraries/taskflow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/taskflow/default.nix b/pkgs/development/libraries/taskflow/default.nix
+index cde327c550eb..3c31d152fc70 100644
+--- a/pkgs/development/libraries/taskflow/default.nix
++++ b/pkgs/development/libraries/taskflow/default.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage rec {
-   pname = "scikit-build";
--  version = "0.16.7";
-+  version = "0.17.6";
-   format = "pyproject";
+ stdenv.mkDerivation rec {
+   pname = "taskflow";
+-  version = "3.5.0";
++  version = "3.6.0";
  
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-qbnMdHm3HmyNQ0WW363gJSU6riOtsiqaLYWFD9Uc7P0=";
-+    pname = "scikit_build";
-+    inherit version;
-+    hash = "sha256-tRpRo2s3xCZQmUtQR5EvWbIuMhCyPjIfKHYR+e9uXJ0=";
+   src = fetchFromGitHub {
+     owner = "taskflow";
+     repo = "taskflow";
+     rev = "v${version}";
+-    hash = "sha256-UUWJENGn60YQdUSQ55uL+/3xt/JUsVuKnqm/ef7wPVM=";
++    hash = "sha256-Iy9BhkyJa2nFxwVXb4LAlgVAHnu+58Ago2eEgAIlZ7M=";
    };
  
-   # This line in the filterwarnings section of the pytest configuration leads to this error:
-@@ -37,24 +40,28 @@ buildPythonPackage rec {
-     sed -i "/'error',/d" pyproject.toml
-   '';
- 
-+  nativeBuildInputs = [
-+    hatch-fancy-pypi-readme
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-   propagatedBuildInputs = [
-     distro
-     packaging
-     setuptools
--    setuptools-scm
-     wheel
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    tomli
-   ];
- 
-   nativeCheckInputs = [
-     cmake
-     cython
--    ninja
--    path
-+    git
-     pytestCheckHook
-     pytest-mock
--    pytest-virtualenv
-     requests
--    six
-     virtualenv
-   ];
- 
-@@ -76,13 +83,10 @@ buildPythonPackage rec {
-     "test_hello_sdist"
-     "test_manifest_in_sdist"
-     "test_sdist_with_symlinks"
--    # distutils.errors.DistutilsArgError: no commands supplied
--    "test_invalid_command"
--    "test_manifest_in_sdist"
--    "test_no_command"
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/scikit-build/scikit-build/blob/${version}/CHANGES.rst";
-     description = "Improved build system generator for CPython C/C++/Fortran/Cython extensions";
-     homepage = "https://github.com/scikit-build/scikit-build";
-     license = with licenses; [ mit bsd2 ]; # BSD due to reuses of PyNE code
+   patches = [
