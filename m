@@ -1,76 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python310Packages.requests-toolbelt: 0.10.1 -> 1.0.0
-Date: Tue, 18 Jul 2023 08:33:39 +0000
-Message-ID: <244135.patch.d67efb43e450@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.platformdirs: 3.5.1 -> 3.9.1
+Date: Tue, 18 Jul 2023 08:33:40 +0000
+Message-ID: <244135.patch.8d8492057b75@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/d67efb43e4507a203b0c9070385b677fee6fd693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/8d8492057b750492389f563f2cebbd55fb4f764b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../requests-toolbelt/default.nix             | 20 ++++++-------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/platformdirs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-toolbelt/default.nix b/pkgs/development/python-modules/requests-toolbelt/default.nix
-index cfb58b4faef4..d7b6f01d16c2 100644
---- a/pkgs/development/python-modules/requests-toolbelt/default.nix
-+++ b/pkgs/development/python-modules/requests-toolbelt/default.nix
-@@ -1,22 +1,21 @@
- { lib
- , betamax
- , buildPythonPackage
--, fetchpatch
- , fetchPypi
--, mock
- , pyopenssl
- , pytestCheckHook
- , requests
-+, trustme
- }:
+diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+index 9d2deb68d442..f64a76d3e625 100644
+--- a/pkgs/development/python-modules/platformdirs/default.nix
++++ b/pkgs/development/python-modules/platformdirs/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "requests-toolbelt";
--  version = "0.10.1";
-+  version = "1.0.0";
-   format = "setuptools";
+   pname = "platformdirs";
+-  version = "3.5.1";
++  version = "3.9.1";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YuCff/XMvakncqKfOUpJw61ssYHVaLEzdiayq7Yopj0=";
-+    hash = "sha256-doGgo9BHAStb3A7jfX+PB+vnarCMrsz8OSHOI8iNW8Y=";
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-/qi22jiF+P7XcG/D+dxoOrHk89amdBoGewrTqZZOsoM=";
++    hash = "sha256-gBiXdnBWp0SlpE6TQPONTXEsQ2XFGCANGdNM/gv7V5s=";
    };
  
-   propagatedBuildInputs = [
-@@ -25,17 +24,9 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     betamax
--    mock
-+    pyopenssl
-     pytestCheckHook
--  ];
--
--  disabledTests = [
--    # https://github.com/requests/toolbelt/issues/306
--    "test_no_content_length_header"
--    "test_read_file"
--    "test_reads_file_from_url_wrapper"
--    "test_x509_der"
--    "test_x509_pem"
-+    trustme
-   ];
- 
-   pythonImportsCheck = [
-@@ -45,6 +36,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Toolbelt of useful classes and functions to be used with requests";
-     homepage = "http://toolbelt.rtfd.org";
-+    changelog = "https://github.com/requests/toolbelt/blob/${version}/HISTORY.rst";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ matthiasbeyer ];
-   };
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
