@@ -1,36 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python311Packages.pyudev: 0.24.0 -> 0.24.1
-Date: Tue, 18 Jul 2023 05:08:47 +0000
-Message-ID: <244111.patch.40e25a461271@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_016/100]_libxslt:_1.1.37_=E2=86=92_1.1.38?=
+Date: Tue, 18 Jul 2023 05:08:48 +0000
+Message-ID: <244111.patch.f4dc0763b8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <244111@nixpkgs.nixlore.dev>
 References: <244111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/40e25a4612717b829971f8c1bf43ed237881faef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/f4dc0763b8b4010efac145d06aa1b4c8138f9c47
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/libxslt/-/compare/v1.1.37...v1.1.38
 ---
- pkgs/development/python-modules/pyudev/default.nix | 4 ++--
+ pkgs/development/libraries/libxslt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyudev/default.nix b/pkgs/development/python-modules/pyudev/default.nix
-index 24f3b89a86f9..29b1e5f8d530 100644
---- a/pkgs/development/python-modules/pyudev/default.nix
-+++ b/pkgs/development/python-modules/pyudev/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index 054e0c4b9fda..3a5c89557459 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -17,14 +17,14 @@
  
- buildPythonPackage rec {
-   pname = "pyudev";
--  version = "0.24.0";
-+  version = "0.24.1";
+ stdenv.mkDerivation rec {
+   pname = "libxslt";
+-  version = "1.1.37";
++  version = "1.1.38";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-sqOv4cmep1H4KWZSVX6sVZh02iobHsBiUXhwbsWjRfM=";
-+    hash = "sha256-deVNNyGPWsRbDaHw/ZzF5SajysPvHPrUEM96sziwFHE=";
+   outputs = [ "bin" "dev" "out" "doc" "devdoc" ] ++ lib.optional pythonSupport "py";
+   outputMan = "bin";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "Oksn3IAnzNYUZyWVAzbx7FIJKPMg8UTrX6eZCuYSOrQ=";
++    sha256 = "HzJFBCWBmgmsr/Krelp/ii7HlW5QXXvutF6EPQ4eyrE=";
    };
  
-   postPatch = ''
+   strictDeps = true;
