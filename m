@@ -1,48 +1,15 @@
-From: "Ganga Ram" <Ganga.Ram@tii.ae>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alfred,batctl: fix cross compilation
-Date: Tue, 18 Jul 2023 05:29:02 +0000
-Message-ID: <244114.patch.80d40d594a4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfred,batctl: fix cross compilation
+Date: Tue, 18 Jul 2023 05:40:34 +0000
+Message-ID: <244114.c1639519538@nixpkgs.nixlore.dev>
 In-Reply-To: <244114@nixpkgs.nixlore.dev>
 References: <244114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244114/commits/80d40d594a4d4736e2077ddd1da13f4a29f1c575
-X-GitHub-Login: gngram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244114#issuecomment-1639519538
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't override PKG_CONFIG
-
-Signed-off-by: Ganga Ram <Ganga.Ram@tii.ae>
----
- pkgs/os-specific/linux/batman-adv/alfred.nix | 2 +-
- pkgs/os-specific/linux/batman-adv/batctl.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/batman-adv/alfred.nix b/pkgs/os-specific/linux/batman-adv/alfred.nix
-index 96040f2828cf..ae7d784591d2 100644
---- a/pkgs/os-specific/linux/batman-adv/alfred.nix
-+++ b/pkgs/os-specific/linux/batman-adv/alfred.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ gpsd libcap libnl ];
- 
-   preBuild = ''
--    makeFlags="PREFIX=$out PKG_CONFIG=${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config"
-+    makeFlags="PREFIX=$out"
-   '';
- 
-   meta = {
-diff --git a/pkgs/os-specific/linux/batman-adv/batctl.nix b/pkgs/os-specific/linux/batman-adv/batctl.nix
-index 079624c10ad6..b01f48a242a6 100644
---- a/pkgs/os-specific/linux/batman-adv/batctl.nix
-+++ b/pkgs/os-specific/linux/batman-adv/batctl.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libnl ];
- 
-   preBuild = ''
--    makeFlags="PREFIX=$out PKG_CONFIG=${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config"
-+    makeFlags="PREFIX=$out"
-   '';
- 
-   meta = {
+22.11 is deprecated, can this maybe go to master? From there we can backport to 23.05 as well.
