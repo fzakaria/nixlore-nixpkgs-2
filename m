@@ -1,65 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.dypgen:_init_at_0.2_for_OCaml_?= =?utf-8?q?=E2=89=A5_4.07?=
-Date: Tue, 18 Jul 2023 05:25:29 +0000
-Message-ID: <244113.patch.192af63a3db6@nixpkgs.nixlore.dev>
-In-Reply-To: <244113@nixpkgs.nixlore.dev>
-References: <244113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfred,batctl: fix cross compilation
+Date: Tue, 18 Jul 2023 05:27:00 +0000
+Message-ID: <244065.rc1266239805@nixpkgs.nixlore.dev>
+In-Reply-To: <244065.rc1266083695@nixpkgs.nixlore.dev>
+References: <244065@nixpkgs.nixlore.dev> <244065.rc1266083695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244113/commits/192af63a3db618ba26dc847c53ff82d3686a2b5c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244065#discussion_r1266239805
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/dypgen/default.nix          | 37 +++++++++++--------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+> diff --git a/pkgs/os-specific/linux/batman-adv/alfred.nix b/pkgs/os-specific/linux/batman-adv/alfred.nix
+> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ gpsd libcap libnl ];
+>  
+>    preBuild = ''
+> -    makeFlags="PREFIX=$out PKG_CONFIG=${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config"
+> +    makeFlags="PREFIX=$out"
+>    '';
 
-diff --git a/pkgs/development/ocaml-modules/dypgen/default.nix b/pkgs/development/ocaml-modules/dypgen/default.nix
-index f504e3d7ca46..d47b78307769 100644
---- a/pkgs/development/ocaml-modules/dypgen/default.nix
-+++ b/pkgs/development/ocaml-modules/dypgen/default.nix
-@@ -1,21 +1,26 @@
--{stdenv, lib, fetchurl, ocaml, findlib}:
--
--let
--  pname = "dypgen";
--in
--
--if lib.versionAtLeast ocaml.version "4.06"
--then throw "${pname} is not available for OCaml ${ocaml.version}"
--else
-+{ stdenv, lib, fetchFromGitHub, fetchurl, ocaml, findlib }:
-+
-+let params =
-+  if lib.versionAtLeast ocaml.version "4.07" then rec {
-+    version = "0.2";
-+    src = fetchFromGitHub {
-+      owner = "grain-lang";
-+      repo = "dypgen";
-+      rev = version;
-+      hash = "sha256-fKuO/e5YbA2B7XcghWl9pXxwvKw9YlhnmZDZcuKe3cs=";
-+    };
-+  } else if lib.versionOlder ocaml.version "4.06" then {
-+    version = "20120619-1";
-+    src = fetchurl {
-+      url = "http://dypgen.free.fr/dypgen-20120619-1.tar.bz2";
-+      sha256 = "ecb53d6e469e9ec4d57ee6323ff498d45b78883ae13618492488e7c5151fdd97";
-+    };
-+  } else throw "dypgen is not available for OCaml ${ocaml.version}"
-+; in
- 
- stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
--  version = "20120619-1";
--
--  src = fetchurl {
--    url = "http://dypgen.free.fr/dypgen-20120619-1.tar.bz2";
--    sha256 = "ecb53d6e469e9ec4d57ee6323ff498d45b78883ae13618492488e7c5151fdd97";
--  };
-+  pname = "ocaml${ocaml.version}-dypgen";
-+  inherit (params) src version;
- 
-   nativeBuildInputs = [ ocaml findlib ];
- 
+makeFlags is string not a list. I am not sure about why editorconfig-checker is failing.
