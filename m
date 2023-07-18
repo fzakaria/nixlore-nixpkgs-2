@@ -1,45 +1,34 @@
-From: "figsoda" <figsoda@pm.me>
+From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jql: 7.0.1 -> 7.0.2
-Date: Tue, 18 Jul 2023 22:25:42 +0000
-Message-ID: <244228.patch.d470477e2e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <244228@nixpkgs.nixlore.dev>
-References: <244228@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_tenacity_1.3-beta2_=E2=86=92_1.3.1?=
+Date: Tue, 18 Jul 2023 22:25:45 +0000
+Message-ID: <244229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244228/commits/d470477e2e7c9be917b21bea9d5edf721c050a9a
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244229
+X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yamafaktory/jql/compare/jql-v7.0.1...jql-v7.0.2
+- Package name: tenacity
+- Latest released version: 1.3.1
 
-Changelog: https://github.com/yamafaktory/jql/releases/tag/jql-v7.0.2
+- Current version on the unstable channel: 1.3-beta2
+- Current version on the stable/release channel: 1.3-beta2
+
+So, wanted to use tenacity because _i'm not letting my grudge against muse go, sorry_, when i noticed something odd: the version in nixpkgs is older than the latest release.
+
+appears there's no mechanism to alert maintainers of updates for this automatically so here's an issue i guess
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@IreneKnapp @lheckemann
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
 ---
- pkgs/development/tools/jql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/jql/default.nix b/pkgs/development/tools/jql/default.nix
-index 8730731c4265..82363d0ca515 100644
---- a/pkgs/development/tools/jql/default.nix
-+++ b/pkgs/development/tools/jql/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jql";
--  version = "7.0.1";
-+  version = "7.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "yamafaktory";
-     repo = pname;
-     rev = "jql-v${version}";
--    hash = "sha256-JGD+E5QWrtRX047Nrufl+wQJnJXqKTZkXcU4/uXA6l0=";
-+    hash = "sha256-lYm+zgZkt/iVJgehJM44VqWbcR4kqt8rUSEsnz07tbU=";
-   };
- 
--  cargoHash = "sha256-t3QACjuHMpJULEpEcUPCAF27LIrjtn4i7Ud0DfDa0ek=";
-+  cargoHash = "sha256-Gav89ub4ccv/lCCqNYn9NvK4Q8udlu6YaZPhouHOVss=";
- 
-   meta = with lib; {
-     description = "A JSON Query Language CLI tool built with Rust";
+GitHub: https://github.com/NixOS/nixpkgs/issues/244229
