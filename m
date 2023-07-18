@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.detectron2: cleanup
-Date: Tue, 18 Jul 2023 02:29:47 +0000
-Message-ID: <243873.rc1266107409@nixpkgs.nixlore.dev>
-In-Reply-To: <243873.patch.c58a147c50f8@nixpkgs.nixlore.dev>
-References: <243873@nixpkgs.nixlore.dev> <243873.patch.c58a147c50f8@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 02:33:03 +0000
+Message-ID: <243873.rc1266114209@nixpkgs.nixlore.dev>
+In-Reply-To: <243873.rc1266107409@nixpkgs.nixlore.dev>
+References: <243873@nixpkgs.nixlore.dev> <243873.rc1266107409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243873#discussion_r1266107409
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243873#discussion_r1266114209
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  disabledTests = [
 > +    # failes for some reason
 
-```suggestion
-    # fails for some reason
+all good!
+I just tested on my machine and I had one more test error
 ```
-sorry for my typo.
+ E           TypeError: Population must be a sequence.  For dicts or sets, use sorted(d).
+```
+that was in `test_map_style`
+I'm disabling this and testing again.
