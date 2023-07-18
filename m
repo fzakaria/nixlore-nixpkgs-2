@@ -1,44 +1,62 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dosbox: Fix on Darwin
-Date: Tue, 18 Jul 2023 20:25:35 +0000
-Message-ID: <244216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dosbox: Fix on Darwin
+Date: Tue, 18 Jul 2023 20:25:36 +0000
+Message-ID: <244216.patch.7594c74ceab0@nixpkgs.nixlore.dev>
+In-Reply-To: <244216@nixpkgs.nixlore.dev>
+References: <244216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244216/commits/7594c74ceab016bc99ea24d4ed1a20308e586981
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This previously pulled in Mesa on Darwin, which has [recently been marked broken there](https://github.com/NixOS/nixpkgs/commit/fcb01998279625e12ea6917478cb9fe18d7d504c) due to an upstream bug. The configure script uses OpenGL framework on Darwin, opengl32/libGL everywhere else.
-
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/5d8d31bc-03fc-46f8-a97b-db2887816d39)
-
-So don't pull in Mesa on Darwin, pass it OpenGL instead.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This previously pulled in Mesa on Darwin, which has recently been marked broken there due to an upstream bug.
+The configure script uses OpenGL framework on Darwin, libGL everywhere else. So don't pull in Mesa on Darwin,
+pass it OpenGL instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244216
-base-commit: 6b7dbf5415069dc39dfb158e9d2aa5b985399472
+ pkgs/applications/emulators/dosbox/default.nix | 8 ++++++--
+ pkgs/top-level/all-packages.nix                | 1 +
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/emulators/dosbox/default.nix b/pkgs/applications/emulators/dosbox/default.nix
+index 852586cc6986..a8d4df2e5feb 100644
+--- a/pkgs/applications/emulators/dosbox/default.nix
++++ b/pkgs/applications/emulators/dosbox/default.nix
+@@ -9,6 +9,7 @@
+ , graphicsmagick
+ , libGL
+ , libGLU
++, OpenGL
+ , libpng
+ , makeDesktopItem
+ }:
+@@ -32,10 +33,13 @@ stdenv.mkDerivation rec {
+     SDL
+     SDL_net
+     SDL_sound
++    libpng
++  ] ++ (if stdenv.hostPlatform.isDarwin then [
++    OpenGL
++  ] else [
+     libGL
+     libGLU
+-    libpng
+-  ];
++  ]);
+ 
+   hardeningDisable = [ "format" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 39f4d3a3aa04..bb3c4e7367dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2408,6 +2408,7 @@ with pkgs;
+   dlx = callPackage ../applications/emulators/dlx { };
+ 
+   dosbox = callPackage ../applications/emulators/dosbox {
++    inherit (darwin.apple_sdk.frameworks ) OpenGL;
+     SDL = if stdenv.isDarwin then SDL else SDL_compat;
+   };
+ 
