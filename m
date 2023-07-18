@@ -1,40 +1,62 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamdeck-ui: 2.0.6 -> 2.0.15
-Date: Tue, 18 Jul 2023 18:40:36 +0000
-Message-ID: <244204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamdeck-ui: 2.0.6 -> 2.0.15
+Date: Tue, 18 Jul 2023 18:40:37 +0000
+Message-ID: <244204.patch.623977231c69@nixpkgs.nixlore.dev>
+In-Reply-To: <244204@nixpkgs.nixlore.dev>
+References: <244204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244204/commits/623977231c6973203807a7a6ec32b0d709632044
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-streamdeck-ui: 2.0.6 -> 2.0.15
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244204
-base-commit: a5f8a0908cd813f159fa4826e637482cca00b18b
+ .../misc/streamdeck-ui/default.nix            | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
+index 1c1aa80de79c..de0544587b6c 100644
+--- a/pkgs/applications/misc/streamdeck-ui/default.nix
++++ b/pkgs/applications/misc/streamdeck-ui/default.nix
+@@ -12,28 +12,15 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "streamdeck-ui";
+-  version = "2.0.6";
++  version = "2.0.15";
+ 
+   src = fetchFromGitHub {
+     repo = pname;
+     owner = "timothycrosley";
+     rev = "v${version}";
+-    sha256 = "sha256-5dk+5oefg5R68kv038gsZ2p5ixmpj/vBLBp/V7Sdos8=";
++    sha256 = "sha256-+L9OkSG1gNm7XYGTW37LvBTWxnUv1//xaqHcXu0s9gU=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "use-poetry-core.patch";
+-      url = "https://github.com/timothycrosley/streamdeck-ui/commit/e271656c1f47b1619d1b942e2ebb01ab2d6a68a9.patch";
+-      hash = "sha256-wqYwX6eSqMnW6OG7wSprD62Dz818ayFduVrqW9E/ays=";
+-    })
+-    (fetchpatch {
+-      name = "update-python-xlib-0.33.patch";
+-      url = "https://github.com/timothycrosley/streamdeck-ui/commit/07d7fdd33085b413dd26b02d8a02820edad2d568.patch";
+-      hash = "sha256-PylTrbfB8RJ0+kbgJlRdcvfdahGoob8LabwhuFNsUpY=";
+-    })
+-  ];
+-
+   desktopItems = [ (makeDesktopItem {
+     name = "streamdeck-ui";
+     desktopName = "Stream Deck UI";
+@@ -75,7 +62,7 @@ python3Packages.buildPythonApplication rec {
+     cairosvg
+     pillow
+     pynput
+-    pyside2
++    pyside6
+     streamdeck
+     xlib
+   ] ++ lib.optionals stdenv.isLinux [
