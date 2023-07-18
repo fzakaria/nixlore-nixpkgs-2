@@ -1,36 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python310Packages.django-oauth-toolkit: disable pytest-xdist for now
-Date: Tue, 18 Jul 2023 08:34:23 +0000
-Message-ID: <244135.patch.470db3a7bda4@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python310Packages.urllib3: 1.26.14 -> 1.26.16
+Date: Tue, 18 Jul 2023 08:34:24 +0000
+Message-ID: <244135.patch.4c0061c983a2@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/470db3a7bda494e2233bb9c29052f55302cfe2cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/4c0061c983a2bcb888f5c478cfb7631ec1090c22
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/urllib3/urllib3/releases/tag/1.26.15
+https://github.com/urllib3/urllib3/releases/tag/1.26.16
 ---
- .../python-modules/django-oauth-toolkit/default.nix           | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/urllib3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-oauth-toolkit/default.nix b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-index 5a2a8e5786d6..ce03a1330f5f 100644
---- a/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-+++ b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-@@ -47,10 +47,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
+index cd7496d636d0..13ef39be76db 100644
+--- a/pkgs/development/python-modules/urllib3/default.nix
++++ b/pkgs/development/python-modules/urllib3/default.nix
+@@ -20,12 +20,12 @@
  
-   DJANGO_SETTINGS_MODULE = "tests.settings";
+ buildPythonPackage rec {
+   pname = "urllib3";
+-  version = "1.26.14";
++  version = "1.26.16";
+   format = "setuptools";
  
-+  # xdist is disabled right now because it can cause race conditions on high core machines
-+  # https://github.com/jazzband/django-oauth-toolkit/issues/1300
-   nativeCheckInputs = [
-     djangorestframework
-     pytest-django
--    pytest-xdist
-+    # pytest-xdist
-     pytest-mock
-     pytestCheckHook
-   ];
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-B2kHv4/TVc3ndyhHExZiWk0vfnE8El9RlTu1s+7PT3I=";
++    hash = "sha256-jxNfZQJ1a95rKpsomJ31++h8mXDOyqaQQe3M5/BYmxQ=";
+   };
+ 
+   # FIXME: remove backwards compatbility hack
