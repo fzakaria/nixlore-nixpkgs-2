@@ -1,40 +1,38 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] nixos/config/flakes: Factor out
-Date: Tue, 18 Jul 2023 14:14:17 +0000
-Message-ID: <244167.patch.40dab2ca19e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] nixos/config/nix-channel: Factor out root channel initialization
+Date: Tue, 18 Jul 2023 14:14:18 +0000
+Message-ID: <244167.patch.ad3261ce61d2@nixpkgs.nixlore.dev>
 In-Reply-To: <244167@nixpkgs.nixlore.dev>
 References: <244167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244167/commits/40dab2ca19e8709f83d1f6d08e9965ca61d19317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244167/commits/ad3261ce61d23bebdd453586f6e211549f05078b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c772cd857b40f86105c99297d7e41d823428c95)
+(cherry picked from commit 5c0c96a8283de416891bb4f8fd67c6e5693ac1a2)
 ---
- nixos/modules/config/flakes.nix            | 88 ++++++++++++++++++++++
+ nixos/modules/config/nix-channel.nix       | 35 ++++++++++++++++++++++
+ nixos/modules/misc/version.nix             |  7 -----
  nixos/modules/module-list.nix              |  1 +
- nixos/modules/services/misc/nix-daemon.nix | 66 ----------------
- 3 files changed, 89 insertions(+), 66 deletions(-)
- create mode 100644 nixos/modules/config/flakes.nix
+ nixos/modules/services/misc/nix-daemon.nix |  5 ----
+ 4 files changed, 36 insertions(+), 12 deletions(-)
+ create mode 100644 nixos/modules/config/nix-channel.nix
 
-diff --git a/nixos/modules/config/flakes.nix b/nixos/modules/config/flakes.nix
+diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
 new file mode 100644
-index 000000000000..d0f5dc6e520a
+index 000000000000..17bc7ded6eac
 --- /dev/null
-+++ b/nixos/modules/config/flakes.nix
-@@ -0,0 +1,88 @@
++++ b/nixos/modules/config/nix-channel.nix
+@@ -0,0 +1,35 @@
 +{ config, lib, ... }:
 +let
 +  inherit (lib)
-+    filterAttrs
-+    literalExpression
-+    mapAttrsToList
-+    mkDefault
 +    mkIf
 +    mkOption
++    stringAfter
 +    types
 +    ;
 +
@@ -43,170 +41,70 @@ index 000000000000..d0f5dc6e520a
 +in
 +{
 +  options = {
-+    nix = {
-+      registry = mkOption {
-+        type = types.attrsOf (types.submodule (
-+          let
-+            referenceAttrs = with types; attrsOf (oneOf [
-+              str
-+              int
-+              bool
-+              path
-+              package
-+            ]);
-+          in
-+          { config, name, ... }:
-+          {
-+            options = {
-+              from = mkOption {
-+                type = referenceAttrs;
-+                example = { type = "indirect"; id = "nixpkgs"; };
-+                description = lib.mdDoc "The flake reference to be rewritten.";
-+              };
-+              to = mkOption {
-+                type = referenceAttrs;
-+                example = { type = "github"; owner = "my-org"; repo = "my-nixpkgs"; };
-+                description = lib.mdDoc "The flake reference {option}`from` is rewritten to.";
-+              };
-+              flake = mkOption {
-+                type = types.nullOr types.attrs;
-+                default = null;
-+                example = literalExpression "nixpkgs";
-+                description = lib.mdDoc ''
-+                  The flake input {option}`from` is rewritten to.
-+                '';
-+              };
-+              exact = mkOption {
-+                type = types.bool;
-+                default = true;
-+                description = lib.mdDoc ''
-+                  Whether the {option}`from` reference needs to match exactly. If set,
-+                  a {option}`from` reference like `nixpkgs` does not
-+                  match with a reference like `nixpkgs/nixos-20.03`.
-+                '';
-+              };
-+            };
-+            config = {
-+              from = mkDefault { type = "indirect"; id = name; };
-+              to = mkIf (config.flake != null) (mkDefault (
-+                {
-+                  type = "path";
-+                  path = config.flake.outPath;
-+                } // filterAttrs
-+                  (n: _: n == "lastModified" || n == "rev" || n == "revCount" || n == "narHash")
-+                  config.flake
-+              ));
-+            };
-+          }
-+        ));
-+        default = { };
-+        description = lib.mdDoc ''
-+          A system-wide flake registry.
-+        '';
++    system = {
++      defaultChannel = mkOption {
++        internal = true;
++        type = types.str;
++        default = "https://nixos.org/channels/nixos-23.05";
++        description = lib.mdDoc "Default NixOS channel to which the root user is subscribed.";
 +      };
 +    };
 +  };
 +
 +  config = mkIf cfg.enable {
-+    environment.etc."nix/registry.json".text = builtins.toJSON {
-+      version = 2;
-+      flakes = mapAttrsToList (n: v: { inherit (v) from to exact; }) cfg.registry;
-+    };
++
++    system.activationScripts.nix-channel = stringAfter [ "etc" "users" ]
++      ''
++        # Subscribe the root user to the NixOS channel by default.
++        if [ ! -e "/root/.nix-channels" ]; then
++            echo "${config.system.defaultChannel} nixos" > "/root/.nix-channels"
++        fi
++      '';
 +  };
 +}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index fec5d6454526..1343490d715f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -2,6 +2,7 @@
-   ./config/appstream.nix
-   ./config/console.nix
-   ./config/debug-info.nix
-+  ./config/flakes.nix
-   ./config/fonts/fontconfig.nix
-   ./config/fonts/fontdir.nix
-   ./config/fonts/fonts.nix
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index 4368cdd63eb7..94798dfb5398 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -159,67 +159,6 @@ in
-           (e.g. `<nixpkgs>`).
-         '';
-       };
--
--      registry = mkOption {
--        type = types.attrsOf (types.submodule (
--          let
--            referenceAttrs = with types; attrsOf (oneOf [
--              str
--              int
--              bool
--              path
--              package
--            ]);
--          in
--          { config, name, ... }:
--          {
--            options = {
--              from = mkOption {
--                type = referenceAttrs;
--                example = { type = "indirect"; id = "nixpkgs"; };
--                description = lib.mdDoc "The flake reference to be rewritten.";
--              };
--              to = mkOption {
--                type = referenceAttrs;
--                example = { type = "github"; owner = "my-org"; repo = "my-nixpkgs"; };
--                description = lib.mdDoc "The flake reference {option}`from` is rewritten to.";
--              };
--              flake = mkOption {
--                type = types.nullOr types.attrs;
--                default = null;
--                example = literalExpression "nixpkgs";
--                description = lib.mdDoc ''
--                  The flake input {option}`from` is rewritten to.
--                '';
--              };
--              exact = mkOption {
--                type = types.bool;
--                default = true;
--                description = lib.mdDoc ''
--                  Whether the {option}`from` reference needs to match exactly. If set,
--                  a {option}`from` reference like `nixpkgs` does not
--                  match with a reference like `nixpkgs/nixos-20.03`.
--                '';
--              };
--            };
--            config = {
--              from = mkDefault { type = "indirect"; id = name; };
--              to = mkIf (config.flake != null) (mkDefault (
--                {
--                  type = "path";
--                  path = config.flake.outPath;
--                } // filterAttrs
--                  (n: _: n == "lastModified" || n == "rev" || n == "revCount" || n == "narHash")
--                  config.flake
--              ));
--            };
--          }
--        ));
--        default = { };
--        description = lib.mdDoc ''
--          A system-wide flake registry.
--        '';
--      };
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index f4e36a3e87b9..5bd945316ef0 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -141,13 +141,6 @@ in
+       '';
      };
-   };
  
-@@ -234,11 +173,6 @@ in
-       ]
-       ++ optional (config.programs.bash.enableCompletion) pkgs.nix-bash-completions;
- 
--    environment.etc."nix/registry.json".text = builtins.toJSON {
--      version = 2;
--      flakes = mapAttrsToList (n: v: { inherit (v) from to exact; }) cfg.registry;
+-    defaultChannel = mkOption {
+-      internal = true;
+-      type = types.str;
+-      default = "https://nixos.org/channels/nixos-23.05";
+-      description = lib.mdDoc "Default NixOS channel to which the root user is subscribed.";
 -    };
 -
-     systemd.packages = [ nixPackage ];
+     configurationRevision = mkOption {
+       type = types.nullOr types.str;
+       default = null;
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1343490d715f..8ee91e47ba60 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -18,6 +18,7 @@
+   ./config/mysql.nix
+   ./config/networking.nix
+   ./config/nix.nix
++  ./config/nix-channel.nix
+   ./config/nix-remote-build.nix
+   ./config/no-x-libs.nix
+   ./config/nsswitch.nix
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 94798dfb5398..4e986b217ef7 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -263,11 +263,6 @@ in
+     system.activationScripts.nix = stringAfter [ "etc" "users" ]
+       ''
+         install -m 0755 -d /nix/var/nix/{gcroots,profiles}/per-user
+-
+-        # Subscribe the root user to the NixOS channel by default.
+-        if [ ! -e "/root/.nix-channels" ]; then
+-            echo "${config.system.defaultChannel} nixos" > "/root/.nix-channels"
+-        fi
+       '';
  
-     # Will only work once https://github.com/NixOS/nix/pull/6285 is merged
+     # Legacy configuration conversion.
