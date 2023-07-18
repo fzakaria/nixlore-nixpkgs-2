@@ -1,27 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Tue, 18 Jul 2023 02:19:52 +0000
-Message-ID: <235024.rc1266103033@nixpkgs.nixlore.dev>
-In-Reply-To: <235024.rc1266058148@nixpkgs.nixlore.dev>
-References: <235024@nixpkgs.nixlore.dev> <235024.rc1266058148@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 02:20:27 +0000
+Message-ID: <235024.rc1266103300@nixpkgs.nixlore.dev>
+In-Reply-To: <235024.rc1266072831@nixpkgs.nixlore.dev>
+References: <235024@nixpkgs.nixlore.dev> <235024.rc1266072831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1266103033
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1266103300
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
-> @@ -40,17 +40,18 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
+> @@ -0,0 +1,108 @@
 > [...]
-> +    ++ lib.optional ((stdenv.buildPlatform != stdenv.hostPlatform) || secureMemory) "-DJSONCPP_WITH_TESTS=OFF";
-> 
->    # this is fixed and no longer necessary in 1.9.5 but there they use
->    # memset_s without switching to a different c++ standard in the cmake files
->    postInstall = lib.optionalString enableStatic ''
-> +    cp lib/libjsoncpp.a "$out/lib/libjsoncpp_static.a"
->      (cd $out/lib && ln -sf libjsoncpp_static.a libjsoncpp.a)
->    '';
+> +  # driver.
+> +  postFixup = ''
+> +    find "$out/bin" "$out/lib" -type f -executable -print0 | while IFS= read -r -d "" f; do
+> +      if isELF "$f" && [[ $(patchelf --print-needed "$f" || true) == *libcuda.so* ]]; then
+> +        addOpenGLRunpath "$f"
+> +      fi
+> +    done
+> +  '';
 
-yeah unfortunately I find the comment quite tricky to understand past "this is fixed and no longer necessary in 1.9.5" as well... perhaps author @tfc can shed some light here?
+I realize it doesn't *currently* matter because of the way this hook is written, but that would require that I use a hook from a *particular* version cudaPackage, when the DCGM build system explicitly uses 3 of them. I did not want to be biased.
