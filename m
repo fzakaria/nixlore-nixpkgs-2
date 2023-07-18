@@ -1,25 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTuxKart: fix missing dependency on darwin
-Date: Tue, 18 Jul 2023 21:39:35 +0000
-Message-ID: <244180.rc1267329439@nixpkgs.nixlore.dev>
-In-Reply-To: <244180.patch.250ddaff9eff@nixpkgs.nixlore.dev>
-References: <244180@nixpkgs.nixlore.dev> <244180.patch.250ddaff9eff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netclient: init at 0.21.0
+Date: Tue, 18 Jul 2023 21:39:44 +0000
+Message-ID: <244197.rc1267329527@nixpkgs.nixlore.dev>
+In-Reply-To: <244197.patch.905349064876@nixpkgs.nixlore.dev>
+References: <244197@nixpkgs.nixlore.dev> <244197.patch.905349064876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244180#discussion_r1267329439
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244197#discussion_r1267329527
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -37754,7 +37754,7 @@ with pkgs;
->    superTux = callPackage ../games/supertux { };
->  
->    superTuxKart = callPackage ../games/super-tux-kart {
-> -    inherit (darwin.apple_sdk.frameworks) Cocoa IOKit OpenAL;
-> +    inherit (darwin.apple_sdk.frameworks) Cocoa IOKit OpenAL IOBluetooth;
+> diff --git a/nixos/modules/services/networking/netclient.nix b/nixos/modules/services/networking/netclient.nix
+> @@ -0,0 +1,29 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
 
-```suggestion
-    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa IOKit OpenAL IOBluetooth;
-```
+`with lib;` Is not good practice here see #208242
