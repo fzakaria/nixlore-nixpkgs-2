@@ -1,62 +1,102 @@
-From: "uri" <uri@canva.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] stdenv: fix stagesNative
-Date: Tue, 18 Jul 2023 05:08:42 +0000
-Message-ID: <244111.patch.f829b240458b@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] vala: Merge graphviz patches into one
+Date: Tue, 18 Jul 2023 05:08:43 +0000
+Message-ID: <244111.patch.8c8606462418@nixpkgs.nixlore.dev>
 In-Reply-To: <244111@nixpkgs.nixlore.dev>
 References: <244111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/f829b240458ba852eb604a84583383ff2d6eed8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/8c8606462418f9859f951c37a3b24177dfebea51
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I don't see a reason to separate the gvc-compact patch, we are actually already
+maintaining our graphviz patch for a while (since openembedded-core is now simply
+disabling valadoc).
 ---
- pkgs/development/interpreters/perl/intepreter.nix | 6 ++++--
- pkgs/stdenv/native/default.nix                    | 7 +++++--
- 2 files changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/vala/default.nix   |  8 +++-----
+ .../vala/disable-graphviz-0.46.1.patch        | 19 +++++++++++++++++++
+ .../compilers/vala/gvc-compat.patch           | 19 -------------------
+ 3 files changed, 22 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/development/compilers/vala/gvc-compat.patch
 
-diff --git a/pkgs/development/interpreters/perl/intepreter.nix b/pkgs/development/interpreters/perl/intepreter.nix
-index 70a0914b70a9..3d3ac6945fd3 100644
---- a/pkgs/development/interpreters/perl/intepreter.nix
-+++ b/pkgs/development/interpreters/perl/intepreter.nix
-@@ -195,9 +195,11 @@ stdenv.mkDerivation (rec {
-       substituteInPlace "$out"/lib/perl5/*/*/Config_heavy.pl \
-         --replace "${libcInc}" /no-such-path \
-         --replace "${
--            if stdenv.hasCC then stdenv.cc.cc else "/no-such-path"
-+            if stdenv.hasCC then stdenv.cc else "/no-such-path"
-           }" /no-such-path \
--        --replace "${stdenv.cc}" /no-such-path \
-+        --replace "${
-+            if stdenv.hasCC && stdenv.cc.cc != null then stdenv.cc.cc else "/no-such-path"
-+        }" /no-such-path \
-         --replace "$man" /no-such-path
-     '' + lib.optionalString crossCompiling
-       ''
-diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
-index bae4ff2c93b2..de447f4e7567 100644
---- a/pkgs/stdenv/native/default.nix
-+++ b/pkgs/stdenv/native/default.nix
-@@ -152,7 +152,10 @@ in
-     inherit config overlays;
-     stdenv = makeStdenv {
-       inherit (prevStage) cc fetchurl;
--    } // { inherit (prevStage) fetchurl; };
-+      overrides = prev: final: { inherit (prevStage) fetchurl; };
-+    } // {
-+      inherit (prevStage) fetchurl;
-+    };
-   })
- 
-   # Using that, build a stdenv that adds the ‘xz’ command (which most systems
-@@ -162,7 +165,7 @@ in
-     stdenv = makeStdenv {
-       inherit (prevStage.stdenv) cc fetchurl;
-       extraPath = [ prevStage.xz ];
--      overrides = self: super: { inherit (prevStage) xz; };
-+      overrides = self: super: { inherit (prevStage) fetchurl xz; };
-       extraNativeBuildInputs = if localSystem.isLinux then [ prevStage.patchelf ] else [];
-     };
-   })
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 9588e718b3e6..caca9c1eb217 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -10,10 +10,8 @@ let
+     withGraphviz ? false
+   }:
+   let
+-    # Patches from the openembedded-core project to build vala without graphviz
+-    # support. We need to apply an additional patch to allow building when the
+-    # header file isn't available at all, but that patch (./gvc-compat.patch)
+-    # can be shared between all versions of Vala so far.
++    # Build vala (valadoc) without graphviz support. Inspired from the openembedded-core project.
++    # https://github.com/openembedded/openembedded-core/blob/a5440d4288e09d3e/meta/recipes-devtools/vala/vala/disable-graphviz.patch
+     graphvizPatch =
+       {
+         "0.48" = ./disable-graphviz-0.46.1.patch;
+@@ -47,7 +45,7 @@ let
+     # If we're disabling graphviz, apply the patches and corresponding
+     # configure flag. We also need to override the path to the valac compiler
+     # so that it can be used to regenerate documentation.
+-    patches        = lib.optionals disableGraphviz [ graphvizPatch ./gvc-compat.patch ];
++    patches        = lib.optionals disableGraphviz [ graphvizPatch ];
+     configureFlags = lib.optional  disableGraphviz "--disable-graphviz";
+     # when cross-compiling ./compiler/valac is valac for host
+     # so add the build vala in nativeBuildInputs
+diff --git a/pkgs/development/compilers/vala/disable-graphviz-0.46.1.patch b/pkgs/development/compilers/vala/disable-graphviz-0.46.1.patch
+index 8c3e54b6a959..7c2ded4c8eda 100644
+--- a/pkgs/development/compilers/vala/disable-graphviz-0.46.1.patch
++++ b/pkgs/development/compilers/vala/disable-graphviz-0.46.1.patch
+@@ -259,3 +259,22 @@ index 5aa4afdea..e79b0b8f5 100644
+  
+  		return this;
+  	}
++diff --git i/libvaladoc/Makefile.am w/libvaladoc/Makefile.am
++index 8dc398cf1..a5d8a45b4 100644
++--- i/libvaladoc/Makefile.am
+++++ w/libvaladoc/Makefile.am
++@@ -176,9 +176,13 @@ endif
++ libvaladoc@PACKAGE_SUFFIX@_la_SOURCES = \
++ 	libvaladoc.vala.stamp \
++ 	$(libvaladoc_la_VALASOURCES:.vala=.c) \
++-	gvc-compat.c \
++ 	$(NULL)
++ 
+++if ENABLE_GRAPHVIZ
+++libvaladoc@PACKAGE_SUFFIX@_la_SOURCES += \
+++	gvc-compat.c
+++endif
+++
++ valadoc@PACKAGE_SUFFIX@.vapi valadoc.h: libvaladoc.vala.stamp
++ libvaladoc.vala.stamp: $(libvaladoc_la_VALASOURCES)
++ 	$(VALA_V)$(VALAC) \
+diff --git a/pkgs/development/compilers/vala/gvc-compat.patch b/pkgs/development/compilers/vala/gvc-compat.patch
+deleted file mode 100644
+index 8c0d25098f14..000000000000
+--- a/pkgs/development/compilers/vala/gvc-compat.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git i/libvaladoc/Makefile.am w/libvaladoc/Makefile.am
+-index 8dc398cf1..a5d8a45b4 100644
+---- i/libvaladoc/Makefile.am
+-+++ w/libvaladoc/Makefile.am
+-@@ -176,9 +176,13 @@ endif
+- libvaladoc@PACKAGE_SUFFIX@_la_SOURCES = \
+- 	libvaladoc.vala.stamp \
+- 	$(libvaladoc_la_VALASOURCES:.vala=.c) \
+--	gvc-compat.c \
+- 	$(NULL)
+- 
+-+if ENABLE_GRAPHVIZ
+-+libvaladoc@PACKAGE_SUFFIX@_la_SOURCES += \
+-+	gvc-compat.c
+-+endif
+-+
+- valadoc@PACKAGE_SUFFIX@.vapi valadoc.h: libvaladoc.vala.stamp
+- libvaladoc.vala.stamp: $(libvaladoc_la_VALASOURCES)
+- 	$(VALA_V)$(VALAC) \
