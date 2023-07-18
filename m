@@ -1,77 +1,70 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_nzbget_21.1_=E2=86=92_21.4-rc2?=
-Date: Tue, 18 Jul 2023 10:20:10 +0000
-Message-ID: <244142@nixpkgs.nixlore.dev>
+Subject: Package request: Sourcery.ai
+Date: Tue, 18 Jul 2023 10:22:33 +0000
+Message-ID: <244143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244142
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244143
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So... about 8 months ago nzbget development officially stopped, here's the announcement: https://www.reddit.com/r/usenet/comments/z62skp/nzbget_development_officially_abandoned/
-The github repository have since been archived: https://github.com/nzbget/nzbget
+**Add Sourcery.ai to packages**
 
-So that branch of nzbget is officially abandoned and shouldn't be carried by nix.
+Sourcery.ai is a non free package for Python which is available from this [link](https://pypi.org/project/sourcery/).
+Or it can be made available for VScode via this [link](https://marketplace.visualstudio.com/items?itemName=sourcery.sourcery).
+Similar for Vim, Command Line, PyCharm, Emacs or Sublime.
 
-However, there's an upside as well, there's a fork: https://github.com/nzbget-ng/nzbget
+I tried to add this this to my home.nix within a vsocde section:
+      {
+       name = "sourcery.sourcery";
+        publisher = "sourcery.ai";
+        version = "1.6.0";
+        sha256 = "0000000000000000000000000000000000000000000000000000";
+      }
 
-It seems to be actively maintained.
+But result:
+Cant install sourcery for vscode:
+home-manager build switch
+produces
+building '/nix/store/ag5i8qpv0wkpayjvnkdi0dnwdmhrqa12-sourcery.ai-sourcery.sourcery.zip.drv'...
 
-I also seem to have started to have issues with 21.1 since tonight:
-```
-Jul 18 00:03:02 usenet systemd[1]: Starting NZBGet Daemon...
-Jul 18 00:03:02 usenet systemd[1]: Started NZBGet Daemon.
-Jul 18 00:03:02 usenet nzbget[49780]: [INFO] nzbget 21.1 server-mode
-Jul 18 00:03:02 usenet nzbget[49780]: *** buffer overflow detected ***: terminated
-Jul 18 00:03:02 usenet systemd[1]: nzbget.service: Main process exited, code=dumped, status=6/ABRT
-Jul 18 00:03:02 usenet systemd[1]: nzbget.service: Failed with result 'core-dump'.
-Jul 18 00:03:02 usenet systemd[1]: nzbget.service: Scheduled restart job, restart counter is at 6.
-Jul 18 00:03:02 usenet systemd[1]: Stopped NZBGet Daemon.
-Jul 18 00:03:02 usenet systemd[1]: nzbget.service: Start request repeated too quickly.
-Jul 18 00:03:02 usenet systemd[1]: nzbget.service: Failed with result 'core-dump'.
-Jul 18 00:03:02 usenet systemd[1]: Failed to start NZBGet Daemon.
-```
-I haven't tried the fork yet, however it seems like the way forward.
+trying https://sourcery.ai.gallery.vsassets.io/_apis/public/gallery/publisher/sourcery.ai/extension/sourcery.sourcery/1.6.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 400
+error: cannot download sourcery.ai-sourcery.sourcery.zip from any mirror
+error: builder for '/nix/store/ag5i8qpv0wkpayjvnkdi0dnwdmhrqa12-sourcery.ai-sourcery.sourcery.zip.drv' failed with exit code 1;
+       last 7 log lines:
+       >
+       > trying https://sourcery.ai.gallery.vsassets.io/_apis/public/gallery/publisher/sourcery.ai/extension/sourcery.sourcery/1.6.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       > curl: (22) The requested URL returned error: 400
+       > error: cannot download sourcery.ai-sourcery.sourcery.zip from any mirror
+       For full logs, run 'nix log /nix/store/ag5i8qpv0wkpayjvnkdi0dnwdmhrqa12-sourcery.ai-sourcery.sourcery.zip.drv'.
+error: 1 dependencies of derivation '/nix/store/z62dqgjxbm3v3p4hj62bf4aa9nv8y1ix-vscode-extension-sourcery.ai-sourcery.sourcery-1.6.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/y3rmcb7pcc9j03j0408dsn6g5cnzkvw5-hm_.vscodeextensions.extensionsimmutable.json.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/ixfc6bjhprz4n88zk6rsgzs8kas925xi-home-manager-files.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/qfxzn9qqbzpq5mmsk1py6ni9lw70zhgk-home-manager-generation.drv' failed to build`
 
-- Package name: nzbget
-- Latest released version: 21.4-rc1
+When I visit the link in browser I get:
+`Our services aren't available right now`
 
-- Current version on the unstable channel: 21.1
-- Current version on the stable/release channel: guessing the same
+I note that searching Nix packages for sourcery produces a result for Code Sourcery C++ ABI, which is unrelated, hence the name should be distinctive.
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+**Metadata**
 
-I have managed to build it using the following overrides:
-```nix
-{
-  nixpkgs.overlays = [
-    (self: super: {
-      nzbget = super.nzbget.overrideAttrs (oa: {
-        pname = "nzbget-ng";
-        version = "21.4-rc1";
-        src = pkgs.fetchurl {
-          url = "https://github.com/nzbget-ng/nzbget/archive/refs/tags/v21.4-rc1.tar.gz";
-          hash = "sha256-3zOJen/OzxUtWPtwX2HzLfn2+SpFuvnkH/KbojFGgWg=";
-        };
-        patches = [];
-        prePatch = ''
-          sed -i 's/AC_INIT.*/AC_INIT( nzbget, m4_esyscmd_s( echo 21.4-rc1 ) )/' configure.ac
-        '';
-        buildInputs = [ pkgs.libcap ] ++ oa.buildInputs;
-        nativeBuildInputs = [ pkgs.autoreconfHook ] ++ oa.nativeBuildInputs;
-      });
-    })
-  ];
-}
-```
-**Notify maintainers**
-@pSub
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+* homepage URL: https://docs.sourcery.ai/
+* source URL: https://github.com/sourcery-ai/sourcery
+and https://www.vsixhub.com/vsix/20643/
+and https://api.github.com/repos/sourcery-ai/sourcery/tarball/v1.6.0
+and https://api.github.com/repos/sourcery-ai/sourcery/zipball/v1.6.0
+* license: mit
+* platforms: linux, darwin
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/244142
+GitHub: https://github.com/NixOS/nixpkgs/issues/244143
