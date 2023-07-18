@@ -1,27 +1,27 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Tue, 18 Jul 2023 02:18:58 +0000
-Message-ID: <235024.rc1266102408@nixpkgs.nixlore.dev>
-In-Reply-To: <235024.rc1266068340@nixpkgs.nixlore.dev>
-References: <235024@nixpkgs.nixlore.dev> <235024.rc1266068340@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 02:19:52 +0000
+Message-ID: <235024.rc1266103033@nixpkgs.nixlore.dev>
+In-Reply-To: <235024.rc1266058148@nixpkgs.nixlore.dev>
+References: <235024@nixpkgs.nixlore.dev> <235024.rc1266058148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1266102408
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1266103033
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
-> @@ -0,0 +1,108 @@
+> diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
+> @@ -40,17 +40,18 @@ stdenv.mkDerivation rec {
 > [...]
-> +, fmt_9
-> +, git
-> +, jsoncpp
-> +, libevent
-> +, plog
-> +, python3
-> +, tclap_1_4
-> +, yaml-cpp
+> +    ++ lib.optional ((stdenv.buildPlatform != stdenv.hostPlatform) || secureMemory) "-DJSONCPP_WITH_TESTS=OFF";
+> 
+>    # this is fixed and no longer necessary in 1.9.5 but there they use
+>    # memset_s without switching to a different c++ standard in the cmake files
+>    postInstall = lib.optionalString enableStatic ''
+> +    cp lib/libjsoncpp.a "$out/lib/libjsoncpp_static.a"
+>      (cd $out/lib && ln -sf libjsoncpp_static.a libjsoncpp.a)
+>    '';
 
-I believe it is already alphabetized? I was under the impression that `lib`, `callPackage` and a few others were special cased to always be at the beginning.
+yeah unfortunately I find the comment quite tricky to understand past "this is fixed and no longer necessary in 1.9.5" as well... perhaps author @tfc can shed some light here?
