@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] peering-manager: init
-Date: Fri, 14 Jul 2023 10:07:05 +0000
-Message-ID: <202159.rc1263553372@nixpkgs.nixlore.dev>
-In-Reply-To: <202159.rc1263074549@nixpkgs.nixlore.dev>
-References: <202159@nixpkgs.nixlore.dev> <202159.rc1263074549@nixpkgs.nixlore.dev>
+Subject: Re: Missing licenses in wordpressPackages set
+Date: Tue, 18 Jul 2023 09:29:28 +0000
+Message-ID: <202191.c1639871303@nixpkgs.nixlore.dev>
+In-Reply-To: <202191@nixpkgs.nixlore.dev>
+References: <202191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202159#discussion_r1263553372
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202191#issuecomment-1639871303
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/peering-manager/default.nix b/pkgs/servers/web-apps/peering-manager/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    # PYTHONPATH of all dependencies used by the package
-> +    python = py;
-> +    pythonPath = py.pkgs.makePythonPath propagatedBuildInputs;
-> +
-> +    tests = {
-> +      inherit (nixosTests) peering-manager;
-> +    };
-> +  };
-
-upsi, totally missed the other comment
+As written [here](https://github.com/NixOS/nixpkgs/issues/238402): Fixing this for Wordpress packages and themes (wp4nix) and Nextcloud apps (nc4nix) in a foreseeable time exceeds my skills and competence. Therefore I would like to offer to add a `broken` flag to these package sets and remove them for the next release 23.11 if it's not resolved by then.
