@@ -1,45 +1,119 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] baserow: don't require outdated peer dependencies
-Date: Tue, 18 Jul 2023 08:34:27 +0000
-Message-ID: <244135.patch.f88e0be2a36c@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python310Packages.scikit-build: 0.16.7 -> 0.17.6
+Date: Tue, 18 Jul 2023 08:34:28 +0000
+Message-ID: <244135.patch.a37a318c536a@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/f88e0be2a36cb447633986a7ec7ac5b1bb3d6f00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/a37a318c536ac1e4460878e3d1b65500587d63ba
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jsonschema no longer requires pyrsistent but the outdated lock files
-still think thats the case. There is no point in peer dependency pinning
-in nixpkgs, so we might as well use the input files with only direct
-dependencies.
+Changelog: https://github.com/scikit-build/scikit-build/blob/0.17.6/CHANGES.rst
 ---
- pkgs/servers/baserow/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/scikit-build/default.nix   | 40 ++++++++++---------
+ 1 file changed, 22 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/servers/baserow/default.nix b/pkgs/servers/baserow/default.nix
-index 92007bd6ee44..7b34075233dc 100644
---- a/pkgs/servers/baserow/default.nix
-+++ b/pkgs/servers/baserow/default.nix
-@@ -48,10 +48,15 @@ with python.pkgs; buildPythonApplication rec {
-   sourceRoot = "source/backend";
+diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
+index f7a2c7e1b547..5b868bb42a6f 100644
+--- a/pkgs/development/python-modules/scikit-build/default.nix
++++ b/pkgs/development/python-modules/scikit-build/default.nix
+@@ -1,34 +1,37 @@
+ { lib
+ , buildPythonPackage
++, pythonOlder
+ , fetchPypi
++, hatch-fancy-pypi-readme
++, hatch-vcs
++, hatchling
+ , distro
+ , packaging
+-, python
+ , setuptools
+-, setuptools-scm
+ , wheel
++, tomli
+   # Test Inputs
+ , cmake
+ , cython
+-, flake8
+-, ninja
++, git
+ , path
+ , pytestCheckHook
+ , pytest-mock
+-, pytest-virtualenv
+ , requests
+-, six
+ , virtualenv
+ }:
  
-   postPatch = ''
-+    # use input files to not depend on outdated peer dependencies
-+    mv requirements/base.{in,txt}
-+    mv requirements/dev.{in,txt}
+ buildPythonPackage rec {
+   pname = "scikit-build";
+-  version = "0.16.7";
++  version = "0.17.6";
+   format = "pyproject";
+ 
++  disabled = pythonOlder "3.7";
 +
-     # remove dependency constraints
--    sed 's/[~<>=].*//' -i requirements/base.in requirements/base.txt
--    sed 's/zope-interface/zope.interface/' -i requirements/base.in requirements/base.txt
--    sed 's/\[standard\]//' -i requirements/base.in requirements/base.txt
-+    sed -i requirements/base.txt \
-+      -e 's/[~<>=].*//' -i requirements/base.txt \
-+      -e 's/zope-interface/zope.interface/' \
-+      -e 's/\[standard\]//'
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-qbnMdHm3HmyNQ0WW363gJSU6riOtsiqaLYWFD9Uc7P0=";
++    pname = "scikit_build";
++    inherit version;
++    hash = "sha256-tRpRo2s3xCZQmUtQR5EvWbIuMhCyPjIfKHYR+e9uXJ0=";
+   };
+ 
+   # This line in the filterwarnings section of the pytest configuration leads to this error:
+@@ -37,24 +40,28 @@ buildPythonPackage rec {
+     sed -i "/'error',/d" pyproject.toml
    '';
  
-   nativeBuildInputs = [
++  nativeBuildInputs = [
++    hatch-fancy-pypi-readme
++    hatch-vcs
++    hatchling
++  ];
++
+   propagatedBuildInputs = [
+     distro
+     packaging
+     setuptools
+-    setuptools-scm
+     wheel
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
+   ];
+ 
+   nativeCheckInputs = [
+     cmake
+     cython
+-    ninja
+-    path
++    git
+     pytestCheckHook
+     pytest-mock
+-    pytest-virtualenv
+     requests
+-    six
+     virtualenv
+   ];
+ 
+@@ -76,13 +83,10 @@ buildPythonPackage rec {
+     "test_hello_sdist"
+     "test_manifest_in_sdist"
+     "test_sdist_with_symlinks"
+-    # distutils.errors.DistutilsArgError: no commands supplied
+-    "test_invalid_command"
+-    "test_manifest_in_sdist"
+-    "test_no_command"
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/scikit-build/scikit-build/blob/${version}/CHANGES.rst";
+     description = "Improved build system generator for CPython C/C++/Fortran/Cython extensions";
+     homepage = "https://github.com/scikit-build/scikit-build";
+     license = with licenses; [ mit bsd2 ]; # BSD due to reuses of PyNE code
