@@ -1,54 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python310Packages.exceptiongroup: 1.1.0 -> 1.1.2
-Date: Tue, 18 Jul 2023 05:08:46 +0000
-Message-ID: <244111.patch.b6d093238c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python311Packages.pyudev: 0.24.0 -> 0.24.1
+Date: Tue, 18 Jul 2023 05:08:47 +0000
+Message-ID: <244111.patch.40e25a461271@nixpkgs.nixlore.dev>
 In-Reply-To: <244111@nixpkgs.nixlore.dev>
 References: <244111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/b6d093238c3980219b05c7e715ec72d2408fa2a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/40e25a4612717b829971f8c1bf43ed237881faef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/exceptiongroup/blob/1.1.2/CHANGES.rst
 ---
- .../python-modules/exceptiongroup/default.nix          | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pyudev/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
-index e6f40fa90ebd..61eef0a05abe 100644
---- a/pkgs/development/python-modules/exceptiongroup/default.nix
-+++ b/pkgs/development/python-modules/exceptiongroup/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/pyudev/default.nix b/pkgs/development/python-modules/pyudev/default.nix
+index 24f3b89a86f9..29b1e5f8d530 100644
+--- a/pkgs/development/python-modules/pyudev/default.nix
++++ b/pkgs/development/python-modules/pyudev/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "exceptiongroup";
--  version = "1.1.0";
-+  version = "1.1.2";
-   format = "pyproject";
+   pname = "pyudev";
+-  version = "0.24.0";
++  version = "0.24.1";
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "agronholm";
-     repo = "exceptiongroup";
-     rev = version;
--    hash = "sha256-XQcYYz4MOxWj9QlgM6KuwBaCHjYzGRkQw3cN5WBSnAo=";
-+    hash = "sha256-19taP6adzmO4zH2As1OTXeYNFj6KwjhxBr09X+SrZRk=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-sqOv4cmep1H4KWZSVX6sVZh02iobHsBiUXhwbsWjRfM=";
++    hash = "sha256-deVNNyGPWsRbDaHw/ZzF5SajysPvHPrUEM96sziwFHE=";
    };
  
-   nativeBuildInputs = [
-@@ -33,12 +33,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = if (pythonAtLeast "3.11") then [
--    # regression in 3.11.4
--    # https://github.com/agronholm/exceptiongroup/issues/64
--    "test_catch_handler_raises"
--  ] else null;
--
-   pythonImportsCheck = [
-     "exceptiongroup"
-   ];
+   postPatch = ''
