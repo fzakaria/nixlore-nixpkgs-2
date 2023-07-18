@@ -1,17 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: fix darwin build
-Date: Tue, 18 Jul 2023 08:50:02 +0000
-Message-ID: <242966.c1639804576@nixpkgs.nixlore.dev>
-In-Reply-To: <242966@nixpkgs.nixlore.dev>
-References: <242966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python3Packages.platformdirs:_3.5.1_?= =?utf-8?q?=E2=86=92_3.8.1?=
+Date: Tue, 18 Jul 2023 12:17:33 +0000
+Message-ID: <242935.closed.1689682653@nixpkgs.nixlore.dev>
+In-Reply-To: <242935@nixpkgs.nixlore.dev>
+References: <242935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242966#issuecomment-1639804576
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242935
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's not the usual `libiconv`/`Security` issue, it's something related to py0.
-
-Should we still add those, since these dependencies are used upstream?
+Closed.
