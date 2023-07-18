@@ -1,41 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python311Packages.flask-limiter: 3.1.0 -> 3.3.1
-Date: Tue, 18 Jul 2023 08:33:35 +0000
-Message-ID: <244135.patch.aade3b0c00ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python311Packages.devtools: 0.10.0 -> 0.11.0
+Date: Tue, 18 Jul 2023 08:33:36 +0000
+Message-ID: <244135.patch.6ac38ebe01db@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/aade3b0c00aeb84e884fc3e5fddf17c035d4133e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/6ac38ebe01db9e58ad33a8f4b9620a2dab98eb97
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/alisaifee/flask-limiter/compare/refs/tags/3.1.0...3.3.1
----
- pkgs/development/python-modules/flask-limiter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/samuelcolvin/python-devtools/compare/refs/tags/v0.10.0...v0.11.0
 
-diff --git a/pkgs/development/python-modules/flask-limiter/default.nix b/pkgs/development/python-modules/flask-limiter/default.nix
-index b83b41578db5..b32fc7b25afc 100644
---- a/pkgs/development/python-modules/flask-limiter/default.nix
-+++ b/pkgs/development/python-modules/flask-limiter/default.nix
-@@ -18,7 +18,7 @@
+Changelog: https://github.com/samuelcolvin/python-devtools/releases/tag/v0.11.0
+---
+ .../python-modules/devtools/default.nix         | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/devtools/default.nix b/pkgs/development/python-modules/devtools/default.nix
+index 79f8d3d5cbb9..ec386f8e0b29 100644
+--- a/pkgs/development/python-modules/devtools/default.nix
++++ b/pkgs/development/python-modules/devtools/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "flask-limiter";
--  version = "3.1.0";
-+  version = "3.3.1";
-   format = "setuptools";
+   pname = "devtools";
+-  version = "0.10.0";
++  version = "0.11.0";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "alisaifee";
-     repo = "flask-limiter";
-     rev = "refs/tags/${version}";
--    hash = "sha256-eAJRqyAH1j1NHYfagRZM2fPE6hm9+tJHD8FMqvgvMBI=";
-+    hash = "sha256-YDVZ/dD+TRJEnJRTRmGEB6EIkK5eQ5MdXh8FideoVDQ=";
+@@ -20,8 +20,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "samuelcolvin";
+     repo = "python-${pname}";
+-    rev = "v${version}";
+-    hash = "sha256-x9dL/FE94OixMAmjnmfzZUcYJBqE5P2AAIFsNJF0Fxo=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ogogXZnuSFkWktCin+cyefjqIbGFRBVIeOrZJAa3hOE=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
+@@ -47,10 +47,15 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Test for Windows32
+     "test_print_subprocess"
+-    # sensitive to timing
++    # Sensitive to timing
+     "test_multiple_not_verbose"
+-    # sensitive to interpreter output
+-    "test_simple_vars"
++    # Sensitive to interpreter output
++    "test_simple"
++  ];
++
++  disabledTestPaths = [
++    # pytester_pretty is not available in Nixpkgs
++    "tests/test_insert_assert.py"
+   ];
+ 
+   pythonImportsCheck = [
