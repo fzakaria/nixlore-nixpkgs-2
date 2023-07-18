@@ -1,77 +1,88 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python310Packages.openapi-schema-validator: 0.4.4 -> 0.6.0
-Date: Tue, 18 Jul 2023 08:34:21 +0000
-Message-ID: <244135.patch.21b9b3ad7e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python310Packages.openapi-spec-validator: 0.5.6 -> 0.6.0
+Date: Tue, 18 Jul 2023 08:34:22 +0000
+Message-ID: <244135.patch.23d55b922a17@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/21b9b3ad7e084693d8bc990e6f9e7cc255b14844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/23d55b922a176e9221f4dae111107fd3f8eb127a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-openapi/openapi-schema-validator/releases/tag/0.5.0
-https://github.com/python-openapi/openapi-schema-validator/releases/tag/0.6.0
+https://github.com/python-openapi/openapi-spec-validator/releases/tag/0.5.7
+https://github.com/p1c2u/openapi-spec-validator/releases/tag/0.6.0
 ---
- .../openapi-schema-validator/default.nix      | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ .../openapi-spec-validator/default.nix        | 27 +++++++------------
+ 1 file changed, 10 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-schema-validator/default.nix b/pkgs/development/python-modules/openapi-schema-validator/default.nix
-index 19b3e9cc3e74..39074543b42f 100644
---- a/pkgs/development/python-modules/openapi-schema-validator/default.nix
-+++ b/pkgs/development/python-modules/openapi-schema-validator/default.nix
-@@ -1,23 +1,32 @@
- { lib
+diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+index 5bcbca949fd1..847a9fdcbddf 100644
+--- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
++++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+@@ -2,6 +2,8 @@
  , buildPythonPackage
+ , pythonOlder
  , fetchFromGitHub
-+, pythonOlder
 +
 +# build-system
  , poetry-core
--, pytestCheckHook
--, isodate
-+
-+# propagates
- , jsonschema
-+, jsonschema-specifications
- , rfc3339-validator
-+
-+# tests
-+, pytestCheckHook
+ 
+ # propagates
+@@ -10,31 +12,30 @@
+ , jsonschema-spec
+ , lazy-object-proxy
+ , openapi-schema-validator
+-, pyyaml
+-
+-# optional
+-, requests
+ 
+ # tests
+-, mock
+ , pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "openapi-schema-validator";
--  version = "0.4.4";
+   pname = "openapi-spec-validator";
+-  version = "0.5.6";
 +  version = "0.6.0";
    format = "pyproject";
  
+-  disabled = pythonOlder "3.7";
 +  disabled = pythonOlder "3.8";
-+
+ 
+   # no tests via pypi sdist
    src = fetchFromGitHub {
      owner = "p1c2u";
-     repo = pname;
+-    repo = pname;
++    repo = "openapi-spec-validator";
      rev = "refs/tags/${version}";
--    hash = "sha256-2XTCdp9dfzhNKCpq71pt7yEZm9abiEmFHD/114W+jOQ=";
-+    hash = "sha256-859v6KqIRfUq4d/KbkvGnGqlxz6BXTl+tKQHPhtkTH0=";
+-    hash = "sha256-BIGHaZhrEc7wcIesBIXdVRzozllCNOz67V+LmQfZ8oY=";
++    hash = "sha256-sGr4dH6Twyi4OeCAXZiboN75dYZ6wJ0pWMzV9zOfee0=";
    };
  
-   postPatch = ''
-@@ -30,6 +39,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     jsonschema
-+    jsonschema-specifications
-     rfc3339-validator
++  postPatch = ''
++    sed -i '/--cov/d' pyproject.toml
++  '';
++
+   nativeBuildInputs = [
+     poetry-core
+   ];
+@@ -48,14 +49,6 @@ buildPythonPackage rec {
+     importlib-resources
    ];
  
-@@ -40,6 +50,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "openapi_schema_validator" ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/python-openapi/openapi-schema-validator/releases/tag/${version}";
-     description = "Validates OpenAPI schema against the OpenAPI Schema Specification v3.0";
-     homepage = "https://github.com/p1c2u/openapi-schema-validator";
-     license = licenses.bsd3;
+-  passthru.optional-dependencies.requests = [
+-    requests
+-  ];
+-
+-  preCheck = ''
+-    sed -i '/--cov/d' pyproject.toml
+-  '';
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
