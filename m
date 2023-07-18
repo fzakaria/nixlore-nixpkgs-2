@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: use -fwrapv instead of -fno-strict-overflow in clang
-Date: Tue, 18 Jul 2023 06:27:39 +0000
-Message-ID: <243595.rc1266290273@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 06:42:25 +0000
+Message-ID: <243595.rc1266304141@nixpkgs.nixlore.dev>
 In-Reply-To: <243595.rc1266289922@nixpkgs.nixlore.dev>
 References: <243595@nixpkgs.nixlore.dev> <243595.rc1266289922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243595#discussion_r1266290273
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243595#discussion_r1266304141
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # explicitly, so we side step that by doing the conversion here.
 > +        hardeningCFlags+=('-fwrapv')
 
-Or a better link if you can find one.
+Thank you for your review. I appreciate it.
