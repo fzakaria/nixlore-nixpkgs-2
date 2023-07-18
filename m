@@ -1,25 +1,24 @@
-From: "Foxboron" <Foxboron@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-tpm: init at unstable-2023-05-02
-Date: Tue, 18 Jul 2023 12:33:16 +0000
-Message-ID: <237801.c1640127967@nixpkgs.nixlore.dev>
-In-Reply-To: <237801@nixpkgs.nixlore.dev>
-References: <237801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.altair: 4.2.2 -> 5.0.1
+Date: Tue, 18 Jul 2023 12:47:02 +0000
+Message-ID: <237915.c1640149619@nixpkgs.nixlore.dev>
+In-Reply-To: <237915@nixpkgs.nixlore.dev>
+References: <237915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237801#issuecomment-1640127967
-X-GitHub-Login: Foxboron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237915#issuecomment-1640149619
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I didn't know if there will be a stable release any time soon.
+Result of `nixpkgs-review pr 237915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You can just ask. I'm *extremely* reachable over email, matrix, IRC and whatever platform. This is a bad reason for packaging experimental software.
+  6 packages built:
 
->Also, people know it's unstable/experimental by the version name (unstable-*). 
-
-Unstable/experimental implies the distro is unstable or experimental, not that the packaged software is.
-
->And you kinda just expect people to go to the software's page and read about it and its state before using it, especially for security related software.
-
-I... think this is bogus. nixpkgs works as a software library and framework. People are using code to interface with the software. There is already code using age for credential encryption in NixOS and if people add `tpm = true;` to a config they would not be able to figure out the intent of `age-plugin-tpm`.
+- python310Packages.altair
+- python310Packages.altair.dist
+- python311Packages.altair
+- python311Packages.altair.dist
+- streamlit
+- streamlit.dist
