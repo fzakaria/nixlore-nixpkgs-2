@@ -1,100 +1,80 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python310Packages.calver: move tests to passthru.tests
-Date: Tue, 18 Jul 2023 08:34:03 +0000
-Message-ID: <244135.patch.052f5aea580d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python310Packages.hatchling: 0.13.0 -> 0.18.0
+Date: Tue, 18 Jul 2023 08:34:04 +0000
+Message-ID: <244135.patch.a020d64376be@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/052f5aea580dd5a10d179fe682f521f28c3bb5d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/a020d64376be75d2ca78a57b926036dcf41844e1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to avoid infinite recursion with hatchling update
----
- .../python-modules/calver/default.nix         | 72 ++++++++++---------
- 1 file changed, 39 insertions(+), 33 deletions(-)
+required because jsonschema using a new classifier 0.13.0 does not know
 
-diff --git a/pkgs/development/python-modules/calver/default.nix b/pkgs/development/python-modules/calver/default.nix
-index 398e07b39df8..4b400f218739 100644
---- a/pkgs/development/python-modules/calver/default.nix
-+++ b/pkgs/development/python-modules/calver/default.nix
-@@ -6,37 +6,43 @@
- , pytestCheckHook
+Changelog: https://github.com/pypa/hatch/releases
+---
+ .../python-modules/hatchling/default.nix       | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
+index 35187aff512d..8a886112fed9 100644
+--- a/pkgs/development/python-modules/hatchling/default.nix
++++ b/pkgs/development/python-modules/hatchling/default.nix
+@@ -5,11 +5,11 @@
+ 
+ # runtime
+ , editables
+-, importlib-metadata # < 3.8
+ , packaging
+ , pathspec
+ , pluggy
+ , tomli
++, trove-classifiers
+ 
+ # tests
+ , build
+@@ -18,27 +18,24 @@
+ , virtualenv
  }:
  
--buildPythonPackage rec {
--  pname = "calver";
--  version = "2022.06.26";
--
--  disabled = pythonOlder "3.5";
--
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "di";
--    repo = "calver";
--    rev = version;
--    hash = "sha256-YaXTkeUazwzghCX96Wfx39hGvukWKtHMLLeyF9OeiZI=";
--  };
--
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "version=calver_version(True)" 'version="${version}"'
--  '';
--
--  nativeCheckInputs = [
--    pretend
--    pytestCheckHook
--  ];
--
--  pythonImportsCheck = [ "calver" ];
--
--  meta = {
--    description = "Setuptools extension for CalVer package versions";
--    homepage = "https://github.com/di/calver";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ dotlambda ];
-+let
-+  self = buildPythonPackage rec {
-+    pname = "calver";
-+    version = "2022.06.26";
-+    format = "setuptools";
-+
-+    disabled = pythonOlder "3.5";
-+
-+    src = fetchFromGitHub {
-+      owner = "di";
-+      repo = "calver";
-+      rev = version;
-+      hash = "sha256-YaXTkeUazwzghCX96Wfx39hGvukWKtHMLLeyF9OeiZI=";
-+    };
-+
-+    postPatch = ''
-+      substituteInPlace setup.py \
-+        --replace "version=calver_version(True)" 'version="${version}"'
-+    '';
-+
-+    doCheck = false; # avoid infinite recursion with hatchling
-+
-+    nativeCheckInputs = [
-+      pretend
-+      pytestCheckHook
-+    ];
-+
-+    pythonImportsCheck = [ "calver" ];
-+
-+    passthru.tests.calver = self.overridePythonAttrs { doCheck = true; };
-+
-+    meta = {
-+      description = "Setuptools extension for CalVer package versions";
-+      homepage = "https://github.com/di/calver";
-+      license = lib.licenses.asl20;
-+      maintainers = with lib.maintainers; [ dotlambda ];
-+    };
+-let
++buildPythonPackage rec {
+   pname = "hatchling";
+-  version = "1.13.0";
+-in
+-buildPythonPackage {
+-  inherit pname version;
++  version = "1.18.0";
+   format = "pyproject";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-+NJ1osxyBzUoa3wuK8NdoFdh5tNpXC+kFlUDlfEMU8c=";
++    hash = "sha256-UOmcMRDOCvw/e9ut/xxxwXdY5HZzHCdgeUDPpmhkico=";
    };
--}
-+in
-+  self
+ 
+-  # listed in backend/src/hatchling/ouroboros.py
++  # listed in backend/pyproject.toml
+   propagatedBuildInputs = [
+     editables
+     packaging
+     pathspec
+     pluggy
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    importlib-metadata
++    trove-classifiers
+   ] ++ lib.optionals (pythonOlder "3.11") [
+     tomli
+   ];
+@@ -54,7 +51,6 @@ buildPythonPackage {
+   # listed in /backend/tests/downstream/requirements.txt
+   nativeCheckInputs = [
+     build
+-    packaging
+     requests
+     virtualenv
+   ];
