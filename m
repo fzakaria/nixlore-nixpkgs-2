@@ -1,104 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python310Packages.cairocffi: 1.4.0 -> 1.5.1
-Date: Tue, 18 Jul 2023 08:34:13 +0000
-Message-ID: <244135.patch.b9012fdfc677@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] maturin: remove seemingly unused dbus buildInput
+Date: Tue, 18 Jul 2023 08:34:14 +0000
+Message-ID: <244135.patch.43c941588e71@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/b9012fdfc6772418017b797a63a3002a756e634e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/43c941588e716f0e2c63b390e16dfe34edaf93a4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Kozea/cairocffi/blob/v1.5.1/NEWS.rst
 ---
- .../python-modules/cairocffi/default.nix      | 44 +++++++------------
- 1 file changed, 16 insertions(+), 28 deletions(-)
+ pkgs/development/tools/rust/maturin/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cairocffi/default.nix b/pkgs/development/python-modules/cairocffi/default.nix
-index 1eaed132fc6d..ff79eacf99b8 100644
---- a/pkgs/development/python-modules/cairocffi/default.nix
-+++ b/pkgs/development/python-modules/cairocffi/default.nix
-@@ -8,27 +8,28 @@
- , makeFontsConf
- , freefont_ttf
- , pikepdf
--, pytest
--, glibcLocales
-+, pytestCheckHook
- , cairo
- , cffi
- , numpy
- , withXcffib ? false
- , xcffib
--, python
- , glib
- , gdk-pixbuf
-+, setuptools
+diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
+index eb2bf54f299b..6542dacbe9e7 100644
+--- a/pkgs/development/tools/rust/maturin/default.nix
++++ b/pkgs/development/tools/rust/maturin/default.nix
+@@ -3,8 +3,6 @@
+ , stdenv
+ , fetchFromGitHub
+ , rustPlatform
+-, pkg-config
+-, dbus
+ , libiconv
+ , Security
  }:
+@@ -22,10 +20,7 @@ rustPlatform.buildRustPackage rec {
  
- buildPythonPackage rec {
-   pname = "cairocffi";
--  version = "1.4.0";
-+  version = "1.5.1";
+   cargoHash = "sha256-EGgVPRaofia+AwXSr6X4Aa8jbk5qDkXg1XvMoEp0qMQ=";
  
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.7";
-+
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UJM5syzNjXsAwiBMMnNs3njbU6MuahYtMSR40lYmzZo=";
-+    hash = "sha256-Bxq3ty41MzALC/1VpSBWtP/cHtbmVneeKs7Ztwm4opU=";
-   };
- 
-   patches = [
-@@ -43,36 +44,23 @@ buildPythonPackage rec {
-     ./fix_test_scaled_font.patch
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "pytest-runner" "" \
--      --replace "pytest-cov" "" \
--      --replace "pytest-flake8" "" \
--      --replace "pytest-isort" "" \
--      --replace "--flake8 --isort" ""
--  '';
+-  nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
 -
--  LC_ALL = "en_US.UTF-8";
--
--  # checkPhase require at least one 'normal' font and one 'monospace',
--  # otherwise glyph tests fails
--  FONTCONFIG_FILE = makeFontsConf {
--    fontDirectories = [ freefont_ttf ];
--  };
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
+-  buildInputs = lib.optionals stdenv.isLinux [ dbus ]
+-    ++ lib.optionals stdenv.isDarwin [ Security libiconv ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Security libiconv ];
  
-   propagatedNativeBuildInputs = [ cffi ];
- 
-   propagatedBuildInputs = [ cairo cffi ]
-     ++ lib.optional withXcffib xcffib;
- 
--  # pytestCheckHook does not work
--  nativeCheckInputs = [ numpy pikepdf pytest glibcLocales ];
--
--  checkPhase = ''
--    py.test $out/${python.sitePackages}
--  '';
-+  nativeCheckInputs = [
-+    numpy
-+    pikepdf
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/Kozea/cairocffi/blob/v${version}/NEWS.rst";
-     homepage = "https://github.com/SimonSapin/cairocffi";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
+   # Requires network access, fails in sandbox.
+   doCheck = false;
