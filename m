@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python310Packages.dj-rest-auth: 3.0.0 -> 4.0.1
-Date: Tue, 18 Jul 2023 08:33:41 +0000
-Message-ID: <244135.patch.39b470e1189b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python310Packages.httpcore: add passthru.tests
+Date: Tue, 18 Jul 2023 08:33:42 +0000
+Message-ID: <244135.patch.de8fad0e43aa@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/39b470e1189bb23998ee46384ab5e26ab3ab4396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/de8fad0e43aaf15e95d0f597eb984811ee5f20a1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dj-rest-auth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/httpcore/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dj-rest-auth/default.nix b/pkgs/development/python-modules/dj-rest-auth/default.nix
-index 2abee722b97e..a2219ae22cc5 100644
---- a/pkgs/development/python-modules/dj-rest-auth/default.nix
-+++ b/pkgs/development/python-modules/dj-rest-auth/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/httpcore/default.nix b/pkgs/development/python-modules/httpcore/default.nix
+index 52f0c3fae1ef..9f3905f55182 100644
+--- a/pkgs/development/python-modules/httpcore/default.nix
++++ b/pkgs/development/python-modules/httpcore/default.nix
+@@ -13,6 +13,9 @@
+ , pythonOlder
+ , sniffio
+ , socksio
++# for passthru.tests
++, httpx
++, httpx-socks
+ }:
  
  buildPythonPackage rec {
-   pname = "dj-rest-auth";
--  version = "3.0.0";
-+  version = "4.0.1";
+@@ -70,6 +73,10 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "iMerica";
-     repo = "dj-rest-auth";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wkbFUrvKhdp2Hd4QkXAvhMiaqSXFD/fgIw03nLPaO5I=";
-+    hash = "sha256-+ladx0b/bvvUW8zLjtG8IiWWdfPTqqm/KYbEK9uiFaU=";
-   };
+   __darwinAllowLocalNetworking = true;
  
-   postPatch = ''
++  passthru.tests = {
++    inherit httpx httpx-socks;
++  };
++
+   meta = with lib; {
+     changelog = "https://github.com/encode/httpcore/releases/tag/${version}";
+     description = "A minimal low-level HTTP client";
