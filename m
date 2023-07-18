@@ -1,17 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ecryptfs
-Date: Tue, 18 Jul 2023 03:40:55 +0000
-Message-ID: <231554.c1639305374@nixpkgs.nixlore.dev>
-In-Reply-To: <231554@nixpkgs.nixlore.dev>
-References: <231554@nixpkgs.nixlore.dev>
+Subject: Re: Add nixpkgs tooling for `pnpm-lock.yaml`
+Date: Tue, 18 Jul 2023 22:43:41 +0000
+Message-ID: <231513.c1641083896@nixpkgs.nixlore.dev>
+In-Reply-To: <231513@nixpkgs.nixlore.dev>
+References: <231513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231554#issuecomment-1639305374
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231513#issuecomment-1641083896
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For others having the same problems:
+I'm not proud of it, but I hacked pnpm-lock-export to support converting the newer lock file to a yarn lock: https://github.com/adamcstephens/pnpm-lock-export/commit/d1a0fcfd39099e66c6eecf3896dadf624b6d3da1
 
-[`gocryptfs`](https://nuetzlich.net/gocryptfs/) is packaged in nixpkgs and a modern alternative to ecryptfs/EncFS.
+I'm a bit over my head here, but I am able to convert the woodpecker lock, which was my goal.
