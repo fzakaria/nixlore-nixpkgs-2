@@ -1,30 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python310Packages.twisted: disable failing test due to pyopenssl update
-Date: Tue, 18 Jul 2023 08:34:10 +0000
-Message-ID: <244135.patch.1ee622b10fca@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python310Packages.keyring: 23.13.1 -> 24.2.0
+Date: Tue, 18 Jul 2023 08:34:11 +0000
+Message-ID: <244135.patch.2e5cb27eb9ce@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/1ee622b10fcafcf2343960e3ffae0169afc59804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/2e5cb27eb9ced8da9ce8cbeaca13d15785c841fd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jaraco/keyring/blob/v24.2.0/NEWS.rst
 ---
- pkgs/development/python-modules/twisted/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/keyring/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index 7b12ef05facc..582a9e0f5636 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -111,6 +111,7 @@ buildPythonPackage rec {
-     echo 'ListingTests.test_oldFile.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
-     echo 'ListingTests.test_oldSingleDigitDayOfMonth.skip = "Timezone issue"'>> src/twisted/conch/test/test_cftp.py
+diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
+index c729e1da5362..1905434759a2 100644
+--- a/pkgs/development/python-modules/keyring/default.nix
++++ b/pkgs/development/python-modules/keyring/default.nix
+@@ -14,13 +14,13 @@
  
-+    echo 'WrapClientTLSParserTests.test_tls.skip = "pyopenssl update"' >> src/twisted/internet/test/test_endpoints.py
-     echo 'UNIXTestsBuilder_AsyncioSelectorReactorTests.test_sendFileDescriptorTriggersPauseProducing.skip = "sendFileDescriptor producer was not paused"'>> src/twisted/internet/test/test_unix.py
-     echo 'UNIXTestsBuilder_SelectReactorTests.test_sendFileDescriptorTriggersPauseProducing.skip = "sendFileDescriptor producer was not paused"'>> src/twisted/internet/test/test_unix.py
+ buildPythonPackage rec {
+   pname = "keyring";
+-  version = "23.13.1";
++  version = "24.2.0";
+   format = "pyproject";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ui4VqbNeIZCNCq9OCkesxS1q4zRE3w2itJ1BpG721ng=";
++    hash = "sha256-ygdGoZ7EISGfTXE/hI+il6ZhqKjBUEhn5Vv7XgkJFQk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Store and access your passwords safely";
+     homepage    = "https://github.com/jaraco/keyring";
+-    changelog   = "https://github.com/jaraco/keyring/blob/v${version}/CHANGES.rst";
++    changelog   = "https://github.com/jaraco/keyring/blob/v${version}/NEWS.rst";
+     license     = licenses.mit;
+     maintainers = with maintainers; [ lovek323 dotlambda ];
+     platforms   = platforms.unix;
