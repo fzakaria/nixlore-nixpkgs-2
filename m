@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsar: 1.106.0 -> 1.107.1
-Date: Tue, 18 Jul 2023 01:01:21 +0000
-Message-ID: <243972.merged.1689642081@nixpkgs.nixlore.dev>
-In-Reply-To: <243972@nixpkgs.nixlore.dev>
-References: <243972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.webargs: 8.2.0 -> 8.3.0
+Date: Tue, 18 Jul 2023 01:02:16 +0000
+Message-ID: <243968.r1533923542@nixpkgs.nixlore.dev>
+In-Reply-To: <243968@nixpkgs.nixlore.dev>
+References: <243968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243968#pullrequestreview-1533923542
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c047991804599db884dc28b84e0e16a9524088bb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
