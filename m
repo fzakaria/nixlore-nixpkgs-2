@@ -1,38 +1,54 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python310Packages.click: 8.1.3 -> 8.1.6
-Date: Tue, 18 Jul 2023 08:34:16 +0000
-Message-ID: <244135.patch.61f5fbb485c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3.pkgs.numpy: 1.24.2 -> 1.25.1
+Date: Tue, 18 Jul 2023 08:34:17 +0000
+Message-ID: <244135.patch.55717243edb5@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/61f5fbb485c7471889098dede354196195834e27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/55717243edb5034161455ffbf679a5890332232c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://click.palletsprojects.com/en/8.1.x/changes/#version-8-1-6
+Fixes #240510 .
 ---
- pkgs/development/python-modules/click/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/numpy/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
-index 6844cfb649a0..6d748af8b5a2 100644
---- a/pkgs/development/python-modules/click/default.nix
-+++ b/pkgs/development/python-modules/click/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "click";
--  version = "8.1.3";
-+  version = "8.1.6";
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 134dd5c98a3f..20019633d8ca 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -41,14 +41,14 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.24.2";
++  version = "1.25.1";
+   format = "setuptools";
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-doLcivswKXABZ0V16gDRgU2AjWo2r0Fagr1IHTe6e44=";
-+    hash = "sha256-SO6EmVGRlSegRb/jv3uqipWcQjE04aW5jAXCC6daHL0=";
+     extension = "tar.gz";
+-    hash = "sha256-ADqfUw6IDLLNF3y6GvciC5qkLe+cSvwqL8Pua+frKyI=";
++    hash = "sha256-mjqfOmFIDMCGEXtCaovYaGnCE/xAcuYG8BxOS2brkr8=";
    };
  
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
+   patches = [
+@@ -59,13 +59,6 @@ in buildPythonPackage rec {
+       hash = "sha256-6Dbmf/RWvQJPTIjvchVaywHGcKCsgap/0wAp5WswuCo=";
+     })
+ 
+-    # Backport from 1.25. `platform.machine` returns `arm64` on aarch64-darwin, which causes
+-    # differing results between `_selected_real_kind_func` and Fortran’s `selected_real_kind`.
+-    (fetchpatch {
+-      url = "https://github.com/numpy/numpy/commit/afcedf4b63f4a94187e6995c2adea0da3bb18e83.patch";
+-      hash = "sha256-cxBoimX5a9wC2qUIGAo5o/M2E9+eV63bV2/wLmfDYKg=";
+-    })
+-
+     # Disable `numpy/core/tests/test_umath.py::TestComplexFunctions::test_loss_of_precision[complex256]`
+     # on x86_64-darwin because it fails under Rosetta 2 due to issues with trig functions and
+     # 80-bit long double complex numbers.
