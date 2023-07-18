@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-fzf: unstable-2022-08-02 -> unstable-2023-07-06
-Date: Tue, 18 Jul 2023 17:11:57 +0000
-Message-ID: <244192.c1640636430@nixpkgs.nixlore.dev>
-In-Reply-To: <244192@nixpkgs.nixlore.dev>
-References: <244192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init: chromium darwin
+Date: Tue, 18 Jul 2023 17:12:18 +0000
+Message-ID: <244152.rc1267084049@nixpkgs.nixlore.dev>
+In-Reply-To: <244152.r1535534298@nixpkgs.nixlore.dev>
+References: <244152@nixpkgs.nixlore.dev> <244152.r1535534298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244192#issuecomment-1640636430
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1267084049
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/build-support/make-darwin-app/default.nix b/pkgs/build-support/make-darwin-app/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +      # expects a .app folder in the source folder
+> +      mkdir $out/Applications
+> +      cp -r ${appName}.app/ $appDir
+> +    fi
+> +
+> +    # Make application available in bin/
+> +    if [[ "${toString wrapBinary}" = "1" ]] ; then
+> +      makeWrapper $binDir/${binaryName} $out/bin/${pname}
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2431
+Do we have any idea why? Is this about the binary not having execute permissions or something?
