@@ -1,19 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.prophet: init at 1.1.4
-Date: Tue, 18 Jul 2023 13:43:50 +0000
-Message-ID: <242952.c1640256000@nixpkgs.nixlore.dev>
-In-Reply-To: <242952@nixpkgs.nixlore.dev>
-References: <242952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-arango: Add setuptools to propagatedBuildInputs
+Date: Tue, 18 Jul 2023 13:45:14 +0000
+Message-ID: <242981.c1640258264@nixpkgs.nixlore.dev>
+In-Reply-To: <242981@nixpkgs.nixlore.dev>
+References: <242981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242952#issuecomment-1640256000
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242981#issuecomment-1640258264
+X-GitHub-Login: mihaimaruseac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't need to prepare VMs because it's too hard.
-It is bad that this makes it difficult to contribute to nixpkgs.
+> lgtm; but can you add `pythonImportsCheck` to avoid this happening in the future?
 
-I think that is a reasonable approach for now.
-I will check it later.
+It is already there, on line 131/133
