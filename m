@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix decrypting credentials after update
-Date: Wed, 12 Jul 2023 09:25:30 +0000
-Message-ID: <233369.c1632162280@nixpkgs.nixlore.dev>
-In-Reply-To: <233369@nixpkgs.nixlore.dev>
-References: <233369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
+Date: Tue, 18 Jul 2023 12:08:19 +0000
+Message-ID: <233386.c1640091799@nixpkgs.nixlore.dev>
+In-Reply-To: <233386@nixpkgs.nixlore.dev>
+References: <233386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233369#issuecomment-1632162280
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386#issuecomment-1640091799
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #243034
+So what is the status of this?
