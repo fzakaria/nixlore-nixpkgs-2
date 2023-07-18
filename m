@@ -1,49 +1,84 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python310Packages.keyring: 23.13.1 -> 24.2.0
-Date: Tue, 18 Jul 2023 08:34:11 +0000
-Message-ID: <244135.patch.2e5cb27eb9ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python310Packages.pikepdf: 7.2.0 -> 8.1.1
+Date: Tue, 18 Jul 2023 08:34:12 +0000
+Message-ID: <244135.patch.895e78a474b1@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/2e5cb27eb9ced8da9ce8cbeaca13d15785c841fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/895e78a474b1470ea6bf38bc043c780dcafb9e36
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jaraco/keyring/blob/v24.2.0/NEWS.rst
----
- pkgs/development/python-modules/keyring/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/pikepdf/pikepdf/compare/v7.2.0...v8.1.1
 
-diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
-index c729e1da5362..1905434759a2 100644
---- a/pkgs/development/python-modules/keyring/default.nix
-+++ b/pkgs/development/python-modules/keyring/default.nix
-@@ -14,13 +14,13 @@
+Changelog: https://github.com/pikepdf/pikepdf/blob/v8.1.1/docs/releasenotes/version8.rst
+---
+ pkgs/development/python-modules/pikepdf/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 5c2fd2314659..94b7c71492fa 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -4,7 +4,6 @@
+ , fetchFromGitHub
+ , hypothesis
+ , pythonOlder
+-, importlib-metadata
+ , jbig2dec
+ , deprecation
+ , lxml
+@@ -19,14 +18,13 @@
+ , python-xmp-toolkit
+ , qpdf
+ , setuptools
+-, setuptools-scm
+ , substituteAll
+ , wheel
+ }:
  
  buildPythonPackage rec {
-   pname = "keyring";
--  version = "23.13.1";
-+  version = "24.2.0";
+   pname = "pikepdf";
+-  version = "7.2.0";
++  version = "8.1.1";
    format = "pyproject";
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ui4VqbNeIZCNCq9OCkesxS1q4zRE3w2itJ1BpG721ng=";
-+    hash = "sha256-ygdGoZ7EISGfTXE/hI+il6ZhqKjBUEhn5Vv7XgkJFQk=";
+   disabled = pythonOlder "3.8";
+@@ -41,7 +39,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-acGIhIWC1nUQiN0iwb1kLKxz+ytIqYIW4VXF45Tx50g=";
++    hash = "sha256-8WXY+DO2KTIW0JHxDRe4F2xnuowNTdKaIyXLh958kzo=";
    };
  
+   patches = [
+@@ -57,8 +55,6 @@ buildPythonPackage rec {
+       --replace "shims_enabled = not cflags_defined" "shims_enabled = False"
+   '';
+ 
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-
+   buildInputs = [
+     qpdf
+   ];
+@@ -66,7 +62,6 @@ buildPythonPackage rec {
    nativeBuildInputs = [
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Store and access your passwords safely";
-     homepage    = "https://github.com/jaraco/keyring";
--    changelog   = "https://github.com/jaraco/keyring/blob/v${version}/CHANGES.rst";
-+    changelog   = "https://github.com/jaraco/keyring/blob/v${version}/NEWS.rst";
-     license     = licenses.mit;
-     maintainers = with maintainers; [ lovek323 dotlambda ];
-     platforms   = platforms.unix;
+     pybind11
+     setuptools
+-    setuptools-scm
+     wheel
+   ];
+ 
+@@ -85,8 +80,6 @@ buildPythonPackage rec {
+     lxml
+     packaging
+     pillow
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    importlib-metadata
+   ];
+ 
+   pythonImportsCheck = [ "pikepdf" ];
