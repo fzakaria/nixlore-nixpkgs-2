@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sssd: address some of the points mentioned in #206260
-Date: Tue, 18 Jul 2023 11:12:46 +0000
-Message-ID: <206273.c1640020526@nixpkgs.nixlore.dev>
-In-Reply-To: <206273@nixpkgs.nixlore.dev>
-References: <206273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba-wsdd: Add `openFirewall` option
+Date: Tue, 18 Jul 2023 17:14:43 +0000
+Message-ID: <206088.c1640640652@nixpkgs.nixlore.dev>
+In-Reply-To: <206088@nixpkgs.nixlore.dev>
+References: <206088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206273#issuecomment-1640020526
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206088#issuecomment-1640640652
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #244149
+Sorry for not following up, but as #243366 was merged I can close this PR.
