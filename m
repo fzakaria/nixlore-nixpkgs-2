@@ -1,39 +1,46 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3.pkgs.meson-python: 0.12.1 -> 0.13.1
-Date: Tue, 18 Jul 2023 08:33:52 +0000
-Message-ID: <244135.patch.4c772b984f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3.pkgs.meson-python: populate python build flags with $mesonFlags
+Date: Tue, 18 Jul 2023 08:33:53 +0000
+Message-ID: <244135.patch.70d182be3fd4@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/4c772b984f5648d05b701c4ac36ee4157aa775ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/70d182be3fd458c42dd196dadd971f5f5abdf608
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mesonbuild/meson-python/blob/0.13.1/CHANGELOG.rst
 ---
- pkgs/development/python-modules/meson-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/meson-python/add-build-flags.sh          | 6 ++++++
+ pkgs/development/python-modules/meson-python/default.nix    | 3 +++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 pkgs/development/python-modules/meson-python/add-build-flags.sh
 
+diff --git a/pkgs/development/python-modules/meson-python/add-build-flags.sh b/pkgs/development/python-modules/meson-python/add-build-flags.sh
+new file mode 100644
+index 000000000000..d2535d1fd59a
+--- /dev/null
++++ b/pkgs/development/python-modules/meson-python/add-build-flags.sh
+@@ -0,0 +1,6 @@
++# Add all of mesonFlags to -Csetup-args for pypa builds
++for f in $mesonFlags; do
++  pypaBuildFlags+=" -Csetup-args=$f"
++  # This requires pip>23.0.1, see: https://meson-python.readthedocs.io/en/latest/how-to-guides/config-settings.html
++  pipBuildFlags+=" --config-settings=setup-args=$f"
++done
 diff --git a/pkgs/development/python-modules/meson-python/default.nix b/pkgs/development/python-modules/meson-python/default.nix
-index 20008b2b5341..77e8cf65735a 100644
+index 77e8cf65735a..866512a4cfdd 100644
 --- a/pkgs/development/python-modules/meson-python/default.nix
 +++ b/pkgs/development/python-modules/meson-python/default.nix
-@@ -13,13 +13,13 @@
+@@ -39,6 +39,9 @@ buildPythonPackage rec {
+   ] ++ lib.optionals (pythonOlder "3.10") [
+     typing-extensions
+   ];
++  setupHooks = [
++    ./add-build-flags.sh
++  ];
  
- buildPythonPackage rec {
-   pname = "meson-python";
--  version = "0.12.1";
-+  version = "0.13.1";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "meson_python";
--    hash = "sha256-PVs+WB1wpYqXucEWp16Xp2zEtMfnX6Blj8g5I3Hi8sI=";
-+    hash = "sha256-Y7MXAAFCXEL6TP7a25BRy9KJJf+O7XxA02ugCZ48dhg=";
-   };
- 
-   nativeBuildInputs = [
+   # Ugly work-around. Drop ninja dependency.
+   # We already have ninja, but it comes without METADATA.
