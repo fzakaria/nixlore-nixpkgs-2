@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jupyter extensions
-Date: Tue, 18 Jul 2023 22:20:28 +0000
-Message-ID: <243220.rc1267353904@nixpkgs.nixlore.dev>
-In-Reply-To: <243220.patch.6eb2c2fddb0c@nixpkgs.nixlore.dev>
-References: <243220@nixpkgs.nixlore.dev> <243220.patch.6eb2c2fddb0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-desktop: add missing gsettings schemas on kaccess
+Date: Tue, 18 Jul 2023 22:22:13 +0000
+Message-ID: <243088.rc1267354842@nixpkgs.nixlore.dev>
+In-Reply-To: <243088.rc1263878242@nixpkgs.nixlore.dev>
+References: <243088@nixpkgs.nixlore.dev> <243088.rc1263878242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243220#discussion_r1267353904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243088#discussion_r1267354842
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix b/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+> @@ -122,19 +129,20 @@ mkDerivation {
 > [...]
-> +    owner = "jupyter-contrib";
-> +    repo = "jupyter_nbextensions_configurator";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-ovKYHATRAC5a5qTMv32ohU2gJd15/fRKXa5HI0zGp/0=";
-> +  };
+>      sed -i "''${!outputBin}/share/plasma/shells/org.kde.plasma.desktop/contents/defaults" \
+>          -e 's/Containment=org.kde.desktopcontainment/Containment=org.kde.plasma.folder/'
+>    '';
+> +  postFixup = ''
+> +    # put in postFixup for preventing wrapQtAppsHook wrapping wrapper wrapper
 > +
-> +  propagatedBuildInputs = [ jupyter-contrib-core ];
-> +
+> +    # wrap kacces with wrapped gsettings so it can access accessibility schemas
+> +    # double wrapping kaccess here because wrapping everything in plasma-desktop with qtWrapperArgs would be overkill
 
-https://github.com/Jupyter-contrib/jupyter_nbextensions_configurator/tree/master/tests
+argv0 is often wrong at the second layer of wrapping
