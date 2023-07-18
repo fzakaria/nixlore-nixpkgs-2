@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.7 -> 1.39.8
-Date: Tue, 18 Jul 2023 06:38:28 +0000
-Message-ID: <244119.c1639591743@nixpkgs.nixlore.dev>
-In-Reply-To: <244119@nixpkgs.nixlore.dev>
-References: <244119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.extensions.sharedLibrary: do not `throw`
+Date: Tue, 18 Jul 2023 06:40:48 +0000
+Message-ID: <244118.c1639593977@nixpkgs.nixlore.dev>
+In-Reply-To: <244118@nixpkgs.nixlore.dev>
+References: <244118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244119#issuecomment-1639591743
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244118#issuecomment-1639593977
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244119` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Updated to implement [@trofi's suggestion](https://github.com/NixOS/nixpkgs/pull/244118#issuecomment-1639575805), but using `lib.optionalAttrs` instead of dynamic attributes.
 
-  1 package built:
-
-- omnisharp-roslyn
+No drv-hash change (or eval failure) with `NIX_VALIDATE_EVAL_NONDETERMINISM=1` for all my usual builds (mips, powerpc, aarch64, x86_64) as well as `tests.cross.sanity`.
