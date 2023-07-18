@@ -1,29 +1,23 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: util-linuxMinimal
-Date: Tue, 18 Jul 2023 11:46:18 +0000
-Message-ID: <244000.c1640063320@nixpkgs.nixlore.dev>
-In-Reply-To: <244000@nixpkgs.nixlore.dev>
-References: <244000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] vulkan-sdk: 1.3.254 -> 1.3.257
+Date: Tue, 18 Jul 2023 12:00:35 +0000
+Message-ID: <243780.rc1266668399@nixpkgs.nixlore.dev>
+In-Reply-To: <243780.rc1265573686@nixpkgs.nixlore.dev>
+References: <243780@nixpkgs.nixlore.dev> <243780.rc1265573686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244000#issuecomment-1640063320
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780#discussion_r1266668399
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't just affecting `util-linuxMinimal`, I also get it for `util-linux`:
-```
-error: builder for '/nix/store/ahnhcwziwkh47rf1d212l523lfl4ns3j-util-linux-2.39.drv' failed to produce output path for output 'mount' at '/nix/store/dl914ycgicna9b9nvkzsfg179iimhx8s-util-linux-2.39-mount'
-```
+> diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
+> @@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+>      owner = "KhronosGroup";
+>      repo = "Vulkan-ValidationLayers";
+>      rev = "v${version}";
+> -    hash = "sha256-hh/lCXSKq8xmygVsFFOGu79DvBvBPcc1l1e5wQskK7M=";
+> +    hash = "sha256-YsFhSgL/2YPq0Cbs9rFWzUf17UCfwrqLnhx7AmNNR1M=";
 
-And it's not only aarch64:
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.5.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(djm): `"home-manager, nixpkgs, unstable"`
- - nixpkgs: `/Users/djm/.nix-defexpr/channels/nixpkgs`
- - ```
+Maybe it would be easier to downgrade the validation layers? Not sure if we want to use the tmp- tags.
