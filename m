@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monsoon: 0.7.0 -> 0.8.0
-Date: Tue, 18 Jul 2023 09:10:11 +0000
-Message-ID: <243946.merged.1689671411@nixpkgs.nixlore.dev>
-In-Reply-To: <243946@nixpkgs.nixlore.dev>
-References: <243946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlx-cli: 0.7.0 -> 0.7.1
+Date: Tue, 18 Jul 2023 09:23:50 +0000
+Message-ID: <243935.c1639863082@nixpkgs.nixlore.dev>
+In-Reply-To: <243935@nixpkgs.nixlore.dev>
+References: <243935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243946
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243935#issuecomment-1639863082
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 009bde25b638019291c2f7d1a76e9ce6ef83cc21.
+Result of `nixpkgs-review pr 243935` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sqlx-cli
