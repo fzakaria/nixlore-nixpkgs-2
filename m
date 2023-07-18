@@ -1,44 +1,148 @@
-From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.goland: fix delve in remote dev situations
-Date: Tue, 18 Jul 2023 15:59:42 +0000
-Message-ID: <244182.patch.5e56e4f868c4@nixpkgs.nixlore.dev>
-In-Reply-To: <244182@nixpkgs.nixlore.dev>
-References: <244182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 535.54.03 -> 535.86.05
+Date: Tue, 18 Jul 2023 16:00:20 +0000
+Message-ID: <244181.c1640508880@nixpkgs.nixlore.dev>
+In-Reply-To: <244181@nixpkgs.nixlore.dev>
+References: <244181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244182/commits/5e56e4f868c48205db248770cd61e406c8135275
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244181#issuecomment-1640508880
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the wrapper which prefixes the `CGO_CPPFLAGS` env variable used to be skipped by the remote dev launcher, as the wrapper was in `$out/bin/goland` and the remote dev launcher runs `$out/goland/bin/goland.sh`
----
- pkgs/applications/editors/jetbrains/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 244181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index b78da5da3f1d..7eeef1436ded 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -132,6 +132,10 @@ let
-     (mkJetBrainsProduct {
-       inherit pname version src wmClass jdk buildNumber;
-       product = "Goland";
-+      extraWrapperArgs = [
-+        # fortify source breaks build since delve compiles with -O0
-+        ''--prefix CGO_CPPFLAGS " " "-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0"''
-+      ];
-       meta = with lib; {
-         homepage = "https://www.jetbrains.com/go/";
-         inherit description license platforms;
-@@ -148,9 +152,6 @@ let
-         interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
-         patchelf --set-interpreter $interp $out/goland/plugins/go-plugin/lib/dlv/linux/dlv
-         chmod +x $out/goland/plugins/go-plugin/lib/dlv/linux/dlv
--        # fortify source breaks build since delve compiles with -O0
--        wrapProgram $out/bin/goland \
--          --prefix CGO_CPPFLAGS " " "-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0"
-       '';
-     });
- 
+  130 packages built:
+
+- bottles
+- bottles-unwrapped
+- bumblebee
+- gl-gsync-demo
+- gwe
+- heroic
+- linuxKernel.packages.linux_4_14.nvidia_x11
+- linuxKernel.packages.linux_4_14.nvidia_x11.bin
+- linuxKernel.packages.linux_4_14.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_14.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_14.nvidia_x11_beta_open
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_4_19.nvidia_x11
+- linuxKernel.packages.linux_4_19.nvidia_x11.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_19.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_19.nvidia_x11_beta_open
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10.nvidia_x11
+- linuxKernel.packages.linux_5_10.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11
+- linuxKernel.packages.linux_5_15.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4.nvidia_x11
+- linuxKernel.packages.linux_5_4.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1.nvidia_x11
+- linuxKernel.packages.linux_6_1.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11)
+- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_6_3.nvidia_x11
+- linuxKernel.packages.linux_6_3.nvidia_x11.bin
+- linuxKernel.packages.linux_6_3.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_3.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_3.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_3_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_3_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_3_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_3_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_3_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_4.nvidia_x11
+- linuxKernel.packages.linux_6_4.nvidia_x11.bin
+- linuxKernel.packages.linux_6_4.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_4.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_4.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_latest_libre.nvidia_x11
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open
+- linuxKernel.packages.linux_libre.nvidia_x11
+- linuxKernel.packages.linux_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_beta_open
+- linuxKernel.packages.linux_lqx.nvidia_x11
+- linuxKernel.packages.linux_lqx.nvidia_x11.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.firmware
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.lib32
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_zen.nvidia_x11
+- linuxKernel.packages.linux_zen.nvidia_x11.bin
+- linuxKernel.packages.linux_zen.nvidia_x11.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
+- mangohud
+- mangohud.doc
+- mangohud.man
+- monitor
+- nvfancontrol
+- primus
+- psensor
+- xpraWithNvenc
+- xpraWithNvenc.dist
