@@ -1,15 +1,39 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datree: 1.9.10 -> 1.9.17
+Subject: [PATCH 096/100] python310Packages.zipp: 3.15.0 -> 3.16.2
 Date: Tue, 18 Jul 2023 08:34:57 +0000
-Message-ID: <244104.merged.1689669297@nixpkgs.nixlore.dev>
-In-Reply-To: <244104@nixpkgs.nixlore.dev>
-References: <244104@nixpkgs.nixlore.dev>
+Message-ID: <244135.patch.4ccda2d36dc1@nixpkgs.nixlore.dev>
+In-Reply-To: <244135@nixpkgs.nixlore.dev>
+References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244104
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/4ccda2d36dc14c40b785c2062a5e9b850eca2e49
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f5b21d3726f0ca34d50f11ca141149c10b4d91d.
+---
+ pkgs/development/python-modules/zipp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
+index b16248fb9fc0..1b033810b5b4 100644
+--- a/pkgs/development/python-modules/zipp/default.nix
++++ b/pkgs/development/python-modules/zipp/default.nix
+@@ -9,14 +9,14 @@
+ 
+ let zipp = buildPythonPackage rec {
+   pname = "zipp";
+-  version = "3.15.0";
++  version = "3.16.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ESkprWSdqUHCPeUPNWorVXDJVLZRUGQrzN1mvxlNIks=";
++    hash = "sha256-68FZRqp4vWNFiZL8gew7b3sektUcNebeHDgE5zt5kUc=";
+   };
+ 
+   nativeBuildInputs = [
