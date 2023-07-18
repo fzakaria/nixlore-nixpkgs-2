@@ -1,17 +1,29 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapGAppsHook: don't add superfluous inputs
-Date: Mon, 17 Jul 2023 23:40:23 +0000
-Message-ID: <227825.c1639040486@nixpkgs.nixlore.dev>
-In-Reply-To: <227825@nixpkgs.nixlore.dev>
-References: <227825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: strip kernel to avoid reference cycles
+Date: Tue, 18 Jul 2023 09:10:12 +0000
+Message-ID: <228018.c1639838224@nixpkgs.nixlore.dev>
+In-Reply-To: <228018@nixpkgs.nixlore.dev>
+References: <228018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227825#issuecomment-1639040486
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228018#issuecomment-1639838224
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any way i can help this effort? if we renamed `wrapGAppsHook` -> `wrapGAppsHook3` and introduced a flavorless `wrapGAppsHook`, the work to move `wrapGAppsHook{3,4}` users to the flavorless version could be more distributed. i'd happily port all the packages i deploy to my own machines.
+> MIPS offers vmlinux, vmlinuz, and uImage. vmlinuz and uImage should both be reference-free, but I don't know enough about how MIPS boots to know whether either of those would be sensible default targets.
 
-or maybe i should just whittle down Jan's list [above](https://github.com/NixOS/nixpkgs/pull/227825#discussion_r1174619250) by adding gtk3/gtk4 as appropriate?
+`make vmlinuz` requires `CONFIG_SYS_SUPPORTS_ZBOOT`, which isn't supported by all mips machines.  Specifically Cavium Octeon routers, the most popular mips64 machines, don't have `CONFIG_SYS_SUPPORTS_ZBOOT` (the vendor-supplied bootloader is simply awful).
+
+So `make vmlinuz` gives you:
+
+```
+CONFIG_SYS_SUPPORTS_ZBOOT is not enabled
+```
+
+I tried `make uImage` but it appears that is the same as `make vmlinux`, plus perhaps additional steps afterwards.  It's also uboot-specific?
+
+> So even though I don't like it, ack to stripping manually on PowerPC.
+
+@alyssais would you please update your review to reflect this?  It still shows the big-red-changes-requested-of-doom.
