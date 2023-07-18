@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.tensorflow-datasets: 4.8.2 -> 4.9.2
-Date: Tue, 18 Jul 2023 00:53:15 +0000
-Message-ID: <243010.rc1266053149@nixpkgs.nixlore.dev>
-In-Reply-To: <243010.patch.3bdf99746b9d@nixpkgs.nixlore.dev>
-References: <243010@nixpkgs.nixlore.dev> <243010.patch.3bdf99746b9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.matplotlib: 3.7.1 -> 3.7.2
+Date: Tue, 18 Jul 2023 02:43:14 +0000
+Message-ID: <243000.merged.1689648194@nixpkgs.nixlore.dev>
+In-Reply-To: <243000@nixpkgs.nixlore.dev>
+References: <243000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243010#discussion_r1266053149
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243000
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mwtypes/default.nix b/pkgs/development/python-modules/mwtypes/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  nativeCheckInputs = [ nose ];
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    nosetests \
-> +      -e "test_normalize_path_bad_extension" \
-> +      -e "test_open_file"
-
-do `pytestCheckHook`, `disabledTests`, and the other usual utilities not work for some reason?
+Merged into staging as c39948ee5205498aa86424555b3d5112f3931c24.
