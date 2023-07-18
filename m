@@ -1,48 +1,17 @@
-From: "Ganga Ram" <Ganga.Ram@tii.ae>
+From: "evax" <evax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alfred,batctl: fix cross compilation
-Date: Tue, 18 Jul 2023 07:14:40 +0000
-Message-ID: <244125.patch.7f9e6cd8fcbc@nixpkgs.nixlore.dev>
-In-Reply-To: <244125@nixpkgs.nixlore.dev>
-References: <244125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.shap: 0.42.0 -> 0.42.1
+Date: Tue, 18 Jul 2023 07:16:07 +0000
+Message-ID: <244092.r1534357346@nixpkgs.nixlore.dev>
+In-Reply-To: <244092@nixpkgs.nixlore.dev>
+References: <244092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244125/commits/7f9e6cd8fcbc08d749f04d86567ea6a0e33843f2
-X-GitHub-Login: gngram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244092#pullrequestreview-1534357346
+X-GitHub-Login: evax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't override PKG_CONFIG
+Approved.
 
-Signed-off-by: Ganga Ram <Ganga.Ram@tii.ae>
----
- pkgs/os-specific/linux/batman-adv/alfred.nix | 2 +-
- pkgs/os-specific/linux/batman-adv/batctl.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/batman-adv/alfred.nix b/pkgs/os-specific/linux/batman-adv/alfred.nix
-index 96040f2828cf..ae7d784591d2 100644
---- a/pkgs/os-specific/linux/batman-adv/alfred.nix
-+++ b/pkgs/os-specific/linux/batman-adv/alfred.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ gpsd libcap libnl ];
- 
-   preBuild = ''
--    makeFlags="PREFIX=$out PKG_CONFIG=${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config"
-+    makeFlags="PREFIX=$out"
-   '';
- 
-   meta = {
-diff --git a/pkgs/os-specific/linux/batman-adv/batctl.nix b/pkgs/os-specific/linux/batman-adv/batctl.nix
-index 079624c10ad6..b01f48a242a6 100644
---- a/pkgs/os-specific/linux/batman-adv/batctl.nix
-+++ b/pkgs/os-specific/linux/batman-adv/batctl.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libnl ];
- 
-   preBuild = ''
--    makeFlags="PREFIX=$out PKG_CONFIG=${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config"
-+    makeFlags="PREFIX=$out"
-   '';
- 
-   meta = {
+Reviewed-by: evax <evax@users.noreply.github.com>
