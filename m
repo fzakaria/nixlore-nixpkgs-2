@@ -1,70 +1,41 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Sourcery.ai
-Date: Tue, 18 Jul 2023 10:22:33 +0000
-Message-ID: <244143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [23.05] linux_rt_5_4: fix build; init 6.4 hardened kernel
+Date: Tue, 18 Jul 2023 10:25:45 +0000
+Message-ID: <244144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244143
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244144
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Add Sourcery.ai to packages**
+###### Description of changes
 
-Sourcery.ai is a non free package for Python which is available from this [link](https://pypi.org/project/sourcery/).
-Or it can be made available for VScode via this [link](https://marketplace.visualstudio.com/items?itemName=sourcery.sourcery).
-Similar for Vim, Command Line, PyCharm, Emacs or Sublime.
+Manual backport of #244006.
+Also decided to backport #242946 because we also backport the non-hardened version of new kernels and - well - this makes backports easier.
 
-I tried to add this this to my home.nix within a vsocde section:
-      {
-       name = "sourcery.sourcery";
-        publisher = "sourcery.ai";
-        version = "1.6.0";
-        sha256 = "0000000000000000000000000000000000000000000000000000";
-      }
+###### Things done
 
-But result:
-Cant install sourcery for vscode:
-home-manager build switch
-produces
-building '/nix/store/ag5i8qpv0wkpayjvnkdi0dnwdmhrqa12-sourcery.ai-sourcery.sourcery.zip.drv'...
-
-trying https://sourcery.ai.gallery.vsassets.io/_apis/public/gallery/publisher/sourcery.ai/extension/sourcery.sourcery/1.6.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 400
-error: cannot download sourcery.ai-sourcery.sourcery.zip from any mirror
-error: builder for '/nix/store/ag5i8qpv0wkpayjvnkdi0dnwdmhrqa12-sourcery.ai-sourcery.sourcery.zip.drv' failed with exit code 1;
-       last 7 log lines:
-       >
-       > trying https://sourcery.ai.gallery.vsassets.io/_apis/public/gallery/publisher/sourcery.ai/extension/sourcery.sourcery/1.6.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 400
-       > error: cannot download sourcery.ai-sourcery.sourcery.zip from any mirror
-       For full logs, run 'nix log /nix/store/ag5i8qpv0wkpayjvnkdi0dnwdmhrqa12-sourcery.ai-sourcery.sourcery.zip.drv'.
-error: 1 dependencies of derivation '/nix/store/z62dqgjxbm3v3p4hj62bf4aa9nv8y1ix-vscode-extension-sourcery.ai-sourcery.sourcery-1.6.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/y3rmcb7pcc9j03j0408dsn6g5cnzkvw5-hm_.vscodeextensions.extensionsimmutable.json.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ixfc6bjhprz4n88zk6rsgzs8kas925xi-home-manager-files.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/qfxzn9qqbzpq5mmsk1py6ni9lw70zhgk-home-manager-generation.drv' failed to build`
-
-When I visit the link in browser I get:
-`Our services aren't available right now`
-
-I note that searching Nix packages for sourcery produces a result for Code Sourcery C++ ABI, which is unrelated, hence the name should be distinctive.
-
-**Metadata**
-
-* homepage URL: https://docs.sourcery.ai/
-* source URL: https://github.com/sourcery-ai/sourcery
-and https://www.vsixhub.com/vsix/20643/
-and https://api.github.com/repos/sourcery-ai/sourcery/tarball/v1.6.0
-and https://api.github.com/repos/sourcery-ai/sourcery/zipball/v1.6.0
-* license: mit
-* platforms: linux, darwin
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/244143
+GitHub: https://github.com/NixOS/nixpkgs/pull/244144
+base-commit: 90a91fb2dacba74ec537ed518a9f127c4525240c
