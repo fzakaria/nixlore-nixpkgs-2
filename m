@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: 0.10.9 -> 0.10.10
-Date: Tue, 18 Jul 2023 10:12:26 +0000
-Message-ID: <242268.merged.1689675146@nixpkgs.nixlore.dev>
-In-Reply-To: <242268@nixpkgs.nixlore.dev>
-References: <242268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.filelock: 3.12.0 -> 3.12.2
+Date: Tue, 18 Jul 2023 12:09:03 +0000
+Message-ID: <242402.c1640092827@nixpkgs.nixlore.dev>
+In-Reply-To: <242402@nixpkgs.nixlore.dev>
+References: <242402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242268
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242402#issuecomment-1640092827
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f73b6f9d86d86d743c0b35f1ec656cf2fb71d960.
+included in #244135
