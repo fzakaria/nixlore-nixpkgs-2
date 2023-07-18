@@ -1,25 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd-sysupdate: init
-Date: Tue, 18 Jul 2023 11:07:07 +0000
-Message-ID: <243995.rc1266615022@nixpkgs.nixlore.dev>
-In-Reply-To: <243995.patch.5750660f2562@nixpkgs.nixlore.dev>
-References: <243995@nixpkgs.nixlore.dev> <243995.patch.5750660f2562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] smb3-foundry: init at 1.2
+Date: Tue, 18 Jul 2023 11:10:07 +0000
+Message-ID: <244023.rc1266617859@nixpkgs.nixlore.dev>
+In-Reply-To: <244023.rc1266054377@nixpkgs.nixlore.dev>
+References: <244023@nixpkgs.nixlore.dev> <244023.rc1266054377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243995#discussion_r1266615022
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244023#discussion_r1266617859
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/common/gpg-keyring.nix b/nixos/tests/common/gpg-keyring.nix
-> @@ -0,0 +1,21 @@
-> +{ pkgs, ... }:
-> +
-> +pkgs.runCommand "gpg-keyring" { buildInputs = [ pkgs.gnupg ]; } ''
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16638,6 +16638,14 @@
+>      githubId = 8577941;
+>      name = "Kevin Rauscher";
+>    };
+> +  tomasajt = {
 
-```suggestion
-pkgs.runCommand "gpg-keyring" {
-  nativeBuildInputs = [ pkgs.gnupg ];
-} ''
-```
+I don't currently have a business email address, when I do, I'll add it
