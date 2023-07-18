@@ -1,65 +1,63 @@
-From: "Daniel Kempkens" <daniel+git@kempkens.io>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir: make mix interpreter path absolute
-Date: Tue, 18 Jul 2023 10:57:13 +0000
-Message-ID: <244147.patch.a2425b31dc16@nixpkgs.nixlore.dev>
-In-Reply-To: <244147@nixpkgs.nixlore.dev>
-References: <244147@nixpkgs.nixlore.dev>
+Subject: Build failure: dvc
+Date: Tue, 18 Jul 2023 11:09:05 +0000
+Message-ID: <244148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244147/commits/a2425b31dc16771d7ecb465d877c1efa5d617626
-X-GitHub-Login: nifoc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244148
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove the implicit dependency on `elixir` being somewhere in `PATH`.
+### Steps To Reproduce
 
-Before:
+Steps to reproduce the behavior:
+1. build *X*
+
+### Build log
+```
+ nix-shell -p dvc
+these 2 derivations will be built:
+  /nix/store/b47hm2bp5zzxjm3ggjmyphrix3n7vr6y-source.drv
+  /nix/store/8x0qw78aqx38vgk4kw6vpr7likf0vmh6-dvc-3.5.0.drv
+building '/nix/store/b47hm2bp5zzxjm3ggjmyphrix3n7vr6y-source.drv'...
+
+trying https://github.com/iterative/dvc/archive/refs/tags/3.5.0.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  523k    0  523k    0     0   539k      0 --:--:-- --:--:-- --:--:--  539k
+unpacking source archive /build/3.5.0.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/b47hm2bp5zzxjm3ggjmyphrix3n7vr6y-source.drv':
+         specified: sha256-AQE8KQ5j/EgN1P2HFghWXgQJbBc+KYu8kwNeV0Tktho=
+            got:    sha256-AiQT6ZD0OmI+VM6DWA+WhbcxXU6+c5vS+dMXQicaM/U=
+error: 1 dependencies of derivation '/nix/store/8x0qw78aqx38vgk4kw6vpr7likf0vmh6-dvc-3.5.0.drv' failed to build
 
 ```
-$ nix build '.#elixir_1_15'
-$ ./result/bin/mix --version
-env: ‘elixir’: No such file or directory
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+@fabaff
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/kvk1f2dmckch7y5hgf4ag2zpmdc528cz-nix-info
+copying path '/nix/store/kvk1f2dmckch7y5hgf4ag2zpmdc528cz-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.38-2-lts, EndeavourOS, noversion, 2023.05.28`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
 ```
 
-After:
-
-```
-$ nix build '.#elixir_1_15'
-$ ./result/bin/mix --version
-Erlang/OTP 25 [erts-13.2.2.2] [source] [64-bit] [smp:10:10] [ds:10:10:10] [async-threads:1] [jit]
-
-Mix 1.15.2 (compiled with Erlang/OTP 25)
-```
-
-This was caused by the shebang interpreter directive being set to
-`${coreutils}/bin/env elixir`, whereas now the `elixir` part is replaced
-with the full path to the interpreter.
-
-We can't get rid of the `${coreutils}/bin/env` part, because without it
-all scripts are interpreted as shell scripts.
 ---
- pkgs/development/interpreters/elixir/generic-builder.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-index af6982156103..9007ab12d754 100644
---- a/pkgs/development/interpreters/elixir/generic-builder.nix
-+++ b/pkgs/development/interpreters/elixir/generic-builder.nix
-@@ -50,14 +50,14 @@ stdenv.mkDerivation ({
-     # to PATH so the scripts can run without problems.
- 
-     for f in $out/bin/*; do
--     b=$(basename $f)
-+      b=$(basename $f)
-       if [ "$b" = mix ]; then continue; fi
-       wrapProgram $f \
-         --prefix PATH ":" "${lib.makeBinPath [ erlang coreutils curl bash ]}"
-     done
- 
-     substituteInPlace $out/bin/mix \
--          --replace "/usr/bin/env elixir" "${coreutils}/bin/env elixir"
-+      --replace "/usr/bin/env elixir" "${coreutils}/bin/env $out/bin/elixir"
-   '';
- 
-   pos = builtins.unsafeGetAttrPos "sha256" args;
+GitHub: https://github.com/NixOS/nixpkgs/issues/244148
