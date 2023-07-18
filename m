@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firefox: stop reading nixpkgs.config.firefox.enableEUWebID
-Date: Tue, 18 Jul 2023 12:52:49 +0000
-Message-ID: <244137.merged.1689684769@nixpkgs.nixlore.dev>
-In-Reply-To: <244137@nixpkgs.nixlore.dev>
-References: <244137@nixpkgs.nixlore.dev>
+Subject: Re: Docker fails to run containers
+Date: Tue, 18 Jul 2023 12:58:46 +0000
+Message-ID: <244159.c1640171792@nixpkgs.nixlore.dev>
+In-Reply-To: <244159@nixpkgs.nixlore.dev>
+References: <244159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244137
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244159#issuecomment-1640171792
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd71c603a1d7a9624a83d31d7c06a76d9010da8e.
+I find it very strange that I'm the first one reporting this issue, as https://github.com/NixOS/nixpkgs/pull/242949 has been merged on the 12th.
+Also I don't get why I already have it on my production system while [nixpk.gs indicates it is not in production yet](https://nixpk.gs/pr-tracker.html?pr=242949)
+
+![nixpk.gs screenshot](https://github.com/NixOS/nixpkgs/assets/38916722/2ae360af-5a3a-4450-8944-237cc2ffe333)
