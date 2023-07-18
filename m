@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Soupstraw" <Soupstraw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: 20.3.1 -> 20.4.0
-Date: Tue, 18 Jul 2023 13:21:22 +0000
-Message-ID: <241852.c1640219588@nixpkgs.nixlore.dev>
-In-Reply-To: <241852@nixpkgs.nixlore.dev>
-References: <241852@nixpkgs.nixlore.dev>
+Subject: Re: kodiAddons.steam-launcher: No such file or directory 'which'
+Date: Tue, 18 Jul 2023 13:24:24 +0000
+Message-ID: <241746.c1640224390@nixpkgs.nixlore.dev>
+In-Reply-To: <241746@nixpkgs.nixlore.dev>
+References: <241746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241852#issuecomment-1640219588
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241746#issuecomment-1640224390
+X-GitHub-Login: Soupstraw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I get back, I’ll see if I can reproduce as well as check if it builds on my clang 16 branch.
+> Did you want to report a bug against the `steam-library` or the `steam-launcher` plugin? You have installed `steam-launcher` but the issue mentions `steam-library`.
+
+Thanks for pointing that out, fixed it now
