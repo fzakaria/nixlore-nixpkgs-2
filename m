@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.18.0 -> 1.18.1
-Date: Tue, 18 Jul 2023 06:24:52 +0000
-Message-ID: <244087.merged.1689661492@nixpkgs.nixlore.dev>
-In-Reply-To: <244087@nixpkgs.nixlore.dev>
-References: <244087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.7 -> 1.39.8
+Date: Tue, 18 Jul 2023 06:38:28 +0000
+Message-ID: <244119.c1639591743@nixpkgs.nixlore.dev>
+In-Reply-To: <244119@nixpkgs.nixlore.dev>
+References: <244119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244087
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244119#issuecomment-1639591743
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 293a68c901e9ddbca02edff9dd78522887679c31.
+Result of `nixpkgs-review pr 244119` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- omnisharp-roslyn
