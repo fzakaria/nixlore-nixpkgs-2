@@ -1,23 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
-Date: Tue, 18 Jul 2023 12:50:37 +0000
-Message-ID: <243071.rc1266722826@nixpkgs.nixlore.dev>
-In-Reply-To: <243071.rc1265711941@nixpkgs.nixlore.dev>
-References: <243071@nixpkgs.nixlore.dev> <243071.rc1265711941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-desktop: add missing gsettings schemas on kaccess
+Date: Tue, 18 Jul 2023 13:15:43 +0000
+Message-ID: <243088.rc1266759381@nixpkgs.nixlore.dev>
+In-Reply-To: <243088.rc1263877876@nixpkgs.nixlore.dev>
+References: <243088@nixpkgs.nixlore.dev> <243088.rc1263877876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#discussion_r1266722826
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243088#discussion_r1266759381
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-> @@ -32,23 +35,23 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [
->      indilib libnova curl cfitsio libusb1 zlib boost gsl gpsd
-> -    libjpeg libgphoto2 libraw libftdi1 libdc1394 ffmpeg fftw
-> +    libjpeg libgphoto2 libraw.dev libraw.lib libftdi1 libdc1394 ffmpeg fftw
+> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+> @@ -122,19 +129,20 @@ mkDerivation {
+> [...]
+>      ];
+>    postInstall = ''
+>      # Display ~/Desktop contents on the desktop by default.
+>      sed -i "''${!outputBin}/share/plasma/shells/org.kde.plasma.desktop/contents/defaults" \
+>          -e 's/Containment=org.kde.desktopcontainment/Containment=org.kde.plasma.folder/'
+>    '';
+> +  postFixup = ''
+> +    # put in postFixup for preventing wrapQtAppsHook wrapping wrapper wrapper
 
-Ah that was a leftover from my experiments to get it working :grimacing:
+@SuperSandro2000 fixed it
