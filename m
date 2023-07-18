@@ -1,34 +1,45 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] awscli2: allow using cryptography version 41
-Date: Tue, 18 Jul 2023 08:34:52 +0000
-Message-ID: <244135.patch.d407a2dd4c66@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] conan: relax dependency on pyyaml
+Date: Tue, 18 Jul 2023 08:34:53 +0000
+Message-ID: <244135.patch.852ab542d219@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/d407a2dd4c66d1205ed133361b126d4532d0c2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/852ab542d219e5b1c0c176d3171fc2e04ce35a4a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli2/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/tools/build-managers/conan/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 5e4f158cf2b8..634b662dc36f 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -28,6 +28,11 @@ with py.pkgs; buildPythonApplication rec {
-     hash = "sha256-+2+7eoe9cNBe9IjfAkAH6vXZ071k59keqFwo9M6tl9s=";
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index 7370aee6f575..9ea57a27f027 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -19,6 +19,10 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-+ohUOQ9WBER/X0TDklf/qZCm9LhM1I1QRmED4FnkweM=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'cryptography>=3.3.2,<40.0.2' 'cryptography>=3.3.2'
-+  '';
++  nativeBuildInputs = with python3.pkgs; [
++    pythonRelaxDepsHook
++  ];
 +
-   nativeBuildInputs = [
-     flit-core
+   propagatedBuildInputs = with python3.pkgs; [
+     bottle
+     colorama
+@@ -41,6 +45,11 @@ python3.pkgs.buildPythonApplication rec {
+     pyopenssl
    ];
+ 
++  pythonRelaxDeps = [
++    # This can be removed once conan is updated to 2.0.7+
++    "PyYAML"
++  ];
++
+   nativeCheckInputs = [
+     git
+     pkg-config
