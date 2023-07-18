@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Foxboron" <Foxboron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.validators: 0.20.0 -> 0.21.1
-Date: Tue, 18 Jul 2023 08:45:55 +0000
-Message-ID: <237872.closed.1689669955@nixpkgs.nixlore.dev>
-In-Reply-To: <237872@nixpkgs.nixlore.dev>
-References: <237872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-tpm: init at unstable-2023-05-02
+Date: Tue, 18 Jul 2023 11:59:20 +0000
+Message-ID: <237801.c1640079457@nixpkgs.nixlore.dev>
+In-Reply-To: <237801@nixpkgs.nixlore.dev>
+References: <237801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237872
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237801#issuecomment-1640079457
+X-GitHub-Login: Foxboron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Kranzes I would prefer if you didn't package non-stable releases of software I write with a clear disclaimer of "experimental" in the `README.md`.
