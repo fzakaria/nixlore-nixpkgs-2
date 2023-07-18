@@ -1,42 +1,38 @@
-From: "Carlos" <carloscamposherrera446@gmail.com>
+From: "twingate-build-bot" <twingate-build-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gruvbox-gtk-theme: unstable-2022-12-09 -> unstable-2023-5-26
-Date: Tue, 18 Jul 2023 13:49:19 +0000
-Message-ID: <244163.patch.fda612bb4807@nixpkgs.nixlore.dev>
-In-Reply-To: <244163@nixpkgs.nixlore.dev>
-References: <244163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] twingate client: 1.0.60 -> 1.0.83
+Date: Tue, 18 Jul 2023 14:01:24 +0000
+Message-ID: <244164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244163/commits/fda612bb48072bcb57cc19d47e192b720055d8b6
-X-GitHub-Login: cch000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244164
+X-GitHub-Login: twingate-build-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/gruvbox-gtk-theme/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/data/themes/gruvbox-gtk-theme/default.nix b/pkgs/data/themes/gruvbox-gtk-theme/default.nix
-index a221918ad10d..b579f71d8b8b 100644
---- a/pkgs/data/themes/gruvbox-gtk-theme/default.nix
-+++ b/pkgs/data/themes/gruvbox-gtk-theme/default.nix
-@@ -4,15 +4,15 @@
- , gnome-themes-extra
- , gtk-engine-murrine
- }:
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation {
-   pname = "gruvbox-gtk-theme";
--  version = "unstable-2022-12-09";
-+  version = "unstable-2023-05-26";
- 
-   src = fetchFromGitHub {
-     owner = "Fausto-Korpsvart";
-     repo = "Gruvbox-GTK-Theme";
--    rev = "c3172d8dcba66f4125a014d280d41e23f0b95cad";
--    sha256 = "1411mjlcj1d6kw3d3h1w9zsr0a08bzl5nddkkbv7w7lf67jy9b22";
-+    rev = "c0b7fb501938241a3b6b5734f8cb1f0982edc6b4";
-+    hash = "sha256-Y+6HuWaVkNqlYc+w5wLkS2LpKcDtpeOpdHnqBmShm5Q=";
-   };
- 
-   propagatedUserEnvPkgs = [
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244164
+base-commit: c516ad1ee1c9d64d420a14439f50af51aead01bb
