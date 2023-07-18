@@ -1,19 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 4d-minesweeper: init at 2.0
-Date: Tue, 18 Jul 2023 08:07:57 +0000
-Message-ID: <244054.c1639724826@nixpkgs.nixlore.dev>
-In-Reply-To: <244054@nixpkgs.nixlore.dev>
-References: <244054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.paddle_bfloat: build from source
+Date: Tue, 18 Jul 2023 08:08:09 +0000
+Message-ID: <243898.merged.1689667689@nixpkgs.nixlore.dev>
+In-Reply-To: <243898@nixpkgs.nixlore.dev>
+References: <243898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244054#issuecomment-1639724826
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243898
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when starting the game it throws this error in my terminal:
-```
-ERROR: Condition "cache_id.size < 1" is true.
-   at: _reload_cache (scene/resources/dynamic_font.cpp:908)
-```
+Merged into master as f89973e36a307788f0edf4ab1729ba6f0a6258f6.
