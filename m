@@ -1,15 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [23.05] age-plugin-tpm: init at 0.1.0
-Date: Tue, 18 Jul 2023 18:13:40 +0000
-Message-ID: <244198.c1640717027@nixpkgs.nixlore.dev>
-In-Reply-To: <244198@nixpkgs.nixlore.dev>
-References: <244198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.xkeyboardconfig_custom: update for 2.39
+Date: Tue, 18 Jul 2023 18:14:21 +0000
+Message-ID: <244174.rc1267143142@nixpkgs.nixlore.dev>
+In-Reply-To: <244174.patch.fba18d844500@nixpkgs.nixlore.dev>
+References: <244174@nixpkgs.nixlore.dev> <244174.patch.fba18d844500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244198#issuecomment-1640717027
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244174#discussion_r1267143142
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know and will cherry-pick the commit once someone with commit access has merged it to master.
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -579,28 +579,6 @@ self: super:
+> [...]
+> -        .
+> -        w
+> -        EOF
+> -        done
+> -
+>          # add model description
+>          ${ed}/bin/ed -v rules/base.xml <<EOF
+>          /<\/modelList>
+
+Why do we add a model, btw?
