@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.bignums:_8.17.0_=E2=86=92_9.0.0+coq?= =?utf-8?q?8.17?=
-Date: Tue, 18 Jul 2023 07:19:51 +0000
-Message-ID: <243913.c1639642770@nixpkgs.nixlore.dev>
-In-Reply-To: <243913@nixpkgs.nixlore.dev>
-References: <243913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke: 1.4.6 -> 1.4.7
+Date: Tue, 18 Jul 2023 07:20:57 +0000
+Message-ID: <243931.c1639644225@nixpkgs.nixlore.dev>
+In-Reply-To: <243931@nixpkgs.nixlore.dev>
+References: <243931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243913#issuecomment-1639642770
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243931#issuecomment-1639644225
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with success there: https://github.com/coq-community/coq-nix-toolbox/pull/155
+Result of `nixpkgs-review pr 243931` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rke
