@@ -1,49 +1,49 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2023-05-17 -> unstable-2023-11-24, fix on Darwin
-Date: Tue, 18 Jul 2023 09:31:40 +0000
-Message-ID: <244138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-watcom-v2-unwrapped: unstable-2023-05-17 -> unstable-2023-11-24, fix on Darwin
+Date: Tue, 18 Jul 2023 09:31:41 +0000
+Message-ID: <244138.patch.b76930e3219d@nixpkgs.nixlore.dev>
+In-Reply-To: <244138@nixpkgs.nixlore.dev>
+References: <244138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244138/commits/b76930e3219d77adc3722e3e0d7920b9ebe6edae
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Regular bump.
-
-Checked on x86_64-darwin with #244216, tests pass there.
-
 ---
+ pkgs/development/compilers/open-watcom/v2.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Also fixes Darwin compilation now.
-
-ZHF: #265948
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-    (`open-watcom-v2.passthru.tests`)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/244138
-base-commit: 3763c9f08f7838b80bf9726782ec84a8e9f27d33
+diff --git a/pkgs/development/compilers/open-watcom/v2.nix b/pkgs/development/compilers/open-watcom/v2.nix
+index 481c8dabb2d3..80ee2ee5e45d 100644
+--- a/pkgs/development/compilers/open-watcom/v2.nix
++++ b/pkgs/development/compilers/open-watcom/v2.nix
+@@ -13,13 +13,13 @@
+ stdenv.mkDerivation rec {
+   pname = "${passthru.prettyName}-unwrapped";
+   # nixpkgs-update: no auto update
+-  version = "unstable-2023-05-17";
++  version = "unstable-2023-11-24";
+ 
+   src = fetchFromGitHub {
+     owner = "open-watcom";
+     repo = "open-watcom-v2";
+-    rev = "4053c858ac1f83a186704434bd16b6a6b8f4cf88";
+-    sha256 = "sha256-o+cA5kqPow+ERCeWdA3UNKawF+EjuL87lPXUjFT/D1w=";
++    rev = "7976a5c7ca4e856907ccd378c17c71578ad51cb7";
++    hash = "sha256-u9ljy4dZRoXKyUqdolxZijpc99TuhKPPlL6xlV3xJXA=";
+   };
+ 
+   postPatch = ''
+@@ -47,6 +47,9 @@ stdenv.mkDerivation rec {
+     ghostscript
+   ];
+ 
++  # Work around https://github.com/NixOS/nixpkgs/issues/166205
++  env.NIX_LDFLAGS = lib.optionalString (stdenv.cc.isClang && stdenv.cc.libcxx != null) "-l${stdenv.cc.libcxx.cxxabi.libName}";
++
+   configurePhase = ''
+     runHook preConfigure
+ 
