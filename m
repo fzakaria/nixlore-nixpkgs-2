@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comma: 1.6.0 -> 1.7.1
-Date: Tue, 18 Jul 2023 23:30:49 +0000
-Message-ID: <244239.patch.ee9584c22bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <244239@nixpkgs.nixlore.dev>
-References: <244239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.87.0 -> 1.88.0
+Date: Tue, 18 Jul 2023 23:35:59 +0000
+Message-ID: <244240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244239/commits/ee9584c22bb7e91b6194538fd8562614f656699b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244240
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/comma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/package-management/comma/default.nix b/pkgs/tools/package-management/comma/default.nix
-index 7b0416193891..b8701d2ba9b6 100644
---- a/pkgs/tools/package-management/comma/default.nix
-+++ b/pkgs/tools/package-management/comma/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "comma";
--  version = "1.6.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "comma";
-     rev = "v${version}";
--    hash = "sha256-5HNH/Lqj8OU/piH3tvPRkINXHHkt6bRp0QYYR4xOybE=";
-+    hash = "sha256-x2HVm2vcEFHDrCQLIp5QzNsDARcbBfPdaIMLWVNfi4c=";
-   };
- 
--  cargoHash = "sha256-4Epy5ZPyitRVTHEFVlRo66GvxJVBddlOII/7yqjuK9k=";
-+  cargoHash = "sha256-N6Bc0+m0Qz1c/80oLvQTj8gvMusPXIriegNlRYWWStU=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
+https://github.com/matrix-org/synapse/releases/tag/v1.88.0
+
+Signed-off-by: Sumner Evans <me@sumnerevans.com>
+
+###### Things done
+
+Running on my server and it's working fine
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  8 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse.dist
+
+---------------
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244240
+base-commit: 9baeb193078a376b5ab28fc0a83112341f48e4e2
