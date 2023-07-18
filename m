@@ -1,58 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python310Packages.tzlocal: 4.2 -> 4.3
-Date: Tue, 18 Jul 2023 08:33:27 +0000
-Message-ID: <244135.patch.141d87e423f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python311Packages.pycryptodome: 3.17.0 -> 3.18.0
+Date: Tue, 18 Jul 2023 08:33:28 +0000
+Message-ID: <244135.patch.4bb701de1c25@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/141d87e423f771b718a86c795bd151ba7124b439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/4bb701de1c25c811dea0fcb347cb959604bac078
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/regebro/tzlocal/blob/4.3/CHANGES.txt
----
- .../python-modules/tzlocal/default.nix            | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+Diff: https://github.com/Legrandin/pycryptodome/compare/refs/tags/v3.17.0...v3.18.0
 
-diff --git a/pkgs/development/python-modules/tzlocal/default.nix b/pkgs/development/python-modules/tzlocal/default.nix
-index 392e8e899240..5b32b4343a05 100644
---- a/pkgs/development/python-modules/tzlocal/default.nix
-+++ b/pkgs/development/python-modules/tzlocal/default.nix
-@@ -3,6 +3,8 @@
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
-+, setuptools
-+, wheel
- , pytz-deprecation-shim
- , pytest-mock
- , pytestCheckHook
-@@ -10,15 +12,22 @@
- 
+Changelog: https://github.com/Legrandin/pycryptodome/blob/v3.18.0/Changelog.rst
+---
+ pkgs/development/python-modules/pycryptodome/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
+index f07c8062c108..47e90eb8726a 100644
+--- a/pkgs/development/python-modules/pycryptodome/default.nix
++++ b/pkgs/development/python-modules/pycryptodome/default.nix
+@@ -10,14 +10,14 @@ let
+ in
  buildPythonPackage rec {
-   pname = "tzlocal";
--  version = "4.2"; # version needs to be compatible with APScheduler
-+  version = "4.3"; # version needs to be compatible with APScheduler
+   pname = "pycryptodome";
+-  version = "3.17.0";
++  version = "3.18.0";
+   format = "setuptools";
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
-+
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ee5842fa3a795f023514ac2d801c4a81d1743bbe642e3940143326b3a00addd7";
-+    hash = "sha256-PyHQnhsqqfLazKEtokDKN947pSN6k63f1tWTr+kHM1U=";
+   src = fetchFromGitHub {
+     owner = "Legrandin";
+     repo = "pycryptodome";
+-    rev = "v${version}";
+-    hash = "sha256-xsfd+dbaNOPuD0ulvpLPBPtcFgmJqX1VuunwNMcqh+Q=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-6oXXy18KlSjfyZhfMnIgnu34u/9sG0TPYvPJ8ovTqMA=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-   propagatedBuildInputs = [
-     pytz-deprecation-shim
-   ];
+   postPatch = ''
+@@ -36,6 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Self-contained cryptographic library";
+     homepage = "https://github.com/Legrandin/pycryptodome";
++    changelog = "https://github.com/Legrandin/pycryptodome/blob/v${version}/Changelog.rst";
+     license = with licenses; [ bsd2 /* and */ asl20 ];
+     maintainers = with maintainers; [ fab ];
+   };
