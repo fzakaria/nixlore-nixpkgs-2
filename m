@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.certifi: 2022.9.24 -> 2023.5.7
-Date: Tue, 18 Jul 2023 01:19:03 +0000
-Message-ID: <244081.patch.0984477a8d29@nixpkgs.nixlore.dev>
-In-Reply-To: <244081@nixpkgs.nixlore.dev>
-References: <244081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.27.0 -> 1.27.1
+Date: Tue, 18 Jul 2023 01:21:30 +0000
+Message-ID: <244076.merged.1689643290@nixpkgs.nixlore.dev>
+In-Reply-To: <244076@nixpkgs.nixlore.dev>
+References: <244076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244081/commits/0984477a8d296bfa05e4655b660ae507850760bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244076
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/certifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/kodi/addons/certifi/default.nix b/pkgs/applications/video/kodi/addons/certifi/default.nix
-index 8dd9c5702a2d..13ed0c1e4585 100644
---- a/pkgs/applications/video/kodi/addons/certifi/default.nix
-+++ b/pkgs/applications/video/kodi/addons/certifi/default.nix
-@@ -2,11 +2,11 @@
- buildKodiAddon rec {
-   pname = "certifi";
-   namespace = "script.module.certifi";
--  version = "2022.9.24";
-+  version = "2023.5.7";
- 
-   src = fetchzip {
-     url = "https://mirrors.kodi.tv/addons/nexus/${namespace}/${namespace}-${version}.zip";
--    sha256 = "sha256-kIPGEjmnHlgVb11W2RKBlrMy3/+kUOcQZiLCcnHCcno=";
-+    sha256 = "sha256-NQbjx+k9fnQMYLLMR5+N5NSuDcXEzZjlhGPA3qSmjfI=";
-   };
- 
-   patches = [
+Merged into master as 3297ece10cb7cdcc5c166f2fdaeb8fc5f84d3ec6.
