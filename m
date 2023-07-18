@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.matplotlib: 3.7.1 -> 3.7.2
-Date: Tue, 18 Jul 2023 02:43:14 +0000
-Message-ID: <243000.merged.1689648194@nixpkgs.nixlore.dev>
-In-Reply-To: <243000@nixpkgs.nixlore.dev>
-References: <243000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-youtube: init at 0.9.0
+Date: Tue, 18 Jul 2023 02:54:30 +0000
+Message-ID: <242567.rc1266129698@nixpkgs.nixlore.dev>
+In-Reply-To: <242567.rc1264754706@nixpkgs.nixlore.dev>
+References: <242567@nixpkgs.nixlore.dev> <242567.rc1264754706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243000
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242567#discussion_r1266129698
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c39948ee5205498aa86424555b3d5112f3931c24.
+> diff --git a/pkgs/development/python-modules/python-youtube/default.nix b/pkgs/development/python-modules/python-youtube/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "pyyoutube" ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    responses
+> +    pytest
+> +    pytest-cov
+
+Thx! Done in [force-push](https://github.com/NixOS/nixpkgs/compare/c7ad518b6de3b2652caf335e94e8b8d8188c1931..1ea6bd071f9f4e108f5b8f3504d18bf7ece79e76).
