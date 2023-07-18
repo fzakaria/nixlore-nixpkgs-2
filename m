@@ -1,95 +1,123 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python310Packages.jsonschema-spec: 0.1.4 -> 0.2.3
-Date: Tue, 18 Jul 2023 08:34:07 +0000
-Message-ID: <244135.patch.8a280b59d726@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python310Packages.referencing: 0.29.1 -> 0.30.0
+Date: Tue, 18 Jul 2023 08:34:08 +0000
+Message-ID: <244135.patch.7c1f46aa9089@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/8a280b59d72622028dd7af387a162a90e8985d41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/7c1f46aa9089aa0e8645da888e14e16a49594f3d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/p1c2u/jsonschema-spec/releases/tag/0.1.5
-https://github.com/p1c2u/jsonschema-spec/releases/tag/0.1.6
-https://github.com/p1c2u/jsonschema-spec/releases/tag/0.2.0
-https://github.com/p1c2u/jsonschema-spec/releases/tag/0.2.1
-https://github.com/p1c2u/jsonschema-spec/releases/tag/0.2.2
-https://github.com/p1c2u/jsonschema-spec/releases/tag/0.2.3
-
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- .../jsonschema-spec/default.nix               | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ .../python-modules/referencing/default.nix    | 85 ++++++++++---------
+ 1 file changed, 44 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonschema-spec/default.nix b/pkgs/development/python-modules/jsonschema-spec/default.nix
-index 2d7d82fd6e46..3353e5ec4380 100644
---- a/pkgs/development/python-modules/jsonschema-spec/default.nix
-+++ b/pkgs/development/python-modules/jsonschema-spec/default.nix
-@@ -2,29 +2,40 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-+
-+# build
- , poetry-core
--, jsonschema
-+
-+# propagates
- , pathable
- , pyyaml
--, typing-extensions
-+, referencing
-+, requests
-+
-+# tests
+diff --git a/pkgs/development/python-modules/referencing/default.nix b/pkgs/development/python-modules/referencing/default.nix
+index f6ccd201df97..37e418f3ea44 100644
+--- a/pkgs/development/python-modules/referencing/default.nix
++++ b/pkgs/development/python-modules/referencing/default.nix
+@@ -9,56 +9,59 @@
  , pytestCheckHook
-+, responses
+ , pythonOlder
+ , rpds-py
+-, setuptools-scm
  }:
  
- buildPythonPackage rec {
-   pname = "jsonschema-spec";
--  version = "0.1.4";
-+  version = "0.2.3";
-   format = "pyproject";
+-buildPythonPackage rec {
+-  pname = "referencing";
+-  version = "0.30.0";
+-  format = "pyproject";
+ 
 -  disabled = pythonOlder "3.7";
++let
++  self = buildPythonPackage rec {
++    pname = "referencing";
++    version = "0.30.0";
++    format = "pyproject";
+ 
+-  src = fetchFromGitHub {
+-    owner = "python-jsonschema";
+-    repo = "referencing";
+-    rev = "refs/tags/v${version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-nJSnZM3gg2+yfFAnOJzzXsmIEQdNf5ypt5R0O60NphA=";
+-  };
++    disabled = pythonOlder "3.7";
 +
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "p1c2u";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-kLCV9WPWGrVgpbueafMVqtGmj3ifrBzTChE2kyxpyZk=";
-+    hash = "sha256-Sa97DwPnGMLmT00hVdkoGO7C0vrvtwxvUvv9lq4nCY4=";
-   };
- 
-   postPatch = ''
--    sed -i "/--cov/d" pyproject.toml
-+    sed -i "/^--cov/d" pyproject.toml
++    src = fetchFromGitHub {
++      owner = "python-jsonschema";
++      repo = "referencing";
++      rev = "refs/tags/v${version}";
++      fetchSubmodules = true;
++      hash = "sha256-nJSnZM3gg2+yfFAnOJzzXsmIEQdNf5ypt5R0O60NphA=";
++    };
 +
-+    substituteInPlace pyproject.toml \
-+      --replace 'referencing = ">=0.28.0,<0.30.0"' 'referencing = ">=0.28.0"'
-   '';
++    SETUPTOOLS_SCM_PRETEND_VERSION = version;
  
-   nativeBuildInputs = [
-@@ -32,14 +43,15 @@ buildPythonPackage rec {
-   ];
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++    nativeBuildInputs = [
++      hatch-vcs
++      hatchling
++    ];
  
-   propagatedBuildInputs = [
+-  postPatch = ''
+-    sed -i "/Topic/d" pyproject.toml
+-  '';
++    propagatedBuildInputs = [
++      attrs
++      rpds-py
++    ];
+ 
+-  nativeBuildInputs = [
+-    hatch-vcs
+-    hatchling
+-    setuptools-scm
+-  ];
++    nativeCheckInputs = [
++      jsonschema
++      pytest-subtests
++      pytestCheckHook
++    ];
+ 
+-  propagatedBuildInputs = [
+-    attrs
+-    rpds-py
+-  ];
++    # avoid infinite recursion with jsonschema
++    doCheck = false;
+ 
+-  nativeCheckInputs = [
 -    jsonschema
-     pathable
-     pyyaml
--    typing-extensions
-+    referencing
-+    requests
-   ];
+-    pytest-subtests
+-    pytestCheckHook
+-  ];
++    passthru.tests.referencing = self.overridePythonAttrs { doCheck = true; };
  
-   nativeCheckInputs = [
-     pytestCheckHook
-+    responses
-   ];
+-  pythonImportsCheck = [
+-    "referencing"
+-  ];
++    pythonImportsCheck = [
++      "referencing"
++    ];
  
-   meta = with lib; {
+-  meta = with lib; {
+-    description = "Cross-specification JSON referencing";
+-    homepage = "https://github.com/python-jsonschema/referencing";
+-    changelog = "https://github.com/python-jsonschema/referencing/blob/${version}/CHANGELOG.rst";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    meta = with lib; {
++      description = "Cross-specification JSON referencing";
++      homepage = "https://github.com/python-jsonschema/referencing";
++      changelog = "https://github.com/python-jsonschema/referencing/blob/${version}/CHANGELOG.rst";
++      license = licenses.mit;
++      maintainers = with maintainers; [ fab ];
++    };
+   };
+-}
++in
++  self
