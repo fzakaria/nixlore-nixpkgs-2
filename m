@@ -1,133 +1,93 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] awsebcli: refactor, relax dependencies, and enable tests
-Date: Tue, 18 Jul 2023 08:34:40 +0000
-Message-ID: <244135.patch.0f23a142ecb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python310Packages.fixtures: 3.0.0 -> 4.1.0
+Date: Tue, 18 Jul 2023 08:34:41 +0000
+Message-ID: <244135.patch.aeb8940c3631@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/0f23a142ecb07b876abc4e429d295d4c241e894d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/aeb8940c3631ae7cc0619af44033d06d145d7c00
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/virtualization/awsebcli/default.nix | 79 ++++++++++---------
- 1 file changed, 42 insertions(+), 37 deletions(-)
+ .../python-modules/fixtures/default.nix       | 40 ++++++++-----------
+ 1 file changed, 17 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
-index 696b0b822e51..01b05b5481f5 100644
---- a/pkgs/tools/virtualization/awsebcli/default.nix
-+++ b/pkgs/tools/virtualization/awsebcli/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3, fetchPypi, glibcLocales, docker-compose_1 }:
-+{ lib, python3, fetchFromGitHub, glibcLocales, docker-compose_1, git }:
- let
-   docker_compose = changeVersion (with localPython.pkgs; docker-compose_1.override {
-     inherit colorama pyyaml six dockerpty docker jsonschema requests websocket-client paramiko;
-@@ -18,56 +18,29 @@ let
-         cement = changeVersion super.cement.overridePythonAttrs "2.8.2" "sha256-h2XtBSwGHXTk0Bia3cM9Jo3lRMohmyWdeXdB9yXkItI=";
-         wcwidth = changeVersion super.wcwidth.overridePythonAttrs "0.1.9" "sha256-7nOGKGKhVr93/5KwkDT8SCXdOvnPgbxbNgZo1CXzxfE=";
-         semantic-version = changeVersion super.semantic-version.overridePythonAttrs "2.8.5" "sha256-0sst4FWHYpNGebmhBOguynr0SMn0l00fPuzP9lHfilQ=";
--        pyyaml = super.pyyaml.overridePythonAttrs rec {
--          version = "5.4.1";
--          checkPhase = ''
--            runHook preCheck
--            PYTHONPATH="tests/lib3:$PYTHONPATH" ${localPython.interpreter} -m test_all
--            runHook postCheck
--          '';
--          src = fetchPypi {
--            pname = "PyYAML";
--            inherit version;
--            hash = "sha256-YHd0y7oocyv6gCtUuqdIQhX1MJkQVbtWLvvtWy8gpF4=";
--          };
--        };
-       };
-     };
- in
- with localPython.pkgs; buildPythonApplication rec {
-   pname = "awsebcli";
-   version = "3.20.7";
-+  format = "setuptools";
+diff --git a/pkgs/development/python-modules/fixtures/default.nix b/pkgs/development/python-modules/fixtures/default.nix
+index ff246c4a0e98..2570b1a274b6 100644
+--- a/pkgs/development/python-modules/fixtures/default.nix
++++ b/pkgs/development/python-modules/fixtures/default.nix
+@@ -1,53 +1,47 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+-, pythonAtLeast
+ , pbr
++, setuptools
+ , testtools
+ , mock
+-, python
+-, six
++, pytestCheckHook
+ }:
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-hnLWqc4UzUnvz4wmKZ8JcEWUMPmh2BdQS1IAyxC+yb4=";
-+  src = fetchFromGitHub {
-+    owner = "aws";
-+    repo = "aws-elastic-beanstalk-cli";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-DxjoEkFnY4aSfxVKPpnJLmnjLtZnlM74XXd0K8mcdoY=";
+ buildPythonPackage rec {
+   pname = "fixtures";
+-  version = "3.0.0";
++  version = "4.1.0";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "fcf0d60234f1544da717a9738325812de1f42c2fa085e2d9252d8fff5712b2ef";
++    hash = "sha256-grHF5p9hVSbvbAZxiKHmxgZ99/iDMlCcmfi4/buXdvM=";
    };
  
--
--  preConfigure = ''
--    substituteInPlace requirements.txt \
--      --replace "six>=1.11.0,<1.15.0" "six==1.16.0" \
--      --replace "pathspec==0.10.1" "pathspec>=0.10.0,<1" \
--      --replace "colorama>=0.2.5,<0.4.4" "colorama>=0.2.5,<=0.4.6" \
--      --replace "termcolor == 1.1.0" "termcolor>=2.0.0,<3"
--  '';
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
- 
-   buildInputs = [
-     glibcLocales
-   ];
- 
--  nativeCheckInputs = [
--    pytest
--    mock
--    nose
--    pathspec
--    colorama
--    requests
--    docutils
+-  patches = lib.optionals (pythonAtLeast "3.9") [
+-    # drop tests that try to monkeypatch a classmethod, which fails on python3.9
+-    # https://github.com/testing-cabal/fixtures/issues/44
+-    (fetchpatch {
+-       url = "https://salsa.debian.org/openstack-team/python/python-fixtures/-/raw/debian/victoria/debian/patches/remove-broken-monkey-patch-test.patch";
+-       sha256 = "1s3hg2zmqc4shmnf90kscphzj5qlqpxghzw2a59p8f88zrbsj97r";
+-    })
 -  ];
 -
--  doCheck = true;
--
-   propagatedBuildInputs = [
-     blessed
-     botocore
-@@ -85,6 +58,38 @@ with localPython.pkgs; buildPythonApplication rec {
-     docker_compose
+   nativeBuildInputs = [
+     pbr
++    setuptools
    ];
  
-+  pythonRelaxDeps = [
-+    "botocore"
-+    "colorama"
-+    "pathspec"
-+    "PyYAML"
-+    "six"
-+    "termcolor"
-+  ];
+   propagatedBuildInputs = [
+-    testtools
+-    six # not in install_requires, but used in fixture.py
++    pbr
+   ];
+ 
++  passthru.optional-dependencies = {
++    streams = [
++      testtools
++    ];
++  };
 +
-+  nativeCheckInputs = [
+   nativeCheckInputs = [
+     mock
+-  ];
+-
+-  checkPhase = ''
+-    ${python.interpreter} -m testtools.run fixtures.test_suite
+-  '';
 +    pytestCheckHook
-+    pytest-socket
-+    mock
-+    git
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests/unit"
-+  ];
-+
-+  disabledTests = [
-+    # Needs docker installed to run.
-+    "test_local_run"
-+    "test_local_run__with_arguments"
-+
-+    # Needs access to the user's ~/.ssh directory.
-+    "test_generate_and_upload_keypair__exit_code_0"
-+    "test_generate_and_upload_keypair__exit_code_1"
-+    "test_generate_and_upload_keypair__exit_code_is_other_than_1_and_0"
-+    "test_generate_and_upload_keypair__ssh_keygen_not_present"
-+  ];
-+
-   meta = with lib; {
-     homepage = "https://aws.amazon.com/elasticbeanstalk/";
-     description = "A command line interface for Elastic Beanstalk";
++  ] ++ passthru.optional-dependencies.streams;
+ 
+   meta = {
+     description = "Reusable state for writing clean tests and more";
+-    homepage = "https://pypi.python.org/pypi/fixtures";
++    homepage = "https://pypi.org/project/fixtures/";
++    changelog = "https://github.com/testing-cabal/fixtures/blob/${version}/NEWS";
+     license = lib.licenses.asl20;
+   };
+ }
