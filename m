@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] services/prometheus/exporters: add mysqld
-Date: Tue, 18 Jul 2023 07:19:24 +0000
-Message-ID: <242365.c1639642292@nixpkgs.nixlore.dev>
-In-Reply-To: <242365@nixpkgs.nixlore.dev>
-References: <242365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pycryptodome: 3.17.0 -> 3.18.0
+Date: Tue, 18 Jul 2023 08:42:11 +0000
+Message-ID: <242428.c1639788401@nixpkgs.nixlore.dev>
+In-Reply-To: <242428@nixpkgs.nixlore.dev>
+References: <242428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242365#issuecomment-1639642292
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242428#issuecomment-1639788401
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2429
+Included in #244135
