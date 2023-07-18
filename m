@@ -1,30 +1,15 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] nix-prefetch-git: add sri-hash to output
-Date: Tue, 18 Jul 2023 05:09:54 +0000
-Message-ID: <244111.patch.0142902fc47c@nixpkgs.nixlore.dev>
-In-Reply-To: <244111@nixpkgs.nixlore.dev>
-References: <244111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.55.1 -> 1.55.2
+Date: Tue, 18 Jul 2023 05:09:55 +0000
+Message-ID: <244106.merged.1689656995@nixpkgs.nixlore.dev>
+In-Reply-To: <244106@nixpkgs.nixlore.dev>
+References: <244106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/0142902fc47c001e00a27309255a86b8e75697d0
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244106
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgit/nix-prefetch-git | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index ae2e3600800b..79ab699bcc25 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -390,6 +390,7 @@ print_results() {
-   "date": "$(json_escape "$commitDateStrict8601")",
-   "path": "$(json_escape "$finalPath")",
-   "$(json_escape "$hashType")": "$(json_escape "$hash")",
-+  "hash": "$(nix-hash --to-sri --type $hashType $hash)",
-   "fetchLFS": $([[ -n "$fetchLFS" ]] && echo true || echo false),
-   "fetchSubmodules": $([[ -n "$fetchSubmodules" ]] && echo true || echo false),
-   "deepClone": $([[ -n "$deepClone" ]] && echo true || echo false),
+Merged into master as 03f997be56198e4118d6265b92c65baf05889db8.
