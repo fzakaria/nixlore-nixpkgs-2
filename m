@@ -1,45 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "cch000" <cch000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpython: remove broken include/python3.X/python3.Xm symlink
-Date: Tue, 18 Jul 2023 13:47:55 +0000
-Message-ID: <244162.patch.28c0cd5b1731@nixpkgs.nixlore.dev>
-In-Reply-To: <244162@nixpkgs.nixlore.dev>
-References: <244162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gruvbox-gtk-theme: unstable-2022-12-09 -> unstable-2023-05-26
+Date: Tue, 18 Jul 2023 13:49:18 +0000
+Message-ID: <244163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244162/commits/28c0cd5b1731d0d586c15cab88fd9ba309a77f0d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244163
+X-GitHub-Login: cch000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The m flag was removed in Python 3.8:
-https://docs.python.org/3/whatsnew/3.8.html#build-and-c-api-changes
+###### Description of changes
 
-Co-authored-by: Anders Kaseorg <26471+andersk@users.noreply.github.com>
+Updated the rev to the latest one
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index a491c6c1d619..07fdb03a72be 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -429,8 +429,6 @@ in with passthru; stdenv.mkDerivation {
-     done
-     touch $out/lib/${libPrefix}/test/__init__.py
- 
--    ln -s "$out/include/${executable}m" "$out/include/${executable}"
--
-     # Determinism: Windows installers were not deterministic.
-     # We're also not interested in building Windows installers.
-     find "$out" -name 'wininst*.exe' | xargs -r rm -f
-@@ -458,6 +456,9 @@ in with passthru; stdenv.mkDerivation {
-     # This allows build Python to import host Python's sysconfigdata
-     mkdir -p "$out/${sitePackages}"
-     ln -s "$out/lib/${libPrefix}/"_sysconfigdata*.py "$out/${sitePackages}/"
-+    '' + lib.optionalString (pythonOlder "3.8") ''
-+    # This is gone in Python >= 3.8
-+    ln -s "$out/include/${executable}m" "$out/include/${executable}"
-     '' + optionalString stripConfig ''
-     rm -R $out/bin/python*-config $out/lib/python*/config-*
-     '' + optionalString stripIdlelib ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/244163
+base-commit: 4b7ad2c7eab37e3ade26e560a5c01a4b5a4321c3
