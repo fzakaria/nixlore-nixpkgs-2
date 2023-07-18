@@ -1,17 +1,27 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: init at 0.3.1
-Date: Tue, 18 Jul 2023 16:34:01 +0000
-Message-ID: <234672.r1535461023@nixpkgs.nixlore.dev>
-In-Reply-To: <234672@nixpkgs.nixlore.dev>
-References: <234672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
+Date: Tue, 18 Jul 2023 19:13:42 +0000
+Message-ID: <235024.rc1267199994@nixpkgs.nixlore.dev>
+In-Reply-To: <235024.rc1266058148@nixpkgs.nixlore.dev>
+References: <235024@nixpkgs.nixlore.dev> <235024.rc1266058148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234672#pullrequestreview-1535461023
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1267199994
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
+> @@ -40,17 +40,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ++ lib.optional ((stdenv.buildPlatform != stdenv.hostPlatform) || secureMemory) "-DJSONCPP_WITH_TESTS=OFF";
+> 
+>    # this is fixed and no longer necessary in 1.9.5 but there they use
+>    # memset_s without switching to a different c++ standard in the cmake files
+>    postInstall = lib.optionalString enableStatic ''
+> +    cp lib/libjsoncpp.a "$out/lib/libjsoncpp_static.a"
+>      (cd $out/lib && ln -sf libjsoncpp_static.a libjsoncpp.a)
+>    '';
 
-testing on aarch64-darwin, just need to add another apple framework
+You are right. We can drop the postInstall entirely. Thank you!
