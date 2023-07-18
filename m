@@ -1,27 +1,32 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ldub" <ldub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.tensorflow-datasets: 4.8.2 -> 4.9.2
-Date: Tue, 18 Jul 2023 16:35:29 +0000
-Message-ID: <243010.rc1267034866@nixpkgs.nixlore.dev>
-In-Reply-To: <243010.rc1266053149@nixpkgs.nixlore.dev>
-References: <243010@nixpkgs.nixlore.dev> <243010.rc1266053149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] writeTextFile: support `preInstall`, `postInstall`, `doInstallCheck`, and `installCheckPhase` attributes via `derivationArgs`
+Date: Tue, 18 Jul 2023 17:27:16 +0000
+Message-ID: <243023.c1640659926@nixpkgs.nixlore.dev>
+In-Reply-To: <243023@nixpkgs.nixlore.dev>
+References: <243023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243010#discussion_r1267034866
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023#issuecomment-1640659926
+X-GitHub-Login: ldub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mwtypes/default.nix b/pkgs/development/python-modules/mwtypes/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  nativeCheckInputs = [ nose ];
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    nosetests \
-> +      -e "test_normalize_path_bad_extension" \
-> +      -e "test_open_file"
+in my case, it would be useful to put the text processing (argbash stuff) in preInstall and change writeShellApplication's modifications (below) to postInstall
 
-oftentimes `pytestCheckHook` will work even if upstream uses nose. it's not a guarantee but it does usually work
+```
+      text = ''
+        #!${runtimeShell}
+        set -o errexit
+        set -o nounset
+        set -o pipefail
+      '' + lib.optionalString (runtimeInputs != [ ]) ''
+
+        export PATH="${lib.makeBinPath runtimeInputs}:$PATH"
+      '' + ''
+
+        ${text}
+      '';
+```
+
+that way argbash is execute on the raw input, and the modifications to set the shell and shell options are prepended after the argbash stuff is done
