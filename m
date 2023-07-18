@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] compilers/nim: do not modify hardening flags
-Date: Tue, 18 Jul 2023 10:59:43 +0000
-Message-ID: <243803.rc1266607923@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 11:00:01 +0000
+Message-ID: <243803.rc1266608237@nixpkgs.nixlore.dev>
 In-Reply-To: <243803.patch.5618a3ee6607@nixpkgs.nixlore.dev>
 References: <243803@nixpkgs.nixlore.dev> <243803.patch.5618a3ee6607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243803#discussion_r1266607923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243803#discussion_r1266608237
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/nim-packages/ws/default.nix b/pkgs/development/nim-packages/ws/default.nix
 > @@ -0,0 +1,17 @@
-> +{ lib, buildNimPackage, fetchFromGitHub }:
-> +
-> +buildNimPackage (final: {
+> [...]
+> +  version = "0.5.0";
+> +  src = fetchFromGitHub {
+> +    owner = "treeform";
+> +    repo = "ws";
+> +    rev = final.version;
+> +    hash = "sha256-3wVi6CjMTjcc5MJEozJN6W3TuYDb53w2MDCsv6lMH0k=";
+> +  };
+> +  preCheck = "rm tests/test_ws.nim tests/test_timeout.nim";
 
 ```suggestion
-buildNimPackage (finalAttrs: {
+  preCheck = ''
+    rm tests/test_ws.nim tests/test_timeout.nim
+  '';
 ```
-that is the standard name we are using
+preCheck is normally expected to be a multiline string
