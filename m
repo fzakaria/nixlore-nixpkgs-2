@@ -1,31 +1,87 @@
-From: "mahalel" <mahalel@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: buildarr
-Date: Tue, 18 Jul 2023 14:59:26 +0000
-Message-ID: <244171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_legacy470: 470.182.03 -> 470.199.02
+Date: Tue, 18 Jul 2023 15:04:04 +0000
+Message-ID: <244170.c1640402014@nixpkgs.nixlore.dev>
+In-Reply-To: <244170@nixpkgs.nixlore.dev>
+References: <244170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244171
-X-GitHub-Login: mahalel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244170#issuecomment-1640402014
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 244170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is Buildarr, a solution to automating deployment and configuration of your *Arr stack.
+  69 packages built:
 
-Buildarr aims to alleviate those concerns by using a static configuration file to store settings for all your *Arr applications, and automatically configure them as defined. It can just once using an ad-hoc user command, or as a service to keep your application configurations up to date. Buildarr runs idempotently, only making changes to your instance if they are required.
-
-It can also automatically retrieve optimal configuration values from TRaSH-Guides for many things such as quality definitions and release profiles, so not only is there no need to manually input them into your configuration, Buildarr will also continually keep them up to date for you.
-
-The full documentation for Buildarr is available [here](http://buildarr.github.io/).
-
-**Metadata**
-
-* homepage URL: https://buildarr.github.io/
-* source URL: https://github.com/buildarr/buildarr
-* license:  GPL-3.0 license 
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/244171
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470.lib32)
+- linuxKernel.packages.linux_6_3.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_3.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_3.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_6_3_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_3_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_3_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.lib32)
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.lib32
