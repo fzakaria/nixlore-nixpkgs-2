@@ -1,80 +1,92 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python310Packages.hatchling: 0.13.0 -> 0.18.0
-Date: Tue, 18 Jul 2023 08:34:04 +0000
-Message-ID: <244135.patch.a020d64376be@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python310Packages.trove-classifiers: 2023.5.24 -> 2023.7.6
+Date: Tue, 18 Jul 2023 08:34:05 +0000
+Message-ID: <244135.patch.dc15a2b6864c@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/a020d64376be75d2ca78a57b926036dcf41844e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/dc15a2b6864c0f45ab932b283ce37c92fdc360e1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-required because jsonschema using a new classifier 0.13.0 does not know
-
-Changelog: https://github.com/pypa/hatch/releases
+move tests to passthru.tests to avoid infinite recursion with hatchling
 ---
- .../python-modules/hatchling/default.nix       | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ .../trove-classifiers/default.nix             | 58 +++++++++++--------
+ 1 file changed, 35 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
-index 35187aff512d..8a886112fed9 100644
---- a/pkgs/development/python-modules/hatchling/default.nix
-+++ b/pkgs/development/python-modules/hatchling/default.nix
-@@ -5,11 +5,11 @@
- 
- # runtime
- , editables
--, importlib-metadata # < 3.8
- , packaging
- , pathspec
- , pluggy
- , tomli
-+, trove-classifiers
- 
- # tests
- , build
-@@ -18,27 +18,24 @@
- , virtualenv
+diff --git a/pkgs/development/python-modules/trove-classifiers/default.nix b/pkgs/development/python-modules/trove-classifiers/default.nix
+index 3454883c6025..7cd0dd7ca8a5 100644
+--- a/pkgs/development/python-modules/trove-classifiers/default.nix
++++ b/pkgs/development/python-modules/trove-classifiers/default.nix
+@@ -6,33 +6,45 @@
+ , pythonOlder
  }:
  
--let
-+buildPythonPackage rec {
-   pname = "hatchling";
--  version = "1.13.0";
--in
--buildPythonPackage {
--  inherit pname version;
-+  version = "1.18.0";
-   format = "pyproject";
-+  disabled = pythonOlder "3.8";
+-buildPythonPackage rec {
+-  pname = "trove-classifiers";
+-  version = "2023.5.24";
+-  format = "setuptools";
++let
++  self = buildPythonPackage rec {
++    pname = "trove-classifiers";
++    version = "2023.7.6";
++    format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-+NJ1osxyBzUoa3wuK8NdoFdh5tNpXC+kFlUDlfEMU8c=";
-+    hash = "sha256-UOmcMRDOCvw/e9ut/xxxwXdY5HZzHCdgeUDPpmhkico=";
+-  disabled = pythonOlder "3.7";
++    disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-/VoVRig76UH0dUChNb3q6PsmE4CmogTZwYAS8qGwzq4=";
+-  };
++    src = fetchPypi {
++      inherit pname version;
++      hash = "sha256-io4Wi1HSD+1gcEODHTdjK7UJGdHICmTg8Tk3RGkaiyI=";
++    };
++
++    postPatch = ''
++      substituteInPlace setup.py \
++        --replace '"calver"' ""
++    '';
++
++    nativeBuildInputs = [
++      calver
++    ];
++
++    doCheck = false; # avoid infinite recursion with hatchling
+ 
+-  nativeBuildInputs = [
+-    calver
+-  ];
++    nativeCheckInputs = [
++      pytestCheckHook
++    ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++    pythonImportsCheck = [ "trove_classifiers" ];
+ 
+-  pythonImportsCheck = [ "trove_classifiers" ];
++    passthru.tests.trove-classifiers = self.overridePythonAttrs { doCheck = true; };
+ 
+-  meta = {
+-    description = "Canonical source for classifiers on PyPI";
+-    homepage = "https://github.com/pypa/trove-classifiers";
+-    changelog = "https://github.com/pypa/trove-classifiers/releases/tag/${version}";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dotlambda ];
++    meta = {
++      description = "Canonical source for classifiers on PyPI";
++      homepage = "https://github.com/pypa/trove-classifiers";
++      changelog = "https://github.com/pypa/trove-classifiers/releases/tag/${version}";
++      license = lib.licenses.asl20;
++      maintainers = with lib.maintainers; [ dotlambda ];
++    };
    };
- 
--  # listed in backend/src/hatchling/ouroboros.py
-+  # listed in backend/pyproject.toml
-   propagatedBuildInputs = [
-     editables
-     packaging
-     pathspec
-     pluggy
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    importlib-metadata
-+    trove-classifiers
-   ] ++ lib.optionals (pythonOlder "3.11") [
-     tomli
-   ];
-@@ -54,7 +51,6 @@ buildPythonPackage {
-   # listed in /backend/tests/downstream/requirements.txt
-   nativeCheckInputs = [
-     build
--    packaging
-     requests
-     virtualenv
-   ];
+-}
++in
++  self
