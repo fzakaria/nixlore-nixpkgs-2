@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Merge pull request #241490 from mweinelt/exceptiongroup-1.1.2
-Date: Tue, 18 Jul 2023 05:09:12 +0000
-Message-ID: <244111.patch.497a851a49c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Merge pull request #241270 from mweinelt/django-3.2.20
+Date: Tue, 18 Jul 2023 05:09:13 +0000
+Message-ID: <244111.patch.d58e2d51a559@nixpkgs.nixlore.dev>
 In-Reply-To: <244111@nixpkgs.nixlore.dev>
 References: <244111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/497a851a49c38580971444b7058e3316b58f5a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111/commits/d58e2d51a5590c992a58ad182716db41ad1bd2e3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 497a851a49c38580971444b7058e3316b58f5a66 is a merge and has no patch of its own.]
+[nixlore: commit d58e2d51a5590c992a58ad182716db41ad1bd2e3 is a merge and has no patch of its own.]
