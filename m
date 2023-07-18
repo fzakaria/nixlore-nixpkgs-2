@@ -1,15 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fvim: init at 0.3.548
-Date: Tue, 18 Jul 2023 12:41:05 +0000
-Message-ID: <243322.c1640138899@nixpkgs.nixlore.dev>
-In-Reply-To: <243322@nixpkgs.nixlore.dev>
-References: <243322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
+Date: Tue, 18 Jul 2023 12:50:37 +0000
+Message-ID: <243071.rc1266722826@nixpkgs.nixlore.dev>
+In-Reply-To: <243071.rc1265711941@nixpkgs.nixlore.dev>
+References: <243071@nixpkgs.nixlore.dev> <243071.rc1265711941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243322#issuecomment-1640138899
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#discussion_r1266722826
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it supposed to work on wayland ? It started but with just a background color: I was not able to display anything else. In which case I will differ the review to someone who can test/run this properly. The author of this GUI did a lot for neovim UI so I am sure it's a good one.
+> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+> @@ -32,23 +35,23 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [
+>      indilib libnova curl cfitsio libusb1 zlib boost gsl gpsd
+> -    libjpeg libgphoto2 libraw libftdi1 libdc1394 ffmpeg fftw
+> +    libjpeg libgphoto2 libraw.dev libraw.lib libftdi1 libdc1394 ffmpeg fftw
+
+Ah that was a leftover from my experiments to get it working :grimacing:
