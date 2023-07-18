@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python3Packages.pip_23.0.1_=E2=86=92_23.1?=
-Date: Sat, 15 Jul 2023 08:50:52 +0000
-Message-ID: <227364.c1636713177@nixpkgs.nixlore.dev>
-In-Reply-To: <227364@nixpkgs.nixlore.dev>
-References: <227364@nixpkgs.nixlore.dev>
+Subject: Re: firefox module: unable to pass third-party native messaging hosts
+Date: Tue, 18 Jul 2023 08:51:30 +0000
+Message-ID: <227303.c1639806670@nixpkgs.nixlore.dev>
+In-Reply-To: <227303@nixpkgs.nixlore.dev>
+References: <227303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227364#issuecomment-1636713177
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227303#issuecomment-1639806670
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone subscribed this may be relevant: A setup hook for `pypa/build` is added in #239969 .
+I digged into this again recently - it seems there's some weird interaction between `nixos/modules/programs/firefox.nix` calling `cfg.package.override` with some `extraNativeMessagingHosts`, and setting `nixpkgs.config.firefox`, while `pkgs/applications/networking/browsers/firefox/wrapper.nix` *also* reading from `nixpkgs.config.firefox` to decide what to add to there.
+
+I decided to remove the web-eid option from nixpkgs.config.firefox, to prevent that conflict from happening: https://github.com/NixOS/nixpkgs/pull/244137
