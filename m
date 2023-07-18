@@ -1,42 +1,83 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "Jack Connors" <jack.connors@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] boinc: add headless option
-Date: Tue, 18 Jul 2023 10:55:35 +0000
-Message-ID: <244146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] boinc: add headless option
+Date: Tue, 18 Jul 2023 10:55:36 +0000
+Message-ID: <244146.patch.3f99b556de2a@nixpkgs.nixlore.dev>
+In-Reply-To: <244146@nixpkgs.nixlore.dev>
+References: <244146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244146/commits/3f99b556de2a23347dd6160430a98cc6c7d2097d
 X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Added headless option and packages entry. Switches config flag --disable-manager and omits X/GUI related libs
-
-Closes: #242314
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244146
-base-commit: 895d66d915f66d75a610294515b3c7da506c0444
+ pkgs/applications/science/misc/boinc/default.nix | 10 ++++++----
+ pkgs/top-level/all-packages.nix                  |  2 ++
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/boinc/default.nix b/pkgs/applications/science/misc/boinc/default.nix
+index 625de3a3a8b3..f806be834bca 100644
+--- a/pkgs/applications/science/misc/boinc/default.nix
++++ b/pkgs/applications/science/misc/boinc/default.nix
+@@ -22,6 +22,7 @@
+ , libnotify
+ , libX11
+ , libxcb
++, headless ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -40,6 +41,9 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     curl
++    sqlite
++    patchelf
++  ] ++ lib.optionals (!headless) [
+     libGLU
+     libGL
+     libXmu
+@@ -47,17 +51,15 @@ stdenv.mkDerivation rec {
+     freeglut
+     libjpeg
+     wxGTK32
+-    sqlite
+     gtk3
+     libXScrnSaver
+     libnotify
+-    patchelf
+     libX11
+     libxcb
+     xcbutil
+   ];
+ 
+-  NIX_LDFLAGS = "-lX11";
++  NIX_LDFLAGS = lib.optionalString (!headless) "-lX11";
+ 
+   preConfigure = ''
+     ./_autosetup
+@@ -66,7 +68,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  configureFlags = [ "--disable-server" ];
++  configureFlags = [ "--disable-server" ] ++ lib.optionals headless [ "--disable-manager" ];
+ 
+   postInstall = ''
+     install --mode=444 -D 'client/scripts/boinc-client.service' "$out/etc/systemd/system/boinc.service"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 39f4d3a3aa04..31ed8675704e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39259,6 +39259,8 @@ with pkgs;
+ 
+   boinc = callPackage ../applications/science/misc/boinc { };
+ 
++  boinc-headless = callPackage ../applications/science/misc/boinc { headless = true; };
++
+   celestia = callPackage ../applications/science/astronomy/celestia {
+     autoreconfHook = buildPackages.autoreconfHook269;
+     inherit (gnome2) gtkglext;
