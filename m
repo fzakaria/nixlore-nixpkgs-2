@@ -1,17 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloudPackages.apps don't expose licensing information
-Date: Tue, 18 Jul 2023 09:28:05 +0000
-Message-ID: <238402.c1639869322@nixpkgs.nixlore.dev>
-In-Reply-To: <238402@nixpkgs.nixlore.dev>
-References: <238402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gr-framework: init at 0.72.9
+Date: Tue, 18 Jul 2023 11:13:04 +0000
+Message-ID: <238469.rc1266620647@nixpkgs.nixlore.dev>
+In-Reply-To: <238469.rc1259726697@nixpkgs.nixlore.dev>
+References: <238469@nixpkgs.nixlore.dev> <238469.rc1259726697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238402#issuecomment-1639869322
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238469#discussion_r1266620647
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @RaitoBezarius for opening the draft PR in order to fix my mistakes and broken packages. I'm sorry for the bad communication and the inability to resolve this serious issue.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20798,6 +20798,10 @@ with pkgs;
+>  
+>    ghcid = haskellPackages.ghcid.bin;
+>  
+> +  gr-framework = libsForQt5.callPackage ../development/libraries/gr-framework {
+> +    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
 
-Fixing this for Wordpress packages and themes (wp4nix) and Nextcloud apps (nc4nix) in a foreseeable time exceeds my skills and competence. Therefore I would like to offer to add a `broken` flag to these package sets and remove them for the next release 23.11 if it's not resolved by then.
+~~That's a regression, that shouldn't happen.~~
+
+~~Please see the end of ``doc/stdenv/platform-notes.chapter.md`` how to use the apple_11_0_sdk correct.~~
+
+Wait, that doesn't work with ``libsForQt5.callPackage``.
