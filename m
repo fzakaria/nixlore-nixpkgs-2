@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gr-framework: init at 0.72.9
-Date: Tue, 18 Jul 2023 11:22:56 +0000
-Message-ID: <238469.merged.1689679376@nixpkgs.nixlore.dev>
-In-Reply-To: <238469@nixpkgs.nixlore.dev>
-References: <238469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nodejs: fix cross-compilation from aarch64-linux to x86_64-linux
+Date: Tue, 18 Jul 2023 16:33:34 +0000
+Message-ID: <238377.rc1267032876@nixpkgs.nixlore.dev>
+In-Reply-To: <238377.rc1264760224@nixpkgs.nixlore.dev>
+References: <238377@nixpkgs.nixlore.dev> <238377.rc1264760224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377#discussion_r1267032876
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 684c17c429c42515bafb3ad775d2a710947f3d67.
+> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+> @@ -50,9 +52,10 @@ let
+>  
+>      CC_host = "cc";
+>      CXX_host = "c++";
+> -    depsBuildBuild = [ buildPackages.stdenv.cc openssl libuv zlib ];
+> +    depsBuildBuild = [ buildPackages.stdenv.cc openssl libuv zlib icu ];
+>  
+>      buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
+> +      ++ lib.optional isCross runtimeShellPackage # for patchShebangs
+
+Done 8aaec56348450d639db2a700b178f5715b993976
