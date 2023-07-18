@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-guest-agent: 20230707.00 -> 20230711.00
-Date: Tue, 18 Jul 2023 03:18:23 +0000
-Message-ID: <244102.patch.2ed3163991e4@nixpkgs.nixlore.dev>
-In-Reply-To: <244102@nixpkgs.nixlore.dev>
-References: <244102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] terraform-providers: update 2023-07-18
+Date: Tue, 18 Jul 2023 03:25:00 +0000
+Message-ID: <244103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244102/commits/2ed3163991e4723130c72456970c2643688567ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244103
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/google-guest-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/tools/virtualization/google-guest-agent/default.nix b/pkgs/tools/virtualization/google-guest-agent/default.nix
-index d5f6e2dba8bb..f531b5ca84ac 100644
---- a/pkgs/tools/virtualization/google-guest-agent/default.nix
-+++ b/pkgs/tools/virtualization/google-guest-agent/default.nix
-@@ -4,16 +4,16 @@
- 
- buildGoModule rec {
-   pname = "guest-agent";
--  version = "20230707.00";
-+  version = "20230711.00";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-lGybidp/dZRe65L2fQlNTNHYNmMDrbYfBPeC9isER2I=";
-+    sha256 = "sha256-m5SPRT0179jLgzPWncZJGkcmN6RCtXjOHG9/+AdwJSk=";
-   };
- 
--  vendorHash = "sha256-ULGpgygBVC4SRLhPiUlZgBH93w84WlNbvq3S7cVHLaQ=";
-+  vendorHash = "sha256-Xw/5yHW9DRtZFC6cECLI0RncgzSGB5/Y0yjW7hz247s=";
- 
-   patches = [ ./disable-etc-mutation.patch ];
- 
+https://github.com/NixOS/nixpkgs/actions/runs/5582894116
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244103
+base-commit: 6f93c775d6e429cf0a22a3ca11262169ff3c923a
