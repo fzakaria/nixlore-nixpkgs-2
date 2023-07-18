@@ -1,40 +1,70 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnustep: remove `rec` to support `overrideScope'`
-Date: Tue, 18 Jul 2023 01:27:02 +0000
-Message-ID: <244083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnustep: remove `rec` to support `overrideScope'`
+Date: Tue, 18 Jul 2023 01:27:03 +0000
+Message-ID: <244083.patch.b8fd43e95630@nixpkgs.nixlore.dev>
+In-Reply-To: <244083@nixpkgs.nixlore.dev>
+References: <244083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244083/commits/b8fd43e95630917be544dfd466bcbd9f6b60a486
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this way if a user overrides a member of this scope, all dependents of the overriden package get that overriden package as input instead of the non-overriden version.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this way if a user overrides a member of this scope, all dependents of
+the overriden package get that overriden package as input instead of the
+non-overriden version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244083
-base-commit: 55d3dc18887e5dd8c1c16a60b9e63e54fe62a21f
+ pkgs/desktops/gnustep/default.nix | 37 +++++++++++++++----------------
+ 1 file changed, 18 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/desktops/gnustep/default.nix b/pkgs/desktops/gnustep/default.nix
+index 53040ace672d..91c3fa7e5668 100644
+--- a/pkgs/desktops/gnustep/default.nix
++++ b/pkgs/desktops/gnustep/default.nix
+@@ -1,26 +1,25 @@
+-{ newScope
+-, llvmPackages
++{
++  lib,
++  llvmPackages,
++  newScope,
+ }:
+ 
+-let
+-  callPackage = newScope self;
+-
+-  self = {
++lib.makeScope newScope (
++  self: with self; {
+     stdenv = llvmPackages.stdenv;
+ 
+-    wrapGNUstepAppsHook = callPackage ./wrapGNUstepAppsHook.nix {};
+-
+-    make = callPackage ./make {};
++    wrapGNUstepAppsHook = callPackage ./wrapGNUstepAppsHook.nix { };
+ 
+-    libobjc = callPackage ./libobjc2 {};
+-    base = callPackage ./base {};
+-    back = callPackage ./back {};
+-    gui = callPackage ./gui {};
++    make = callPackage ./make { };
+ 
+-    gorm = callPackage ./gorm {};
+-    projectcenter = callPackage ./projectcenter {};
+-    system_preferences = callPackage ./systempreferences {};
+-    gworkspace = callPackage ./gworkspace {};
+-  };
++    libobjc = callPackage ./libobjc2 { };
++    base = callPackage ./base { };
++    back = callPackage ./back { };
++    gui = callPackage ./gui { };
+ 
+-in self
++    gorm = callPackage ./gorm { };
++    projectcenter = callPackage ./projectcenter { };
++    system_preferences = callPackage ./systempreferences { };
++    gworkspace = callPackage ./gworkspace { };
++  }
++)
