@@ -1,42 +1,27 @@
-From: "Nick Wilburn" <senior.crepe@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zarf: 0.28.1 -> 0.28.2
-Date: Tue, 18 Jul 2023 12:37:27 +0000
-Message-ID: <244157.patch.f3ab69582ded@nixpkgs.nixlore.dev>
-In-Reply-To: <244157@nixpkgs.nixlore.dev>
-References: <244157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: 0.6.0 -> 0.11.0
+Date: Tue, 18 Jul 2023 12:44:55 +0000
+Message-ID: <244122.rc1266716030@nixpkgs.nixlore.dev>
+In-Reply-To: <244122.patch.2b1d01d4553e@nixpkgs.nixlore.dev>
+References: <244122@nixpkgs.nixlore.dev> <244122.patch.2b1d01d4553e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244157/commits/f3ab69582dede416e9b4c34d3b0ed15b5ecd5238
-X-GitHub-Login: ragingpastry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244122#discussion_r1266716030
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/zarf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
+> @@ -10,24 +10,27 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "mitsuhiko";
+>      repo = pname;
+> -    rev = version;
+> +    rev = "refs/tags/${version}";
+>      # One of the tests runs git command so we need .git directory there
+>      leaveDotGit = true;
 
-diff --git a/pkgs/applications/networking/cluster/zarf/default.nix b/pkgs/applications/networking/cluster/zarf/default.nix
-index 3c6f1275a29c..60c1c59c6a92 100644
---- a/pkgs/applications/networking/cluster/zarf/default.nix
-+++ b/pkgs/applications/networking/cluster/zarf/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "zarf";
--  version = "0.28.1";
-+  version = "0.28.2";
- 
-   src = fetchFromGitHub {
-     owner = "defenseunicorns";
-     repo = "zarf";
-     rev = "v${version}";
--    hash = "sha256-TgrYDLlbaYQwRpG4Vy9sZGWawbN4iS9YFVEjlB3JVfY=";
-+    hash = "sha256-4217HkmTridDkq0c0lqkcbwqxqAceNIVFl/TEDcuxCA=";
-   };
- 
--  vendorHash = "sha256-dIQ+6aWI47zI++4skMFnyDYpQPcHEHSwUS9aXatY43g=";
-+  vendorHash = "sha256-sTI/fpT/5/2ulhCuhsKpY5epJup2TxF2jpRqBI0eOWA=";
-   proxyVendor = true;
- 
-   preBuild = ''
+Could we just skip the git-dependent test?
