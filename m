@@ -1,12 +1,12 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] eigenpy: 3.0.0 -> 3.1.0
-Date: Tue, 18 Jul 2023 16:03:37 +0000
-Message-ID: <244184.patch.3ac870f5104a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] example-robot-data: 4.0.7 -> 4.0.8
+Date: Tue, 18 Jul 2023 16:03:38 +0000
+Message-ID: <244184.patch.68cf164989bc@nixpkgs.nixlore.dev>
 In-Reply-To: <244184@nixpkgs.nixlore.dev>
 References: <244184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244184/commits/3ac870f5104a942049b563794f932f60ee40da82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244184/commits/68cf164989bc8579bc750455d5062e2be8d0ce2c
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,49 +17,48 @@ while here:
 - add check & python import check
 - add me as maintainer
 ---
- .../python-modules/eigenpy/default.nix        | 19 ++++++++++++-------
+ .../libraries/example-robot-data/default.nix  | 19 ++++++++++++-------
  1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-index e20cb4c4f636..8a3a28694e78 100644
---- a/pkgs/development/python-modules/eigenpy/default.nix
-+++ b/pkgs/development/python-modules/eigenpy/default.nix
-@@ -7,16 +7,16 @@
- , numpy
+diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
+index b8ec7227c612..201275fb02ef 100644
+--- a/pkgs/development/libraries/example-robot-data/default.nix
++++ b/pkgs/development/libraries/example-robot-data/default.nix
+@@ -6,16 +6,16 @@
+ , python3Packages
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "eigenpy";
--  version = "3.0.0";
-+  version = "3.1.0";
+   pname = "example-robot-data";
+-  version = "4.0.7";
++  version = "4.0.8";
  
    src = fetchFromGitHub {
-     owner = "stack-of-tasks";
+     owner = "Gepetto";
 -    repo = pname;
 -    rev = "v${version}";
 +    repo = finalAttrs.pname;
 +    rev = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-xaeMsn3G4x5DS6gXc6mbZvi96K1Yu8CuzjcGnYJYrvs=";
-+    hash = "sha256-+SMTGMsxdCIGZo+pa54pdeDnZOjoDZfEXG7uHy5/Kek=";
+-    hash = "sha256-dN23ukKPkTohqD1J/0EneLyG6Cg0zriMr1l6WLFemd8=";
++    hash = "sha256-xeNbx1f9QCAOJrXfkk3jo9XH2/4HNtnRA1OSnqA2cLs=";
    };
  
    strictDeps = true;
-@@ -34,12 +34,17 @@ stdenv.mkDerivation rec {
-     numpy
+@@ -32,11 +32,16 @@ stdenv.mkDerivation rec {
+     "-DBUILD_PYTHON_INTERFACE=OFF"
    ];
  
 +  doCheck = true;
 +  pythonImportsCheck = [
-+    "eigenpy"
++    "example_robot_data"
 +  ];
 +
    meta = with lib; {
-     description = "Bindings between Numpy and Eigen using Boost.Python";
-     homepage = "https://github.com/stack-of-tasks/eigenpy";
-     changelog = "https://github.com/stack-of-tasks/eigenpy/releases/tag/v${version}";
-     license = licenses.bsd2;
+     description = "Set of robot URDFs for benchmarking and developed examples.";
+     homepage = "https://github.com/Gepetto/example-robot-data";
+     license = licenses.bsd3;
 -    maintainers = with maintainers; [ wegank ];
 +    maintainers = with maintainers; [ nim65s wegank ];
      platforms = platforms.unix;
