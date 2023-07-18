@@ -1,17 +1,15 @@
-From: "LostAttractor" <LostAttractor@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: 1475 -> 1495, yuzu-ea: 3702-> 3754
-Date: Tue, 18 Jul 2023 12:36:23 +0000
-Message-ID: <243304.c1640132285@nixpkgs.nixlore.dev>
-In-Reply-To: <243304@nixpkgs.nixlore.dev>
-References: <243304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fvim: init at 0.3.548
+Date: Tue, 18 Jul 2023 12:41:05 +0000
+Message-ID: <243322.c1640138899@nixpkgs.nixlore.dev>
+In-Reply-To: <243322@nixpkgs.nixlore.dev>
+References: <243322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243304#issuecomment-1640132285
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243322#issuecomment-1640138899
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I created #243780 to bump the vulkan version crossed_fingers
-
-Thanks, I'm also trying to update the Vulkan SDK these days, But it's too slow to build Vulkan SDK and packages depending to it on my machine, But looks like this pull request is targeting staging. Should I change this pull request's target to staging too, or wait staging merge to master?
+Is it supposed to work on wayland ? It started but with just a background color: I was not able to display anything else. In which case I will differ the review to someone who can test/run this properly. The author of this GUI did a lot for neovim UI so I am sure it's a good one.
