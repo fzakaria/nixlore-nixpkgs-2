@@ -1,38 +1,54 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/firefox: stop reading nixpkgs.config.firefox.enableEUWebID
-Date: Tue, 18 Jul 2023 08:51:23 +0000
-Message-ID: <244137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/firefox: stop reading nixpkgs.config.firefox.enableEUWebID
+Date: Tue, 18 Jul 2023 08:51:24 +0000
+Message-ID: <244137.patch.ca1dd491c6e2@nixpkgs.nixlore.dev>
+In-Reply-To: <244137@nixpkgs.nixlore.dev>
+References: <244137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244137/commits/ca1dd491c6e2d4831e94a0908c7ddf8b9e22d5ee
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can cause firefox to be overridden with nativeMessagingHosts pointing to web-eid-app twice, causing a conflict during build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This can cause firefox to be overridden with nativeMessagingHosts
+pointing to web-eid-app twice, causing a conflict during build.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244137
-base-commit: 8a2d2948eb06d45275ba36c61c28ac092feeb559
+ nixos/modules/programs/firefox.nix                        | 1 -
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 3 +--
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+index ead048134d8d..d67bbee9a761 100644
+--- a/nixos/modules/programs/firefox.nix
++++ b/nixos/modules/programs/firefox.nix
+@@ -233,7 +233,6 @@ in
+     nixpkgs.config.firefox = {
+       enableBrowserpass = nmh.browserpass;
+       enableBukubrow = nmh.bukubrow;
+-      enableEUWebID = nmh.euwebid;
+       enableTridactylNative = nmh.tridactyl;
+       enableUgetIntegrator = nmh.ugetIntegrator;
+       enableFXCastBridge = nmh.fxCast;
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 6b08a891ec69..1e8240d6800e 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -5,7 +5,7 @@
+ ## various stuff that can be plugged in
+ , ffmpeg_5, xorg, alsa-lib, libpulseaudio, libcanberra-gtk3, libglvnd, libnotify, opensc
+ , gnome/*.gnome-shell*/
+-, browserpass, gnome-browser-connector, uget-integrator, plasma5Packages, bukubrow, web-eid-app, pipewire
++, browserpass, gnome-browser-connector, uget-integrator, plasma5Packages, bukubrow, pipewire
+ , tridactyl-native
+ , fx_cast_bridge
+ , udev
+@@ -65,7 +65,6 @@ let
+         [ ]
+           ++ lib.optional (cfg.enableBrowserpass or false) (lib.getBin browserpass)
+           ++ lib.optional (cfg.enableBukubrow or false) bukubrow
+-          ++ lib.optional (cfg.enableEUWebID or false) web-eid-app
+           ++ lib.optional (cfg.enableTridactylNative or false) tridactyl-native
+           ++ lib.optional (cfg.enableGnomeExtensions or false) gnome-browser-connector
+           ++ lib.optional (cfg.enableUgetIntegrator or false) uget-integrator
