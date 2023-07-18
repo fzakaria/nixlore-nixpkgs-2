@@ -1,40 +1,58 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] reuse: 1.1.2 -> 2.1.0
-Date: Tue, 18 Jul 2023 18:33:29 +0000
-Message-ID: <244203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] reuse: 1.1.2 -> 2.0.0
+Date: Tue, 18 Jul 2023 18:33:30 +0000
+Message-ID: <244203.patch.9cd0172e6e14@nixpkgs.nixlore.dev>
+In-Reply-To: <244203@nixpkgs.nixlore.dev>
+References: <244203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244203/commits/9cd0172e6e14181692c56844f11a32c4162d01aa
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/fsfe/reuse-tool/releases/tag/v2.0.0
-https://github.com/fsfe/reuse-tool/releases/tag/v2.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244203
-base-commit: a5f8a0908cd813f159fa4826e637482cca00b18b
+ pkgs/tools/package-management/reuse/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/package-management/reuse/default.nix b/pkgs/tools/package-management/reuse/default.nix
+index 11d08c0dfd5a..fb1f1a1b7a61 100644
+--- a/pkgs/tools/package-management/reuse/default.nix
++++ b/pkgs/tools/package-management/reuse/default.nix
+@@ -2,14 +2,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "reuse";
+-  version = "1.1.2";
++  version = "2.0.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "fsfe";
+     repo = "reuse-tool";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-J+zQrokrAX5tRU/2RPPSaFDyfsACPHHQYbK5sO99CMs=";
++    hash = "sha256-OL1PPEvb4sWapwMOfLLDxzIxH1QTxqL27oriMpU7yTg=";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [
+@@ -22,12 +22,15 @@ python3Packages.buildPythonApplication rec {
+     debian
+     jinja2
+     license-expression
+-    setuptools
+-    setuptools-scm
+   ];
+ 
+   nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
+ 
++  disabledTestPaths = [
++    # pytest wants to execute the actual source files for some reason, which fails with ImportPathMismatchError()
++    "src/reuse"
++  ];
++
+   meta = with lib; {
+     description = "A tool for compliance with the REUSE Initiative recommendations";
+     homepage = "https://github.com/fsfe/reuse-tool";
