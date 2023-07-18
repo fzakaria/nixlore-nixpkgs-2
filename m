@@ -1,22 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] smb3-foundry: init at 1.2
-Date: Tue, 18 Jul 2023 11:10:07 +0000
-Message-ID: <244023.rc1266617859@nixpkgs.nixlore.dev>
-In-Reply-To: <244023.rc1266054377@nixpkgs.nixlore.dev>
-References: <244023@nixpkgs.nixlore.dev> <244023.rc1266054377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd-sysupdate: init
+Date: Tue, 18 Jul 2023 11:16:57 +0000
+Message-ID: <243995.rc1266624660@nixpkgs.nixlore.dev>
+In-Reply-To: <243995.rc1266613806@nixpkgs.nixlore.dev>
+References: <243995@nixpkgs.nixlore.dev> <243995.rc1266613806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244023#discussion_r1266617859
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243995#discussion_r1266624660
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -16638,6 +16638,14 @@
->      githubId = 8577941;
->      name = "Kevin Rauscher";
->    };
-> +  tomasajt = {
+> diff --git a/nixos/modules/system/boot/systemd/sysupdate.nix b/nixos/modules/system/boot/systemd/sysupdate.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +in
+> +{
+> +  options.systemd.sysupdate = {
+> +
+> +    enable = lib.mkEnableOption (lib.mdDoc "systemd-sysupdate") // {
+> +      description = lib.mdDoc ''
+> +        Atomically update the host OS, container images, portable service
+> +        images or other sources.
 
-I don't currently have a business email address, when I do, I'll add it
+Yeah, I'm also missing some more documentation about how this should work, and what the test is testing.
