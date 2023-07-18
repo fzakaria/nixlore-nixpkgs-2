@@ -1,17 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 383 -> 384
-Date: Tue, 18 Jul 2023 10:30:32 +0000
-Message-ID: <244141.r1534732938@nixpkgs.nixlore.dev>
-In-Reply-To: <244141@nixpkgs.nixlore.dev>
-References: <244141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud-apps.json: adds memories
+Date: Tue, 18 Jul 2023 10:33:40 +0000
+Message-ID: <244066.merged.1689676420@nixpkgs.nixlore.dev>
+In-Reply-To: <244066@nixpkgs.nixlore.dev>
+References: <244066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244141#pullrequestreview-1534732938
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244066
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+Merged into master as f3e2dc94764ea027b2b2d230382664b2aa768890.
