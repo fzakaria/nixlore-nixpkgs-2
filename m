@@ -1,30 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pynina: add changelog
-Date: Tue, 18 Jul 2023 19:54:11 +0000
-Message-ID: <244210.patch.c03a4eef7f4d@nixpkgs.nixlore.dev>
-In-Reply-To: <244210@nixpkgs.nixlore.dev>
-References: <244210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] gupnp-av: mitigate build error due to deprecations in libxml2
+Date: Tue, 18 Jul 2023 20:00:16 +0000
+Message-ID: <244207.r1535819318@nixpkgs.nixlore.dev>
+In-Reply-To: <244207@nixpkgs.nixlore.dev>
+References: <244207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244210/commits/c03a4eef7f4dc21057c28795e7136f711f0d0637
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244207#pullrequestreview-1535819318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynina/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pynina/default.nix b/pkgs/development/python-modules/pynina/default.nix
-index 9384cefc6072..a167f8cf1d65 100644
---- a/pkgs/development/python-modules/pynina/default.nix
-+++ b/pkgs/development/python-modules/pynina/default.nix
-@@ -32,6 +32,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python API wrapper to retrieve warnings from the german NINA app";
-     homepage = "https://gitlab.com/DeerMaximum/pynina";
-+    changelog = "https://gitlab.com/DeerMaximum/pynina/-/releases/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
