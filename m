@@ -1,29 +1,19 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netclient: init at 0.21.0
-Date: Tue, 18 Jul 2023 21:52:59 +0000
-Message-ID: <244197.rc1267338106@nixpkgs.nixlore.dev>
-In-Reply-To: <244197.patch.905349064876@nixpkgs.nixlore.dev>
-References: <244197@nixpkgs.nixlore.dev> <244197.patch.905349064876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ical: 4.5.4 -> 5.0.0
+Date: Tue, 18 Jul 2023 21:53:13 +0000
+Message-ID: <244199.r1535954566@nixpkgs.nixlore.dev>
+In-Reply-To: <244199@nixpkgs.nixlore.dev>
+References: <244199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244197#discussion_r1267338106
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244199#pullrequestreview-1535954566
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netclient.nix b/nixos/modules/services/networking/netclient.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +with lib;
-> +
-> +let
-> +  cfg = config.services.netclient;
-> +in
-> +{
-> +  meta.maintainers = with maintainers; [ wexder ];
+Approved.
 
-```suggestion
-  meta.maintainers = with lib.maintainers; [ wexder ];
-```
+LGTM
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
