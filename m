@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 535.54.03 -> 535.86.05
-Date: Tue, 18 Jul 2023 16:07:26 +0000
-Message-ID: <244181.c1640523252@nixpkgs.nixlore.dev>
-In-Reply-To: <244181@nixpkgs.nixlore.dev>
-References: <244181@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Folding@home (aarch64)
+Date: Tue, 18 Jul 2023 16:11:12 +0000
+Message-ID: <244127.c1640529008@nixpkgs.nixlore.dev>
+In-Reply-To: <244127@nixpkgs.nixlore.dev>
+References: <244127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244181#issuecomment-1640523252
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244127#issuecomment-1640529008
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-draft until the settings/persistenced sources get published
+sorry, I don't have the time for it right now!
