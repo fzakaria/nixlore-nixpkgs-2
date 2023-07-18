@@ -1,56 +1,30 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nokogiri build failure when building ruby+rails environment
-Date: Tue, 18 Jul 2023 01:56:15 +0000
-Message-ID: <190084.c1639161229@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 02:16:19 +0000
+Message-ID: <190084.c1639175086@nixpkgs.nixlore.dev>
 In-Reply-To: <190084@nixpkgs.nixlore.dev>
 References: <190084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190084#issuecomment-1639161229
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190084#issuecomment-1639175086
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I deleted the gemset.nix, ran gemset.nix, got the same diff as you, but still getting the same error when trying to build it :-(
+Oh, I missed_ the fact it was a different error.
 
-haha, its like I am reliving my past :-)
-
-if you read error carefully, it cant find `mini_portile2 (2.8.2)`
-
-the issue is that nokogiri for ruby platform has different dependencies to precompiled nokogiry
-
-so you can either manually edit lock file to add this diff
+Now, next error :-)
 
 ```
-diff --git a/Gemfile.lock b/Gemfile.lock
-index ca24938..c07a703 100644
---- a/Gemfile.lock
-+++ b/Gemfile.lock
-@@ -59,7 +59,9 @@ GEM
-       rb-fsevent (~> 0.10, >= 0.10.3)
-       rb-inotify (~> 0.9, >= 0.9.10)
-     mercenary (0.4.0)
--    nokogiri (1.15.2)
-+    mini_portile2 (2.8.2)
-+    nokogiri (1.15.3)
-+      mini_portile2 (~> 2.8.2)
-       racc (~> 1.4)
-     parallel (1.23.0)
-     pathutil (0.16.2)
+ERROR:  Error installing /nix/store/4rr01m662kqvg781hsiwi70k0pnm8h8m-sass-embedded-1.63.6.gem:
+        ERROR: Failed to build gem native extension.
 
-``` 
-
-or
-
-```
-nix shell nixpkgs#bundler nixpkgs#protobuf nixpkgs#gnumake nixpkgs#gcc
-BUNDLE_FORCE_RUBY_PLATFORM=true bundle install
-BUNDLE_FORCE_RUBY_PLATFORM=true bundle update nokogiri
-bundix
-
+    current directory: /nix/store/fmpb9jya3laklldynj1y02jzhrc4153r-ruby3.1.4-sass-embedded-1.63.6/lib/ruby/gems/3.1.0/gems/sass-embedded-1.63.6/ext/sass
+/nix/store/wcy993wz0zlcixaxivi6gha33afwq66n-ruby-3.1.4/bin/ruby -rrubygems /nix/store/wh57p9268fqlkr32lahgxzqa26sxqs7w-ruby3.1.4-rake-13.0.6/lib/ruby/gems/3.1.0/gems/rake-13.0.6/exe/rake RUBYARCHDIR\=/nix/store/fmpb9jya3laklldynj1y02jzhrc4153r-ruby3.1.4-sass-embedded-1.63.6/lib/ruby/gems/3.1.0/extensions/x86_64-linux/3.1.0/sass-embedded-1.63.6 RUBYLIBDIR\=/nix/store/fmpb9jya3laklldynj1y02jzhrc4153r-ruby3.1.4-sass-embedded-1.63.6/lib/ruby/gems/3.1.0/extensions/x86_64-linux/3.1.0/sass-embedded-1.63.6
+fetch https://github.com/sass/dart-sass/releases/download/1.63.6/dart-sass-1.63.6-linux-x64.tar.gz
+rake aborted!
+SocketError: Failed to open TCP connection to github.com:443 (getaddrinfo: Temporary failure in name resolution)
 ```
 
-hopefully this is the end of it !
-
-but we should keep this thread open for others to find
+huh? why is it trying to download from github?
