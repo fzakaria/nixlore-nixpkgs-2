@@ -1,33 +1,19 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ical: 4.5.4 -> 5.0.0
-Date: Tue, 18 Jul 2023 21:22:19 +0000
-Message-ID: <244199.c1641008756@nixpkgs.nixlore.dev>
-In-Reply-To: <244199@nixpkgs.nixlore.dev>
-References: <244199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 535.54.03 -> 535.86.05
+Date: Tue, 18 Jul 2023 21:23:48 +0000
+Message-ID: <244181.r1535925365@nixpkgs.nixlore.dev>
+In-Reply-To: <244181@nixpkgs.nixlore.dev>
+References: <244181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244199#issuecomment-1641008756
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244181#pullrequestreview-1535925365
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244199` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  15 packages built:
+Builds and works for 6.4.3-hardened
 
-- home-assistant-component-tests.google
-- home-assistant-component-tests.local_calendar
-- home-assistant-component-tests.rainbird
-- python310Packages.gcal-sync
-- python310Packages.gcal-sync.dist
-- python310Packages.ical
-- python310Packages.ical.dist
-- python310Packages.pyrainbird
-- python310Packages.pyrainbird.dist
-- python311Packages.gcal-sync
-- python311Packages.gcal-sync.dist
-- python311Packages.ical
-- python311Packages.ical.dist
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
