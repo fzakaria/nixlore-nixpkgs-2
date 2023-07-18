@@ -1,52 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python310Packages.httpcore: 0.16.3 -> 0.17.2
-Date: Tue, 18 Jul 2023 08:33:32 +0000
-Message-ID: <244135.patch.9303548967b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.httpx: 0.23.3 -> 0.24.1
+Date: Tue, 18 Jul 2023 08:33:33 +0000
+Message-ID: <244135.patch.d8f45eef765d@nixpkgs.nixlore.dev>
 In-Reply-To: <244135@nixpkgs.nixlore.dev>
 References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/9303548967b946a2ad3e6637a4ce18f09dc74d18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135/commits/d8f45eef765d42684fb8f2b5b5f5033d31bac43e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/encode/httpcore/releases/tag/0.17.2
-https://github.com/encode/httpcore/releases/tag/0.17.1
-https://github.com/encode/httpcore/releases/tag/0.17.0
-https://github.com/encode/httpcore/compare/refs/tags/0.16.3...0.17.2
 ---
- pkgs/development/python-modules/httpcore/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/httpx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httpcore/default.nix b/pkgs/development/python-modules/httpcore/default.nix
-index 863a56317055..52f0c3fae1ef 100644
---- a/pkgs/development/python-modules/httpcore/default.nix
-+++ b/pkgs/development/python-modules/httpcore/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index ffbea1b67c8e..11204ec8b9b4 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -29,7 +29,7 @@
  
  buildPythonPackage rec {
-   pname = "httpcore";
--  version = "0.16.3";
-+  version = "0.17.2";
-   format = "setuptools";
+   pname = "httpx";
+-  version = "0.23.3";
++  version = "0.24.1";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
      owner = "encode";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-3bC97CTZi6An+owjoJF7Irtr7ONbP8RtNdTIGJRy0Ng=";
-+    hash = "sha256-qAoORhzBbjXxgtzTqbAxWBxrohzfwDWm5mxxrgeXt48=";
+-    hash = "sha256-ZLRzkyoFbAY2Xs1ORWBqvc2gpKovg9wRs/RtAryOcVg=";
++    hash = "sha256-qG6fgijNgQKjpSG6sg0+0yqeAU6qV7czR8NgWe63LIg=";
    };
  
-   propagatedBuildInputs = [
-@@ -71,6 +71,7 @@ buildPythonPackage rec {
-   __darwinAllowLocalNetworking = true;
- 
-   meta = with lib; {
-+    changelog = "https://github.com/encode/httpcore/releases/tag/${version}";
-     description = "A minimal low-level HTTP client";
-     homepage = "https://github.com/encode/httpcore";
-     license = licenses.bsd3;
+   nativeBuildInputs = [
