@@ -1,17 +1,24 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] submitting-changes.chapter.md: explain *why* we have three branches
-Date: Tue, 18 Jul 2023 12:32:40 +0000
-Message-ID: <225920.c1640127163@nixpkgs.nixlore.dev>
-In-Reply-To: <225920@nixpkgs.nixlore.dev>
-References: <225920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilv: fix python bindings by using full path to library
+Date: Tue, 18 Jul 2023 13:37:13 +0000
+Message-ID: <225715.rc1266787896@nixpkgs.nixlore.dev>
+In-Reply-To: <225715.patch.a781f925136b@nixpkgs.nixlore.dev>
+References: <225715@nixpkgs.nixlore.dev> <225715.patch.a781f925136b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225920#issuecomment-1640127163
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225715#discussion_r1266787896
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is inline graphviz not rendered anymore?
+> diff --git a/pkgs/development/libraries/audio/lilv/default.nix b/pkgs/development/libraries/audio/lilv/default.nix
+> @@ -22,6 +22,10 @@ stdenv.mkDerivation rec {
+>    propagatedBuildInputs = [ lv2 ];
+>    dontAddWafCrossFlags = true;
+>  
+> +  preInstall = ''
+> +    substituteInPlace bindings/python/lilv.py --replace liblilv-0 "$out"/lib/liblilv-0
+> +  '';
 
-it was the only inline graphviz figure in the entire manual, adding support for that to nixos-render-docs would've been so much more effort than it's worth. if a bunch of new users appear we may reevaluate that decision, but for now all graphviz must be rendered and referenced as svg (or any other graphviz output format, really, but preferrably svg).
+We should already patch this in postPatch
