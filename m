@@ -1,15 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.attrsets.mergeAttrsList`: init
-Date: Tue, 18 Jul 2023 21:03:51 +0000
-Message-ID: <244187.merged.1689714231@nixpkgs.nixlore.dev>
-In-Reply-To: <244187@nixpkgs.nixlore.dev>
-References: <244187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] `lib.attrsets.mergeAttrsList`: init
+Date: Tue, 18 Jul 2023 21:04:33 +0000
+Message-ID: <244219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244187
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244219
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 721e0dca727bb06a653674b338d46b34d1be03c5.
+Bot-based backport to `release-23.05`, triggered by a label in #244187.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244219
+base-commit: 08700de174bc6235043cb4263b643b721d936bdb
