@@ -1,38 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.bandcamp-api: 0.1.15 -> 0.2.2
-Date: Tue, 18 Jul 2023 20:03:12 +0000
-Message-ID: <244211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.bandcamp-api: 0.1.15 -> 0.2.2
+Date: Tue, 18 Jul 2023 20:03:13 +0000
+Message-ID: <244211.patch.2ef880952fee@nixpkgs.nixlore.dev>
+In-Reply-To: <244211@nixpkgs.nixlore.dev>
+References: <244211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244211/commits/2ef880952feec17e889f7dd40edc7c314adf5fa5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244211
-base-commit: 13222d8d8684b2da45a64fbd113b65e86b32d873
+ pkgs/development/python-modules/bandcamp-api/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bandcamp-api/default.nix b/pkgs/development/python-modules/bandcamp-api/default.nix
+index 714f4aa6b4d7..4546843dbc88 100644
+--- a/pkgs/development/python-modules/bandcamp-api/default.nix
++++ b/pkgs/development/python-modules/bandcamp-api/default.nix
+@@ -10,21 +10,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "bandcamp-api";
+-  version = "0.1.15";
++  version = "0.2.2";
+ 
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     pname = "bandcamp_api";
+     inherit version;
+-    hash = "sha256-4pnUiAsOLX1BBQjOhUkjSyHnGyQ3rx3JAFFYgEMLpG4=";
++    hash = "sha256-v/iACVcBFC/3x4v7Q/1p+aHGhfw3AQ43eU3sKz5BskI=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace bs4 beautifulsoup4
+-  '';
+-
+   propagatedBuildInputs = [
+     beautifulsoup4
+     demjson3
