@@ -1,36 +1,29 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: init at 0.3.1
-Date: Tue, 18 Jul 2023 19:54:32 +0000
-Message-ID: <234672.c1640911377@nixpkgs.nixlore.dev>
-In-Reply-To: <234672@nixpkgs.nixlore.dev>
-References: <234672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
+Date: Tue, 18 Jul 2023 20:04:41 +0000
+Message-ID: <235024.rc1267255503@nixpkgs.nixlore.dev>
+In-Reply-To: <235024.rc1266059623@nixpkgs.nixlore.dev>
+References: <235024@nixpkgs.nixlore.dev> <235024.rc1266059623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234672#issuecomment-1640911377
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1267255503
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also think the package names are too generic and should probably have the name "stalwart" in it.
+> diff --git a/pkgs/development/libraries/tclap-1.4/default.nix b/pkgs/development/libraries/tclap-1.4/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, fetchgit
+> +, cmake
+> +, doxygen
+> +, python3
+> +}:
+> +stdenv.mkDerivation {
+> +  pname = "tclap";
+> +  version = "1.4-3feeb7b";
 
-for example:
+The official `1.4.0-rc1` tag doesn't have unit tests and is missing pkgconfig files. That is why I went with this slightly more recent version. If I use 1.4.0-rc1 I will have to apply patches similar to what this commit is providing. See here: https://github.com/mirror/tclap/compare/1.4.0-rc1..1.4
 
-- stalwart-imap
-- stalwart-jmap
-- stalwart-smtp
-
-Maybe it would be good to see the opinion of upstream (@mdecimus @stalwartlabs) on this. It's a bit like having a terminal emulator called `terminal-emulator`, which I guess is fine, but it creates ambiguity in my opinion.
-
-edit: it seems like my examples may be the intended names after all:
-
-```
-nixpkgs on  add_stalwart [$]
-> nix run github:evanrichter/nixpkgs/add_stalwart#imap-server
-error: unable to execute '/nix/store/9snv70jsxm9nra7b60plfybvw6z07dpz-imap-server-0.3.0/bin/imap-server': No such file or directory
-
-nixpkgs on  add_stalwart [$]
-> fd . /nix/store/9snv70jsxm9nra7b60plfybvw6z07dpz-imap-server-0.3.0/
-/nix/store/9snv70jsxm9nra7b60plfybvw6z07dpz-imap-server-0.3.0/bin/
-/nix/store/9snv70jsxm9nra7b60plfybvw6z07dpz-imap-server-0.3.0/bin/stalwart-imap
-```
+I will add a comment to that effect.
