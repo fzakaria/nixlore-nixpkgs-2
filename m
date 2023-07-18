@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fernsehmuell" <fernsehmuell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pycryptodome: 3.17.0 -> 3.18.0
-Date: Tue, 18 Jul 2023 08:42:12 +0000
-Message-ID: <242428.closed.1689669732@nixpkgs.nixlore.dev>
-In-Reply-To: <242428@nixpkgs.nixlore.dev>
-References: <242428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: use ffmpeg4
+Date: Tue, 18 Jul 2023 08:58:01 +0000
+Message-ID: <242197.c1639816768@nixpkgs.nixlore.dev>
+In-Reply-To: <242197@nixpkgs.nixlore.dev>
+References: <242197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242197#issuecomment-1639816768
+X-GitHub-Login: fernsehmuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@viraptor i just checked. ffmpeg4 is fine! Thanks.
