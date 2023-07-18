@@ -1,473 +1,212 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] nixos/config/nix-remote-build: Factor out
-Date: Tue, 18 Jul 2023 14:14:16 +0000
-Message-ID: <244167.patch.26f39f98b8b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] nixos/config/flakes: Factor out
+Date: Tue, 18 Jul 2023 14:14:17 +0000
+Message-ID: <244167.patch.40dab2ca19e8@nixpkgs.nixlore.dev>
 In-Reply-To: <244167@nixpkgs.nixlore.dev>
 References: <244167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244167/commits/26f39f98b8b684de7d45fb88b003e1f15db16d56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244167/commits/40dab2ca19e8709f83d1f6d08e9965ca61d19317
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d6a68f05428c3ed7d76565917e9baca68c610164)
+(cherry picked from commit 1c772cd857b40f86105c99297d7e41d823428c95)
 ---
- nixos/modules/config/nix-remote-build.nix  | 219 +++++++++++++++++++++
- nixos/modules/module-list.nix              |   1 +
- nixos/modules/services/misc/nix-daemon.nix | 182 -----------------
- 3 files changed, 220 insertions(+), 182 deletions(-)
- create mode 100644 nixos/modules/config/nix-remote-build.nix
+ nixos/modules/config/flakes.nix            | 88 ++++++++++++++++++++++
+ nixos/modules/module-list.nix              |  1 +
+ nixos/modules/services/misc/nix-daemon.nix | 66 ----------------
+ 3 files changed, 89 insertions(+), 66 deletions(-)
+ create mode 100644 nixos/modules/config/flakes.nix
 
-diff --git a/nixos/modules/config/nix-remote-build.nix b/nixos/modules/config/nix-remote-build.nix
+diff --git a/nixos/modules/config/flakes.nix b/nixos/modules/config/flakes.nix
 new file mode 100644
-index 000000000000..2a30bbdc746d
+index 000000000000..d0f5dc6e520a
 --- /dev/null
-+++ b/nixos/modules/config/nix-remote-build.nix
-@@ -0,0 +1,219 @@
++++ b/nixos/modules/config/flakes.nix
+@@ -0,0 +1,88 @@
 +{ config, lib, ... }:
-+
 +let
 +  inherit (lib)
-+    any
-+    concatMapStrings
-+    concatStringsSep
-+    filter
-+    getVersion
++    filterAttrs
++    literalExpression
++    mapAttrsToList
++    mkDefault
 +    mkIf
-+    mkMerge
 +    mkOption
-+    optional
-+    optionalString
 +    types
-+    versionAtLeast
 +    ;
 +
 +  cfg = config.nix;
-+
-+  nixPackage = cfg.package.out;
-+
-+  isNixAtLeast = versionAtLeast (getVersion nixPackage);
-+
-+  buildMachinesText =
-+    concatMapStrings
-+      (machine:
-+        (concatStringsSep " " ([
-+          "${optionalString (machine.protocol != null) "${machine.protocol}://"}${optionalString (machine.sshUser != null) "${machine.sshUser}@"}${machine.hostName}"
-+          (if machine.system != null then machine.system else if machine.systems != [ ] then concatStringsSep "," machine.systems else "-")
-+          (if machine.sshKey != null then machine.sshKey else "-")
-+          (toString machine.maxJobs)
-+          (toString machine.speedFactor)
-+          (let res = (machine.supportedFeatures ++ machine.mandatoryFeatures);
-+            in if (res == []) then "-" else (concatStringsSep "," res))
-+          (let res = machine.mandatoryFeatures;
-+            in if (res == []) then "-" else (concatStringsSep "," machine.mandatoryFeatures))
-+        ]
-+        ++ optional (isNixAtLeast "2.4pre") (if machine.publicHostKey != null then machine.publicHostKey else "-")))
-+        + "\n"
-+      )
-+      cfg.buildMachines;
 +
 +in
 +{
 +  options = {
 +    nix = {
-+      buildMachines = mkOption {
-+        type = types.listOf (types.submodule {
-+          options = {
-+            hostName = mkOption {
-+              type = types.str;
-+              example = "nixbuilder.example.org";
-+              description = lib.mdDoc ''
-+                The hostname of the build machine.
-+              '';
++      registry = mkOption {
++        type = types.attrsOf (types.submodule (
++          let
++            referenceAttrs = with types; attrsOf (oneOf [
++              str
++              int
++              bool
++              path
++              package
++            ]);
++          in
++          { config, name, ... }:
++          {
++            options = {
++              from = mkOption {
++                type = referenceAttrs;
++                example = { type = "indirect"; id = "nixpkgs"; };
++                description = lib.mdDoc "The flake reference to be rewritten.";
++              };
++              to = mkOption {
++                type = referenceAttrs;
++                example = { type = "github"; owner = "my-org"; repo = "my-nixpkgs"; };
++                description = lib.mdDoc "The flake reference {option}`from` is rewritten to.";
++              };
++              flake = mkOption {
++                type = types.nullOr types.attrs;
++                default = null;
++                example = literalExpression "nixpkgs";
++                description = lib.mdDoc ''
++                  The flake input {option}`from` is rewritten to.
++                '';
++              };
++              exact = mkOption {
++                type = types.bool;
++                default = true;
++                description = lib.mdDoc ''
++                  Whether the {option}`from` reference needs to match exactly. If set,
++                  a {option}`from` reference like `nixpkgs` does not
++                  match with a reference like `nixpkgs/nixos-20.03`.
++                '';
++              };
 +            };
-+            protocol = mkOption {
-+              type = types.enum [ null "ssh" "ssh-ng" ];
-+              default = "ssh";
-+              example = "ssh-ng";
-+              description = lib.mdDoc ''
-+                The protocol used for communicating with the build machine.
-+                Use `ssh-ng` if your remote builder and your
-+                local Nix version support that improved protocol.
-+
-+                Use `null` when trying to change the special localhost builder
-+                without a protocol which is for example used by hydra.
-+              '';
++            config = {
++              from = mkDefault { type = "indirect"; id = name; };
++              to = mkIf (config.flake != null) (mkDefault (
++                {
++                  type = "path";
++                  path = config.flake.outPath;
++                } // filterAttrs
++                  (n: _: n == "lastModified" || n == "rev" || n == "revCount" || n == "narHash")
++                  config.flake
++              ));
 +            };
-+            system = mkOption {
-+              type = types.nullOr types.str;
-+              default = null;
-+              example = "x86_64-linux";
-+              description = lib.mdDoc ''
-+                The system type the build machine can execute derivations on.
-+                Either this attribute or {var}`systems` must be
-+                present, where {var}`system` takes precedence if
-+                both are set.
-+              '';
-+            };
-+            systems = mkOption {
-+              type = types.listOf types.str;
-+              default = [ ];
-+              example = [ "x86_64-linux" "aarch64-linux" ];
-+              description = lib.mdDoc ''
-+                The system types the build machine can execute derivations on.
-+                Either this attribute or {var}`system` must be
-+                present, where {var}`system` takes precedence if
-+                both are set.
-+              '';
-+            };
-+            sshUser = mkOption {
-+              type = types.nullOr types.str;
-+              default = null;
-+              example = "builder";
-+              description = lib.mdDoc ''
-+                The username to log in as on the remote host. This user must be
-+                able to log in and run nix commands non-interactively. It must
-+                also be privileged to build derivations, so must be included in
-+                {option}`nix.settings.trusted-users`.
-+              '';
-+            };
-+            sshKey = mkOption {
-+              type = types.nullOr types.str;
-+              default = null;
-+              example = "/root/.ssh/id_buildhost_builduser";
-+              description = lib.mdDoc ''
-+                The path to the SSH private key with which to authenticate on
-+                the build machine. The private key must not have a passphrase.
-+                If null, the building user (root on NixOS machines) must have an
-+                appropriate ssh configuration to log in non-interactively.
-+
-+                Note that for security reasons, this path must point to a file
-+                in the local filesystem, *not* to the nix store.
-+              '';
-+            };
-+            maxJobs = mkOption {
-+              type = types.int;
-+              default = 1;
-+              description = lib.mdDoc ''
-+                The number of concurrent jobs the build machine supports. The
-+                build machine will enforce its own limits, but this allows hydra
-+                to schedule better since there is no work-stealing between build
-+                machines.
-+              '';
-+            };
-+            speedFactor = mkOption {
-+              type = types.int;
-+              default = 1;
-+              description = lib.mdDoc ''
-+                The relative speed of this builder. This is an arbitrary integer
-+                that indicates the speed of this builder, relative to other
-+                builders. Higher is faster.
-+              '';
-+            };
-+            mandatoryFeatures = mkOption {
-+              type = types.listOf types.str;
-+              default = [ ];
-+              example = [ "big-parallel" ];
-+              description = lib.mdDoc ''
-+                A list of features mandatory for this builder. The builder will
-+                be ignored for derivations that don't require all features in
-+                this list. All mandatory features are automatically included in
-+                {var}`supportedFeatures`.
-+              '';
-+            };
-+            supportedFeatures = mkOption {
-+              type = types.listOf types.str;
-+              default = [ ];
-+              example = [ "kvm" "big-parallel" ];
-+              description = lib.mdDoc ''
-+                A list of features supported by this builder. The builder will
-+                be ignored for derivations that require features not in this
-+                list.
-+              '';
-+            };
-+            publicHostKey = mkOption {
-+              type = types.nullOr types.str;
-+              default = null;
-+              description = lib.mdDoc ''
-+                The (base64-encoded) public host key of this builder. The field
-+                is calculated via {command}`base64 -w0 /etc/ssh/ssh_host_type_key.pub`.
-+                If null, SSH will use its regular known-hosts file when connecting.
-+              '';
-+            };
-+          };
-+        });
-+        default = [ ];
++          }
++        ));
++        default = { };
 +        description = lib.mdDoc ''
-+          This option lists the machines to be used if distributed builds are
-+          enabled (see {option}`nix.distributedBuilds`).
-+          Nix will perform derivations on those machines via SSH by copying the
-+          inputs to the Nix store on the remote machine, starting the build,
-+          then copying the output back to the local Nix store.
-+        '';
-+      };
-+
-+      distributedBuilds = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = lib.mdDoc ''
-+          Whether to distribute builds to the machines listed in
-+          {option}`nix.buildMachines`.
++          A system-wide flake registry.
 +        '';
 +      };
 +    };
 +  };
 +
-+  # distributedBuilds does *not* inhibit /etc/machines generation; caller may
-+  # override that nix option.
 +  config = mkIf cfg.enable {
-+    assertions =
-+      let badMachine = m: m.system == null && m.systems == [ ];
-+      in
-+      [
-+        {
-+          assertion = !(any badMachine cfg.buildMachines);
-+          message = ''
-+            At least one system type (via <varname>system</varname> or
-+              <varname>systems</varname>) must be set for every build machine.
-+              Invalid machine specifications:
-+          '' + "      " +
-+          (concatStringsSep "\n      "
-+            (map (m: m.hostName)
-+              (filter (badMachine) cfg.buildMachines)));
-+        }
-+      ];
-+
-+    # List of machines for distributed Nix builds
-+    environment.etc."nix/machines" =
-+      mkIf (cfg.buildMachines != [ ]) {
-+        text = buildMachinesText;
-+      };
-+
-+    # Legacy configuration conversion.
-+    nix.settings = mkIf (!cfg.distributedBuilds) { builders = null; };
++    environment.etc."nix/registry.json".text = builtins.toJSON {
++      version = 2;
++      flakes = mapAttrsToList (n: v: { inherit (v) from to exact; }) cfg.registry;
++    };
 +  };
 +}
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e2cba5a9d887..fec5d6454526 100644
+index fec5d6454526..1343490d715f 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -17,6 +17,7 @@
-   ./config/mysql.nix
-   ./config/networking.nix
-   ./config/nix.nix
-+  ./config/nix-remote-build.nix
-   ./config/no-x-libs.nix
-   ./config/nsswitch.nix
-   ./config/power-management.nix
+@@ -2,6 +2,7 @@
+   ./config/appstream.nix
+   ./config/console.nix
+   ./config/debug-info.nix
++  ./config/flakes.nix
+   ./config/fonts/fontconfig.nix
+   ./config/fonts/fontdir.nix
+   ./config/fonts/fonts.nix
 diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index e5afffab21da..4368cdd63eb7 100644
+index 4368cdd63eb7..94798dfb5398 100644
 --- a/nixos/modules/services/misc/nix-daemon.nix
 +++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -62,15 +62,6 @@ in
+@@ -159,67 +159,6 @@ in
+           (e.g. `<nixpkgs>`).
          '';
        };
- 
--      distributedBuilds = mkOption {
--        type = types.bool;
--        default = false;
+-
+-      registry = mkOption {
+-        type = types.attrsOf (types.submodule (
+-          let
+-            referenceAttrs = with types; attrsOf (oneOf [
+-              str
+-              int
+-              bool
+-              path
+-              package
+-            ]);
+-          in
+-          { config, name, ... }:
+-          {
+-            options = {
+-              from = mkOption {
+-                type = referenceAttrs;
+-                example = { type = "indirect"; id = "nixpkgs"; };
+-                description = lib.mdDoc "The flake reference to be rewritten.";
+-              };
+-              to = mkOption {
+-                type = referenceAttrs;
+-                example = { type = "github"; owner = "my-org"; repo = "my-nixpkgs"; };
+-                description = lib.mdDoc "The flake reference {option}`from` is rewritten to.";
+-              };
+-              flake = mkOption {
+-                type = types.nullOr types.attrs;
+-                default = null;
+-                example = literalExpression "nixpkgs";
+-                description = lib.mdDoc ''
+-                  The flake input {option}`from` is rewritten to.
+-                '';
+-              };
+-              exact = mkOption {
+-                type = types.bool;
+-                default = true;
+-                description = lib.mdDoc ''
+-                  Whether the {option}`from` reference needs to match exactly. If set,
+-                  a {option}`from` reference like `nixpkgs` does not
+-                  match with a reference like `nixpkgs/nixos-20.03`.
+-                '';
+-              };
+-            };
+-            config = {
+-              from = mkDefault { type = "indirect"; id = name; };
+-              to = mkIf (config.flake != null) (mkDefault (
+-                {
+-                  type = "path";
+-                  path = config.flake.outPath;
+-                } // filterAttrs
+-                  (n: _: n == "lastModified" || n == "rev" || n == "revCount" || n == "narHash")
+-                  config.flake
+-              ));
+-            };
+-          }
+-        ));
+-        default = { };
 -        description = lib.mdDoc ''
--          Whether to distribute builds to the machines listed in
--          {option}`nix.buildMachines`.
+-          A system-wide flake registry.
 -        '';
 -      };
--
-       daemonCPUSchedPolicy = mkOption {
-         type = types.enum [ "other" "batch" "idle" ];
-         default = "other";
-@@ -137,137 +128,6 @@ in
-         '';
-       };
- 
--      buildMachines = mkOption {
--        type = types.listOf (types.submodule {
--          options = {
--            hostName = mkOption {
--              type = types.str;
--              example = "nixbuilder.example.org";
--              description = lib.mdDoc ''
--                The hostname of the build machine.
--              '';
--            };
--            protocol = mkOption {
--              type = types.enum [ null "ssh" "ssh-ng" ];
--              default = "ssh";
--              example = "ssh-ng";
--              description = lib.mdDoc ''
--                The protocol used for communicating with the build machine.
--                Use `ssh-ng` if your remote builder and your
--                local Nix version support that improved protocol.
--
--                Use `null` when trying to change the special localhost builder
--                without a protocol which is for example used by hydra.
--              '';
--            };
--            system = mkOption {
--              type = types.nullOr types.str;
--              default = null;
--              example = "x86_64-linux";
--              description = lib.mdDoc ''
--                The system type the build machine can execute derivations on.
--                Either this attribute or {var}`systems` must be
--                present, where {var}`system` takes precedence if
--                both are set.
--              '';
--            };
--            systems = mkOption {
--              type = types.listOf types.str;
--              default = [ ];
--              example = [ "x86_64-linux" "aarch64-linux" ];
--              description = lib.mdDoc ''
--                The system types the build machine can execute derivations on.
--                Either this attribute or {var}`system` must be
--                present, where {var}`system` takes precedence if
--                both are set.
--              '';
--            };
--            sshUser = mkOption {
--              type = types.nullOr types.str;
--              default = null;
--              example = "builder";
--              description = lib.mdDoc ''
--                The username to log in as on the remote host. This user must be
--                able to log in and run nix commands non-interactively. It must
--                also be privileged to build derivations, so must be included in
--                {option}`nix.settings.trusted-users`.
--              '';
--            };
--            sshKey = mkOption {
--              type = types.nullOr types.str;
--              default = null;
--              example = "/root/.ssh/id_buildhost_builduser";
--              description = lib.mdDoc ''
--                The path to the SSH private key with which to authenticate on
--                the build machine. The private key must not have a passphrase.
--                If null, the building user (root on NixOS machines) must have an
--                appropriate ssh configuration to log in non-interactively.
--
--                Note that for security reasons, this path must point to a file
--                in the local filesystem, *not* to the nix store.
--              '';
--            };
--            maxJobs = mkOption {
--              type = types.int;
--              default = 1;
--              description = lib.mdDoc ''
--                The number of concurrent jobs the build machine supports. The
--                build machine will enforce its own limits, but this allows hydra
--                to schedule better since there is no work-stealing between build
--                machines.
--              '';
--            };
--            speedFactor = mkOption {
--              type = types.int;
--              default = 1;
--              description = lib.mdDoc ''
--                The relative speed of this builder. This is an arbitrary integer
--                that indicates the speed of this builder, relative to other
--                builders. Higher is faster.
--              '';
--            };
--            mandatoryFeatures = mkOption {
--              type = types.listOf types.str;
--              default = [ ];
--              example = [ "big-parallel" ];
--              description = lib.mdDoc ''
--                A list of features mandatory for this builder. The builder will
--                be ignored for derivations that don't require all features in
--                this list. All mandatory features are automatically included in
--                {var}`supportedFeatures`.
--              '';
--            };
--            supportedFeatures = mkOption {
--              type = types.listOf types.str;
--              default = [ ];
--              example = [ "kvm" "big-parallel" ];
--              description = lib.mdDoc ''
--                A list of features supported by this builder. The builder will
--                be ignored for derivations that require features not in this
--                list.
--              '';
--            };
--            publicHostKey = mkOption {
--              type = types.nullOr types.str;
--              default = null;
--              description = lib.mdDoc ''
--                The (base64-encoded) public host key of this builder. The field
--                is calculated via {command}`base64 -w0 /etc/ssh/ssh_host_type_key.pub`.
--                If null, SSH will use its regular known-hosts file when connecting.
--              '';
--            };
--          };
--        });
--        default = [ ];
--        description = lib.mdDoc ''
--          This option lists the machines to be used if distributed builds are
--          enabled (see {option}`nix.distributedBuilds`).
--          Nix will perform derivations on those machines via SSH by copying the
--          inputs to the Nix store on the remote machine, starting the build,
--          then copying the output back to the local Nix store.
--        '';
--      };
--
-       # Environment variables for running Nix.
-       envVars = mkOption {
-         type = types.attrs;
-@@ -379,46 +239,6 @@ in
-       flakes = mapAttrsToList (n: v: { inherit (v) from to exact; }) cfg.registry;
      };
+   };
  
--    # List of machines for distributed Nix builds in the format
--    # expected by build-remote.pl.
--    environment.etc."nix/machines" = mkIf (cfg.buildMachines != [ ]) {
--      text =
--        concatMapStrings
--          (machine:
--            (concatStringsSep " " ([
--              "${optionalString (machine.protocol != null) "${machine.protocol}://"}${optionalString (machine.sshUser != null) "${machine.sshUser}@"}${machine.hostName}"
--              (if machine.system != null then machine.system else if machine.systems != [ ] then concatStringsSep "," machine.systems else "-")
--              (if machine.sshKey != null then machine.sshKey else "-")
--              (toString machine.maxJobs)
--              (toString machine.speedFactor)
--              (let res = (machine.supportedFeatures ++ machine.mandatoryFeatures);
--               in if (res == []) then "-" else (concatStringsSep "," res))
--              (let res = machine.mandatoryFeatures;
--               in if (res == []) then "-" else (concatStringsSep "," machine.mandatoryFeatures))
--            ]
--            ++ optional (isNixAtLeast "2.4pre") (if machine.publicHostKey != null then machine.publicHostKey else "-")))
--            + "\n"
--          )
--          cfg.buildMachines;
+@@ -234,11 +173,6 @@ in
+       ]
+       ++ optional (config.programs.bash.enableCompletion) pkgs.nix-bash-completions;
+ 
+-    environment.etc."nix/registry.json".text = builtins.toJSON {
+-      version = 2;
+-      flakes = mapAttrsToList (n: v: { inherit (v) from to exact; }) cfg.registry;
 -    };
--
--    assertions =
--      let badMachine = m: m.system == null && m.systems == [ ];
--      in
--      [
--        {
--          assertion = !(any badMachine cfg.buildMachines);
--          message = ''
--            At least one system type (via <varname>system</varname> or
--              <varname>systems</varname>) must be set for every build machine.
--              Invalid machine specifications:
--          '' + "      " +
--          (concatStringsSep "\n      "
--            (map (m: m.hostName)
--              (filter (badMachine) cfg.buildMachines)));
--        }
--      ];
 -
      systemd.packages = [ nixPackage ];
  
      # Will only work once https://github.com/NixOS/nix/pull/6285 is merged
-@@ -518,8 +338,6 @@ in
- 
-     # Legacy configuration conversion.
-     nix.settings = mkMerge [
--      (mkIf (!cfg.distributedBuilds) { builders = null; })
--
-       (mkIf (isNixAtLeast "2.3pre") { sandbox-fallback = false; })
-     ];
- 
