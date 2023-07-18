@@ -1,38 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gphotos-sync: move setuptools-scm to correct input
-Date: Tue, 18 Jul 2023 18:25:53 +0000
-Message-ID: <244202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gphotos-sync: move setuptools-scm to correct input
+Date: Tue, 18 Jul 2023 18:25:54 +0000
+Message-ID: <244202.patch.88888856d125@nixpkgs.nixlore.dev>
+In-Reply-To: <244202@nixpkgs.nixlore.dev>
+References: <244202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244202/commits/88888856d1256c0f2db3e706659bda9dd2d9b720
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244202
-base-commit: 173b74db07f26344f3517716edd4bff6987b512d
+ pkgs/tools/backup/gphotos-sync/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/gphotos-sync/default.nix b/pkgs/tools/backup/gphotos-sync/default.nix
+index 5315ee572353..2eb51a648832 100644
+--- a/pkgs/tools/backup/gphotos-sync/default.nix
++++ b/pkgs/tools/backup/gphotos-sync/default.nix
+@@ -21,7 +21,11 @@ python3.pkgs.buildPythonApplication rec {
+     ./skip-network-tests.patch
+   ];
+ 
+-  nativeBuildInputs = [ python3.pkgs.pythonRelaxDepsHook ];
++  nativeBuildInputs = with python3.pkgs; [
++    pythonRelaxDepsHook
++    setuptools-scm
++  ];
++
+   pythonRelaxDeps = [
+     "psutil"
+     "exif"
+@@ -47,7 +51,6 @@ python3.pkgs.buildPythonApplication rec {
+   nativeCheckInputs = with python3.pkgs; [
+     mock
+     pytestCheckHook
+-    setuptools-scm
+   ];
+ 
+   preCheck = ''
