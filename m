@@ -1,40 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Python updates 2023-07-18
-Date: Tue, 18 Jul 2023 08:33:21 +0000
-Message-ID: <244135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyxbe: 1.0.2 -> 1.0.3
+Date: Tue, 18 Jul 2023 08:33:22 +0000
+Message-ID: <244134.c1639762959@nixpkgs.nixlore.dev>
+In-Reply-To: <244134@nixpkgs.nixlore.dev>
+References: <244134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244134#issuecomment-1639762959
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a major python update cycle that we do every once in a while.
+Result of `nixpkgs-review pr 244134` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://hydra.nixos.org/job/nixpkgs/python-updates/tested#tabs-constituents
+  20 packages built:
 
-Things to watch out for:
-- some core library updates which are known to have deprecations, be picky or cause regressions hence they where not included in regular staging PRs or where reverted before
-  - to name a few: pluggy, cryptography, httpx, meson-python, scipy
-
-TODO:
-- update sphinx
-
-Packages known to have breaking changes and still needing fixes:
-- baserow ✔️
-- netbox ✔️
-- peering-manager ✔️
-- python310Packages.drf-spectacular ✔️
-- python310Packages.apscheduler (because of the tzlocal update) ✔️
-- nbformat
-
-Evaluations will appear shortly over at https://hydra.nixos.org/jobset/nixpkgs/python-updates.
-
-The previous cycle can be found in #218614.
-
-Closes #244325
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/244135
-base-commit: 52d3944057f9f2a50f64d18896583f5eead61e02
+- python310Packages.angr
+- python310Packages.angr.dist
+- python310Packages.angrcli
+- python310Packages.angrcli.dist
+- python310Packages.angrop
+- python310Packages.angrop.dist
+- python310Packages.cle
+- python310Packages.cle.dist
+- python310Packages.pyxbe
+- python310Packages.pyxbe.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyxbe
+- python311Packages.pyxbe.dist
