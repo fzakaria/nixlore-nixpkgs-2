@@ -1,19 +1,19 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cli: fix build
-Date: Tue, 18 Jul 2023 12:08:34 +0000
-Message-ID: <244153.c1640092108@nixpkgs.nixlore.dev>
-In-Reply-To: <244153@nixpkgs.nixlore.dev>
-References: <244153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-07-12 -> 2023-07-18
+Date: Tue, 18 Jul 2023 12:09:23 +0000
+Message-ID: <244131.c1640093278@nixpkgs.nixlore.dev>
+In-Reply-To: <244131@nixpkgs.nixlore.dev>
+References: <244131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244153#issuecomment-1640092108
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244131#issuecomment-1640093278
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-FileNotFoundError: [Errno 2] No such file or directory: 'xcrun'
-```
+Result of `nixpkgs-review pr 244131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-on aarch64-darwin. I don't have time to look into it now, but I can try fixing the darwin build later (probably tomorrow).
+  1 package built:
+
+- exploitdb
