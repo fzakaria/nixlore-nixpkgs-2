@@ -1,17 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlt: fix binary not being wrapped if enableQt is disabled
-Date: Tue, 18 Jul 2023 07:34:21 +0000
-Message-ID: <244008.r1534389714@nixpkgs.nixlore.dev>
-In-Reply-To: <244008@nixpkgs.nixlore.dev>
-References: <244008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 4d-minesweeper: init at 2.0
+Date: Tue, 18 Jul 2023 07:35:52 +0000
+Message-ID: <244054.rc1266356756@nixpkgs.nixlore.dev>
+In-Reply-To: <244054.patch.d15df7a01f38@nixpkgs.nixlore.dev>
+References: <244054@nixpkgs.nixlore.dev> <244054.patch.d15df7a01f38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244008#pullrequestreview-1534389714
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244054#discussion_r1266356756
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/4d-minesweeper/default.nix b/pkgs/games/4d-minesweeper/default.nix
+> @@ -0,0 +1,92 @@
+> +{ lib
+> +, copyDesktopItems
+> +, fetchFromGitHub
+> +, makeDesktopItem
+> +, stdenv
+> +, unzip
+> +, alsaLib
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+```suggestion
+, alsa-lib
+```
