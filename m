@@ -1,27 +1,27 @@
 From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Tue, 18 Jul 2023 02:07:41 +0000
-Message-ID: <235024.rc1266097609@nixpkgs.nixlore.dev>
-In-Reply-To: <235024.rc1266058148@nixpkgs.nixlore.dev>
-References: <235024@nixpkgs.nixlore.dev> <235024.rc1266058148@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 02:10:56 +0000
+Message-ID: <235024.rc1266099008@nixpkgs.nixlore.dev>
+In-Reply-To: <235024.rc1266073049@nixpkgs.nixlore.dev>
+References: <235024@nixpkgs.nixlore.dev> <235024.rc1266073049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1266097609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1266099008
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
-> @@ -40,17 +40,18 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
+> @@ -0,0 +1,108 @@
 > [...]
-> +    ++ lib.optional ((stdenv.buildPlatform != stdenv.hostPlatform) || secureMemory) "-DJSONCPP_WITH_TESTS=OFF";
-> 
->    # this is fixed and no longer necessary in 1.9.5 but there they use
->    # memset_s without switching to a different c++ standard in the cmake files
->    postInstall = lib.optionalString enableStatic ''
-> +    cp lib/libjsoncpp.a "$out/lib/libjsoncpp_static.a"
->      (cd $out/lib && ln -sf libjsoncpp_static.a libjsoncpp.a)
->    '';
+> +
+> +  # Add our paths to the CUDA paths so FindCuda.cmake can find them.
+> +  EXTRA_CUDA_PATHS = lib.strings.concatMapStringsSep "\n" mkAppendCudaPaths cudaToolkits;
+> +  prePatch = ''
+> +    echo "$EXTRA_CUDA_PATHS"$'\n'"$(cat cmake/FindCuda.cmake)" > cmake/FindCuda.cmake
+> +  '';
+> +
+> +  hardeningDisable = [ "all" ];
 
-I don't understand the comment so I didn't change it. Whatever it meant, the static build is incorrect without this change.
+I tried disabling only some hardenings with no success. I did not see a pattern in Nixpkgs of documenting the exact failures that exist with each hardening mode. That would be a significant amount of work and it would likely bitrot very quickly.
