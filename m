@@ -1,48 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-12 -> 7.1.1-13
-Date: Tue, 18 Jul 2023 17:08:08 +0000
-Message-ID: <244191.patch.588a7b4d8d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <244191@nixpkgs.nixlore.dev>
-References: <244191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init: chromium darwin
+Date: Tue, 18 Jul 2023 17:08:55 +0000
+Message-ID: <244152.rc1267080772@nixpkgs.nixlore.dev>
+In-Reply-To: <244152.r1535534298@nixpkgs.nixlore.dev>
+References: <244152@nixpkgs.nixlore.dev> <244152.r1535534298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244191/commits/588a7b4d8d9fd1d0255b678211ea8f387bc0582b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1267080772
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-12...7.1.1-13
----
- pkgs/applications/graphics/ImageMagick/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/make-darwin-app/default.nix b/pkgs/build-support/make-darwin-app/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  version,
+> +  /** a nix path or derivation to be used as mkDerivation.src */
+> +  src,
+> +  /** is src a .dmg .
+> +    * These contain multiple folders after extraction
+> +    * which requires special treatment in the unpackPhase
+> +    */
+> +  isDmg ? false,
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 3f8bf8428223..a91671a33498 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -47,13 +47,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-12";
-+  version = "7.1.1-13";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-URwSufiTcLGWRFNOJidJyEcIPxWUSdN7yHaCiFh7GEI=";
-+    hash = "sha256-HrUka7VLF9YH23TxDQeQpulQf3ssSfYOhi29v2onvCE=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
-@@ -124,7 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru.tests = {
--    version = testers.testVersion { package = imagemagick; };
-+    version = testers.testVersion { package = finalAttrs.finalPackage; };
-     inherit (python3.pkgs) img2pdf;
-     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
+Is there no way to detect this? Maybe always set sourceRoot and then afterwards detect the app is just one level deeper if it's not a dmg?
