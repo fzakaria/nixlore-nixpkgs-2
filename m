@@ -1,12 +1,12 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] systemd-sysupdate: init
-Date: Tue, 18 Jul 2023 10:58:29 +0000
-Message-ID: <243995.rc1266606268@nixpkgs.nixlore.dev>
-In-Reply-To: <243995.rc1266591736@nixpkgs.nixlore.dev>
-References: <243995@nixpkgs.nixlore.dev> <243995.rc1266591736@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 10:59:40 +0000
+Message-ID: <243995.rc1266607864@nixpkgs.nixlore.dev>
+In-Reply-To: <243995.rc1266588260@nixpkgs.nixlore.dev>
+References: <243995@nixpkgs.nixlore.dev> <243995.rc1266588260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243995#discussion_r1266606268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243995#discussion_r1266607864
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/system/boot/systemd/sysupdate.nix b/nixos/modules/system/boot/systemd/sysupdate.nix
 > @@ -0,0 +1,87 @@
 > [...]
-> +      description = lib.mdDoc ''
-> +        Atomically update the host OS, container images, portable service
-> +        images or other sources.
-> +      '';
-> +    };
+> +    "${name}.conf"
+> +    (lib.generators.toINI { } transferDefinition);
 > +
-> +    transfers = lib.mkOption {
-> +      type = with lib.types; attrsOf (attrsOf (attrsOf (oneOf [ str int bool ])));
+> +  listOfDefinitions = lib.mapAttrsToList
+> +    writeDefinition
+> +    (lib.filterAttrs (k: _: !(lib.hasPrefix "_" k)) cfg.transfers);
+> +
+> +  definitionsDirectory = pkgs.runCommand "systemd-sysupdate-definitions" { } ''
 
-I have a weak preference to keep it as a RFC-42 structural setting. Then we don't have to change the module if systemd ever introduces another section. If you have a strong preference, however, I'll gladly add the sections via a submodule.
+I think that's worth doing. However I don't have a good idea yet how to do it. There are subtle differences to e.g. the repart module. Can we do this in a separate PR?
