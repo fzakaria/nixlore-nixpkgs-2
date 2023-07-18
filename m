@@ -1,103 +1,42 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.attrsets.mergeAttrsList: init
-Date: Tue, 18 Jul 2023 16:30:12 +0000
-Message-ID: <244187.patch.fa503f4b921b@nixpkgs.nixlore.dev>
-In-Reply-To: <244187@nixpkgs.nixlore.dev>
-References: <244187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/engelsystem: pin php at 8.1
+Date: Tue, 18 Jul 2023 16:37:08 +0000
+Message-ID: <244188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244187/commits/fa503f4b921b3af86a7fcf9b2e02a00fd79bc1a8
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244188
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
----
- lib/attrsets.nix   | 36 ++++++++++++++++++++++++++++++++++++
- lib/tests/misc.nix | 25 +++++++++++++++++++++++++
- 2 files changed, 61 insertions(+)
+Upstream supports php 8.0/8.1 for the 3.3.0 release. The upgrade to 8.2 caused a type mismatch in carbon.
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 0335146e2a6b..77e36d3271f7 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -738,6 +738,42 @@ rec {
-     sets:
-     zipAttrsWith (name: values: values) sets;
- 
-+  /*
-+    Merge a list of attribute sets together using the `//` operator.
-+    In case of duplicate attributes, values from later list elements take precedence over earlier ones.
-+    The result is the same as `foldl mergeAttrs { }`, but the performance is better for large inputs.
-+    For n list elements, each with an attribute set containing m unique attributes, the complexity of this operation is O(nm log n).
-+
-+    Type:
-+      mergeAttrsList :: [ Attrs ] -> Attrs
-+
-+    Example:
-+      mergeAttrsList [ { a = 0; b = 1; } { c = 2; d = 3; } ]
-+      => { a = 0; b = 1; c = 2; d = 3; }
-+      mergeAttrsList [ { a = 0; } { a = 1; } ]
-+      => { a = 1; }
-+  */
-+  mergeAttrsList = list:
-+    let
-+      # `binaryMerge start end` merges the elements at indices `index` of `list` such that `start <= index < end`
-+      # Type: Int -> Int -> Attrs
-+      binaryMerge = start: end:
-+        # assert start < end; # Invariant
-+        if end - start >= 2 then
-+          # If there's at least 2 elements, split the range in two, recurse on each part and merge the result
-+          # The invariant is satisfied because each half will have at least 1 element
-+          binaryMerge start (start + (end - start) / 2)
-+          // binaryMerge (start + (end - start) / 2) end
-+        else
-+          # Otherwise there will be exactly 1 element due to the invariant, in which case we just return it directly
-+          elemAt list start;
-+    in
-+    if list == [ ] then
-+      # Calling binaryMerge as below would not satisfy its invariant
-+      { }
-+    else
-+      binaryMerge 0 (length list);
-+
- 
-   /* Does the same as the update operator '//' except that attributes are
-      merged until the given predicate is verified.  The predicate should
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index ce980436c1bc..868616954609 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -609,6 +609,31 @@ runTests {
-     };
-   };
- 
-+
-+  testMergeAttrsListExample1 = {
-+    expr = attrsets.mergeAttrsList [ { a = 0; b = 1; } { c = 2; d = 3; } ];
-+    expected = { a = 0; b = 1; c = 2; d = 3; };
-+  };
-+  testMergeAttrsListExample2 = {
-+    expr = attrsets.mergeAttrsList [ { a = 0; } { a = 1; } ];
-+    expected = { a = 1; };
-+  };
-+  testMergeAttrsListExampleMany =
-+    let
-+      list = genList (n:
-+        listToAttrs (genList (m:
-+          let
-+            # Integer divide n by two to create duplicate attributes
-+            str = "halfn${toString (n / 2)}m${toString m}";
-+          in
-+          nameValuePair str str
-+        ) 100)
-+      ) 100;
-+    in {
-+      expr = attrsets.mergeAttrsList list;
-+      expected = foldl' mergeAttrs { } list;
-+    };
-+
-   # code from the example
-   testRecursiveUpdateUntil = {
-     expr = recursiveUpdateUntil (path: l: r: path == ["foo"]) {
+> PHP message: Exception: Code: 0, Message: Carbon\Carbon::setLastErrors(): Argument #1 ($lastErrors) must be of type array, bool given, called in /nix/store/2prnw9qya9kaks2rwvd6fkrz0c7l5ygd-engelsystem-3.3.0/share/engelsystem/vendor/nesbot/carbon/src/Carbon/Traits/Creator.php on line 98, File: vendor/nesbot/carbon/src/Carbon/Traits/Creator.php:928
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244188
+base-commit: 5a2c27c83272b01a984686fef9dca8341c750cee
