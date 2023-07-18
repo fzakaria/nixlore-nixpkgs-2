@@ -1,17 +1,27 @@
 From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Tue, 18 Jul 2023 02:04:49 +0000
-Message-ID: <235024.rc1266096544@nixpkgs.nixlore.dev>
-In-Reply-To: <235024.rc1266055845@nixpkgs.nixlore.dev>
-References: <235024@nixpkgs.nixlore.dev> <235024.rc1266055845@nixpkgs.nixlore.dev>
+Date: Tue, 18 Jul 2023 02:07:41 +0000
+Message-ID: <235024.rc1266097609@nixpkgs.nixlore.dev>
+In-Reply-To: <235024.rc1266058148@nixpkgs.nixlore.dev>
+References: <235024@nixpkgs.nixlore.dev> <235024.rc1266058148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1266096544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1266097609
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tclap-1.2/default.nix b/pkgs/development/libraries/tclap-1.2/default.nix
+> diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
+> @@ -40,17 +40,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ++ lib.optional ((stdenv.buildPlatform != stdenv.hostPlatform) || secureMemory) "-DJSONCPP_WITH_TESTS=OFF";
+> 
+>    # this is fixed and no longer necessary in 1.9.5 but there they use
+>    # memset_s without switching to a different c++ standard in the cmake files
+>    postInstall = lib.optionalString enableStatic ''
+> +    cp lib/libjsoncpp.a "$out/lib/libjsoncpp_static.a"
+>      (cd $out/lib && ln -sf libjsoncpp_static.a libjsoncpp.a)
+>    '';
 
-Yes. DCGM requires this version (see [here](https://github.com/NVIDIA/DCGM/blob/7e1012302679e4bb7496483b32dcffb56e528c92/dcgmbuild/scripts/0060_tclap.sh#L21)). tclap 1.4 is not backward compatible with 1.2 and it is also not officially released yet, but has existed as a long-running branch. Because of this, applications depend on one version or the other. We cannot merge them. However, I can refactor the files to look as you suggest.
+I don't understand the comment so I didn't change it. Whatever it meant, the static build is incorrect without this change.
