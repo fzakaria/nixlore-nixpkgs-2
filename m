@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nifoc" <nifoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mmh3: 4.0.0 -> 4.0.1
-Date: Tue, 18 Jul 2023 11:19:30 +0000
-Message-ID: <244150.patch.d4bafeb68ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <244150@nixpkgs.nixlore.dev>
-References: <244150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: make mix interpreter path absolute
+Date: Tue, 18 Jul 2023 11:20:29 +0000
+Message-ID: <244147.c1640031125@nixpkgs.nixlore.dev>
+In-Reply-To: <244147@nixpkgs.nixlore.dev>
+References: <244147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244150/commits/d4bafeb68ce76cd9419e4f05a5e8698871639a0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244147#issuecomment-1640031125
+X-GitHub-Login: nifoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mmh3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> We can't get rid of the `${coreutils}/bin/env` part, because without it all scripts are interpreted as shell scripts.
 
-diff --git a/pkgs/development/python-modules/mmh3/default.nix b/pkgs/development/python-modules/mmh3/default.nix
-index 9a2c9a5906fb..73f38bbca258 100644
---- a/pkgs/development/python-modules/mmh3/default.nix
-+++ b/pkgs/development/python-modules/mmh3/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "mmh3";
--  version = "4.0.0";
-+  version = "4.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BWuD0E5ZVUfQQHzI5apdi6iAKor6QXtkwcMCNbU4njA=";
-+    hash = "sha256-rYvmldxORKeWMXSLpVYtgD8KxC02prl6U6yoSnCAk4U=";
-   };
- 
-   pythonImportsCheck = [
+According to this (very old) PR this seems to be a quirk of macOS: #9671
+
+The change from the above PR was adjusted to what we currently have here: https://github.com/NixOS/nixpkgs/pull/10122#issuecomment-144026474
+
+Is there a limit on the "length" of a shebang? Doesn't seem to be an issue anymore. I double checked this on macOS and Linux.
