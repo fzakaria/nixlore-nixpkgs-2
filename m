@@ -1,21 +1,38 @@
-From: "proofconstruction" <proofconstruction@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs manual: Don't render Contributing section
-Date: Tue, 18 Jul 2023 20:31:53 +0000
-Message-ID: <244056.c1640953520@nixpkgs.nixlore.dev>
-In-Reply-To: <244056@nixpkgs.nixlore.dev>
-References: <244056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] livebook: 0.9.2 -> 0.10.0
+Date: Tue, 18 Jul 2023 20:42:34 +0000
+Message-ID: <244217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244056#issuecomment-1640953520
-X-GitHub-Login: proofconstruction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244217
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about we make [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) the entry point for contribution guides, where we provide overview and guidance for navigating the code; link to that from [README.md](https://github.com/NixOS/nixpkgs/blob/master/README.md); and also link there from the manual and leave a note that amounts to
-> > contributors definitely need to know how to navigate GitHub and git, otherwise they can't contribute [effectively].
->
-> and provide links to tutorials?
+###### Description of changes
 
-This sounds good. In the interest of opening the user -> contributor funnel as early as possible, I also think we should even consider adding a link to this in the navbar on nixos.org (perhaps to replace the Blog link to the NixOS Weekly which currently gets no love)
-![2023-07-18-091630_2560x2880_scrot](https://github.com/NixOS/nixpkgs/assets/74747193/a1ee2d5e-6d6e-4b6d-b9cd-3434e5524ed8)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244217
+base-commit: 752398b6254e3376e67b62892c34f6f034eed00f
