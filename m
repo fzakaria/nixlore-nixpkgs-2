@@ -1,26 +1,70 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] botan3: init at 3.1.1
-Date: Wed, 19 Jul 2023 09:52:52 +0000
-Message-ID: <244212.rc1267844579@nixpkgs.nixlore.dev>
-In-Reply-To: <244212.patch.dc7750f63791@nixpkgs.nixlore.dev>
-References: <244212@nixpkgs.nixlore.dev> <244212.patch.dc7750f63791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: 20.10.23 -> 20.10.25
+Date: Wed, 19 Jul 2023 09:53:06 +0000
+Message-ID: <244312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244212#discussion_r1267844579
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244312
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/botan/3.0.nix b/pkgs/development/libraries/botan/3.0.nix
-> @@ -0,0 +1,7 @@
-> +{ callPackage, fetchpatch, ... } @ args:
-> +
-> +callPackage ./generic.nix (args // {
-> +  baseVersion = "3.1";
-> +  revision = "1";
-> +  sha256 = "sha256-MMhP6RmTapj+9TMfJGxiqiwOTSCFstRREgf2ogr6Oms=";
+###### Description of changes
 
-```suggestion
-  meta.badPlatforms = [ lib.platforms.darwin ];
-```
+Fixes CVE-2023-28841, CVE-2023-28840 and CVE-2023-28842.
+
+Release notes:
+https://github.com/moby/moby/releases/tag/v20.10.24
+https://github.com/moby/moby/releases/tag/v20.10.25
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review pr 244312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+- apx
+- charliecloud
+- docker
+- docker-client
+- docker-client.man
+- docker-gc
+- docker.man
+- fn-cli
+- nvidia-docker
+- pipework
+- python310Packages.jupyter-repo2docker
+- python310Packages.jupyter-repo2docker.dist
+- python311Packages.jupyter-repo2docker
+- python311Packages.jupyter-repo2docker.dist
+- singularity
+- singularity-overriden-nixos
+- tarsum
+- udocker
+- udocker.dist
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244312
+base-commit: 79f2bc3c9eeda768d733239f883801631f138049
