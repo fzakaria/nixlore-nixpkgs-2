@@ -1,37 +1,29 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cant mount a ntfs drive in thunar with boot.supportedFileSystems = ["nfts"]; enabled
-Date: Wed, 19 Jul 2023 13:12:39 +0000
-Message-ID: <243234.c1642059086@nixpkgs.nixlore.dev>
-In-Reply-To: <243234@nixpkgs.nixlore.dev>
-References: <243234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-desktop: add missing gsettings schemas on kaccess
+Date: Wed, 19 Jul 2023 14:55:55 +0000
+Message-ID: <243088.rc1268200566@nixpkgs.nixlore.dev>
+In-Reply-To: <243088.rc1267573319@nixpkgs.nixlore.dev>
+References: <243088@nixpkgs.nixlore.dev> <243088.rc1267573319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243234#issuecomment-1642059086
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243088#discussion_r1268200566
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do i check?
+> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+> @@ -58,7 +58,14 @@
+> [...]
+>  }:
+> -
+> +let
+> +  # run gsettings with desktop schemas for using in kcm_accces kcm
+> +  # and in kaccess
+> +  gsettings-wrapper = runCommandLocal "gsettings-wrapper" { nativeBuildInputs = [ makeWrapper ]; } ''
+> +    mkdir -p $out/bin
+> +    makeWrapper ${glib}/bin/gsettings $out/bin/gsettings --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas.out}/share/gsettings-schemas/${gsettings-desktop-schemas.name}
 
-Simply with `mount`.
+There is no direct reason but we need to wrap gsettings already for kcm_access(we patch it since it is shared object) and i am reusing it in kaccess wrapper
 
-> Without it the mount command doesnt mount too
-
-I checked the Arch wiki.
-Without `-t`, it tries `ntfs-3g`, then `ntfs`. If you want `ntfs3` it must be used explicitly with `mount -t ntfs3`.
-
-> Yeah it doesnt work
-
-I just tried myself, two ntfs drives mounted no problem with Thunar. (With `ntfs3`)
-Used latest `nixpkgs-unstable`, with:
-
-```nix
-programs.thunar.enable = true;
-programs.thunar.plugins = with pkgs.xfce; [
-  thunar-volman
-];
-services.gvfs.enable = true;
-```
-
-So... I don't know, maybe try `sudo ntfsfix -bd /dev/sda1`? (Replace `/dev/sda1` with appropriate path)
+Kaccess only needs to have schemas in gsettings invocation, so adding wrapped gsettings shouldnt be a problem
