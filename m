@@ -1,78 +1,42 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suricata: 6.0.13 -> 7.0.0
-Date: Wed, 19 Jul 2023 08:23:50 +0000
-Message-ID: <244299.patch.bfed024b6fd8@nixpkgs.nixlore.dev>
-In-Reply-To: <244299@nixpkgs.nixlore.dev>
-References: <244299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microsoft-edge: ensure stable order for upstream sources
+Date: Wed, 19 Jul 2023 08:23:56 +0000
+Message-ID: <244300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244299/commits/bfed024b6fd89dd35d42850702950dc20b689c8b
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244300
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2311.section.md     |  2 ++
- pkgs/applications/networking/ids/suricata/default.nix | 11 ++++-------
- 2 files changed, 6 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 616e45918d9a..066d772f13f2 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -152,6 +152,8 @@ The module update takes care of the new config syntax and the data itself (user
- 
- - `boot.initrd.network.udhcp.enable` allows control over dhcp during stage 1 regardless of what `networking.useDHCP` is set to.
- 
-+- Suricata was upgraded from 6.0 to 7.0 and no longer considers HTTP/2 support as experimental, see [upstream release notes](https://forum.suricata.io/t/suricata-7-0-0-released/3715) for more details.
-+
- ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
- 
- - The `qemu-vm.nix` module by default now identifies block devices via
-diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
-index b5427384e928..9c0a5ea086f8 100644
---- a/pkgs/applications/networking/ids/suricata/default.nix
-+++ b/pkgs/applications/networking/ids/suricata/default.nix
-@@ -22,8 +22,7 @@
- , luajit
- , lz4
- , nspr
--, nss
--, pcre
-+, pcre2
- , python
- , zlib
- , redisSupport ? true, redis, hiredis
-@@ -34,11 +33,11 @@
- in
- stdenv.mkDerivation rec {
-   pname = "suricata";
--  version = "6.0.13";
-+  version = "7.0.0";
- 
-   src = fetchurl {
-     url = "https://www.openinfosecfoundation.org/download/${pname}-${version}.tar.gz";
--    hash = "sha256-4J8vgA0ODNL5fyHFBZUMzD27nOXP6AjflWe22EmjEFU=";
-+    hash = "sha256-e80TExGDZkUUZdw/g4Wj9qrdCE/+RN0lfdqBBYY7t2k=";
-   };
- 
-   nativeBuildInputs = [
-@@ -67,8 +66,7 @@ stdenv.mkDerivation rec {
-     luajit
-     lz4
-     nspr
--    nss
--    pcre
-+    pcre2
-     python
-     zlib
-   ]
-@@ -101,7 +99,6 @@ stdenv.mkDerivation rec {
-     "--enable-nflog"
-     "--enable-nfqueue"
-     "--enable-pie"
--    "--disable-prelude"
-     "--enable-python"
-     "--enable-unix-socket"
-     "--localstatedir=/var"
+This commit addresses the issue of unstable key ordering in default.nix. Previously, the keys could appear in different orders such as "stable, beta, dev" or "beta, stable, dev".
+To simplify the reviewing process and minimize merge conflicts, this commit introduces the use of OrderedDict, ensuring consistent key ordering for upstream sources.
+Also, the gzip import was unused, so just drop it.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244300
+base-commit: 7813a07f685b760986a9a99a745e7691df0af6da
