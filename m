@@ -1,46 +1,78 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [23.05] retroarch: auto-detect joypads
-Date: Wed, 19 Jul 2023 15:09:06 +0000
-Message-ID: <244362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] retroarch: add support for declarative settings
+Date: Wed, 19 Jul 2023 15:09:07 +0000
+Message-ID: <244362.patch.d01a920fc816@nixpkgs.nixlore.dev>
+In-Reply-To: <244362@nixpkgs.nixlore.dev>
+References: <244362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244362/commits/d01a920fc816500f1148d3c3715ceca45d3ff2ca
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Add a new optional 'settings' attrset to the wrapper derivation, which
+gets serialized to a file and passed to RetroArch as --appendconfig= at
+runtime. This allows overriding settings from
+~/.config/retroarch/retroarch.cfg (which initially gets created as a
+dump of all internal retroarch settings -- stateful and messy).
 
-Be able to use joypads out of the box. (Backported from master branch.)
-
-Commits:
-
-- retroarch: add support for declarative settings
-- retroarch-joypad-autoconfig: init at 1.15.0
-- retroarch: auto-detect joypads
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 801cc447659ee28e15b521f08e84df9c3d5f1bb6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244362
-base-commit: 1e135b35ae02941114684a2705c72f967369f534
+ .../emulators/retroarch/wrapper.nix            | 18 +++++++++++++++---
+ pkgs/top-level/all-packages.nix                |  4 ++--
+ 2 files changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/emulators/retroarch/wrapper.nix b/pkgs/applications/emulators/retroarch/wrapper.nix
+index afef0bef8a48..4698bbe5bbed 100644
+--- a/pkgs/applications/emulators/retroarch/wrapper.nix
++++ b/pkgs/applications/emulators/retroarch/wrapper.nix
+@@ -3,16 +3,28 @@
+ , makeWrapper
+ , retroarch
+ , symlinkJoin
++, runCommand
+ , cores ? [ ]
++, settings ? { }
+ }:
+ 
+ let
++  settingsPath = runCommand "declarative-retroarch.cfg"
++    {
++      value = lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "${n} = \"${v}\"") settings);
++      passAsFile = [ "value" ];
++    }
++    ''
++      cp "$valuePath" "$out"
++    '';
++
+   # All cores should be located in the same path after symlinkJoin,
+   # but let's be safe here
+   coresPath = lib.lists.unique (map (c: c.libretroCore) cores);
+-  wrapperArgs = lib.strings.escapeShellArgs
+-    (lib.lists.flatten
+-      (map (p: [ "--add-flags" "-L ${placeholder "out" + p}" ]) coresPath));
++  wrapperArgs = lib.strings.escapeShellArgs (
++    (lib.lists.flatten (map (p: [ "--add-flags" "-L ${placeholder "out" + p}" ]) coresPath))
++    ++ [ "--add-flags" "--appendconfig=${settingsPath}" ]
++  );
+ in
+ symlinkJoin {
+   name = "retroarch-with-cores-${lib.getVersion retroarch}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70f9273827fe..dceba15211c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2491,9 +2491,9 @@ with pkgs;
+       (builtins.attrValues libretro);
+   };
+ 
+-  wrapRetroArch = { retroarch }:
++  wrapRetroArch = { retroarch, settings ? {} }:
+     callPackage ../applications/emulators/retroarch/wrapper.nix
+-      { inherit retroarch; };
++      { inherit retroarch settings; };
+ 
+   retroarch = wrapRetroArch {
+     retroarch = retroarchBare.override {
