@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qemu-vm: optionally disable overriding fileSystems
-Date: Wed, 19 Jul 2023 19:36:11 +0000
-Message-ID: <238847.rc1268589733@nixpkgs.nixlore.dev>
-In-Reply-To: <238847.patch.62e95d095d38@nixpkgs.nixlore.dev>
-References: <238847@nixpkgs.nixlore.dev> <238847.patch.62e95d095d38@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 19:47:05 +0000
+Message-ID: <238847.rc1268598582@nixpkgs.nixlore.dev>
+In-Reply-To: <238847.rc1268589733@nixpkgs.nixlore.dev>
+References: <238847@nixpkgs.nixlore.dev> <238847.rc1268589733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238847#discussion_r1268589733
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238847#discussion_r1268598582
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # override by setting `virtualisation.fileSystems = lib.mkForce { };`.
 > +    fileSystems = lib.mkIf (cfg.fileSystems != { }) (mkVMOverride cfg.fileSystems);
 
-I wonder if that should be `= {}` or `null`, what do you think?
+I picked `{ }` so we don't have to change the signature of the option. If we change `virtualisation.fileSystems` to be nullable we can't just re-use the signature of `fileSystems`.
