@@ -1,28 +1,29 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: staging-next 2023-06-02/coreutils-9.3 broke all builds on nfs for me
-Date: Wed, 19 Jul 2023 19:04:44 +0000
-Message-ID: <244331.c1642606144@nixpkgs.nixlore.dev>
-In-Reply-To: <244331@nixpkgs.nixlore.dev>
-References: <244331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.path.splitRoot`: init
+Date: Wed, 19 Jul 2023 19:05:40 +0000
+Message-ID: <244358.rc1268550669@nixpkgs.nixlore.dev>
+In-Reply-To: <244358.rc1268266262@nixpkgs.nixlore.dev>
+References: <244358@nixpkgs.nixlore.dev> <244358.rc1268266262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244331#issuecomment-1642606144
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244358#discussion_r1268550669
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-current bisect status:
-```
-git bisect start
-# status: waiting for both good and bad commits
-# bad: [09720cc41f0dad446f119e3a6259c640d4b33003] Merge #235556: staging-next 2023-06-02
-git bisect bad 09720cc41f0dad446f119e3a6259c640d4b33003
-# status: waiting for good commit(s), bad commit known
-# good: [a6c64b2c29b11b3a9206918a46a37a1c53cdf1a0] Merge pull request #230373 from gregod/photoprism-230506-9de9a3540
-git bisect good a6c64b2c29b11b3a9206918a46a37a1c53cdf1a0
-# bad: [9c289b427e36f1f317673e5456067de45f8bf2fe] Merge pull request #234994 from layus/autopatchelf-single-files
-git bisect bad 9c289b427e36f1f317673e5456067de45f8bf2fe
-# good: [9441fc25d1b6af4d2323549221e5eb17bb26f6bd] Merge staging-next into staging
-git bisect good 9441fc25d1b6af4d2323549221e5eb17bb26f6bd
-```
+> diff --git a/lib/path/default.nix b/lib/path/default.nix
+> @@ -271,6 +271,46 @@ in /* No rec! Add dependencies on this file at the top. */ {
+> [...]
+>          joinRelPath components;
+>  
+> +  /*
+> +  Split the filesystem root from a path.
+> +  The result is an attribute set with these attributes:
+> +
+> +  - `root`: The filesystem root of the path, meaning that this directory has no parent directory.
+> +  - `subpath`: The normalised subpath string that leads to the given path from the filesystem root, see `lib.path.subpath.normalise`
+
+> it's really not necessary:
+
+True, it's not _necessary_ for everyone to understand the intent of the library as well as you do, but it sure is a loss.
