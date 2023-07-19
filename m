@@ -1,22 +1,15 @@
 From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkchromecast: add qt5.qtwayland
-Date: Wed, 19 Jul 2023 07:35:19 +0000
-Message-ID: <238002.rc1267664172@nixpkgs.nixlore.dev>
-In-Reply-To: <238002.rc1267484233@nixpkgs.nixlore.dev>
-References: <238002@nixpkgs.nixlore.dev> <238002.rc1267484233@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 07:35:56 +0000
+Message-ID: <238002.c1641573942@nixpkgs.nixlore.dev>
+In-Reply-To: <238002@nixpkgs.nixlore.dev>
+References: <238002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238002#discussion_r1267664172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238002#issuecomment-1641573942
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
-> @@ -13,6 +13,7 @@
->  , opusTools
->  , gst_all_1
->  , enableSonos ? true
-> +, qt5
-
-`libsForQt5.callPackage` is already used just didn't know ✌🏻
+Thanks for the feedback, reflected it in the code-changes.
