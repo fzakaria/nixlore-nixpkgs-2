@@ -1,42 +1,169 @@
-From: "elesiuta" <elesiuta@users.noreply.github.com>
+From: "Eric Lesiuta" <elesiuta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picosnitch: 0.12.0 -> 0.14.0
-Date: Wed, 19 Jul 2023 21:41:10 +0000
-Message-ID: <244415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picosnitch: 0.12.0 -> 0.14.0
+Date: Wed, 19 Jul 2023 21:41:11 +0000
+Message-ID: <244415.patch.6d17450f9af5@nixpkgs.nixlore.dev>
+In-Reply-To: <244415@nixpkgs.nixlore.dev>
+References: <244415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244415/commits/6d17450f9af59f018372c77f760dce96565605c3
 X-GitHub-Login: elesiuta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- bump version to 0.14.0 https://github.com/elesiuta/picosnitch/releases
-- added dependency `python3Packages.geoip2`
-- upstream changes negate need for patch (removed)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244415
-base-commit: fa1d4611cc2ce41d7b93c4a8e8db0efaaf286475
+ pkgs/tools/networking/picosnitch/default.nix  |   9 +-
+ .../networking/picosnitch/picosnitch.patch    | 111 ------------------
+ 2 files changed, 6 insertions(+), 114 deletions(-)
+ delete mode 100644 pkgs/tools/networking/picosnitch/picosnitch.patch
+
+diff --git a/pkgs/tools/networking/picosnitch/default.nix b/pkgs/tools/networking/picosnitch/default.nix
+index 937ddc5b97a5..e23db9cc4e3e 100644
+--- a/pkgs/tools/networking/picosnitch/default.nix
++++ b/pkgs/tools/networking/picosnitch/default.nix
+@@ -6,11 +6,11 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "picosnitch";
+-  version = "0.12.0";
++  version = "0.14.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b87654b4b92e28cf5418388ba1d3165b9fa9b17ba91af2a1a942f059128f68bc";
++    sha256 = "b58255a78a0bf652224ee22ca83137d75ea77b7eb1ad2d11159b56b6788f6201";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -22,9 +22,12 @@ python3.pkgs.buildPythonApplication rec {
+     pandas
+     plotly
+     dash
++    geoip2
+   ];
+ 
+-  patches = [ ./picosnitch.patch ];
++  postInstall = ''
++    substituteInPlace $out/${python3.sitePackages}/picosnitch.py --replace '/run/picosnitch.pid' '/run/picosnitch/picosnitch.pid'
++  '';
+ 
+   pythonImportsCheck = [ "picosnitch" ];
+ 
+diff --git a/pkgs/tools/networking/picosnitch/picosnitch.patch b/pkgs/tools/networking/picosnitch/picosnitch.patch
+deleted file mode 100644
+index fb4433a6f4b8..000000000000
+--- a/pkgs/tools/networking/picosnitch/picosnitch.patch
++++ /dev/null
+@@ -1,111 +0,0 @@
+-diff --git a/picosnitch.py b/picosnitch.py
+-index a3dbb07..2b74f3e 100755
+---- a/picosnitch.py
+-+++ b/picosnitch.py
+-@@ -1356,7 +1356,7 @@ def ui_loop(stdscr: curses.window, splash: str, con: sqlite3.Connection) -> int:
+-             update_query = False
+-         if execute_query:
+-             try:
+--                with open("/run/picosnitch.pid", "r") as f:
+-+                with open("/run/picosnitch/picosnitch.pid", "r") as f:
+-                     run_status = "pid: " + f.read().strip()
+-             except Exception:
+-                 run_status = "not running"
+-@@ -1603,7 +1603,7 @@ def ui_dash():
+-         return cmdline
+-     def serve_layout():
+-         try:
+--            with open("/run/picosnitch.pid", "r") as f:
+-+            with open("/run/picosnitch/picosnitch.pid", "r") as f:
+-                 run_status = "pid: " + f.read().strip()
+-         except Exception:
+-             run_status = "not running"
+-@@ -1771,7 +1771,7 @@ def main():
+-     # master copy of the snitch dictionary, all subprocesses only receive a static copy of it from this point in time
+-     snitch = read_snitch()
+-     # start picosnitch process monitor
+--    with open("/run/picosnitch.pid", "r") as f:
+-+    with open("/run/picosnitch/picosnitch.pid", "r") as f:
+-         assert int(f.read().strip()) == os.getpid()
+-     if __name__ == "__main__" or sys.argv[1] == "start-no-daemon":
+-         sys.exit(main_process(snitch))
+-@@ -1818,7 +1818,7 @@ def start_picosnitch():
+-     RestartSec=5
+-     Environment="SUDO_UID={os.getenv("SUDO_UID")}" "SUDO_USER={os.getenv("SUDO_USER")}" "DBUS_SESSION_BUS_ADDRESS={os.getenv("DBUS_SESSION_BUS_ADDRESS")}" "PYTHON_USER_SITE={site.USER_SITE}"
+-     ExecStart={sys.executable} "{os.path.abspath(__file__)}" start-no-daemon
+--    PIDFile=/run/picosnitch.pid
+-+    PIDFile=/run/picosnitch/picosnitch.pid
+- 
+-     [Install]
+-     WantedBy=multi-user.target
+-@@ -1832,12 +1832,12 @@ def start_picosnitch():
+-                 subprocess.Popen(["bash", "-c", f'let i=0; rm {BASE_PATH}/dash; while [[ ! -f {BASE_PATH}/dash || "$i" -gt 30 ]]; do let i++; sleep 1; done; rm {BASE_PATH}/dash && /usr/bin/env python3 -m webbrowser -t http://{os.getenv("HOST", "localhost")}:{os.getenv("PORT", "5100")}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+-         if os.getuid() != 0:
+-             args = ["sudo", "-E", sys.executable, os.path.abspath(__file__), sys.argv[1]]
+--            os.execvp("sudo", args)
+-+            assert sys.argv[1] not in ["start", "stop", "restart", "start-no-daemon"], "picosnitch requires root privileges to run"
+-         with open("/proc/self/status", "r") as f:
+-             proc_status = f.read()
+-             capeff = int(proc_status[proc_status.find("CapEff:")+8:].splitlines()[0].strip(), base=16)
+-             cap_sys_admin = 2**21
+--            assert capeff & cap_sys_admin, "Missing capability CAP_SYS_ADMIN"
+-+            assert sys.argv[1] not in ["start", "stop", "restart", "start-no-daemon"] or (capeff & cap_sys_admin), "Missing capability CAP_SYS_ADMIN"
+-         assert importlib.util.find_spec("bcc"), "Requires BCC https://github.com/iovisor/bcc/blob/master/INSTALL.md"
+-         tmp_snitch = read_snitch()
+-         con = sqlite3.connect(os.path.join(BASE_PATH, "snitch.db"))
+-@@ -1883,8 +1883,8 @@ def start_picosnitch():
+-             except Exception as e:
+-                 print("Warning: %s%s on line %s" % (type(e).__name__, str(e.args), sys.exc_info()[2].tb_lineno), file=sys.stderr)
+-         if sys.argv[1] in ["start", "stop", "restart"]:
+--            if os.path.exists("/usr/lib/systemd/system/picosnitch.service"):
+--                print("Found /usr/lib/systemd/system/picosnitch.service but you are not using systemctl")
+-+            if os.path.exists("/usr/lib/systemd/system/picosnitch.service") or os.path.exists("/etc/systemd/system/picosnitch.service"):
+-+                print("Found picosnitch.service but you are not using systemctl")
+-                 if sys.stdin.isatty():
+-                     confirm = input(f"Did you intend to run `systemctl {sys.argv[1]} picosnitch` (y/N)? ")
+-                     if confirm.lower().startswith("y"):
+-@@ -1893,15 +1893,15 @@ def start_picosnitch():
+-         class PicoDaemon(Daemon):
+-             def run(self):
+-                 main()
+--        daemon = PicoDaemon("/run/picosnitch.pid")
+-+        daemon = PicoDaemon("/run/picosnitch/picosnitch.pid")
+-         if sys.argv[1] == "start":
+--            print("starting picosnitch daemon")
+-+            print("starting picosnitch daemon, WARNING: built in daemon mode is not supported on Nix, use picosnitch start-no-daemon or systemctl instead")
+-             daemon.start()
+-         elif sys.argv[1] == "stop":
+--            print("stopping picosnitch daemon")
+-+            print("stopping picosnitch daemon, WARNING: built in daemon mode is not supported on Nix, use picosnitch start-no-daemon or systemctl instead")
+-             daemon.stop()
+-         elif sys.argv[1] == "restart":
+--            print("restarting picosnitch daemon")
+-+            print("restarting picosnitch daemon, WARNING: built in daemon mode is not supported on Nix, use picosnitch start-no-daemon or systemctl instead")
+-             daemon.restart()
+-         elif sys.argv[1] == "status":
+-             daemon.status()
+-@@ -1912,11 +1912,12 @@ def start_picosnitch():
+-             print("Wrote /usr/lib/systemd/system/picosnitch.service\nYou can now run picosnitch using systemctl")
+-             return 0
+-         elif sys.argv[1] == "start-no-daemon":
+--            assert not os.path.exists("/run/picosnitch.pid")
+-+            assert not os.path.exists("/run/picosnitch/picosnitch.pid")
+-             def delpid():
+--                os.remove("/run/picosnitch.pid")
+-+                os.remove("/run/picosnitch/picosnitch.pid")
+-             atexit.register(delpid)
+--            with open("/run/picosnitch.pid", "w") as f:
+-+            os.makedirs("/run/picosnitch", exist_ok=True)
+-+            with open("/run/picosnitch/picosnitch.pid", "w") as f:
+-                 f.write(str(os.getpid()) + "\n")
+-             print("starting picosnitch in simple mode")
+-             print(f"using config and log files from: {BASE_PATH}")
+-@@ -1927,7 +1928,7 @@ def start_picosnitch():
+-             assert dash.__version__ and pandas.__version__ and plotly.__version__
+-             print(f"serving web gui on http://{os.getenv('HOST', 'localhost')}:{os.getenv('PORT', '5100')}")
+-             args = ["bash", "-c", f"sudo -i -u {os.getenv('SUDO_USER')} touch {BASE_PATH}/dash; nohup {sys.executable} \"{os.path.abspath(__file__)}\" start-dash > /dev/null 2>&1 &"]
+--            os.execvp("bash", args)
+-+            return ui_dash()
+-         elif sys.argv[1] == "start-dash":
+-             return ui_dash()
+-         elif sys.argv[1] == "view":
