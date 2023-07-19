@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] altgraph: init at 0.17.3
-Date: Sun, 16 Jul 2023 21:16:14 +0000
-Message-ID: <224856.merged.1689542174@nixpkgs.nixlore.dev>
-In-Reply-To: <224856@nixpkgs.nixlore.dev>
-References: <224856@nixpkgs.nixlore.dev>
+Subject: Re: Package request: llama.cpp
+Date: Wed, 19 Jul 2023 16:13:07 +0000
+Message-ID: <224921.c1642377579@nixpkgs.nixlore.dev>
+In-Reply-To: <224921@nixpkgs.nixlore.dev>
+References: <224921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224856
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224921#issuecomment-1642377579
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75ae6a038798fe19e51d616751d7ccaad2febad7.
+As per comments in https://github.com/NixOS/nixpkgs/pull/225058 the pace of development of llama.cpp is incredible. Moreover the upstream provides well maintained `flake.nix` file, so it should be trivial to use that instead of nixpkgs.
