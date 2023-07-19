@@ -1,29 +1,65 @@
-From: "michaelCTS" <michaelCTS@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init: chromium darwin
-Date: Wed, 19 Jul 2023 07:23:03 +0000
-Message-ID: <244152.rc1267651432@nixpkgs.nixlore.dev>
-In-Reply-To: <244152.rc1267084049@nixpkgs.nixlore.dev>
-References: <244152@nixpkgs.nixlore.dev> <244152.rc1267084049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: fix starting containers with a local connection
+Date: Wed, 19 Jul 2023 07:24:45 +0000
+Message-ID: <244290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1267651432
-X-GitHub-Login: michaelCTS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244290
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/make-darwin-app/default.nix b/pkgs/build-support/make-darwin-app/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +      # expects a .app folder in the source folder
-> +      mkdir $out/Applications
-> +      cp -r ${appName}.app/ $appDir
-> +    fi
-> +
-> +    # Make application available in bin/
-> +    if [[ "${toString wrapBinary}" = "1" ]] ; then
-> +      makeWrapper $binDir/${binaryName} $out/bin/${pname}
+###### Description of changes
 
-It seems to have something to do with the location of the binary. It can't find the framework and libs otherwise. The same goes for firefox, which comes from a `.dmg`. Executing the wrapped binary from any CWD works, but if the binary is moved or linked to (`ln`), it doesn't work.
+Fixes #244159
 
-If someone else wants to invest the time to patch the binary, they can be my guest.
+Issue is caused by a fix in Go 1.20.6, see upstream issue https://github.com/moby/moby/issues/45935
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review pr 244290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+- apx
+- charliecloud
+- docker (docker_20_10)
+- docker-gc
+- docker.man (docker_20_10.man)
+- fn-cli
+- nvidia-docker
+- pipework
+- python310Packages.jupyter-repo2docker
+- python310Packages.jupyter-repo2docker.dist
+- python311Packages.jupyter-repo2docker
+- python311Packages.jupyter-repo2docker.dist
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244290
+base-commit: dfcc258054145d563bae98ffd7f69cc9bb21c81e
