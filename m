@@ -1,27 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openocd-rp2040: init at version 0.12.0
-Date: Tue, 18 Jul 2023 08:45:49 +0000
-Message-ID: <179713.rc1266448946@nixpkgs.nixlore.dev>
-In-Reply-To: <179713.rc1266447056@nixpkgs.nixlore.dev>
-References: <179713@nixpkgs.nixlore.dev> <179713.rc1266447056@nixpkgs.nixlore.dev>
+Subject: Re: add a mpvpaper ,please
+Date: Wed, 19 Jul 2023 06:03:28 +0000
+Message-ID: <179656.c1641467561@nixpkgs.nixlore.dev>
+In-Reply-To: <179656@nixpkgs.nixlore.dev>
+References: <179656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#discussion_r1266448946
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179656#issuecomment-1641467561
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/openocd-rp2040/default.nix b/pkgs/development/embedded/openocd-rp2040/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  pname = "openocd-rp2040";
-> +  version = "0.11.0";
-> +  src = fetchgit {
-> +    url = "https://github.com/raspberrypi/openocd";
-> +    rev = "8e3c38f78730ce878ff81448bc3f6c1e6bb06e13";
-> +    sha256 = "sha256-4pY4Kzad53mmnnJDLl2FBDuulUldIo1NcNYzZKSCZts=";
-> +  };
-
-actually the hash changed again, seems like upstream does do some whonky stuff, they also don't use tags for releases :confused: maybe open a issue and ask them to do proper releases.
+init at https://github.com/NixOS/nixpkgs/pull/185745
