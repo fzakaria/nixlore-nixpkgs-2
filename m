@@ -1,26 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd-sysupdate: init
-Date: Wed, 19 Jul 2023 13:23:47 +0000
-Message-ID: <243995.rc1268070159@nixpkgs.nixlore.dev>
-In-Reply-To: <243995.rc1268068254@nixpkgs.nixlore.dev>
-References: <243995@nixpkgs.nixlore.dev> <243995.rc1268068254@nixpkgs.nixlore.dev>
+Subject: Re: openresolv is missing sed in its wrapper
+Date: Wed, 19 Jul 2023 13:30:47 +0000
+Message-ID: <243564.c1642090273@nixpkgs.nixlore.dev>
+In-Reply-To: <243564@nixpkgs.nixlore.dev>
+References: <243564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243995#discussion_r1268070159
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243564#issuecomment-1642090273
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/sysupdate.nix b/nixos/modules/system/boot/systemd/sysupdate.nix
-> @@ -0,0 +1,142 @@
-> +{ config, lib, pkgs, utils, ... }:
-> +
-> +let
-> +  cfg = config.systemd.sysupdate;
-> +
-> +  writeDefinition = name: transferDefinition: pkgs.writeText
-> +    "${name}.conf"
-> +    (lib.generators.toINI { } transferDefinition);
-
-We can also reuse `pkgs.fornats.ini.type` for the module option.
+yes I put it there https://github.com/NixOS/nixpkgs/pull/243691
