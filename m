@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates 2023-07-18
-Date: Wed, 19 Jul 2023 22:42:10 +0000
-Message-ID: <244135.c1642858973@nixpkgs.nixlore.dev>
-In-Reply-To: <244135@nixpkgs.nixlore.dev>
-References: <244135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gccWithoutTargetLibc: link libgcc_s.so using -mnewlib if isPower
+Date: Wed, 19 Jul 2023 22:45:15 +0000
+Message-ID: <244406.c1642861408@nixpkgs.nixlore.dev>
+In-Reply-To: <244406@nixpkgs.nixlore.dev>
+References: <244406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135#issuecomment-1642858973
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244406#issuecomment-1642861408
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aiohttp's tests have always been flaky. We've restarted its builds on staging-next for years.
+Rebased to get ofborg unstuck.
