@@ -1,29 +1,50 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.lists.{hasPrefix,removePrefix}`: init
-Date: Wed, 19 Jul 2023 16:04:52 +0000
-Message-ID: <243511.rc1268296304@nixpkgs.nixlore.dev>
-In-Reply-To: <243511.rc1264157518@nixpkgs.nixlore.dev>
-References: <243511@nixpkgs.nixlore.dev> <243511.rc1264157518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netease-cloud-music: init at 1.2.1
+Date: Wed, 19 Jul 2023 16:14:27 +0000
+Message-ID: <243429.c1642379400@nixpkgs.nixlore.dev>
+In-Reply-To: <243429@nixpkgs.nixlore.dev>
+References: <243429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243511#discussion_r1268296304
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243429#issuecomment-1642379400
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -612,6 +612,40 @@ rec {
-> [...]
-> +  */
-> +  removePrefix =
-> +    list1:
-> +    list2:
-> +    if hasPrefix list1 list2 then
-> +      drop (length list1) list2
-> +    else
-> +      throw "lib.lists.removePrefix: First argument is not a list prefix of the second argument";
+> ```
+> QApplication: invalid style override passed, ignoring it.
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function TLS_client_method
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function SSL_CTX_new
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function OPENSSL_init_ssl
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function ERR_get_error
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function ERR_get_error
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function TLS_client_method
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function SSL_CTX_new
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function OPENSSL_init_ssl
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function ERR_get_error
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function ERR_get_error
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function TLS_client_method
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function SSL_CTX_new
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function OPENSSL_init_ssl
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function ERR_get_error
+> No appenders assotiated with category qt.network.ssl
+> [Warning] <> QSslSocket: cannot call unresolved function ERR_get_error
+> ```
+I have not met these warnings.
 
-And then arguably `hasPrefix` is barely necessary anymore, because you can just do `removePrefix list != null`, which would then also be more efficient.
-
-However, the path version of these functions already exist now with the `throw` semantics: https://github.com/NixOS/nixpkgs/pull/237610 and https://github.com/NixOS/nixpkgs/pull/238013
+ibus can work for me now.
