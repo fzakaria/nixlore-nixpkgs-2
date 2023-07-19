@@ -1,29 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.path.splitRoot`: init
-Date: Wed, 19 Jul 2023 19:05:40 +0000
-Message-ID: <244358.rc1268550669@nixpkgs.nixlore.dev>
-In-Reply-To: <244358.rc1268266262@nixpkgs.nixlore.dev>
-References: <244358@nixpkgs.nixlore.dev> <244358.rc1268266262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.numpy: fix failing tests and clang 16
+Date: Wed, 19 Jul 2023 19:10:17 +0000
+Message-ID: <244250.rc1268555410@nixpkgs.nixlore.dev>
+In-Reply-To: <244250.rc1267755157@nixpkgs.nixlore.dev>
+References: <244250@nixpkgs.nixlore.dev> <244250.rc1267755157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244358#discussion_r1268550669
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244250#discussion_r1268555410
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -271,6 +271,46 @@ in /* No rec! Add dependencies on this file at the top. */ {
+> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+> @@ -54,6 +56,23 @@ in buildPythonPackage rec {
 > [...]
->          joinRelPath components;
->  
-> +  /*
-> +  Split the filesystem root from a path.
-> +  The result is an attribute set with these attributes:
-> +
-> +  - `root`: The filesystem root of the path, meaning that this directory has no parent directory.
-> +  - `subpath`: The normalised subpath string that leads to the given path from the filesystem root, see `lib.path.subpath.normalise`
+> +  ] ++ lib.optionals (lib.versionOlder version "1.25") [
+> +    # Backport from 1.25. `platform.machine` returns `arm64` on aarch64-darwin, which causes
+> +    # differing results between `_selected_real_kind_func` and Fortran’s `selected_real_kind`.
+> +    (fetchpatch {
+> +      url = "https://github.com/numpy/numpy/commit/afcedf4b63f4a94187e6995c2adea0da3bb18e83.patch";
+> +      hash = "sha256-cxBoimX5a9wC2qUIGAo5o/M2E9+eV63bV2/wLmfDYKg=";
+> +    })
+> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
 
-> it's really not necessary:
-
-True, it's not _necessary_ for everyone to understand the intent of the library as well as you do, but it sure is a loss.
+Won’t the other patches cause rebuilds regardless? Am I making all of the changes conditional?
