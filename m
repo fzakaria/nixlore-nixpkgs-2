@@ -1,50 +1,23 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: 20.10.23 -> 20.10.25
-Date: Wed, 19 Jul 2023 09:53:07 +0000
-Message-ID: <244312.patch.ccb9641855ab@nixpkgs.nixlore.dev>
-In-Reply-To: <244312@nixpkgs.nixlore.dev>
-References: <244312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2023-07-18
+Date: Wed, 19 Jul 2023 09:55:19 +0000
+Message-ID: <244135.rc1267847336@nixpkgs.nixlore.dev>
+In-Reply-To: <244135.patch.d9c4b673b6b6@nixpkgs.nixlore.dev>
+References: <244135@nixpkgs.nixlore.dev> <244135.patch.d9c4b673b6b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244312/commits/ccb9641855ab3321fbc04a11fb9381acb5e4b479
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135#discussion_r1267847336
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-28841, CVE-2023-28840 and CVE-2023-28842.
+> diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
+> @@ -27,14 +27,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "jsonschema";
+> -  version = "4.17.3";
+> +  version = "4.18.3";
 
-Release notes:
-https://github.com/moby/moby/releases/tag/v20.10.24
-https://github.com/moby/moby/releases/tag/v20.10.25
----
- .../applications/virtualization/docker/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 2e62537e21ae..ce5bc9793805 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -272,15 +272,15 @@ rec {
-   # Get revisions from
-   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
-   docker_20_10 = callPackage dockerGen rec {
--    version = "20.10.23";
-+    version = "20.10.25";
-     cliRev = "v${version}";
--    cliHash = "sha256-fNaRpstyG90Jzq3+U2A42Jj+ixb+m7tXLioIcsegPbQ=";
-+    cliHash = "sha256-Wi/NHn8erqvKEVEJqkc99cO/sfPHptwMT44Savcuw2M=";
-     mobyRev = "v${version}";
--    mobyHash = "sha256-nBPw/M4VC9XeZ9S33HWdWSjY2J2mYpI/TPOzvLjSmJM=";
--    runcRev = "v1.1.4";
--    runcHash = "sha256-ougJHW1Z+qZ324P8WpZqawY1QofKnn8WezP7orzRTdA=";
--    containerdRev = "v1.6.15";
--    containerdHash = "sha256-Vlftq//mLYZPoT2R/lHJA6wLnqiuC+Cpy4lGQC8jCPA=";
-+    mobyHash = "sha256-trJjQMYF/Uog7nvUlELyUYbsTPGz8Rn21v1/V5xhu+A=";
-+    runcRev = "v1.1.5";
-+    runcHash = "sha256-r5as3hb0zt+XPfxAPeH+YIc/n6IRlscPOZMGfhVE5C4=";
-+    containerdRev = "v1.6.20";
-+    containerdHash = "sha256-Nd3S6hmvA8LBFUN4XaQJMApbmwGIp6GTnFQimnYagZg=";
-     tiniRev = "v0.19.0";
-     tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-   };
+Maybe it'd be better to add a comment here explaining why not use 4.18.4 ? Or even better - a link to an upstream issue about the failing test?
