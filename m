@@ -1,39 +1,39 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] abc-verifier: unstable-2023-02-23 -> unstable-2023-06-28
-Date: Wed, 19 Jul 2023 07:36:32 +0000
-Message-ID: <244292.patch.f6cd7355c5c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yosys: 0.30 -> 0.31
+Date: Wed, 19 Jul 2023 07:36:33 +0000
+Message-ID: <244292.patch.ead2ae782e28@nixpkgs.nixlore.dev>
 In-Reply-To: <244292@nixpkgs.nixlore.dev>
 References: <244292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244292/commits/f6cd7355c5c2e9b489398275a3c17093b944112f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244292/commits/ead2ae782e2802b9790db13d417f5fc8fdb186db
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/YosysHQ/yosys/releases/tag/yosys-0.31
 ---
- pkgs/applications/science/logic/abc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/yosys/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
-index bea9381132fd..1062582d82c4 100644
---- a/pkgs/applications/science/logic/abc/default.nix
-+++ b/pkgs/applications/science/logic/abc/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index 213a47626201..a25142fa9fd5 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -71,13 +71,13 @@ let
  
- stdenv.mkDerivation rec {
-   pname   = "abc-verifier";
--  version = "unstable-2023-02-23";
-+  version = "unstable-2023-06-28";
+ in stdenv.mkDerivation rec {
+   pname   = "yosys";
+-  version = "0.30";
++  version = "0.31";
  
    src = fetchFromGitHub {
-     owner = "yosyshq";
-     repo  = "abc";
--    rev   = "2c1c83f75b8078ced51f92c697da3e712feb3ac3";
--    hash  = "sha256-THcyEifIp9v1bOofFVm9NFPqgI6NfKKys+Ea2KyNpv8=";
-+    rev   = "bb64142b07794ee685494564471e67365a093710";
-+    hash  = "sha256-Qkk61Lh84ervtehWskSB9GKh+JPB7mI1IuG32OSZMdg=";
+     owner = "YosysHQ";
+     repo  = "yosys";
+     rev   = "${pname}-${version}";
+-    hash  = "sha256-qhMcXJFEuBPl7vh+gYTu7PnSWi+L3YMLrBMQyYqfc0w=";
++    hash  = "sha256-BGeqI0U2AdKgsQQw3f/C0l1ENPTlQ3Eoa8TaLRE+aWI=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   enableParallelBuilding = true;
