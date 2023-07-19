@@ -1,44 +1,40 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] retroarch: auto-detect joypads
-Date: Wed, 19 Jul 2023 12:35:37 +0000
-Message-ID: <244339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.glyphslib: 6.2.3 -> 6.2.5
+Date: Wed, 19 Jul 2023 12:35:38 +0000
+Message-ID: <244338.patch.120c81ac3f13@nixpkgs.nixlore.dev>
+In-Reply-To: <244338@nixpkgs.nixlore.dev>
+References: <244338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244339
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244338/commits/120c81ac3f1378ce26e2fb4a7df3b7cc1beadb4a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Be able to use joypads out of the box.
-
-Commits:
-- retroarch: add support for declarative settings
-- retroarch-joypad-autoconfig: init at 1.15.0
-- retroarch: auto-detect joypads
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244339
-base-commit: ef0a82c55bba6733e6a843ca7342c04518ad1bf2
+ pkgs/development/python-modules/glyphslib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/glyphslib/default.nix b/pkgs/development/python-modules/glyphslib/default.nix
+index 8af6dbc643b7..1aae1c347e32 100644
+--- a/pkgs/development/python-modules/glyphslib/default.nix
++++ b/pkgs/development/python-modules/glyphslib/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "glyphslib";
+-  version = "6.2.3";
++  version = "6.2.5";
+ 
+   format = "pyproject";
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "googlefonts";
+     repo = "glyphsLib";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-AL8dkN3qTriiyGp/359uKy5aOMr9XPSSBw388VvUXYI=";
++    hash = "sha256-El2hRY+ELzdW/Bv34JURsisRr74MEv19sFt9tWFHIes=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
