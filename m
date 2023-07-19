@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inform6: 6.41-r5 -> 6.41-r6
+Subject: Re: [PATCH 0/1] banana-cursor: init at 1.0.0
 Date: Wed, 19 Jul 2023 08:51:12 +0000
-Message-ID: <244213.merged.1689756672@nixpkgs.nixlore.dev>
-In-Reply-To: <244213@nixpkgs.nixlore.dev>
-References: <244213@nixpkgs.nixlore.dev>
+Message-ID: <244304.rc1267763222@nixpkgs.nixlore.dev>
+In-Reply-To: <244304.patch.f48ff765a138@nixpkgs.nixlore.dev>
+References: <244304@nixpkgs.nixlore.dev> <244304.patch.f48ff765a138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244213
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244304#discussion_r1267763222
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fc69b0a8a769811c889d65af7704f60f2171fbf.
+> diff --git a/pkgs/data/icons/banana-cursor/default.nix b/pkgs/data/icons/banana-cursor/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-PI7381xf/GctQTnfcE0W3M3z2kqbX4VexMf17C61hT8=";
+> +  };
+> +
+> +  dontBuild = true;
+> +  installPhase = ''
+> +    mkdir -p $out/share/icons
+> +    mv themes/Banana $out/share/icons
+
+this can be simplified with the `install` command
