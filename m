@@ -1,27 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cudaPackages.setupCudaHook: init
-Date: Wed, 19 Jul 2023 19:30:49 +0000
-Message-ID: <233581.rc1268584285@nixpkgs.nixlore.dev>
-In-Reply-To: <233581.rc1265863252@nixpkgs.nixlore.dev>
-References: <233581@nixpkgs.nixlore.dev> <233581.rc1265863252@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 20:04:52 +0000
+Message-ID: <233581.rc1268614121@nixpkgs.nixlore.dev>
+In-Reply-To: <233581.patch.251d3166c5b7@nixpkgs.nixlore.dev>
+References: <233581@nixpkgs.nixlore.dev> <233581.patch.251d3166c5b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233581#discussion_r1268584285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233581#discussion_r1268614121
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/saxpy/default.nix b/pkgs/development/compilers/cudatoolkit/saxpy/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
+> @@ -38,10 +38,42 @@ final: prev: let
 > [...]
-> +    cuda_cccl
-> +  ];
-> +  nativeBuildInputs = [
-> +    cmake
+> +          substitutions.ccRoot = "${backendStdenv.cc}";
 > +
-> +    # NOTE: this needs to be pkgs.buildPackages.cudaPackages_XX_Y.cuda_nvcc for
-> +    # cross-compilation to work. This should work automatically once we move to
-> +    # spliced scopes. Delete this comment once that happens
+> +          # Required in addition to ccRoot as otherwise bin/gcc is looked up
+> +          # when building CMakeCUDACompilerId.cu
+> +          substitutions.ccFullPath = "${backendStdenv.cc}/bin/${backendStdenv.cc.targetPrefix}c++";
+> +
+> +          # Required by cmake's enable_language(CUDA) to build a test program
+> +          substitutions.cudartRoot = prev.lib.getDev (final.cuda_cudart or final.cudatoolkit);
 
-Sure, I'll make one and keep both: I rely on comments when navigating git blame, and issues when navigating github
+I removed the setup hook from nvcc and merged it here instead, so we have one big `setupCudaHook`. This is still more complex than I hoped for, and we'll have to revisit the paths soon when implementing cross-compilation
