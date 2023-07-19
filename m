@@ -1,37 +1,23 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.52.130 -> 1.56.9
-Date: Wed, 19 Jul 2023 20:01:23 +0000
-Message-ID: <244404.patch.693eaad9e607@nixpkgs.nixlore.dev>
-In-Reply-To: <244404@nixpkgs.nixlore.dev>
-References: <244404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenvAdapters: fix condition
+Date: Wed, 19 Jul 2023 20:03:31 +0000
+Message-ID: <244403.rc1268613031@nixpkgs.nixlore.dev>
+In-Reply-To: <244403.patch.29b4a92458d2@nixpkgs.nixlore.dev>
+References: <244403@nixpkgs.nixlore.dev> <244403.patch.29b4a92458d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244404/commits/693eaad9e6076a41bd7d3883b4dfec49a43966cb
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244403#discussion_r1268613031
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-56-9/497380/1
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -121,9 +121,6 @@ rec {
+>      # Apple does not provide a static version of libSystem or crt0.o
+>      # So we can’t build static binaries without extensive hacks.
+>      ++ lib.optional (!stdenv.hostPlatform.isDarwin) makeStaticBinaries
+> -
+> -    # Glibc doesn’t come with static runtimes by default.
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 5f7d0b5ab3e8..bc6dd075ad2d 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -91,11 +91,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.52.130";
-+  version = "1.56.9";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-TKCAv1gGdAU9KDcrrREPgFjZOPNwTAfLrCh33DAf41U=";
-+    sha256 = "sha256-cw41xUewYB/M6xHZhhL9nX1J9vnNGA9TFJWI/Qwdu/k=";
-   };
- 
-   dontConfigure = true;
+https://github.com/NixOS/nixpkgs/pull/134923#discussion_r693082882
