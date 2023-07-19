@@ -1,47 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.rpds-py: 0.8.10 -> 0.9.2
-Date: Wed, 19 Jul 2023 08:29:04 +0000
-Message-ID: <244301.patch.ace6acaf523f@nixpkgs.nixlore.dev>
-In-Reply-To: <244301@nixpkgs.nixlore.dev>
-References: <244301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q: 0.11.2 -> 0.11.4
+Date: Wed, 19 Jul 2023 08:29:22 +0000
+Message-ID: <244251.c1641654325@nixpkgs.nixlore.dev>
+In-Reply-To: <244251@nixpkgs.nixlore.dev>
+References: <244251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244301/commits/ace6acaf523f3d1fc5de88ab5f0e39eee6daa2bc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244251#issuecomment-1641654325
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rpds-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 244251` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
-index 7eb6d7906c8e..77171b7c6bfd 100644
---- a/pkgs/development/python-modules/rpds-py/default.nix
-+++ b/pkgs/development/python-modules/rpds-py/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "rpds-py";
--  version = "0.8.10";
-+  version = "0.9.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -18,13 +18,13 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "rpds_py";
-     inherit version;
--    hash = "sha256-E+ZDzorVAqAmM5c2L7iHWUtJz4S/UY1gOMFvI18rzqQ=";
-+    hash = "sha256-jXDo8UkA8mV8JJ6k3vljvthqKbgfgfW3a1qSFWgN6UU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-D4pbEipVn1r5rrX+wDXi97nDZJyBlkdqhmbJSgQGTLU=";
-+    hash = "sha256-2LiQ+beFj9+kykObPNtqcg+F+8wBDzvWcauwDLHa7Yo=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- q
