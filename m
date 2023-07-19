@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JonathanLorimer" <JonathanLorimer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: stop redis
-Date: Wed, 19 Jul 2023 19:29:58 +0000
-Message-ID: <244037.c1642642646@nixpkgs.nixlore.dev>
-In-Reply-To: <244037@nixpkgs.nixlore.dev>
-References: <244037@nixpkgs.nixlore.dev>
+Subject: Re: ghc 9.6 - foundation patch doesn't compile
+Date: Wed, 19 Jul 2023 19:56:01 +0000
+Message-ID: <243984.c1642672261@nixpkgs.nixlore.dev>
+In-Reply-To: <243984@nixpkgs.nixlore.dev>
+References: <243984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244037#issuecomment-1642642646
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243984#issuecomment-1642672261
+X-GitHub-Login: JonathanLorimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build discourse discourseAllPlugins
+@MangoIV How do you override patches and set them `[]` I am only seeing `appendPatch` in the regular functions, and this is not working for me:
+```nix
+          foundation = overrideCabal (drv: { patches = []; }) (hprev.foundation {});
+```
