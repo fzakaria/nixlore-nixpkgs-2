@@ -1,20 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ueberzugpp: 2.8.8 -> 2.8.9
-Date: Wed, 19 Jul 2023 10:53:18 +0000
-Message-ID: <244307.c1641864488@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 10:55:13 +0000
+Message-ID: <244307.merged.1689764113@nixpkgs.nixlore.dev>
 In-Reply-To: <244307@nixpkgs.nixlore.dev>
 References: <244307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244307#issuecomment-1641864488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244307
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244307` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- ueberzugpp
-- ytfzf
+Merged into master as 3fa49138c9e24841bc68f73e9fb80998d886abab.
