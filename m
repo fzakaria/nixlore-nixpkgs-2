@@ -1,26 +1,19 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] botan3: init at 3.1.1
-Date: Wed, 19 Jul 2023 12:52:54 +0000
-Message-ID: <244212.rc1268031962@nixpkgs.nixlore.dev>
-In-Reply-To: <244212.rc1268025167@nixpkgs.nixlore.dev>
-References: <244212@nixpkgs.nixlore.dev> <244212.rc1268025167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland-per-window-layout: init at 2.3
+Date: Wed, 19 Jul 2023 12:54:29 +0000
+Message-ID: <244218.c1642032180@nixpkgs.nixlore.dev>
+In-Reply-To: <244218@nixpkgs.nixlore.dev>
+References: <244218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244212#discussion_r1268031962
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244218#issuecomment-1642032180
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/botan/3.0.nix b/pkgs/development/libraries/botan/3.0.nix
-> @@ -0,0 +1,9 @@
-> +{ callPackage, fetchpatch, lib, ... } @ args:
-> +
-> +callPackage ./generic.nix (args // {
-> +  baseVersion = "3.1";
-> +  revision = "1";
-> +  sha256 = "sha256-MMhP6RmTapj+9TMfJGxiqiwOTSCFstRREgf2ogr6Oms=";
-> +  # reconsider removing this platform marking, when MacOS uses Clang 14.0+ by default.
-> +  meta.badPlatforms = [ lib.platforms.darwin ];
+Result of `nixpkgs-review pr 244218` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I added a badPlatforms Flag.
+  1 package built:
+
+- hyprland-per-window-layout
