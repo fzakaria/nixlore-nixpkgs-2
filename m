@@ -1,34 +1,21 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Discussion: The future of SDKs on Darwin
-Date: Wed, 19 Jul 2023 05:05:48 +0000
-Message-ID: <242666.c1641415487@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 05:27:14 +0000
+Message-ID: <242666.c1641436230@nixpkgs.nixlore.dev>
 In-Reply-To: <242666@nixpkgs.nixlore.dev>
 References: <242666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-1641415487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-1641436230
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think SDKs and platforms are strongly related, is there some way how we can align the darwin sdks with the concept of nix platforms? For example the platforms in `lib/systems/examples.nix` have attributes such as `sdkVer = "14.3"; xcodeVer = "12.3"; xcodePlatform = "iPhoneSimulator";`, but I think they're only used when cross compiling. Can we use the same pattern to configure the regular non-cross compile flows as well?
+> Because we don't use source SDKs in all cases in practice we can target macOS without nix from nixpkgs easily at the moment, by using `pkgsStatic`: #214611.
 
-Would it be possible to mix packages from different platforms under that scheme?
+The source SDK ought to be able to do that too, but work needs to be done to make it possible.
 
-> We might need to represent the distinction between the host and target platform: if I understand the MoltenVK case correctly for example, the host platform needs the latest SDK, but the target platform can be as low as `10.11`.
+> Is this a use case we want to support in nixpkgs, or something we should defer to external solutions such as https://github.com/DavidEGrayson/nixcrpkgs/?
 
-What would that look like in a derivation? Something like this?
-
-```nix
-let
-  stdenv' = stdenv.override {
-    targetPlatform = stdenv.targetPlatform // { darwinMinVersion = "13.3"; };
-    hostPlatform = stdenv.hostPlatform // { darwinMinVersion = "10.11"; };
-  };
-in
-stdenv.mkDerivation {
- depsBuildTarget = [ /* ??? */ ];
-  /* MoltenVK stuff */
-}
-```
+Ideally, we should not need to defer to external projects. It seems like something we can support and should.
