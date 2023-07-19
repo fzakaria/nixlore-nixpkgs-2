@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-polaris: 8.3.0 -> 8.4.0
-Date: Wed, 19 Jul 2023 05:22:37 +0000
-Message-ID: <244275.patch.d67a5ba2dd4c@nixpkgs.nixlore.dev>
-In-Reply-To: <244275@nixpkgs.nixlore.dev>
-References: <244275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.20.3 -> 2.21.0
+Date: Wed, 19 Jul 2023 05:30:01 +0000
+Message-ID: <244269.r1536274725@nixpkgs.nixlore.dev>
+In-Reply-To: <244269@nixpkgs.nixlore.dev>
+References: <244269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244275/commits/d67a5ba2dd4c1cb53f543362a38880dd7da6904a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244269#pullrequestreview-1536274725
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubernetes-polaris/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/kubernetes-polaris/default.nix b/pkgs/tools/security/kubernetes-polaris/default.nix
-index 3762f68b128d..18f00ed756bb 100644
---- a/pkgs/tools/security/kubernetes-polaris/default.nix
-+++ b/pkgs/tools/security/kubernetes-polaris/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kubernetes-polaris";
--  version = "8.3.0";
-+  version = "8.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "polaris";
-     rev = version;
--    sha256 = "sha256-rvxe9kHTAc2QZnJRkWNzzYgrM8ShPlBZVIvOKlbP8vg=";
-+    sha256 = "sha256-r1SUYz71IXgqWTYtZlk+OjlYHSfJ8nOK2/YFOoIESMw=";
-   };
- 
-   vendorHash = "sha256-K9QvA4WNF61iToPze26OwP78HKseuajnsHzmWdoo7Y4=";
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
