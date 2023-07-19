@@ -1,24 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.6.0 -> 0.11.0
-Date: Wed, 19 Jul 2023 08:33:49 +0000
-Message-ID: <244122.rc1267740116@nixpkgs.nixlore.dev>
-In-Reply-To: <244122.patch.2b1d01d4553e@nixpkgs.nixlore.dev>
-References: <244122@nixpkgs.nixlore.dev> <244122.patch.2b1d01d4553e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rpds-py: 0.8.10 -> 0.9.2
+Date: Wed, 19 Jul 2023 08:35:39 +0000
+Message-ID: <244301.c1641664988@nixpkgs.nixlore.dev>
+In-Reply-To: <244301@nixpkgs.nixlore.dev>
+References: <244301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244122#discussion_r1267740116
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244301#issuecomment-1641664988
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19651,7 +19651,7 @@ with pkgs;
->    rufo = callPackage ../development/tools/rufo { };
->  
->    rye = callPackage ../development/tools/rye {
+Result of `nixpkgs-review pr 244301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  rye = darwin.apple_sdk_11_0.callPackage ../development/tools/rye {
-    inherit (darwin.apple_sdk_11_0) Libsystem;
-```
+  8 packages built:
+
+- python310Packages.referencing
+- python310Packages.referencing.dist
+- python310Packages.rpds-py
+- python310Packages.rpds-py.dist
+- python311Packages.referencing
+- python311Packages.referencing.dist
+- python311Packages.rpds-py
+- python311Packages.rpds-py.dist
