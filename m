@@ -1,21 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] retroarch: auto-detect joypads
-Date: Wed, 19 Jul 2023 13:06:24 +0000
-Message-ID: <244339.c1642049687@nixpkgs.nixlore.dev>
-In-Reply-To: <244339@nixpkgs.nixlore.dev>
-References: <244339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.84.1 -> 0.85.0
+Date: Wed, 19 Jul 2023 13:07:44 +0000
+Message-ID: <244208.c1642051749@nixpkgs.nixlore.dev>
+In-Reply-To: <244208@nixpkgs.nixlore.dev>
+References: <244208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244339#issuecomment-1642049687
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244208#issuecomment-1642051749
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 244208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  1 package built:
 
-- retroarch
-- retroarch-joypad-autoconfig
-- retroarchFull
+- syft
