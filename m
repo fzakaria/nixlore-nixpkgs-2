@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] `lib.lists.{hasPrefix,removePrefix}`: init
-Date: Wed, 19 Jul 2023 15:56:08 +0000
-Message-ID: <243511.rc1268285791@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 16:01:48 +0000
+Message-ID: <243511.rc1268292784@nixpkgs.nixlore.dev>
 In-Reply-To: <243511.rc1264157518@nixpkgs.nixlore.dev>
 References: <243511@nixpkgs.nixlore.dev> <243511.rc1264157518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243511#discussion_r1268285791
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243511#discussion_r1268292784
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    else
 > +      throw "lib.lists.removePrefix: First argument is not a list prefix of the second argument";
 
-Or avoid completely and use continuation passing.
-
-`handlePrefix :: { prefix :: [a], onSuffix :: [a] -> r, onMismatch :: r } -> [a] -> r`
+Continuations would be a bit unusual for `lib`. I like the `null` option more, Rust also [does the same](https://doc.rust-lang.org/std/primitive.slice.html#method.strip_prefix)
