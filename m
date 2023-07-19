@@ -1,40 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.glyphslib: 6.2.3 -> 6.2.5
+Subject: [PATCH 1/3] retroarch: add support for declarative settings
 Date: Wed, 19 Jul 2023 12:35:38 +0000
-Message-ID: <244338.patch.120c81ac3f13@nixpkgs.nixlore.dev>
-In-Reply-To: <244338@nixpkgs.nixlore.dev>
-References: <244338@nixpkgs.nixlore.dev>
+Message-ID: <244339.patch.801cc447659e@nixpkgs.nixlore.dev>
+In-Reply-To: <244339@nixpkgs.nixlore.dev>
+References: <244339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244338/commits/120c81ac3f1378ce26e2fb4a7df3b7cc1beadb4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244339/commits/801cc447659ee28e15b521f08e84df9c3d5f1bb6
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add a new optional 'settings' attrset to the wrapper derivation, which
+gets serialized to a file and passed to RetroArch as --appendconfig= at
+runtime. This allows overriding settings from
+~/.config/retroarch/retroarch.cfg (which initially gets created as a
+dump of all internal retroarch settings -- stateful and messy).
 ---
- pkgs/development/python-modules/glyphslib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../emulators/retroarch/wrapper.nix            | 18 +++++++++++++++---
+ pkgs/top-level/all-packages.nix                |  4 ++--
+ 2 files changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/glyphslib/default.nix b/pkgs/development/python-modules/glyphslib/default.nix
-index 8af6dbc643b7..1aae1c347e32 100644
---- a/pkgs/development/python-modules/glyphslib/default.nix
-+++ b/pkgs/development/python-modules/glyphslib/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/applications/emulators/retroarch/wrapper.nix b/pkgs/applications/emulators/retroarch/wrapper.nix
+index afef0bef8a48..4698bbe5bbed 100644
+--- a/pkgs/applications/emulators/retroarch/wrapper.nix
++++ b/pkgs/applications/emulators/retroarch/wrapper.nix
+@@ -3,16 +3,28 @@
+ , makeWrapper
+ , retroarch
+ , symlinkJoin
++, runCommand
+ , cores ? [ ]
++, settings ? { }
+ }:
  
- buildPythonPackage rec {
-   pname = "glyphslib";
--  version = "6.2.3";
-+  version = "6.2.5";
- 
-   format = "pyproject";
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "googlefonts";
-     repo = "glyphsLib";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AL8dkN3qTriiyGp/359uKy5aOMr9XPSSBw388VvUXYI=";
-+    hash = "sha256-El2hRY+ELzdW/Bv34JURsisRr74MEv19sFt9tWFHIes=";
+ let
++  settingsPath = runCommand "declarative-retroarch.cfg"
++    {
++      value = lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "${n} = \"${v}\"") settings);
++      passAsFile = [ "value" ];
++    }
++    ''
++      cp "$valuePath" "$out"
++    '';
++
+   # All cores should be located in the same path after symlinkJoin,
+   # but let's be safe here
+   coresPath = lib.lists.unique (map (c: c.libretroCore) cores);
+-  wrapperArgs = lib.strings.escapeShellArgs
+-    (lib.lists.flatten
+-      (map (p: [ "--add-flags" "-L ${placeholder "out" + p}" ]) coresPath));
++  wrapperArgs = lib.strings.escapeShellArgs (
++    (lib.lists.flatten (map (p: [ "--add-flags" "-L ${placeholder "out" + p}" ]) coresPath))
++    ++ [ "--add-flags" "--appendconfig=${settingsPath}" ]
++  );
+ in
+ symlinkJoin {
+   name = "retroarch-with-cores-${lib.getVersion retroarch}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cf4fcc344741..786c227cd7de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2642,9 +2642,9 @@ with pkgs;
+       (builtins.attrValues libretro);
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-  wrapRetroArch = { retroarch }:
++  wrapRetroArch = { retroarch, settings ? {} }:
+     callPackage ../applications/emulators/retroarch/wrapper.nix
+-      { inherit retroarch; };
++      { inherit retroarch settings; };
+ 
+   retroarch = wrapRetroArch {
+     retroarch = retroarchBare.override {
