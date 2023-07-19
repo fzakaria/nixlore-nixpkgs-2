@@ -1,43 +1,85 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-cli: 0.6.1 -> 0.8.0-unstable-2023-10-11
-Date: Wed, 19 Jul 2023 22:07:43 +0000
-Message-ID: <244417.rc1268724200@nixpkgs.nixlore.dev>
-In-Reply-To: <244417.patch.93c75661b79a@nixpkgs.nixlore.dev>
-References: <244417@nixpkgs.nixlore.dev> <244417.patch.93c75661b79a@nixpkgs.nixlore.dev>
+Subject: testdisk-qt: qphotorec desktop application doesn't appear in the launcher menu
+Date: Wed, 19 Jul 2023 22:16:06 +0000
+Message-ID: <244419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244417#discussion_r1268724200
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244419
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/radicle-cli/default.nix b/pkgs/applications/version-management/radicle-cli/default.nix
-> @@ -2,86 +2,38 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "radicle-dev";
-> -    repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "sha256-LS6zYpMg0LanRL2M8ioGG8Ys07TPT/3hP7geEGehwxg=";
-> +    repo = "heartwood";
-> +    rev = "b27313bc5c703c8a25343176c620c8652b815abc";
+### Describe the bug
+The problem is that `qphotorec.desktop` doesn't show its application icon because it uses the path `/usr/bin/qphotorec` which NixOS uses `/run/current-system/sw/bin/qphotorec`. So, it doesn't appear in the launcher menu.
+`qphotorec.desktop` should just use `Exec=qphotorec`.
 
-How do we know that this is the correct commit for 0.8.0? The repo has [no tags](https://github.com/radicle-dev/heartwood/tags), [the commit](https://github.com/radicle-dev/heartwood/commit/b27313bc5c703c8a25343176c620c8652b815abc) doesn't indicate anything, am I missing sth?
+Current qphotorec.desktop:
+https://git.cgsecurity.org/cgit/testdisk/tree/linux/qphotorec.desktop
 
-At least, downloading the latest binary release from https://files.radicle.xyz/latest/ and running it yields
-```console
- $ ./rad --version
-rad 0.8.0 (b27313b)
 ```
-but the same is true for the previous commit from https://files.radicle.xyz/eb701be033610992ed0a1a845e4ab9098dbd53bd
-```console
- $ ./rad --version
-rad 0.8.0 (eb701be)
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=QPhotoRec
+GenericName=Data Recovery Utility
+Icon=qphotorec
+TryExec=/usr/bin/qphotorec
+Exec=/usr/bin/qphotorec %F
+Terminal=false
+Categories=System;Filesystem;Qt;
 ```
 
-We should probably at least adapt the `version` as mentioned [here](https://nixos.org/manual/nixpkgs/unstable/#sec-package-naming):
-> If a package is a commit from a repository without a version assigned, then the `version` attribute *should* be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit. The date *must* be in `"YYYY-MM-DD"` format.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install `testdisk-qt`
 
-So in the case here, it would be `0.8.0-unstable-2023-07-12`.
+### Expected behavior
+QPhotoRec application doesn't appear in the launcher menu
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+
+How to fix:  (need patch)
+Rename `Exec=/usr/bin/qphotorec` to `Exec=photorec`
+
+```
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=QPhotoRec
+GenericName=Data Recovery Utility
+Icon=qphotorec
+TryExec=qphotorec
+Exec=qphotorec %F
+Terminal=false
+Categories=System;Filesystem;Qt;
+```
+
+I have reported via the forum but have not been approved by the moderator.
+https://forum.cgsecurity.org/phpBB3/viewtopic.php?t=12396
+
+![Screenshot_20230720_051301](https://github.com/NixOS/nixpkgs/assets/45872139/0c4e154c-02c9-49b1-948b-2f9de681a2d6)
+
+### Notify maintainers
+
+@fgaz @edolstra 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.3, NixOS, 23.05 (Stoat), 23.05.1998.f64b9738da8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(hervyqa): `""`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244419
