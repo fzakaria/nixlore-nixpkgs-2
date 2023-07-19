@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gql: 0.4.0 -> 0.4.1
-Date: Wed, 19 Jul 2023 16:24:45 +0000
-Message-ID: <244375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gql: 0.4.0 -> 0.4.1
+Date: Wed, 19 Jul 2023 16:24:46 +0000
+Message-ID: <244375.patch.eb7b717920d9@nixpkgs.nixlore.dev>
+In-Reply-To: <244375@nixpkgs.nixlore.dev>
+References: <244375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244375/commits/eb7b717920d9e885fa5794138d1de52758c36226
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,43 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/AmrDeveloper/GQL/compare/0.4.0...0.4.1
 
 Changelog: https://github.com/AmrDeveloper/GQL/releases/tag/0.4.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244375
-base-commit: 814f067760d029f532f990974a6df240d4320105
+ pkgs/applications/version-management/gql/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gql/default.nix b/pkgs/applications/version-management/gql/default.nix
+index 481c007c1532..80cb28a09e5b 100644
+--- a/pkgs/applications/version-management/gql/default.nix
++++ b/pkgs/applications/version-management/gql/default.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gql";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AmrDeveloper";
+     repo = "GQL";
+     rev = version;
+-    hash = "sha256-x6Es8J6qdtCdrs23eQoIDSusOiDH/mLKch14loEhO5k=";
++    hash = "sha256-d6uncWHq9bLDODFle7xij9YjhpiQPL7mmyFmVxmy8hY=";
+   };
+ 
+-  cargoHash = "sha256-OUMIISLsOAjjIZjMrPYK/cW+n0NbTnuu5Rakvm4LUf4=";
++  cargoHash = "sha256-jR79xchMpib76oVnpy+UIbcwhDXvDPyl+jWmVPfXVog=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -28,11 +28,6 @@ rustPlatform.buildRustPackage rec {
+     zlib
+   ];
+ 
+-  # Cargo.lock is outdated
+-  preConfigure = ''
+-    cargo metadata --offline
+-  '';
+-
+   meta = with lib; {
+     description = "A SQL like query language to perform queries on .git files";
+     homepage = "https://github.com/AmrDeveloper/GQL";
