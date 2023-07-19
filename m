@@ -1,54 +1,19 @@
-From: "happysalada" <raphael@megzari.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surrealdb-migrations: 0.9.11 -> 0.9.12
-Date: Wed, 19 Jul 2023 08:42:45 +0000
-Message-ID: <244303.patch.c73f1019b91f@nixpkgs.nixlore.dev>
-In-Reply-To: <244303@nixpkgs.nixlore.dev>
-References: <244303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtx: 1.34.0 -> 1.34.1
+Date: Wed, 19 Jul 2023 08:42:53 +0000
+Message-ID: <244254.c1641675357@nixpkgs.nixlore.dev>
+In-Reply-To: <244254@nixpkgs.nixlore.dev>
+References: <244254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244303/commits/c73f1019b91f1a04e08713f2d20b30ec1f8f6c60
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244254#issuecomment-1641675357
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/database/surrealdb-migrations/Cargo.lock            | 2 +-
- .../tools/database/surrealdb-migrations/default.nix           | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 244254` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/database/surrealdb-migrations/Cargo.lock b/pkgs/development/tools/database/surrealdb-migrations/Cargo.lock
-index 69f4b7b09f45..af36a997a680 100644
---- a/pkgs/development/tools/database/surrealdb-migrations/Cargo.lock
-+++ b/pkgs/development/tools/database/surrealdb-migrations/Cargo.lock
-@@ -2268,7 +2268,7 @@ dependencies = [
- 
- [[package]]
- name = "surrealdb-migrations"
--version = "0.9.11"
-+version = "0.9.12"
- dependencies = [
-  "anyhow",
-  "assert_cmd",
-diff --git a/pkgs/development/tools/database/surrealdb-migrations/default.nix b/pkgs/development/tools/database/surrealdb-migrations/default.nix
-index 7e5d59b1b778..7cf5131719bc 100644
---- a/pkgs/development/tools/database/surrealdb-migrations/default.nix
-+++ b/pkgs/development/tools/database/surrealdb-migrations/default.nix
-@@ -10,7 +10,7 @@
- 
- let
-   pname = "surrealdb-migrations";
--  version = "0.9.11";
-+  version = "0.9.12";
- in
- rustPlatform.buildRustPackage rec {
-   inherit pname version;
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "Odonno";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-vCn5doVnD2TlwXhD7/mT+hLHTdNJUphID8MmX3D5+Xc=";
-+    hash = "sha256-avDztyxjRTa66MUfIvwtxY1SiGNAtVdepUPHggrbDk0=";
-   };
- 
-   cargoLock = {
+  1 package built:
+
+- rtx
