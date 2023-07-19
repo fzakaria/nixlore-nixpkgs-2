@@ -1,12 +1,12 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] setup-hooks/strip: print strip stderr if command fails
-Date: Wed, 19 Jul 2023 21:24:39 +0000
-Message-ID: <244400.rc1268679782@nixpkgs.nixlore.dev>
-In-Reply-To: <244400.patch.f46c8c1bcd98@nixpkgs.nixlore.dev>
-References: <244400@nixpkgs.nixlore.dev> <244400.patch.f46c8c1bcd98@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 21:26:05 +0000
+Message-ID: <244400.rc1268680888@nixpkgs.nixlore.dev>
+In-Reply-To: <244400.rc1268679782@nixpkgs.nixlore.dev>
+References: <244400@nixpkgs.nixlore.dev> <244400.rc1268679782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244400#discussion_r1268679782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244400#discussion_r1268680888
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        [[ "$exit_code" = 123 || -z "$exit_code" ]]
 > +        [[ "$exit_code" = 123 || -z "$exit_code" ]] || (cat "$striperr" && exit 1)
 
-You probaby want unconditional fail: `(cat "$striperr"; exit 1)`. Otherwise if `cat` succeeds (and it usually does you won't get to `exit 1`). At least it does not fail for me in `extra-utils`.
+Ah, no. Please ignore. It never fails for me. The initial condition is fine.
