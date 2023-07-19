@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix: disable documentation on risc-v
-Date: Wed, 19 Jul 2023 10:36:59 +0000
-Message-ID: <242019.rc1267891261@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 11:19:17 +0000
+Message-ID: <242019.rc1267931328@nixpkgs.nixlore.dev>
 In-Reply-To: <242019.rc1256507521@nixpkgs.nixlore.dev>
 References: <242019@nixpkgs.nixlore.dev> <242019.rc1256507521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242019#discussion_r1267891261
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242019#discussion_r1267931328
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    # mdbook errors out on risc-v
 > +    !stdenv.buildPlatform.isRiscV
 
-Ping
+Please make this check based on if mdbook is supported/broken on the platform and change the platform/broken of mdbook accordingly.
