@@ -1,70 +1,50 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: 20.10.23 -> 20.10.25
-Date: Wed, 19 Jul 2023 09:53:06 +0000
-Message-ID: <244312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: 20.10.23 -> 20.10.25
+Date: Wed, 19 Jul 2023 09:53:07 +0000
+Message-ID: <244312.patch.ccb9641855ab@nixpkgs.nixlore.dev>
+In-Reply-To: <244312@nixpkgs.nixlore.dev>
+References: <244312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244312/commits/ccb9641855ab3321fbc04a11fb9381acb5e4b479
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Fixes CVE-2023-28841, CVE-2023-28840 and CVE-2023-28842.
 
 Release notes:
 https://github.com/moby/moby/releases/tag/v20.10.24
 https://github.com/moby/moby/releases/tag/v20.10.25
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review pr 244312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  21 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
-- apx
-- charliecloud
-- docker
-- docker-client
-- docker-client.man
-- docker-gc
-- docker.man
-- fn-cli
-- nvidia-docker
-- pipework
-- python310Packages.jupyter-repo2docker
-- python310Packages.jupyter-repo2docker.dist
-- python311Packages.jupyter-repo2docker
-- python311Packages.jupyter-repo2docker.dist
-- singularity
-- singularity-overriden-nixos
-- tarsum
-- udocker
-- udocker.dist
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244312
-base-commit: 79f2bc3c9eeda768d733239f883801631f138049
+ .../applications/virtualization/docker/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 2e62537e21ae..ce5bc9793805 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -272,15 +272,15 @@ rec {
+   # Get revisions from
+   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
+   docker_20_10 = callPackage dockerGen rec {
+-    version = "20.10.23";
++    version = "20.10.25";
+     cliRev = "v${version}";
+-    cliHash = "sha256-fNaRpstyG90Jzq3+U2A42Jj+ixb+m7tXLioIcsegPbQ=";
++    cliHash = "sha256-Wi/NHn8erqvKEVEJqkc99cO/sfPHptwMT44Savcuw2M=";
+     mobyRev = "v${version}";
+-    mobyHash = "sha256-nBPw/M4VC9XeZ9S33HWdWSjY2J2mYpI/TPOzvLjSmJM=";
+-    runcRev = "v1.1.4";
+-    runcHash = "sha256-ougJHW1Z+qZ324P8WpZqawY1QofKnn8WezP7orzRTdA=";
+-    containerdRev = "v1.6.15";
+-    containerdHash = "sha256-Vlftq//mLYZPoT2R/lHJA6wLnqiuC+Cpy4lGQC8jCPA=";
++    mobyHash = "sha256-trJjQMYF/Uog7nvUlELyUYbsTPGz8Rn21v1/V5xhu+A=";
++    runcRev = "v1.1.5";
++    runcHash = "sha256-r5as3hb0zt+XPfxAPeH+YIc/n6IRlscPOZMGfhVE5C4=";
++    containerdRev = "v1.6.20";
++    containerdHash = "sha256-Nd3S6hmvA8LBFUN4XaQJMApbmwGIp6GTnFQimnYagZg=";
+     tiniRev = "v0.19.0";
+     tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
+   };
