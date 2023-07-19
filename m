@@ -1,49 +1,63 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bravado-core: 5.17.1 -> 6.1.0
-Date: Wed, 19 Jul 2023 10:44:59 +0000
-Message-ID: <244318.patch.20edc4ff4b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <244318@nixpkgs.nixlore.dev>
-References: <244318@nixpkgs.nixlore.dev>
+Subject: llvmPackages_16: ueberzugpp segfaults on darwin
+Date: Wed, 19 Jul 2023 10:47:18 +0000
+Message-ID: <244319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244318/commits/20edc4ff4b6f8acd2332b867a6a7a6b4d33756f6
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244319
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Yelp/bravado-core/compare/v5.17.1...v6.1.0
+### Describe the bug
+`ueberzugpp` segfaults if compiled with Clang 15+ from Nixpkgs on Darwin:
+```
+$ result/bin/ueberzugpp
+Segmentation fault: 11
+```
+The failure is not observed with Clang 15+ from Homebrew or Clang 14 from Nixpkgs, so I assume it's an issue here and not upstream.
 
-Changelog: https://github.com/Yelp/bravado-core/blob/v6.1.0/CHANGELOG.rst
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Build `ueberzugpp` with `llvmPackages_16.stdenv` on Darwin
+2. Run `ueberzugpp`
+
+### Expected behavior
+```
+$ result/bin/ueberzugpp
+Display images in the terminal
+Usage: ueberzug [OPTIONS] [SUBCOMMAND]
+
+Options:
+  -h,--help                   Print this help message and exit
+  -V,--version                Print version information.
+
+Subcommands:
+  layer                       Display images on the terminal.
+  cmd                         Send a command to a running ueberzugpp instance.
+  tmux                        Handle tmux hooks. Used internaly.
+  query_windows               **UNUSED**, only present for backwards compatibility.
+```
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.5.0, macOS 13.4.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(user): `"darwin, home-manager, nixpkgs, nur-packages"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/Users/user/.nix-defexpr/channels/nixpkgs`
+```
+
 ---
- pkgs/development/python-modules/bravado-core/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bravado-core/default.nix b/pkgs/development/python-modules/bravado-core/default.nix
-index 7f34a3c48bc7..86c7f7b57c91 100644
---- a/pkgs/development/python-modules/bravado-core/default.nix
-+++ b/pkgs/development/python-modules/bravado-core/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, stdenv
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-@@ -21,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "bravado-core";
--  version = "5.17.1";
-+  version = "6.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +29,7 @@ buildPythonPackage rec {
-     owner = "Yelp";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7LnKNR1/YIzw2iIPYXAuoC6G7fdm4D3frkSl/wJhYG4=";
-+    hash = "sha256-/ePs3znbwamMHHzb/PD4UHq+7v0j1r1X3J3Bnb4S2VU=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/244319
