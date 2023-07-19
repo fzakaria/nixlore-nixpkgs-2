@@ -1,19 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] [WIP] File set combinators
-Date: Wed, 19 Jul 2023 10:00:02 +0000
-Message-ID: <222981.c1641791603@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 15:05:22 +0000
+Message-ID: <222981.c1642264905@nixpkgs.nixlore.dev>
 In-Reply-To: <222981@nixpkgs.nixlore.dev>
 References: <222981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#issuecomment-1641791603
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#issuecomment-1642264905
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next time write some bugs, so people can actually make some more suggestions ;)
-
-As the author of the original source combinators I haven't found any flaws besides not being source combinators. In fairness that's probably good though, because this only adds a new concept instead of making changes to an existing concept. So file set combinators won't interfere with existing code, period.
-
-I'm ok with 3.
+These 4 separate path-library related PR's are needed before a basic version of file set combinators can be merged, they are all up-to-date with all feedback addressed, please review:
+- https://github.com/NixOS/nixpkgs/pull/243520
+- https://github.com/NixOS/nixpkgs/pull/238013
+- https://github.com/NixOS/nixpkgs/pull/244358
+- https://github.com/NixOS/nixpkgs/pull/242695
