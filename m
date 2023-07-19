@@ -1,18 +1,29 @@
-From: "inyourfoss" <inyourfoss@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-scarlett-gui: Fix
-Date: Wed, 19 Jul 2023 14:54:03 +0000
-Message-ID: <244024.c1642244530@nixpkgs.nixlore.dev>
-In-Reply-To: <244024@nixpkgs.nixlore.dev>
-References: <244024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.hatchling: 1.13.0 -> 1.18.0
+Date: Wed, 19 Jul 2023 14:56:21 +0000
+Message-ID: <243812.rc1268201310@nixpkgs.nixlore.dev>
+In-Reply-To: <243812.r1537301364@nixpkgs.nixlore.dev>
+References: <243812@nixpkgs.nixlore.dev> <243812.r1537301364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244024#issuecomment-1642244530
-X-GitHub-Login: inyourfoss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243812#discussion_r1268201310
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first %F was copied from a neovim example desktop entry. After doing some digging it allows the entry to accept a list of files when executed.
-As alsa-scarlett-gui does not accept any files as argument the %F should be safe to remove.
-A suggestion for the sed command:
-` sed -Ei 's/(Exec\s?=\s?).*/\1alsa-scarlett-gui\nTryExec=alsa-scarlett-gui/'  <filename>`
+> diff --git a/pkgs/development/python-modules/trove-classifiers/build-without-calver.patch b/pkgs/development/python-modules/trove-classifiers/build-without-calver.patch
+> @@ -0,0 +1,30 @@
+> [...]
+> +index 826eac7..ade0ce8 100644
+> +--- a/setup.py
+> ++++ b/setup.py
+> +@@ -12,6 +12,7 @@ with open(path.join(here, "README.md"), encoding="utf-8") as f:
+> + setup(
+> +     name="trove-classifiers",
+> +     description="Canonical source for classifiers on PyPI (pypi.org).",
+> ++    version="VERSION",
+
+```suggestion
++    version="@version@",
+```
