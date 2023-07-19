@@ -1,17 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/user-groups: Add to $NIX_PROFILES paths
-Date: Wed, 19 Jul 2023 10:27:40 +0000
-Message-ID: <241518.c1641832142@nixpkgs.nixlore.dev>
-In-Reply-To: <241518@nixpkgs.nixlore.dev>
-References: <241518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient: remove package and module on upstream maintainer request
+Date: Wed, 19 Jul 2023 15:14:43 +0000
+Message-ID: <241462.c1642281312@nixpkgs.nixlore.dev>
+In-Reply-To: <241462@nixpkgs.nixlore.dev>
+References: <241462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241518#issuecomment-1641832142
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241462#issuecomment-1642281312
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't want to add any invalid path. If we set `config.nix.settings.use-xdg-base-directories`, `~/.nix-profile` shouldn't be used.
-
-`~/.nix-profile` acts as a stable "proxy". It can be easily "consumed" even by GUI apps that are not aware of some env var set through your shells RC files.
+ddclient continues to be maintained by new maintainers: https://github.com/ddclient/ddclient/issues/528#issuecomment-1642163043. I guess we can revert this PR?
