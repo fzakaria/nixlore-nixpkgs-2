@@ -1,45 +1,34 @@
-From: "figsoda" <figsoda@pm.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ov: 0.30.0 -> 0.31.0
-Date: Wed, 19 Jul 2023 15:29:20 +0000
-Message-ID: <244366.patch.8712bcf86ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <244366@nixpkgs.nixlore.dev>
-References: <244366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.path.splitRoot`: init
+Date: Wed, 19 Jul 2023 15:29:54 +0000
+Message-ID: <244358.rc1268246742@nixpkgs.nixlore.dev>
+In-Reply-To: <244358.patch.d7bf0d777a0e@nixpkgs.nixlore.dev>
+References: <244358@nixpkgs.nixlore.dev> <244358.patch.d7bf0d777a0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244366/commits/8712bcf86cebb3457a63b1f61c637eaee2b237d1
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244358#discussion_r1268246742
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/noborus/ov/compare/refs/tags/v0.30.0...v0.31.0
+> diff --git a/lib/path/default.nix b/lib/path/default.nix
+> @@ -217,6 +217,45 @@ in /* No rec! Add dependencies on this file at the top. */ {
+> [...]
+> +  - `root`: The filesystem root of the path, meaning that this directory has no parent directory.
+> +  - `subpath`: The normalised subpath string that leads to the given path from the filesystem root, see `lib.path.subpath.normalise`
+> +
+> +  Laws:
+> +
+> +  - Appending the `root` and `subpath` gives the original path:
+> +
+> +        append (splitRoot p).root (splitRoot p).subpath == p
 
-Changelog: https://github.com/noborus/ov/releases/tag/v0.31.0
----
- pkgs/tools/text/ov/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```suggestion
+        p ==
+          append
+            (splitRoot p).root
+            (splitRoot p).subpath
+```
 
-diff --git a/pkgs/tools/text/ov/default.nix b/pkgs/tools/text/ov/default.nix
-index 20d7a40b7f58..ac07611063aa 100644
---- a/pkgs/tools/text/ov/default.nix
-+++ b/pkgs/tools/text/ov/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "ov";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "noborus";
-     repo = "ov";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xTnUTtMm986MnQEKgExWfABU8E8C+ZiRZvOpg3FY5cY=";
-+    hash = "sha256-UtYFr5eFdEU/oZqwy84W/GQiFrMPWRIomqgJY3P52Ws=";
-   };
- 
--  vendorHash = "sha256-bQREazHu0SQrMKyNPtUvzeKR/zb0FJOLpHBwHml43Hs=";
-+  vendorHash = "sha256-0Gs/GFlAl+ttprAVq9NxRLYzP/U2PD4IrY+drSIWJ/c=";
- 
-   ldflags = [
-     "-s"
+Aligning the repeated subexpression makes this more readable.
