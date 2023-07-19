@@ -1,25 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.6.0 -> 0.11.0
-Date: Wed, 19 Jul 2023 09:06:58 +0000
-Message-ID: <244122.rc1267785748@nixpkgs.nixlore.dev>
-In-Reply-To: <244122.rc1267739340@nixpkgs.nixlore.dev>
-References: <244122@nixpkgs.nixlore.dev> <244122.rc1267739340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashcat: support darwin
+Date: Wed, 19 Jul 2023 09:07:02 +0000
+Message-ID: <244289.r1536636503@nixpkgs.nixlore.dev>
+In-Reply-To: <244289@nixpkgs.nixlore.dev>
+References: <244289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244122#discussion_r1267785748
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244289#pullrequestreview-1536636503
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
-> @@ -35,12 +34,13 @@ rustPlatform.buildRustPackage rec {
->    nativeBuildInputs = [ pkg-config ];
->  
->    buildInputs = [
-> -    git
->      openssl
->    ]
->    ++ lib.optional stdenv.isDarwin SystemConfiguration;
+Approved.
 
-Yes, I'm just waiting for ofborg's eval.
+nice!
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
