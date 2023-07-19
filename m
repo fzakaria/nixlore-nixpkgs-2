@@ -1,18 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brewtarget: 2.3.1 -> 3.0.5
-Date: Thu, 13 Jul 2023 08:17:17 +0000
-Message-ID: <210782.c1633782654@nixpkgs.nixlore.dev>
-In-Reply-To: <210782@nixpkgs.nixlore.dev>
-References: <210782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.nxapi: init at 1.6.0
+Date: Wed, 19 Jul 2023 23:08:47 +0000
+Message-ID: <210982.c1642878924@nixpkgs.nixlore.dev>
+In-Reply-To: <210982@nixpkgs.nixlore.dev>
+References: <210982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210782#issuecomment-1633782654
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210982#issuecomment-1642878924
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3.0.9 is out.
-
-Perhaps we can track the update from 3.0.5 to 3.0.9 here:
-https://github.com/NixOS/nixpkgs/pull/217648
+Adding new packages to `nodePackages` is highly discouraged because of its size and unmaintainable status. Please use `buildNpmPackage` instead which is easier and significantly faster to use and does not rely on codegen.
