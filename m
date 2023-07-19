@@ -1,15 +1,15 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "uuuvn" <uuuvn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fairseq: init at 0.10.2
-Date: Mon, 10 Jul 2023 14:40:30 +0000
-Message-ID: <160206.closed.1689000030@nixpkgs.nixlore.dev>
-In-Reply-To: <160206@nixpkgs.nixlore.dev>
-References: <160206@nixpkgs.nixlore.dev>
+Subject: Re: Fetching paths from cache.nixos.org can get 'stuck'
+Date: Wed, 19 Jul 2023 18:09:16 +0000
+Message-ID: <160289.c1642531091@nixpkgs.nixlore.dev>
+In-Reply-To: <160289@nixpkgs.nixlore.dev>
+References: <160289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160206
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160289#issuecomment-1642531091
+X-GitHub-Login: uuuvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I was hit by a similar problem (but copying files from host to a vds via remote nixos-rebuild). nix-collect-garbage on both host and vds did nothing but upgrading host's system did solved it
