@@ -1,38 +1,29 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "michaelCTS" <michaelCTS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: fix starting containers with a local connection
-Date: Wed, 19 Jul 2023 07:24:46 +0000
-Message-ID: <244290.patch.4a526a901c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <244290@nixpkgs.nixlore.dev>
-References: <244290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init: chromium darwin
+Date: Wed, 19 Jul 2023 07:28:38 +0000
+Message-ID: <244152.rc1267657229@nixpkgs.nixlore.dev>
+In-Reply-To: <244152.rc1267080772@nixpkgs.nixlore.dev>
+References: <244152@nixpkgs.nixlore.dev> <244152.rc1267080772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244290/commits/4a526a901c3da5092e0ac7278ad49fe00940f0b4
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1267657229
+X-GitHub-Login: michaelCTS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #244159
+> diff --git a/pkgs/build-support/make-darwin-app/default.nix b/pkgs/build-support/make-darwin-app/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  version,
+> +  /** a nix path or derivation to be used as mkDerivation.src */
+> +  src,
+> +  /** is src a .dmg .
+> +    * These contain multiple folders after extraction
+> +    * which requires special treatment in the unpackPhase
+> +    */
+> +  isDmg ? false,
 
-Issue is caused by a fix in Go 1.20.6, see upstream issue
-https://github.com/moby/moby/issues/45935
----
- pkgs/applications/virtualization/docker/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+That's a good suggestion which be an improvement for another PR. I'd like to keep this PR as small a possible without too many possible code paths and thus opportunities for things to go wrong.
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 0d846e9a696d..2e62537e21ae 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -105,6 +105,11 @@ rec {
-           url = "https://github.com/moby/moby/pull/43136.patch";
-           hash = "sha256-1WZfpVnnqFwLMYqaHLploOodls0gHF8OCp7MrM26iX8=";
-         })
-+        (fetchpatch {
-+          name = "fix-issue-with-go-1.20.6.patch";
-+          url = "https://github.com/moby/moby/pull/45972.patch";
-+          hash = "sha256-zxFh/bI6+INOYSg6QFs0S9rdl9Z21KUIZFmzpNVjpSA=";
-+        })
-       ];
- 
-       postPatch = ''
+I'll add a TODO in the comment for the next person who would like to improve something.
