@@ -1,42 +1,54 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge: ensure stable order for upstream sources
-Date: Wed, 19 Jul 2023 08:23:56 +0000
-Message-ID: <244300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: ensure stable order for upstream sources
+Date: Wed, 19 Jul 2023 08:23:57 +0000
+Message-ID: <244300.patch.1f892619d5c1@nixpkgs.nixlore.dev>
+In-Reply-To: <244300@nixpkgs.nixlore.dev>
+References: <244300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244300/commits/1f892619d5c1440db305fd2bd9dfe7d4ad2f15f8
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This commit addresses the issue of unstable key ordering in default.nix. Previously, the keys could appear in different orders such as "stable, beta, dev" or "beta, stable, dev".
-To simplify the reviewing process and minimize merge conflicts, this commit introduces the use of OrderedDict, ensuring consistent key ordering for upstream sources.
+This commit addresses the issue of unstable key ordering in default.nix.
+Previously, the keys could appear in different orders such as "stable,
+beta, dev" or "beta, stable, dev".
+To simplify the reviewing process and minimize merge conflicts, this
+commit introduces the use of OrderedDict, ensuring consistent key
+ordering for upstream sources.
 Also, the gzip import was unused, so just drop it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244300
-base-commit: 7813a07f685b760986a9a99a745e7691df0af6da
+ .../networking/browsers/microsoft-edge/update.py             | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/update.py b/pkgs/applications/networking/browsers/microsoft-edge/update.py
+index 4d068862fe31..0e9bfa8fe89a 100755
+--- a/pkgs/applications/networking/browsers/microsoft-edge/update.py
++++ b/pkgs/applications/networking/browsers/microsoft-edge/update.py
+@@ -2,14 +2,13 @@
+ #! nix-shell -i python3 -p python3Packages.packaging python3Packages.debian
+ 
+ import base64
+-import gzip
+ import textwrap
+ from urllib import request
+ 
++from collections import OrderedDict
+ from debian.deb822 import Packages
+ from debian.debian_support import Version
+ 
+-
+ def packages():
+     packages_url = 'https://packages.microsoft.com/repos/edge/dists/stable/main/binary-amd64/Packages'
+     handle = request.urlopen(packages_url)
+@@ -17,7 +16,7 @@ def packages():
+ 
+ 
+ def latest_packages(packages: bytes):
+-    latest_packages: dict[str, Packages] = {}
++    latest_packages: OrderedDict[str, Packages] = {}
+     for package in Packages.iter_paragraphs(packages, use_apt_pkg=False):
+         name: str = package['Package']
+         if not name.startswith('microsoft-edge-'):
