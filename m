@@ -1,16 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tidalapi: 0.7.0 -> 0.7.1
-Date: Tue, 18 Jul 2023 01:32:48 +0000
-Message-ID: <236115.c1639141733@nixpkgs.nixlore.dev>
-In-Reply-To: <236115@nixpkgs.nixlore.dev>
-References: <236115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensycl: init at 0.9.4
+Date: Wed, 19 Jul 2023 06:45:48 +0000
+Message-ID: <236274.c1641510482@nixpkgs.nixlore.dev>
+In-Reply-To: <236274@nixpkgs.nixlore.dev>
+References: <236274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236115#issuecomment-1639141733
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236274#issuecomment-1641510482
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #244084
+Result of `nixpkgs-review pr 236274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- opensycl
+- opensyclWithRocm
