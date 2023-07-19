@@ -1,40 +1,139 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mosquitto: leverage systemd credentials
-Date: Wed, 19 Jul 2023 14:12:44 +0000
-Message-ID: <244356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mosquitto: leverage systemd credentials
+Date: Wed, 19 Jul 2023 14:12:45 +0000
+Message-ID: <244356.patch.533ff8546ba1@nixpkgs.nixlore.dev>
+In-Reply-To: <244356@nixpkgs.nixlore.dev>
+References: <244356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244356/commits/533ff8546ba1cab0072c846c588def683613eac8
 X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Password files use systemd credentials and do not need special permissions anymore.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use systemd credentials for all variations of user passwords.
+Password files do not need special permissions anymore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244356
-base-commit: a9472df46d6a40945c60b6abf33dc39334c305bd
+ .../modules/services/networking/mosquitto.nix | 65 ++++++++++++++++---
+ 1 file changed, 56 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+index a4fd2fd7c89f..c53d86c0babc 100644
+--- a/nixos/modules/services/networking/mosquitto.nix
++++ b/nixos/modules/services/networking/mosquitto.nix
+@@ -42,12 +42,15 @@ let
+       };
+ 
+       passwordFile = mkOption {
+-        type = uniq (nullOr types.path);
++        type = uniq (nullOr path);
+         example = "/path/to/file";
+         default = null;
+         description = lib.mdDoc ''
+           Specifies the path to a file containing the
+           clear text password for the MQTT user.
++          The file is securely passed to mosquitto by
++          leveraging systemd credentials. No special
++          permissions need to be set on this file.
+         '';
+       };
+ 
+@@ -64,7 +67,7 @@ let
+       };
+ 
+       hashedPasswordFile = mkOption {
+-        type = uniq (nullOr types.path);
++        type = uniq (nullOr path);
+         example = "/path/to/file";
+         default = null;
+         description = mdDoc ''
+@@ -73,6 +76,9 @@ let
+           To generate hashed password install the `mosquitto`
+           package and use `mosquitto_passwd`, then remove the
+           `username:` prefix from the generated file.
++          The file is securely passed to mosquitto by
++          leveraging systemd credentials. No special
++          permissions need to be set on this file.
+         '';
+       };
+ 
+@@ -102,15 +108,43 @@ let
+         message = "Cannot set more than one password option for user ${n} in ${prefix}";
+       }) users;
+ 
+-  makePasswordFile = users: path:
++  listenerScope = index: "listener-${toString index}";
++  userScope = prefix: index: "${prefix}-user-${toString index}";
++  credentialID = prefix: credential: "${prefix}-${credential}";
++
++  toScopedUsers = listenerScope: users: pipe users [
++    attrNames
++    (imap0 (index: user: nameValuePair user
++      (users.${user} // { scope = userScope listenerScope index; })
++    ))
++    listToAttrs
++  ];
++
++  userCredentials = user: credentials: pipe credentials [
++    (filter (credential: user.${credential} != null))
++    (map (credential: "${credentialID user.scope credential}:${user.${credential}}"))
++  ];
++  usersCredentials = listenerScope: users: credentials: pipe users [
++    (toScopedUsers listenerScope)
++    (mapAttrsToList (_: user: userCredentials user credentials))
++    concatLists
++  ];
++  systemdCredentials = listeners: listenerCredentials: pipe listeners [
++    (imap0 (index: listener: listenerCredentials (listenerScope index) listener))
++    concatLists
++  ];
++
++  makePasswordFile = listenerScope: users: path:
+     let
+-      makeLines = store: file:
++      makeLines = store: file: let
++        scopedUsers = toScopedUsers listenerScope users;
++      in
+         mapAttrsToList
+-          (n: u: "addLine ${escapeShellArg n} ${escapeShellArg u.${store}}")
+-          (filterAttrs (_: u: u.${store} != null) users)
++          (name: user: ''addLine ${escapeShellArg name} "''$(systemd-creds cat ${credentialID user.scope store})"'')
++          (filterAttrs (_: user: user.${store} != null) scopedUsers)
+         ++ mapAttrsToList
+-          (n: u: "addFile ${escapeShellArg n} ${escapeShellArg "${u.${file}}"}")
+-          (filterAttrs (_: u: u.${file} != null) users);
++          (name: user: ''addFile ${escapeShellArg name} "''${CREDENTIALS_DIRECTORY}/${credentialID user.scope file}"'')
++          (filterAttrs (_: user: user.${file} != null) scopedUsers);
+       plainLines = makeLines "password" "passwordFile";
+       hashedLines = makeLines "hashedPassword" "hashedPasswordFile";
+     in
+@@ -581,6 +615,19 @@ in
+         ExecStart = "${cfg.package}/bin/mosquitto -c ${configFile}";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+ 
++        # Credentials
++        SetCredential = let
++          listenerCredentials = listenerScope: listener:
++            usersCredentials listenerScope listener.users [ "password" "hashedPassword" ];
++        in
++          systemdCredentials cfg.listeners listenerCredentials;
++
++        LoadCredential = let
++          listenerCredentials = listenerScope: listener:
++            usersCredentials listenerScope listener.users [ "passwordFile" "hashedPasswordFile" ];
++        in
++          systemdCredentials cfg.listeners listenerCredentials;
++
+         # Hardening
+         CapabilityBoundingSet = "";
+         DevicePolicy = "closed";
+@@ -653,7 +700,7 @@ in
+         concatStringsSep
+           "\n"
+           (imap0
+-            (idx: listener: makePasswordFile listener.users "${cfg.dataDir}/passwd-${toString idx}")
++            (idx: listener: makePasswordFile (listenerScope idx) listener.users "${cfg.dataDir}/passwd-${toString idx}")
+             cfg.listeners);
+     };
+ 
