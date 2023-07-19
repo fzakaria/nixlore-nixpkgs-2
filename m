@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pinecone-client: 2.2.1 -> 2.2.2
-Date: Wed, 19 Jul 2023 02:45:37 +0000
-Message-ID: <244259.patch.32f63d2a0f53@nixpkgs.nixlore.dev>
-In-Reply-To: <244259@nixpkgs.nixlore.dev>
-References: <244259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2023-07-18
+Date: Wed, 19 Jul 2023 02:54:21 +0000
+Message-ID: <244135.c1641307658@nixpkgs.nixlore.dev>
+In-Reply-To: <244135@nixpkgs.nixlore.dev>
+References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244259/commits/32f63d2a0f531dd204a4856a69388c816cbdc336
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135#issuecomment-1641307658
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pinecone-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In
+```
+python310Packages.jsonschema: 4.17.3 -> 4.18.4, add SuperSandro2000 as maintainer
 
-diff --git a/pkgs/development/python-modules/pinecone-client/default.nix b/pkgs/development/python-modules/pinecone-client/default.nix
-index dccde0b41895..84f3798df846 100644
---- a/pkgs/development/python-modules/pinecone-client/default.nix
-+++ b/pkgs/development/python-modules/pinecone-client/default.nix
-@@ -13,11 +13,11 @@
- }:
- buildPythonPackage rec {
-   pname = "pinecone-client";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-CHjcruRHxGyNGz1xyFRonap+VI5QCaFxeAkHx9TnR4k=";
-+    hash = "sha256-OR/kE3VO/U4O8AFUtEJx1jxM3Uvt8IjSMRGlcl2GMhA=";
-   };
- 
-   propagatedBuildInputs = [
+https://github.com/python-jsonschema/jsonschema/blob/main/CHANGELOG.rst
+
+Not updating to 4.18.4 as it adds a new test which fails and one
+attribute
+https://github.com/python-jsonschema/jsonschema/compare/v4.18.3...v4.18.4
+```
+the new version should be 4.18.3.
+Also, what does "and one attribute" mean?
