@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q: 0.11.2 -> 0.11.4
-Date: Wed, 19 Jul 2023 08:29:22 +0000
-Message-ID: <244251.c1641654325@nixpkgs.nixlore.dev>
-In-Reply-To: <244251@nixpkgs.nixlore.dev>
-References: <244251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-elasticsearch-indexer: 4.3.5 -> 4.3.6
+Date: Wed, 19 Jul 2023 08:31:14 +0000
+Message-ID: <244074.c1641657015@nixpkgs.nixlore.dev>
+In-Reply-To: <244074@nixpkgs.nixlore.dev>
+References: <244074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244251#issuecomment-1641654325
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244074#issuecomment-1641657015
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244251` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- q
+@ryantm This should get blacklisted as the needed version is pinned in gitlab's [data.json](https://github.com/NixOS/nixpkgs/blob/f241d5fbd9366dd5368042629a98360eea82fb30/pkgs/applications/version-management/gitlab/data.json).
