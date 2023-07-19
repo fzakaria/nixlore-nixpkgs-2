@@ -1,39 +1,27 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nova-r" <nova-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] openxray: Drop freeimage
-Date: Wed, 19 Jul 2023 22:58:35 +0000
-Message-ID: <244426.patch.362aba4b17a3@nixpkgs.nixlore.dev>
-In-Reply-To: <244426@nixpkgs.nixlore.dev>
-References: <244426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valeronoi: init at 0.1.9
+Date: Wed, 19 Jul 2023 22:58:38 +0000
+Message-ID: <244342.rc1268761145@nixpkgs.nixlore.dev>
+In-Reply-To: <244342.rc1268393327@nixpkgs.nixlore.dev>
+References: <244342@nixpkgs.nixlore.dev> <244342.rc1268393327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244426/commits/362aba4b17a3e4ae04c50af4a2ae98a11d81bae6
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244342#discussion_r1268761145
+X-GitHub-Login: nova-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem to be required anymore
----
- pkgs/games/openxray/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/tools/misc/valeronoi/default.nix b/pkgs/tools/misc/valeronoi/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    qtsvg
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    boost
+> +    cgal
+> +    cmake
+> +    openssl
 
-diff --git a/pkgs/games/openxray/default.nix b/pkgs/games/openxray/default.nix
-index c7f4e0197a8e..961df955ca9a 100644
---- a/pkgs/games/openxray/default.nix
-+++ b/pkgs/games/openxray/default.nix
-@@ -4,7 +4,6 @@
- , gitUpdater
- , cmake
- , glew
--, freeimage
- , liblockfile
- , openal
- , libtheora
-@@ -37,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     glew
--    freeimage
-     liblockfile
-     openal
-     libtheora
+I've built and tested the program again on a different machine and haven't encountered any problems. Therefore, I think that valeronoi does not need openssl to function
