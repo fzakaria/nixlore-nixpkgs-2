@@ -1,19 +1,16 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Paddlepaddle init
-Date: Wed, 19 Jul 2023 04:26:03 +0000
-Message-ID: <243583.c1641392308@nixpkgs.nixlore.dev>
-In-Reply-To: <243583@nixpkgs.nixlore.dev>
-References: <243583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: use a response file with llvm-ar
+Date: Wed, 19 Jul 2023 04:31:04 +0000
+Message-ID: <243683.c1641394838@nixpkgs.nixlore.dev>
+In-Reply-To: <243683@nixpkgs.nixlore.dev>
+References: <243683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243583#issuecomment-1641392308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243683#issuecomment-1641394838
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium hey sorry to bother you, I'm kind of stuck on this package.
-The error on ofborg points to the following issue on github https://github.com/PaddlePaddle/Paddle/issues/48681
-The issues talks about paddle_gpu though, which doesn't make a lot of sense to me.
-I was packaging this to get to paddleOCR eventually, apparently it's one of the best OCRs around.
-if this looks too bad, feel free to say so, I'm happy to just close this. I just thought I might ask you first.
+@vcunat sorry to ping you, but you're the only one that knows about hydra that I know.
+Is it possible that the build is just lacking disk space ? Is there anything we can tweak to improve the build disk size available for it ?
