@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openresolv is missing sed in its wrapper
-Date: Wed, 19 Jul 2023 13:30:47 +0000
-Message-ID: <243564.c1642090273@nixpkgs.nixlore.dev>
-In-Reply-To: <243564@nixpkgs.nixlore.dev>
-References: <243564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create a Readme in `lib`
+Date: Wed, 19 Jul 2023 14:34:30 +0000
+Message-ID: <244044.r1537252837@nixpkgs.nixlore.dev>
+In-Reply-To: <244044@nixpkgs.nixlore.dev>
+References: <244044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243564#issuecomment-1642090273
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244044#pullrequestreview-1537252837
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes I put it there https://github.com/NixOS/nixpkgs/pull/243691
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
