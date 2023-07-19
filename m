@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: enable structured attributes
-Date: Wed, 19 Jul 2023 01:01:34 +0000
-Message-ID: <237425.rc1267427498@nixpkgs.nixlore.dev>
-In-Reply-To: <237425.rc1267409932@nixpkgs.nixlore.dev>
-References: <237425@nixpkgs.nixlore.dev> <237425.rc1267409932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Wed, 19 Jul 2023 10:57:58 +0000
+Message-ID: <237439.c1641870275@nixpkgs.nixlore.dev>
+In-Reply-To: <237439@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237425#discussion_r1267427498
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#issuecomment-1641870275
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-> @@ -68,28 +71,34 @@ let
-> [...]
-> +  stdenv.mkDerivation (finalAttrs: {
->        name = "neovim-${lib.getVersion neovim}${extraName}";
-> +
-> +      __structuredAttrs = true;
-> +      unpackPhase = ":";
-> +      inherit viAlias vimAlias withNodeJs withPython3;
-> +      inherit providerLuaRc packpathDirs;
-> +
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/pull/244252#
+https://discourse.nixos.org/t/could-there-ever-be-some-kind-of-config-d-or-imports-globbing-for-easier-programmatic-editing/30668/4
