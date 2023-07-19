@@ -1,12 +1,12 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
-Date: Wed, 19 Jul 2023 16:56:47 +0000
-Message-ID: <243242.rc1268360736@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 16:57:02 +0000
+Message-ID: <243242.rc1268361150@nixpkgs.nixlore.dev>
 In-Reply-To: <243242.rc1268359870@nixpkgs.nixlore.dev>
 References: <243242@nixpkgs.nixlore.dev> <243242.rc1268359870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1268360736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1268361150
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > -Date: Fri, 12 Apr 2013 13:16:57 +0200
 > +From 400dfb2405f42da99c37a9a5c00edd2dd56e7cc1 Mon Sep 17 00:00:00 2001
 
-I'm not sure if we've been doing that in the past. if not just ignore me
+Nevermind. Original-Author is still there
