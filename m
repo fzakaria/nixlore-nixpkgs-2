@@ -1,19 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: add qt5.qtwayland
-Date: Wed, 19 Jul 2023 07:52:09 +0000
-Message-ID: <238002.r1536471417@nixpkgs.nixlore.dev>
-In-Reply-To: <238002@nixpkgs.nixlore.dev>
-References: <238002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.path.removePrefix`: init
+Date: Wed, 19 Jul 2023 15:27:59 +0000
+Message-ID: <238013.r1537369899@nixpkgs.nixlore.dev>
+In-Reply-To: <238013@nixpkgs.nixlore.dev>
+References: <238013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238002#pullrequestreview-1536471417
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238013#pullrequestreview-1537369899
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM; will merge once ci passes
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Reviewed-by: roberth <roberth@users.noreply.github.com>
