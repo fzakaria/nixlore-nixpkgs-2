@@ -1,40 +1,72 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dex2jar: 2.0 -> 2.1
-Date: Wed, 19 Jul 2023 06:29:54 +0000
-Message-ID: <244283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dex2jar: 2.0 -> 2.1
+Date: Wed, 19 Jul 2023 06:29:55 +0000
+Message-ID: <244283.patch.89ed11345889@nixpkgs.nixlore.dev>
+In-Reply-To: <244283@nixpkgs.nixlore.dev>
+References: <244283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244283/commits/89ed11345889a542a5ca5c1b95a866d150306232
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream project moved to GitHub
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244283
-base-commit: dfcc258054145d563bae98ffd7f69cc9bb21c81e
+ .../tools/java/dex2jar/default.nix            | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/java/dex2jar/default.nix b/pkgs/development/tools/java/dex2jar/default.nix
+index 6ac1d0dbb1ca..97fa2298b051 100644
+--- a/pkgs/development/tools/java/dex2jar/default.nix
++++ b/pkgs/development/tools/java/dex2jar/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenvNoCC
+ , fetchurl
+ , jre
+ , makeWrapper
+ , unzip
+ }:
+-stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
++
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "dex2jar";
+-  version  = "2.0";
++  version  = "2.1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${name}.zip";
+-    sha256 = "1g3mrbyl8sdw1nhp17z23qbfzqpa0w2yxrywgphvd04jdr6yn1vr";
++    url = "https://github.com/pxb1988/dex2jar/releases/download/v${finalAttrs.version}/dex2jar-${finalAttrs.version}.zip";
++    hash = "sha256-epvfhD1D3k0elOwue29VglAXsMSn7jn/gmYOJJOkbwg=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper unzip ];
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    f=$out/lib/dex2jar/
++    f=$out/share/dex2jar/
+ 
+     mkdir -p $f $out/bin
+ 
+@@ -35,10 +35,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://sourceforge.net/projects/dex2jar/";
++    homepage = "https://github.com/pxb1988/dex2jar";
+     description = "Tools to work with android .dex and java .class files";
+     maintainers = with maintainers; [ makefu ];
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+     license = licenses.asl20;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+-}
++})
