@@ -1,37 +1,31 @@
-From: "Laurent CaniBot" <laurent@marigold.dev>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ligo: 0.69.0 -> 0.70.0
-Date: Wed, 19 Jul 2023 14:21:10 +0000
-Message-ID: <244357.patch.639fbabb4020@nixpkgs.nixlore.dev>
-In-Reply-To: <244357@nixpkgs.nixlore.dev>
-References: <244357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] `lib.path.splitRoot`: init
+Date: Wed, 19 Jul 2023 14:23:52 +0000
+Message-ID: <244358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244357/commits/639fbabb4020925f8c92c49838428fde41919fa3
-X-GitHub-Login: Marigold-infrabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244358
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ligo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+Creates a new function:
+- `lib.path.splitRoot :: Path -> { root :: Path, subpath :: String }`: Split a path into its parts.
+  ```nix
+  lib.path.splitRoot /foo/bar
+  -> { root = /.; subpath = "./foo/bar"; }
+  ```
 
-diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-index 05fea9caddbb..8aa2df23269d 100644
---- a/pkgs/development/compilers/ligo/default.nix
-+++ b/pkgs/development/compilers/ligo/default.nix
-@@ -15,12 +15,12 @@
- 
- ocamlPackages.buildDunePackage rec {
-   pname = "ligo";
--  version = "0.69.0";
-+  version = "0.70.0";
-   src = fetchFromGitLab {
-     owner = "ligolang";
-     repo = "ligo";
-     rev = version;
--    sha256 = "sha256-Swt4uihsAtHVMkc0DxATwB8FvgxwtSJTN3E5cBtyXf8=";
-+    sha256 = "sha256-TGwJs29vwqvqdfcxnf43bMrTtHAdPdTd9nf8iZ/cMEo=";
-     fetchSubmodules = true;
-   };
- 
+This is part of the [path library effort](https://github.com/NixOS/nixpkgs/issues/210426) and needed for the implementation of [file set combinators](https://github.com/NixOS/nixpkgs/pull/222981).
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+###### Things done
+- [x] Tests
+- [x] Docs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244358
+base-commit: bd74cdfb2ee4ce159aaddcae4d11d06c89745b18
