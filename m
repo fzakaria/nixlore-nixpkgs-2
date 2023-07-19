@@ -1,19 +1,21 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.84.1 -> 0.85.0
+Subject: Re: [PATCH 0/3] python3Packages.numpy: fix failing tests and clang 16
 Date: Wed, 19 Jul 2023 13:07:44 +0000
-Message-ID: <244208.c1642051749@nixpkgs.nixlore.dev>
-In-Reply-To: <244208@nixpkgs.nixlore.dev>
-References: <244208@nixpkgs.nixlore.dev>
+Message-ID: <244250.rc1268049708@nixpkgs.nixlore.dev>
+In-Reply-To: <244250.rc1267758620@nixpkgs.nixlore.dev>
+References: <244250@nixpkgs.nixlore.dev> <244250.rc1267758620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244208#issuecomment-1642051749
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244250#discussion_r1268049708
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+> @@ -54,6 +56,23 @@ in buildPythonPackage rec {
+>      # Patching of numpy.distutils is needed to prevent it from undoing the
+>      # patch to distutils.
+>      ./numpy-distutils-C++.patch
 
-  1 package built:
-
-- syft
+That was already in the derivation. I assumed it was necessary until numpy is updated and switched to meson.
