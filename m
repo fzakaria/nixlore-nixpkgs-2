@@ -1,27 +1,25 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] banana-cursor: init at 1.0.0
-Date: Wed, 19 Jul 2023 09:01:07 +0000
-Message-ID: <244304.rc1267776636@nixpkgs.nixlore.dev>
-In-Reply-To: <244304.rc1267763222@nixpkgs.nixlore.dev>
-References: <244304@nixpkgs.nixlore.dev> <244304.rc1267763222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: 0.6.0 -> 0.11.0
+Date: Wed, 19 Jul 2023 09:05:35 +0000
+Message-ID: <244122.rc1267782192@nixpkgs.nixlore.dev>
+In-Reply-To: <244122.rc1267739340@nixpkgs.nixlore.dev>
+References: <244122@nixpkgs.nixlore.dev> <244122.rc1267739340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244304#discussion_r1267776636
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244122#discussion_r1267782192
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/banana-cursor/default.nix b/pkgs/data/icons/banana-cursor/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-PI7381xf/GctQTnfcE0W3M3z2kqbX4VexMf17C61hT8=";
-> +  };
-> +
-> +  dontBuild = true;
-> +  installPhase = ''
-> +    mkdir -p $out/share/icons
-> +    mv themes/Banana $out/share/icons
+> diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
+> @@ -35,12 +34,13 @@ rustPlatform.buildRustPackage rec {
+>    nativeBuildInputs = [ pkg-config ];
+>  
+>    buildInputs = [
+> -    git
+>      openssl
+>    ]
+>    ++ lib.optional stdenv.isDarwin SystemConfiguration;
 
-How so? If I remember correctly, `install` doesn't recursively copy directories, does it?
+I am not really fluent with the darwin-specific changes. Are you satisfied with the current state ?
