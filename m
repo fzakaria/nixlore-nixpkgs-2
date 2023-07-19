@@ -1,27 +1,18 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Wed, 19 Jul 2023 03:30:19 +0000
-Message-ID: <235024.rc1267500326@nixpkgs.nixlore.dev>
-In-Reply-To: <235024.rc1266071285@nixpkgs.nixlore.dev>
-References: <235024@nixpkgs.nixlore.dev> <235024.rc1266071285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: init at 0.3.1
+Date: Wed, 19 Jul 2023 04:13:12 +0000
+Message-ID: <234672.c1641385654@nixpkgs.nixlore.dev>
+In-Reply-To: <234672@nixpkgs.nixlore.dev>
+References: <234672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1267500326
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234672#issuecomment-1641385654
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +      version = "11";
-> +      toolkit = cudaPackages_11_8.cudatoolkit;
-> +    }
-> +    {
-> +      version = "12";
-> +      toolkit = cudaPackages_12.cudatoolkit;
-> +    }
-> +  ];
+your comments make sense, I was really thinking the naming should be changed.
+After talking with the creator in the upstream repo, there is also a cli package and an install package that most likely need to be packaged again.
 
-I should point out that the result of my work is clearly much less clean than the previous solution because DCGM's CMake assumes all headers in the same tree structure, but if `cudatoolkit` is eventually being deprecated, then it might be worth the added complexity.
+All your comments make sense, I should have time soonish to take care of those. Thanks a lot for coming by!
