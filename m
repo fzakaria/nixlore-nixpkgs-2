@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.70.0 -> 1.71.0
-Date: Wed, 19 Jul 2023 17:15:00 +0000
-Message-ID: <243283.rc1268386362@nixpkgs.nixlore.dev>
-In-Reply-To: <243283.rc1263979111@nixpkgs.nixlore.dev>
-References: <243283@nixpkgs.nixlore.dev> <243283.rc1263979111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.lists.{findFirstIndex,commonPrefix}`: init
+Date: Wed, 19 Jul 2023 17:28:38 +0000
+Message-ID: <243520.r1537613028@nixpkgs.nixlore.dev>
+In-Reply-To: <243520@nixpkgs.nixlore.dev>
+References: <243520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243283#discussion_r1268386362
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243520#pullrequestreview-1537613028
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-> @@ -56,7 +56,7 @@ rec {
->      # binaries. The lib.rmeta object inside the ar archive should contain an
->      # .rmeta section, but it is removed. Luckily, this doesn't appear to be an
->      # issue for Rust builds produced by Nix.
-> -    dontStrip = stdenv.isDarwin;
-> +    dontStrip = true;
+Approved.
 
-How big is the size increase?
+Very elegant, such compose, many wow.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
