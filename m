@@ -1,27 +1,20 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "ruwey" <ruwey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] valeronoi: init at 0.1.9
-Date: Wed, 19 Jul 2023 18:22:44 +0000
-Message-ID: <244342.rc1268506162@nixpkgs.nixlore.dev>
-In-Reply-To: <244342.rc1268393327@nixpkgs.nixlore.dev>
-References: <244342@nixpkgs.nixlore.dev> <244342.rc1268393327@nixpkgs.nixlore.dev>
+Subject: Nautilus: Wrap package and add plugins (and pythonPlugins?) derivation inputs
+Date: Wed, 19 Jul 2023 18:24:53 +0000
+Message-ID: <244396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244342#discussion_r1268506162
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244396
+X-GitHub-Login: ruwey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/valeronoi/default.nix b/pkgs/tools/misc/valeronoi/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    qtsvg
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    boost
-> +    cgal
-> +    cmake
-> +    openssl
+Currently, nautilus cannot detect extensions when installed as it looks for `NAUTILUS_4_EXTENSIONS_DIR`, a variable which is not defined. I propose that we wrap the Nautilus package with this env var set and use a `plugins` derivation input to list all of the packages that provide nautilus extensions. We could also add a `pythonPlugins` drv input. This has the downside of forcing the user to directly declare all nautilus extensions, an issue as currently extensions are automatically loaded if a package with them is installed.
 
-Did you test if the connection to the vacuum still works? Openssl probably won't be invoked before.
+See also #32817, #168651.
+
+Happy to do this if it is wanted.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244396
