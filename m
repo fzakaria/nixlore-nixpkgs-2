@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: fix starting containers with a local connection
-Date: Wed, 19 Jul 2023 08:44:56 +0000
-Message-ID: <244290.c1641678422@nixpkgs.nixlore.dev>
-In-Reply-To: <244290@nixpkgs.nixlore.dev>
-References: <244290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.numpy: fix failing tests and clang 16
+Date: Wed, 19 Jul 2023 08:46:28 +0000
+Message-ID: <244250.rc1267755157@nixpkgs.nixlore.dev>
+In-Reply-To: <244250.patch.4f923aa46c86@nixpkgs.nixlore.dev>
+References: <244250@nixpkgs.nixlore.dev> <244250.patch.4f923aa46c86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244290#issuecomment-1641678422
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244250#discussion_r1267755157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-23.05 is also at 20.10.23 and from quick glance the automatic backport should work.
+> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+> @@ -54,6 +56,23 @@ in buildPythonPackage rec {
+> [...]
+> +  ] ++ lib.optionals (lib.versionOlder version "1.25") [
+> +    # Backport from 1.25. `platform.machine` returns `arm64` on aarch64-darwin, which causes
+> +    # differing results between `_selected_real_kind_func` and Fortran’s `selected_real_kind`.
+> +    (fetchpatch {
+> +      url = "https://github.com/numpy/numpy/commit/afcedf4b63f4a94187e6995c2adea0da3bb18e83.patch";
+> +      hash = "sha256-cxBoimX5a9wC2qUIGAo5o/M2E9+eV63bV2/wLmfDYKg=";
+> +    })
+> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+
+Please make this unconditional, none of the core python maintainers uses a Mac regularly to test numpy updates
