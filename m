@@ -1,15 +1,17 @@
-From: "JonathanLorimer" <JonathanLorimer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc 9.6 - foundation patch doesn't compile
-Date: Wed, 19 Jul 2023 20:17:23 +0000
-Message-ID: <243984.c1642696418@nixpkgs.nixlore.dev>
-In-Reply-To: <243984@nixpkgs.nixlore.dev>
-References: <243984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diesel-cli-ext: init at 0.3.13
+Date: Wed, 19 Jul 2023 20:39:41 +0000
+Message-ID: <243849.c1642725346@nixpkgs.nixlore.dev>
+In-Reply-To: <243849@nixpkgs.nixlore.dev>
+References: <243849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243984#issuecomment-1642696418
-X-GitHub-Login: JonathanLorimer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243849#issuecomment-1642725346
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for helping me debug, hopefully this makes it easy for others to remove the patches!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2434
