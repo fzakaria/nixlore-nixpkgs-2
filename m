@@ -1,41 +1,57 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasm-bindgen-cli: 0.2.84 -> 0.2.87
-Date: Wed, 19 Jul 2023 11:56:33 +0000
-Message-ID: <244334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasm-bindgen-cli: 0.2.84 -> 0.2.87
+Date: Wed, 19 Jul 2023 11:56:34 +0000
+Message-ID: <244334.patch.8a111db53390@nixpkgs.nixlore.dev>
+In-Reply-To: <244334@nixpkgs.nixlore.dev>
+References: <244334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244334/commits/8a111db5339083663f7d0210b7c05b8413a37993
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://diff.rs/wasm-bindgen-cli/0.2.84/0.2.87
-
-###### Description of changes
-Fixes https://github.com/NixOS/nixpkgs/issues/244276
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244334
-base-commit: aca9c8086fa57934a168e1f8ead4c75ca8cc9b6e
+ pkgs/development/tools/wasm-bindgen-cli/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/wasm-bindgen-cli/default.nix b/pkgs/development/tools/wasm-bindgen-cli/default.nix
+index ec336d422ab1..92cdccd60b1a 100644
+--- a/pkgs/development/tools/wasm-bindgen-cli/default.nix
++++ b/pkgs/development/tools/wasm-bindgen-cli/default.nix
+@@ -7,19 +7,18 @@
+ , stdenv
+ , curl
+ , Security
+-, runCommand
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasm-bindgen-cli";
+-  version = "0.2.84";
++  version = "0.2.87";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-0rK+Yx4/Jy44Fw5VwJ3tG243ZsyOIBBehYU54XP/JGk=";
++    hash = "sha256-0u9bl+FkXEK2b54n7/l9JOCtKo+pb42GF9E1EnAUQa0=";
+   };
+ 
+-  cargoSha256 = "sha256-vcpxcRlW1OKoD64owFF6mkxSqmNrvY+y3Ckn5UwEQ50=";
++  cargoHash = "sha256-AsZBtE2qHJqQtuCt/wCAgOoxYMfvDh8IzBPAOkYSYko=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -27,8 +26,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeCheckInputs = [ nodejs ];
+ 
+-  # other tests require it to be ran in the wasm-bindgen monorepo
+-  cargoTestFlags = [ "--test=interface-types" ];
++  # all tests require it to be ran in the wasm-bindgen monorepo
++  doCheck = false;
+ 
+   meta = with lib; {
+     homepage = "https://rustwasm.github.io/docs/wasm-bindgen/";
