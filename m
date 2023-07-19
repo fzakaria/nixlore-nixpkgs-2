@@ -1,15 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Missing GNOME Circle apps
-Date: Wed, 19 Jul 2023 16:02:21 +0000
-Message-ID: <195280.c1642361352@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 19:44:46 +0000
+Message-ID: <195280.c1642659840@nixpkgs.nixlore.dev>
 In-Reply-To: <195280@nixpkgs.nixlore.dev>
 References: <195280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195280#issuecomment-1642361352
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195280#issuecomment-1642659840
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Collision` is done
+`cartridges` has been merged
