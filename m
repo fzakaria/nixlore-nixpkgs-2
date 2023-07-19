@@ -1,40 +1,32 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenvAdapters: fix condition
-Date: Wed, 19 Jul 2023 19:59:37 +0000
-Message-ID: <244403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenvAdapters: Fix condition
+Date: Wed, 19 Jul 2023 19:59:38 +0000
+Message-ID: <244403.patch.cb29bc6ace2c@nixpkgs.nixlore.dev>
+In-Reply-To: <244403@nixpkgs.nixlore.dev>
+References: <244403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244403/commits/cb29bc6ace2c037a70facbea481f46704b37022d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/pull/244403
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes issue 244232
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244403
-base-commit: 2f3258a704b4d640a20c5ab5da1ee9ca312f905d
+ pkgs/stdenv/adapters.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 22da13f5d1eb..50cb11dade5f 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -67,7 +67,7 @@ rec {
+             "--disable-shared" # brrr...
+           ];
+       }));
+-    } // lib.optionalAttrs (stdenv0.hostPlatform.libc == "libc") {
++    } // lib.optionalAttrs (stdenv0.hostPlatform.libc == "glibc") {
+       extraBuildInputs = (old.extraBuildInputs or []) ++ [
+         pkgs.glibc.static
+       ];
