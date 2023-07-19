@@ -1,85 +1,40 @@
-From: "hervyqa" <hervyqa@users.noreply.github.com>
+From: "hulr" <hulr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: testdisk-qt: qphotorec desktop application doesn't appear in the launcher menu
-Date: Wed, 19 Jul 2023 22:16:06 +0000
-Message-ID: <244419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] setzer: 55 -> 56
+Date: Wed, 19 Jul 2023 22:19:35 +0000
+Message-ID: <244420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244419
-X-GitHub-Login: hervyqa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244420
+X-GitHub-Login: hulr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The problem is that `qphotorec.desktop` doesn't show its application icon because it uses the path `/usr/bin/qphotorec` which NixOS uses `/run/current-system/sw/bin/qphotorec`. So, it doesn't appear in the launcher menu.
-`qphotorec.desktop` should just use `Exec=qphotorec`.
+###### Description of changes
 
-Current qphotorec.desktop:
-https://git.cgsecurity.org/cgit/testdisk/tree/linux/qphotorec.desktop
+https://github.com/cvfosammmm/Setzer/compare/v55...v56
 
-```
-[Desktop Entry]
-Type=Application
-Version=1.0
-Name=QPhotoRec
-GenericName=Data Recovery Utility
-Icon=qphotorec
-TryExec=/usr/bin/qphotorec
-Exec=/usr/bin/qphotorec %F
-Terminal=false
-Categories=System;Filesystem;Qt;
-```
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install `testdisk-qt`
-
-### Expected behavior
-QPhotoRec application doesn't appear in the launcher menu
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-
-How to fix:  (need patch)
-Rename `Exec=/usr/bin/qphotorec` to `Exec=photorec`
-
-```
-[Desktop Entry]
-Type=Application
-Version=1.0
-Name=QPhotoRec
-GenericName=Data Recovery Utility
-Icon=qphotorec
-TryExec=qphotorec
-Exec=qphotorec %F
-Terminal=false
-Categories=System;Filesystem;Qt;
-```
-
-I have reported via the forum but have not been approved by the moderator.
-https://forum.cgsecurity.org/phpBB3/viewtopic.php?t=12396
-
-![Screenshot_20230720_051301](https://github.com/NixOS/nixpkgs/assets/45872139/0c4e154c-02c9-49b1-948b-2f9de681a2d6)
-
-### Notify maintainers
-
-@fgaz @edolstra 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.3, NixOS, 23.05 (Stoat), 23.05.1998.f64b9738da8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(hervyqa): `""`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/244419
+GitHub: https://github.com/NixOS/nixpkgs/pull/244420
+base-commit: 07494a467abc824fccfd1bb9e6765edd1ce3d66f
