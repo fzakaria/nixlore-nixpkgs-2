@@ -1,21 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion: The future of SDKs on Darwin
-Date: Wed, 19 Jul 2023 05:27:14 +0000
-Message-ID: <242666.c1641436230@nixpkgs.nixlore.dev>
-In-Reply-To: <242666@nixpkgs.nixlore.dev>
-References: <242666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.tensorflow-datasets: 4.8.2 -> 4.9.2
+Date: Wed, 19 Jul 2023 06:26:03 +0000
+Message-ID: <243010.rc1267594219@nixpkgs.nixlore.dev>
+In-Reply-To: <243010.rc1266052326@nixpkgs.nixlore.dev>
+References: <243010@nixpkgs.nixlore.dev> <243010.rc1266052326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-1641436230
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243010#discussion_r1267594219
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Because we don't use source SDKs in all cases in practice we can target macOS without nix from nixpkgs easily at the moment, by using `pkgsStatic`: #214611.
+> diff --git a/pkgs/development/python-modules/mwcli/default.nix b/pkgs/development/python-modules/mwcli/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    docopt
+> +    para
+> +  ];
+> +
+> +  # Tests require mwxml
+> +  doCheck = false;
 
-The source SDK ought to be able to do that too, but work needs to be done to make it possible.
-
-> Is this a use case we want to support in nixpkgs, or something we should defer to external solutions such as https://github.com/DavidEGrayson/nixcrpkgs/?
-
-Ideally, we should not need to defer to external projects. It seems like something we can support and should.
+Done !
