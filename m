@@ -1,27 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mullvad.openvpn-mullvad: 2.5.3 -> 2.6.0
-Date: Wed, 19 Jul 2023 11:24:19 +0000
-Message-ID: <242385.rc1267936281@nixpkgs.nixlore.dev>
-In-Reply-To: <242385.patch.6957eb64cd01@nixpkgs.nixlore.dev>
-References: <242385@nixpkgs.nixlore.dev> <242385.patch.6957eb64cd01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyload-ng: init at 0.5.0b3.dev72
+Date: Wed, 19 Jul 2023 12:53:52 +0000
+Message-ID: <242260.rc1268033046@nixpkgs.nixlore.dev>
+In-Reply-To: <242260.rc1257536420@nixpkgs.nixlore.dev>
+References: <242260@nixpkgs.nixlore.dev> <242260.rc1257536420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242385#discussion_r1267936281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242260#discussion_r1268033046
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mullvad/openvpn.nix b/pkgs/applications/networking/mullvad/openvpn.nix
-> @@ -1,83 +1,108 @@
-> [...]
-> +, libnl
-> +, autoreconfHook
-> +, pkg-config
->  }:
->  
->  openvpn.overrideAttrs (oldAttrs:
->    let
-> +    inherit (lib) optional;
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1419,7 +1419,7 @@ mapAliases ({
+>    pybitmessage = throw "pybitmessage was removed from nixpkgs as it is stuck on python2"; # Added 2022-01-01
+>    pyext = throw "pyext was removed because it does not support python 3.11, is upstream unmaintained and was unused"; # Added 2022-11-21
+>    pygmentex = texlive.bin.pygmentex; # Added 2019-12-15
+> -  pyload = throw "pyload has been removed from nixpkgs, as it was unmaintained"; # Added 2021-03-21
+> +  pyload = throw "pyload has been removed from nixpkgs. Use pyload-ng instead."; # Added 2021-03-21; Edited 2023-07-09
 
-We are using this in two places where we could just have prefixed optional with ``lib.``.
+This will probably break our automation script and the main purpose of the comment is to know when we can remove the entry again.
