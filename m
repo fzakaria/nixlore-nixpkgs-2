@@ -1,43 +1,36 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lxd: statically compile agent and migration tools
-Date: Wed, 19 Jul 2023 13:21:18 +0000
-Message-ID: <244348.patch.e53c0de8dd1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lxd: 5.15 -> 5.16
+Date: Wed, 19 Jul 2023 13:21:19 +0000
+Message-ID: <244348.patch.4635b36ac862@nixpkgs.nixlore.dev>
 In-Reply-To: <244348@nixpkgs.nixlore.dev>
 References: <244348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244348/commits/e53c0de8dd1cfd156b796bdb726a9c784d5f51cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244348/commits/4635b36ac86237fc2ea4cf8e063aba82ef067ae3
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/lxd/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/tools/admin/lxd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index 88a7c7fb6993..5b06b6e868fc 100644
+index 5b06b6e868fc..02bf8cbd4e6c 100644
 --- a/pkgs/tools/admin/lxd/default.nix
 +++ b/pkgs/tools/admin/lxd/default.nix
-@@ -32,7 +32,7 @@ buildGoModule rec {
-       --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
-   '';
+@@ -18,11 +18,11 @@
  
--  excludedPackages = [ "test" "lxd/db/generate" ];
-+  excludedPackages = [ "test" "lxd/db/generate" "lxd-agent" "lxd-migrate" ];
+ buildGoModule rec {
+   pname = "lxd-unwrapped";
+-  version = "5.15";
++  version = "5.16";
  
-   nativeBuildInputs = [ installShellFiles pkg-config ];
-   buildInputs = [
-@@ -53,6 +53,11 @@ buildGoModule rec {
-     export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
-   '';
+   src = fetchurl {
+     url = "https://github.com/canonical/lxd/releases/download/lxd-${version}/lxd-${version}.tar.gz";
+-    hash = "sha256-ez/875yu0XYu5ORf4ak6RN1jWGxuGk0n9023zJkoluM=";
++    hash = "sha256-evtNPZvnx8rzr/tJkEp0E7BhUBWHBSJdMtZJQk3VZI8=";
+   };
  
-+  # build static binaries: https://github.com/canonical/lxd/blob/6fd175c45e65cd475d198db69d6528e489733e19/Makefile#L43-L51
-+  postBuild = ''
-+    make lxd-agent lxd-migrate
-+  '';
-+
-   preCheck =
-     let skippedTests = [
-       "TestValidateConfig"
+   vendorHash = null;
