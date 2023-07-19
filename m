@@ -1,29 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-07-17
-Date: Wed, 19 Jul 2023 18:02:43 +0000
-Message-ID: <244111.c1642521889@nixpkgs.nixlore.dev>
-In-Reply-To: <244111@nixpkgs.nixlore.dev>
-References: <244111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrogen-web: init at 0.4.0
+Date: Wed, 19 Jul 2023 18:06:16 +0000
+Message-ID: <244352.c1642527065@nixpkgs.nixlore.dev>
+In-Reply-To: <244352@nixpkgs.nixlore.dev>
+References: <244352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111#issuecomment-1642521889
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244352#issuecomment-1642527065
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mass darwin regressions:
- - [x] numpy
-   https://github.com/NixOS/nixpkgs/pull/244250
- - [x] `librsvg` on x86_64-darwin
-   https://hydra.nixos.org/build/228260856/nixlog/3/tail
-   https://github.com/NixOS/nixpkgs/pull/244471
-   
- And linux:
- - [x] `virtualbox` fails on some xml docs processing?
-   https://hydra.nixos.org/build/228189683/nixlog/1/tail
-   3c10b650b91a
- - [x] `libreoffice` &ndash; all compiled variants fail with some boost-related linker error
-   https://hydra.nixos.org/build/228218374/nixlog/1/tail
-   https://github.com/NixOS/nixpkgs/pull/240604#issuecomment-1643601366
-   #244498
+This is mostly copied from element removing some unused part. But they are two totally different projects so I thought it makes no sense to merge them. They just both use yarn.
