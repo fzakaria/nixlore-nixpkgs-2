@@ -1,38 +1,73 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blackbox-terminal: 0.13.2 -> 0.14.0
-Date: Wed, 19 Jul 2023 19:26:04 +0000
-Message-ID: <244398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackbox-terminal: 0.13.2 -> 0.14.0
+Date: Wed, 19 Jul 2023 19:26:05 +0000
+Message-ID: <244398.patch.4c6d4170f2ac@nixpkgs.nixlore.dev>
+In-Reply-To: <244398@nixpkgs.nixlore.dev>
+References: <244398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244398/commits/4c6d4170f2ac4c92dbf3cf60cd4c7b96cae18d2e
 X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244398
-base-commit: 1afd4dbfe58f5dcef5ae182172d027ef251aed4c
+ .../terminal-emulators/blackbox-terminal/default.nix      | 6 ++++--
+ .../terminal-emulators/blackbox-terminal/marble.nix       | 8 ++++----
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix b/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
+index 9b0905d27abc..83cba0abc8d4 100644
+--- a/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
++++ b/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
+@@ -27,14 +27,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "blackbox";
+-  version = "0.13.2";
++  version = "0.14.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "raggesilver";
+     repo = "blackbox";
+     rev = "v${version}";
+-    hash = "sha256-qz1805HLG/Yexilw0YCkTzed1wqonUtJ+QrbMyhKHh8=";
++    hash = "sha256-ebwh9WTooJuvYFIygDBn9lYC7+lx9P1HskvKU8EX9jw=";
+   };
+ 
+   postPatch = ''
+@@ -64,6 +64,8 @@ stdenv.mkDerivation rec {
+     libgee
+   ];
+ 
++  mesonFlags = [ "-Dblackbox_is_flatpak=false" ];
++
+   meta = with lib; {
+     description = "Beautiful GTK 4 terminal";
+     homepage = "https://gitlab.gnome.org/raggesilver/blackbox";
+diff --git a/pkgs/applications/terminal-emulators/blackbox-terminal/marble.nix b/pkgs/applications/terminal-emulators/blackbox-terminal/marble.nix
+index 6d100c0894e4..e6c3850416f6 100644
+--- a/pkgs/applications/terminal-emulators/blackbox-terminal/marble.nix
++++ b/pkgs/applications/terminal-emulators/blackbox-terminal/marble.nix
+@@ -13,15 +13,15 @@
+ 
+ stdenv.mkDerivation {
+   pname = "marble";
+-  version = "unstable-2022-04-20";
++  version = "unstable-2023-05-11";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "raggesilver";
+     repo = "marble";
+-    # Latest commit from the 'wip/gtk4' branch
+-    rev = "6dcc6fefa35f0151b0549c01bd774750fe6bdef8";
+-    sha256 = "sha256-0VJ9nyjWOOdLBm3ufleS/xcAS5YsSedJ2NtBjyM3uaY=";
++    # the same used on flatpak
++    rev = "f240b2ec7d5cdacb8fdcc553703420dc5101ffdb";
++    sha256 = "sha256-obtz7zOyEZPgi/NNjtLr6aFm/1UVTzjTdJpN3JQfpUs=";
+   };
+ 
+   nativeBuildInputs = [
