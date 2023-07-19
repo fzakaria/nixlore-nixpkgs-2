@@ -1,35 +1,63 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 115.0.5790.90 -> 115.0.5790.98
-Date: Wed, 19 Jul 2023 20:56:28 +0000
-Message-ID: <244408.patch.66552d656c15@nixpkgs.nixlore.dev>
-In-Reply-To: <244408@nixpkgs.nixlore.dev>
-References: <244408@nixpkgs.nixlore.dev>
+Subject: Musescore 4.1.0 segfault on launch
+Date: Wed, 19 Jul 2023 20:57:01 +0000
+Message-ID: <244409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244408/commits/66552d656c154a1031280cfaede34f9a73d0b0e1
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244409
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Running musescore 4.1.0 from nixpkgs master causes a segfault on launch.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index e6bcdb556ebe..6ddf5b116c74 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "115.0.5790.90",
--    "sha256": "156k5cijkxj44r4cn14k7r2xa11xp0nwi7nsgxfmg3dfsay05s42",
--    "sha256bin64": "1b573bd19ywwy0k8570501az1cw3xnp6iy53zk1a1gawsn8f4pv5",
-+    "version": "115.0.5790.98",
-+    "sha256": "1wbasmwdqkg5jcmzpidvzjsq2n2dr73bxz85pr8a5j4grw767gpz",
-+    "sha256bin64": "0xbizb3d539h1cw1kj9ahd8azmkcdfjdmqb5bpp8cr21bh2qbqp5",
-     "deps": {
-       "gn": {
-         "version": "2023-05-19",
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run musescore via `nix run nixpkgs/master#musescore`
+2. Application starts to launch, with a small window appearing for a brief second, before crashing.
+
+### Log file
+```
+nix run nixpkgs/master#musescore
+13:51:44.623 | INFO  | main_thread | GlobalModule | onPreInit: log path: /home/huantian/.local/share/MuseScore/MuseScore4/logs/MuseScore_230719_135144.log
+13:51:44.623 | INFO  | main_thread | GlobalModule | onPreInit: === Started MuseScore 4.1.0, build number  ===
+13:51:44.624 | WARN  | main_thread | IpcSocket  | connect: failed connect to server
+13:51:44.624 | WARN  | main_thread | IpcSocket  | connect: failed connect to server
+13:51:44.624 | INFO  | main_thread | IpcSocket  | connect: success connected to ipc server
+13:51:44.624 | INFO  | 139704377599680 | IpcServer  | listen: id: "312d7b4729a348df8a494861a9a2e50a" 
+13:51:44.639 | WARN  | main_thread | DiagnosticsModule | onInit: crash handling disabled
+13:51:44.657 | ERROR | main_thread | MuseSamplerLibHandler | MuseSamplerLibHandler: Unable to open MuseSampler library, path: /home/huantian/.local/share/MuseSampler/lib/libMuseSamplerCoreLib.so
+13:51:44.657 | ERROR | main_thread | MuseSamplerResolver | checkLibrary: Incompatible MuseSampler library; ignoring
+13:51:44.657 | ERROR | main_thread | MuseSamplerLibHandler | MuseSamplerLibHandler: Unable to open MuseSampler library, path: libMuseSamplerCoreLib.so
+13:51:44.657 | ERROR | main_thread | MuseSamplerResolver | checkLibrary: Incompatible MuseSampler library; ignoring
+13:51:44.657 | WARN  | main_thread | Qt         | QIODevice::read (QFile, "/home/huantian/.local/share/MuseScore/MuseScore4/shortcuts.xml"): device not open
+13:51:44.658 | WARN  | main_thread | Qt         | QIODevice::read (QFile, "/home/huantian/.local/share/MuseScore/MuseScore4/midi_mappings.xml"): device not open
+13:51:44.666 | WARN  | main_thread | AbstractCloudService | readTokens: Could not find the tokens file: /home/huantian/.local/share/MuseScore/MuseScore4/musescorecom_cred.dat
+13:51:44.666 | WARN  | main_thread | AbstractCloudService | readTokens: Could not find the tokens file: /home/huantian/.local/share/MuseScore/MuseScore4/audiocom_cred.dat
+13:51:44.844 | ERROR | main_thread | PluginsConfiguration | updatePluginsConfiguration: [401] The file does not exist
+[1]    50556 segmentation fault (core dumped)  nix run nixpkgs/master#musescore
+```
+
+### Notify maintainers
+@doronbehar @turion @vandenoever 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.3, NixOS, 23.11 (Tapir), 23.11.20230718.684c17c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `""`
+ - channels(huantian): `""`
+ - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244409
