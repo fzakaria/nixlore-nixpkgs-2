@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] railway: 3.3.1 -> 3.4.0
-Date: Wed, 19 Jul 2023 03:25:27 +0000
-Message-ID: <244261.patch.e9be50aba8b9@nixpkgs.nixlore.dev>
-In-Reply-To: <244261@nixpkgs.nixlore.dev>
-References: <244261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pinecone-client: 2.2.1 -> 2.2.2
+Date: Wed, 19 Jul 2023 03:40:43 +0000
+Message-ID: <244259.merged.1689738043@nixpkgs.nixlore.dev>
+In-Reply-To: <244259@nixpkgs.nixlore.dev>
+References: <244259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244261/commits/e9be50aba8b9449c3e23ea63f142a884accc4014
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244259
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/railway/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/railway/default.nix b/pkgs/development/tools/railway/default.nix
-index c6a6e1b38784..1d075250a415 100644
---- a/pkgs/development/tools/railway/default.nix
-+++ b/pkgs/development/tools/railway/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "railway";
--  version = "3.3.1";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-RxZa1NH3DpHmrGbNlm85Dv1dydCC344D3lgN0lGVFt8=";
-+    hash = "sha256-pydnIUqUBMLHonEGcvB+K+48QQYQuFfZxbAETJjU+3o=";
-   };
- 
--  cargoHash = "sha256-3ZP4D2cEYzqrupYtKANRaMNNIZ83fTDoUedKCruk6CY=";
-+  cargoHash = "sha256-VgLQfUk1xeAwr9KUo1Vz4Ndw0FAnYGw3af0v3ueNPuA=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Merged into master as 8613c713110a1e4ecc3265c0557a0db5e08d9b27.
