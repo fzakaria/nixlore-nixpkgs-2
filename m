@@ -1,109 +1,43 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trimage: init at 1.0.7-dev
-Date: Wed, 19 Jul 2023 22:07:39 +0000
-Message-ID: <244418.patch.04939367c9f1@nixpkgs.nixlore.dev>
-In-Reply-To: <244418@nixpkgs.nixlore.dev>
-References: <244418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-cli: 0.6.1 -> 0.8.0-unstable-2023-10-11
+Date: Wed, 19 Jul 2023 22:07:43 +0000
+Message-ID: <244417.rc1268724200@nixpkgs.nixlore.dev>
+In-Reply-To: <244417.patch.93c75661b79a@nixpkgs.nixlore.dev>
+References: <244417@nixpkgs.nixlore.dev> <244417.patch.93c75661b79a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244418/commits/04939367c9f1d418a7adfb400c35ba02aba1c497
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244417#discussion_r1268724200
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/graphics/trimage/default.nix | 70 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/applications/graphics/trimage/default.nix
+> diff --git a/pkgs/applications/version-management/radicle-cli/default.nix b/pkgs/applications/version-management/radicle-cli/default.nix
+> @@ -2,86 +2,38 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "radicle-dev";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "sha256-LS6zYpMg0LanRL2M8ioGG8Ys07TPT/3hP7geEGehwxg=";
+> +    repo = "heartwood";
+> +    rev = "b27313bc5c703c8a25343176c620c8652b815abc";
 
-diff --git a/pkgs/applications/graphics/trimage/default.nix b/pkgs/applications/graphics/trimage/default.nix
-new file mode 100644
-index 000000000000..269ffa585233
---- /dev/null
-+++ b/pkgs/applications/graphics/trimage/default.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, substituteAll
-+
-+, python3
-+, installShellFiles
-+, makeWrapper
-+, wrapQtAppsHook
-+
-+, advancecomp
-+, jpegoptim
-+, optipng
-+, pngcrush
-+}:
-+
-+let
-+  pythonEnv = python3.withPackages (ps: with ps; [ pyqt5 ]);
-+  binPath = lib.makeBinPath [
-+    advancecomp
-+    jpegoptim
-+    optipng
-+    pngcrush
-+  ];
-+in
-+stdenv.mkDerivation {
-+  pname = "trimage";
-+  version = "1.0.7-dev";
-+
-+  src = fetchFromGitHub {
-+    owner = "Kilian";
-+    repo = "Trimage";
-+    rev = "ad74684272a31eee6af289cc59fd90fd962d2806";
-+    hash = "sha256-jdcGGTqr3f3Xnp6thYmASQYiZh9nagLUTmlFnJ5Hqmc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+    wrapQtAppsHook
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp -R trimage $out
-+
-+    installManPage doc/trimage.1
-+    install -Dm444 desktop/trimage.desktop -t $out/share/applications
-+    install -Dm444 desktop/trimage.svg -t $out/share/icons/hicolor/scalable/apps
-+
-+    makeWrapper ${pythonEnv}/bin/python $out/bin/trimage \
-+          --add-flags "$out/trimage/trimage.py" \
-+          --prefix PATH : ${binPath} \
-+          "''${qtWrapperArgs[@]}"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "A cross-platform tool for optimizing PNG and JPG files";
-+    homepage = "https://github.com/Kilian/Trimage";
-+    license = lib.licenses.mit;
-+    mainProgram = "trimage";
-+    maintainers = with lib.maintainers; [ tomasajt ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a27f9e0bfbe..630027232fbd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1881,6 +1881,8 @@ with pkgs;
- 
-   trigger-control = callPackage ../tools/games/trigger-control { };
- 
-+  trimage = callPackage ../applications/graphics/trimage { inherit (qt5) wrapQtAppsHook; };
-+
-   ttchat = callPackage ../tools/misc/ttchat { };
- 
-   ukmm = callPackage ../tools/games/ukmm { };
+How do we know that this is the correct commit for 0.8.0? The repo has [no tags](https://github.com/radicle-dev/heartwood/tags), [the commit](https://github.com/radicle-dev/heartwood/commit/b27313bc5c703c8a25343176c620c8652b815abc) doesn't indicate anything, am I missing sth?
+
+At least, downloading the latest binary release from https://files.radicle.xyz/latest/ and running it yields
+```console
+ $ ./rad --version
+rad 0.8.0 (b27313b)
+```
+but the same is true for the previous commit from https://files.radicle.xyz/eb701be033610992ed0a1a845e4ab9098dbd53bd
+```console
+ $ ./rad --version
+rad 0.8.0 (eb701be)
+```
+
+We should probably at least adapt the `version` as mentioned [here](https://nixos.org/manual/nixpkgs/unstable/#sec-package-naming):
+> If a package is a commit from a repository without a version assigned, then the `version` attribute *should* be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit. The date *must* be in `"YYYY-MM-DD"` format.
+
+So in the case here, it would be `0.8.0-unstable-2023-07-12`.
