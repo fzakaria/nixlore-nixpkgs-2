@@ -1,29 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.aarch64-embedded.llvmPackages_16.stdenv.mkDerivation failure
-Date: Tue, 18 Jul 2023 22:31:11 +0000
-Message-ID: <235675.c1641074781@nixpkgs.nixlore.dev>
-In-Reply-To: <235675@nixpkgs.nixlore.dev>
-References: <235675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osqp: fix cmake config install path for headers
+Date: Wed, 19 Jul 2023 07:08:17 +0000
+Message-ID: <235850.rc1267630236@nixpkgs.nixlore.dev>
+In-Reply-To: <235850.rc1215923569@nixpkgs.nixlore.dev>
+References: <235850@nixpkgs.nixlore.dev> <235850.rc1215923569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235675#issuecomment-1641074781
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235850#discussion_r1267630236
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-{ pkgs ? import ./. { }, }:
+> diff --git a/pkgs/development/libraries/science/math/osqp/default.nix b/pkgs/development/libraries/science/math/osqp/default.nix
+> @@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake ];
+>  
+> +  patches = [ ./fix-cmake-header-path.diff ];
 
-let
-  lStdenv = pkgs.pkgsCross.aarch64-embedded.llvmPackages_16.stdenv;
-  llvmStdenvWithBintools = pkgs.overrideCC lStdenv (lStdenv.cc.override {
-    bintools = pkgs.pkgsCross.aarch64-embedded.buildPackages.llvmPackages_16.bintools;
-  });
-in
-pkgs.pkgsCross.aarch64-embedded.hello.override { stdenv = llvmStdenvWithBintools; }
-```
-
-Using llvm bintools gets us  `ld.lld`.
-
-the build still fails with a unrelated error `lib/getprogname.c:287:4: error: "getprogname module not ported to this OS"`
+I took the liberty of adding this so we can merge this.
