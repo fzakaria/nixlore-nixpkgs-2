@@ -1,40 +1,29 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcft: 3.1.5 -> 3.1.6
-Date: Wed, 19 Jul 2023 17:09:40 +0000
-Message-ID: <244383.patch.0da1869b15a1@nixpkgs.nixlore.dev>
-In-Reply-To: <244383@nixpkgs.nixlore.dev>
-References: <244383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] iperf: apply patch for CVE-2023-38403
+Date: Wed, 19 Jul 2023 17:09:54 +0000
+Message-ID: <244368.c1642455112@nixpkgs.nixlore.dev>
+In-Reply-To: <244368@nixpkgs.nixlore.dev>
+References: <244368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244383/commits/0da1869b15a1036f0b5cc7ba642cd86f6f461f61
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244368#issuecomment-1642455112
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/dnkl/fcft/releases/tag/3.1.6
----
- pkgs/development/libraries/fcft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm in favor of porting the updates. The user-visible changes all look like bugfixes.
 
-diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
-index d4a923add791..4f47c3df8f6d 100644
---- a/pkgs/development/libraries/fcft/default.nix
-+++ b/pkgs/development/libraries/fcft/default.nix
-@@ -17,14 +17,14 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "fcft";
--  version = "3.1.5";
-+  version = "3.1.6";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "dnkl";
-     repo = "fcft";
-     rev = version;
--    sha256 = "sha256-3gsaXnflGiGOpIkqDQe5u6x8d18x67/dc4Hh1iU89+o=";
-+    sha256 = "0cfyxf3xcj552bhd5awv5j0lb8xk3xhz87iixp3wnbvsgvl6dpwq";
-   };
- 
-   depsBuildBuild = [ pkg-config ];
+
+Fine by me. My only real fear is this improvement:
+
+> fq-rate (PR #1461, Issue #1366), and bidirectional flag (Issue #1428, PR #1429) were added to the JSON output.
+
+
+but I'm guessing it is reasonable enough.
+
+https://github.com/esnet/iperf/blob/3.14/RELNOTES.md
+
+
+
+Waiting on #244367 and I will deal with the cherry picks.
