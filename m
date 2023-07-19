@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: add qt5.qtwayland
-Date: Wed, 19 Jul 2023 02:58:48 +0000
-Message-ID: <238002.r1536174067@nixpkgs.nixlore.dev>
-In-Reply-To: <238002@nixpkgs.nixlore.dev>
-References: <238002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.altair: 4.2.2 -> 5.0.1
+Date: Wed, 19 Jul 2023 06:55:37 +0000
+Message-ID: <237915.r1536375934@nixpkgs.nixlore.dev>
+In-Reply-To: <237915@nixpkgs.nixlore.dev>
+References: <237915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238002#pullrequestreview-1536174067
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237915#pullrequestreview-1536375934
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+please change the commit adding you as a maintainer to `maintainers: add vinetos` otherwise this looks good.
