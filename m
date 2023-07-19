@@ -1,34 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.path.splitRoot`: init
-Date: Wed, 19 Jul 2023 15:29:54 +0000
-Message-ID: <244358.rc1268246742@nixpkgs.nixlore.dev>
-In-Reply-To: <244358.patch.d7bf0d777a0e@nixpkgs.nixlore.dev>
-References: <244358@nixpkgs.nixlore.dev> <244358.patch.d7bf0d777a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iperf: 3.13 -> 3.14
+Date: Wed, 19 Jul 2023 15:31:59 +0000
+Message-ID: <244367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244358#discussion_r1268246742
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244367
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -217,6 +217,45 @@ in /* No rec! Add dependencies on this file at the top. */ {
-> [...]
-> +  - `root`: The filesystem root of the path, meaning that this directory has no parent directory.
-> +  - `subpath`: The normalised subpath string that leads to the given path from the filesystem root, see `lib.path.subpath.normalise`
-> +
-> +  Laws:
-> +
-> +  - Appending the `root` and `subpath` gives the original path:
-> +
-> +        append (splitRoot p).root (splitRoot p).subpath == p
+###### Description of changes
 
-```suggestion
-        p ==
-          append
-            (splitRoot p).root
-            (splitRoot p).subpath
-```
+Fixes CVE-2023-38403.
 
-Aligning the repeated subexpression makes this more readable.
+https://github.com/esnet/iperf/blob/3.14/RELNOTES.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244367
+base-commit: 814f067760d029f532f990974a6df240d4320105
