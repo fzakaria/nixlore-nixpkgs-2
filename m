@@ -1,39 +1,38 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] retroarch: auto-detect joypads
-Date: Wed, 19 Jul 2023 15:09:09 +0000
-Message-ID: <244362.patch.413f2ae5719f@nixpkgs.nixlore.dev>
-In-Reply-To: <244362@nixpkgs.nixlore.dev>
-References: <244362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twingate: use setup-hook instead of unpackCmd
+Date: Wed, 19 Jul 2023 15:10:03 +0000
+Message-ID: <244363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244362/commits/413f2ae5719f4ca322d8df30ff826714734bdf62
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244363
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set the 'joypad_autoconfig_dir' setting to where autoconfig files are,
-instead of using the built-in default of ~/.config/retroarch/autoconfig,
-which is empty.
+###### Description of changes
 
-Tested with my PS5 DualSense controller, which now works.
+###### Things done
 
-(cherry picked from commit 9d793505b9e2b5d58f50e60ebfa74d7bd0665cc4)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f2cdd197a774..82c258f0f184 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2500,6 +2500,9 @@ with pkgs;
-       withAssets = true;
-       withCoreInfo = true;
-     };
-+    settings = {
-+      joypad_autoconfig_dir = "${retroarch-joypad-autoconfig}/share/libretro/autoconfig";
-+    };
-   };
- 
-   retroarch-assets = callPackage ../applications/emulators/retroarch/retroarch-assets.nix { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/244363
+base-commit: c7d007c7f868b32a1c0f3a7f2f96462c356497f8
