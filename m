@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smemstat: 0.02.11 -> 0.02.12
-Date: Wed, 19 Jul 2023 01:21:04 +0000
-Message-ID: <244186.merged.1689729664@nixpkgs.nixlore.dev>
-In-Reply-To: <244186@nixpkgs.nixlore.dev>
-References: <244186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.numpy: fix failing tests and clang 16
+Date: Wed, 19 Jul 2023 01:21:57 +0000
+Message-ID: <244250.r1536103325@nixpkgs.nixlore.dev>
+In-Reply-To: <244250@nixpkgs.nixlore.dev>
+References: <244250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244186
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244250#pullrequestreview-1536103325
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07c99afe09204c864adb0f2431054ac30beb117b.
+Approved.
+
+Apart from one comment, LGTM.
+
+I think this should target staging-next (I think numpy will start to be broken there).
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>
