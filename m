@@ -1,15 +1,15 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenacity: 1.3-beta2 -> 1.3.1
-Date: Wed, 19 Jul 2023 12:23:37 +0000
-Message-ID: <244257.merged.1689769417@nixpkgs.nixlore.dev>
-In-Reply-To: <244257@nixpkgs.nixlore.dev>
-References: <244257@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_tenacity_1.3-beta2_=E2=86=92_1.3.1?=
+Date: Wed, 19 Jul 2023 12:23:38 +0000
+Message-ID: <244229.closed.1689769418@nixpkgs.nixlore.dev>
+In-Reply-To: <244229@nixpkgs.nixlore.dev>
+References: <244229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244229
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a31836f1136876e2f32c785e9d9ec7f4e6a1ede9.
+Closed.
