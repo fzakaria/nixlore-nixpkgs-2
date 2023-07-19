@@ -1,40 +1,63 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 114.0.5735.198 -> 115.0.5790.98
-Date: Wed, 19 Jul 2023 21:02:22 +0000
-Message-ID: <244411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 114.0.5735.198 -> 115.0.5790.98
+Date: Wed, 19 Jul 2023 21:02:23 +0000
+Message-ID: <244411.patch.c930c109440a@nixpkgs.nixlore.dev>
+In-Reply-To: <244411@nixpkgs.nixlore.dev>
+References: <244411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244411/commits/c930c109440ad074ed5ac9012e10c39599d42470
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Blocked on https://github.com/NixOS/nixpkgs/pull/244410.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244411
-base-commit: dbd0bd32f956a4f8a64857da4bba61313477714b
+ .../networking/browsers/chromium/common.nix      |  1 -
+ .../browsers/chromium/upstream-info.json         | 16 ++++++++--------
+ 2 files changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 36e25939962a..a3f46ba1f128 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -309,7 +309,6 @@ let
+       # To fix the build as we don't provide libffi_pic.a
+       # (ld.lld: error: unable to find library -l:libffi_pic.a):
+       use_system_libffi = true;
+-    } // lib.optionalAttrs (chromiumVersionAtLeast "115") {
+       # Use nixpkgs Rust compiler instead of the one shipped by Chromium.
+       # We do intentionally not set rustc_version as nixpkgs will never do incremental
+       # rebuilds, thus leaving this empty is fine.
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index e6bcdb556ebe..085e80ee99e8 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -45,19 +45,19 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "114.0.5735.198",
+-    "sha256": "1shxlkass3s744mwc571cyzlb9cc8lxvi5wp35mzaldbxq7l9wx9",
+-    "sha256bin64": "0367sks2z7xj130bszimznkjjimfdimknd7qzi68335y9qzl1y92",
++    "version": "115.0.5790.98",
++    "sha256": "1wbasmwdqkg5jcmzpidvzjsq2n2dr73bxz85pr8a5j4grw767gpz",
++    "sha256bin64": "0pyy348dgz2i8a8gacakli1brf6h1qx3m885ai9blkx1w1czvrj2",
+     "deps": {
+       "gn": {
+-        "version": "2023-04-19",
++        "version": "2023-05-19",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "5a004f9427a050c6c393c07ddb85cba8ff3849fa",
+-        "sha256": "01xrh9m9m6x8lz0vxwdw2mrhrvnw93zpg09hwdhqakj06agf4jjk"
++        "rev": "e9e83d9095d3234adf68f3e2866f25daf766d5c7",
++        "sha256": "0y07c18xskq4mclqiz3a63fz8jicz2kqridnvdhqdf75lhp61f8a"
+       },
+       "ungoogled-patches": {
+-        "rev": "114.0.5735.198-1",
+-        "sha256": "1zda5c7n43zviwj3n2r2zbhmylkrfy54hggq8cisbdrhhfn96vii"
++        "rev": "115.0.5790.98-1",
++        "sha256": "1n5djr4bkq5y4b8fp8g9bkwfjqmz2kqlpsscizxpm7n3p8c2m3yn"
+       }
+     }
+   }
