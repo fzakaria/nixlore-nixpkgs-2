@@ -1,37 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iperf: apply patch for CVE-2023-38403
-Date: Wed, 19 Jul 2023 15:39:10 +0000
-Message-ID: <244368.patch.50cde64a8138@nixpkgs.nixlore.dev>
-In-Reply-To: <244368@nixpkgs.nixlore.dev>
-References: <244368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-binstall: 1.1.0 -> 1.1.1
+Date: Wed, 19 Jul 2023 15:39:15 +0000
+Message-ID: <244369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244368/commits/50cde64a813842ced12813fbbd025912f89b4b7e
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244369
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/iperf/3.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.1.0...v1.1.1
 
-diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
-index e370d72d7c6b..fb1e797a36d7 100644
---- a/pkgs/tools/networking/iperf/3.nix
-+++ b/pkgs/tools/networking/iperf/3.nix
-@@ -16,7 +16,13 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "man" ];
- 
--  patches = lib.optionals stdenv.hostPlatform.isMusl [
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/esnet/iperf/commit/0ef151550d96cc4460f98832df84b4a1e87c65e9.patch";
-+      name = "CVE-2023-38403.patch";
-+      hash = "sha256-Yaup8rlljyuBK6n71YtHhFd1+WnjxfmEQpoXJulhQTs=";
-+    })
-+  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
-     (fetchpatch {
-       url = "https://git.alpinelinux.org/aports/plain/main/iperf3/remove-pg-flags.patch?id=7f979fc51ae31d5c695d8481ba84a4afc5080efb";
-       name = "remove-pg-flags.patch";
+Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.1.1
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244369
+base-commit: 814f067760d029f532f990974a6df240d4320105
