@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nexus: use mkPackageOption, cleanup
-Date: Wed, 19 Jul 2023 11:13:58 +0000
-Message-ID: <244323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nexus: use mkPackageOption, cleanup
+Date: Wed, 19 Jul 2023 11:13:59 +0000
+Message-ID: <244323.patch.fe6304df54d9@nixpkgs.nixlore.dev>
+In-Reply-To: <244323@nixpkgs.nixlore.dev>
+References: <244323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244323/commits/fe6304df54d94a12b12ab9bdee04fdf325bf7851
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 This fixes:
 trace: warning: literalExample is deprecated, use literalExpression instead, or use literalMD for a non-Nix description.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244323
-base-commit: 3fa49138c9e24841bc68f73e9fb80998d886abab
+ nixos/modules/services/web-apps/nexus.nix | 22 ++++------------------
+ 1 file changed, 4 insertions(+), 18 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nexus.nix b/nixos/modules/services/web-apps/nexus.nix
+index 58c110c9512a..c67562d38992 100644
+--- a/nixos/modules/services/web-apps/nexus.nix
++++ b/nixos/modules/services/web-apps/nexus.nix
+@@ -12,22 +12,9 @@ in
+     services.nexus = {
+       enable = mkEnableOption (lib.mdDoc "Sonatype Nexus3 OSS service");
+ 
+-      package = mkOption {
+-        type = types.package;
+-        default = pkgs.nexus;
+-        defaultText = literalExpression "pkgs.nexus";
+-        description = lib.mdDoc "Package which runs Nexus3";
+-      };
++      package = lib.mkPackageOption pkgs "nexus" { };
+ 
+-      jdkPackage = mkOption {
+-        type = types.package;
+-        default = pkgs.openjdk8;
+-        defaultText = literalExample "pkgs.openjdk8";
+-        example = literalExample "pkgs.openjdk8";
+-        description = ''
+-          The JDK package to use.
+-        '';
+-      };
++      jdkPackage = lib.mkPackageOption pkgs "openjdk8" { };
+ 
+       user = mkOption {
+         type = types.str;
+@@ -114,8 +101,7 @@ in
+   config = mkIf cfg.enable {
+     users.users.${cfg.user} = {
+       isSystemUser = true;
+-      group = cfg.group;
+-      home = cfg.home;
++      inherit (cfg) group home;
+       createHome = true;
+     };
+ 
+@@ -132,7 +118,7 @@ in
+         NEXUS_USER = cfg.user;
+         NEXUS_HOME = cfg.home;
+ 
+-        INSTALL4J_JAVA_HOME = "${cfg.jdkPackage}";
++        INSTALL4J_JAVA_HOME = cfg.jdkPackage;
+         VM_OPTS_FILE = pkgs.writeText "nexus.vmoptions" cfg.jvmOpts;
+       };
+ 
