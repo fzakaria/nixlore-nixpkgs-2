@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dj-rest-auth: 3.0.0 -> 4.0.1
-Date: Wed, 19 Jul 2023 11:20:12 +0000
-Message-ID: <244325.patch.7ff8367fab5f@nixpkgs.nixlore.dev>
-In-Reply-To: <244325@nixpkgs.nixlore.dev>
-References: <244325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aperture: add aperture 0.2-beta
+Date: Wed, 19 Jul 2023 11:20:29 +0000
+Message-ID: <244316.rc1267932562@nixpkgs.nixlore.dev>
+In-Reply-To: <244316.patch.0dc5b95e900d@nixpkgs.nixlore.dev>
+References: <244316@nixpkgs.nixlore.dev> <244316.patch.0dc5b95e900d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244325/commits/7ff8367fab5f06111d80200a208a0b6651cf0c9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244316#discussion_r1267932562
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dj-rest-auth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/blockchains/aperture/default.nix b/pkgs/applications/blockchains/aperture/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    hash = "sha256-l1fpjCAg+1PGNotKrjFLoYOMEzRNXC1mfdjRPfE0DsY=";
+> +  };
+> +
+> +  vendorHash = "sha256-tWFFmRSDUZXijAUTgR8k4EERHwIEBOyZZZ9BGXso/tU=";
+> +
+> +  subPackages = [ "cmd/aperture" ];
+> +
+> +
 
-diff --git a/pkgs/development/python-modules/dj-rest-auth/default.nix b/pkgs/development/python-modules/dj-rest-auth/default.nix
-index 3f480b1d716a..8b9a8b131859 100644
---- a/pkgs/development/python-modules/dj-rest-auth/default.nix
-+++ b/pkgs/development/python-modules/dj-rest-auth/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "dj-rest-auth";
--  version = "3.0.0";
-+  version = "4.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "iMerica";
-     repo = "dj-rest-auth";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wkbFUrvKhdp2Hd4QkXAvhMiaqSXFD/fgIw03nLPaO5I=";
-+    hash = "sha256-+ladx0b/bvvUW8zLjtG8IiWWdfPTqqm/KYbEK9uiFaU=";
-   };
- 
-   postPatch = ''
+```suggestion
+
+```
