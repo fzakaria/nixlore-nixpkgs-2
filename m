@@ -1,42 +1,66 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.xserver.desktopManager: Allow to disable wallpaper
-Date: Wed, 19 Jul 2023 08:41:05 +0000
-Message-ID: <244302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.xserver.desktopManager: Allow to disable wallpaper
+Date: Wed, 19 Jul 2023 08:41:06 +0000
+Message-ID: <244302.patch.fa126dbedee8@nixpkgs.nixlore.dev>
+In-Reply-To: <244302@nixpkgs.nixlore.dev>
+References: <244302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244302/commits/fa126dbedee8de3e2ffa39dcefd3ce612a543f0c
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wallpaper setting command is not used by many people as the `.background-image` convention is new and people have other mechanisms in place.
+The wallpaper setting command is not used by many people as the
+`.background-image` convention is new and people have other mechanisms
+in place.
 
-I am not interested in this feature and I'm worried by the closure size of `feh`, which is 400Mb due to `imlib2Full`.
+I am not interested in this feature and I'm worried by the closure size
+of `feh`, which is 400Mb due to `imlib2Full`.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The wallpaper are enabled by default.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244302
-base-commit: 0bb7ec54c8483066ec9d7720e780a5caa71f8612
+ .../services/x11/desktop-managers/default.nix     | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index 7ff8cabe244a..0d94ce74a856 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -13,7 +13,7 @@ let
+ 
+   # If desktop manager `d' isn't capable of setting a background and
+   # the xserver is enabled, `feh' or `xsetroot' are used as a fallback.
+-  needBGCond = d: !(d ? bgSupport && d.bgSupport) && xcfg.enable;
++  needBGCond = d: !(d ? bgSupport && d.bgSupport) && xcfg.enable && cfg.wallpaper.enable;
+ 
+ in
+ 
+@@ -48,6 +48,16 @@ in
+     services.xserver.desktopManager = {
+ 
+       wallpaper = {
++        enable = mkOption {
++          type = types.bool;
++          default = true;
++          description = ''
++            The file {file}`~/.background-image` is used as a background image.
++            The `mode` option specifies the placement of this image onto your desktop.
++            To disable this, set this option to `false`.
++          '';
++        };
++
+         mode = mkOption {
+           type = types.enum [
+             "center"
+@@ -59,9 +69,6 @@ in
+           default = "scale";
+           example = "fill";
+           description = ''
+-            The file {file}`~/.background-image` is used as a background image.
+-            This option specifies the placement of this image onto your desktop.
+-
+             Possible values:
+             `center`: Center the image on the background. If it is too small, it will be surrounded by a black border.
+             `fill`: Like `scale`, but preserves aspect ratio by zooming the image until it fits. Either a horizontal or a vertical part of the image will be cut off.
