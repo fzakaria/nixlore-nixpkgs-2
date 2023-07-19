@@ -1,19 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.lists.{findFirstIndex,commonPrefix}`: init
-Date: Wed, 19 Jul 2023 19:18:03 +0000
-Message-ID: <243520.r1537858564@nixpkgs.nixlore.dev>
-In-Reply-To: <243520@nixpkgs.nixlore.dev>
-References: <243520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
+Date: Wed, 19 Jul 2023 19:56:06 +0000
+Message-ID: <243242.r1537927253@nixpkgs.nixlore.dev>
+In-Reply-To: <243242@nixpkgs.nixlore.dev>
+References: <243242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243520#pullrequestreview-1537858564
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#pullrequestreview-1537927253
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please reflow the patches with the process described right above the `patches =` line:
 
-![nod](https://64.media.tumblr.com/tumblr_lwkzzbf7Sq1qi4ajvo1_400.gifv)
+https://github.com/NixOS/nixpkgs/pull/243242/files#diff-a284772b505bd573f834b58591d380128545257d9e02601dbe112548526c8710R170-R174
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+This does also take care of some tiny details like not adding the git version pointers to the patches.
