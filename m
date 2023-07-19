@@ -1,15 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Support nix.settings.use-xdg-base-directories
-Date: Wed, 19 Jul 2023 03:15:03 +0000
-Message-ID: <243899.c1641319182@nixpkgs.nixlore.dev>
-In-Reply-To: <243899@nixpkgs.nixlore.dev>
-References: <243899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzip: 1.9.2 -> 1.10.0
+Date: Wed, 19 Jul 2023 03:42:26 +0000
+Message-ID: <244048.r1536205727@nixpkgs.nixlore.dev>
+In-Reply-To: <244048@nixpkgs.nixlore.dev>
+References: <244048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243899#issuecomment-1641319182
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244048#pullrequestreview-1536205727
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also you're not checking if `config.nix.settings.use-xdg-base-directories` exists
+Approved.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
