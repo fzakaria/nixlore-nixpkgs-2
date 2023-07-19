@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.numpy: fix failing tests and clang 16
-Date: Wed, 19 Jul 2023 19:10:17 +0000
-Message-ID: <244250.rc1268555410@nixpkgs.nixlore.dev>
-In-Reply-To: <244250.rc1267755157@nixpkgs.nixlore.dev>
-References: <244250@nixpkgs.nixlore.dev> <244250.rc1267755157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/engelsystem: pin php at 8.1
+Date: Wed, 19 Jul 2023 19:13:26 +0000
+Message-ID: <244188.merged.1689794006@nixpkgs.nixlore.dev>
+In-Reply-To: <244188@nixpkgs.nixlore.dev>
+References: <244188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244250#discussion_r1268555410
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244188
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-> @@ -54,6 +56,23 @@ in buildPythonPackage rec {
-> [...]
-> +  ] ++ lib.optionals (lib.versionOlder version "1.25") [
-> +    # Backport from 1.25. `platform.machine` returns `arm64` on aarch64-darwin, which causes
-> +    # differing results between `_selected_real_kind_func` and Fortran’s `selected_real_kind`.
-> +    (fetchpatch {
-> +      url = "https://github.com/numpy/numpy/commit/afcedf4b63f4a94187e6995c2adea0da3bb18e83.patch";
-> +      hash = "sha256-cxBoimX5a9wC2qUIGAo5o/M2E9+eV63bV2/wLmfDYKg=";
-> +    })
-> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-
-Won’t the other patches cause rebuilds regardless? Am I making all of the changes conditional?
+Merged into master as aadb3f3058f8a93c5cc2b5de843d700d106218c1.
