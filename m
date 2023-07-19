@@ -1,20 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueberzugpp: 2.8.8 -> 2.8.9
-Date: Wed, 19 Jul 2023 10:49:21 +0000
-Message-ID: <244307.c1641859233@nixpkgs.nixlore.dev>
-In-Reply-To: <244307@nixpkgs.nixlore.dev>
-References: <244307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc: 3.5.0 -> 3.5.1
+Date: Wed, 19 Jul 2023 10:49:49 +0000
+Message-ID: <244189.c1641859845@nixpkgs.nixlore.dev>
+In-Reply-To: <244189@nixpkgs.nixlore.dev>
+References: <244189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244307#issuecomment-1641859233
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244189#issuecomment-1641859845
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244307` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- ueberzugpp
-- ytfzf
+By publish do you mean getting into a channel? Checking https://nixpk.gs/pr-tracker.html?pr=244189 can be helpful.
