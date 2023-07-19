@@ -1,27 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] retroarch: auto-detect joypads
-Date: Wed, 19 Jul 2023 15:01:02 +0000
-Message-ID: <244339.rc1268207898@nixpkgs.nixlore.dev>
-In-Reply-To: <244339.rc1268065161@nixpkgs.nixlore.dev>
-References: <244339@nixpkgs.nixlore.dev> <244339.rc1268065161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-backdate: init at 2023-07-19
+Date: Wed, 19 Jul 2023 15:01:48 +0000
+Message-ID: <244333.rc1268208890@nixpkgs.nixlore.dev>
+In-Reply-To: <244333.patch.6ffb2cbeabbc@nixpkgs.nixlore.dev>
+References: <244333@nixpkgs.nixlore.dev> <244333.patch.6ffb2cbeabbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244339#discussion_r1268207898
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244333#discussion_r1268208890
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/retroarch/wrapper.nix b/pkgs/applications/emulators/retroarch/wrapper.nix
-> @@ -3,16 +3,28 @@
+> diff --git a/pkgs/applications/version-management/git-backdate/default.nix b/pkgs/applications/version-management/git-backdate/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +  settingsPath = runCommand "declarative-retroarch.cfg"
-> +    {
-> +      value = lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "${n} = \"${v}\"") settings);
-> +      passAsFile = [ "value" ];
-> +    }
-> +    ''
-> +      cp "$valuePath" "$out"
-> +    '';
+> +    repo = pname;
+> +    rev = "8ba5a0eba04e5559be2e4b1b6e02e62b64ca4dd8";
+> +    sha256 = "sha256-91cEGQ0FtoiHEZHQ93jPFHF2vLoeQuBidykePFHtrsY=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    python3
+> +    git
 
-I'm happy I found it. I started patching retroarch to add support for build-time injecting retroarch-joypad-autoconfig, and then realized it could be done in the wrapper instead, without patching. This also means we can remove our existing nixpkgs specific patch. But I didn't want to do that in this PR, because I wanted to make this one backward compatible.
+I don't think we are using git here
+```suggestion
+```
