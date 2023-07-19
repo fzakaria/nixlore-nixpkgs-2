@@ -1,27 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.numpy: fix failing tests and clang 16
-Date: Wed, 19 Jul 2023 19:03:57 +0000
-Message-ID: <244250.rc1268548803@nixpkgs.nixlore.dev>
-In-Reply-To: <244250.rc1267755157@nixpkgs.nixlore.dev>
-References: <244250@nixpkgs.nixlore.dev> <244250.rc1267755157@nixpkgs.nixlore.dev>
+Subject: Re: staging-next 2023-06-02/coreutils-9.3 broke all builds on nfs for me
+Date: Wed, 19 Jul 2023 19:04:44 +0000
+Message-ID: <244331.c1642606144@nixpkgs.nixlore.dev>
+In-Reply-To: <244331@nixpkgs.nixlore.dev>
+References: <244331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244250#discussion_r1268548803
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244331#issuecomment-1642606144
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-> @@ -54,6 +56,23 @@ in buildPythonPackage rec {
-> [...]
-> +  ] ++ lib.optionals (lib.versionOlder version "1.25") [
-> +    # Backport from 1.25. `platform.machine` returns `arm64` on aarch64-darwin, which causes
-> +    # differing results between `_selected_real_kind_func` and Fortran’s `selected_real_kind`.
-> +    (fetchpatch {
-> +      url = "https://github.com/numpy/numpy/commit/afcedf4b63f4a94187e6995c2adea0da3bb18e83.patch";
-> +      hash = "sha256-cxBoimX5a9wC2qUIGAo5o/M2E9+eV63bV2/wLmfDYKg=";
-> +    })
-> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-
-Yes.  It's slightly more complicated to do, but otherwise sounds like a very good solution.
+current bisect status:
+```
+git bisect start
+# status: waiting for both good and bad commits
+# bad: [09720cc41f0dad446f119e3a6259c640d4b33003] Merge #235556: staging-next 2023-06-02
+git bisect bad 09720cc41f0dad446f119e3a6259c640d4b33003
+# status: waiting for good commit(s), bad commit known
+# good: [a6c64b2c29b11b3a9206918a46a37a1c53cdf1a0] Merge pull request #230373 from gregod/photoprism-230506-9de9a3540
+git bisect good a6c64b2c29b11b3a9206918a46a37a1c53cdf1a0
+# bad: [9c289b427e36f1f317673e5456067de45f8bf2fe] Merge pull request #234994 from layus/autopatchelf-single-files
+git bisect bad 9c289b427e36f1f317673e5456067de45f8bf2fe
+# good: [9441fc25d1b6af4d2323549221e5eb17bb26f6bd] Merge staging-next into staging
+git bisect good 9441fc25d1b6af4d2323549221e5eb17bb26f6bd
+```
