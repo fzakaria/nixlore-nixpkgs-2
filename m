@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.22.11 -> 2.22.17
-Date: Wed, 19 Jul 2023 08:04:26 +0000
-Message-ID: <244294.patch.3675a26bc66a@nixpkgs.nixlore.dev>
-In-Reply-To: <244294@nixpkgs.nixlore.dev>
-References: <244294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: 0.6.0 -> 0.11.0
+Date: Wed, 19 Jul 2023 08:07:01 +0000
+Message-ID: <244122.rc1267704858@nixpkgs.nixlore.dev>
+In-Reply-To: <244122.patch.2b1d01d4553e@nixpkgs.nixlore.dev>
+References: <244122@nixpkgs.nixlore.dev> <244122.patch.2b1d01d4553e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244294/commits/3675a26bc66a3dce7227976728afcb54ffd6c808
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244122#discussion_r1267704858
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/trealla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
+> @@ -35,12 +34,13 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>      openssl
+>    ]
+>    ++ lib.optional stdenv.isDarwin SystemConfiguration;
+>  
+> -  nativeCheckInputs = [ git ];
+> +  cargoTestFlags = [
+> +    "-- --skip=utils::test_is_inside_git_work_tree"
+> +  ];
 
-diff --git a/pkgs/development/interpreters/trealla/default.nix b/pkgs/development/interpreters/trealla/default.nix
-index 82a3c25bd0ad..410730c76b19 100644
---- a/pkgs/development/interpreters/trealla/default.nix
-+++ b/pkgs/development/interpreters/trealla/default.nix
-@@ -16,13 +16,13 @@
- assert lib.elem lineEditingLibrary [ "isocline" "readline" ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.22.11";
-+  version = "2.22.17";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-w91mVdTVXWCAtY0eFyYVxrSKydiqHgsbkl+MQxHt13E=";
-+    hash = "sha256-TUay32EzVzV2nlDYZgF5pAhnQNk7d8JbgAUHheNSpzo=";
-   };
- 
-   postPatch = ''
+```suggestion
+  checkFlags = [
+    "--skip=utils::test_is_inside_git_work_tree"
+  ];
+```
