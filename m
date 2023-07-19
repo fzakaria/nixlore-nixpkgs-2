@@ -1,15 +1,19 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Resend missed Nixpkgs Maintainers organization invites
-Date: Tue, 18 Jul 2023 15:26:18 +0000
-Message-ID: <234293.c1640444123@nixpkgs.nixlore.dev>
-In-Reply-To: <234293@nixpkgs.nixlore.dev>
-References: <234293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cartridges: init at 2.0.4
+Date: Wed, 19 Jul 2023 09:51:11 +0000
+Message-ID: <234486.c1641778628@nixpkgs.nixlore.dev>
+In-Reply-To: <234486@nixpkgs.nixlore.dev>
+References: <234486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234293#issuecomment-1640444123
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234486#issuecomment-1641778628
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil yes, confirmed! Thank you all!
+Result of `nixpkgs-review pr 234486` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cartridges
