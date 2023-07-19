@@ -1,20 +1,23 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opensycl: init at 0.9.4
-Date: Wed, 19 Jul 2023 06:45:48 +0000
-Message-ID: <236274.c1641510482@nixpkgs.nixlore.dev>
-In-Reply-To: <236274@nixpkgs.nixlore.dev>
-References: <236274@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 06:52:02 +0000
+Message-ID: <236274.rc1267615618@nixpkgs.nixlore.dev>
+In-Reply-To: <236274.rc1260315889@nixpkgs.nixlore.dev>
+References: <236274@nixpkgs.nixlore.dev> <236274.rc1260315889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236274#issuecomment-1641510482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236274#discussion_r1267615618
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -17935,6 +17935,11 @@
+>      githubId = 73759599;
+>      name = "Yaya";
+>    };
+> +  yboettcher = {
+> +    name = "Yannik Böttcher";
 
-  2 packages built:
-
-- opensycl
-- opensyclWithRocm
+would be nice if you have a matrix to add that but optional
