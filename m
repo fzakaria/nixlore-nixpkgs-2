@@ -1,27 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.imagededup: init at 0.3.2
-Date: Wed, 19 Jul 2023 17:48:04 +0000
-Message-ID: <242522.rc1268439767@nixpkgs.nixlore.dev>
-In-Reply-To: <242522.rc1266061082@nixpkgs.nixlore.dev>
-References: <242522@nixpkgs.nixlore.dev> <242522.rc1266061082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_26: 1.26.5+k3s1 -> 1.26.6+k3s1
+Date: Wed, 19 Jul 2023 20:46:12 +0000
+Message-ID: <242272.r1537994577@nixpkgs.nixlore.dev>
+In-Reply-To: <242272@nixpkgs.nixlore.dev>
+References: <242272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242522#discussion_r1268439767
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242272#pullrequestreview-1537994577
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imagededup/default.nix b/pkgs/development/python-modules/imagededup/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    pillow
-> +    tqdm
-> +    scikit-learn
-> +    pywavelets
-> +    matplotlib
-> +  ];
-> +
-> +  doCheck = false;
+Approved.
 
-is it fine this way?
+Build looks OK and tests are passing.
+
+Should this upgrade be backported to 23.05? Or do we need to apply the security fix to the version we currently have on 23.05?
+
+Result of `nixpkgs-review pr 242272` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- k3s_1_26
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
