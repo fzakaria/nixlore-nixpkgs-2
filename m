@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neovim: enable structured attributes
-Date: Wed, 19 Jul 2023 00:19:44 +0000
-Message-ID: <237425.rc1267411247@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 00:47:59 +0000
+Message-ID: <237425.rc1267422223@nixpkgs.nixlore.dev>
 In-Reply-To: <237425.rc1267409932@nixpkgs.nixlore.dev>
 References: <237425@nixpkgs.nixlore.dev> <237425.rc1267409932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237425#discussion_r1267411247
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237425#discussion_r1267422223
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      inherit providerLuaRc packpathDirs;
 > +
 
-I mean I ran those commands on master first, to make sure they worked there before running them on my changes. I could not make any cross compilation work on master so I can't test this PR (haven't even tried).
+Yep, neovim-unwrapped cross-compilation is broken but i have found a fix. you can go ahead with the changes i suggested
