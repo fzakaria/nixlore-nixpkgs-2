@@ -1,40 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.iri:_0.6.0_=E2=86=92_0.7.0?=
-Date: Wed, 19 Jul 2023 05:16:44 +0000
-Message-ID: <244274@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.iri:_0.6.0_=E2=86=92_0.7.0?=
+Date: Wed, 19 Jul 2023 05:16:45 +0000
+Message-ID: <244274.patch.0580710f2379@nixpkgs.nixlore.dev>
+In-Reply-To: <244274@nixpkgs.nixlore.dev>
+References: <244274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244274/commits/0580710f2379119b7a935e6319951d25439fddd7
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes & additions: https://framagit.org/zoggy/ocaml-iri/-/blob/0.7.0/Changes.txt?ref_type=tags
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244274
-base-commit: 93da236e055c2cde21d10226bdba6a510bec5f65
+ pkgs/development/ocaml-modules/iri/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/iri/default.nix b/pkgs/development/ocaml-modules/iri/default.nix
+index 0ea05cb7b9ba..8d7b3f6893fe 100644
+--- a/pkgs/development/ocaml-modules/iri/default.nix
++++ b/pkgs/development/ocaml-modules/iri/default.nix
+@@ -4,15 +4,16 @@
+ 
+ buildDunePackage rec {
+   pname = "iri";
+-  version = "0.6.0";
+-  duneVersion = "3";
++  version = "0.7.0";
++
++  minimalOCamlVersion = "4.12";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "zoggy";
+     repo = "ocaml-iri";
+     rev = version;
+-    sha256 = "sha256:0zk8nnwcyljkc1a556byncv6cn1vqhk4267z1lm15flh1k7chyax";
++    hash = "sha256-Mkg7kIIVpKbeWUras1RqtJsRx2Q3dBnm4QqSMJFweF8=";
+   };
+ 
+   propagatedBuildInputs = [ sedlex uunf uutf ];
