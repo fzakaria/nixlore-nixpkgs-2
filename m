@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensycl: init at 0.9.4
-Date: Wed, 19 Jul 2023 09:20:55 +0000
-Message-ID: <236274.merged.1689758455@nixpkgs.nixlore.dev>
-In-Reply-To: <236274@nixpkgs.nixlore.dev>
-References: <236274@nixpkgs.nixlore.dev>
+Subject: Re: aws-cdk: Can not initialize project
+Date: Wed, 19 Jul 2023 14:30:32 +0000
+Message-ID: <236151.c1642201260@nixpkgs.nixlore.dev>
+In-Reply-To: <236151@nixpkgs.nixlore.dev>
+References: <236151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236274
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236151#issuecomment-1642201260
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e2f926bbbd57df726e1580fd34f8ee0bfeb32b9.
+Using nodejs 16 does not resolve the issue on my end. Using npx as mentioned above does work around the issue.
