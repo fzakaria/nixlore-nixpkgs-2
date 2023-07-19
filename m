@@ -1,56 +1,52 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] openxray: 2088-august-2023-rc1 -> 2188-november-2023-rc1, add passthru.updateScript
-Date: Wed, 19 Jul 2023 22:58:33 +0000
-Message-ID: <244426.patch.f853628ae556@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] openxray: Simplify wrapping
+Date: Wed, 19 Jul 2023 22:58:34 +0000
+Message-ID: <244426.patch.47c638264b9e@nixpkgs.nixlore.dev>
 In-Reply-To: <244426@nixpkgs.nixlore.dev>
 References: <244426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244426/commits/f853628ae5569d40879d77880026935347930a4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244426/commits/47c638264b9e7564853cf1998128b3b2eb63013b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/openxray/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/games/openxray/default.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/games/openxray/default.nix b/pkgs/games/openxray/default.nix
-index 8751de6835fb..1dbb1a7bf6f4 100644
+index 1dbb1a7bf6f4..c7f4e0197a8e 100644
 --- a/pkgs/games/openxray/default.nix
 +++ b/pkgs/games/openxray/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, gitUpdater
- , cmake
- , glew
- , freeimage
-@@ -17,14 +18,14 @@
+@@ -52,20 +52,17 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeBuildType = "RelWithDebInfo";
+   dontStrip = true;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openxray";
--  version = "2088-august-2023-rc1";
-+  version = "2188-november-2023-rc1";
- 
-   src = fetchFromGitHub {
-     owner = "OpenXRay";
-     repo = "xray-16";
-     rev = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-f9EheVp05BAjjk3FIJjHVfm0piYiMYZJ9U156g2vhac=";
-+    hash = "sha256-rRxw/uThACmT2qI8NUwJU+WbJ3BWUss6CH13R5aaHco=";
-   };
- 
-   strictDeps = true;
-@@ -65,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapProgram $out/bin/xr_3da ${toString finalAttrs.makeWrapperArgs}
+-  makeWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
+-    # Needed because of dlopen module loading code
+-    "--prefix LD_LIBRARY_PATH : $out/lib"
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # Because we work around https://github.com/OpenXRay/xray-16/issues/1224 by using GCC,
+-    # we need a followup workaround for Darwin locale stuff when using GCC:
+-    # runtime error: locale::facet::_S_create_c_locale name not valid
+-    "--run 'export LC_ALL=C'"
+-  ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/xr_3da ${toString finalAttrs.makeWrapperArgs}
++  # Because we work around https://github.com/OpenXRay/xray-16/issues/1224 by using GCC,
++  # we need a followup workaround for Darwin locale stuff when using GCC:
++  # runtime error: locale::facet::_S_create_c_locale name not valid
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    wrapProgram $out/bin/xr_3da \
++      --run 'export LC_ALL=C'
    '';
  
-+  passthru.updateScript = gitUpdater { };
++  # dlopens its own libraries, relies on rpath not having its prefix stripped
++  dontPatchELF = true;
 +
+   passthru.updateScript = gitUpdater { };
+ 
    meta = with lib; {
-     mainProgram = "xr_3da";
-     description = "Improved version of the X-Ray Engine, the game engine used in the world-famous S.T.A.L.K.E.R. game series by GSC Game World";
