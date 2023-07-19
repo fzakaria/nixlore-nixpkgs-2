@@ -1,27 +1,29 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.numpy: fix failing tests and clang 16
-Date: Wed, 19 Jul 2023 18:01:11 +0000
-Message-ID: <244250.rc1268453074@nixpkgs.nixlore.dev>
-In-Reply-To: <244250.rc1267755157@nixpkgs.nixlore.dev>
-References: <244250@nixpkgs.nixlore.dev> <244250.rc1267755157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-07-17
+Date: Wed, 19 Jul 2023 18:02:43 +0000
+Message-ID: <244111.c1642521889@nixpkgs.nixlore.dev>
+In-Reply-To: <244111@nixpkgs.nixlore.dev>
+References: <244111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244250#discussion_r1268453074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111#issuecomment-1642521889
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-> @@ -54,6 +56,23 @@ in buildPythonPackage rec {
-> [...]
-> +  ] ++ lib.optionals (lib.versionOlder version "1.25") [
-> +    # Backport from 1.25. `platform.machine` returns `arm64` on aarch64-darwin, which causes
-> +    # differing results between `_selected_real_kind_func` and Fortran’s `selected_real_kind`.
-> +    (fetchpatch {
-> +      url = "https://github.com/numpy/numpy/commit/afcedf4b63f4a94187e6995c2adea0da3bb18e83.patch";
-> +      hash = "sha256-cxBoimX5a9wC2qUIGAo5o/M2E9+eV63bV2/wLmfDYKg=";
-> +    })
-> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-
-Well, I see the complication that we already have lots of binaries on other platforms and this would make them rebuild again, slowing everything down.
+Mass darwin regressions:
+ - [x] numpy
+   https://github.com/NixOS/nixpkgs/pull/244250
+ - [x] `librsvg` on x86_64-darwin
+   https://hydra.nixos.org/build/228260856/nixlog/3/tail
+   https://github.com/NixOS/nixpkgs/pull/244471
+   
+ And linux:
+ - [x] `virtualbox` fails on some xml docs processing?
+   https://hydra.nixos.org/build/228189683/nixlog/1/tail
+   3c10b650b91a
+ - [x] `libreoffice` &ndash; all compiled variants fail with some boost-related linker error
+   https://hydra.nixos.org/build/228218374/nixlog/1/tail
+   https://github.com/NixOS/nixpkgs/pull/240604#issuecomment-1643601366
+   #244498
