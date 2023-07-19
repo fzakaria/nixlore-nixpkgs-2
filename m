@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neovim: enable structured attributes
-Date: Wed, 19 Jul 2023 00:13:51 +0000
-Message-ID: <237425.rc1267407882@nixpkgs.nixlore.dev>
-In-Reply-To: <237425.rc1227258533@nixpkgs.nixlore.dev>
-References: <237425@nixpkgs.nixlore.dev> <237425.rc1227258533@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2023 00:16:18 +0000
+Message-ID: <237425.rc1267409344@nixpkgs.nixlore.dev>
+In-Reply-To: <237425.patch.34bd54052818@nixpkgs.nixlore.dev>
+References: <237425@nixpkgs.nixlore.dev> <237425.patch.34bd54052818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237425#discussion_r1267407882
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237425#discussion_r1267409344
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +      for i in ${neovim}; do
 > +        ${lndir}/bin/lndir -silent $i $out
 
-I am eager to complete this as this will unblock a bunch of features/makes them easier. I really dont wanna break cross build. Problem is I can't find any cross compile command that succeeds on master/unstable: `nix-build -A pkgsCross.aarch64-android.neovim` fails,   `nix build nixpkgs#legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform.neovim` fails too. Any recommendation ?
+```suggestion
+        lndir -silent $i $out
+```
