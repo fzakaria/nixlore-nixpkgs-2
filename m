@@ -1,24 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.path.subpath.components`: init
-Date: Wed, 19 Jul 2023 15:58:02 +0000
-Message-ID: <242695.rc1268288123@nixpkgs.nixlore.dev>
-In-Reply-To: <242695.rc1268278467@nixpkgs.nixlore.dev>
-References: <242695@nixpkgs.nixlore.dev> <242695.rc1268278467@nixpkgs.nixlore.dev>
+Subject: Re: Package request: llama-cpp-python
+Date: Wed, 19 Jul 2023 16:14:35 +0000
+Message-ID: <242792.c1642379588@nixpkgs.nixlore.dev>
+In-Reply-To: <242792@nixpkgs.nixlore.dev>
+References: <242792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242695#discussion_r1268288123
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242792#issuecomment-1642379588
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -336,6 +336,34 @@ in /* No rec! Add dependencies on this file at the top. */ {
->                ${subpathInvalidReason path}''
->        ) 0 subpaths;
->  
-> +  /* Split a subpath into its path component strings.
+As per comments in https://github.com/NixOS/nixpkgs/pull/225058 the pace of development of llama.cpp is incredible. Moreover the upstream provides well maintained `flake.nix` file, so it should be trivial to use that instead of nixpkgs.
 
-(for reference: https://github.com/NixOS/nixpkgs/pull/244358#discussion_r1268266262)
-
-Let's conclude that thread first before merging here.
+I suggest to add a `flake.nix` file into the upstream llama-cpp-python repository.
