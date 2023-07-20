@@ -1,31 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.msoffcrypto-tool: update disabled
-Date: Thu, 20 Jul 2023 20:01:15 +0000
-Message-ID: <244561.patch.cfe43afc0ab7@nixpkgs.nixlore.dev>
-In-Reply-To: <244561@nixpkgs.nixlore.dev>
-References: <244561@nixpkgs.nixlore.dev>
+Subject: zfs: udevadm[2006]: systemd-udev-settle.service is deprecated. Please fix `zfs-import-${pool}.service` not to pull it in.
+Date: Thu, 20 Jul 2023 20:02:13 +0000
+Message-ID: <244562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244561/commits/cfe43afc0ab7ca3dc72443cfcc9312954572dcaa
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244562
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msoffcrypto-tool/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+systemd/udevadm complains about `zfs-import-*` services using deprecated features. In journalctl you can see the message from the title being emitted during an early boot.
 
-diff --git a/pkgs/development/python-modules/msoffcrypto-tool/default.nix b/pkgs/development/python-modules/msoffcrypto-tool/default.nix
-index 4e22e549b7da..3f3cc47351bc 100644
---- a/pkgs/development/python-modules/msoffcrypto-tool/default.nix
-+++ b/pkgs/development/python-modules/msoffcrypto-tool/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   version = "5.1.1";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "nolze";
+Nothing is broken quite yet, but it may break sooner or later if left untreated. And filesystems are sirious stuff™, so we better stay on top of it.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set up ZFS using NixOS modules, and boot
+2. Check journalctl.
+
+### Expected behavior
+
+Using ZFS does not result in deprecation warnings in journal
+
+### Notify maintainers
+
+:shrug:
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.33, NixOS, 23.11 (Tapir), 23.11.20230614.ba1a6ec`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `""`
+ - channels(nagisa): `""`
+ - nixpkgs: `/run/current-system/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244562
