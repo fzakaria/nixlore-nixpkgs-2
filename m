@@ -1,58 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Spiker985" <Spiker985@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 15.1.6 -> 15.1.13
-Date: Thu, 20 Jul 2023 20:30:48 +0000
-Message-ID: <244558.c1644561749@nixpkgs.nixlore.dev>
-In-Reply-To: <244558@nixpkgs.nixlore.dev>
-References: <244558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulsar: 1.104.0 -> 1.107.1
+Date: Thu, 20 Jul 2023 20:32:20 +0000
+Message-ID: <244568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244558#issuecomment-1644561749
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244568
+X-GitHub-Login: Spiker985
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hopefully a version bump is all that is required, as no external dependencies should have updated
 
-  40 packages built:
+###### Description of changes
 
-- esphome
-- esphome.dist
-- home-assistant-component-tests.airthings_ble
-- home-assistant-component-tests.aranet
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bluetooth_adapters
-- home-assistant-component-tests.bluetooth_le_tracker
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.dormakaba_dkey
-- home-assistant-component-tests.esphome
-- home-assistant-component-tests.eufylife_ble
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.keymitt_ble
-- home-assistant-component-tests.ld2410_ble
-- home-assistant-component-tests.led_ble
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.rapt_ble
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensirion_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.switchbot
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- home-assistant-component-tests.yalexs_ble
-- python310Packages.aioesphomeapi
-- python310Packages.aioesphomeapi.dist
-- python311Packages.aioesphomeapi
-- python311Packages.aioesphomeapi.dist
+For minor changes in 1.107.1, please see https://github.com/pulsar-edit/pulsar/releases/tag/v1.107.1
+For major changes in 1.107, please see https://github.com/pulsar-edit/pulsar/releases/tag/v1.107.0
+
+For major changes in 1.106, https://github.com/pulsar-edit/pulsar/releases/tag/v1.106
+For major changes in 1.105, https://github.com/pulsar-edit/pulsar/releases/tag/v1.105
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I believe this (mostly) fits the contribution guide, however, please let me know if that is not the case.
+
+I personally do not (yet) have a copy of NixOS to test these changes. Current maintainer, @COLAMAroro, would you mind testing these changes? I can update the PR of the description with additional "things done", if something else is required.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244568
+base-commit: 08700de174bc6235043cb4263b643b721d936bdb
