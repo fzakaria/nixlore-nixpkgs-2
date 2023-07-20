@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "nathan-gs" <nathan-gs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.2.23 -> 2.3.3
-Date: Thu, 20 Jul 2023 14:39:07 +0000
-Message-ID: <243489.c1644047970@nixpkgs.nixlore.dev>
-In-Reply-To: <243489@nixpkgs.nixlore.dev>
-References: <243489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ebusd: new package & module
+Date: Thu, 20 Jul 2023 17:14:23 +0000
+Message-ID: <243517.c1644295133@nixpkgs.nixlore.dev>
+In-Reply-To: <243517@nixpkgs.nixlore.dev>
+References: <243517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243489#issuecomment-1644047970
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243517#issuecomment-1644295133
+X-GitHub-Login: nathan-gs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the PR to the latest patch release now
+Happy to combine it into one commit :-)
