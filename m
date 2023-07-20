@@ -1,34 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nextcloud26: 26.0.3 -> 26.0.4
-Date: Thu, 20 Jul 2023 19:54:51 +0000
-Message-ID: <244557.patch.cf94e7529ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nextcloud27: 27.0.0 -> 27.0.1
+Date: Thu, 20 Jul 2023 19:54:52 +0000
+Message-ID: <244557.patch.450f78363145@nixpkgs.nixlore.dev>
 In-Reply-To: <244557@nixpkgs.nixlore.dev>
 References: <244557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244557/commits/cf94e7529ca5ff863675c90f07f70ab8e3c4849f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244557/commits/450f78363145f4fe7887be23a5473915db3afd83
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://nextcloud.com/changelog/#26-0-4
+Changelog: https://nextcloud.com/changelog/#27-0-1
 ---
  pkgs/servers/nextcloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 25b839603d7c..c8638e18e553 100644
+index c8638e18e553..5c2ef84eb5fd 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -66,8 +66,8 @@ in {
+@@ -72,8 +72,8 @@ in {
    };
  
-   nextcloud26 = generic {
--    version = "26.0.3";
--    sha256 = "sha256-pagQy818Pc/yXyKAkyHy7UHtfMBgEgRImskOJYBgtck=";
-+    version = "26.0.4";
-+    sha256 = "sha256-gBya6RLPYmS+csFB5BjT2H1OZxx6ndZDAI9dfWmR6i4=";
-     packages = nextcloud26Packages;
+   nextcloud27 = generic {
+-    version = "27.0.0";
+-    sha256 = "sha256-PTEqCbk0WsBYdY3XtAWb888LHw8ddHJRtvrDWFumUz8=";
++    version = "27.0.1";
++    sha256 = "sha256-OXa16PWPk03b63zEmsM7Ea0629f21dCQig/DahYMJ70=";
+     packages = nextcloud27Packages;
    };
  
