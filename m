@@ -1,16 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiohttp: unvendor llhttp
-Date: Thu, 20 Jul 2023 18:39:02 +0000
-Message-ID: <244541.c1644414208@nixpkgs.nixlore.dev>
-In-Reply-To: <244541@nixpkgs.nixlore.dev>
-References: <244541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mosquitto: leverage systemd credentials
+Date: Thu, 20 Jul 2023 18:41:02 +0000
+Message-ID: <244356.rc1269837472@nixpkgs.nixlore.dev>
+In-Reply-To: <244356.patch.533ff8546ba1@nixpkgs.nixlore.dev>
+References: <244356@nixpkgs.nixlore.dev> <244356.patch.533ff8546ba1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244541#issuecomment-1644414208
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244356#discussion_r1269837472
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Without downloading from GitHub and re-cythonizing everything, the test suite doesn't fail. However the path `vendor/llhttp` is hardcoded in the cythonized `aiohttp/_cparser.c`, so `rm -r vendor` leads to an error.~
-The error in the testsuite was simply related to 1970 timestamps.
+> diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+> @@ -102,14 +110,25 @@ let
+>          message = "Cannot set more than one password option for user ${n} in ${prefix}";
+>        }) users;
+>  
+> -  makePasswordFile = users: path:
+> +  listenerScope = index: "listener-${toString index}";
+> +  userCredentialID = prefix: user: credential: "${prefix}-${user}-${credential}";
+
+would prefer to keep user names out of this. numbering them instead is going to be less likely to cause problems for very long user names, weird characters etc
