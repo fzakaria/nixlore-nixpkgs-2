@@ -1,38 +1,31 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/stage-1: fix stripping
-Date: Thu, 20 Jul 2023 22:45:11 +0000
-Message-ID: <244588.patch.a08388cc72f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/installer: fix after #244449
+Date: Thu, 20 Jul 2023 22:45:12 +0000
+Message-ID: <244588.patch.fb8c7d063112@nixpkgs.nixlore.dev>
 In-Reply-To: <244588@nixpkgs.nixlore.dev>
 References: <244588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244588/commits/a08388cc72f9fc070565577b10f6eaf889438b44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244588/commits/fb8c7d06311270d383e4e5bdf01fc6510ad506d7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-got broken in 6ea1a2a1be4e93f938ff084863eab1bd13292f65 which changed
-runCommandCC to runCommand but was not
-noticed because it was failing silently
-
-runCommand doesn't include CC or bintools
-
-(cherry picked from commit 69267c22f169133a4c16a91212f109974740d17a)
+(cherry picked from commit f58e6874f3f06d4e5cdea58bec5da33f8b2f8ad3)
 ---
- nixos/modules/system/boot/stage-1.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/installer.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 1229f6357523..031de1a15f2f 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -91,7 +91,7 @@ let
-   # we just copy what we need from Glibc and use patchelf to make it
-   # work.
-   extraUtils = pkgs.runCommand "extra-utils"
--    { nativeBuildInputs = [pkgs.buildPackages.nukeReferences];
-+    { nativeBuildInputs = with pkgs.buildPackages; [ nukeReferences bintools ];
-       allowedReferences = [ "out" ]; # prevent accidents like glibc being included in the initrd
-     }
-     ''
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index dac6906762a4..590988d95986 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -422,6 +422,7 @@ let
+           # The test cannot access the network, so any packages we
+           # need must be included in the VM.
+           system.extraDependencies = with pkgs; [
++            bintools
+             brotli
+             brotli.dev
+             brotli.lib
