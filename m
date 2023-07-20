@@ -1,83 +1,80 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] Move py65 to python-modules
-Date: Thu, 20 Jul 2023 17:25:56 +0000
-Message-ID: <244533.patch.7b175966e3c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python310Packages.py65: use fetchFromGitHub and buildPythonPackage
+Date: Thu, 20 Jul 2023 17:25:57 +0000
+Message-ID: <244533.patch.b437788daf0e@nixpkgs.nixlore.dev>
 In-Reply-To: <244533@nixpkgs.nixlore.dev>
 References: <244533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/7b175966e3c4eeeb42fae6d01c641b08cb5f9eae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/b437788daf0e7022d1da393fe55a1dd558368ee4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/py65/default.nix  | 25 -------------------
- .../python-modules/py65/default.nix           | 25 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 25 deletions(-)
- delete mode 100644 pkgs/applications/emulators/py65/default.nix
- create mode 100644 pkgs/development/python-modules/py65/default.nix
+ .../python-modules/py65/default.nix           | 28 ++++++++++++++-----
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/emulators/py65/default.nix b/pkgs/applications/emulators/py65/default.nix
-deleted file mode 100644
-index 66ba3cdf4b41..000000000000
---- a/pkgs/applications/emulators/py65/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
+diff --git a/pkgs/development/python-modules/py65/default.nix b/pkgs/development/python-modules/py65/default.nix
+index 66ba3cdf4b41..b0b93b50995e 100644
+--- a/pkgs/development/python-modules/py65/default.nix
++++ b/pkgs/development/python-modules/py65/default.nix
+@@ -1,15 +1,29 @@
 -{ lib, fetchPypi, buildPythonApplication }:
--
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++}:
+ 
 -buildPythonApplication rec {
--  pname = "py65";
--  version = "1.1.0";
++buildPythonPackage rec {
+   pname = "py65";
+   version = "1.1.0";
 -  format = "wheel";
--
++  format = "setuptools";
+ 
 -  src = fetchPypi {
 -    inherit pname version format;
 -    sha256 = "Q7rjiHJ/Ew985vut/8fVAf/wWYW5aBPSvNPm8A6g1zg=";
--  };
--
--  meta = with lib; {
--    homepage = "https://py65.readthedocs.io/";
--    description = "Emulate 6502-based microcomputer systems in Python";
--    longDescription = ''
--      Py65 includes a program called Py65Mon that functions as a machine
--      language monitor. This kind of program is sometimes also called a
--      debugger. Py65Mon provides a command line with many convenient commands
--      for interacting with the simulated 6502-based system.
--    '';
--    license = licenses.bsd3;
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "mnaberez";
++    repo = "py65";
++    rev = "refs/tags/${version}";
++    hash = "sha256-WLs3TAZovuphWZIvMvM3CZnqg1aZfMF4Yrqw46k+bLA=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace py65/tests/test_monitor.py \
++          --replace "test_argv_rom" "dont_test_argv_rom" \
++          --replace "test_argv_combination_rom_mpu" "dont_test_argv_combination_rom_mpu"
++  '';
++
+   meta = with lib; {
+     homepage = "https://py65.readthedocs.io/";
+     description = "Emulate 6502-based microcomputer systems in Python";
+@@ -20,6 +34,6 @@ buildPythonApplication rec {
+       for interacting with the simulated 6502-based system.
+     '';
+     license = licenses.bsd3;
 -    maintainers = with maintainers; [ AndersonTorres ];
--  };
--}
-diff --git a/pkgs/development/python-modules/py65/default.nix b/pkgs/development/python-modules/py65/default.nix
-new file mode 100644
-index 000000000000..66ba3cdf4b41
---- /dev/null
-+++ b/pkgs/development/python-modules/py65/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchPypi, buildPythonApplication }:
++    maintainers = with maintainers; [ AndersonTorres tomasajt ];
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e12b14ef588d..43561bb9c6a1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7913,6 +7913,8 @@ self: super: with self; {
+ 
+   py-nextbusnext = callPackage ../development/python-modules/py-nextbusnext { };
+ 
++  py65 = callPackage ../development/python-modules/py65 { };
 +
-+buildPythonApplication rec {
-+  pname = "py65";
-+  version = "1.1.0";
-+  format = "wheel";
-+
-+  src = fetchPypi {
-+    inherit pname version format;
-+    sha256 = "Q7rjiHJ/Ew985vut/8fVAf/wWYW5aBPSvNPm8A6g1zg=";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://py65.readthedocs.io/";
-+    description = "Emulate 6502-based microcomputer systems in Python";
-+    longDescription = ''
-+      Py65 includes a program called Py65Mon that functions as a machine
-+      language monitor. This kind of program is sometimes also called a
-+      debugger. Py65Mon provides a command line with many convenient commands
-+      for interacting with the simulated 6502-based system.
-+    '';
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+  };
-+}
+   pyaehw4a1 = callPackage ../development/python-modules/pyaehw4a1 { };
+ 
+   pyatag = callPackage ../development/python-modules/pyatag { };
