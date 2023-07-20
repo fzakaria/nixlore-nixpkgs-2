@@ -1,18 +1,19 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Musescore 4.1.0 segfault on launch
-Date: Thu, 20 Jul 2023 17:48:27 +0000
-Message-ID: <244409.c1644344892@nixpkgs.nixlore.dev>
-In-Reply-To: <244409@nixpkgs.nixlore.dev>
-References: <244409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sanoid: 2.1.0 -> 2.2.0
+Date: Thu, 20 Jul 2023 17:53:25 +0000
+Message-ID: <244536.c1644351092@nixpkgs.nixlore.dev>
+In-Reply-To: <244536@nixpkgs.nixlore.dev>
+References: <244536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244409#issuecomment-1644344892
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244536#issuecomment-1644351092
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, removing those directories did not fix the crash for me.
-One thing to note is that I hear a buzzing sound in my speakers for ~1s before crashing. Unsure if that is relevant info.
+Result of `nixpkgs-review pr 244536` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Could the issue be some incompatibility with some system configuration?
+  1 package built:
+
+- sanoid
