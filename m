@@ -1,14 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.wyoming: 0.0.1 -> 1.1.0
-Date: Thu, 20 Jul 2023 19:58:44 +0000
-Message-ID: <244559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.syrupy: 4.0.2 -> 4.0.7
+Date: Thu, 20 Jul 2023 19:58:55 +0000
+Message-ID: <244560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244560
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Diff: https://github.com/tophat/syrupy/compare/refs/tags/v4.0.2...v4.0.7
+
+Changelog: https://github.com/tophat/syrupy/releases/tag/v4.0.7
 
 ###### Description of changes
 
@@ -34,5 +38,5 @@ Content-Transfer-Encoding: 8bit
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244559
-base-commit: a8d2a6d0a765e96afd5b2d13c1f95afd364af110
+GitHub: https://github.com/NixOS/nixpkgs/pull/244560
+base-commit: ebaae879a74f772ecc827d264e37960087a4b182
