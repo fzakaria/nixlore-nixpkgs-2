@@ -1,15 +1,15 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] iperf: 3.13 -> 3.14
-Date: Thu, 20 Jul 2023 07:33:56 +0000
-Message-ID: <244430.merged.1689838436@nixpkgs.nixlore.dev>
-In-Reply-To: <244430@nixpkgs.nixlore.dev>
-References: <244430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] iperf: apply patch for CVE-2023-38403
+Date: Thu, 20 Jul 2023 07:34:24 +0000
+Message-ID: <244368.c1643425636@nixpkgs.nixlore.dev>
+In-Reply-To: <244368@nixpkgs.nixlore.dev>
+References: <244368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244368#issuecomment-1643425636
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 05ad53d5c506cb199dc24ab418ca44b517f67a78.
+#244430 dealt with the security-relevant version bump, but I also merged that now
