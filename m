@@ -1,29 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Thu, 20 Jul 2023 19:39:35 +0000
-Message-ID: <243459.rc1269890414@nixpkgs.nixlore.dev>
-In-Reply-To: <243459.patch.d8e740ab9ebb@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev> <243459.patch.d8e740ab9ebb@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 19:48:47 +0000
+Message-ID: <243459.rc1269898302@nixpkgs.nixlore.dev>
+In-Reply-To: <243459.patch.fd18043cc185@nixpkgs.nixlore.dev>
+References: <243459@nixpkgs.nixlore.dev> <243459.patch.fd18043cc185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1269890414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1269898302
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coredis/default.nix b/pkgs/development/python-modules/coredis/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/servers/misc/irrd/default.nix b/pkgs/servers/misc/irrd/default.nix
+> @@ -0,0 +1,159 @@
 > [...]
-> +    "tests/test_lru_cache.py"
-> +    "tests/test_parsers.py"
-> +    "tests/test_retry.py"
-> +    "tests/test_utils.py"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    changelog = "https://github.com/alisaifee/coredis/blob/${version}/HISTORY.rst";
+> +      ariadne = prev.ariadne.overridePythonAttrs (oldAttrs: rec {
+> +        version = "0.17.1";
+> +        src = fetchPypi {
+> +          inherit (oldAttrs) pname;
+> +          inherit version;
+> +          hash = "sha256-B98wl/NkNOyq99AKsVQem9TZ0meOnvg7IdWIEAI2vy8=";
+> +        };
+> +        buildInputs = with final; [
 
 ```suggestion
-    changelog = "https://github.com/alisaifee/coredis/blob/${src.rev}/HISTORY.rst";
+        nativeBuildInputs = with final; [
 ```
