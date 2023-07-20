@@ -1,15 +1,40 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] Merge pull request #245191 from NixOS/backport-240360-to-release-23.05
-Date: Thu, 20 Jul 2023 10:55:07 +0000
-Message-ID: <244474.patch.2ae09aa655e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] linux: 4.19.288 -> 4.19.289
+Date: Thu, 20 Jul 2023 10:55:08 +0000
+Message-ID: <244474.patch.68ff3000eae2@nixpkgs.nixlore.dev>
 In-Reply-To: <244474@nixpkgs.nixlore.dev>
 References: <244474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244474/commits/2ae09aa655e54cfe76ced24cc036aa368a47d5d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244474/commits/68ff3000eae2a6291b9ba284e756c62adb058f38
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2ae09aa655e54cfe76ced24cc036aa368a47d5d7 is a merge and has no patch of its own.]
+(cherry picked from commit 16c27410de37364f08f2997231727089b29f23cb)
+---
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index 47c8cc9cbe05..e71cdee98da8 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.19.288";
++  version = "4.19.289";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = versions.pad 3 version;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1sz3jp6kx0axdwp0wsq903q1090rbav9d12m5128335m8p2d1srk";
++    sha256 = "1cx33aa9v2071gixvp68pqpp4vxcx61dqg04rf6xns1qg48p93qi";
+   };
+ } // (args.argsOverride or {}))
