@@ -1,17 +1,19 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.altair: 4.2.2 -> 5.0.1
-Date: Thu, 20 Jul 2023 14:08:56 +0000
-Message-ID: <237915.c1643996845@nixpkgs.nixlore.dev>
-In-Reply-To: <237915@nixpkgs.nixlore.dev>
-References: <237915@nixpkgs.nixlore.dev>
+Subject: Re: vscode/vscodium: Random crashes
+Date: Thu, 20 Jul 2023 14:46:42 +0000
+Message-ID: <237978.c1644060953@nixpkgs.nixlore.dev>
+In-Reply-To: <237978@nixpkgs.nixlore.dev>
+References: <237978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237915#issuecomment-1643996845
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1644060953
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please change the commit adding you as a maintainer to `maintainers: add vinetos` otherwise this looks good.
+With `WAYLAND_DEBUG=1` I've noticed the following line just before the crash:
 
-Done
+> [ 538494.774] wl_display@1.error(wl_surface@50, 2, "Buffer size (204x59) must be an integer multiple of the buffer_scale (2).")
+
+This gets triggered by trying to drag a editor tab, presumably because the draggable preview uses an invalid dimension.
