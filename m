@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] standardnotes: 3.166.9 -> 3.167.2
-Date: Thu, 20 Jul 2023 10:55:42 +0000
-Message-ID: <244474.patch.1b203fb84305@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Merge pull request #245523 from NixOS/backport-245140-to-release-23.05
+Date: Thu, 20 Jul 2023 10:55:43 +0000
+Message-ID: <244474.patch.f3fbbc36b4e1@nixpkgs.nixlore.dev>
 In-Reply-To: <244474@nixpkgs.nixlore.dev>
 References: <244474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244474/commits/1b203fb8430567e5a1504becd8f4eac6eba8044e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244474/commits/f3fbbc36b4e179a5985b9ab12624e9dfe7989341
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 43ab7e5e485c35232c8af35cfac6e58d2362e0f4)
----
- pkgs/applications/editors/standardnotes/src.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/editors/standardnotes/src.json b/pkgs/applications/editors/standardnotes/src.json
-index 85e361f4813f..ab59232d859e 100644
---- a/pkgs/applications/editors/standardnotes/src.json
-+++ b/pkgs/applications/editors/standardnotes/src.json
-@@ -1,13 +1,13 @@
- {
--  "version": "3.166.9",
-+  "version": "3.167.2",
-   "deb": {
-     "x86_64-linux": {
--      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.166.9/standard-notes-3.166.9-linux-amd64.deb",
--      "hash": "sha512-D85W50K3jRBKhrPz3Wa9aClnHFMRPQ0YgP71uypfcCcuKVnKd3Ol1sFzsyMzl2uhB0aGOkpd2OB+OHceVFqmag=="
-+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.167.2/standard-notes-3.167.2-linux-amd64.deb",
-+      "hash": "sha512-xW08R1oZm8lw8Iap/TT29WJCagmcQNWXzdSDY8pArG9Fjv8nm+DcV6paVL35Hj35Dk9CJdf1KxeTRB9JW6u3dg=="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.166.9/standard-notes-3.166.9-linux-arm64.deb",
--      "hash": "sha512-pbBLqIaDjQoVGCOfpOxwjWRSMoQsefsYOHTRNTNlDDNO7DRUa/WeSbOYOgLJM5yGIBVXQoRmO7ycWfAWVAPIDQ=="
-+      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.167.2/standard-notes-3.167.2-linux-arm64.deb",
-+      "hash": "sha512-ua0lg6aK++RDi4WyCYygHoQasYD4+I21ip5To9ImMN072vJSyAoz9gxs8HBF+uEl4/uUBdlMCQHEioYMeJCwbw=="
-     }
-   }
- }
+[nixlore: commit f3fbbc36b4e179a5985b9ab12624e9dfe7989341 is a merge and has no patch of its own.]
