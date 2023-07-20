@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.islpy: 2023.1 -> 2023.1.2
-Date: Thu, 20 Jul 2023 03:44:23 +0000
-Message-ID: <244443.patch.6db3ad18610a@nixpkgs.nixlore.dev>
-In-Reply-To: <244443@nixpkgs.nixlore.dev>
-References: <244443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.anthropic: 0.2.10 -> 0.3.6
+Date: Thu, 20 Jul 2023 03:50:21 +0000
+Message-ID: <244377.c1643071365@nixpkgs.nixlore.dev>
+In-Reply-To: <244377@nixpkgs.nixlore.dev>
+References: <244377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244443/commits/6db3ad18610ac01e5cda59f8209ae2f799718a2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244377#issuecomment-1643071365
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/islpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+eagle eye
+I'll try to enable the checkPhase later.
 
-diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
-index 3ddea4879cc7..149aa4c9c14a 100644
---- a/pkgs/development/python-modules/islpy/default.nix
-+++ b/pkgs/development/python-modules/islpy/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "islpy";
--  version = "2023.1";
-+  version = "2023.1.2";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-QLkpCBF95OBOzPrBXmlzyhFMfq1bs2+S/8Z5n4oMekg=";
-+    sha256 = "sha256-NsNI1N9ZuNYWr1i3dl7hSaTP3jdsTYsIpoF98vrZG9Y=";
-   };
- 
-   postConfigure = ''
+Feel free to ignore the upper bound.
+I'll mark it as `broken = versionAtLeast pydantic.version "2"`.
