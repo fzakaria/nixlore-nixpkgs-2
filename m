@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 0.6.21 -> 0.6.23
-Date: Thu, 20 Jul 2023 23:03:53 +0000
-Message-ID: <244454.c1644764737@nixpkgs.nixlore.dev>
-In-Reply-To: <244454@nixpkgs.nixlore.dev>
-References: <244454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-actions-runner: init at 2.3.0
+Date: Thu, 20 Jul 2023 23:25:35 +0000
+Message-ID: <244552.c1644781822@nixpkgs.nixlore.dev>
+In-Reply-To: <244552@nixpkgs.nixlore.dev>
+References: <244552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244454#issuecomment-1644764737
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244552#issuecomment-1644781822
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can try to ping @NixOS/darwin-maintainers and see what they say ?
+I don't have the capacity to do that at this time.
