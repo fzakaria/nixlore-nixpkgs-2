@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python310Packages.pynina: 0.3.0 -> 0.3.1
-Date: Thu, 20 Jul 2023 17:25:04 +0000
-Message-ID: <244533.patch.423dbe4cb2e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python310Packages.gymnasium: 0.28.1 -> 0.29.0
+Date: Thu, 20 Jul 2023 17:25:05 +0000
+Message-ID: <244533.patch.d17441d10b5b@nixpkgs.nixlore.dev>
 In-Reply-To: <244533@nixpkgs.nixlore.dev>
 References: <244533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/423dbe4cb2e8a98dec0523fd79a58104f6e07ec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/d17441d10b5bd6cb6d7d7568fa15b16c4c4d1a4c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pynina/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gymnasium/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynina/default.nix b/pkgs/development/python-modules/pynina/default.nix
-index 1a981fa1852b..9384cefc6072 100644
---- a/pkgs/development/python-modules/pynina/default.nix
-+++ b/pkgs/development/python-modules/pynina/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/gymnasium/default.nix b/pkgs/development/python-modules/gymnasium/default.nix
+index 67f0ad094557..9926b3cfe915 100644
+--- a/pkgs/development/python-modules/gymnasium/default.nix
++++ b/pkgs/development/python-modules/gymnasium/default.nix
+@@ -14,13 +14,13 @@
  
  buildPythonPackage rec {
-   pname = "pynina";
--  version = "0.3.0";
-+  version = "0.3.1";
-   format = "setuptools";
+   pname = "gymnasium";
+-  version = "0.28.1";
++  version = "0.29.0";
  
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "PyNINA";
-     inherit version;
--    hash = "sha256-5+Mg3dPjMxEL2pgEeuR1TwiicIMHN6RO6G0SgbZm/eM=";
-+    hash = "sha256-HyOk3W95dEl+p8YGh3xP29HcvbncqxsUaWSQUiKgTWM=";
+   src = fetchFromGitHub {
+     owner = "Farama-Foundation";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-7rRF21H3IxbgmqxvtC370kr0exLgfg3e2tA3J49xuao=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-4YaEFEWSOTEdGgO1kSOleZQp7OrcOf+WAT/E0BWeoKI=";
    };
  
-   propagatedBuildInputs = [
+   format = "pyproject";
