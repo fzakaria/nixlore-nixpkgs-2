@@ -1,29 +1,28 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Thu, 20 Jul 2023 00:29:14 +0000
-Message-ID: <240498.rc1268809674@nixpkgs.nixlore.dev>
-In-Reply-To: <240498.rc1266003805@nixpkgs.nixlore.dev>
-References: <240498@nixpkgs.nixlore.dev> <240498.rc1266003805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.objgraph: 3.5.0 -> 3.6.0
+Date: Thu, 20 Jul 2023 06:38:35 +0000
+Message-ID: <240527.rc1268998547@nixpkgs.nixlore.dev>
+In-Reply-To: <240527.patch.ccbf91600960@nixpkgs.nixlore.dev>
+References: <240527@nixpkgs.nixlore.dev> <240527.patch.ccbf91600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1268809674
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240527#discussion_r1268998547
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-> @@ -1,66 +1,175 @@
-> [...]
-> +{
-> +  autoAddOpenGLRunpathHook,
-> +  autoPatchelfHook,
-> +  backendStdenv,
-> +  fetchurl,
-> +  lib,
-> +  lndir,
-> +  pkgsTargetTarget,
+> diff --git a/pkgs/development/python-modules/objgraph/default.nix b/pkgs/development/python-modules/objgraph/default.nix
+> @@ -11,14 +11,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "objgraph";
+> -  version = "3.5.0";
+> +  version = "3.6.0";
+>    format = "setuptools";
+>  
+>    disabled = pythonOlder "3.5" || isPyPy;
 
-@SomeoneSerge those comments are gold!
-
-I've decided to defer the thing until multi-arch support to try to get this PR back on track and ready to merge.
+```suggestion
+  disabled = pythonOlder "3.7" || isPyPy;
+```
