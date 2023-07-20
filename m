@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] iperf: apply patch for CVE-2023-38403
-Date: Thu, 20 Jul 2023 06:36:50 +0000
-Message-ID: <244368.closed.1689835010@nixpkgs.nixlore.dev>
-In-Reply-To: <244368@nixpkgs.nixlore.dev>
-References: <244368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-07-17
+Date: Thu, 20 Jul 2023 06:45:41 +0000
+Message-ID: <244111.c1643362450@nixpkgs.nixlore.dev>
+In-Reply-To: <244111@nixpkgs.nixlore.dev>
+References: <244111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244368
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111#issuecomment-1643362450
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+p11-kit cross-compilation:
+```
+configure: error: in `/build/source':
+configure: error: cannot run test program while cross compiling
+See `config.log' for more details
+```
+(will probably look closer later)
