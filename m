@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows: check NixOS/Nixpkgs manual builds for PRs to stable
-Date: Mon, 17 Jul 2023 00:28:08 +0000
-Message-ID: <224148.closed.1689553688@nixpkgs.nixlore.dev>
-In-Reply-To: <224148@nixpkgs.nixlore.dev>
-References: <224148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: 0.12.0 -> 1.0.1
+Date: Thu, 20 Jul 2023 01:10:21 +0000
+Message-ID: <224319.c1642960529@nixpkgs.nixlore.dev>
+In-Reply-To: <224319@nixpkgs.nixlore.dev>
+References: <224319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224148
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224319#issuecomment-1642960529
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No longer interested in this.
