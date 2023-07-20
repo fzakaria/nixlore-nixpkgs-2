@@ -1,15 +1,49 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] Merge pull request #245335 from NixOS/backport-245334-to-release-23.05
-Date: Thu, 20 Jul 2023 10:55:18 +0000
-Message-ID: <244474.patch.6dc93f0daec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] nixos/paperless: use toShellVars for paperless-manage
+Date: Thu, 20 Jul 2023 10:55:19 +0000
+Message-ID: <244474.patch.f9e764d7bbb4@nixpkgs.nixlore.dev>
 In-Reply-To: <244474@nixpkgs.nixlore.dev>
 References: <244474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244474/commits/6dc93f0daec55ee2f441da385aaf143863e3d671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244474/commits/f9e764d7bbb428eb15ba5cd339c2185448ac690c
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6dc93f0daec55ee2f441da385aaf143863e3d671 is a merge and has no patch of its own.]
+The homebrewed snippet didn't escape vars properly which is an issue because
+PAPERLESS_OCR_USER_ARGS requires a JSON string. This also meant a discrepancy
+between the services' env vars and paperless-manage's.
+
+Just use the correctly functioning library function for this instead.
+
+(cherry picked from commit 44f637aa8d933ec682b461877f12125d5857657c)
+---
+ nixos/modules/services/misc/paperless.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index afdc19532dce..b2b5c54db182 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -26,14 +26,11 @@ let
+     lib.mapAttrs (_: toString) cfg.extraConfig
+   );
+ 
+-  manage =
+-    let
+-      setupEnv = lib.concatStringsSep "\n" (mapAttrsToList (name: val: "export ${name}=\"${val}\"") env);
+-    in
+-    pkgs.writeShellScript "manage" ''
+-      ${setupEnv}
+-      exec ${pkg}/bin/paperless-ngx "$@"
+-    '';
++  manage = pkgs.writeShellScript "manage" ''
++    set -o allexport # Export the following env vars
++    ${lib.toShellVars env}
++    exec ${pkg}/bin/paperless-ngx "$@"
++  '';
+ 
+   # Secure the services
+   defaultServiceConfig = {
