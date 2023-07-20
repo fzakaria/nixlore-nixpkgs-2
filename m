@@ -1,78 +1,15 @@
-From: "renesat" <smol.ivan97@gmail.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.daqp: init at 0.5.1
-Date: Thu, 20 Jul 2023 17:18:37 +0000
-Message-ID: <244530.patch.50fb33075fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <244530@nixpkgs.nixlore.dev>
-References: <244530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flyctl: update to 0.1.62, disable autoupdate
+Date: Thu, 20 Jul 2023 17:18:56 +0000
+Message-ID: <244494.c1644302042@nixpkgs.nixlore.dev>
+In-Reply-To: <244494@nixpkgs.nixlore.dev>
+References: <244494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244530/commits/50fb33075fe65c661ccfa3e082502875b67189c3
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244494#issuecomment-1644302042
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/daqp/default.nix           | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/daqp/default.nix
-
-diff --git a/pkgs/development/python-modules/daqp/default.nix b/pkgs/development/python-modules/daqp/default.nix
-new file mode 100644
-index 000000000000..aa6326e29a9d
---- /dev/null
-+++ b/pkgs/development/python-modules/daqp/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  unittestCheckHook,
-+  cython,
-+}:
-+buildPythonPackage {
-+  pname = "daqp-python";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "darnstrom";
-+    repo = "daqp";
-+    rev = "5a15a3d16731d3d50f867218c1b281567db556fd";
-+    hash = "sha256-in7Ci/wM7i0csJ4XVfo1lboWOyfuuU+8E+TzGmMV3x0=";
-+  };
-+
-+  nativeBuildInputs = [unittestCheckHook];
-+
-+  propagatedBuildInputs = [cython];
-+
-+  postPatch = ''
-+    sed -i 's|../../../daqp|../..|' interfaces/daqp-python/setup.py
-+  '';
-+
-+  buildPhase = ''
-+    cd interfaces/daqp-python
-+    python setup.py bdist_wheel
-+  '';
-+
-+  meta = with lib; {
-+    description = "A dual active-set algorithm for convex quadratic programming";
-+    homepage = "https://github.com/darnstrom/daqp";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [renesat];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 127b6f008334..f1ba7ca50076 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2367,6 +2367,8 @@ self: super: with self; {
- 
-   daphne = callPackage ../development/python-modules/daphne { };
- 
-+  daqp = callPackage ../development/python-modules/daqp { };
-+
-   dasbus = callPackage ../development/python-modules/dasbus { };
- 
-   dash = callPackage ../development/python-modules/dash { };
+Hm, you're probably right. It's tricky when it's always 0.x.x :(
