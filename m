@@ -1,17 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mosquitto: leverage systemd credentials
-Date: Thu, 20 Jul 2023 18:42:39 +0000
-Message-ID: <244356.r1539847598@nixpkgs.nixlore.dev>
-In-Reply-To: <244356@nixpkgs.nixlore.dev>
-References: <244356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: unstable-2022-12-09 -> unstable-2023-05-26
+Date: Thu, 20 Jul 2023 18:51:59 +0000
+Message-ID: <244163.r1539891721@nixpkgs.nixlore.dev>
+In-Reply-To: <244163@nixpkgs.nixlore.dev>
+References: <244163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244356#pullrequestreview-1539847598
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244163#pullrequestreview-1539891721
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks reasonable overall!
+Approved.
 
-@ofborg test mosquitto
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
