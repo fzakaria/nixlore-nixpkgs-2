@@ -1,21 +1,30 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "deltachat-desktop: remove noop override"
-Date: Thu, 20 Jul 2023 20:00:46 +0000
-Message-ID: <244543.c1644522643@nixpkgs.nixlore.dev>
-In-Reply-To: <244543@nixpkgs.nixlore.dev>
-References: <244543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flux-led: 0.28.37 -> 1.0.0
+Date: Thu, 20 Jul 2023 20:05:52 +0000
+Message-ID: <244555.c1644528956@nixpkgs.nixlore.dev>
+In-Reply-To: <244555@nixpkgs.nixlore.dev>
+References: <244555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244543#issuecomment-1644522643
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244555#issuecomment-1644528956
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Again, there is no build failure.
+Result of `nixpkgs-review pr 244555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Edited the comment
+  12 packages built:
 
-> Deltachat-desktop relies on a specific version of libdeltachat because it needs to be compatible with the latter's jsonrpc API.
-
-And reverting #242425 does exactly what you want
+- home-assistant-component-tests.flux_led
+- home-assistant-component-tests.led_ble
+- ledfx
+- ledfx.dist
+- python310Packages.flux-led
+- python310Packages.flux-led.dist
+- python310Packages.led-ble
+- python310Packages.led-ble.dist
+- python311Packages.flux-led
+- python311Packages.flux-led.dist
+- python311Packages.led-ble
+- python311Packages.led-ble.dist
