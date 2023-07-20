@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.peaqevcore: 19.0.0 -> 19.0.1
-Date: Thu, 20 Jul 2023 16:19:12 +0000
-Message-ID: <244519.c1644217862@nixpkgs.nixlore.dev>
-In-Reply-To: <244519@nixpkgs.nixlore.dev>
-References: <244519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: unstable-2022-12-09 -> unstable-2023-05-26
+Date: Thu, 20 Jul 2023 16:22:59 +0000
+Message-ID: <244163.r1539654517@nixpkgs.nixlore.dev>
+In-Reply-To: <244163@nixpkgs.nixlore.dev>
+References: <244163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244519#issuecomment-1644217862
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244163#pullrequestreview-1539654517
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.peaqevcore
-- python310Packages.peaqevcore.dist
-- python311Packages.peaqevcore
-- python311Packages.peaqevcore.dist
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
