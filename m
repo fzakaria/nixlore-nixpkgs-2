@@ -1,15 +1,16 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtkradiant: unstable-2022-07-31 -> unstable-2023-04-24
-Date: Thu, 20 Jul 2023 16:49:16 +0000
-Message-ID: <244221.c1644259968@nixpkgs.nixlore.dev>
-In-Reply-To: <244221@nixpkgs.nixlore.dev>
-References: <244221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jesec-rtorrent: Add patch to prevent segfault
+Date: Thu, 20 Jul 2023 16:51:25 +0000
+Message-ID: <244416.c1644262845@nixpkgs.nixlore.dev>
+In-Reply-To: <244416@nixpkgs.nixlore.dev>
+References: <244416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244221#issuecomment-1644259968
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244416#issuecomment-1644262845
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because this isn't something *we* can fix I changed the version to `unstable-2023-04-24`
+Sorry, my mistake.
+I originally supposed jesec was built from unstable git, not from a tagged release. My idea was just release this and fetch later after upstream merge.
