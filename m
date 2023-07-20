@@ -1,32 +1,40 @@
-From: "return42" <return42@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] searxng: unstable-2023-06-26 -> unstable-2023-07-19, freeze version
-Date: Thu, 20 Jul 2023 11:17:42 +0000
-Message-ID: <244473.rc1269314784@nixpkgs.nixlore.dev>
-In-Reply-To: <244473.patch.c6b3caa1fdd8@nixpkgs.nixlore.dev>
-References: <244473@nixpkgs.nixlore.dev> <244473.patch.c6b3caa1fdd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages: update to latest
+Date: Thu, 20 Jul 2023 11:26:43 +0000
+Message-ID: <244482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244473#discussion_r1269314784
-X-GitHub-Login: return42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244482
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/searxng/default.nix b/pkgs/servers/web-apps/searxng/default.nix
-> @@ -3,24 +3,40 @@
-> [...]
-> +      commitAbbrev = builtins.substring 0 8 commit;
-> +    in
-> +    ''
-> +      export SEARX_DEBUG="true";
-> +
-> +      cat > searx/version_frozen.py <<EOF
-> +      VERSION_STRING="${versionString}+${commitAbbrev}"
-> +      VERSION_TAG="${versionString}+${commitAbbrev}"
+###### Description of changes
 
-Is `${versionString}` replaced by the nixos package version (`unstable-2023-07-19` from above)?
+adds dotenv-cli and updates the nodePackages to latest
 
-If so you might run into trouble with [PEP-440 Version scheme](https://peps.python.org/pep-0440/#version-scheme) .. in the past we (SearXNG team) we had some trouble with the version scheme accepted by pip and other versioning tools (that implement strict PEP-440' versions scheme).
+###### Things done
 
-- https://github.com/searxng/searxng/pull/2122
-- https://github.com/searxng/searxng/pull/2117
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244482
+base-commit: faa1bc7353d7c0cbd92cb6bf25e794ee2e0b8282
