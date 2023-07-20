@@ -1,31 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dryya" <dryya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: statically link against magma
-Date: Thu, 20 Jul 2023 14:43:18 +0000
-Message-ID: <238465.rc1269568844@nixpkgs.nixlore.dev>
-In-Reply-To: <238465.patch.e5c51a38d937@nixpkgs.nixlore.dev>
-References: <238465@nixpkgs.nixlore.dev> <238465.patch.e5c51a38d937@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
+Date: Thu, 20 Jul 2023 15:23:23 +0000
+Message-ID: <238416.c1644128672@nixpkgs.nixlore.dev>
+In-Reply-To: <238416@nixpkgs.nixlore.dev>
+References: <238416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238465#discussion_r1269568844
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1644128672
+X-GitHub-Login: dryya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12319,6 +12319,10 @@ self: super: with self; {
->  
->    torch = callPackage ../development/python-modules/torch {
->      cudaSupport = pkgs.config.cudaSupport or false;
-> +    magma =
-> +      if pkgs.config.cudaSupport or false
-> +      then pkgs.magma-cuda-static
-> +      else pkgs.magma;
+While using 24 might work on amdgpu, it seems to still be broken on nvidia (with sway, nixos-unstable). With `(element-desktop.override {electron = electron_24;})` I get
+```
+MESA-LOADER: failed to retrieve device information
+MESA-LOADER: failed to open nvidia-drm: /run/opengl-driver/lib/dri/nvidia-drm_dri.so: cannot open shared object file: Permission denied (search paths /run/opengl-driver/lib/dri, suffix _dri)
+MESA-LOADER: failed to open zink: /run/opengl-driver/lib/dri/zink_dri.so: cannot open shared object file: Permission denied (search paths /run/opengl-driver/lib/dri, suffix _dri)
+MESA-LOADER: failed to open kms_swrast: /run/opengl-driver/lib/dri/kms_swrast_dri.so: cannot open shared object file: Permission denied (search paths /run/opengl-driver/lib/dri, suffix _dri)
+MESA-LOADER: failed to open swrast: /run/opengl-driver/lib/dri/swrast_dri.so: cannot open shared object file: Permission denied (search paths /run/opengl-driver/lib/dri, suffix _dri)
+```
+which someone else reported happening with webcord: https://github.com/SpacingBat3/WebCord/issues/433.
+With `--ozone-platform=x11` I get the same error and a black window instead of no window.
 
-Should we move this down to package definition?
-With the current approach,
+The same error was reported in this repo in April: https://github.com/NixOS/nixpkgs/issues/224332#issuecomment-1519033918
 
-- 👍🏻 `(import <nixpkgs> { config.cudaSupport = true; }).torch` correctly uses static magma
-- 👎🏻 `(import <nixpkgs> { }).torch.override { cudaSupport = true; }` uses shared magma
-
-Lowering the defaults to package-level, the second expression would also use static magma
+Edit: It does seem to work with `--disable-gpu` though.
