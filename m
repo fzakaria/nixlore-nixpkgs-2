@@ -1,69 +1,49 @@
-From: "David Arnold" <david.arnold@iohk.io>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-youtube: 0.9.0 -> 0.9.1
-Date: Thu, 20 Jul 2023 20:56:17 +0000
-Message-ID: <244573.patch.1a0609341002@nixpkgs.nixlore.dev>
-In-Reply-To: <244573@nixpkgs.nixlore.dev>
-References: <244573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unpoller: 2.7.14 -> 2.7.20
+Date: Thu, 20 Jul 2023 21:01:33 +0000
+Message-ID: <244574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244573/commits/1a0609341002775e240fefc452d350e2498ec55c
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244574
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-youtube/default.nix | 24 ++-----------------
- 1 file changed, 2 insertions(+), 22 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/python-youtube/default.nix b/pkgs/development/python-modules/python-youtube/default.nix
-index bab4d1456298..f9a0841fdcba 100644
---- a/pkgs/development/python-modules/python-youtube/default.nix
-+++ b/pkgs/development/python-modules/python-youtube/default.nix
-@@ -11,19 +11,17 @@
- }:
- buildPythonPackage rec {
-   pname = "python-youtube";
--  version = "0.9.0";
-+  version = "0.9.1";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "sns-sdks";
-     repo = "python-youtube";
-     rev = "v${version}";
--    hash = "sha256-uimipYgf8nfYd1J/K6CStbzIkQiRSosu7/yOfgXYCks=";
-+    hash = "sha256-PbPdvUv7I9NKW6w4OJbiUoRNVJ1SoXychSXBH/y5nzY=";
-   };
- 
-   postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "poetry.masonry.api" "poetry.core.masonry.api"
-     substituteInPlace pytest.ini \
-       --replace "--cov=pyyoutube" "" \
-       --replace "--cov-report xml" ""
-@@ -47,24 +45,6 @@ buildPythonPackage rec {
-     responses
-   ];
- 
--  disabledTests = [
--    # On both tests, upstream compares a string to an integer
--
--    /*
--      python3.10-python-youtube> >       self.assertEqual(m.viewCount, "160361638")
--      python3.10-python-youtube> E       AssertionError: 160361638 != '160361638'
--      python3.10-python-youtube> tests/models/test_channel.py:62: AssertionError
--    */
--    "testChannelStatistics"
--
--    /*
--      python3.10-python-youtube> >       self.assertEqual(m.viewCount, "8087")
--      python3.10-python-youtube> E       AssertionError: 8087 != '8087'
--      python3.10-python-youtube> tests/models/test_videos.py:76: AssertionError
--    */
--    "testVideoStatistics"
--  ];
--
-   meta = with lib; {
-     description = "A simple Python wrapper around for YouTube Data API";
-     homepage = "https://github.com/sns-sdks/python-youtube";
+Mainly minor changes but includes unifi lib bump.
+
+https://github.com/unpoller/unpoller/compare/v2.7.14...v2.7.20
+
+https://github.com/unpoller/unpoller/releases/tag/v2.7.20
+https://github.com/unpoller/unpoller/releases/tag/v2.7.19
+https://github.com/unpoller/unpoller/releases/tag/v2.7.18
+https://github.com/unpoller/unpoller/releases/tag/v2.7.17
+https://github.com/unpoller/unpoller/releases/tag/v2.7.16
+(2.7.15 removed)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244574
+base-commit: 5715a24aed375e171945073cfe5b205644056fca
