@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Jumail" <Jumail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gogs: fix deprecations for 0.13.0
-Date: Thu, 20 Jul 2023 14:57:11 +0000
-Message-ID: <243704.r1539473686@nixpkgs.nixlore.dev>
-In-Reply-To: <243704@nixpkgs.nixlore.dev>
-References: <243704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.ProcDaemon: init at 0.23
+Date: Thu, 20 Jul 2023 15:01:07 +0000
+Message-ID: <243809.c1644087692@nixpkgs.nixlore.dev>
+In-Reply-To: <243809@nixpkgs.nixlore.dev>
+References: <243809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243704#pullrequestreview-1539473686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243809#issuecomment-1644087692
+X-GitHub-Login: Jumail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hi stigtsp!
 
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
+Thanks for the response. I have updated everything according to the contributing guideline. 
+
+According to the guideline it says ```meta.maintainers``` must be set, but since i'm not a maintainer of the project and other perl packages don't seem to have maintainers set, I'm not sure what to insert there. Let me know if that needs to be updated.
