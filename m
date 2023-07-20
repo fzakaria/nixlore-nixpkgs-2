@@ -1,16 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix ukify (to cross compile)
-Date: Thu, 20 Jul 2023 20:54:37 +0000
-Message-ID: <244531.c1644592482@nixpkgs.nixlore.dev>
-In-Reply-To: <244531@nixpkgs.nixlore.dev>
-References: <244531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-cli: 0.6.1 -> 0.8.0-unstable-2023-10-11
+Date: Thu, 20 Jul 2023 20:55:40 +0000
+Message-ID: <244417.rc1269953627@nixpkgs.nixlore.dev>
+In-Reply-To: <244417.rc1268714754@nixpkgs.nixlore.dev>
+References: <244417@nixpkgs.nixlore.dev> <244417.rc1268714754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244531#issuecomment-1644592482
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244417#discussion_r1269953627
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`--stub="${systemdUkify}/lib/systemd/boot/efi/linux${efiArch}.efi.stub" \` needs to be 
-`--stub="${config.systemd.package}/lib/systemd/boot/efi/linux${efiArch}.efi.stub" \`
+> diff --git a/pkgs/applications/version-management/radicle-cli/default.nix b/pkgs/applications/version-management/radicle-cli/default.nix
+> @@ -2,86 +2,38 @@
+> [...]
+> -  ];
+> -  preCheck = ''
+> -    eval $(ssh-agent)
+> -  '';
+> -
+> -  passthru.tests = {
+> -    version = testers.testVersion { package = radicle-cli; };
+> -  };
+
+What does this do? :)
