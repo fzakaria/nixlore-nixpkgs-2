@@ -1,29 +1,26 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: consider: mpv should use ffmpeg-full to include things like v4l2 support, etc
-Date: Thu, 20 Jul 2023 20:18:55 +0000
-Message-ID: <244565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.msoffcrypto-tool: 5.0.1 -> 5.1.1
+Date: Thu, 20 Jul 2023 20:23:07 +0000
+Message-ID: <244561.c1644552576@nixpkgs.nixlore.dev>
+In-Reply-To: <244561@nixpkgs.nixlore.dev>
+References: <244561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244565
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244561#issuecomment-1644552576
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 244561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Trying to use mpv to decode v4l2 doesn't work:
-```
-nu> ssh $"cole@(^tailscale ip --4 rocky)" "dd if=/dev/video0" | mpv av://v4l2:/dev/stdin                                                                                    
-[lavf] Unknown lavf format v4l2                                                                                                                                             
-Failed to recognize file format.   
-```
+  8 packages built:
 
-I suspect this is because mpv pull in ffmpeg_5 and doesn't set it to have full deps, so the ffmpeg in mpv doesn't have v4l2 support.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Try to use mpv with  v4l2.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/244565
+- msoffcrypto-tool (python310Packages.msoffcrypto-tool)
+- msoffcrypto-tool.dist (python310Packages.msoffcrypto-tool.dist)
+- oletools (python310Packages.oletools)
+- oletools.dist (python310Packages.oletools.dist)
+- python311Packages.msoffcrypto-tool
+- python311Packages.msoffcrypto-tool.dist
+- python311Packages.oletools
+- python311Packages.oletools.dist
