@@ -1,40 +1,78 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "renesat" <smol.ivan97@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.daqp: init at 0.5.1
-Date: Thu, 20 Jul 2023 17:18:36 +0000
-Message-ID: <244530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.daqp: init at 0.5.1
+Date: Thu, 20 Jul 2023 17:18:37 +0000
+Message-ID: <244530.patch.50fb33075fe6@nixpkgs.nixlore.dev>
+In-Reply-To: <244530@nixpkgs.nixlore.dev>
+References: <244530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244530/commits/50fb33075fe65c661ccfa3e082502875b67189c3
 X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A dual active-set algorithm for convex quadratic programming. Python interfece of https://github.com/darnstrom/daqp.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244530
-base-commit: f7bb884c13d4ceb4cdb71fa59f212e732e1b798a
+ .../python-modules/daqp/default.nix           | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/daqp/default.nix
+
+diff --git a/pkgs/development/python-modules/daqp/default.nix b/pkgs/development/python-modules/daqp/default.nix
+new file mode 100644
+index 000000000000..aa6326e29a9d
+--- /dev/null
++++ b/pkgs/development/python-modules/daqp/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildPythonPackage,
++  unittestCheckHook,
++  cython,
++}:
++buildPythonPackage {
++  pname = "daqp-python";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "darnstrom";
++    repo = "daqp";
++    rev = "5a15a3d16731d3d50f867218c1b281567db556fd";
++    hash = "sha256-in7Ci/wM7i0csJ4XVfo1lboWOyfuuU+8E+TzGmMV3x0=";
++  };
++
++  nativeBuildInputs = [unittestCheckHook];
++
++  propagatedBuildInputs = [cython];
++
++  postPatch = ''
++    sed -i 's|../../../daqp|../..|' interfaces/daqp-python/setup.py
++  '';
++
++  buildPhase = ''
++    cd interfaces/daqp-python
++    python setup.py bdist_wheel
++  '';
++
++  meta = with lib; {
++    description = "A dual active-set algorithm for convex quadratic programming";
++    homepage = "https://github.com/darnstrom/daqp";
++    license = licenses.mit;
++    maintainers = with maintainers; [renesat];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 127b6f008334..f1ba7ca50076 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2367,6 +2367,8 @@ self: super: with self; {
+ 
+   daphne = callPackage ../development/python-modules/daphne { };
+ 
++  daqp = callPackage ../development/python-modules/daqp { };
++
+   dasbus = callPackage ../development/python-modules/dasbus { };
+ 
+   dash = callPackage ../development/python-modules/dash { };
