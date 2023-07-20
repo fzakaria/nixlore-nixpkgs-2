@@ -1,41 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.18.14 -> 0.18.15
-Date: Thu, 20 Jul 2023 13:20:52 +0000
-Message-ID: <244491.patch.709083f28053@nixpkgs.nixlore.dev>
-In-Reply-To: <244491@nixpkgs.nixlore.dev>
-References: <244491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.islpy: 2023.1 -> 2023.1.2
+Date: Thu, 20 Jul 2023 13:24:06 +0000
+Message-ID: <244443.merged.1689859446@nixpkgs.nixlore.dev>
+In-Reply-To: <244443@nixpkgs.nixlore.dev>
+References: <244443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244491/commits/709083f280530f66a702e7739f4b892056a6184c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244443
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/evanw/esbuild/compare/v0.18.14...v0.18.15
-
-Changelog: https://github.com/evanw/esbuild/blob/v0.18.15/CHANGELOG.md
----
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index 4ced87e14f5c..45a781b0544e 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.18.14";
-+  version = "0.18.15";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    hash = "sha256-E7ISDRRJKAQZkNLvyTMMUABqHHK7aupoOPAMoL8EXHc=";
-+    hash = "sha256-JvGtLz9YqRQdCY2jff7T9xUeQ2+GCA/coI4MIBPupDc=";
-   };
- 
-   vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+Merged into master as 1afd4dbfe58f5dcef5ae182172d027ef251aed4c.
