@@ -1,42 +1,40 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergei Lukianov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sanoid: 2.1.0 -> 2.2.0
-Date: Thu, 20 Jul 2023 17:44:21 +0000
-Message-ID: <244536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sanoid: 2.1.0 -> 2.2.0
+Date: Thu, 20 Jul 2023 17:44:22 +0000
+Message-ID: <244536.patch.f354d6d950f2@nixpkgs.nixlore.dev>
+In-Reply-To: <244536@nixpkgs.nixlore.dev>
+References: <244536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244536/commits/f354d6d950f2f3c216f254c0f244eedf4ee0fc53
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-2+ years w/o releases, there are few very nice features added like snapshots holding and remote deletion
-
-https://github.com/jimsalterjrs/sanoid/releases/tag/v2.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+2+ years w/o releases, there are few very nice features added like
+snapshots holding and remote deletion
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244536
-base-commit: 14cc255189a3862bde6dba8e72685c6c17e91934
+ pkgs/tools/backup/sanoid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/sanoid/default.nix b/pkgs/tools/backup/sanoid/default.nix
+index d2b37615e903..a215a9f3180f 100644
+--- a/pkgs/tools/backup/sanoid/default.nix
++++ b/pkgs/tools/backup/sanoid/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sanoid";
+-  version = "2.1.0";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jimsalterjrs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "12g5cjx34ys6ix6ivahsbr3bbbi1fmjwdfdk382z6q71w3pyxxzf";
++    sha256 = "sha256-qfRGZ10fhLL4tJL97VHrdOkO/4OVpa087AsL9t8LMmk=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
