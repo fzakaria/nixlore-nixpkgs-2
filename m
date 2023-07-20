@@ -1,12 +1,12 @@
 From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] vulkan-sdk: 1.3.254 -> 1.3.257
-Date: Thu, 20 Jul 2023 09:49:01 +0000
-Message-ID: <243780.rc1269223036@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 09:50:22 +0000
+Message-ID: <243780.rc1269224580@nixpkgs.nixlore.dev>
 In-Reply-To: <243780.rc1265573686@nixpkgs.nixlore.dev>
 References: <243780@nixpkgs.nixlore.dev> <243780.rc1265573686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780#discussion_r1269223036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780#discussion_r1269224580
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-hh/lCXSKq8xmygVsFFOGu79DvBvBPcc1l1e5wQskK7M=";
 > +    hash = "sha256-YsFhSgL/2YPq0Cbs9rFWzUf17UCfwrqLnhx7AmNNR1M=";
 
-> The tag in question does not seem to exist.
-
-They don't tag, they make branches every time instead of creating a tag, but the branches are frozen in time (is like they don't like using git tags :face_exhaling: )
+To be clear, I didn't come up with those branches by myself, those are the references they use in a json included in the json-validation-layers project.
