@@ -1,24 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mosquitto: leverage systemd credentials
-Date: Thu, 20 Jul 2023 18:41:02 +0000
-Message-ID: <244356.rc1269837472@nixpkgs.nixlore.dev>
-In-Reply-To: <244356.patch.533ff8546ba1@nixpkgs.nixlore.dev>
-References: <244356@nixpkgs.nixlore.dev> <244356.patch.533ff8546ba1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.path.splitRoot`: init
+Date: Thu, 20 Jul 2023 18:42:21 +0000
+Message-ID: <244358.c1644418634@nixpkgs.nixlore.dev>
+In-Reply-To: <244358@nixpkgs.nixlore.dev>
+References: <244358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244356#discussion_r1269837472
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244358#issuecomment-1644418634
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
-> @@ -102,14 +110,25 @@ let
->          message = "Cannot set more than one password option for user ${n} in ${prefix}";
->        }) users;
->  
-> -  makePasswordFile = users: path:
-> +  listenerScope = index: "listener-${toString index}";
-> +  userCredentialID = prefix: user: credential: "${prefix}-${user}-${credential}";
+I fixed the bug in nixdoc that removed all indentation: https://github.com/nix-community/nixdoc/pull/62
 
-would prefer to keep user names out of this. numbering them instead is going to be less likely to cause problems for very long user names, weird characters etc
+That was just too annoying when we're trying to have some nice formatting in the docs!
