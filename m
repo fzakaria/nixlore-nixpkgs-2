@@ -1,49 +1,27 @@
 From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Update slither-analyzier & crytic-compiler & echidna
-Date: Thu, 20 Jul 2023 18:50:38 +0000
-Message-ID: <230067.rc1269845747@nixpkgs.nixlore.dev>
-In-Reply-To: <230067.rc1265863219@nixpkgs.nixlore.dev>
-References: <230067@nixpkgs.nixlore.dev> <230067.rc1265863219@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 19:43:54 +0000
+Message-ID: <230067.c1644502085@nixpkgs.nixlore.dev>
+In-Reply-To: <230067@nixpkgs.nixlore.dev>
+References: <230067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230067#discussion_r1269845747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230067#issuecomment-1644502085
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-> @@ -18,27 +19,31 @@ buildPythonPackage rec {
-> [...]
->    ];
->  
->    # Test require network access
->    doCheck = false;
->  
-> +  # required for import check to work
-> +  # PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
-> +  env.HOME = "/tmp";
+Result of `nixpkgs-review pr 230067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-see: pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
+  9 packages built:
 
-```
-# Setup hook for checking whether Python imports succeed
-echo "Sourcing python-imports-check-hook.sh"
-
-pythonImportsCheckPhase () {
-    echo "Executing pythonImportsCheckPhase"
-
-    if [ -n "$pythonImportsCheck" ]; then
-        echo "Check whether the following modules can be imported: $pythonImportsCheck"
-        export PYTHONPATH="$out/@pythonSitePackages@:$PYTHONPATH"
-        ( cd $out && eval "@pythonCheckInterpreter@ -c 'import os; import importlib; list(map(lambda mod: importlib.import_module(mod), os.environ[\"pythonImportsCheck\"].split()))'" )
-    fi
-}
-
-if [ -z "${dontUsePythonImportsCheck-}" ]; then
-    echo "Using pythonImportsCheckPhase"
-    preDistPhases+=" pythonImportsCheckPhase"
-fi
-```
-
-I honestly don't know how to fix it, and I will let it be for now.
+- echidna
+- python310Packages.crytic-compile
+- python310Packages.crytic-compile.dist
+- slither-analyzer (python310Packages.slither-analyzer)
+- slither-analyzer.dist (python310Packages.slither-analyzer.dist)
+- python311Packages.crytic-compile
+- python311Packages.crytic-compile.dist
+- python311Packages.slither-analyzer
+- python311Packages.slither-analyzer.dist
