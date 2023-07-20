@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "6hD77QdX" <6hD77QdX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyload-ng: init at 0.5.0b3.dev72
-Date: Thu, 20 Jul 2023 12:25:48 +0000
-Message-ID: <242260.merged.1689855948@nixpkgs.nixlore.dev>
-In-Reply-To: <242260@nixpkgs.nixlore.dev>
-References: <242260@nixpkgs.nixlore.dev>
+Subject: Re: Package request: feishin
+Date: Thu, 20 Jul 2023 13:03:54 +0000
+Message-ID: <242373.c1643890178@nixpkgs.nixlore.dev>
+In-Reply-To: <242373@nixpkgs.nixlore.dev>
+References: <242373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242260
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242373#issuecomment-1643890178
+X-GitHub-Login: 6hD77QdX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffaadc7b70686e25af496c5ec2c4491ad3656b94.
+Indeed. Feishin is a complete rewrite of Sonixd by the same developer.
+
+From: https://github.com/jeffvli/sonixd
+
+> NOTICE: Maintenance Mode
+> The application is undergoing a full rewrite under the name Feishin. [Check it out here!](https://github.com/jeffvli/feishin)
+> 
+> Sonixd has entered maintenance mode as of 0.15.4. Only breaking bugs will be fixed. The application will continue to be available for download and use, but no new features will be added. The application will be maintained until the rewrite is complete.
