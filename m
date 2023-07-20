@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-common: 0.8.15 -> 0.8.23
-Date: Thu, 20 Jul 2023 05:58:51 +0000
-Message-ID: <244051.closed.1689832731@nixpkgs.nixlore.dev>
-In-Reply-To: <244051@nixpkgs.nixlore.dev>
-References: <244051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] betterbird: inherit from correct thunderbird
+Date: Thu, 20 Jul 2023 06:24:16 +0000
+Message-ID: <243557.merged.1689834256@nixpkgs.nixlore.dev>
+In-Reply-To: <243557@nixpkgs.nixlore.dev>
+References: <243557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244051
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243557
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-23.05 as 9917cdb1a770c9d79db86cda80eb1d4883c86f2c.
