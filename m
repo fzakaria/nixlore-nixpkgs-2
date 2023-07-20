@@ -1,42 +1,37 @@
-From: "Frothy" <76622149+FrothyMarrow@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] spicetify-cli: 2.20.3 -> 2.21.0
-Date: Thu, 20 Jul 2023 17:24:48 +0000
-Message-ID: <244533.patch.a7de3966fa84@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] grpc_cli: 1.56.1 -> 1.56.2
+Date: Thu, 20 Jul 2023 17:24:49 +0000
+Message-ID: <244533.patch.227e851dbacb@nixpkgs.nixlore.dev>
 In-Reply-To: <244533@nixpkgs.nixlore.dev>
 References: <244533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/a7de3966fa8459ae2f7355383dc98316493afd1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/227e851dbacbf4aa9564fa4ac190af277dfe7a2f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/spicetify-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/grpc_cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
-index 9713be07e52f..55d9678edd43 100644
---- a/pkgs/applications/misc/spicetify-cli/default.nix
-+++ b/pkgs/applications/misc/spicetify-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/networking/grpc_cli/default.nix b/pkgs/tools/networking/grpc_cli/default.nix
+index 8340eb1824c5..1d22b6cd17bb 100644
+--- a/pkgs/tools/networking/grpc_cli/default.nix
++++ b/pkgs/tools/networking/grpc_cli/default.nix
+@@ -2,12 +2,12 @@
  
- buildGoModule rec {
-   pname = "spicetify-cli";
--  version = "2.20.3";
-+  version = "2.21.0";
- 
+ stdenv.mkDerivation rec {
+   pname = "grpc_cli";
+-  version = "1.56.1";
++  version = "1.56.2";
    src = fetchFromGitHub {
-     owner = "spicetify";
-     repo = "spicetify-cli";
+     owner = "grpc";
+     repo = "grpc";
      rev = "v${version}";
--    hash = "sha256-1Auvx2KZ97iD9EDm6QQdgS5YF9smw4dTvXF1IXtYrSI=";
-+    hash = "sha256-6Jg56lQR8oK9TaJNqnEu70JkUz9OomvRbm5to2j3NOA=";
+-    hash = "sha256-hmUwKFSU1KgdfC/WdK0rbRNMjzzBRWyfMQ/PomdGvbo=";
++    hash = "sha256-yjEaVfyfOlH/GPZz06lKvdds88VZUygPe1OxueMDnJA=";
+     fetchSubmodules = true;
    };
- 
--  vendorHash = "sha256-61j3HVDe6AbXpdmxhQQctv4C2hNBK/rWvZeC+KtISKY=";
-+  vendorHash = "sha256-Ypu3AKnjh2lDh43t1GZMJo7ZyEDyNbPWvoePLp+WQdI=";
- 
-   ldflags = [
-     "-s -w"
+   nativeBuildInputs = [ automake cmake autoconf ];
