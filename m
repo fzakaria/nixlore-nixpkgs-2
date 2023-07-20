@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sublime4 failed to build , caused by openssl_1_1 being marked insecure
-Date: Thu, 20 Jul 2023 14:20:26 +0000
-Message-ID: <239615.c1644016184@nixpkgs.nixlore.dev>
-In-Reply-To: <239615@nixpkgs.nixlore.dev>
-References: <239615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-desktop: remove noop override
+Date: Thu, 20 Jul 2023 18:59:47 +0000
+Message-ID: <239666.c1644443964@nixpkgs.nixlore.dev>
+In-Reply-To: <239666@nixpkgs.nixlore.dev>
+References: <239666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239615#issuecomment-1644016184
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239666#issuecomment-1644443964
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/stubborn-openssl-is-insecure-error-in-nixos-23-05/29555/3
+Deltachat-desktop has to be shipped with an exact version of libdeltachat.
+Libdeltachat has since been bumped to 1.118, leaving deltachat-desktop with an unsupported version.
