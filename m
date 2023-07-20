@@ -1,42 +1,37 @@
-From: "David Arnold" <david.arnold@iohk.io>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mypy: 1.3.0 -> 1.4.1
-Date: Thu, 20 Jul 2023 20:28:14 +0000
-Message-ID: <244567.patch.36947418902e@nixpkgs.nixlore.dev>
-In-Reply-To: <244567@nixpkgs.nixlore.dev>
-References: <244567@nixpkgs.nixlore.dev>
+Subject: Re: consider: mpv should use ffmpeg-full to include things like v4l2 support, etc
+Date: Thu, 20 Jul 2023 20:29:26 +0000
+Message-ID: <244565.c1644560360@nixpkgs.nixlore.dev>
+In-Reply-To: <244565@nixpkgs.nixlore.dev>
+References: <244565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244567/commits/36947418902e66c4c5b94a429a12d7a2f866a38e
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244565#issuecomment-1644560360
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+pkgs/applications/video/mpv/default.nix --- 1/2 --- Nix
+83 83     AVFoundation CoreFoundation CoreMedia Cocoa CoreAudio MediaPlayer Accelerate;
+84 84   luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
+.. 85 
+.. 86   ffmpeg_5_full = ffmpeg_5.override { ffmpegVariant = "full"; };
+85 87 in stdenv.mkDerivation (finalAttrs: {
+86 88   pname = "mpv";
+87 89   version = "0.35.1";
 
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 47a7ad7916dd..a566d4b5a7fd 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -31,16 +31,16 @@
- 
- buildPythonPackage rec {
-   pname = "mypy";
--  version = "1.3.0";
-+  version = "1.4.1";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "python";
-     repo = "mypy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dfKuIyzgZo5hAZHighpXH78dHJ1PMbyCakyxF34CnMQ=";
-+    hash = "sha256-2PeE/L9J6J0IuUpHZasemM8xxefNJrdzYnutgJjevWQ=";
-   };
- 
-   nativeBuildInputs = [
+pkgs/applications/video/mpv/default.nix --- 2/2 --- Nix
+145   ++ lib.optionals waylandSupport [ wayla 147   ++ lib.optionals waylandSupport [ wayla
+... nd-scanner ];                             ... nd-scanner ];
+146                                           148 
+147   buildInputs = [                         149   buildInputs = [
+148     ffmpeg_5                              150     ffmpeg_5_full
+149     freetype                              151     freetype
+150     libass                                152     libass
+151     libpthreadstubs                       153     libpthreadstubs
+
+```
+
+This fixes v4l2 in mpv. Note the my original post's example is misleading, v4l2 devices are too special to be used the way I was attempting.
