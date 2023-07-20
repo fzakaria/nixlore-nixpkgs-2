@@ -1,44 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twspace-crawler: 1.12.3 -> 1.12.4
-Date: Thu, 20 Jul 2023 10:57:07 +0000
-Message-ID: <244476.patch.f6a873046244@nixpkgs.nixlore.dev>
-In-Reply-To: <244476@nixpkgs.nixlore.dev>
-References: <244476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/acme: add alternative option to set credentials
+Date: Thu, 20 Jul 2023 10:59:14 +0000
+Message-ID: <244477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244476/commits/f6a87304624454598dfcc51cbf672e9ed08148a9
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244477
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/HitomaruKonpaku/twspace-crawler/compare/d78caf0da5eb9c493e3d4d8b4ca47d434f4764bb...339972a785a4074880a66be4ca4063e6b47ddfaa
----
- pkgs/tools/misc/twspace-crawler/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This is to leverage systemd credentials for variables suffixed by _FILE.
 
-diff --git a/pkgs/tools/misc/twspace-crawler/default.nix b/pkgs/tools/misc/twspace-crawler/default.nix
-index 2f11b5c5c2c5..a098d1af9ab9 100644
---- a/pkgs/tools/misc/twspace-crawler/default.nix
-+++ b/pkgs/tools/misc/twspace-crawler/default.nix
-@@ -2,16 +2,16 @@
- 
- buildNpmPackage rec {
-   pname = "twspace-crawler";
--  version = "1.12.3";
-+  version = "1.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "HitomaruKonpaku";
-     repo = "twspace-crawler";
--    rev = "d78caf0da5eb9c493e3d4d8b4ca47d434f4764bb"; # version not tagged
--    hash = "sha256-ONgPGlLRi0z2V1hB15w75GUt2Asc3hrRjuEjNSZc7Bc=";
-+    rev = "339972a785a4074880a66be4ca4063e6b47ddfaa"; # version not tagged
-+    hash = "sha256-YJXvBKvZ/Z1mRf6MW3JFqlK77+N+JM3OZZNSJyaaic4=";
-   };
- 
--  npmDepsHash = "sha256-Gq1OWJlIIIOHoP0TMscaPXaVpmfexax2EjdTCDPmeQQ=";
-+  npmDepsHash = "sha256-eVh+1pBAxB+tgS6b8Bd3gtxUK887djbZVVC4wM/5zZk=";
- 
-   meta = with lib; {
-     description = "Script to monitor & download Twitter Spaces 24/7";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244477
+base-commit: a9472df46d6a40945c60b6abf33dc39334c305bd
