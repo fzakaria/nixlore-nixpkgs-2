@@ -1,31 +1,27 @@
-From: "Matt Melling" <mattmelling@fastmail.com>
+From: "julius-boettger" <julius-boettger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudlog: pin php version
-Date: Thu, 20 Jul 2023 08:52:19 +0000
-Message-ID: <244463.patch.3f34b65b2cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <244463@nixpkgs.nixlore.dev>
-References: <244463@nixpkgs.nixlore.dev>
+Subject: Package request: xssstate
+Date: Thu, 20 Jul 2023 08:56:12 +0000
+Message-ID: <244464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244463/commits/3f34b65b2cbca477e73671418ce1b3b8ebca0b36
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244464
+X-GitHub-Login: julius-boettger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/cloudlog.nix | 2 ++
- 1 file changed, 2 insertions(+)
+**Project description** (extracted from the official website and ReadMe)
 
-diff --git a/nixos/modules/services/web-apps/cloudlog.nix b/nixos/modules/services/web-apps/cloudlog.nix
-index da2cf93d7f1c..9261de8d4354 100644
---- a/nixos/modules/services/web-apps/cloudlog.nix
-+++ b/nixos/modules/services/web-apps/cloudlog.nix
-@@ -308,6 +308,8 @@ in
-       pools.cloudlog = {
-         inherit (cfg) user;
-         group = config.services.nginx.group;
-+        # cloudlog is currently broken on php 8.2
-+        phpPackage = pkgs.php81;
-         settings =  {
-           "listen.owner" = config.services.nginx.user;
-           "listen.group" = config.services.nginx.group;
+A simple [suckless.org](https://suckless.org) tool to retrieve the X screensaver state.
+
+This is a simple utility to get the state of the X screensaver extension. These states include the idle time, the screensaver state and the time how long to wait until the screensaver should be active.
+
+**Metadata**
+
+* homepage URL: https://tools.suckless.org/x/xssstate/
+* source URL: https://git.suckless.org/xssstate/files.html
+* license: MIT/X Consortium License
+* platforms: linux, possibly others? I am not sure
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244464
