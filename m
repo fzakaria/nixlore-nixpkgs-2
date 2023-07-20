@@ -1,15 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongodb_6 broken on unstable
-Date: Thu, 20 Jul 2023 08:20:35 +0000
-Message-ID: <244336.c1643489535@nixpkgs.nixlore.dev>
-In-Reply-To: <244336@nixpkgs.nixlore.dev>
-References: <244336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "ddclient: remove package and module on upstream maintainer request"
+Date: Thu, 20 Jul 2023 08:21:45 +0000
+Message-ID: <244437.r1538722862@nixpkgs.nixlore.dev>
+In-Reply-To: <244437@nixpkgs.nixlore.dev>
+References: <244437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244336#issuecomment-1643489535
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244437#pullrequestreview-1538722862
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the scons/config.log reveals that we probably need `hardeningDisable = [ "fortify3" ];`.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
