@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Wed, 19 Jul 2023 19:06:41 +0000
-Message-ID: <240498.rc1268551819@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 00:29:14 +0000
+Message-ID: <240498.rc1268809674@nixpkgs.nixlore.dev>
 In-Reply-To: <240498.rc1266003805@nixpkgs.nixlore.dev>
 References: <240498@nixpkgs.nixlore.dev> <240498.rc1266003805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1268551819
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1268809674
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  lndir,
 > +  pkgsTargetTarget,
 
-Also, denoting `nixpkgs#legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform` by `pkgs`, I think `pkgs.pkgsTargetTarget` just isn't a thing, it's only `pkgs.buildPackages.pkgsTargetTarget` that makes sense
+@SomeoneSerge those comments are gold!
+
+I've decided to defer the thing until multi-arch support to try to get this PR back on track and ready to merge.
