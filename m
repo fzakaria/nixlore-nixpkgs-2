@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python310Packages.poetry-core: 1.5.1 -> 1.6.1
-Date: Thu, 20 Jul 2023 17:26:10 +0000
-Message-ID: <244533.c1644311644@nixpkgs.nixlore.dev>
-In-Reply-To: <244533@nixpkgs.nixlore.dev>
-References: <244533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: Fix build on non-Linux
+Date: Thu, 20 Jul 2023 17:28:05 +0000
+Message-ID: <244371.c1644314014@nixpkgs.nixlore.dev>
+In-Reply-To: <244371@nixpkgs.nixlore.dev>
+References: <244371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533#issuecomment-1644311644
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244371#issuecomment-1644314014
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for all those pings!
+> If you do .mount on a non Linux system it'll fail eval
+
+Sure, but systemd is `meta.platforms = platforms.linux` already, so isn’t it going to fail eval on non-Linux either way?
