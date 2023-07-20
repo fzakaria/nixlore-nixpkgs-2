@@ -1,17 +1,19 @@
-From: "cch000" <cch000@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: unstable-2022-12-09 -> unstable-2023-05-26
-Date: Thu, 20 Jul 2023 16:34:46 +0000
-Message-ID: <244163.c1644239834@nixpkgs.nixlore.dev>
-In-Reply-To: <244163@nixpkgs.nixlore.dev>
-References: <244163@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.bisect=5Fppx:_2.8.2_=E2=86=92_2.8?= =?utf-8?q?.3?=
+Date: Thu, 20 Jul 2023 16:38:51 +0000
+Message-ID: <244446.c1644245697@nixpkgs.nixlore.dev>
+In-Reply-To: <244446@nixpkgs.nixlore.dev>
+References: <244446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244163#issuecomment-1644239834
-X-GitHub-Login: cch000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244446#issuecomment-1644245697
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The only other thing I can see is that `rec` is dead code
+Result of `nixpkgs-review pr 244446` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-removed it
+  1 package built:
+
+- ligo
