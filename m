@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.altair: 4.2.2 -> 5.0.1
-Date: Thu, 20 Jul 2023 15:05:36 +0000
-Message-ID: <237915.rc1269600259@nixpkgs.nixlore.dev>
-In-Reply-To: <237915.patch.a04b5cf56e0f@nixpkgs.nixlore.dev>
-References: <237915@nixpkgs.nixlore.dev> <237915.patch.a04b5cf56e0f@nixpkgs.nixlore.dev>
+Subject: Re: vscode/vscodium: Random crashes
+Date: Thu, 20 Jul 2023 15:45:26 +0000
+Message-ID: <237978.c1644164227@nixpkgs.nixlore.dev>
+In-Reply-To: <237978@nixpkgs.nixlore.dev>
+References: <237978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237915#discussion_r1269600259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1644164227
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/altair/default.nix b/pkgs/development/python-modules/altair/default.nix
-> @@ -1,62 +1,70 @@
-> [...]
-> -, jinja2
-> -, jsonschema
-> +{ lib
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, pythonOlder
-> +
-> +# Run dependencies
-
-```suggestion
-# Runtime dependencies
-```
+Would that be something to report upstream or nixos specific still?
