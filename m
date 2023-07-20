@@ -1,134 +1,81 @@
-From: "Astro" <astro@spaceboyz.net>
+From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trenchbroom: 2022.1 -> 2023.1
-Date: Thu, 20 Jul 2023 17:25:11 +0000
-Message-ID: <244534.patch.199d7bd52eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <244534@nixpkgs.nixlore.dev>
-References: <244534@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] mqtt2influxdb: init at 1.5.2
+Date: Thu, 20 Jul 2023 17:25:12 +0000
+Message-ID: <244533.patch.61a503c2fa94@nixpkgs.nixlore.dev>
+In-Reply-To: <244533@nixpkgs.nixlore.dev>
+References: <244533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244534/commits/199d7bd52eb7e1e565298c24c32fa94df1395fb4
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/61a503c2fa941f3077ff0d6cd5ad264c592aab3b
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/misc/trenchbroom/default.nix | 69 ++++++++++++++++---
- 1 file changed, 60 insertions(+), 9 deletions(-)
+ .../python-modules/mqtt2influxdb/default.nix  | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mqtt2influxdb/default.nix
 
-diff --git a/pkgs/applications/misc/trenchbroom/default.nix b/pkgs/applications/misc/trenchbroom/default.nix
-index 9a93edb30f61..83db22260d83 100644
---- a/pkgs/applications/misc/trenchbroom/default.nix
-+++ b/pkgs/applications/misc/trenchbroom/default.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchFromGitHub
--, cmake, ninja, git, pandoc, pkg-config
--, libGL, libGLU, freeimage
-+{ lib, stdenv, fetchFromGitHub, writeText
-+, cmake, ninja, curl, git, pandoc, pkg-config, unzip, zip
-+, libGL, libGLU, freeimage, freetype, assimp
- , catch2, fmt, glew, miniz, tinyxml-2, xorg
- , qtbase, wrapQtAppsHook
- , copyDesktopItems, makeDesktopItem
-@@ -8,38 +8,88 @@
- 
- stdenv.mkDerivation rec {
-   pname = "TrenchBroom";
--  version = "2022.1";
-+  version = "2023.1";
- 
-   src = fetchFromGitHub {
-     owner = "TrenchBroom";
-     repo = "TrenchBroom";
-     rev = "v${version}";
--    sha256 = "sha256-FNpYBfKnY9foPq1+21+382KKXieHksr3tCox251iJn4=";
-+    sha256 = "sha256-62xcFKSqxPS+J54+kLo/hewM+Wu/rVBGD8oiECDCJpA=";
-     fetchSubmodules = true;
-   };
-+  # Manually simulate a vcpkg installation so that it can link the libraries
-+  # properly.
-+  postUnpack =
-+    let
-+      vcpkg_target = "x64-linux";
+diff --git a/pkgs/development/python-modules/mqtt2influxdb/default.nix b/pkgs/development/python-modules/mqtt2influxdb/default.nix
+new file mode 100644
+index 000000000000..a2d7fa25fe0d
+--- /dev/null
++++ b/pkgs/development/python-modules/mqtt2influxdb/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, influxdb
++, jsonpath-ng
++, paho-mqtt
++, py-expression-eval
++, pyaml
++, pycron
++, schema
++}:
++buildPythonPackage rec {
++  pname = "mqtt2influxdb";
++  version = "1.5.2";
 +
-+      vcpkg_pkgs = [
-+        "assimp"
-+        "catch2"
-+        "fmt"
-+        "freeimage"
-+        "freetype"
-+        "glew"
-+        "miniz"
-+        "tinyxml2"
-+      ];
++  src = fetchFromGitHub {
++    owner = "hardwario";
++    repo = "bch-mqtt2influxdb";
++    rev = "v${version}";
++    sha256 = "YDgMoxnH4vCCa7b857U6iVBhYLxk8ZjytGziryn24bg=";
++  };
 +
-+      updates_vcpkg_file = writeText "update_vcpkg_trenchbroom" (
-+        lib.concatMapStringsSep "\n" (name: ''
-+          Package : ${name}
-+          Architecture : ${vcpkg_target}
-+          Version : 1.0
-+          Status : is installed
-+        '') vcpkg_pkgs);
-+    in ''
-+      export VCPKG_ROOT="$TMP/vcpkg"
++  propagatedBuildInputs = [
++    influxdb
++    jsonpath-ng
++    paho-mqtt
++    py-expression-eval
++    pyaml
++    pycron
++    schema
++  ];
 +
-+      mkdir -p $VCPKG_ROOT/.vcpkg-root
-+      mkdir -p $VCPKG_ROOT/installed/${vcpkg_target}/lib
-+      mkdir -p $VCPKG_ROOT/installed/vcpkg/updates
-+      ln -s ${updates_vcpkg_file} $VCPKG_ROOT/installed/vcpkg/status
-+      mkdir -p $VCPKG_ROOT/installed/vcpkg/info
-+      ${lib.concatMapStrings (name: ''
-+        touch $VCPKG_ROOT/installed/vcpkg/info/${name}_1.0_${vcpkg_target}.list
-+      '') vcpkg_pkgs}
++  pythonImportsCheck = [ "mqtt2influxdb" ];
 +
-+      ln -s ${assimp.lib}/lib/lib* $VCPKG_ROOT/installed/${vcpkg_target}/lib/
-+      ln -s ${catch2}/lib/lib* $VCPKG_ROOT/installed/${vcpkg_target}/lib/
-+      ln -s ${fmt}/lib/lib* $VCPKG_ROOT/installed/${vcpkg_target}/lib/
-+      ln -s ${freeimage}/lib/lib* $VCPKG_ROOT/installed/${vcpkg_target}/lib/
-+      ln -s ${freetype}/lib/lib* $VCPKG_ROOT/installed/${vcpkg_target}/lib/
-+      ln -s ${glew.out}/lib/lib* $VCPKG_ROOT/installed/${vcpkg_target}/lib/
-+      ln -s ${miniz}/lib/lib* $VCPKG_ROOT/installed/${vcpkg_target}/lib/
-+      ln -s ${tinyxml-2}/lib/lib* $VCPKG_ROOT/installed/${vcpkg_target}/lib/
-+    '';
-   postPatch = ''
-     substituteInPlace common/src/Version.h.in \
-       --subst-var-by APP_VERSION_YEAR ${lib.versions.major version} \
-       --subst-var-by APP_VERSION_NUMBER ${lib.versions.minor version} \
-       --subst-var-by GIT_DESCRIBE v${version}
-+    substituteInPlace app/CMakeLists.txt \
-+      --replace 'set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")' 'set(CPACK_PACKAGING_INSTALL_PREFIX "'$out'")'
-   '';
++  meta = with lib; {
++    homepage = "https://github.com/hardwario/bch-mqtt2influxdb";
++    description = "Flexible MQTT to InfluxDB Bridge";
++    platforms = platforms.linux;
++    license = licenses.mit;
++    maintainers = with maintainers; [ cynerd ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 26eb9cb7616b..96cad68ba5f3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7760,6 +7760,8 @@ self: super: with self; {
  
--  nativeBuildInputs = [ cmake git pandoc wrapQtAppsHook copyDesktopItems pkg-config ];
-+  nativeBuildInputs = [ cmake ninja curl git pandoc wrapQtAppsHook copyDesktopItems pkg-config unzip zip ];
-   buildInputs = [
--    libGL libGLU xorg.libXxf86vm freeimage qtbase catch2 fmt glew miniz tinyxml-2
--    xorg.libSM
-+    libGL libGLU xorg.libXxf86vm xorg.libSM
-+    freeimage freetype qtbase catch2 fmt
-+    glew miniz tinyxml-2 assimp
-   ];
-   QT_PLUGIN_PATH = "${qtbase}/${qtbase.qtPluginPrefix}";
-   QT_QPA_PLATFORM = "offscreen";
+   micloud = callPackage ../development/python-modules/micloud { };
  
-   cmakeFlags = [
-+    "-DCMAKE_MAKE_PROGRAM=ninja"
-+    "-DCMAKE_TOOLCHAIN_FILE=vcpkg/scripts/buildsystems/vcpkg.cmake"
-+    "-DVCPKG_MANIFEST_INSTALL=OFF"
-     # https://github.com/TrenchBroom/TrenchBroom/issues/4002#issuecomment-1125390780
-     "-DCMAKE_PREFIX_PATH=cmake/packages"
-   ];
-   ninjaFlags = [
-     "TrenchBroom"
-   ];
--  preBuild = "export HOME=$(mktemp -d)";
++  mqtt2influxdb = callPackage ../development/python-modules/mqtt2influxdb { };
++
+   msgraph-core = callPackage ../development/python-modules/msgraph-core { };
  
-   postInstall = ''
-     pushd $out/share/TrenchBroom/icons
-@@ -71,5 +121,6 @@ stdenv.mkDerivation rec {
-     description = "Level editor for Quake-engine based games";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ astro ];
-+    platforms = [ "x86_64-linux" ];
-   };
- }
+   multipart = callPackage ../development/python-modules/multipart { };
