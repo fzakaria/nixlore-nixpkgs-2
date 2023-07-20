@@ -1,15 +1,23 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: qpsolvers
-Date: Thu, 20 Jul 2023 15:37:05 +0000
-Message-ID: <244480.c1644151677@nixpkgs.nixlore.dev>
-In-Reply-To: <244480@nixpkgs.nixlore.dev>
-References: <244480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jesec-rtorrent: Add patch to prevent segfault
+Date: Thu, 20 Jul 2023 15:40:34 +0000
+Message-ID: <244416.rc1269651113@nixpkgs.nixlore.dev>
+In-Reply-To: <244416.rc1269231028@nixpkgs.nixlore.dev>
+References: <244416@nixpkgs.nixlore.dev> <244416.rc1269231028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244480#issuecomment-1644151677
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244416#discussion_r1269651113
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package wants new version of `scs` and new package - `daqp`. I will try add PR today, but now you can use my NUR repo if you want: https://github.com/renesat/nur-renesat 🙂
+> diff --git a/pkgs/applications/networking/p2p/jesec-rtorrent/default.nix b/pkgs/applications/networking/p2p/jesec-rtorrent/default.nix
+> @@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-i7c1jSawHshj1kaXl8tdpelIKU24okeg9K5/+ht6t2k=";
+>    };
+>  
+> +  patches = [
+> +    ./avoid-stack-overflow-for-lockfile-buf.patch
+
+This isn't even a convention we use, though... why waste maintainer bandwidth on such a tiny change? (Also: see below, `fetchpatch` could have been used instead.)
