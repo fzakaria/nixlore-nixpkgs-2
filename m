@@ -1,15 +1,35 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: add alternative option to set credentials
-Date: Thu, 20 Jul 2023 19:16:10 +0000
-Message-ID: <244477.c1644464294@nixpkgs.nixlore.dev>
-In-Reply-To: <244477@nixpkgs.nixlore.dev>
-References: <244477@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_jamesdsp_2.5.1_=E2=86=92_2.6.0?=
+Date: Thu, 20 Jul 2023 19:16:39 +0000
+Message-ID: <244548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244477#issuecomment-1644464294
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244548
+X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what this solves for? The `environmentFile` is just that, and can be generated in your nix configs through pkgs.writeText if you plan to put environment variables in your configuration (not recommended), or can point to a file somewhere else on the file system for other use cases. Adding an option which explicitly enables a bad practice (AKA credentials in your nix store/configs if not using this _FILE prefix) seems like a bad idea to add, and for other use cases It's not clear what we gain over environmentFile.
+- Package name: jamesdsp
+- Latest released version: 2.6.0
+
+- Current version on the unstable channel: 2.6.0
+- Current version on the stable/release channel: ~~2.4~~ **2.5.1**
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+Found #243423 which updated the package for unstable, but i don't think this would break things to prevent a 23.05 backport.
+
+actually why aren't backports the default? i think most updates shouldn't break things, so most of the time a backport is warranted.
+despite that, though, it's not always done, resulting in needlessly out-of-date packages.
+
+**Notify maintainers**
+
+@pasqui23 @wineee
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244548
