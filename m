@@ -1,17 +1,20 @@
-From: "shiryel" <shiryel@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] godot_4: provide better version information
-Date: Thu, 20 Jul 2023 02:34:00 +0000
-Message-ID: <215829.r1538326306@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 06:50:46 +0000
+Message-ID: <215829.c1643368947@nixpkgs.nixlore.dev>
 In-Reply-To: <215829@nixpkgs.nixlore.dev>
 References: <215829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215829#pullrequestreview-1538326306
-X-GitHub-Login: shiryel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215829#issuecomment-1643368947
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 215829` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: shiryel <shiryel@users.noreply.github.com>
+  2 packages built:
+
+- godot_4
+- godot_4.man
