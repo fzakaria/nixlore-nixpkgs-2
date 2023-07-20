@@ -1,73 +1,44 @@
-From: "Gabriel Simmer" <g@gmem.ca>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flyctl: add auto update disable patch
-Date: Thu, 20 Jul 2023 13:40:03 +0000
-Message-ID: <244494.patch.3dcfe6437002@nixpkgs.nixlore.dev>
-In-Reply-To: <244494@nixpkgs.nixlore.dev>
-References: <244494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-jena-fuseki: 4.8.0 -> 4.9.0, add a test
+Date: Thu, 20 Jul 2023 13:42:11 +0000
+Message-ID: <244495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244494/commits/3dcfe643700283f591f61c57ffb14e0a96fa9c07
-X-GitHub-Login: gmemstr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244495
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix       |  4 +--
- .../web/flyctl/disable-auto-update.patch      | 25 +++++++++++++++++++
- 2 files changed, 27 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/web/flyctl/disable-auto-update.patch
+###### Description of changes
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index baacc5bf1289..00a3bd586f62 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -25,6 +25,8 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  patches = [ ./disable-auto-update.patch ];
-+
-   preBuild = ''
-     go generate ./...
-   '';
-@@ -43,8 +45,6 @@ buildGoModule rec {
-       --fish <($out/bin/flyctl completion fish) \
-       --zsh <($out/bin/flyctl completion zsh)
-     ln -s $out/bin/flyctl $out/bin/fly
--    # If autoupdate is true, we get into an autoupdate loop
--    $out/bin/flyctl settings autoupdate disable
-   '';
- 
-   passthru.tests.version = testers.testVersion {
-diff --git a/pkgs/development/web/flyctl/disable-auto-update.patch b/pkgs/development/web/flyctl/disable-auto-update.patch
-new file mode 100644
-index 000000000000..d6c59755f881
---- /dev/null
-+++ b/pkgs/development/web/flyctl/disable-auto-update.patch
-@@ -0,0 +1,25 @@
-+From 9c76dbff982b0fd8beaffae42a6e98bc1e67f089 Mon Sep 17 00:00:00 2001
-+From: Gabriel Simmer <g@gmem.ca>
-+Date: Fri, 21 Jul 2023 08:16:52 +0100
-+Subject: [PATCH] Disable auto update
-+
-+---
-+ internal/config/config.go | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/internal/config/config.go b/internal/config/config.go
-+index 1914f8e0..958baf27 100644
-+--- a/internal/config/config.go
-++++ b/internal/config/config.go
-+@@ -141,7 +141,7 @@ func (cfg *Config) ApplyFile(path string) (err error) {
-+ 		AutoUpdate   bool   `yaml:"auto_update"`
-+ 	}
-+ 	w.SendMetrics = true
-+-	w.AutoUpdate = true
-++	w.AutoUpdate = false
-+ 
-+ 	if err = unmarshal(path, &w); err == nil {
-+ 		cfg.AccessToken = w.AccessToken
-+-- 
-+2.41.0
-+
+Adding a minimal test showing the Fuseki starts and handles a small insert and a request. As the test is run in the minimal environment, add the missing utilities to PATH in the wrapper.
+
+Related to report by Joeri Exelmans about Fuseki not starting as-is in minimal environments.
+
+Related to #244442
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244495
+base-commit: 4eb70719070a576051bad0bcbea9242798cba5e2
