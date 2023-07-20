@@ -1,23 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiosomecomfort: 0.0.14 -> 0.0.15
-Date: Thu, 20 Jul 2023 20:09:32 +0000
-Message-ID: <244563.c1644533390@nixpkgs.nixlore.dev>
-In-Reply-To: <244563@nixpkgs.nixlore.dev>
-References: <244563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python311Packages.wyoming: 0.0.1 -> 1.1.0
+Date: Thu, 20 Jul 2023 20:15:35 +0000
+Message-ID: <244559.c1644541379@nixpkgs.nixlore.dev>
+In-Reply-To: <244559@nixpkgs.nixlore.dev>
+References: <244559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244563#issuecomment-1644533390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244559#issuecomment-1644541379
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 244559` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  5 packages failed to build:
 
-- home-assistant-component-tests.honeywell
-- python310Packages.aiosomecomfort
-- python310Packages.aiosomecomfort.dist
-- python311Packages.aiosomecomfort
-- python311Packages.aiosomecomfort.dist
+- home-assistant-component-tests.wyoming
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+- wyoming-piper
+- wyoming-piper.dist
+
+  4 packages built:
+
+- python310Packages.wyoming
+- python310Packages.wyoming.dist
+- python311Packages.wyoming
+- python311Packages.wyoming.dist
