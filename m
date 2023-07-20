@@ -1,19 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix ukify (to cross compile)
-Date: Thu, 20 Jul 2023 21:25:59 +0000
-Message-ID: <244531.c1644628933@nixpkgs.nixlore.dev>
-In-Reply-To: <244531@nixpkgs.nixlore.dev>
-References: <244531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlformat: 0.25.1 -> 0.26.0
+Date: Thu, 20 Jul 2023 21:29:28 +0000
+Message-ID: <244341.c1644632028@nixpkgs.nixlore.dev>
+In-Reply-To: <244341@nixpkgs.nixlore.dev>
+References: <244341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244531#issuecomment-1644628933
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244341#issuecomment-1644632028
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cannot execute binary file: Exec format error
+@Julow could you also update `ocamlformat-rpc-lib`? It's stuck on 0.20.
 
-Ahh I think I bamboozled myself by having binfmt enabled. Thank you for untangeling the mess @Artturin! I still have to wrap my head around why we need targetPackages though.
-
-I'll incorporate your suggestions tomorrow.
+I think your recent work from https://github.com/NixOS/nixpkgs/pull/241708 enables us to share the right version now, if I'm not mistaken.
