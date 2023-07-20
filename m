@@ -1,17 +1,15 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_6: init
-Date: Thu, 20 Jul 2023 08:48:10 +0000
-Message-ID: <244365.r1538771133@nixpkgs.nixlore.dev>
-In-Reply-To: <244365@nixpkgs.nixlore.dev>
-References: <244365@nixpkgs.nixlore.dev>
+Subject: Re: Musescore 4.1.0 segfault on launch
+Date: Thu, 20 Jul 2023 08:48:36 +0000
+Message-ID: <244409.c1643529307@nixpkgs.nixlore.dev>
+In-Reply-To: <244409@nixpkgs.nixlore.dev>
+References: <244409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244365#pullrequestreview-1538771133
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244409#issuecomment-1643529307
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+I can't reproduce. Sometimes with these Qt programs, you have to delete your `~/.config/MuseScore` or delete your `~/.cache/MusesScore` directories, because some of your previous settings are not compatible with the new version, and upstream has unfortunately failed to program MuseScore to detect those incompatibilities correctly and handle them gracefully.
