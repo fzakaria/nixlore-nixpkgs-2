@@ -1,17 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] odig: Init at 0.0.9
-Date: Thu, 20 Jul 2023 16:23:38 +0000
-Message-ID: <241493.r1539655535@nixpkgs.nixlore.dev>
-In-Reply-To: <241493@nixpkgs.nixlore.dev>
-References: <241493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: tighten condition for inhibit_libc=true
+Date: Thu, 20 Jul 2023 19:57:21 +0000
+Message-ID: <241206.c1644517854@nixpkgs.nixlore.dev>
+In-Reply-To: <241206@nixpkgs.nixlore.dev>
+References: <241206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241493#pullrequestreview-1539655535
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241206#issuecomment-1644517854
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Alizter <Alizter@users.noreply.github.com>
+Rebased.
