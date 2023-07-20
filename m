@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jool: add service for setting up SIIT/NAT64
-Date: Wed, 19 Jul 2023 23:02:28 +0000
-Message-ID: <240982.rc1268763082@nixpkgs.nixlore.dev>
-In-Reply-To: <240982.patch.1f28c8defc11@nixpkgs.nixlore.dev>
-References: <240982@nixpkgs.nixlore.dev> <240982.patch.1f28c8defc11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: 1.79 -> 1.81
+Date: Thu, 20 Jul 2023 09:37:59 +0000
+Message-ID: <240604.c1643601366@nixpkgs.nixlore.dev>
+In-Reply-To: <240604@nixpkgs.nixlore.dev>
+References: <240604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#discussion_r1268763082
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240604#issuecomment-1643601366
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/jool.nix b/nixos/modules/services/networking/jool.nix
-> @@ -0,0 +1,281 @@
-> [...]
-> +      (lib.mapAttrsToList makeNat64Unit cfg.nat64 ++
-> +       lib.mapAttrsToList makeSiitUnit cfg.siit);
-> +
-> +    # Check the configuration of each instance
-> +    system.checks = lib.optional (cfg.nat64 != {} || cfg.siit != {})
-> +      (pkgs.runCommand "jool-validated"
-> +        {
-> +          nativeBuildInputs = with pkgs.buildPackages; [ jool-cli ];
+This is probably what broke all compiled `libreoffice` variants: https://hydra.nixos.org/build/228218374/nixlog/1/tail
 
-The `with` scoping here has no effect, since jool-cli is picked from the let binding at the top.
+/cc their maintainer @7c6f434c
