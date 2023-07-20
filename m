@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] searxng: unstable-2023-06-26 -> unstable-2023-07-19, freeze version
-Date: Thu, 20 Jul 2023 14:21:41 +0000
-Message-ID: <244473.merged.1689862901@nixpkgs.nixlore.dev>
-In-Reply-To: <244473@nixpkgs.nixlore.dev>
-References: <244473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Jetbrains with plugins: build fix
+Date: Thu, 20 Jul 2023 14:29:15 +0000
+Message-ID: <244500.c1644031079@nixpkgs.nixlore.dev>
+In-Reply-To: <244500@nixpkgs.nixlore.dev>
+References: <244500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244473
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244500#issuecomment-1644031079
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfe350f22a63963dd3cb5e2d434fe650c2a2e450.
+Building <https://github.com/NixOS/nixpkgs/pull/244500/commits/cc102eb91666baefab71c1cd715fa1724e751d12> I got:
+```
+error: output '/nix/store/0zy8scz3i3g1rjsy3l5y4fncw47xrhav-phpstorm-with-plugins-2023.1.4' is not allowed to refer to the following paths:
+         /nix/store/cfww2c9vqhi86ic1796k59sh37y8qmkk-phpstorm-2023.1.4
+error: 1 dependencies of derivation '/nix/store/6vw08r8qbyyphv1qkg1yp0krq5a1ab25-man-paths.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/761b8pf975s6cc40y0i0msj458mgwrvq-phpstorm-with-plugins-2023.1.4_fish-completions.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/5wlcim5djrfp7x8bbfggjxxvkkv27dim-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/xmwk4xgg7293ihjlxz9rzlgssvrvip72-nixos-system-pluto-23.11.20230718.684c17c.drv' failed to build
+
+```
