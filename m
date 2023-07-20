@@ -1,88 +1,40 @@
-From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] bcg: init at 1.17.0
+Subject: [PATCH 0/1] trenchbroom: 2022.1 -> 2023.1
 Date: Thu, 20 Jul 2023 17:25:10 +0000
-Message-ID: <244533.patch.b2ed94276b28@nixpkgs.nixlore.dev>
-In-Reply-To: <244533@nixpkgs.nixlore.dev>
-References: <244533@nixpkgs.nixlore.dev>
+Message-ID: <244534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/b2ed94276b282aa7788aaf9ba41c93e74297c2d2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244534
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bcg/default.nix            | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/bcg/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/bcg/default.nix b/pkgs/development/python-modules/bcg/default.nix
-new file mode 100644
-index 000000000000..ce32e61ff809
---- /dev/null
-+++ b/pkgs/development/python-modules/bcg/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, appdirs
-+, click
-+, click-log
-+, paho-mqtt
-+, pyaml
-+, pyserial
-+, schema
-+, simplejson
-+}:
-+buildPythonPackage rec {
-+  pname = "bcg";
-+  version = "1.17.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "hardwario";
-+    repo = "bch-gateway";
-+    rev = "v${version}";
-+    sha256 = "2Yh5MeIv+BIxjoO9GOPqq7xTAFhyBvnxPy7DeO2FrkI=";
-+  };
-+
-+  postPatch = ''
-+    sed -ri 's/@@VERSION@@/${version}/g' \
-+      bcg/__init__.py setup.py
-+  '';
-+
-+  propagatedBuildInputs = [
-+    appdirs
-+    click
-+    click-log
-+    paho-mqtt
-+    pyaml
-+    pyserial
-+    schema
-+    simplejson
-+  ];
-+
-+  pythonImportsCheck = [ "bcg" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/hardwario/bch-gateway";
-+    description = "HARDWARIO Gateway (Python Application «bcg»)";
-+    platforms = platforms.linux;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ cynerd ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bfb39e4046f0..cb1107c58605 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1269,6 +1269,8 @@ self: super: with self; {
- 
-   bcdoc = callPackage ../development/python-modules/bcdoc { };
- 
-+  bcg = callPackage ../development/python-modules/bcg { };
-+
-   bch = callPackage ../development/python-modules/bch { };
- 
-   bcrypt = if stdenv.hostPlatform.system == "i686-linux" then
+The new version now uses vcpkg which I hacked around like it is done in the rustdesk package.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244534
+base-commit: f7bb884c13d4ceb4cdb71fa59f212e732e1b798a
