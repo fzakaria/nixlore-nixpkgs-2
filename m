@@ -1,61 +1,51 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: fix ukify (to cross compile)
-Date: Thu, 20 Jul 2023 17:19:10 +0000
-Message-ID: <244531.patch.dc42ccec8763@nixpkgs.nixlore.dev>
-In-Reply-To: <244531@nixpkgs.nixlore.dev>
-References: <244531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python311Packages.qpsolvers: init at 3.4.0
+Date: Thu, 20 Jul 2023 17:22:31 +0000
+Message-ID: <244532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244531/commits/dc42ccec8763730af36bce384d8d42f920d05604
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244532
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 53244a5a9147..f037d7221ad3 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -82,6 +82,9 @@
- , bpftools
- , libbpf
- 
-+  # Needed to produce a ukify that works for cross compiling UKIs.
-+, targetPackages
-+
- , withAcl ? true
- , withAnalyze ? true
- , withApparmor ? true
-@@ -242,6 +245,16 @@ stdenv.mkDerivation (finalAttrs: {
-     # BPF does not work with stack protector
-     substituteInPlace src/core/bpf/meson.build \
-       --replace "clang_flags = [" "clang_flags = [ '-fno-stack-protector',"
-+  '' + lib.optionalString withUkify ''
-+    substituteInPlace src/ukify/ukify.py \
-+      --replace \
-+      "'readelf'" \
-+      "'${targetPackages.stdenv.cc.bintools.targetPrefix}readelf'"
-+    # The objcopy dependency is removed in v254
-+    substituteInPlace src/ukify/ukify.py \
-+      --replace \
-+      "'objcopy'" \
-+      "'${targetPackages.stdenv.cc.bintools.targetPrefix}objcopy'"
-   '' + (
-     let
-       # The following patches references to dynamic libraries to ensure that
-@@ -731,6 +744,11 @@ stdenv.mkDerivation (finalAttrs: {
-     done
-   '' + lib.optionalString withEfi ''
-     mv $out/dont-strip-me $out/lib/systemd/boot/efi
-+  '' + lib.optionalString withUkify ''
-+    # To cross compile a derivation that builds a UKI with ukify, we need to wrap
-+    # ukify with the correct binutils. When wrapping, no splicing happens so we
-+    # have to explicitly pull binutils from targetPackages.
-+    wrapProgram $out/lib/systemd/ukify --set PATH ${lib.makeBinPath [ targetPackages.stdenv.cc.bintools ] }
-   '';
- 
-   disallowedReferences = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
+qpsolvers is python library for solving quadratic programming problems. It contains wrappers for multiple solvers like osqp, cvxopt, quadprog and much more.
+
+Metadata
+
+    homepage URL: https://github.com/qpsolvers/qpsolvers
+    source URL: https://github.com/qpsolvers/qpsolvers
+    license: LGPLv3
+    platforms: platform independent (python3.10)
+
+Close #244480
+
+Depend on #244528, #244529 and #244530
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244532
+base-commit: a2dabc3681432875977ae9f8aef0db7cbe6fbdea
