@@ -1,21 +1,45 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "sullyj3" <sullyj3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-07-17
-Date: Thu, 20 Jul 2023 06:45:41 +0000
-Message-ID: <244111.c1643362450@nixpkgs.nixlore.dev>
-In-Reply-To: <244111@nixpkgs.nixlore.dev>
-References: <244111@nixpkgs.nixlore.dev>
+Subject: Documentation: `nixos-rebuild` manpages not included on non-nixos
+Date: Thu, 20 Jul 2023 06:57:32 +0000
+Message-ID: <244450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244111#issuecomment-1643362450
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244450
+X-GitHub-Login: sullyj3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-p11-kit cross-compilation:
+## Problem
+
+I'm using `nixos-rebuild` on non-nixos with the `--target-host` flag as a deployment tool. I have it in a devShell, like so:
+```nix
+devShells.default = pkgs.mkShell {
+  buildInputs = [
+    pkgs.nixos-rebuild
+  ];
+};
 ```
-configure: error: in `/build/source':
-configure: error: cannot run test program while cross compiling
-See `config.log' for more details
+However, both `man nixos-rebuild` and `nixos-rebuild --help`, give
 ```
-(will probably look closer later)
+No manual entry for nixos-rebuild
+```
+## Proposal
+
+I propose that the relevant manpage be included in the package.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244450
