@@ -1,37 +1,51 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.numpy: mass-rebuild clean up
-Date: Thu, 20 Jul 2023 08:40:22 +0000
-Message-ID: <244461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "python3Packages.numpy: temporarily avoid rebuild on !isClang"
+Date: Thu, 20 Jul 2023 08:40:23 +0000
+Message-ID: <244461.patch.fe0bdcd1c6f9@nixpkgs.nixlore.dev>
+In-Reply-To: <244461@nixpkgs.nixlore.dev>
+References: <244461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244461/commits/fe0bdcd1c6f9ff29fe507f4b2bd16bb6b476e9c6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 7ea07d2c0c919cb3b49de10e9134d15a449a8ba4.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244461
-base-commit: 96dd71969e26b53a2be63486eb581f9043330e3d
+ pkgs/development/python-modules/numpy/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 65a077392ff9..f8bb6c2b2e65 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -39,7 +39,7 @@ let
+       };
+     };
+   };
+-in buildPythonPackage (rec {
++in buildPythonPackage rec {
+   pname = "numpy";
+   version = "1.24.2";
+   format = "setuptools";
+@@ -91,6 +91,9 @@ in buildPythonPackage (rec {
+   nativeBuildInputs = [ gfortran cython ];
+   buildInputs = [ blas lapack ];
+ 
++  # Causes `error: argument unused during compilation: '-fno-strict-overflow'` due to `-Werror`.
++  hardeningDisable = lib.optionals stdenv.cc.isClang [ "strictoverflow" ];
++
+   # we default openblas to build with 64 threads
+   # if a machine has more than 64 threads, it will segfault
+   # see https://github.com/xianyi/OpenBLAS/issues/2993
+@@ -137,7 +140,4 @@ in buildPythonPackage (rec {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fridh ];
+   };
+-} // lib.optionalAttrs stdenv.cc.isClang {
+-  # Causes `error: argument unused during compilation: '-fno-strict-overflow'` due to `-Werror`.
+-  hardeningDisable = [ "strictoverflow" ];
+-})
++}
