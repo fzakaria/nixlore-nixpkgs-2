@@ -1,15 +1,19 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "Vogtinator" <Vogtinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Tue, 18 Jul 2023 04:01:09 +0000
-Message-ID: <177578.c1639344726@nixpkgs.nixlore.dev>
-In-Reply-To: <177578@nixpkgs.nixlore.dev>
-References: <177578@nixpkgs.nixlore.dev>
+Subject: Re: Qt/KDE applications segfault on start due to stale qmlcache
+Date: Thu, 20 Jul 2023 17:20:47 +0000
+Message-ID: <177720.c1644304528@nixpkgs.nixlore.dev>
+In-Reply-To: <177720@nixpkgs.nixlore.dev>
+References: <177720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1639344726
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177720#issuecomment-1644304528
+X-GitHub-Login: Vogtinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a new version that just adjusts the sh `if`s to use `-n`, and uses `git rev-parse --show-toplevel` to figure out the path within make-deps.sh.  The patchelf idea didn't seem to pan out, but if there are any other ideas in that vein, I can try them out.
+> …and as predicted, other projects making use of reproducible builds ran into the same issue: https://cordlandwehr.wordpress.com/2022/11/05/reproducible-builds-read-only-fs-and-how-a-persistent-qml-cache-then-can-ruin-your-day/
+
+We also kind-of hit this in openSUSE once, but that was caused because `$SOURCE_DATE_EPOCH` was set incorrectly due to a bug. Other than this one time the mechanism works fine here, with reproducible builds.
+
+I agree with Thiago that having wrong mtimes like this is broken by design, but also agree that looking just at mtime is not reliable.
