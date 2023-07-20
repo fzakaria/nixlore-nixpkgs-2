@@ -1,19 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
-Date: Thu, 20 Jul 2023 16:05:29 +0000
-Message-ID: <241558.c1644197492@nixpkgs.nixlore.dev>
-In-Reply-To: <241558@nixpkgs.nixlore.dev>
-References: <241558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutgen: init at 0.8.3
+Date: Thu, 20 Jul 2023 21:07:07 +0000
+Message-ID: <241587.c1644607668@nixpkgs.nixlore.dev>
+In-Reply-To: <241587@nixpkgs.nixlore.dev>
+References: <241587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558#issuecomment-1644197492
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241587#issuecomment-1644607668
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @pbsds hey, it looks like you are a little busy, would you mind If I took over ?
+Result of `nixpkgs-review pr 241587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-My computer and network access this summer is spotty. I added you to my nixpkgs repo if you're interested in joint maintainership :)
+  1 package built:
 
-@ofborg build python3Packages.gradio
+- lutgen
