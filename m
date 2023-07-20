@@ -1,19 +1,43 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "bryceberger" <bryceberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.bisect=5Fppx:_2.8.2_=E2=86=92_2.8?= =?utf-8?q?.3?=
-Date: Thu, 20 Jul 2023 16:38:51 +0000
-Message-ID: <244446.c1644245697@nixpkgs.nixlore.dev>
-In-Reply-To: <244446@nixpkgs.nixlore.dev>
-References: <244446@nixpkgs.nixlore.dev>
+Subject: jsoncpp: Broken symlink with enableStatic
+Date: Thu, 20 Jul 2023 16:42:12 +0000
+Message-ID: <244525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244446#issuecomment-1644245697
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244525
+X-GitHub-Login: bryceberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244446` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+As described in [this issue](https://github.com/open-source-parsers/jsoncpp/issues/1245) and fixed in [this pr](https://github.com/open-source-parsers/jsoncpp/pull/1263), jsoncpp no longer appends `_static` to the static library path (except under MSVC). This breaks enableStatic, introduced in [this pr](https://github.com/NixOS/nixpkgs/pull/166415).
 
-  1 package built:
+### Steps To Reproduce
+See [attached archive](https://github.com/NixOS/nixpkgs/files/12111989/reproduce.zip). TLDR:
+1. Make package that depends on `pkgs.jsoncpp.override { enableStatic = true; })`
+2. Compile and statically link `jsoncpp`.
+3. Error involving `libjsoncpp.a` being a broken symlink.
 
-- ligo
+### Additional context
+Could be fixed by either specifying `-DSTATIC_SUFFIX="_static"` to cmake or just removing the `postInstall` hook, not sure which would be preferred.
+
+### Notify maintainers
+
+@tfc as the submitter of the original PR, @tteggel @cpages as listed in `meta.maintainers`.
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.37, NixOS, 23.11 (Tapir), 23.11pre501608.f292b4964cb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+[reproduce.zip](https://github.com/NixOS/nixpkgs/files/12111989/reproduce.zip)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244525
