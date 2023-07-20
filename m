@@ -1,48 +1,40 @@
-From: "Sophie Tauchert" <sophie.tauchert@relaxdays.de>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] searxng: freeze version
-Date: Thu, 20 Jul 2023 10:51:16 +0000
-Message-ID: <244473.patch.c6b3caa1fdd8@nixpkgs.nixlore.dev>
-In-Reply-To: <244473@nixpkgs.nixlore.dev>
-References: <244473@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] steam: make steam.desktop runnable (Fixes SteamVR app launching issue)
+Date: Thu, 20 Jul 2023 10:54:03 +0000
+Message-ID: <244474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244473/commits/c6b3caa1fdd87d7528daa8a26a0894ded828ddc4
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244474
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/searxng/default.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/web-apps/searxng/default.nix b/pkgs/servers/web-apps/searxng/default.nix
-index 5b6fa985fd0d..37fd2317bb7c 100644
---- a/pkgs/servers/web-apps/searxng/default.nix
-+++ b/pkgs/servers/web-apps/searxng/default.nix
-@@ -18,9 +18,22 @@ python3.pkgs.buildPythonApplication rec {
-     sed -i 's/==.*$//' requirements.txt
-   '';
- 
--  preBuild = ''
--    export SEARX_DEBUG="true";
--  '';
-+  preBuild =
-+    let
-+      versionString = lib.concatStringsSep "." (builtins.tail (lib.splitString "-" version));
-+      commitAbbrev = builtins.substring 0 8 src.rev;
-+    in
-+    ''
-+      export SEARX_DEBUG="true";
-+
-+      cat > searx/version_frozen.py <<EOF
-+      VERSION_STRING="${versionString}+${commitAbbrev}"
-+      VERSION_TAG="${versionString}+${commitAbbrev}"
-+      DOCKER_TAG="${versionString}-${commitAbbrev}"
-+      GIT_URL="https://github.com/searxng/searxng"
-+      GIT_BRANCH="master"
-+      EOF
-+    '';
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     babel
+SteamVR had some issues launching itself, or sometimes I could get in and it would not launch games from within the Home environment. Logs indicated that it was because `steam.desktop` was not runnable. `chmod +x` solved the issue for me.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244474
+base-commit: 3338fc15d67bc4f3257697d5fd83df0cdc768e3c
