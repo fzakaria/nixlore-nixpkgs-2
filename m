@@ -1,37 +1,29 @@
-From: "dariof4" <dazedtank@gmail.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cozette: 1.20.1 -> 1.21.0
-Date: Thu, 20 Jul 2023 11:33:45 +0000
-Message-ID: <244484.patch.afb157b3fead@nixpkgs.nixlore.dev>
-In-Reply-To: <244484@nixpkgs.nixlore.dev>
-References: <244484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] searxng: unstable-2023-06-26 -> unstable-2023-07-19, freeze version
+Date: Thu, 20 Jul 2023 11:38:37 +0000
+Message-ID: <244473.rc1269338826@nixpkgs.nixlore.dev>
+In-Reply-To: <244473.rc1269314784@nixpkgs.nixlore.dev>
+References: <244473@nixpkgs.nixlore.dev> <244473.rc1269314784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244484/commits/afb157b3feadc843e6532ea080e1ed8a7087b59f
-X-GitHub-Login: dariof4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244473#discussion_r1269338826
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog : https://github.com/slavfox/Cozette/blob/v.1.21.0/CHANGELOG.md
----
- pkgs/data/fonts/cozette/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/web-apps/searxng/default.nix b/pkgs/servers/web-apps/searxng/default.nix
+> @@ -3,24 +3,40 @@
+> [...]
+> +      commitAbbrev = builtins.substring 0 8 commit;
+> +    in
+> +    ''
+> +      export SEARX_DEBUG="true";
+> +
+> +      cat > searx/version_frozen.py <<EOF
+> +      VERSION_STRING="${versionString}+${commitAbbrev}"
+> +      VERSION_TAG="${versionString}+${commitAbbrev}"
 
-diff --git a/pkgs/data/fonts/cozette/default.nix b/pkgs/data/fonts/cozette/default.nix
-index 724ce9741085..4f74f7d2d69a 100644
---- a/pkgs/data/fonts/cozette/default.nix
-+++ b/pkgs/data/fonts/cozette/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "cozette";
--  version = "1.20.1";
-+  version = "1.21.0";
- 
-   src = fetchzip {
-     url = "https://github.com/slavfox/Cozette/releases/download/v.${version}/CozetteFonts-v-${builtins.replaceStrings ["."] ["-"] version}.zip";
--    hash = "sha256-5JODQhwKJRRBypAuVFulv9FiaVNchVi/TPb4HYQgvzk=";
-+    hash = "sha256-rKkL5rZw9dUlnNWrHRicvHyDOM8VG3i3crHIJpJUejc=";
-   };
- 
-   installPhase = ''
+`versionString` is calculated from the package version in line 26, so `versionString = lib.concatStringsSep "." (builtins.tail (lib.splitString "-" version))`. Currently, this results in `2023.07.19`.
+
+I don't think PEP-440 impacts the nix package at all as versioning is entirely handled through nix (which only cares about the package version). The `VERSION_STRING` written to `version_frozen.py` is only used for displaying in the web interface as far as I can tell.
