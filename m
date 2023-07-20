@@ -1,43 +1,42 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zfs: udevadm[2006]: systemd-udev-settle.service is deprecated. Please fix `zfs-import-${pool}.service` not to pull it in.
-Date: Thu, 20 Jul 2023 20:02:13 +0000
-Message-ID: <244562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aiosomecomfort: 0.0.14 -> 0.0.15
+Date: Thu, 20 Jul 2023 20:03:49 +0000
+Message-ID: <244563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244562
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244563
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-systemd/udevadm complains about `zfs-import-*` services using deprecated features. In journalctl you can see the message from the title being emitted during an early boot.
+Diff: https://github.com/mkmer/AIOSomecomfort/compare/refs/tags/0.0.14...0.0.15
 
-Nothing is broken quite yet, but it may break sooner or later if left untreated. And filesystems are sirious stuff™, so we better stay on top of it.
+Changelog: https://github.com/mkmer/AIOSomecomfort/releases/tag/0.0.15
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set up ZFS using NixOS modules, and boot
-2. Check journalctl.
+###### Description of changes
 
-### Expected behavior
+###### Things done
 
-Using ZFS does not result in deprecation warnings in journal
-
-### Notify maintainers
-
-:shrug:
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.33, NixOS, 23.11 (Tapir), 23.11.20230614.ba1a6ec`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `""`
- - channels(nagisa): `""`
- - nixpkgs: `/run/current-system/nixpkgs`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/244562
+GitHub: https://github.com/NixOS/nixpkgs/pull/244563
+base-commit: b6ef84e98d470ddec4cc91741e1a8b5307893776
