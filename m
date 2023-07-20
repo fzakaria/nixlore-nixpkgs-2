@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox module: unable to pass third-party native messaging hosts
-Date: Tue, 18 Jul 2023 08:51:30 +0000
-Message-ID: <227303.c1639806670@nixpkgs.nixlore.dev>
-In-Reply-To: <227303@nixpkgs.nixlore.dev>
-References: <227303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: Define RequiresMountsFor as a list
+Date: Thu, 20 Jul 2023 16:41:54 +0000
+Message-ID: <227467.c1644249883@nixpkgs.nixlore.dev>
+In-Reply-To: <227467@nixpkgs.nixlore.dev>
+References: <227467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227303#issuecomment-1639806670
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227467#issuecomment-1644249883
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I digged into this again recently - it seems there's some weird interaction between `nixos/modules/programs/firefox.nix` calling `cfg.package.override` with some `extraNativeMessagingHosts`, and setting `nixpkgs.config.firefox`, while `pkgs/applications/networking/browsers/firefox/wrapper.nix` *also* reading from `nixpkgs.config.firefox` to decide what to add to there.
-
-I decided to remove the web-eid option from nixpkgs.config.firefox, to prevent that conflict from happening: https://github.com/NixOS/nixpkgs/pull/244137
+@edolstra who is listed as the maintainer of the samba tests (since the samba module itself doesn't list a maintainer).
