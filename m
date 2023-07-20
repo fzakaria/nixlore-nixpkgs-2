@@ -1,42 +1,41 @@
 From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nixos/bcg: init module
-Date: Thu, 20 Jul 2023 17:25:13 +0000
-Message-ID: <244533.patch.dd4eec64aba5@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] nixos/mqtt2influxdb: init module
+Date: Thu, 20 Jul 2023 17:25:14 +0000
+Message-ID: <244533.patch.fd3f5471b0c2@nixpkgs.nixlore.dev>
 In-Reply-To: <244533@nixpkgs.nixlore.dev>
 References: <244533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/dd4eec64aba5101114d0d36ec138d864afd046e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244533/commits/fd3f5471b0c215c8e724d6670272baa166e6eee4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is gateway that transforms BigClown wireless to MQTT.
 ---
- nixos/modules/module-list.nix       |   1 +
- nixos/modules/services/misc/bcg.nix | 175 ++++++++++++++++++++++++++++
- 2 files changed, 176 insertions(+)
- create mode 100644 nixos/modules/services/misc/bcg.nix
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/misc/mqtt2influxdb.nix | 253 ++++++++++++++++++
+ 2 files changed, 254 insertions(+)
+ create mode 100644 nixos/modules/services/misc/mqtt2influxdb.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5510944b2152..f1a272a9faf3 100644
+index f1a272a9faf3..0f7084230c12 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -608,6 +608,7 @@
-   ./services/misc/autorandr.nix
-   ./services/misc/autosuspend.nix
-   ./services/misc/bazarr.nix
-+  ./services/misc/bcg.nix
-   ./services/misc/beanstalkd.nix
-   ./services/misc/bees.nix
-   ./services/misc/bepasty.nix
-diff --git a/nixos/modules/services/misc/bcg.nix b/nixos/modules/services/misc/bcg.nix
+@@ -666,6 +666,7 @@
+   ./services/misc/mediatomb.nix
+   ./services/misc/metabase.nix
+   ./services/misc/moonraker.nix
++  ./services/misc/mqtt2influxdb.nix
+   ./services/misc/n8n.nix
+   ./services/misc/nitter.nix
+   ./services/misc/nix-gc.nix
+diff --git a/nixos/modules/services/misc/mqtt2influxdb.nix b/nixos/modules/services/misc/mqtt2influxdb.nix
 new file mode 100644
-index 000000000000..214c89dbfe72
+index 000000000000..621f51a4e7fd
 --- /dev/null
-+++ b/nixos/modules/services/misc/bcg.nix
-@@ -0,0 +1,175 @@
++++ b/nixos/modules/services/misc/mqtt2influxdb.nix
+@@ -0,0 +1,253 @@
 +{
 +  config,
 +  lib,
@@ -47,61 +46,132 @@ index 000000000000..214c89dbfe72
 +with lib;
 +
 +let
-+  cfg = config.services.bcg;
-+  configFile = (pkgs.formats.yaml {}).generate "bcg.conf.yaml" (
-+    filterAttrsRecursive (n: v: v != null) {
-+      inherit (cfg) device name mqtt;
-+      retain_node_messages = cfg.retainNodeMessages;
-+      qos_node_messages = cfg.qosNodeMessages;
-+      base_topic_prefix = cfg.baseTopicPrefix;
-+      automatic_remove_kit_from_names = cfg.automaticRemoveKitFromNames;
-+      automatic_rename_kit_nodes = cfg.automaticRenameKitNodes;
-+      automatic_rename_generic_nodes = cfg.automaticRenameGenericNodes;
-+      automatic_rename_nodes = cfg.automaticRenameNodes;
++  cfg = config.services.mqtt2influxdb;
++  filterNull = filterAttrsRecursive (n: v: v != null);
++  configFile = (pkgs.formats.yaml {}).generate "mqtt2influxdb.config.yaml" (
++    filterNull {
++      inherit (cfg) mqtt influxdb;
++      points = map filterNull cfg.points;
 +    }
 +  );
-+in
-+{
-+  options = {
-+    services.bcg = {
-+      enable = mkEnableOption (mdDoc "BigClown gateway");
-+      package = mkOption {
-+        default = pkgs.python3Packages.bcg;
-+        defaultText = literalExpression "pkgs.python3Packages.bcg";
-+        description = mdDoc "Which bcg derivation to use.";
-+        type = types.package;
++
++  pointType = types.submodule {
++    options = {
++      measurement = mkOption {
++        type = types.str;
++        description = mdDoc "Name of the measurement";
 +      };
++      topic = mkOption {
++        type = types.str;
++        description = mdDoc "MQTT topic to subscribe to.";
++      };
++      fields = mkOption {
++        type = types.submodule {
++          options = {
++            value = mkOption {
++              type = types.str;
++              default = "$.payload";
++              description = mdDoc "Value to be picked up";
++            };
++            type = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = mdDoc "Type to be picked up";
++            };
++          };
++        };
++        description = mdDoc "Field selector.";
++      };
++      tags = mkOption {
++        type = with types; attrsOf str;
++        default = {};
++        description = mdDoc "Tags applied";
++      };
++    };
++  };
++
++  defaultPoints = [
++    {
++      measurement = "temperature";
++      topic = "node/+/thermometer/+/temperature";
++      fields.value = "$.payload";
++      tags = {
++        id = "$.topic[1]";
++        channel = "$.topic[3]";
++      };
++    }
++    {
++      measurement = "relative-humidity";
++      topic = "node/+/hygrometer/+/relative-humidity";
++      fields.value = "$.payload";
++      tags = {
++        id = "$.topic[1]";
++        channel = "$.topic[3]";
++      };
++    }
++    {
++      measurement = "illuminance";
++      topic = "node/+/lux-meter/0:0/illuminance";
++      fields.value = "$.payload";
++      tags = {
++        id = "$.topic[1]";
++      };
++    }
++    {
++      measurement = "pressure";
++      topic = "node/+/barometer/0:0/pressure";
++      fields.value = "$.payload";
++      tags = {
++        id = "$.topic[1]";
++      };
++    }
++    {
++      measurement = "co2";
++      topic = "node/+/co2-meter/-/concentration";
++      fields.value = "$.payload";
++      tags = {
++        id = "$.topic[1]";
++      };
++    }
++    {
++      measurement = "voltage";
++      topic = "node/+/battery/+/voltage";
++      fields.value = "$.payload";
++      tags = {
++        id = "$.topic[1]";
++      };
++    }
++    {
++      measurement = "button";
++      topic = "node/+/push-button/+/event-count";
++      fields.value = "$.payload";
++      tags = {
++        id = "$.topic[1]";
++        channel = "$.topic[3]";
++      };
++    }
++    {
++      measurement = "tvoc";
++      topic = "node/+/voc-lp-sensor/0:0/tvoc";
++      fields.value = "$.payload";
++      tags = {
++        id = "$.topic[1]";
++      };
++    }
++  ];
++in {
++  options = {
++    services.mqtt2influxdb = {
++      enable = mkEnableOption (mdDoc "BigClown MQTT to InfluxDB bridge.");
 +      environmentFiles = mkOption {
 +        type = types.listOf types.path;
 +        default = [];
-+        example = [ "/run/keys/bcg.env" ];
++        example = [ "/run/keys/mqtt2influxdb.env" ];
 +        description = mdDoc ''
 +          File to load as environment file. Environment variables from this file
 +          will be interpolated into the config file using envsubst with this
 +          syntax: `$ENVIRONMENT` or `''${VARIABLE}`.
 +          This is useful to avoid putting secrets into the nix store.
-+        '';
-+      };
-+      verbose = mkOption {
-+        type = types.enum ["CRITICAL" "ERROR" "WARNING" "INFO" "DEBUG"];
-+        default = "WARNING";
-+        description = mdDoc "Verbosity level.";
-+      };
-+      device = mkOption {
-+        type = types.str;
-+        description = mdDoc "Device name to configure gateway to use.";
-+      };
-+      name = mkOption {
-+        type = with types; nullOr str;
-+        default = null;
-+        description = mdDoc ''
-+          Name for the device.
-+
-+          Supported variables:
-+          * `{ip}` IP address
-+          * `{id}` The ID of the connected usb-dongle or core-module
-+
-+          `null` can be used for automatic detection from gateway firmware.
 +        '';
 +      };
 +      mqtt = {
@@ -113,101 +183,108 @@ index 000000000000..214c89dbfe72
 +        port = mkOption {
 +          type = types.port;
 +          default = 1883;
-+          description = mdDoc "Port of MQTT server.";
++          description = mdDoc "MQTT server port.";
 +        };
 +        username = mkOption {
 +          type = with types; nullOr str;
 +          default = null;
-+          description = mdDoc "MQTT server access username.";
++          description = mdDoc "Username used to connect to the MQTT server.";
 +        };
 +        password = mkOption {
 +          type = with types; nullOr str;
 +          default = null;
-+          description = mdDoc "MQTT server access password.";
++          description = mdDoc ''
++            MQTT password.
++
++            It is highly suggested to use here replacement through
++            environmentFiles as otherwise the password is put world readable to
++            the store.
++          '';
 +        };
 +        cafile = mkOption {
-+          type = with types; nullOr str;
++          type = with types; nullOr path;
 +          default = null;
-+          description = mdDoc "Certificate Authority file for MQTT server access.";
++          description = mdDoc "Certification Authority file for MQTT";
 +        };
 +        certfile = mkOption {
-+          type = with types; nullOr str;
++          type = with types; nullOr path;
 +          default = null;
-+          description = mdDoc "Certificate file for MQTT server access.";
++          description = mdDoc "Certificate file for MQTT";
 +        };
 +        keyfile = mkOption {
-+          type = with types; nullOr str;
++          type = with types; nullOr path;
 +          default = null;
-+          description = mdDoc "Key file for MQTT server access.";
++          description = mdDoc "Key file for MQTT";
 +        };
 +      };
-+      retainNodeMessages = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = mdDoc "Specify that node messages should be retaied in MQTT broker.";
++      influxdb = {
++        host = mkOption {
++          type = types.str;
++          default = "127.0.0.1";
++          description = mdDoc "Host where InfluxDB server is running.";
++        };
++        port = mkOption {
++          type = types.port;
++          default = 8086;
++          description = mdDoc "InfluxDB server port";
++        };
++        database = mkOption {
++          type = types.str;
++          description = mdDoc "Name of the InfluxDB database.";
++        };
++        username = mkOption {
++          type = with types; nullOr str;
++          default = null;
++          description = mdDoc "Username for InfluxDB login.";
++        };
++        password = mkOption {
++          type = with types; nullOr str;
++          default = null;
++          description = mdDoc ''
++            Password for InfluxDB login.
++
++            It is highly suggested to use here replacement through
++            environmentFiles as otherwise the password is put world readable to
++            the store.
++            '';
++        };
++        ssl = mkOption {
++          type = types.bool;
++          default = false;
++          description = mdDoc "Use SSL to connect to the InfluxDB server.";
++        };
++        verify_ssl = mkOption {
++          type = types.bool;
++          default = true;
++          description = mdDoc "Verify SSL certificate when connecting to the InfluxDB server.";
++        };
 +      };
-+      qosNodeMessages = mkOption {
-+        type = types.int;
-+        default = 1;
-+        description = mdDoc "Set the guarantee of MQTT message delivery.";
-+      };
-+      baseTopicPrefix = mkOption {
-+        type = types.str;
-+        default = "";
-+        description = mdDoc "Topic prefix added to all MQTT messages.";
-+      };
-+      automaticRemoveKitFromNames = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = mdDoc "Automatically remove kits.";
-+      };
-+      automaticRenameKitNodes = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = mdDoc "Automatically rename kit's nodes.";
-+      };
-+      automaticRenameGenericNodes = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = mdDoc "Automatically rename generic nodes.";
-+      };
-+      automaticRenameNodes = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = mdDoc "Automatically rename all nodes.";
-+      };
-+      rename = mkOption {
-+        type = with types; attrsOf str;
-+        default = {};
-+        description = mdDoc "Rename nodes to different name.";
++      points = mkOption {
++        type = types.listOf pointType;
++        default = defaultPoints;
++        description = mdDoc "Points to bridge from MQTT to InfluxDB.";
 +      };
 +    };
 +  };
 +
 +  config = mkIf cfg.enable {
-+    environment.systemPackages = with pkgs; [
-+      python3Packages.bcg
-+      python3Packages.bch
-+    ];
-+
-+    systemd.services.bcg = let
++    systemd.services.bigclown-mqtt2influxdb = let
 +      envConfig = cfg.environmentFiles != [];
 +      finalConfig = if envConfig
-+                    then "$RUNTIME_DIRECTORY/bcg.config.yaml"
-+                    else configFile;
++        then "$RUNTIME_DIRECTORY/mqtt2influxdb.config.yaml"
++        else configFile;
 +    in {
-+      description = "BigClown Gateway";
-+      wantedBy = [ "multi-user.target" ];
-+      wants = mkIf config.services.mosquitto.enable [ "mosquitto.service" ];
-+      after = [ "network-online.target" ];
++      description = "BigClown MQTT to InfluxDB bridge";
++      wantedBy = ["multi-user.target"];
++      wants = mkIf config.services.mosquitto.enable ["mosquitto.service"];
 +      preStart = ''
 +        umask 077
 +        ${pkgs.envsubst}/bin/envsubst -i "${configFile}" -o "${finalConfig}"
-+        '';
++      '';
 +      serviceConfig = {
 +        EnvironmentFile = cfg.environmentFiles;
-+        ExecStart="${cfg.package}/bin/bcg -c ${finalConfig} -v ${cfg.verbose}";
-+        RuntimeDirectory = "bcg";
++        ExecStart = "${cfg.package}/bin/mqtt2influxdb -dc ${finalConfig}";
++        RuntimeDirectory = "mqtt2influxdb";
 +      };
 +    };
 +  };
