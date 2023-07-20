@@ -1,13 +1,13 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/doas: add options for sudo shim
-Date: Thu, 20 Jul 2023 14:11:51 +0000
-Message-ID: <228387.rc1269523181@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 18:09:47 +0000
+Message-ID: <228387.rc1269805521@nixpkgs.nixlore.dev>
 In-Reply-To: <228387.rc1264222003@nixpkgs.nixlore.dev>
 References: <228387@nixpkgs.nixlore.dev> <228387.rc1264222003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387#discussion_r1269523181
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228387#discussion_r1269805521
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    sudoShim = mkOption {
 
-Don't do that, just use nested options. Submodules are mostly useful combined with lists or sets of arbitrary keys, e.g. systemd.services.*. It doesn't add anything here and on top of that submodules also come with performance implications due to the nested context.
+Changed to nested options
