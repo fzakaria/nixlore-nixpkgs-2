@@ -1,17 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_5: 1.5.6 -> 1.5.7
-Date: Thu, 20 Jul 2023 08:47:56 +0000
-Message-ID: <244361.r1538770756@nixpkgs.nixlore.dev>
-In-Reply-To: <244361@nixpkgs.nixlore.dev>
-References: <244361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_6: init
+Date: Thu, 20 Jul 2023 08:48:10 +0000
+Message-ID: <244365.r1538771133@nixpkgs.nixlore.dev>
+In-Reply-To: <244365@nixpkgs.nixlore.dev>
+References: <244365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244361#pullrequestreview-1538770756
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244365#pullrequestreview-1538771133
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Can you please fix the commit message and the accidental indentation change? Otherwise looks good.
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
