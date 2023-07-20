@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Wed, 19 Jul 2023 23:04:34 +0000
-Message-ID: <235024.rc1268764101@nixpkgs.nixlore.dev>
-In-Reply-To: <235024.rc1266072831@nixpkgs.nixlore.dev>
-References: <235024@nixpkgs.nixlore.dev> <235024.rc1266072831@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 00:41:38 +0000
+Message-ID: <235024.c1642942540@nixpkgs.nixlore.dev>
+In-Reply-To: <235024@nixpkgs.nixlore.dev>
+References: <235024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1268764101
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#issuecomment-1642942540
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +  # driver.
-> +  postFixup = ''
-> +    find "$out/bin" "$out/lib" -type f -executable -print0 | while IFS= read -r -d "" f; do
-> +      if isELF "$f" && [[ $(patchelf --print-needed "$f" || true) == *libcuda.so* ]]; then
-> +        addOpenGLRunpath "$f"
-> +      fi
-> +    done
-> +  '';
-
-even better!
+CUDA changes look good to me as well -- thank you for the CUDA Toolkit fix.
