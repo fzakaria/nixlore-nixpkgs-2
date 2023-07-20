@@ -1,30 +1,27 @@
-From: "Majiir Paktu" <majiir@nabaal.net>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ddclient: update maintainers
-Date: Thu, 20 Jul 2023 02:49:05 +0000
-Message-ID: <244437.patch.c1c0e5be7617@nixpkgs.nixlore.dev>
-In-Reply-To: <244437@nixpkgs.nixlore.dev>
-References: <244437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot/stage-1: chase symlinks when copying binaries
+Date: Thu, 20 Jul 2023 02:59:41 +0000
+Message-ID: <244177.c1643032271@nixpkgs.nixlore.dev>
+In-Reply-To: <244177@nixpkgs.nixlore.dev>
+References: <244177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244437/commits/c1c0e5be7617926bbab811f7ee6140922932161f
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244177#issuecomment-1643032271
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ddclient/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This was *not* the right solution. Every program that's a symlink to another binary (like all of `busybox` and tons of other programs) is now being duplicated for every symlink that's copied. The problem with `nixosTests.simple` is that the simple test doesn't have enough memory to unpack the now *enormous* initrd. How enormous?
 
-diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
-index b39af1930100..95d16f79a3b7 100644
---- a/pkgs/tools/networking/ddclient/default.nix
-+++ b/pkgs/tools/networking/ddclient/default.nix
-@@ -40,6 +40,6 @@ perlPackages.buildPerlPackage rec {
-     homepage = "https://ddclient.net/";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ SuperSandro2000 ];
-+    maintainers = with maintainers; [ majiir ];
-   };
- }
+- Without this PR: 12M
+- With this PR: 14M
+
+Huh.... That's not so enormous.... But if you *uncompress* the initrd, it becomes clear:
+
+- Without this PR: 28M
+- With this PR: ***483M***
+
+And sure enough, if you check the size of the `extra-utils` derivation instead of decompressing the initrd, you get similar sizes. So it absolutely explodes in size and the compressor hides that in the archive. But on systems with low memory, like nixos tests, it runs out of memory just unpacking the thing.
+
+We *cannot* have copies of every binary for every symlink we want to it in `extra-utils`. What we should have done for #243820 was just change the ZFS nixos module to use `util-linux.mount` instead of `util-linux`.
