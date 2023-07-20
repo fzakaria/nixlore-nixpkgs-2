@@ -1,118 +1,74 @@
-From: "sinavir" <sinavir@sinavir.fr>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/netbox-agent: init module
-Date: Thu, 20 Jul 2023 19:23:45 +0000
-Message-ID: <244549.patch.99fb39712827@nixpkgs.nixlore.dev>
-In-Reply-To: <244549@nixpkgs.nixlore.dev>
-References: <244549@nixpkgs.nixlore.dev>
+Subject: mpg123 doesn't play audio with enabled pipewire
+Date: Thu, 20 Jul 2023 19:29:53 +0000
+Message-ID: <244550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244549/commits/99fb39712827a0f92c62873d6b25266781ee8d63
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244550
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                |  1 +
- nixos/modules/services/misc/netbox-agent.nix | 80 ++++++++++++++++++++
- 2 files changed, 81 insertions(+)
- create mode 100644 nixos/modules/services/misc/netbox-agent.nix
+### Describe the bug
+mpg123 doesn't play any audio in system with enabled pipewire, attempts to connect JACK server
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2ccaea466c6a..f9668b5fc329 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -729,6 +729,7 @@
-   ./services/misc/moonraker.nix
-   ./services/misc/mqtt2influxdb.nix
-   ./services/misc/n8n.nix
-+  ./services/misc/netbox-agent.nix
-   ./services/misc/nitter.nix
-   ./services/misc/nix-gc.nix
-   ./services/misc/nix-optimise.nix
-diff --git a/nixos/modules/services/misc/netbox-agent.nix b/nixos/modules/services/misc/netbox-agent.nix
-new file mode 100644
-index 000000000000..1bc3fc762fad
---- /dev/null
-+++ b/nixos/modules/services/misc/netbox-agent.nix
-@@ -0,0 +1,80 @@
-+{ config, pkgs, lib, ... }:
-+let
-+  cfg = config.services.netbox-agent;
-+  settingsFormat = pkgs.formats.json {};
-+in {
-+  options.services.netbox-agent = {
-+    enable = lib.mkEnableOption "Netbox-agent";
-+    startAt = lib.mkOption {
-+      type = with lib.types; either str (listOf str);
-+      default = "*-*-* 00:00:00";
-+      description = ''
-+        Automatically start this unit at the given date/time, which
-+        must be in the format described in
-+        {manpage}`systemd.time(7)`.
-+      '';
-+    };
-+    randomizedDelaySec = lib.mkOption {
-+      default = "0";
-+      type = lib.types.str;
-+      example = "45min";
-+      description = ''
-+        Add a randomized delay before each netbox-agent runs.
-+        The delay will be chosen between zero and this value.
-+        This value must be a time span in the format specified by
-+        {manpage}`systemd.time(7)`
-+      '';
-+    };
-+    settings = lib.mkOption {
-+      type = settingsFormat.type;
-+      description = ''
-+        Settings to be passed to the netbox agent. Will be converted to a YAML
-+        config file
-+      '';
-+      default = {};
-+    };
-+
-+    environmentFile = lib.mkOption {
-+      type = with lib.types; nullOr path;
-+      description = ''
-+        Environment file to pass to netbox-agent. See `netbox-agent --help` for
-+        possible environment variables
-+      '';
-+      default = null;
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.netbox-agent = {
-+      description = "Netbox-agent service. It generates an existing infrastructure on Netbox and have the ability to update it regularly through this service.";
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
-+
-+      serviceConfig = {
-+        Type = "oneshot";
-+        # We could link directly into pkgs.tzdata, but at least timedatectl seems
-+        # to expect the symlink to point directly to a file in etc.
-+        # Setting the "debian timezone file" to point at /dev/null stops it doing anything.
-+        ExecStart = "${lib.getExe pkgs.netbox-agent} -c ${settingsFormat.generate "netbox-agent-config.yaml" cfg.settings}";
-+        EnvironmentFile = cfg.environmentFile;
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute=true;
-+        NoNewPrivileges=true;
-+        PrivateTmp=true;
-+        ProtectControlGroups=true;
-+        ProtectHome=true;
-+        ProtectKernelModules=true;
-+        ProtectKernelTunables=true;
-+        ProtectSystem="strict";
-+        RestrictAddressFamilies="AF_UNIX AF_INET AF_INET6 AF_NETLINK";
-+        RestrictNamespaces=true;
-+        RestrictRealtime=true;
-+        RestrictSUIDSGID=true;
-+      };
-+      inherit (cfg) startAt;
-+    };
-+    systemd.timers.netbox-agent.timerConfig.RandomizedDelaySec = cfg.randomizedDelaySec;
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ raitobezarius sinavir ];
-+}
+### Steps To Reproduce
+Run `mpg123 /path/to/file.mp3`, it trying output via jack output and hangs.
+
+### Expected behavior
+Should output  audio thru alsa pipewire plugin (or pulse plugin and pipewire' pulse emulation)
+
+### Additional context
+
+My  configuration snippet:
+```
+
+  hardware.pulseaudio.enable = lib.mkForce false;
+
+  security.rtkit.enable = true;
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    jack.enable = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+  };
+```
+mpg123 output (sample, bit censored)
+```
+[avn@bulldozer]~/work/labs/(git)-[avnik/infra]-% mpg123 -v /mnt/music/05\ -\ Last\ Dance.mp3 
+High Performance MPEG 1.0/2.0/2.5 Audio Player for Layers 1, 2 and 3
+	version 1.31.3; written and copyright by Michael Hipp and others
+	free software (LGPL) without any warranty but with best wishes
+Decoder: x86-64 (AVX)
+Trying output module: jack, device: <nil>
+Registered as JACK client mpg123.
+
+Directory: /mnt/music
+
+Terminal control enabled, press 'h' for listing of keys and functions.
+
+Playing MPEG stream 1 of 1: 05 - Last Dance.mp3 ...
+
+Warning: You triggered the NtoM drop-sample resampler inside libmpg123.
+Warning: You could trade CPU for quality by forcing a supported output rate.
+Registered as JACK client mpg123.
+
+MPEG 1.0 L III cbr320 44100 j-s
+
+Title:   Last Dance                                                                      
+Comment:                                                                                         Album: 
+Year:    2023
+
+> 0000+8112  00:00.00+03:31.86 --- 100=100 320 kb/s 1044 B acc    0 clip p+0.000 
+```
+PS If I run `mpg123 -o pulse /path/to/file.mp3` everything works
+
+# Metadata
+
+I use 20420ebb2cab12a41f05b9586664cd8dcae95e26 commit of nixpkgs/master at moment of reporting (with few unrelated modifications on top of it)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244550
