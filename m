@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cch000" <cch000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.referencing: 0.29.1 -> 0.30.0
-Date: Thu, 20 Jul 2023 16:31:02 +0000
-Message-ID: <244518.c1644234844@nixpkgs.nixlore.dev>
-In-Reply-To: <244518@nixpkgs.nixlore.dev>
-References: <244518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: unstable-2022-12-09 -> unstable-2023-05-26
+Date: Thu, 20 Jul 2023 16:34:46 +0000
+Message-ID: <244163.c1644239834@nixpkgs.nixlore.dev>
+In-Reply-To: <244163@nixpkgs.nixlore.dev>
+References: <244163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244518#issuecomment-1644234844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244163#issuecomment-1644239834
+X-GitHub-Login: cch000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244518` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> The only other thing I can see is that `rec` is dead code
 
-  4 packages built:
-
-- python310Packages.referencing
-- python310Packages.referencing.dist
-- python311Packages.referencing
-- python311Packages.referencing.dist
+removed it
