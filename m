@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] setup-hooks/strip: parallelise stripping
-Date: Thu, 20 Jul 2023 03:53:42 +0000
-Message-ID: <207101.rc1268904307@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 05:00:06 +0000
+Message-ID: <207101.rc1268934872@nixpkgs.nixlore.dev>
 In-Reply-To: <207101.rc1268877484@nixpkgs.nixlore.dev>
 References: <207101@nixpkgs.nixlore.dev> <207101.rc1268877484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207101#discussion_r1268904307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207101#discussion_r1268934872
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        find $paths -type f -a '!' -path "$prefix/lib/debug/*" -print0 |
 > +            xargs -r -0 -n1 -P "$NIX_BUILD_CORES" $cmd $stripFlags 2>/dev/null || exit_code=$?
 
-Added to my PR, building.. `nixosTests.systemd-boot.basic.config.nodes.machine.system.build.extraUtils`
+Now it fails with `xargs: -s: No such file or directory`
