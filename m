@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: add qt5.qtwayland
-Date: Wed, 19 Jul 2023 23:04:58 +0000
-Message-ID: <238002.c1642875806@nixpkgs.nixlore.dev>
-In-Reply-To: <238002@nixpkgs.nixlore.dev>
-References: <238002@nixpkgs.nixlore.dev>
+Subject: Re: firefox gets wrong timezone on NixOS
+Date: Thu, 20 Jul 2023 09:08:36 +0000
+Message-ID: <238025.c1643559310@nixpkgs.nixlore.dev>
+In-Reply-To: <238025@nixpkgs.nixlore.dev>
+References: <238025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238002#issuecomment-1642875806
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238025#issuecomment-1643559310
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mkchromecast
+If it is a sandbox issue, would not using `security.sandbox.content.read_path_whitelist` in `about:config` be a workaround to this? I cannot reproduce the issue for some reason to test.
