@@ -1,35 +1,33 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] xrootd.fetchxrd: remove duplicated wrapping
-Date: Thu, 20 Jul 2023 19:05:53 +0000
-Message-ID: <244545.patch.bc744410f5b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] xrootd.fetchxrd: show progress bar with --verbose
+Date: Thu, 20 Jul 2023 19:05:54 +0000
+Message-ID: <244545.patch.4f3185163894@nixpkgs.nixlore.dev>
 In-Reply-To: <244545@nixpkgs.nixlore.dev>
 References: <244545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244545/commits/bc744410f5b6e406b2ac2cd0a000db6c88fdc2bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244545/commits/4f318516389444054791920017c5e3e29bfb2c1c
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Show the progress bar and other information during the download.
+Provide a way to distinguish connection interrupt from authentication failure.
 ---
- pkgs/tools/networking/xrootd/fetchxrd.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/tools/networking/xrootd/fetchxrd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/xrootd/fetchxrd.nix b/pkgs/tools/networking/xrootd/fetchxrd.nix
-index b7a77f80549b..c5ec8f02e783 100644
+index c5ec8f02e783..5bad585186ac 100644
 --- a/pkgs/tools/networking/xrootd/fetchxrd.nix
 +++ b/pkgs/tools/networking/xrootd/fetchxrd.nix
-@@ -21,11 +21,9 @@
-     inherit url;
-     urls = if urls == [ ] then lib.singleton url else urls;
+@@ -23,7 +23,7 @@
    }
--  # Set [DY]LD_LIBRARY_PATH to workaround #169677
--  # TODO: Remove the library path after #200830 get merged
    ''
      for u in $urls; do
--      ${lib.optionalString buildPlatform.isDarwin "DY"}LD_LIBRARY_PATH=${lib.makeLibraryPath [ xrootd ]} xrdcp --force "$u" "$out"
-+      xrdcp --force "$u" "$out"
+-      xrdcp --force "$u" "$out"
++      xrdcp --verbose --force "$u" "$out"
        ret=$?
        (( ret != 0 )) || break
      done
