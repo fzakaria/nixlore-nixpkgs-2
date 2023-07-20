@@ -1,42 +1,50 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] protobuf3: 21.12 -> 23.4
-Date: Thu, 20 Jul 2023 18:24:15 +0000
-Message-ID: <244539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] abseil-cpp_202301: install test helpers
+Date: Thu, 20 Jul 2023 18:24:16 +0000
+Message-ID: <244539.patch.dc5cd92e5074@nixpkgs.nixlore.dev>
+In-Reply-To: <244539@nixpkgs.nixlore.dev>
+References: <244539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244539/commits/dc5cd92e5074a9c95ed1c99e125cff44c58faf7c
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/protocolbuffers/protobuf/releases/tag/v23.4
-
-v22 is also not packaged, but since it hasn't been added so far I think we can leave a gap.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244539
-base-commit: ec2efb7476e0be43321a7fd76cc8a9ba68847549
+ pkgs/development/libraries/abseil-cpp/202301.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/abseil-cpp/202301.nix b/pkgs/development/libraries/abseil-cpp/202301.nix
+index a1c42c5df4b4..da5f1fc029e1 100644
+--- a/pkgs/development/libraries/abseil-cpp/202301.nix
++++ b/pkgs/development/libraries/abseil-cpp/202301.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
++, gtest
+ , static ? stdenv.hostPlatform.isStatic
+ , cxxStandard ? null
+ }:
+@@ -18,13 +19,19 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   cmakeFlags = [
++    "-DABSL_BUILD_TEST_HELPERS=ON"
++    "-DABSL_USE_EXTERNAL_GOOGLETEST=ON"
+     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
+   ] ++ lib.optionals (cxxStandard != null) [
+     "-DCMAKE_CXX_STANDARD=${cxxStandard}"
+   ];
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = [ gtest ];
++
+   meta = with lib; {
+     description = "An open-source collection of C++ code designed to augment the C++ standard library";
+     homepage = "https://abseil.io/";
