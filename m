@@ -1,40 +1,33 @@
 From: "Ember Keske" <git@n0emis.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.django-tables2: 2.4.1 -> 2.6.0
-Date: Thu, 20 Jul 2023 16:59:06 +0000
-Message-ID: <244526.patch.16fe763e739f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] netbox: 3.5.4 -> 3.5.6
+Date: Thu, 20 Jul 2023 16:59:07 +0000
+Message-ID: <244526.patch.2cbd486c2483@nixpkgs.nixlore.dev>
 In-Reply-To: <244526@nixpkgs.nixlore.dev>
 References: <244526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244526/commits/16fe763e739f11ada09f9b5e82cb57eb25994560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244526/commits/2cbd486c248371e86d5d24201e5f9b2bb0662fd1
 X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-tables2/default.nix | 4 ++--
+ pkgs/servers/web-apps/netbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-tables2/default.nix b/pkgs/development/python-modules/django-tables2/default.nix
-index 41637e7472ca..96811351269d 100644
---- a/pkgs/development/python-modules/django-tables2/default.nix
-+++ b/pkgs/development/python-modules/django-tables2/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-tables2";
--  version = "2.4.1";
-+  version = "2.6.0";
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "jieter";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04vvgf18diwp0mgp14b71a0dxhgrcslv1ljybi300gvzvzjnp3qv";
-+    hash = "sha256-n8qvsm/i+2VclFc00jQGO0Z4l6Ke8qZ03EYuEQcPuVQ=";
+diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+index 0e2c4c999cf0..f68ec501185c 100644
+--- a/pkgs/servers/web-apps/netbox/default.nix
++++ b/pkgs/servers/web-apps/netbox/default.nix
+@@ -23,8 +23,8 @@ in
    };
  
-   propagatedBuildInputs = [
+   netbox = callPackage generic {
+-    version = "3.5.4";
+-    hash = "sha256-CJ7NgKDDEmOFFULaG6wjP5pvGieyU4YRsvmIvqve5qg=";
++    version = "3.5.6";
++    hash = "sha256-n5EJQcC5uVoL5KjGzF7bLF8c4Wke/YBJpx2V9KZz5Qo=";
+     extraPatches = [
+       # Allow setting the STATIC_ROOT from within the configuration and setting a custom redis URL
+       ./config.patch
