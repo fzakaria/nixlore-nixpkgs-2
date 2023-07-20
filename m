@@ -1,15 +1,15 @@
-From: "emhamm" <emhamm@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 9.3p1 -> 9.3p2
-Date: Thu, 20 Jul 2023 09:23:45 +0000
-Message-ID: <244402.c1643581445@nixpkgs.nixlore.dev>
-In-Reply-To: <244402@nixpkgs.nixlore.dev>
-References: <244402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_5: 1.5.6 -> 1.5.7
+Date: Thu, 20 Jul 2023 09:24:05 +0000
+Message-ID: <244361.merged.1689845045@nixpkgs.nixlore.dev>
+In-Reply-To: <244361@nixpkgs.nixlore.dev>
+References: <244361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244402#issuecomment-1643581445
-X-GitHub-Login: emhamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244361
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as https://github.com/NixOS/nixpkgs/pull/233770 has now a backport for `release-23.05` this should get also one asap.
+Merged into master as 89a0d4a81514034f6e6639ac57802fa07f27df91.
