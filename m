@@ -1,102 +1,108 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cegui: 0.8.7 -> unstable-2023-03-18
-Date: Thu, 20 Jul 2023 08:09:27 +0000
-Message-ID: <244457.patch.34f9116c5868@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] opendungeons: unstable-2021-11-06 -> unstable-2023-03-18
+Date: Thu, 20 Jul 2023 08:09:28 +0000
+Message-ID: <244457.patch.73c36c646a55@nixpkgs.nixlore.dev>
 In-Reply-To: <244457@nixpkgs.nixlore.dev>
 References: <244457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244457/commits/34f9116c5868f81ac83daae291c67a16a002605c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244457/commits/73c36c646a5579b2abdb86ba5f943233df07ed14
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cegui/default.nix | 54 ++++++++++++++++----
- pkgs/top-level/all-packages.nix              |  4 +-
- 2 files changed, 45 insertions(+), 13 deletions(-)
+ pkgs/games/opendungeons/default.nix | 54 ++++++++++++++++++++++++-----
+ pkgs/top-level/all-packages.nix     |  4 +--
+ 2 files changed, 47 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/cegui/default.nix b/pkgs/development/libraries/cegui/default.nix
-index cb302f3381ca..c56c59d02ad1 100644
---- a/pkgs/development/libraries/cegui/default.nix
-+++ b/pkgs/development/libraries/cegui/default.nix
-@@ -1,19 +1,53 @@
--{ lib, stdenv, fetchurl, cmake, ogre, freetype, boost, expat, libiconv }:
+diff --git a/pkgs/games/opendungeons/default.nix b/pkgs/games/opendungeons/default.nix
+index 61f8aad304c8..a5fdb5cd9a8e 100644
+--- a/pkgs/games/opendungeons/default.nix
++++ b/pkgs/games/opendungeons/default.nix
+@@ -1,14 +1,35 @@
+-{ lib, stdenv, fetchFromGitHub, ogre, cegui, boost, sfml, openal, cmake, ois, pkg-config }:
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, cmake
++, pkg-config
 +, ogre
-+, freetype
++, cegui
 +, boost
-+, expat
-+, darwin
-+, libiconv
-+, unstableGitUpdater
++, sfml
++, openal
++, ois
 +}:
  
 -stdenv.mkDerivation rec {
++let
++  ogre' = ogre.overrideAttrs (old: {
++    cmakeFlags = old.cmakeFlags ++ [
++      "-DOGRE_RESOURCEMANAGER_STRICT=0"
++    ];
++  });
++  cegui' = cegui.override {
++    ogre = ogre';
++  };
++in
 +stdenv.mkDerivation {
-   pname = "cegui";
--  version = "0.8.7";
+   pname = "opendungeons";
+-  version = "unstable-2021-11-06";
 +  version = "unstable-2023-03-18";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/crayzedsgui/${pname}-${version}.tar.bz2";
--    sha256 = "067562s71kfsnbp2zb2bmq8zj3jk96g5a4rcc5qc3n8nfyayhldk";
-+  src = fetchFromGitHub {
+   src = fetchFromGitHub {
+-    owner = "OpenDungeons";
 +    owner = "paroj";
-+    repo = "cegui";
-+    rev = "186ce900e293b98f2721c11930248a8de54aa338";
-+    hash = "sha256-RJ4MnxklcuxC+ZYEbfma5RDc2aeJ95LuTwNk+FnEhdo=";
+     repo = "OpenDungeons";
+-    rev = "c180ed1864eab5fbe847d1dd5c5c936c4e45444e";
+-    sha256 = "0xf7gkpy8ll1h59wyaljf0hr8prg7p4ixz80mxqwcnm9cglpgn63";
++    rev = "974378d75591214dccbe0fb26e6ec8a40c2156e0";
++    hash = "sha256-vz9cT+rNcyKT3W9I9VRKcFol2SH1FhOhOALALjgKfIE=";
    };
  
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ ogre freetype boost expat ]
--    ++ lib.optionals stdenv.isDarwin [ libiconv ];
-+  strictDeps = true;
+   patches = [
+@@ -21,8 +42,25 @@ stdenv.mkDerivation rec {
+     cp source/utils/StackTrace{Stub,Unix}.cpp
+   '';
  
--  cmakeFlags = lib.optional (stdenv.isDarwin && stdenv.isAarch64) "-DCMAKE_OSX_ARCHITECTURES=arm64";
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ ogre cegui boost sfml openal ois ];
++  strictDeps = true;
++
 +  nativeBuildInputs = [
 +    cmake
++    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    ogre
-+    freetype
++    ogre'
++    cegui'
 +    boost
-+    expat
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Cocoa
-+    darwin.apple_sdk.frameworks.Foundation
-+    libiconv
++    sfml
++    openal
++    ois
 +  ];
 +
 +  cmakeFlags = [
-+    "-DCEGUI_OPTION_DEFAULT_IMAGECODEC=OgreRenderer-0"
-+  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
-+    "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
++    "-DOD_TREAT_WARNINGS_AS_ERRORS=FALSE"
 +  ];
-+
-+  passthru.updateScript = unstableGitUpdater {
-+    branch = "v0";
-+  };
  
    meta = with lib; {
-     homepage = "http://cegui.org.uk/";
+     description = "An open source, real time strategy game sharing game elements with the Dungeon Keeper series and Evil Genius";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4492c01918a3..ccc2d26e53e5 100644
+index ccc2d26e53e5..bdb8fe45acad 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20391,9 +20391,7 @@ with pkgs;
-   celt_0_7 = callPackage ../development/libraries/celt/0.7.nix { };
-   celt_0_5_1 = callPackage ../development/libraries/celt/0.5.1.nix { };
+@@ -37462,9 +37462,7 @@ with pkgs;
  
--  cegui = callPackage ../development/libraries/cegui {
+   openarena = callPackage ../games/openarena { };
+ 
+-  opendungeons = callPackage ../games/opendungeons {
 -    ogre = ogre1_10;
 -  };
-+  cegui = callPackage ../development/libraries/cegui { };
++  opendungeons = callPackage ../games/opendungeons { };
  
-   certbot = python3.pkgs.toPythonApplication python3.pkgs.certbot;
+   openlierox = callPackage ../games/openlierox { };
  
