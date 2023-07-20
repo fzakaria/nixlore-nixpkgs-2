@@ -1,24 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.numpy: mass-rebuild clean up
-Date: Thu, 20 Jul 2023 09:54:45 +0000
-Message-ID: <244461.rc1269229620@nixpkgs.nixlore.dev>
-In-Reply-To: <244461.rc1269214706@nixpkgs.nixlore.dev>
-References: <244461@nixpkgs.nixlore.dev> <244461.rc1269214706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jesec-rtorrent: Add patch to prevent segfault
+Date: Thu, 20 Jul 2023 09:55:59 +0000
+Message-ID: <244416.rc1269231028@nixpkgs.nixlore.dev>
+In-Reply-To: <244416.patch.8aebea6f40c0@nixpkgs.nixlore.dev>
+References: <244416@nixpkgs.nixlore.dev> <244416.patch.8aebea6f40c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244461#discussion_r1269229620
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244416#discussion_r1269231028
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-> @@ -56,16 +56,14 @@ in buildPythonPackage (rec {
->      # Patching of numpy.distutils is needed to prevent it from undoing the
->      # patch to distutils.
->      ./numpy-distutils-C++.patch
-> -  ]
-> -  ++ lib.optionals stdenv.cc.isClang [
-> +
+> diff --git a/pkgs/applications/networking/p2p/jesec-rtorrent/default.nix b/pkgs/applications/networking/p2p/jesec-rtorrent/default.nix
+> @@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-i7c1jSawHshj1kaXl8tdpelIKU24okeg9K5/+ht6t2k=";
+>    };
+>  
+> +  patches = [
+> +    ./avoid-stack-overflow-for-lockfile-buf.patch
 
-I considered that (as seen in the commit message), but I didn't expect we want to drop the test on other platforms.  And AFAIK that patch wasn't upstreamed, so the likelihood seems lower for the usual clash on update where reviewers don't drop a platform-specific patch.
+```suggestion
+    ./000-avoid-stack-overflow-for-lockfile-buf.patch
+```
