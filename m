@@ -1,37 +1,33 @@
 From: "Sridhar Ratnakumar" <srid@srid.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixci: init at 0.1.3
-Date: Thu, 20 Jul 2023 12:49:45 +0000
-Message-ID: <244487.patch.3d1b68c445b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] devour-flake: init at 2
+Date: Thu, 20 Jul 2023 12:49:46 +0000
+Message-ID: <244487.patch.5950a71f6230@nixpkgs.nixlore.dev>
 In-Reply-To: <244487@nixpkgs.nixlore.dev>
 References: <244487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244487/commits/3d1b68c445b8f690d0e11bac0648c88ce8d149f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244487/commits/5950a71f62302fb8fa63ae53ae139f50cdff0e11
 X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/nix/nixci/default.nix | 45 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  4 +++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/tools/nix/nixci/default.nix
+ pkgs/tools/nix/devour-flake/default.nix | 27 +++++++++++++++++++++++++
+ pkgs/tools/nix/nixci/default.nix        | 13 +++---------
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 3 files changed, 32 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/tools/nix/devour-flake/default.nix
 
-diff --git a/pkgs/tools/nix/nixci/default.nix b/pkgs/tools/nix/nixci/default.nix
+diff --git a/pkgs/tools/nix/devour-flake/default.nix b/pkgs/tools/nix/devour-flake/default.nix
 new file mode 100644
-index 000000000000..b565db5c1982
+index 000000000000..a42483653550
 --- /dev/null
-+++ b/pkgs/tools/nix/nixci/default.nix
-@@ -0,0 +1,45 @@
-+{ lib, stdenv
-+, rustPlatform
-+, fetchCrate
++++ b/pkgs/tools/nix/devour-flake/default.nix
+@@ -0,0 +1,27 @@
++{ writeShellApplication
 +, fetchFromGitHub
-+, libiconv
-+, openssl
-+, pkg-config
-+, Security
++, nix
 +}:
 +
 +let
@@ -39,48 +35,70 @@ index 000000000000..b565db5c1982
 +    owner = "srid";
 +    repo = "devour-flake";
 +    rev = "v2";
-+    sha256 = "sha256-CZedJtbZlWAbv/b/aYgOEFd9vcTBn/oJNI3p29UitLk=";
++    hash = "sha256-CZedJtbZlWAbv/b/aYgOEFd9vcTBn/oJNI3p29UitLk=";
 +  };
-+in rustPlatform.buildRustPackage rec {
-+  pname = "nixci";
-+  version = "0.1.3";
++in
++writeShellApplication {
++  name = "devour-flake";
++  runtimeInputs = [ nix ];
++  text = ''
++    FLAKE="$1"
++    shift 1 || true
 +
-+  src = fetchCrate {
-+    inherit version;
-+    pname = "nixci";
-+    hash = "sha256-sM/1G1mf+msWbG4CX/pZNt4FmSKR2hWXdcq5h7W1AM0=";
-+  };
-+
-+  cargoHash = "sha256-PKBNQKuWV4PE7iSKr+LugayroFjDBT4/vyyjJiw/E+I=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libiconv openssl ]
-+    ++ lib.optionals stdenv.isDarwin [ Security ];
-+
-+  # The rust program expects an environment (at build time) that points to the
-+  # devour-flake executable.
-+  DEVOUR_FLAKE = lib.getExe (callPackage devour-flake { });
-+
-+  meta = with lib; {
-+    description = "Define and build CI for Nix projects anywhere";
-+    homepage = "https://github.com/srid/nixci";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ srid ];
-+    mainProgram = "nixci";
-+  };
++    nix build ${devour-flake}#default \
++      "$@" \
++      -L --no-link --print-out-paths \
++      --override-input flake "$FLAKE" \
++      | xargs cat
++  '';
 +}
+diff --git a/pkgs/tools/nix/nixci/default.nix b/pkgs/tools/nix/nixci/default.nix
+index b565db5c1982..0d881d6976ed 100644
+--- a/pkgs/tools/nix/nixci/default.nix
++++ b/pkgs/tools/nix/nixci/default.nix
+@@ -1,21 +1,14 @@
+ { lib, stdenv
+ , rustPlatform
+ , fetchCrate
+-, fetchFromGitHub
+ , libiconv
+ , openssl
+ , pkg-config
+ , Security
++, devour-flake
+ }:
+ 
+-let
+-  devour-flake = fetchFromGitHub {
+-    owner = "srid";
+-    repo = "devour-flake";
+-    rev = "v2";
+-    sha256 = "sha256-CZedJtbZlWAbv/b/aYgOEFd9vcTBn/oJNI3p29UitLk=";
+-  };
+-in rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage rec {
+   pname = "nixci";
+   version = "0.1.3";
+ 
+@@ -33,7 +26,7 @@ in rustPlatform.buildRustPackage rec {
+ 
+   # The rust program expects an environment (at build time) that points to the
+   # devour-flake executable.
+-  DEVOUR_FLAKE = lib.getExe (callPackage devour-flake { });
++  DEVOUR_FLAKE = lib.getExe devour-flake;
+ 
+   meta = with lib; {
+     description = "Define and build CI for Nix projects anywhere";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e90cd0fd72c..cd7f3c872c7e 100644
+index cd7f3c872c7e..58a75c383b11 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -40124,6 +40124,10 @@ with pkgs;
+@@ -565,6 +565,8 @@ with pkgs;
  
-   alejandra = callPackage ../tools/nix/alejandra { };
+   dec-decode = callPackage ../development/tools/dec-decode { };
  
-+  nixci = callPackage ../tools/nix/nixci {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
++  devour-flake = callPackage ../tools/nix/devour-flake { };
 +
-   nixfmt = haskellPackages.nixfmt.bin;
+   dnf5 = callPackage ../tools/package-management/dnf5 { };
  
-   nixpkgs-fmt = callPackage ../tools/nix/nixpkgs-fmt { };
+   dsq = callPackage ../tools/misc/dsq { };
