@@ -1,15 +1,27 @@
-From: "basile-henry" <basile-henry@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raylib: Fix audio
-Date: Thu, 20 Jul 2023 19:09:05 +0000
-Message-ID: <243851.c1644455504@nixpkgs.nixlore.dev>
-In-Reply-To: <243851@nixpkgs.nixlore.dev>
-References: <243851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vivaldi-ffmpeg-codecs 112.0.5615.49 -> 111306
+Date: Thu, 20 Jul 2023 19:12:08 +0000
+Message-ID: <243786.rc1269863322@nixpkgs.nixlore.dev>
+In-Reply-To: <243786.patch.ef2752b8068a@nixpkgs.nixlore.dev>
+References: <243786@nixpkgs.nixlore.dev> <243786.patch.ef2752b8068a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243851#issuecomment-1644455504
-X-GitHub-Login: basile-henry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243786#discussion_r1269863322
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have the time, maybe @t4ccer or @drupol could review this PR? :innocent:
+> diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
+> @@ -1,30 +1,32 @@
+> [...]
+>  
+>    meta = with lib; {
+>      description = "Additional support for proprietary codecs for Vivaldi";
+>      homepage    = "https://ffmpeg.org/";
+>      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+>      license     = licenses.lgpl21;
+> -    maintainers = with maintainers; [ betaboon cawilliamson lluchs ];
+> +    maintainers = with maintainers; [ betaboon cawilliamson lluchs fptje ];
+
+Can we remove some inactive maintainers?
