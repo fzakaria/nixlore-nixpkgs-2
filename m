@@ -1,27 +1,19 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
-Date: Thu, 20 Jul 2023 16:02:13 +0000
-Message-ID: <241558.rc1269676461@nixpkgs.nixlore.dev>
-In-Reply-To: <241558.rc1262474923@nixpkgs.nixlore.dev>
-References: <241558@nixpkgs.nixlore.dev> <241558.rc1262474923@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 16:05:29 +0000
+Message-ID: <241558.c1644197492@nixpkgs.nixlore.dev>
+In-Reply-To: <241558@nixpkgs.nixlore.dev>
+References: <241558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558#discussion_r1269676461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558#issuecomment-1644197492
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ffmpy/default.nix b/pkgs/development/python-modules/ffmpy/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    ffmpeg
-> +  ];
-> +
-> +  pythonImportsCheck = [ "ffmpy" ];
-> +
+> @pbsds hey, it looks like you are a little busy, would you mind If I took over ?
 
-https://github.com/Ch00k/ffmpy/issues/60 resolved, i switched to fetchFromGitHub and now run pytest
+My computer and network access this summer is spotty. I added you to my nixpkgs repo if you're interested in joint maintainership :)
+
+@ofborg build python3Packages.gradio
