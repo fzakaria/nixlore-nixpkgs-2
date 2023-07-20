@@ -1,15 +1,16 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: fails to find libGLESv2.so.2, which causes gpu acceleration to be disabled
-Date: Thu, 20 Jul 2023 04:01:48 +0000
-Message-ID: <243372.c1643090433@nixpkgs.nixlore.dev>
-In-Reply-To: <243372@nixpkgs.nixlore.dev>
-References: <243372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ebusd: new package & module
+Date: Thu, 20 Jul 2023 04:39:53 +0000
+Message-ID: <243517.c1643155273@nixpkgs.nixlore.dev>
+In-Reply-To: <243517@nixpkgs.nixlore.dev>
+References: <243517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243372#issuecomment-1643090433
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243517#issuecomment-1643155273
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`--enable-features=UseOzonePlatform --ozone-platform=wayland`
+Actually, I thought about another solution. I can also squash those 3 commits into one on the github interface.
+If that works better for you, just let me know and I'll do this. It will only be one commit if that works for you.
