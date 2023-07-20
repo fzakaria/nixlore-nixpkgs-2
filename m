@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane-backends: fix riscv compilation
-Date: Tue, 18 Jul 2023 23:53:54 +0000
-Message-ID: <184335.closed.1689724434@nixpkgs.nixlore.dev>
-In-Reply-To: <184335@nixpkgs.nixlore.dev>
-References: <184335@nixpkgs.nixlore.dev>
+Subject: Re: How to properly setup labwc in nixos ?
+Date: Thu, 20 Jul 2023 09:58:02 +0000
+Message-ID: <184324.closed.1689847082@nixpkgs.nixlore.dev>
+In-Reply-To: <184324@nixpkgs.nixlore.dev>
+References: <184324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184335
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184324
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
