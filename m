@@ -1,76 +1,91 @@
 From: "renesat" <smol.ivan97@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.osqp: 0.6.2.post8 -> 0.6.3
-Date: Thu, 20 Jul 2023 17:22:33 +0000
-Message-ID: <244532.patch.d777a5bd0422@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.daqp: init at 0.5.1
+Date: Thu, 20 Jul 2023 17:22:34 +0000
+Message-ID: <244532.patch.d80bf9ad96ca@nixpkgs.nixlore.dev>
 In-Reply-To: <244532@nixpkgs.nixlore.dev>
 References: <244532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244532/commits/d777a5bd0422ccabf892d7128346f7950b70d84a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244532/commits/d80bf9ad96ca5c61f255507b49ee168509140d38
 X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/osqp/default.nix           | 31 ++-----------------
- 1 file changed, 3 insertions(+), 28 deletions(-)
+ .../python-modules/daqp/default.nix           | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/daqp/default.nix
 
-diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
-index 7f15cc189832..ac933f65e1c2 100644
---- a/pkgs/development/python-modules/osqp/default.nix
-+++ b/pkgs/development/python-modules/osqp/default.nix
-@@ -14,20 +14,16 @@
+diff --git a/pkgs/development/python-modules/daqp/default.nix b/pkgs/development/python-modules/daqp/default.nix
+new file mode 100644
+index 000000000000..9ef1d3eee877
+--- /dev/null
++++ b/pkgs/development/python-modules/daqp/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, buildPythonPackage
++, unittestCheckHook
++, cython
++, setuptools
++, wheel
++, numpy
++}:
++buildPythonPackage {
++  pname = "daqp";
++  version = "0.5.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "darnstrom";
++    repo = "daqp";
++    rev = "5a15a3d16731d3d50f867218c1b281567db556fd";
++    hash = "sha256-in7Ci/wM7i0csJ4XVfo1lboWOyfuuU+8E+TzGmMV3x0=";
++  };
++
++  sourceRoot = "source/interfaces/daqp-python";
++
++  postPatch = ''
++    sed -i 's|../../../daqp|../..|' setup.py
++    sed -i 's|if src_path and os.path.exists(src_path):|if False:|' setup.py
++  '';
++
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  unittestFlagsArray = [ "-s" "test" "-p" "'*.py'" "-v" ];
++
++  nativeBuildInputs = [
++    cython
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  pythonImportsCheck = [ "daqp" ];
++
++  meta = with lib; {
++    description = "A dual active-set algorithm for convex quadratic programming";
++    homepage = "https://github.com/darnstrom/daqp";
++    license = licenses.mit;
++    maintainers = with maintainers; [ renesat ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 127b6f008334..f1ba7ca50076 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2367,6 +2367,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "osqp";
--  version = "0.6.2.post8";
-+  version = "0.6.3";
-   format = "setuptools";
+   daphne = callPackage ../development/python-modules/daphne { };
  
-   disabled = pythonOlder "3.7";
++  daqp = callPackage ../development/python-modules/daqp { };
++
+   dasbus = callPackage ../development/python-modules/dasbus { };
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-I9a65KNhL2DV9lLQ5fpLLq1QfKv/9dkw2CIFeubtZnc=";
-+    hash = "sha256-A+Rg5oPsLOD4OTU936PEyP+lCauM9qKyr7tYb6RT4YA=";
-   };
- 
--  postPatch = ''
--    sed -i 's/sp.random/np.random/g' src/osqp/tests/*.py
--  '';
--
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   dontUseCmakeConfigure = true;
-@@ -54,29 +50,8 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
--    # Test are failing due to scipy update (removal of scipy.random in 1.9.0)
--    # Is fixed upstream but requires a new release
--    "test_feasibility_problem"
-+    # Need an unfree license package - mkl
-     "test_issue14"
--    "test_polish_random"
--    "test_polish_unconstrained"
--    "test_primal_and_dual_infeasible_problem"
--    "test_primal_infeasible_problem"
--    "test_solve"
--    "test_unconstrained_problem"
--    "test_update_A_allind"
--    "test_update_A"
--    "test_update_bounds"
--    "test_update_l"
--    "test_update_P_A_allind"
--    "test_update_P_A_indA"
--    "test_update_P_A_indP_indA"
--    "test_update_P_A_indP"
--    "test_update_P_allind"
--    "test_update_P"
--    "test_update_q"
--    "test_update_u"
--    "test_warm_start"
-   ];
- 
-   meta = with lib; {
+   dash = callPackage ../development/python-modules/dash { };
