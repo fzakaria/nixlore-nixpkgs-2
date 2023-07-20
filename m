@@ -1,42 +1,99 @@
-From: "Sergei Lukianov" <me@slukjanov.name>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unpoller: 2.7.14 -> 2.7.20
-Date: Thu, 20 Jul 2023 21:01:34 +0000
-Message-ID: <244574.patch.f8b4de3f94e1@nixpkgs.nixlore.dev>
-In-Reply-To: <244574@nixpkgs.nixlore.dev>
-References: <244574@nixpkgs.nixlore.dev>
+Subject: `quarto` can't build mixed Python and R documents due to `rPackages.reticulate` not finding the Python interpreter
+Date: Thu, 20 Jul 2023 21:02:13 +0000
+Message-ID: <244575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244574/commits/f8b4de3f94e1bbdc2162318de9f9481ca1918221
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244575
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/unpoller/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+See title.
 
-diff --git a/pkgs/servers/monitoring/unpoller/default.nix b/pkgs/servers/monitoring/unpoller/default.nix
-index 65d8b960781b..973ed9535cd8 100644
---- a/pkgs/servers/monitoring/unpoller/default.nix
-+++ b/pkgs/servers/monitoring/unpoller/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "unpoller";
--  version = "2.7.14";
-+  version = "2.7.20";
- 
-   src = fetchFromGitHub {
-     owner = "unpoller";
-     repo = "unpoller";
-     rev = "v${version}";
--    hash = "sha256-rIAqR13TKHv4i7n8s7QehFlU4C3z/Cgw8lQaKFZcCt0=";
-+    hash = "sha256-6uH437q3a77c+7tH7VdYmdON+M7z4gqY/Wvj1XyT9c8=";
-   };
- 
--  vendorHash = "sha256-fPUwMQQK8D0FA/X4E0yFEIP2ZO0iwyVapYctGCKyMjk=";
-+  vendorHash = "sha256-XclpyB1IBKD/ALn0nbmTugiVlf5GCca+NF2/7uVTHKs=";
- 
-   ldflags = [
-     "-w" "-s"
+### Steps To Reproduce
+
+`git add` the following `flake.nix` to a fresh git repo and run `nix build`.
+```
+{
+  description = "Demonstration of `reticulate` being broken unable to find Python interpreter in Quarto";
+
+  outputs = { self, nixpkgs }:
+    let pkgs = nixpkgs.legacyPackages.x86_64-linux; in rec {
+      packages.x86_64-linux.default = pkgs.stdenv.mkDerivation rec {
+        pname = "mixed-python-and-R-quarto-documents-broken";
+        version = "0.0.1";
+
+        working = pkgs.writeText "working.qmd"
+          ''
+          ```{python}
+          import numpy as np
+          ```
+          '';
+
+        alsoWorking = pkgs.writeText "also-working.qmd"
+          ''
+          ```{r}
+          2 + 2
+          ```
+          '';
+
+        broken = pkgs.writeText "broken.qmd"
+          ''
+          ```{python}
+          import numpy as np
+          ```
+          ```{r}
+          2 + 2
+          ```
+          '';
+
+        src = pkgs.hello;
+
+        buildInputs = with pkgs; [
+          (quarto.override {
+             extraRPackages = with pkgs.rPackages; [ reticulate ];
+             extraPythonPackages = ps: with ps; [ numpy ];
+           })
+        ];
+        preBuild = ''export HOME=$(mktemp -d)'';
+        buildPhase = ''
+          runHook preBuild
+          quarto render ${working} --to html -o working.html
+          quarto render ${alsoWorking} --to html -o also-working.html
+          quarto render ${broken} --to html -o broken.html
+          runHook postBuild
+        '';
+
+        installPhase = ''
+          runHook preInstall
+          mkdir $out
+          cp *html $out
+          runHook postInstall
+        '';
+      };
+    };
+}
+```
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244575
