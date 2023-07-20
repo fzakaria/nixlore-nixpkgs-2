@@ -1,15 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable: console.font reset to default font at end of boot
-Date: Wed, 05 Jul 2023 09:27:58 +0000
-Message-ID: <219239.c1621380055@nixpkgs.nixlore.dev>
-In-Reply-To: <219239@nixpkgs.nixlore.dev>
-References: <219239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ndeflib: init at 0.3.3
+Date: Thu, 20 Jul 2023 01:09:47 +0000
+Message-ID: <219251.c1642960215@nixpkgs.nixlore.dev>
+In-Reply-To: <219251@nixpkgs.nixlore.dev>
+References: <219251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219239#issuecomment-1621380055
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219251#issuecomment-1642960215
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm hitting the same issue but inside a QEMU VM on 23.05 latest stable, is there any way to fix it ? Since using drivers for the GPU, I'm not sure what kind of drivers I should add ? i915 ?
+Superseded by https://github.com/NixOS/nixpkgs/pull/229882
