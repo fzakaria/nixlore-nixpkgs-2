@@ -1,28 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix ukify (to cross compile)
-Date: Thu, 20 Jul 2023 20:15:32 +0000
-Message-ID: <244531.rc1269920288@nixpkgs.nixlore.dev>
-In-Reply-To: <244531.patch.dc42ccec8763@nixpkgs.nixlore.dev>
-References: <244531@nixpkgs.nixlore.dev> <244531.patch.dc42ccec8763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 0.60.0 -> 0.61.0
+Date: Thu, 20 Jul 2023 20:21:33 +0000
+Message-ID: <244295.merged.1689884493@nixpkgs.nixlore.dev>
+In-Reply-To: <244295@nixpkgs.nixlore.dev>
+References: <244295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244531#discussion_r1269920288
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244295
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -731,6 +741,11 @@ stdenv.mkDerivation (finalAttrs: {
->      done
->    '' + lib.optionalString withEfi ''
->      mv $out/dont-strip-me $out/lib/systemd/boot/efi
-> +  '' + lib.optionalString withUkify ''
-> +    # To cross compile a derivation that builds a UKI with ukify, we need to wrap
-> +    # ukify with the correct binutils. When wrapping, no splicing happens so we
-> +    # have to explicitly pull binutils from buildPackages.
-> +    wrapProgram $out/lib/systemd/ukify --set PATH ${lib.makeBinPath [ buildPackages.binutils ] }
-
-```suggestion
-    wrapProgram $out/lib/systemd/ukify --set PATH ${lib.makeBinPath [ targetPackages.stdenv.cc.bintools ] }
-```
+Merged into master as dd6ef71d58327f736de4cf7b7217a1f9e531c4dc.
