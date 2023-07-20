@@ -1,17 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-sliding-sync: init
-Date: Thu, 20 Jul 2023 12:34:28 +0000
-Message-ID: <243550.r1539164131@nixpkgs.nixlore.dev>
-In-Reply-To: <243550@nixpkgs.nixlore.dev>
-References: <243550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jamesdsp: 2.5.1 -> 2.6.0
+Date: Thu, 20 Jul 2023 13:41:34 +0000
+Message-ID: <243423.c1643949391@nixpkgs.nixlore.dev>
+In-Reply-To: <243423@nixpkgs.nixlore.dev>
+References: <243423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243550#pullrequestreview-1539164131
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243423#issuecomment-1643949391
+X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+request to backport to 23.05
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+also why aren't backports the default for non-breaking updates?
