@@ -1,37 +1,58 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: consider: mpv should use ffmpeg-full to include things like v4l2 support, etc
-Date: Thu, 20 Jul 2023 20:29:26 +0000
-Message-ID: <244565.c1644560360@nixpkgs.nixlore.dev>
-In-Reply-To: <244565@nixpkgs.nixlore.dev>
-References: <244565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 15.1.6 -> 15.1.13
+Date: Thu, 20 Jul 2023 20:30:48 +0000
+Message-ID: <244558.c1644561749@nixpkgs.nixlore.dev>
+In-Reply-To: <244558@nixpkgs.nixlore.dev>
+References: <244558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244565#issuecomment-1644560360
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244558#issuecomment-1644561749
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-pkgs/applications/video/mpv/default.nix --- 1/2 --- Nix
-83 83     AVFoundation CoreFoundation CoreMedia Cocoa CoreAudio MediaPlayer Accelerate;
-84 84   luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
-.. 85 
-.. 86   ffmpeg_5_full = ffmpeg_5.override { ffmpegVariant = "full"; };
-85 87 in stdenv.mkDerivation (finalAttrs: {
-86 88   pname = "mpv";
-87 89   version = "0.35.1";
+Result of `nixpkgs-review pr 244558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-pkgs/applications/video/mpv/default.nix --- 2/2 --- Nix
-145   ++ lib.optionals waylandSupport [ wayla 147   ++ lib.optionals waylandSupport [ wayla
-... nd-scanner ];                             ... nd-scanner ];
-146                                           148 
-147   buildInputs = [                         149   buildInputs = [
-148     ffmpeg_5                              150     ffmpeg_5_full
-149     freetype                              151     freetype
-150     libass                                152     libass
-151     libpthreadstubs                       153     libpthreadstubs
+  40 packages built:
 
-```
-
-This fixes v4l2 in mpv. Note the my original post's example is misleading, v4l2 devices are too special to be used the way I was attempting.
+- esphome
+- esphome.dist
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python310Packages.aioesphomeapi.dist
+- python311Packages.aioesphomeapi
+- python311Packages.aioesphomeapi.dist
