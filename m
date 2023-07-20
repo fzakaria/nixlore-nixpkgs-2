@@ -1,15 +1,19 @@
-From: "spacegauch0" <spacegauch0@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberrypi 400: eth0: failed to connect to PHY
-Date: Thu, 13 Jul 2023 08:14:27 +0000
-Message-ID: <183019.c1633778234@nixpkgs.nixlore.dev>
-In-Reply-To: <183019@nixpkgs.nixlore.dev>
-References: <183019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: include dev output as header path hint
+Date: Thu, 20 Jul 2023 19:51:39 +0000
+Message-ID: <182918.c1644511604@nixpkgs.nixlore.dev>
+In-Reply-To: <182918@nixpkgs.nixlore.dev>
+References: <182918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183019#issuecomment-1633778234
-X-GitHub-Login: spacegauch0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182918#issuecomment-1644511604
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 sweet. Thanks for the headsup, gonna test it asap.
+Wrong indentation in the cmake file, but indentation in those are just visual AFAIK
+```
+94-        "C:/AWSSDK/${AWSSDK_INSTALL_INCLUDEDIR}/aws/core"
+95:    "/nix/store/ha5w42s778vvmr7liq5z4azjmwlx5c1h-aws-sdk-cpp-1.11.37-dev/include/aws/core"
+```
