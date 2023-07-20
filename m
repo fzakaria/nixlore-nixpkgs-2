@@ -1,20 +1,24 @@
-From: "mneiner" <mneiner@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_doesn=E2=80=99t_boot:_symbol_grub=5Fis=5Fshim=5Flock?= =?utf-8?q?=5Fenabled_not_found?=
-Date: Thu, 20 Jul 2023 14:56:42 +0000
-Message-ID: <243026.c1644078833@nixpkgs.nixlore.dev>
-In-Reply-To: <243026@nixpkgs.nixlore.dev>
-References: <243026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-plan-bounds: Unbreak, add myself as maintainer
+Date: Thu, 20 Jul 2023 17:26:51 +0000
+Message-ID: <242609.c1644312550@nixpkgs.nixlore.dev>
+In-Reply-To: <242609@nixpkgs.nixlore.dev>
+References: <242609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243026#issuecomment-1644078833
-X-GitHub-Login: mneiner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242609#issuecomment-1644312550
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPDATE
-After installing grub 2:2.12rc1-1,  I ran the grub-install command with the  --disable-shim-lock option and rebuilt grub config. 
+Just had a look, the latest revision is in, but `cabal-plan` depends on `base-compat-0.13.0`. This works great on GHC-9.6, but on GHC-9.4, `base-compat` is still 0.12, and overriding it gives
+```
+Warning:
+    This package indirectly depends on multiple versions of the same package. This is very likely to cause a compile failure.
+      package topograph (topograph-1.0.0.2-3tHBQRic9TSABtFXcNsl6C) requires base-compat-0.12.3-EzIEO7DrtWn73MXq9N0DKk
+      package base-compat-batteries (base-compat-batteries-0.12.3-8cIdD6XdBQgJ5TQIiFvwZ0) requires base-compat-0.12.3-EzIEO7DrtWn73MXq9N0DKk
+      package cabal-plan (cabal-plan-0.7.3.0) requires base-compat-0.13.0-Cvz3167VMpo6rdOohSlum3
+```
 
-It worked. 
-
-I don't secure boot, not sure why that option is necessary with the new grub, it's never been before.
+Not sure what to do about it.
