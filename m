@@ -1,15 +1,29 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "gsaslis" <gsaslis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: staging-next 2023-06-02/coreutils-9.3 broke all builds on nfs for me
-Date: Thu, 20 Jul 2023 10:05:41 +0000
-Message-ID: <244331.c1643641176@nixpkgs.nixlore.dev>
-In-Reply-To: <244331@nixpkgs.nixlore.dev>
-References: <244331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-cli: 0.6.1 -> 0.8.0-unstable-2023-10-11
+Date: Thu, 20 Jul 2023 10:06:07 +0000
+Message-ID: <244417.rc1269241771@nixpkgs.nixlore.dev>
+In-Reply-To: <244417.rc1268747904@nixpkgs.nixlore.dev>
+References: <244417@nixpkgs.nixlore.dev> <244417.rc1268747904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244331#issuecomment-1643641176
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244417#discussion_r1269241771
+X-GitHub-Login: gsaslis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like https://lists.gnu.org/archive/html/bug-coreutils/2023-06/msg00010.html
+> diff --git a/pkgs/applications/version-management/radicle-cli/default.nix b/pkgs/applications/version-management/radicle-cli/default.nix
+> @@ -2,86 +2,38 @@
+> [...]
+> +  doCheck = false;
+>  
+>    meta = {
+>      description = "Command-line tooling for Radicle, a decentralized code collaboration network";
+>      homepage = "https://radicle.xyz";
+> -    license = lib.licenses.gpl3Plus;
+> -    maintainers = with lib.maintainers; [ amesgen ];
+> +    license = lib.licenses.mit;
+
+good point
+
+https://app.radicle.xyz/seeds/seed.radicle.xyz/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5 should be the source of truth however ;)
