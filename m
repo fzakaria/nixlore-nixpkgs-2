@@ -1,44 +1,36 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "Sridhar Ratnakumar" <srid@srid.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixci: init at 0.1.3
-Date: Thu, 20 Jul 2023 12:49:43 +0000
-Message-ID: <244487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add srid
+Date: Thu, 20 Jul 2023 12:49:44 +0000
+Message-ID: <244487.patch.dd3ce32ea78f@nixpkgs.nixlore.dev>
+In-Reply-To: <244487@nixpkgs.nixlore.dev>
+References: <244487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244487/commits/dd3ce32ea78f3c3a6eefb987ac4193da48591be9
 X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-nixci: a tool to build all flake outputs
-
-homepage: https://github.com/srid/nixci
-
-announcement: https://discourse.nixos.org/t/nixci-define-and-build-ci-for-nix-projects-anywhere/30696/1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244487
-base-commit: 7ce0abe77d2ace6d6fc43ff7077019e62a77e741
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d48b6de7bca7..3dbeb3168655 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15592,6 +15592,13 @@
+     githubId = 219362;
+     name = "Sarah Brofeldt";
+   };
++  srid = {
++    email = "srid@srid.ca";
++    matrix = "@srid:matrix.org";
++    github = "srid";
++    githubId = 3998;
++    name = "Sridhar Ratnakumar";
++  };
+   srounce = {
+     name = "Samuel Rounce";
+     email = "me@samuelrounce.co.uk";
