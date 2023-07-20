@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: `patchShebangs tests` for bootstrapping from older versions
-Date: Thu, 20 Jul 2023 21:51:35 +0000
-Message-ID: <244478.c1644651883@nixpkgs.nixlore.dev>
-In-Reply-To: <244478@nixpkgs.nixlore.dev>
-References: <244478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire-screenaudio: init at 0.3.2
+Date: Thu, 20 Jul 2023 22:02:43 +0000
+Message-ID: <244538.r1540150830@nixpkgs.nixlore.dev>
+In-Reply-To: <244538@nixpkgs.nixlore.dev>
+References: <244538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244478#issuecomment-1644651883
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244538#pullrequestreview-1540150830
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does it fail
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
