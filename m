@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-unwrapped: mv {$out,$python}/share/scan-view/*.py
-Date: Tue, 18 Jul 2023 14:18:50 +0000
-Message-ID: <191801.merged.1689689930@nixpkgs.nixlore.dev>
-In-Reply-To: <191801@nixpkgs.nixlore.dev>
-References: <191801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cool-retro-term 1.1.1 -> 1.2.0
+Date: Thu, 20 Jul 2023 21:01:53 +0000
+Message-ID: <191829.c1644601505@nixpkgs.nixlore.dev>
+In-Reply-To: <191829@nixpkgs.nixlore.dev>
+References: <191829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191801
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191829#issuecomment-1644601505
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1e8f4ab411334436a74aa91aa0d4d45ccede9720.
+This https://github.com/Swordfish90/cool-retro-term/issues/739#issuecomment-1347784249 describes a change that fixes the ugly rendering with the nvidia driver.
