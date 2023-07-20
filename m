@@ -1,49 +1,37 @@
-From: "Yaya" <github@uwu.is>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] gitlab-runner: 16.1.0 -> 16.2.0
-Date: Thu, 20 Jul 2023 10:55:23 +0000
-Message-ID: <244474.patch.f27a491008ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] briar-desktop: 0.4.0-beta -> 0.5.0-beta
+Date: Thu, 20 Jul 2023 10:55:24 +0000
+Message-ID: <244474.patch.0877f0e70478@nixpkgs.nixlore.dev>
 In-Reply-To: <244474@nixpkgs.nixlore.dev>
 References: <244474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244474/commits/f27a491008ce3346833e61a1be08bb1197da29dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244474/commits/0877f0e704789fb40e1b7daa5e4da64d69bd6152
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/gitlab-runner/-/blob/v16.2.0/CHANGELOG.md
-(cherry picked from commit a467c37c8d3b373640936192586d2f8de87d4166)
+(cherry picked from commit 9792ad4258cbefadc6411b0ce199d17b9b95a3a3)
 ---
- .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/briar-desktop/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 65cf727997dc..e3685a581a0f 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
- 
- let
--  version = "16.1.0";
-+  version = "16.2.0";
+diff --git a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
+index 8613a2585e2c..4bdc8f7f6deb 100644
+--- a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
+@@ -19,11 +19,11 @@ let
  in
- buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
+ stdenv.mkDerivation rec {
+   pname = "briar-desktop";
+-  version = "0.4.0-beta";
++  version = "0.5.0-beta";
  
--  vendorHash = "sha256-tlTmKq1a5hX8G0+7RC1QbWA7YVnoBS5R9QqXljJ4bVg=";
-+  vendorHash = "sha256-sP9lboy1M4+AB1Z0VsX5eNxZ9ckuJBgEPxavAbOSk8g=";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "sha256-1obA2f/YtOBkgYLJqcHQWbaCezEw7lUXs4OxFiONCm8=";
-+    sha256 = "sha256-gTjGf/WuMoGNvsiWWj3Y7l2MvSzBM12RY/Odolm4fNw=";
+   src = fetchurl {
+     url = "https://desktop.briarproject.org/jars/linux/${version}/briar-desktop-linux-${version}.jar";
+-    hash = "sha256-7zeIWsdPvROHGaf5igodlZss6Gow3kp6PX+QAzmxMnw=";
++    hash = "sha256-J93ODYAiRbQxG2BF7P3H792ymAcJ3f07l7zRSw8kM+E=";
    };
  
-   patches = [
+   dontUnpack = true;
