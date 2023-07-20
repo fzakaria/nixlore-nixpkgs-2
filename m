@@ -1,21 +1,23 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Musescore 4.1.0 segfault on launch
-Date: Thu, 20 Jul 2023 09:12:54 +0000
-Message-ID: <244409.c1643565554@nixpkgs.nixlore.dev>
-In-Reply-To: <244409@nixpkgs.nixlore.dev>
-References: <244409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_5: 1.5.6 -> 1.5.7
+Date: Thu, 20 Jul 2023 09:13:41 +0000
+Message-ID: <244361.rc1269180729@nixpkgs.nixlore.dev>
+In-Reply-To: <244361.patch.d345ddaf65bb@nixpkgs.nixlore.dev>
+References: <244361@nixpkgs.nixlore.dev> <244361.patch.d345ddaf65bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244409#issuecomment-1643565554
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244361#discussion_r1269180729
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Sometimes with these Qt programs, you have to delete your ~/.config/MuseScore or delete your ~/.cache/MusesScore directories
+> diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+> @@ -75,11 +75,11 @@ rec {
+>      passthru.tests.nomad = nixosTests.nomad;
+>    };
+>  
+> -  nomad_1_5 = generic {
+> + nomad_1_5 = generic {
 
-I tried to move these directiories away, and also `~/.local/share/MuseScore`, but still I have the crash.
-
-> I can't reproduce. 
-
-Can you not reproduce from a shell??
+Yup, but you're still dropping the indent here. Once you fix that I'll merge, thanks!
