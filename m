@@ -1,25 +1,15 @@
-From: "anton-borodko" <anton-borodko@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: amazon corretto
-Date: Thu, 20 Jul 2023 08:03:35 +0000
-Message-ID: <244456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: set IP_ROUTE_MULTIPATH to yes
+Date: Thu, 20 Jul 2023 08:04:41 +0000
+Message-ID: <244455.c1643467798@nixpkgs.nixlore.dev>
+In-Reply-To: <244455@nixpkgs.nixlore.dev>
+References: <244455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244456
-X-GitHub-Login: anton-borodko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244455#issuecomment-1643467798
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Amazon Coretto JDK
-
-**Metadata**
-
-* homepage URL: https://aws.amazon.com/corretto/?filtered-posts.sort-by=item.additionalFields.createdDate&filtered-posts.sort-order=desc
-* source URL: https://github.com/corretto
-* license: GPL 2.0
-* platforms: linux (and all else if possible)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/244456
+Can confirm this is already enabled on my x86 hosts
