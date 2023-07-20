@@ -1,29 +1,51 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] searxng: unstable-2023-06-26 -> unstable-2023-07-19, freeze version
-Date: Thu, 20 Jul 2023 11:38:37 +0000
-Message-ID: <244473.rc1269338826@nixpkgs.nixlore.dev>
-In-Reply-To: <244473.rc1269314784@nixpkgs.nixlore.dev>
-References: <244473@nixpkgs.nixlore.dev> <244473.rc1269314784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update to latest
+Date: Thu, 20 Jul 2023 11:41:16 +0000
+Message-ID: <244482.c1643771584@nixpkgs.nixlore.dev>
+In-Reply-To: <244482@nixpkgs.nixlore.dev>
+References: <244482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244473#discussion_r1269338826
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244482#issuecomment-1643771584
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/searxng/default.nix b/pkgs/servers/web-apps/searxng/default.nix
-> @@ -3,24 +3,40 @@
-> [...]
-> +      commitAbbrev = builtins.substring 0 8 commit;
-> +    in
-> +    ''
-> +      export SEARX_DEBUG="true";
-> +
-> +      cat > searx/version_frozen.py <<EOF
-> +      VERSION_STRING="${versionString}+${commitAbbrev}"
-> +      VERSION_TAG="${versionString}+${commitAbbrev}"
+Result of `nixpkgs-review pr 244482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`versionString` is calculated from the package version in line 26, so `versionString = lib.concatStringsSep "." (builtins.tail (lib.splitString "-" version))`. Currently, this results in `2023.07.19`.
+  33 packages built:
 
-I don't think PEP-440 impacts the nix package at all as versioning is entirely handled through nix (which only cares about the package version). The `VERSION_STRING` written to `version_frozen.py` is only used for displaying in the web interface as far as I can tell.
+- balanceofsatoshis
+- bitwarden-cli
+- castnow
+- commitlint
+- emacsPackages.lsp-bridge
+- emanote
+- emanote.data
+- fast-cli
+- graphite-cli
+- joplin
+- lv_img_conv
+- mastodon-bot
+- pm2
+- postcss-cli
+- pot
+- pyright
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- quarto
+- quartoMinimal
+- redoc-cli
+- theLoungePlugins.plugins.closepms
+- uppy-companion
+- vimPlugins.coc-metals
+- vimPlugins.coc-pyright
+- vimPlugins.coc-stylelint
+- vimPlugins.markdown-preview-nvim
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.rust-lang.rust-analyzer
+- wrangler
+- yaml-language-server
