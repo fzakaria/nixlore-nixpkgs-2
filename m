@@ -1,40 +1,101 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] homepage-dashboard: 0.6.21 -> 0.6.23
-Date: Thu, 20 Jul 2023 07:44:21 +0000
-Message-ID: <244454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] homepage-dashboard: 0.6.21 -> 0.6.23
+Date: Thu, 20 Jul 2023 07:44:22 +0000
+Message-ID: <244454.patch.dd0b6dc833dd@nixpkgs.nixlore.dev>
+In-Reply-To: <244454@nixpkgs.nixlore.dev>
+References: <244454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244454/commits/dd0b6dc833ddd91791490bd81ffb8c1ae2a8b7f6
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to latest version and drop explicit fetch of a patch that is now upstream. It also has a driveby fix of an incorrect attribute in `passthru.tests` and fixes the package build for darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244454
-base-commit: aee9bf8a55cb1862108abe692ff9faa23a2c74fc
+ pkgs/servers/homepage-dashboard/default.nix | 25 +++++++++++----------
+ pkgs/top-level/all-packages.nix             |  5 ++++-
+ 2 files changed, 17 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
+index 1c8c283e9c3e..f09523cd7612 100644
+--- a/pkgs/servers/homepage-dashboard/default.nix
++++ b/pkgs/servers/homepage-dashboard/default.nix
+@@ -2,6 +2,9 @@
+ , fetchFromGitHub
+ , nodePackages
+ , python3
++, stdenv
++, cctools
++, IOKit
+ , lib
+ , fetchpatch
+ , makeBinaryWrapper
+@@ -10,24 +13,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "homepage-dashboard";
+-  version = "0.6.21";
++  version = "0.6.23";
+ 
+   src = fetchFromGitHub {
+     owner = "benphelps";
+     repo = "homepage";
+     rev = "v${version}";
+-    hash = "sha256-kjxA02hJj/GAQ0fM1xTtXAnZSQgVyE+EMRrXis1Vr+o=";
++    hash = "sha256-Nr090221lTW7luuzh/URdDPByILnjMChyZcV2+AUG3o=";
+   };
+ 
+-  npmDepsHash = "sha256-O6SQYx5vxscMsbWv0ynUYqdUkOp/nMtdvlZ/Mp95sBY=";
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "env-config-dir.patch";
+-      url = "https://github.com/benphelps/homepage/commit/ca396ce96bce52f6c06a321f292aa94a66ceeb97.patch";
+-      hash = "sha256-eNnW/ce4ytoKR6jH1Ztc4UTWOmL0uGRdY6nYBIVYM6k=";
+-    })
+-  ];
++  npmDepsHash = "sha256-l6kVmKXAQMqpzu/GTrz92WeDorLhunfcUrbMVfUwR9U=";
+ 
+   preBuild = ''
+     mkdir -p config
+@@ -39,8 +34,14 @@ buildNpmPackage rec {
+     patchShebangs .next/standalone/server.js
+   '';
+ 
++  nativeBuildInputs = lib.optionals stdenv.isDarwin [
++    cctools
++  ];
++
+   buildInputs = [
+     nodePackages.node-gyp-build
++  ] ++ lib.optionals stdenv.isDarwin [
++    IOKit
+   ];
+ 
+   env.PYTHON = "${python3}/bin/python";
+@@ -68,7 +69,7 @@ buildNpmPackage rec {
+   doDist = false;
+ 
+   passthru.tests = {
+-    inherit (nixosTests) homepage;
++    inherit (nixosTests) homepage-dashboard;
+   };
+ 
+   meta = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e3e6f6a5660c..b3b3deddcfde 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5398,7 +5398,10 @@ with pkgs;
+ 
+   home-manager = callPackage ../tools/package-management/home-manager { };
+ 
+-  homepage-dashboard = callPackage ../servers/homepage-dashboard { };
++  homepage-dashboard = callPackage ../servers/homepage-dashboard {
++    inherit (darwin) cctools;
++    inherit (darwin.apple_sdk.frameworks) IOKit;
++  };
+ 
+   hostsblock = callPackage ../tools/misc/hostsblock { };
+ 
