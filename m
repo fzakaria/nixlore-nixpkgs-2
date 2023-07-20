@@ -1,29 +1,26 @@
 From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] systemd-lock-handler: init at 2.4.1
-Date: Thu, 20 Jul 2023 07:21:31 +0000
-Message-ID: <228063.rc1269038010@nixpkgs.nixlore.dev>
-In-Reply-To: <228063.patch.a4b6d58b19c0@nixpkgs.nixlore.dev>
-References: <228063@nixpkgs.nixlore.dev> <228063.patch.a4b6d58b19c0@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 07:22:05 +0000
+Message-ID: <228063.rc1269038687@nixpkgs.nixlore.dev>
+In-Reply-To: <228063.patch.df43ae51197c@nixpkgs.nixlore.dev>
+References: <228063@nixpkgs.nixlore.dev> <228063.patch.df43ae51197c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228063#discussion_r1269038010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228063#discussion_r1269038687
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/systemd-lock-handler/default.nix b/nixos/modules/services/system/systemd-lock-handler/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    config = mkIf cfg.enable {
-> +      systemd.user.services.systemd-lock-handler = {
-> +        description = "Logind lock event to systemd target translation";
-> +        wantedBy = [ "default.target" ];
-> +        serviceConfig = {
-> +          Documentation = "https://sr.ht/~whynothugo/systemd-lock-handler";
-> +          Slice = [ "session.slice" ];
-> +          ExecStart = "${cfg.package}/bin/systemd-lock-handler";
+> diff --git a/pkgs/os-specific/linux/systemd-lock-handler/default.nix b/pkgs/os-specific/linux/systemd-lock-handler/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromSourcehut
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "systemd-lock-handler";
+> +  version = "2.4.1";
 
-```suggestion
-          ExecStart = getExe cfg.package
-```
+Version 2.4.2 has been released.
