@@ -1,13 +1,13 @@
-From: "gsaslis" <gsaslis@users.noreply.github.com>
+From: "sebastinez" <sebastinez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] radicle-cli: 0.6.1 -> 0.8.0-unstable-2023-10-11
-Date: Thu, 20 Jul 2023 10:06:07 +0000
-Message-ID: <244417.rc1269241771@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 10:14:10 +0000
+Message-ID: <244417.rc1269250291@nixpkgs.nixlore.dev>
 In-Reply-To: <244417.rc1268747904@nixpkgs.nixlore.dev>
 References: <244417@nixpkgs.nixlore.dev> <244417.rc1268747904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244417#discussion_r1269241771
-X-GitHub-Login: gsaslis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244417#discussion_r1269250291
+X-GitHub-Login: sebastinez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with lib.maintainers; [ amesgen ];
 > +    license = lib.licenses.mit;
 
-good point
-
-https://app.radicle.xyz/seeds/seed.radicle.xyz/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5 should be the source of truth however ;)
+@gsaslis hehe I also told @Luz that but I think for now it's not that bad to follow the binaries that GitHub CI outputs currently.
+Once we have CI on Radicle we should change that for sure and use `fetchGit` instead of `fetchFromGitHub`
