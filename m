@@ -1,52 +1,32 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python310Packages.jupyter-nbextensions-configurator: run tests
-Date: Thu, 20 Jul 2023 13:29:52 +0000
-Message-ID: <244492.patch.b9dab7ce25ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python310Packages.jupyter-highlight-selected-word: explicitly disable tests
+Date: Thu, 20 Jul 2023 13:29:53 +0000
+Message-ID: <244492.patch.bb244d60b922@nixpkgs.nixlore.dev>
 In-Reply-To: <244492@nixpkgs.nixlore.dev>
 References: <244492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244492/commits/b9dab7ce25ad12e82c81e9f33f89dbbe7134a9e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244492/commits/bb244d60b922f78a13939995caaf6d1e8ef47dd5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                                  | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../python-modules/jupyter-highlight-selected-word/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix b/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix
-index c675542be108..61c235877f4a 100644
---- a/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix
-+++ b/pkgs/development/python-modules/jupyter-nbextensions-configurator/default.nix
-@@ -8,6 +8,9 @@
- , notebook
- , pyyaml
- , tornado
-+, nose
-+, pytestCheckHook
-+, selenium
- }:
+diff --git a/pkgs/development/python-modules/jupyter-highlight-selected-word/default.nix b/pkgs/development/python-modules/jupyter-highlight-selected-word/default.nix
+index a069ecf948f5..64cbe33ae8ba 100644
+--- a/pkgs/development/python-modules/jupyter-highlight-selected-word/default.nix
++++ b/pkgs/development/python-modules/jupyter-highlight-selected-word/default.nix
+@@ -14,6 +14,9 @@ buildPythonPackage rec {
+     hash = "sha256-KgM//SIfES46uZySwNR4ZOcolnJORltvThsmEvxXoIs=";
+   };
  
- buildPythonPackage rec {
-@@ -39,6 +42,19 @@ buildPythonPackage rec {
-     tornado
-   ];
- 
-+  nativeCheckInputs = [
-+    nose
-+    pytestCheckHook
-+    selenium
-+  ];
++  # This package does not have tests
++  doChecks = false;
 +
-+  # Those tests fails upstream
-+  disabledTestPaths = [
-+    "tests/test_application.py"
-+    "tests/test_jupyterhub.py"
-+    "tests/test_nbextensions_configurator.py"
-+  ];
-+
-   pythonImportsCheck = [ "jupyter_nbextensions_configurator" ];
+   pythonImportsCheck = [ "jupyter_highlight_selected_word" ];
  
    meta = with lib; {
