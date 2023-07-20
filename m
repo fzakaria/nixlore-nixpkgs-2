@@ -1,43 +1,63 @@
-From: "balattar" <balattar@users.noreply.github.com>
+From: "Bader AlAttar" <68021685+balattar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add pipInstallFlags to all pip install invocations in python hooks
-Date: Thu, 20 Jul 2023 04:01:44 +0000
-Message-ID: <244444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add pipIsnsatll flags to all pip install invocations in hooks
+Date: Thu, 20 Jul 2023 04:01:45 +0000
+Message-ID: <244444.patch.8f6c8b932b70@nixpkgs.nixlore.dev>
+In-Reply-To: <244444@nixpkgs.nixlore.dev>
+References: <244444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244444/commits/8f6c8b932b704fe6a4cbd29f47c090528543434d
 X-GitHub-Login: balattar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Resolves #172936
-
-The pipInstallFlags environment variable was only being passed to the `pip-install-hook`. This causes other invocations of pip (like in `setup-tools-build-hook` and `pip-build`hook`) to effectively ignore the pipInstallFlags argument to the buildPythonPackage function.
-
-This PR resolves the issue by adding the install flags to every pip invocation in the python hooks
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244444
-base-commit: d60110fd977181eb70c85534b88f757d4755a2f1
+ pkgs/development/interpreters/python/hooks/pip-build-hook.sh  | 4 +++-
+ .../interpreters/python/hooks/setuptools-build-hook.sh        | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
+index 745f02e8c9bc..823496da8980 100644
+--- a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
+@@ -1,6 +1,8 @@
+ # Setup hook to use for pip projects
+ echo "Sourcing pip-build-hook"
+ 
++declare -a pipInstallFlags
++
+ pipBuildPhase() {
+     echo "Executing pipBuildPhase"
+     runHook preBuild
+@@ -25,7 +27,7 @@ pipShellHook() {
+       export PYTHONPATH="$tmp_path/@pythonSitePackages@:$PYTHONPATH"
+       mkdir -p "$tmp_path/@pythonSitePackages@"
+       @pythonInterpreter@ -m pip install -e . --prefix "$tmp_path" \
+-         --no-build-isolation >&2
++         --no-build-isolation $pipInstallFlags >&2
+     fi
+ 
+     runHook postShellHook
+diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+index 958a9378ef14..c37b087334e3 100644
+--- a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+@@ -1,6 +1,8 @@
+ # Setup hook for setuptools.
+ echo "Sourcing setuptools-build-hook"
+ 
++declare -a pipInstallFlags
++
+ setuptoolsBuildPhase() {
+     echo "Executing setuptoolsBuildPhase"
+     local args
+@@ -33,7 +35,7 @@ setuptoolsShellHook() {
+         export PYTHONPATH="$tmp_path/@pythonSitePackages@:$PYTHONPATH"
+         mkdir -p "$tmp_path/@pythonSitePackages@"
+         eval "@pythonInterpreter@ -m pip install -e . --prefix $tmp_path \
+-          --no-build-isolation >&2"
++          --no-build-isolation $pipInstallFlags >&2"
+ 
+         # Process pth file installed in tmp path. This allows one to
+         # actually import the editable installation. Note site.addsitedir
