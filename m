@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos: Disable nix-channel
-Date: Thu, 20 Jul 2023 19:40:16 +0000
-Message-ID: <242098.rc1269891427@nixpkgs.nixlore.dev>
-In-Reply-To: <242098.patch.a1d0ee8c5054@nixpkgs.nixlore.dev>
-References: <242098@nixpkgs.nixlore.dev> <242098.patch.a1d0ee8c5054@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2023 19:51:24 +0000
+Message-ID: <242098.rc1269900783@nixpkgs.nixlore.dev>
+In-Reply-To: <242098.rc1269891427@nixpkgs.nixlore.dev>
+References: <242098@nixpkgs.nixlore.dev> <242098.rc1269891427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242098#discussion_r1269891427
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242098#discussion_r1269900783
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -      ''
 > +    nix.settings.nix-path = mkIf (! cfg.channel.enable) (mkDefault "");
 
-I don't think we want to set this to empty string here because that clears the default nix-path setting of nix which breaks many programs like nix-tree or comma which rely on it to find some nixpkgs which in my case points to a flake.
+I don't think so. The point of this is one really *doesn't want* to use a populated `NIX_PATH`. If other programs can't cope with that, they should be fixed.
+
+One can always set `nix.settings.nix-path` elsewhere than this module instead.
