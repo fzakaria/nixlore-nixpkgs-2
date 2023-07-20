@@ -1,40 +1,71 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "Gustavo Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xssstate: init at 20220924
-Date: Thu, 20 Jul 2023 23:28:33 +0000
-Message-ID: <244592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xssstate: init at unstable-2022-09-24
+Date: Thu, 20 Jul 2023 23:28:34 +0000
+Message-ID: <244592.patch.d7874625cba5@nixpkgs.nixlore.dev>
+In-Reply-To: <244592@nixpkgs.nixlore.dev>
+References: <244592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244592/commits/d7874625cba5afaf351a1421629563488d319b8f
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Package request](https://github.com/NixOS/nixpkgs/issues/244464#issue-1813501572).
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244592
-base-commit: 9b23a95e30e0b8fd84636bad5abed51a00034b9f
+ pkgs/tools/X11/xssstate/default.nix | 32 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/X11/xssstate/default.nix
+
+diff --git a/pkgs/tools/X11/xssstate/default.nix b/pkgs/tools/X11/xssstate/default.nix
+new file mode 100644
+index 000000000000..a1ce545a5f13
+--- /dev/null
++++ b/pkgs/tools/X11/xssstate/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenv
++, fetchgit
++, libX11
++, libXScrnSaver
++}:
++stdenv.mkDerivation rec {
++  pname = "xssstate";
++  #
++  # Use the date of the last commit, since there were bug fixes after the 1.1
++  # release.
++  #
++  version = "unstable-2022-09-24";
++  src = fetchgit {
++    url = "https://git.suckless.org/xssstate/";
++    rev = "5d8e9b49ce2970f786f1e5aa12bbaae83900453f";
++    hash = "sha256-Aor12tU1I/qNZCdBhZcvNK1FWFh0HYK8CEI29X5yoeA=";
++  };
++
++  makeFlags = [ "VERSION=${version}" ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  buildInputs = [ libX11 libXScrnSaver ];
++
++  meta = with lib; {
++    description = "A simple tool to retrieve the X screensaver state";
++    license = licenses.mit;
++    maintainers = with maintainers; [ onemoresuza ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b7da8703dac6..b62b8969b278 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14305,6 +14305,8 @@ with pkgs;
+ 
+   xprintidle-ng = callPackage ../tools/X11/xprintidle-ng { };
+ 
++  xssstate = callPackage ../tools/X11/xssstate { };
++
+   xscast = callPackage ../applications/video/xscast { };
+ 
+   xsettingsd = callPackage ../tools/X11/xsettingsd { };
