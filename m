@@ -1,26 +1,19 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vulkan-sdk: 1.3.254 -> 1.3.257
-Date: Fri, 21 Jul 2023 14:33:23 +0000
-Message-ID: <243780.rc1270747593@nixpkgs.nixlore.dev>
-In-Reply-To: <243780.rc1265573686@nixpkgs.nixlore.dev>
-References: <243780@nixpkgs.nixlore.dev> <243780.rc1265573686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 3.53 -> 3.54
+Date: Fri, 21 Jul 2023 15:01:51 +0000
+Message-ID: <244029.c1645729042@nixpkgs.nixlore.dev>
+In-Reply-To: <244029@nixpkgs.nixlore.dev>
+References: <244029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243780#discussion_r1270747593
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244029#issuecomment-1645729042
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-> @@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
->      owner = "KhronosGroup";
->      repo = "Vulkan-ValidationLayers";
->      rev = "v${version}";
-> -    hash = "sha256-hh/lCXSKq8xmygVsFFOGu79DvBvBPcc1l1e5wQskK7M=";
-> +    hash = "sha256-YsFhSgL/2YPq0Cbs9rFWzUf17UCfwrqLnhx7AmNNR1M=";
+Result of `nixpkgs-review pr 244029` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-> The tag in question does not seem to exist.
+  1 package failed to build:
 
-Gosh you are right, they removed the branches, and it's basically impossible to have (cleanly) updated versions of all the components as some of them depend on specific unreleased commits. 
-Originally I got the commits (and from them the branches from this file) https://github.com/KhronosGroup/Vulkan-ValidationLayers/blob/v1.3.257/scripts/known_good.json
+- seaweedfs
