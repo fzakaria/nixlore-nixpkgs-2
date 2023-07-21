@@ -1,46 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.jsonable: put nose in nativeCheckInputs
-Date: Fri, 21 Jul 2023 13:35:55 +0000
-Message-ID: <244666.patch.e55fa9110d9d@nixpkgs.nixlore.dev>
-In-Reply-To: <244666@nixpkgs.nixlore.dev>
-References: <244666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-binstall: 1.1.1 -> 1.1.2
+Date: Fri, 21 Jul 2023 13:41:12 +0000
+Message-ID: <244667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244666/commits/e55fa9110d9d92cdbbed0ab1d3a22880d323a68b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244667
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsonable/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.1.1...v1.1.2
 
-diff --git a/pkgs/development/python-modules/jsonable/default.nix b/pkgs/development/python-modules/jsonable/default.nix
-index eabd310cb763..705087674adb 100644
---- a/pkgs/development/python-modules/jsonable/default.nix
-+++ b/pkgs/development/python-modules/jsonable/default.nix
-@@ -1,8 +1,8 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, pytestCheckHook
- , nose
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -16,9 +16,10 @@ buildPythonPackage rec {
-     hash = "sha256-3FIzG2djSZOPDdoYeKqs3obQjgHrFtyp0sdBwZakkHA=";
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  checkInputs = [ nose ];
-+  nativeCheckInputs = [
-+    nose
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "jsonable" ];
- 
+Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.1.2
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244667
+base-commit: 1708e6ad6340829bda29739ffa16a33c124cffd1
