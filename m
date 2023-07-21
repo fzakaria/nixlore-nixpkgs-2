@@ -1,30 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gen-license: init at 0.1.2
-Date: Fri, 21 Jul 2023 03:24:07 +0000
-Message-ID: <244600.rc1270189174@nixpkgs.nixlore.dev>
-In-Reply-To: <244600.patch.1242a9d55eae@nixpkgs.nixlore.dev>
-References: <244600@nixpkgs.nixlore.dev> <244600.patch.1242a9d55eae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: set RETICULATE_PYTHON when rWrapper is set
+Date: Fri, 21 Jul 2023 03:26:58 +0000
+Message-ID: <244576.c1644933076@nixpkgs.nixlore.dev>
+In-Reply-To: <244576@nixpkgs.nixlore.dev>
+References: <244576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244600#discussion_r1270189174
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244576#issuecomment-1644933076
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gen-license/default.nix b/pkgs/development/tools/gen-license/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchCrate {
-> +    inherit pname version;
-> +    sha256 = "sha256-YZcycLQ436cjr2YTT7TEyMdeLTOl9oEfa5x3lgnnYyo=";
-> +  };
-> +
-> +  cargoLock.lockFile = "${src}/Cargo.lock";
-> +
-> +  buildInputs = lib.optional stdenv.isDarwin [ Security ];
+> I'm actually looking into reticulate currently to see if the python handling can be improved. I think it would be better if reticulate didn't source it from the path, but I haven't understood the code it uses to detect python yet. It would be better to improve reticulate as that would solve numerous problems such as this.
 
-```suggestion
-  buildInputs = lib.optional stdenv.isDarwin Security;
-```
-oops! this is my bad (causes nested lists without this change)
+Good point, I've changed from setting PATH to RETICULATE_PYTHON for now, but it does seem like reticulate should take its Python as input somehow.
