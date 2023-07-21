@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.tensorflow-datasets: 4.8.2 -> 4.9.2
-Date: Fri, 21 Jul 2023 22:16:49 +0000
-Message-ID: <243010.rc1271144430@nixpkgs.nixlore.dev>
-In-Reply-To: <243010.rc1269873286@nixpkgs.nixlore.dev>
-References: <243010@nixpkgs.nixlore.dev> <243010.rc1269873286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] famistudio: 4.0.6 -> 4.1.1
+Date: Fri, 21 Jul 2023 23:12:15 +0000
+Message-ID: <243019.c1646327665@nixpkgs.nixlore.dev>
+In-Reply-To: <243019@nixpkgs.nixlore.dev>
+References: <243019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243010#discussion_r1271144430
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243019#issuecomment-1646327665
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/para/default.nix b/pkgs/development/python-modules/para/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-RsMjKunY6p2IbP0IzdESiSICvthkX0C2JVWXukz+8hc=";
-> +  };
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  checkInputs = [ nose ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Addressed in #244666.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2443
