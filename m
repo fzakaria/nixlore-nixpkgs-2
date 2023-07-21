@@ -1,40 +1,42 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] linuxPackages.mba6x_bl: unstable-2016-12-08 -> unstable-2017-12-30
-Date: Fri, 21 Jul 2023 06:16:46 +0000
-Message-ID: <244620.patch.8c514e6a19eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linuxPackages.rtl8812au: unstable-2023-05-11 -> unstable-2023-07-20
+Date: Fri, 21 Jul 2023 06:16:47 +0000
+Message-ID: <244620.patch.abdc48a1238f@nixpkgs.nixlore.dev>
 In-Reply-To: <244620@nixpkgs.nixlore.dev>
 References: <244620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244620/commits/8c514e6a19ebbe7d3a8b534b32105c23b9d336c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244620/commits/abdc48a1238f83604e969a14e455857d4e3d5778
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/patjak/mba6x_bl/compare/b96aafd30c18200b4ad1f6eb995bc19200f60c47...639719f516b664051929c2c0c1140ea4bf30ce81
+Diff: https://github.com/morrownr/8812au-20210629/compare/765d4e4bd5970f4c1c79e63bbe301667e5e029c9...51338202d21a63202b324afd22bd361141c8c5e5
 ---
- pkgs/os-specific/linux/mba6x_bl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/rtl8812au/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/mba6x_bl/default.nix b/pkgs/os-specific/linux/mba6x_bl/default.nix
-index 04a89ad038dd..3add5eb227f5 100644
---- a/pkgs/os-specific/linux/mba6x_bl/default.nix
-+++ b/pkgs/os-specific/linux/mba6x_bl/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
+index 786bcab86c2f..343bff9e3f85 100644
+--- a/pkgs/os-specific/linux/rtl8812au/default.nix
++++ b/pkgs/os-specific/linux/rtl8812au/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, kernel, bc, nukeReferences }:
  
- stdenv.mkDerivation {
-   pname = "mba6x_bl";
--  version = "unstable-2016-12-08";
-+  version = "unstable-2017-12-30";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "rtl8812au";
+-  version = "${kernel.version}-unstable-2023-05-11";
++  version = "${kernel.version}-unstable-2023-07-20";
  
    src = fetchFromGitHub {
-     owner = "patjak";
-     repo = "mba6x_bl";
--    rev = "b96aafd30c18200b4ad1f6eb995bc19200f60c47";
--    sha256 = "10payvfxahazdxisch4wm29fhl8y07ki72q4c78sl4rn73sj6yjq";
-+    rev = "639719f516b664051929c2c0c1140ea4bf30ce81";
-+    sha256 = "sha256-QwxBpNa5FitKO+2ne54IIcRgwVYeNSQWI4f2hPPB8ls=";
+     owner = "morrownr";
+     repo = "8812au-20210629";
+-    rev = "765d4e4bd5970f4c1c79e63bbe301667e5e029c9";
+-    hash = "sha256-FF2LVfOpITMJ5LiwsGAudrWStlkKsZUlHvzZs03gb9g=";
++    rev = "51338202d21a63202b324afd22bd361141c8c5e5";
++    hash = "sha256-NIdKUP5t/dzQ9xIG5Kc6eRudr6vTpCafunXZHZLcoL8=";
    };
  
-   enableParallelBuilding = true;
+   nativeBuildInputs = [ bc nukeReferences ] ++ kernel.moduleBuildDependencies;
