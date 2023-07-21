@@ -1,28 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.msoffcrypto-tool: 5.0.1 -> 5.1.1
-Date: Fri, 21 Jul 2023 01:14:58 +0000
-Message-ID: <244561.rc1270139163@nixpkgs.nixlore.dev>
-In-Reply-To: <244561.patch.cfe43afc0ab7@nixpkgs.nixlore.dev>
-References: <244561@nixpkgs.nixlore.dev> <244561.patch.cfe43afc0ab7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiosomecomfort: 0.0.14 -> 0.0.15
+Date: Fri, 21 Jul 2023 01:15:15 +0000
+Message-ID: <244563.r1540337653@nixpkgs.nixlore.dev>
+In-Reply-To: <244563@nixpkgs.nixlore.dev>
+References: <244563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244561#discussion_r1270139163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244563#pullrequestreview-1540337653
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/msoffcrypto-tool/default.nix b/pkgs/development/python-modules/msoffcrypto-tool/default.nix
-> @@ -11,7 +11,7 @@
->  
->  buildPythonPackage rec {
->    pname = "msoffcrypto-tool";
-> -  version = "5.0.1";
-> +  version = "5.1.1";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.7";
+Approved.
 
-```suggestion
-  disabled = pythonOlder "3.8";
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
