@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] milkytracker: adopt, 1.03.00 -> 1.04.00
-Date: Fri, 21 Jul 2023 23:12:14 +0000
-Message-ID: <241669.c1646327656@nixpkgs.nixlore.dev>
-In-Reply-To: <241669@nixpkgs.nixlore.dev>
-References: <241669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: simplify update script
+Date: Fri, 21 Jul 2023 23:14:07 +0000
+Message-ID: <241937.merged.1689981247@nixpkgs.nixlore.dev>
+In-Reply-To: <241937@nixpkgs.nixlore.dev>
+References: <241937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241669#issuecomment-1646327656
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241937
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2443
+Merged into master as c6d9dfa60bd7010401c3249354039bbf8b06019f.
