@@ -1,17 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.path.splitRoot`: init
-Date: Fri, 21 Jul 2023 07:37:43 +0000
-Message-ID: <244358.r1540628759@nixpkgs.nixlore.dev>
-In-Reply-To: <244358@nixpkgs.nixlore.dev>
-References: <244358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Jetbrains with plugins: build fix
+Date: Fri, 21 Jul 2023 07:40:27 +0000
+Message-ID: <244500.r1540632527@nixpkgs.nixlore.dev>
+In-Reply-To: <244500@nixpkgs.nixlore.dev>
+References: <244500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244358#pullrequestreview-1540628759
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244500#pullrequestreview-1540632527
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+Reviewed-by: dritter <dritter@users.noreply.github.com>
