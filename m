@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensorflow: mark as broken
-Date: Fri, 21 Jul 2023 19:48:33 +0000
-Message-ID: <244660.c1646169293@nixpkgs.nixlore.dev>
-In-Reply-To: <244660@nixpkgs.nixlore.dev>
-References: <244660@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_qmapshack:_1.16.1_=E2=86=92_1.17.0?=
+Date: Fri, 21 Jul 2023 19:53:03 +0000
+Message-ID: <244704.c1646173241@nixpkgs.nixlore.dev>
+In-Reply-To: <244704@nixpkgs.nixlore.dev>
+References: <244704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244660#issuecomment-1646169293
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244704#issuecomment-1646173241
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does TF not build on python 3.11? is there an issue with our build of TF or is it not a supported python version upstream?
+Result of `nixpkgs-review pr 244704` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qmapshack
