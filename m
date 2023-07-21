@@ -1,27 +1,22 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] system76-scheduler: init at 2.0.1
-Date: Wed, 03 May 2023 07:37:31 +0000
-Message-ID: <195082.rc1183336563@nixpkgs.nixlore.dev>
-In-Reply-To: <195082.rc1183295649@nixpkgs.nixlore.dev>
-References: <195082@nixpkgs.nixlore.dev> <195082.rc1183295649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wordpress: Webserver Caddy default SSL support
+Date: Fri, 21 Jul 2023 15:44:15 +0000
+Message-ID: <195097.rc1270826604@nixpkgs.nixlore.dev>
+In-Reply-To: <195097.patch.e185a4dac597@nixpkgs.nixlore.dev>
+References: <195097@nixpkgs.nixlore.dev> <195097.patch.e185a4dac597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195082#discussion_r1183336563
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195097#discussion_r1270826604
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/system76-scheduler.nix b/nixos/modules/services/desktops/system76-scheduler.nix
-> @@ -0,0 +1,296 @@
-> [...]
-> +          ]
-> +        '';
-> +        description = mdDoc "Processes that are left alone.";
-> +      };
-> +    };
-> +  };
-> +
-> +  config = {
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -299,6 +299,7 @@ in
+>        wantedBy = [ "multi-user.target" ];
+>        startLimitIntervalSec = 14400;
+>        startLimitBurst = 10;
+> +      path = [ pkgs.nssTools ];
 
-oh dear.  https://github.com/NixOS/nixpkgs/pull/229617
+why is this needed?
