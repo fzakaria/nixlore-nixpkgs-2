@@ -1,49 +1,55 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/31] python310Packages.sphinxcontrib-bibtex: remove *-nspkg.pth file
-Date: Fri, 21 Jul 2023 07:34:22 +0000
-Message-ID: <244625.patch.d580661886bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/31] python310Packages.sphinxcontrib-blockdiag: remove *-nspkg.pth file
+Date: Fri, 21 Jul 2023 07:34:23 +0000
+Message-ID: <244625.patch.6378e2483235@nixpkgs.nixlore.dev>
 In-Reply-To: <244625@nixpkgs.nixlore.dev>
 References: <244625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244625/commits/d580661886bfe4a2c87c44c8849db637c3538d65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244625/commits/6378e248323529af67b1440d03df0043335b462b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-bibtex/default.nix         | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/sphinxcontrib-blockdiag/default.nix   | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix b/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
-index 4a0dcda23887..ea6e74672d45 100644
---- a/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix
+index 8d22c5806764..7c8b97fed378 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix
+@@ -1,6 +1,7 @@
+ { lib
  , buildPythonPackage
  , fetchPypi
- , pythonOlder
 +, setuptoolsLegacyNamespaceHook
- , oset
- , pybtex
- , pybtex-docutils
-@@ -11,6 +12,7 @@
+ , unittestCheckHook
+ , mock
+ , sphinx-testing
+@@ -11,12 +12,17 @@
  buildPythonPackage rec {
-   pname = "sphinxcontrib-bibtex";
-   version = "2.5.0";
+   pname = "sphinxcontrib-blockdiag";
+   version = "3.0.0";
 +  format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-@@ -19,6 +21,10 @@ buildPythonPackage rec {
-     hash = "sha256-cbQuXbDi4oTyQ4dTJr+ZNqqadjKCJ311BIgm/vWwDqo=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "aa49bf924516f5de8a479994c7be81e077df5599c9da2a082003d5b388e1d450";
++    hash = "sha256-qkm/kkUW9d6KR5mUx76B4HffVZnJ2ioIIAPVs4jh1FA=";
    };
  
 +  nativeBuildInputs = [
 +    setuptoolsLegacyNamespaceHook
 +  ];
 +
-   propagatedBuildInputs = [
-     oset
-     pybtex
+   buildInputs = [ mock sphinx-testing ];
+   propagatedBuildInputs = [ sphinx blockdiag ];
+ 
+@@ -33,5 +39,4 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ ];
+     license = licenses.bsd2;
+   };
+-
+ }
