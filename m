@@ -1,42 +1,39 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/46] Revert "teamspeak_client: use llvmPackages_10"
-Date: Fri, 21 Jul 2023 13:26:21 +0000
-Message-ID: <244664.patch.6543a56a0e77@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/46] python3Packages.slack-sdk: fix build
+Date: Fri, 21 Jul 2023 13:26:22 +0000
+Message-ID: <244664.patch.f9236b37e820@nixpkgs.nixlore.dev>
 In-Reply-To: <244664@nixpkgs.nixlore.dev>
 References: <244664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664/commits/6543a56a0e77d2da8f610cd5cfe3bc6c4adf307b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664/commits/f9236b37e820e0ed8197f1aed7d908c6b6fc73bd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works with the default llvm again now.
-
-This reverts commit 7ded73412a61ad0ffc57332daa73505acaa3f953.
+`python3Packages.databases` is broken due to https://github.com/encode/databases/issues/530. Luckily, it turns out that `databases` was not a necessary dependency anyways. See https://github.com/slackapi/python-slack-sdk/pull/1388.
 ---
- .../networking/instant-messengers/teamspeak/client.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/slack-sdk/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-index c6284145607b..8735870e106d 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, zlib, glib, libpng, freetype, openssl
- , xorg, fontconfig, qtbase, qtwebengine, qtwebchannel, qtsvg, qtwebsockets, xkeyboard_config
--, alsa-lib, libpulseaudio ? null, libredirect, quazip, which, unzip, perl, llvmPackages_10
-+, alsa-lib, libpulseaudio ? null, libredirect, quazip, which, unzip, perl, llvmPackages
- }:
+diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
+index 6d805c35f021..8a226f9a6743 100644
+--- a/pkgs/development/python-modules/slack-sdk/default.nix
++++ b/pkgs/development/python-modules/slack-sdk/default.nix
+@@ -5,7 +5,6 @@
+ , boto3
+ , buildPythonPackage
+ , codecov
+-, databases
+ , fetchFromGitHub
+ , flake8
+ , flask-sockets
+@@ -44,7 +43,6 @@ buildPythonPackage rec {
  
- let
-@@ -13,7 +13,7 @@ let
-     [ zlib glib libpng freetype xorg.libSM xorg.libICE xorg.libXrender openssl
-       xorg.libXrandr xorg.libXfixes xorg.libXcursor xorg.libXinerama
-       xorg.libxcb fontconfig xorg.libXext xorg.libX11 alsa-lib qtbase qtwebengine qtwebchannel qtsvg
--      qtwebsockets libpulseaudio quazip llvmPackages_10.libcxx llvmPackages_10.libcxxabi # llvmPackages_11 and higher crash https://github.com/NixOS/nixpkgs/issues/161395
-+      qtwebsockets libpulseaudio quazip llvmPackages.libcxx llvmPackages.libcxxabi
-     ];
- 
-   desktopItem = makeDesktopItem {
+   nativeCheckInputs = [
+     codecov
+-    databases
+     flake8
+     flask-sockets
+     moto
