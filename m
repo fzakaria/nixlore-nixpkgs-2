@@ -1,15 +1,24 @@
-From: "dryya" <dryya@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sway does not start with Vulkan renderer on AMD GPU
-Date: Wed, 19 Jul 2023 14:25:13 +0000
-Message-ID: <229108.c1642188729@nixpkgs.nixlore.dev>
-In-Reply-To: <229108@nixpkgs.nixlore.dev>
-References: <229108@nixpkgs.nixlore.dev>
+Subject: Re: Repackage node2nix generated packages using buildNpmPackage
+Date: Fri, 21 Jul 2023 17:34:21 +0000
+Message-ID: <229475.c1646033356@nixpkgs.nixlore.dev>
+In-Reply-To: <229475@nixpkgs.nixlore.dev>
+References: <229475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229108#issuecomment-1642188729
-X-GitHub-Login: dryya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229475#issuecomment-1646033356
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is a duplicate of https://github.com/NixOS/nixpkgs/issues/216002 . The issue was wlroots specific and fixed in https://gitlab.freedesktop.org/wlroots/wlroots/-/merge_requests/3850 . Using the wlroots/sway versions from https://github.com/nix-community/nixpkgs-wayland (which are built from latest source), I can run sway with WLR_RENDERER=vulkan with no issues on both nvidia and amdgpu.
+> With `yarn`:
+> 
+>     * yaml-language-server
+> 
+
+Formatting doesn't work in current version of `nodePackages.yaml-language-server`. I think this is because prettier was updated to version 3.0.0 recently. It is added to yaml-language-server manually here:
+
+https://github.com/NixOS/nixpkgs/blob/7c70396c1de0d0e588ff226b795d54459b135227/pkgs/development/node-packages/overrides.nix#L609-L615
+
+but upstream uses version 2.6.7. I think the only way to fix it is to repackage it with `buildNpmPackage` so that it doesn't depend on `nodePackages.prettier`, but to a locked version.
