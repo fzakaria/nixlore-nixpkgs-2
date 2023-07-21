@@ -1,31 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: build with meson
-Date: Fri, 21 Jul 2023 19:58:21 +0000
-Message-ID: <244633.rc1271040896@nixpkgs.nixlore.dev>
-In-Reply-To: <244633.patch.3ca33e5ef4f8@nixpkgs.nixlore.dev>
-References: <244633@nixpkgs.nixlore.dev> <244633.patch.3ca33e5ef4f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] apache-jena-fuseki: 4.8.0 -> 4.9.0, add a test
+Date: Fri, 21 Jul 2023 20:00:16 +0000
+Message-ID: <244709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244633#discussion_r1271040896
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244709
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
-> @@ -25,66 +24,47 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "--with-trust-paths=${lib.concatStringsSep ":" [
-> -      "/etc/ssl/trust-source"                  # p11-kit trust source
-> -      "/etc/ssl/certs/ca-certificates.crt"     # NixOS + Debian/Ubuntu/Arch/Gentoo...
-> -      "/etc/pki/tls/certs/ca-bundle.crt"       # Fedora/CentOS
-> +  mesonFlags = [
-> +    (lib.mesonBool "man" true)
-> +    (lib.mesonEnable "systemd" false)
-> +    (lib.mesonOption "sysconfdir" "/etc")
+Bot-based backport to `release-23.05`, triggered by a label in #244495.
 
-Currently using the form without `-D` is more common:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-```suggestion
-    "--sysconfdir=/etc"
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244709
+base-commit: 6da4bc6cb07cba1b8e53d139cbf1d2fb8061d967
