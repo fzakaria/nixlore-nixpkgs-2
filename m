@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] palemoon-bin: 32.2.1 -> 32.3.1
-Date: Fri, 21 Jul 2023 00:31:15 +0000
-Message-ID: <244434.merged.1689899475@nixpkgs.nixlore.dev>
-In-Reply-To: <244434@nixpkgs.nixlore.dev>
-References: <244434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yor: 0.1.180 -> 0.1.182
+Date: Fri, 21 Jul 2023 00:32:00 +0000
+Message-ID: <244439.merged.1689899520@nixpkgs.nixlore.dev>
+In-Reply-To: <244439@nixpkgs.nixlore.dev>
+References: <244439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244439
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as e67c6f6a6d59132e35d936e708a7c0bffb4a5c59.
+Merged into master as 74f6026b8f25c2753d27d72e187839b5f8de6e35.
