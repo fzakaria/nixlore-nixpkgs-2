@@ -1,106 +1,96 @@
-From: "jokatzke" <jokatzke@fastmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.trafilatura: init at 1.6.3
-Date: Fri, 21 Jul 2023 12:22:35 +0000
-Message-ID: <244656.patch.8200b0b5a099@nixpkgs.nixlore.dev>
-In-Reply-To: <244656@nixpkgs.nixlore.dev>
-References: <244656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins.fidget-nvim: switch to legacy branch
+Date: Fri, 21 Jul 2023 12:22:36 +0000
+Message-ID: <244652.c1645498132@nixpkgs.nixlore.dev>
+In-Reply-To: <244652@nixpkgs.nixlore.dev>
+References: <244652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656/commits/8200b0b5a0997903a3d7c2ec4d90b27fe4b60d31
-X-GitHub-Login: jokatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244652#issuecomment-1645498132
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/trafilatura/default.nix    | 67 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/trafilatura/default.nix
+Result of `nixpkgs-review pr 244652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
-new file mode 100644
-index 000000000000..57042627c968
---- /dev/null
-+++ b/pkgs/development/python-modules/trafilatura/default.nix
-@@ -0,0 +1,67 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+, certifi
-+, charset-normalizer
-+, courlan
-+, htmldate
-+, justext
-+, lxml
-+, urllib3
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "trafilatura";
-+  version = "1.6.3";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Zx3W4AAOEBxLzo1w9ECLy3n8vyJ17iVZHv4z4sihYA0=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    certifi
-+    charset-normalizer
-+    courlan
-+    htmldate
-+    justext
-+    lxml
-+    urllib3
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  # disable tests that require an internet connection
-+  disabledTests = [
-+    "test_download"
-+    "test_fetch"
-+    "test_redirection"
-+    "test_meta_redirections"
-+    "test_crawl_page"
-+    "test_whole"
-+    "test_probing"
-+    "test_cli_pipeline"
-+  ];
-+
-+  # patch out gui cli because it is not supported in this packaging
-+  # nixify path to the trafilatura binary in the test suite
-+  postPatch = ''
-+    substituteInPlace setup.py --replace '"trafilatura_gui=trafilatura.gui:main",' ""
-+    substituteInPlace tests/cli_tests.py --replace "trafilatura_bin = 'trafilatura'" "trafilatura_bin = '$out/bin/trafilatura'"
-+  '';
-+
-+  pythonImportsCheck = [ "trafilatura" ];
-+
-+  meta = with lib; {
-+    description = "Python package and command-line tool designed to gather text on the Web";
-+    homepage = "https://trafilatura.readthedocs.io";
-+    changelog = "https://github.com/adbar/trafilatura/blob/v${version}/HISTORY.md";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ jokatzke ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b908cbe0bfc3..8a76ceba9994 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14493,6 +14493,8 @@ self: super: with self; {
- 
-   trackpy = callPackage ../development/python-modules/trackpy { };
- 
-+  trafilatura = callPackage ../development/python-modules/trafilatura { };
-+
-   trailrunner = callPackage ../development/python-modules/trailrunner {};
- 
-   trainer = callPackage ../development/python-modules/trainer {};
+  78 packages built:
+
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.LazyVim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.YouCompleteMe
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chadtree
+- vimPlugins.codeium-vim
+- vimPlugins.completion-treesitter
+- vimPlugins.coq-artifacts
+- vimPlugins.coq_nvim
+- vimPlugins.dart-vim-plugin
+- vimPlugins.denops-vim
+- vimPlugins.deol-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.elixir-tools-nvim
+- vimPlugins.executor-nvim
+- vimPlugins.eyeliner-nvim
+- vimPlugins.fidget-nvim
+- vimPlugins.flash-nvim
+- vimPlugins.flatten-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.goto-preview
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lspsaga-nvim-original
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest-rspec
+- vimPlugins.noice-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.nvim-coverage
+- vimPlugins.nvim-dap-go
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lightbulb
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.menhir
+- vimPlugins.nvim-treesitter-parsers.promql
+- vimPlugins.nvim-treesitter-parsers.regex
+- vimPlugins.nvim-treesitter-parsers.systemtap
+- vimPlugins.nvimdev-nvim
+- vimPlugins.onedark-vim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.poimandres-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.sg-nvim
+- vimPlugins.ssr
+- vimPlugins.substitute-nvim
+- vimPlugins.typst-vim
+- vimPlugins.unison
+- vimPlugins.vim-airline
+- vimPlugins.vim-code-dark
+- vimPlugins.vim-markbar
+- vimPlugins.vim-matchup
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.wiki-vim
