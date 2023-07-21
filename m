@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.notmuch2: fix cross compilation
-Date: Thu, 20 Jul 2023 22:42:44 +0000
-Message-ID: <224934.merged.1689892964@nixpkgs.nixlore.dev>
-In-Reply-To: <224934@nixpkgs.nixlore.dev>
-References: <224934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] echidna: 2.0.5 -> 2.1.0
+Date: Fri, 21 Jul 2023 18:15:51 +0000
+Message-ID: <224837.c1646077095@nixpkgs.nixlore.dev>
+In-Reply-To: <224837@nixpkgs.nixlore.dev>
+References: <224837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224934
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224837#issuecomment-1646077095
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 447f02c1c8749a835fd50f63d451684b5fe9ac88.
+Updated in https://github.com/NixOS/nixpkgs/pull/230067.
