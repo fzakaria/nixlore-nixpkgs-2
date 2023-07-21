@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nextcloud27: 27.0.0 -> 27.0.1
-Date: Fri, 21 Jul 2023 13:15:11 +0000
-Message-ID: <244557.r1541137917@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jul 2023 13:15:20 +0000
+Message-ID: <244557.merged.1689945320@nixpkgs.nixlore.dev>
 In-Reply-To: <244557@nixpkgs.nixlore.dev>
 References: <244557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244557#pullrequestreview-1541137917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244557
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-deployed and works
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 46b4056e72de0f6b8b7a73967ae380737644747a.
