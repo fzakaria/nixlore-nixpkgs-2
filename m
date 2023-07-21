@@ -1,39 +1,21 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linuxPackages.lttng-modules: 2.13.8 -> 2.13.10
-Date: Fri, 21 Jul 2023 06:16:50 +0000
-Message-ID: <244620.patch.a64809bb5f5d@nixpkgs.nixlore.dev>
-In-Reply-To: <244620@nixpkgs.nixlore.dev>
-References: <244620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhwy: 1.0.4 -> 1.0.5
+Date: Fri, 21 Jul 2023 06:36:00 +0000
+Message-ID: <244577.c1645055979@nixpkgs.nixlore.dev>
+In-Reply-To: <244577@nixpkgs.nixlore.dev>
+References: <244577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244620/commits/a64809bb5f5d64b6cca2f9d7930ba8011125a833
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244577#issuecomment-1645055979
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lttng/lttng-modules/compare/v2.13.8...v2.13.10
----
- pkgs/os-specific/linux/lttng-modules/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`pkgsi686Linux.libhwy` fails 2 tests for problematic precision:
 
-diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
-index f7b5b3fd1fa1..89b49068d40c 100644
---- a/pkgs/os-specific/linux/lttng-modules/default.nix
-+++ b/pkgs/os-specific/linux/lttng-modules/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lttng-modules-${kernel.version}";
--  version = "2.13.8";
-+  version = "2.13.10";
- 
-   src = fetchFromGitHub {
-     owner = "lttng";
-     repo = "lttng-modules";
-     rev = "v${version}";
--    hash = "sha256-6ohWsGUGFz7QlHkKWyW5edpSsBTE9DFS3v6EsH9wNZo=";
-+    hash = "sha256-R5qwB1ayw0KueMBSSxm0TwINt78N6w356kY7WGBX0zM=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+```
+The following tests FAILED:
+        830 - HwyMathTestGroup/HwyMathTest.TestAllAtanh/EMU128  # GetParam() = 2305843009213693952 (Subprocess aborted)
+        854 - HwyMathTestGroup/HwyMathTest.TestAllLog1p/EMU128  # GetParam() = 2305843009213693952 (Subprocess aborted)
+```
