@@ -1,40 +1,59 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.peft: 0.3.0 -> 0.4.0
-Date: Fri, 21 Jul 2023 19:09:38 +0000
-Message-ID: <244701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.peft: 0.3.0 -> 0.4.0
+Date: Fri, 21 Jul 2023 19:09:39 +0000
+Message-ID: <244701.patch.788e4102d05d@nixpkgs.nixlore.dev>
+In-Reply-To: <244701@nixpkgs.nixlore.dev>
+References: <244701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244701/commits/788e4102d05dcb4701062e6e13ed6c35df424b34
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Routine update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244701
-base-commit: f5c8c3c410b13882cfd0a26d5a576dd01b671973
+ pkgs/development/python-modules/peft/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/peft/default.nix b/pkgs/development/python-modules/peft/default.nix
+index 54b93e69f11e..8bd8b1a924f6 100644
+--- a/pkgs/development/python-modules/peft/default.nix
++++ b/pkgs/development/python-modules/peft/default.nix
+@@ -2,7 +2,6 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pythonOlder
+-, pytestCheckHook
+ , setuptools
+ , numpy
+ , packaging
+@@ -15,16 +14,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "peft";
+-  version = "0.3.0";
++  version = "0.4.0";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7j//SDuld2ANxEcG4R0rK5vEaTX7gQwWRH56PO2KqAY=";
++    hash = "sha256-riOCe43/2xUpE6TTCEpMndeFTbaBN4JFDlv90tqVO4Y=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
+@@ -39,7 +38,7 @@ buildPythonPackage rec {
+     accelerate
+   ];
+ 
+-  doCheck = false;  # tried to download pretrained model
++  doCheck = false;  # tries to download pretrained models
+   pythonImportsCheck = [
+     "peft"
+   ];
