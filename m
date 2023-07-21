@@ -1,22 +1,27 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_nextcloud_27.0.0_=E2=86=92_27.0.1?=
-Date: Fri, 21 Jul 2023 08:00:31 +0000
-Message-ID: <244506.c1645171493@nixpkgs.nixlore.dev>
-In-Reply-To: <244506@nixpkgs.nixlore.dev>
-References: <244506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: add alternative option to set credentials
+Date: Fri, 21 Jul 2023 08:02:57 +0000
+Message-ID: <244477.rc1270358924@nixpkgs.nixlore.dev>
+In-Reply-To: <244477.rc1269577994@nixpkgs.nixlore.dev>
+References: <244477@nixpkgs.nixlore.dev> <244477.rc1269577994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244506#issuecomment-1645171493
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244477#discussion_r1270358924
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 I agree with you, major version bumps should be thoroughly tested by someone with manual intervention, however for minor version such as all bumps in 27.y.x, I don't think there is a very big risk for something to break, if there are some integration test running before merging is done.
+> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+> @@ -566,6 +576,27 @@ let
+> [...]
+> +        inherit (defaultAndText "credentials" {}) default defaultText;
+> +        description = lib.mdDoc ''
+> +          Environment variables to set for the cert's service for your selected
+> +          dnsProvider.
+> +          To find out what values you need to set, consult the documentation at
+> +          <https://go-acme.github.io/lego/dns/> for the corresponding dnsProvider.
+> +          This is an alternative to credentialsFile.
+> +          Variables suffixed by "_FILE" are passed securely with `LoadCredential=`.
 
-Also, this GitHub Actions/or using any bot could have the sole purpose of only notifying maintainers of a new version available.
-I don't know if it is possible using @r-ryantm as I'm totally not familiar with the automatic workflows that are run in Nixpkgs.
-
-For instance, an automatic issue to bump the version be created if and only if the issue doesn't exist and the version inside the master branch of Nixpkgs is older than the new release.
-
-EDIT : I'm fine using the available infrastructure or recommended one to try and do just that as far as I can get help if there is any non documented process I need to go through
+No. This is fine. I don't see the point of this review.
