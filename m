@@ -1,79 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apkg: 0.4.0 -> 0.4.1
-Date: Fri, 21 Jul 2023 08:45:14 +0000
-Message-ID: <244634.patch.2e1db341fc61@nixpkgs.nixlore.dev>
-In-Reply-To: <244634@nixpkgs.nixlore.dev>
-References: <244634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lsp-plugins: 1.2.7 -> 1.2.8
+Date: Fri, 21 Jul 2023 08:48:22 +0000
+Message-ID: <244635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244634/commits/2e1db341fc618873bd5ea36127854e3edc95a25f
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244635
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://apkg.readthedocs.io/en/latest/news/#apkg-041
----
- .../tools/package-management/apkg/default.nix | 25 ++++++-------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/package-management/apkg/default.nix b/pkgs/tools/package-management/apkg/default.nix
-index ebd1e15909f2..901a7aeff2b4 100644
---- a/pkgs/tools/package-management/apkg/default.nix
-+++ b/pkgs/tools/package-management/apkg/default.nix
-@@ -4,47 +4,38 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "apkg";
--  version = "0.4.0";
-+  version = "0.4.1";
-+  format = "pyproject";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.nic.cz";
-     owner = "packaging";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "duZz2Kwjgek5pMJTDH8gMZAZ13uFwaIYT5E1brW7I7U=";
-+    sha256 = "x7UYkqkF1XJ3OMfQpIQ4+27KI0dLvL42Wms5xQTY/H4=";
-   };
- 
--  # TODO: solve this properly.  Detection won't work anymore.
--  postPatch = ''
--    patch <<-EOF
--      --- a/setup.py
--      +++ b/setup.py
--      @@ -25,1 +25,1 @@
--      -    version=version,
--      +    version='${version}',
--    EOF
--  '';
--
-   propagatedBuildInputs = with python3Packages; [
-     # copy&pasted requirements.txt (almost exactly)
-     beautifulsoup4   # upstream version detection
--    blessings        # terminal colors
-+    blessed          # terminal colors
-     build            # apkg distribution
--    cached-property  # @cached_property for python <= 3.7
-+    cached-property  # for python <= 3.7; but pip complains even with 3.8
-     click            # nice CLI framework
-     distro           # current distro detection
-     jinja2           # templating
-     packaging        # version parsing
-     requests         # HTTP for humans™
--    setuptools       # required by minver
-     toml             # config files
-   ];
- 
-+  nativeBuildInputs = with python3Packages; [ hatchling ];
-+
-   makeWrapperArgs = [ # deps for `srcpkg` operation for other distros; could be optional
-     "--prefix" "PATH" ":" (lib.makeBinPath [ gitMinimal rpm dpkg fakeroot ])
-   ];
- 
--  nativeCheckInputs = with python3Packages; [ pytest ];
-+  nativeCheckInputs = with python3Packages; [ pytest dunamai ];
-   checkPhase = ''
-     runHook preCheck
-     py.test # inspiration: .gitlab-ci.yml
+This PR updates LSP plugins to the latest version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244635
+base-commit: dbf6c323883ae7e00941f628e65bdd58b3660e9a
