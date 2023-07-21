@@ -1,40 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scott Olson" <scott@solson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/46] Fix spyder build
-Date: Fri, 21 Jul 2023 13:26:17 +0000
-Message-ID: <244664@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/46] capnproto-rust: 0.17.1 -> 0.17.2
+Date: Fri, 21 Jul 2023 13:26:18 +0000
+Message-ID: <244664.patch.4d462ed57210@nixpkgs.nixlore.dev>
+In-Reply-To: <244664@nixpkgs.nixlore.dev>
+References: <244664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664/commits/4d462ed57210b63a147574668e2116e14c720701
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR updates a few python packages which fixes the build of `spyder`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244664
-base-commit: 08f03671b6ec645c62c7c8248a6b2ccb04ba3569
+ pkgs/development/tools/capnproto-rust/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/capnproto-rust/default.nix b/pkgs/development/tools/capnproto-rust/default.nix
+index f3015427add7..e63cca6a5e90 100644
+--- a/pkgs/development/tools/capnproto-rust/default.nix
++++ b/pkgs/development/tools/capnproto-rust/default.nix
+@@ -6,15 +6,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "capnproto-rust";
+-  version = "0.17.1";
++  version = "0.17.2";
+ 
+   src = fetchCrate {
+     crateName = "capnpc";
+     inherit version;
+-    sha256 = "sha256-7RfJUYV3X9w0FALP3pbhmeIqrWLqlgr4oNvPnBc+RY8=";
++    hash = "sha256-WVjXVLVoTCAtA8a6+zaX4itAaPCWb2c0trtSsxBopO4=";
+   };
+ 
+-  cargoHash = "sha256-wmoXdukXWagW61jbFBODnIjlBrV6Q+wgvuFG/TqkvVk=";
++  cargoHash = "sha256-h9YArxHnY14T8eQCS4JVItjaCjv+2dorcOVBir7r6SY=";
++
++  postInstall = ''
++    mkdir -p $out/include/capnp
++    cp rust.capnp $out/include/capnp
++  '';
+ 
+   nativeCheckInputs = [
+     capnproto
+@@ -24,6 +29,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Cap'n Proto codegen plugin for Rust";
+     homepage = "https://github.com/capnproto/capnproto-rust";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mikroskeem ];
++    maintainers = with maintainers; [ mikroskeem solson ];
+   };
+ }
