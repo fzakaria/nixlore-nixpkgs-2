@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waybar: use upstream service file
-Date: Fri, 21 Jul 2023 21:16:07 +0000
-Message-ID: <242728.rc1271116796@nixpkgs.nixlore.dev>
-In-Reply-To: <242728@nixpkgs.nixlore.dev>
-References: <242728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.tensorflow-datasets: 4.8.2 -> 4.9.2
+Date: Fri, 21 Jul 2023 22:16:49 +0000
+Message-ID: <243010.rc1271144430@nixpkgs.nixlore.dev>
+In-Reply-To: <243010.rc1269873286@nixpkgs.nixlore.dev>
+References: <243010@nixpkgs.nixlore.dev> <243010.rc1269873286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242728#discussion_r1271116796
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243010#discussion_r1271144430
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-> @@ -65,28 +68,17 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/para/default.nix b/pkgs/development/python-modules/para/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    ++ lib.optional withMediaPlayer gobject-introspection;
->  
-> -  propagatedBuildInputs = lib.optionals withMediaPlayer [
-> -    glib
-> -    playerctl
-> -    python3.pkgs.pygobject3
-> -  ];
-> +  propagatedBuildInputs = lib.optionals withMediaPlayer [ glib playerctl python3.pkgs.pygobject3 ];
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-RsMjKunY6p2IbP0IzdESiSICvthkX0C2JVWXukz+8hc=";
+> +  };
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  checkInputs = [ nose ];
 
-We shouldn't change the formatting here, one item per line is actually better git diffable.
+Addressed in #244666.
