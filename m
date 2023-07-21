@@ -1,40 +1,224 @@
-From: "michaelCTS" <michaelCTS@users.noreply.github.com>
+From: "Michael Vogel" <michael.vogel@cts.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Init unixODBCDrivers.msodbcsql17 darwin
-Date: Fri, 21 Jul 2023 10:24:55 +0000
-Message-ID: <244648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Init unixODBCDrivers.msodbc17 darwin
+Date: Fri, 21 Jul 2023 10:24:56 +0000
+Message-ID: <244648.patch.39cbfd0f8e73@nixpkgs.nixlore.dev>
+In-Reply-To: <244648@nixpkgs.nixlore.dev>
+References: <244648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244648/commits/39cbfd0f8e7370f85b2d3212a505675d0ca0ed6c
 X-GitHub-Login: michaelCTS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Packages msodbcsql17 for mac OS by following https://github.com/microsoft/homebrew-mssql-release/blob/master/Formula/msodbcsql17.rb
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Probably needs a bit of patching
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244648
-base-commit: 06bdf1b38ad567a61b65983af15e286fa0b29c3b
+ .../libraries/unixODBCDrivers/default.nix     | 66 ++++++-------------
+ .../unixODBCDrivers/msodbc/darwin.nix         | 37 +++++++++++
+ .../unixODBCDrivers/msodbc/default.nix        |  7 ++
+ .../unixODBCDrivers/msodbc/linux.nix          | 56 ++++++++++++++++
+ 4 files changed, 121 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix
+ create mode 100644 pkgs/development/libraries/unixODBCDrivers/msodbc/default.nix
+ create mode 100644 pkgs/development/libraries/unixODBCDrivers/msodbc/linux.nix
+
+diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
+index d29ea557b1f2..0027748d4026 100644
+--- a/pkgs/development/libraries/unixODBCDrivers/default.nix
++++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
+@@ -1,4 +1,23 @@
+-{ fetchurl, stdenv, unixODBC, cmake, postgresql, mariadb, sqlite, zlib, libxml2, dpkg, lib, openssl, libkrb5, libuuid, patchelf, libiconv, fetchFromGitHub }:
++{
++  fetchurl,
++  stdenv,
++  unixODBC,
++  cmake,
++  postgresql,
++  mariadb,
++  sqlite,
++  zlib,
++  libxml2,
++  dpkg,
++  lib,
++  openssl,
++  libkrb5,
++  libuuid,
++  patchelf,
++  libiconv,
++  fetchFromGitHub,
++  callPackage,
++}:
+ 
+ # I haven't done any parameter tweaking.. So the defaults provided here might be bad
+ 
+@@ -136,50 +155,7 @@
+     };
+   };
+ 
+-  msodbcsql17 = stdenv.mkDerivation rec {
+-    pname = "msodbcsql17";
+-    version = "${versionMajor}.${versionMinor}.${versionAdditional}-1";
+-
+-    versionMajor = "17";
+-    versionMinor = "7";
+-    versionAdditional = "1.1";
+-
+-    src = fetchurl {
+-      url = "https://packages.microsoft.com/debian/10/prod/pool/main/m/msodbcsql17/msodbcsql${versionMajor}_${version}_amd64.deb";
+-      sha256 = "0vwirnp56jibm3qf0kmi4jnz1w7xfhnsfr8imr0c9hg6av4sk3a6";
+-    };
+-
+-    nativeBuildInputs = [ dpkg patchelf ];
+-
+-    unpackPhase = "dpkg -x $src ./";
+-    buildPhase = "";
+-
+-    installPhase = ''
+-      mkdir -p $out
+-      mkdir -p $out/lib
+-      cp -r opt/microsoft/msodbcsql${versionMajor}/lib64 opt/microsoft/msodbcsql${versionMajor}/share $out/
+-    '';
+-
+-    postFixup = ''
+-      patchelf --set-rpath ${lib.makeLibraryPath [ unixODBC openssl libkrb5 libuuid stdenv.cc.cc ]} \
+-        $out/lib/libmsodbcsql-${versionMajor}.${versionMinor}.so.${versionAdditional}
+-    '';
+-
+-    passthru = {
+-      fancyName = "ODBC Driver 17 for SQL Server";
+-      driver = "lib/libmsodbcsql-${versionMajor}.${versionMinor}.so.${versionAdditional}";
+-    };
+-
+-    meta = with lib; {
+-      broken = stdenv.isDarwin;
+-      description = "ODBC Driver 17 for SQL Server";
+-      homepage = "https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017";
+-      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-      license = licenses.unfree;
+-      platforms = platforms.linux;
+-      maintainers = with maintainers; [ spencerjanssen ];
+-    };
+-  };
++  msodbcsql17 = callPackage ./msodbc {};
+ 
+   redshift = stdenv.mkDerivation rec {
+     pname = "redshift-odbc";
+diff --git a/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix b/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix
+new file mode 100644
+index 000000000000..b402e9e450d4
+--- /dev/null
++++ b/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix
+@@ -0,0 +1,37 @@
++{
++  fetchurl,
++  lib,
++  stdenv,
++}:
++let
++  currentSystem = stdenv.hostPlatform.system;
++  specs = {
++    x86_64-darwin = {
++      url = "https://download.microsoft.com/download/1/9/A/19AF548A-6DD3-4B48-88DC-724E9ABCEB9A/msodbcsql17-17.9.1.1-amd64.tar.gz";
++      sha256 = "14qdcgl40h8ah6qhwzpbddpcy9f3jsl4m5pd0y3frgkz31ddgab2";
++    };
++    aarch64-darwin = {
++      url = "https://download.microsoft.com/download/1/9/A/19AF548A-6DD3-4B48-88DC-724E9ABCEB9A/msodbcsql17-17.9.1.1-arm64.tar.gz";
++      sha256 = "1bmyyv25zrvhszm7fd37w5ys9aqgmvlb12vngnp3cq16xyz3z4x7";
++    };
++  };
++  spec = specs.${currentSystem} or (throw "Unsupported darwin platform");
++in stdenv.mkDerivation {
++  pname = "msodbc17";
++  version = "17.9.1.1";
++  src = fetchurl spec;
++  installPhase = ''
++    mkdir $out
++    cp -r . $out
++    rm $out/odbcinst.ini
++  '';
++
++  meta = with lib;{
++    description = "ODBC Driver for Microsoft(R) SQL Server(R) 17";
++    platforms = [
++      "aarch64-darwin"
++      "x86_64-darwin"
++    ];
++    license = licenses.unfree;
++  };
++}
+diff --git a/pkgs/development/libraries/unixODBCDrivers/msodbc/default.nix b/pkgs/development/libraries/unixODBCDrivers/msodbc/default.nix
+new file mode 100644
+index 000000000000..ee368177728a
+--- /dev/null
++++ b/pkgs/development/libraries/unixODBCDrivers/msodbc/default.nix
+@@ -0,0 +1,7 @@
++{
++  callPackage,
++  stdenv,
++}:
++if stdenv.isDarwin
++then (callPackage ./darwin.nix {})
++else (callPackage ./linux.nix {})
+diff --git a/pkgs/development/libraries/unixODBCDrivers/msodbc/linux.nix b/pkgs/development/libraries/unixODBCDrivers/msodbc/linux.nix
+new file mode 100644
+index 000000000000..b960e8a675ce
+--- /dev/null
++++ b/pkgs/development/libraries/unixODBCDrivers/msodbc/linux.nix
+@@ -0,0 +1,56 @@
++{
++  dpkg,
++  fetchurl,
++  lib,
++  libkrb5,
++  libuuid ,
++  openssl,
++  patchelf,
++  stdenv,
++  unixODBC,
++}:
++
++stdenv.mkDerivation rec {
++    pname = "msodbcsql17";
++    version = "${versionMajor}.${versionMinor}.${versionAdditional}-1";
++
++    versionMajor = "17";
++    versionMinor = "7";
++    versionAdditional = "1.1";
++
++    src = fetchurl {
++      url = "https://packages.microsoft.com/debian/10/prod/pool/main/m/msodbcsql17/msodbcsql${versionMajor}_${version}_amd64.deb";
++      sha256 = "0vwirnp56jibm3qf0kmi4jnz1w7xfhnsfr8imr0c9hg6av4sk3a6";
++    };
++
++    nativeBuildInputs = [ dpkg patchelf ];
++
++    unpackPhase = "dpkg -x $src ./";
++    buildPhase = "";
++
++    installPhase = ''
++      mkdir -p $out
++      mkdir -p $out/lib
++      cp -r opt/microsoft/msodbcsql${versionMajor}/lib64 opt/microsoft/msodbcsql${versionMajor}/share $out/
++    '';
++
++    postFixup = ''
++      patchelf --set-rpath ${lib.makeLibraryPath [ unixODBC openssl libkrb5 libuuid stdenv.cc.cc ]} \
++        $out/lib/libmsodbcsql-${versionMajor}.${versionMinor}.so.${versionAdditional}
++    '';
++
++    passthru = {
++      fancyName = "ODBC Driver 17 for SQL Server";
++      driver = "lib/libmsodbcsql-${versionMajor}.${versionMinor}.so.${versionAdditional}";
++    };
++
++    meta = with lib; {
++      broken = stdenv.isDarwin;
++      description = "ODBC Driver 17 for SQL Server";
++      homepage = "https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017";
++      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++      license = licenses.unfree;
++      platforms = platforms.linux;
++      maintainers = with maintainers; [ spencerjanssen ];
++    };
++  }
