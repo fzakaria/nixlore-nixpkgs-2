@@ -1,15 +1,15 @@
-From: "merspieler" <merspieler@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 4d-minesweeper: init at 2.0
-Date: Fri, 21 Jul 2023 06:53:56 +0000
-Message-ID: <244054.c1645071564@nixpkgs.nixlore.dev>
-In-Reply-To: <244054@nixpkgs.nixlore.dev>
-References: <244054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.unstructured-inference: init at 0.5.5
+Date: Fri, 21 Jul 2023 07:39:36 +0000
+Message-ID: <243586.c1645125335@nixpkgs.nixlore.dev>
+In-Reply-To: <243586@nixpkgs.nixlore.dev>
+References: <243586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244054#issuecomment-1645071564
-X-GitHub-Login: merspieler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243586#issuecomment-1645125335
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I do that? Just add it to nativeBuildInputs?
+ofborg passes on linux, I've made some changes for aarch64 linux to pass. If it turns out it doesn't work, I'll take care of this in a subsequent release.
