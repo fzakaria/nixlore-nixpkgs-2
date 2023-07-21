@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thelounge: 4.4.0 -> 4.4.1
-Date: Fri, 21 Jul 2023 10:53:17 +0000
-Message-ID: <242511.merged.1689936797@nixpkgs.nixlore.dev>
-In-Reply-To: <242511@nixpkgs.nixlore.dev>
-References: <242511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teamspeak_client: 3.5.6 -> 3.6.0
+Date: Fri, 21 Jul 2023 19:46:11 +0000
+Message-ID: <242531.merged.1689968771@nixpkgs.nixlore.dev>
+In-Reply-To: <242531@nixpkgs.nixlore.dev>
+References: <242531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242511
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242531
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b042cd2611adec4908a93c5953d59e8fdb95a3d1.
+Merged into master as 949ab885c063e05859c72a6ec2fb8aed5ef764fb.
