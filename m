@@ -1,75 +1,40 @@
-From: "Andrew Miloradovsky" <andrew@interpretmath.pw>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] verilator: use systemc and other fixes
-Date: Fri, 21 Jul 2023 10:00:48 +0000
-Message-ID: <244644.patch.a655cc3d9e91@nixpkgs.nixlore.dev>
-In-Reply-To: <244644@nixpkgs.nixlore.dev>
-References: <244644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-interactive-rebase-tool: actually run tests
+Date: Fri, 21 Jul 2023 10:10:33 +0000
+Message-ID: <244645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244644/commits/a655cc3d9e914fe9613c4abf238da154aa7626b3
-X-GitHub-Login: amiloradovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244645
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/verilator/default.nix | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
-index 8311bb758e4a..90601651e510 100644
---- a/pkgs/applications/science/electronics/verilator/default.nix
-+++ b/pkgs/applications/science/electronics/verilator/default.nix
-@@ -1,8 +1,6 @@
--{ lib, stdenv, fetchFromGitHub
--, perl, flex, bison, python3, autoconf
--, which, cmake, help2man
--, makeWrapper, glibcLocales
--}:
-+{ lib, stdenv, fetchFromGitHub, perl, flex, bison, python3, autoconf,
-+  which, cmake, ccache, help2man, makeWrapper, glibcLocales,
-+  systemc, git, numactl }:
- 
- stdenv.mkDerivation rec {
-   pname = "verilator";
-@@ -16,9 +14,9 @@ stdenv.mkDerivation rec {
-   };
- 
-   enableParallelBuilding = true;
--  buildInputs = [ perl ];
--  nativeBuildInputs = [ makeWrapper flex bison python3 autoconf help2man ];
--  nativeCheckInputs = [ which ];
-+  buildInputs = [ perl python3 systemc ];  # ccache
-+  nativeBuildInputs = [ makeWrapper flex bison autoconf help2man git ];
-+  nativeCheckInputs = [ which numactl ];  # cmake
- 
-   doCheck = stdenv.isLinux; # darwin tests are broken for now...
-   checkTarget = "test";
-@@ -26,8 +24,12 @@ stdenv.mkDerivation rec {
-   preConfigure = "autoconf";
- 
-   postPatch = ''
--    patchShebangs bin/* src/{flexfix,vlcovgen} test_regress/{driver.pl,t/*.pl}
-+    patchShebangs bin/* src/* nodist/* docs/bin/* examples/xml_py/* \
-+    test_regress/{driver.pl,t/*.{pl,pf}} \
-+    ci/* ci/docker/run/* ci/docker/run/hooks/* ci/docker/buildenv/build.sh
-   '';
-+  # grep '^#!/' -R . | grep -v /nix/store | less
-+  # (in nix-shell after patchPhase)
- 
-   postInstall = lib.optionalString stdenv.isLinux ''
-     for x in $(ls $out/bin/verilator*); do
-@@ -36,10 +38,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    description = "Fast and robust (System)Verilog simulator/compiler";
--    homepage    = "https://www.veripool.org/wiki/verilator";
-+    description = "Fast and robust (System)Verilog simulator/compiler and linter";
-+    homepage    = "https://www.veripool.org/verilator";
-     license     = with licenses; [ lgpl3Only artistic2 ];
-     platforms   = platforms.unix;
--    maintainers = with maintainers; [ thoughtpolice ];
-+    maintainers = with maintainers; [ thoughtpolice amiloradovsky ];
-   };
- }
+No tests were found without `--workspace` and the exclusions aren't relevant anymore.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244645
+base-commit: 9140559dd121ca98ce83cd8ba707ac8ba8d4ca9d
