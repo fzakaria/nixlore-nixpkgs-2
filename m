@@ -1,15 +1,15 @@
-From: "akho" <akho@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: add wrapGAppsHook
-Date: Sun, 16 Jul 2023 17:36:55 +0000
-Message-ID: <154177.closed.1689529015@nixpkgs.nixlore.dev>
-In-Reply-To: <154177@nixpkgs.nixlore.dev>
-References: <154177@nixpkgs.nixlore.dev>
+Subject: Re: NixOS does not boot with WQHD (1440p) displays in default configuration on amdgpu
+Date: Fri, 21 Jul 2023 10:09:41 +0000
+Message-ID: <154132.c1645340636@nixpkgs.nixlore.dev>
+In-Reply-To: <154132@nixpkgs.nixlore.dev>
+References: <154132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154177
-X-GitHub-Login: akho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154132#issuecomment-1645340636
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bump, can you answer @joepie91?
