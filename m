@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: add MIPS linux doubles to platforms
-Date: Thu, 20 Jul 2023 01:08:14 +0000
-Message-ID: <238769.merged.1689815294@nixpkgs.nixlore.dev>
-In-Reply-To: <238769@nixpkgs.nixlore.dev>
-References: <238769@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Teradici PCoIP Client
+Date: Fri, 21 Jul 2023 01:54:42 +0000
+Message-ID: <239042.c1644879586@nixpkgs.nixlore.dev>
+In-Reply-To: <239042@nixpkgs.nixlore.dev>
+References: <239042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238769
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239042#issuecomment-1644879586
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fc756bb2a5f796f952038b2c98909fdee5e880f.
++1 I'd love to have this
