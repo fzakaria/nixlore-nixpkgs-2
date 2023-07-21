@@ -1,95 +1,82 @@
 From: "jokatzke" <jokatzke@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.htmldate: init at 1.6.0
-Date: Fri, 21 Jul 2023 12:22:32 +0000
-Message-ID: <244656.patch.b4edc2b43538@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.justext: init at 3.0.0
+Date: Fri, 21 Jul 2023 12:22:33 +0000
+Message-ID: <244656.patch.c0980c450417@nixpkgs.nixlore.dev>
 In-Reply-To: <244656@nixpkgs.nixlore.dev>
 References: <244656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656/commits/b4edc2b435382440c6f99e5bad545a54e7e921e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656/commits/c0980c450417dcd95b7d5e047ce7a06d354e419d
 X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/htmldate/default.nix       | 56 +++++++++++++++++++
+ .../python-modules/justext/default.nix        | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/htmldate/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/justext/default.nix
 
-diff --git a/pkgs/development/python-modules/htmldate/default.nix b/pkgs/development/python-modules/htmldate/default.nix
+diff --git a/pkgs/development/python-modules/justext/default.nix b/pkgs/development/python-modules/justext/default.nix
 new file mode 100644
-index 000000000000..464db47f03ed
+index 000000000000..82f0aa804565
 --- /dev/null
-+++ b/pkgs/development/python-modules/htmldate/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/justext/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, charset-normalizer
-+, dateparser
-+, lxml
++, fetchFromGitHub
 +, pytestCheckHook
-+, python-dateutil
-+, urllib3
-+, backports-datetime-fromisoformat
++, lxml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "htmldate";
-+  version = "1.6.0";
++  pname = "justext";
++  version = "3.0.0";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-WCfI9iahaACinlfoGIo9MtCwjKTHvWYlN7c7u/IsRaY=";
++  src = fetchFromGitHub {
++    owner = "miso-belica";
++    repo = "jusText";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-WNxDoM5666tEHS9pMl5dOoig4S7dSYaCLZq71tehWqw=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    charset-normalizer
-+    dateparser
 +    lxml
-+    python-dateutil
-+    urllib3
-+  ] ++ lib.optionals (pythonOlder "3.7") [
-+    backports-datetime-fromisoformat
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  # disable tests that require an internet connection
-+  disabledTests = [
-+    "test_input"
-+    "test_cli"
-+    "test_download"
-+  ];
++  # patch out coverage report
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace " --cov=justext --cov-report=term-missing --no-cov-on-fail" ""
++  '';
 +
-+  pythonImportsCheck = [ "htmldate" ];
++  pythonImportsCheck = [ "justext" ];
 +
 +  meta = with lib; {
-+    description = "Fast and robust extraction of original and updated publication dates from URLs and web pages";
-+    homepage = "https://htmldate.readthedocs.io";
-+    changelog = "https://github.com/adbar/htmldate/blob/v${version}/CHANGELOG.md";
-+    license = licenses.gpl3Plus;
++    description = "Heuristic based boilerplate removal tool";
++    homepage = "https://github.com/miso-belica/jusText";
++    changelog = "https://github.com/miso-belica/jusText/blob/v${version}/CHANGELOG.rst";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ jokatzke ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8b869860ebfd..ed437fa524f9 100644
+index ed437fa524f9..bc1f54dd6ddb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5229,6 +5229,8 @@ self: super: with self; {
+@@ -6002,6 +6002,8 @@ self: super: with self; {
  
-   html5-parser = callPackage ../development/python-modules/html5-parser { };
+   justbytes = callPackage ../development/python-modules/justbytes { };
  
-+  htmldate = callPackage ../development/python-modules/htmldate { };
++  justext = callPackage ../development/python-modules/justext { };
 +
-   htmllaundry = callPackage ../development/python-modules/htmllaundry { };
+   justnimbus = callPackage ../development/python-modules/justnimbus { };
  
-   htmllistparse = callPackage ../development/python-modules/htmllistparse { };
+   jwcrypto = callPackage ../development/python-modules/jwcrypto { };
