@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recoll: add autoreconfHook
-Date: Thu, 20 Jul 2023 22:57:15 +0000
-Message-ID: <236486.closed.1689893835@nixpkgs.nixlore.dev>
-In-Reply-To: <236486@nixpkgs.nixlore.dev>
-References: <236486@nixpkgs.nixlore.dev>
+Subject: Re: insync does not start
+Date: Fri, 21 Jul 2023 19:05:06 +0000
+Message-ID: <236365.closed.1689966306@nixpkgs.nixlore.dev>
+In-Reply-To: <236365@nixpkgs.nixlore.dev>
+References: <236365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236486
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236365
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
