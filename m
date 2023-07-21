@@ -1,21 +1,24 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: add alternative option to set credentials
-Date: Fri, 21 Jul 2023 13:27:36 +0000
-Message-ID: <244477.c1645584097@nixpkgs.nixlore.dev>
-In-Reply-To: <244477@nixpkgs.nixlore.dev>
-References: <244477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mosquitto: leverage systemd credentials
+Date: Fri, 21 Jul 2023 13:33:19 +0000
+Message-ID: <244356.rc1270682950@nixpkgs.nixlore.dev>
+In-Reply-To: <244356.rc1269837472@nixpkgs.nixlore.dev>
+References: <244356@nixpkgs.nixlore.dev> <244356.rc1269837472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244477#issuecomment-1645584097
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244356#discussion_r1270682950
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh I understand now. LoadCredential will fix the permissions securely. 
+> diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+> @@ -102,14 +110,25 @@ let
+>          message = "Cannot set more than one password option for user ${n} in ${prefix}";
+>        }) users;
+>  
+> -  makePasswordFile = users: path:
+> +  listenerScope = index: "listener-${toString index}";
+> +  userCredentialID = prefix: user: credential: "${prefix}-${user}-${credential}";
 
-Sort of, but it will not "fix"/change the permissions of the original file.
-
-> On that note - yes, I would prefer if all were adding here is support for the variables suffixed by _FILE. If you can drop conditional logic around that and drop support for non-_FILE creds then I think we're good to go slightly_smiling_face
-
-I just pushed an update to do that.
+probably easiest in a two-stage process, first `mapToList` to get name/credential pairs and then imap0 that list to generate the numbers. at that point we could probably also get rid of the `filterAttrs`ing that's currently done and roll the entire generation into a single function instead?
