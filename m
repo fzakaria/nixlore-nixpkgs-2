@@ -1,15 +1,17 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virt-Manager: Can't use UEFI in QEMU
-Date: Sun, 25 Jun 2023 07:15:21 +0000
-Message-ID: <115996.c1605907168@nixpkgs.nixlore.dev>
-In-Reply-To: <115996@nixpkgs.nixlore.dev>
-References: <115996@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3B is missing wlan0 interface
+Date: Fri, 21 Jul 2023 23:07:39 +0000
+Message-ID: <115652.c1646325588@nixpkgs.nixlore.dev>
+In-Reply-To: <115652@nixpkgs.nixlore.dev>
+References: <115652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115996#issuecomment-1605907168
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115652#issuecomment-1646325588
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me, even the "Qemu/KVM" session is not working.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/failed-attempts-to-install-nixos-on-the-raspberry-pi-4/30681/5
