@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.identify: 2.5.24 -> 2.5.25
-Date: Fri, 21 Jul 2023 10:15:57 +0000
-Message-ID: <244522.merged.1689934557@nixpkgs.nixlore.dev>
-In-Reply-To: <244522@nixpkgs.nixlore.dev>
-References: <244522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmltermwidget: 2018-11-24 -> unstable-2022-01-09
+Date: Fri, 21 Jul 2023 10:42:02 +0000
+Message-ID: <244503.c1645379311@nixpkgs.nixlore.dev>
+In-Reply-To: <244503@nixpkgs.nixlore.dev>
+References: <244503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244522
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244503#issuecomment-1645379311
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06bdf1b38ad567a61b65983af15e286fa0b29c3b.
+@SuperSandro2000 I was able to fix the build.
+Also, I tested with `cool-retro-term` and it gets indeed fixed thanks to this PR.
