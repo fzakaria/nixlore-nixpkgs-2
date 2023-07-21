@@ -1,32 +1,42 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] lib/systems/inspect: add `isSparc64`
-Date: Fri, 21 Jul 2023 19:32:01 +0000
-Message-ID: <244706.patch.4a1fa27d859d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] buildLinux: uncompressed kernel for debug should go into debug output
+Date: Fri, 21 Jul 2023 19:32:02 +0000
+Message-ID: <244706.patch.e5d500a9cc36@nixpkgs.nixlore.dev>
 In-Reply-To: <244706@nixpkgs.nixlore.dev>
 References: <244706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244706/commits/4a1fa27d859d0048a64617c9a8dcc88352b1171e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244706/commits/e5d500a9cc363d498bc74212655c1995cb69267d
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful to distinguish between SPARC64 and SPARC whatever,
-because SPARC64 do support compressed kernels.
----
- lib/systems/inspect.nix | 1 +
- 1 file changed, 1 insertion(+)
+Before, we were sending the uncompressed kernel into the dev output.
 
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index 022e459c3945..e81e35d0ae7a 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -48,6 +48,7 @@ rec {
-     isRiscV64      = { cpu = { family = "riscv"; bits = 64; }; };
-     isRx           = { cpu = { family = "rx"; }; };
-     isSparc        = { cpu = { family = "sparc"; }; };
-+    isSparc64      = { cpu = { family = "sparc"; bits = 64; }; };
-     isWasm         = { cpu = { family = "wasm"; }; };
-     isMsp430       = { cpu = { family = "msp430"; }; };
-     isVc4          = { cpu = { family = "vc4"; }; };
+I'm not sure there is a good reason for that, I am moving it in the debug output.
+---
+ pkgs/os-specific/linux/kernel/manual-config.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 12d9c67914ba..0447bbda6bff 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -337,7 +337,8 @@ stdenv.mkDerivation ({
+         cp -HR $buildRoot/$f $dev/lib/modules/${modDirVersion}/build/$f
+       fi
+     done
+-    ln -s $dev/lib/modules/${modDirVersion}/build/vmlinux $dev
++    mkdir $debug/
++    ln -s $dev/lib/modules/${modDirVersion}/build/vmlinux $debug
+ 
+     # !!! No documentation on how much of the source tree must be kept
+     # If/when kernel builds fail due to missing files, you can add
+@@ -429,5 +430,5 @@ stdenv.mkDerivation ({
+ } // optionalAttrs (pos != null) {
+   inherit pos;
+ } // optionalAttrs isModular {
+-  outputs = [ "out" "dev" ];
++  outputs = [ "out" "dev" "debug" ];
+ }))
