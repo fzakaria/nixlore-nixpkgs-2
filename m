@@ -1,15 +1,30 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: add networkexception as maintainer
-Date: Fri, 21 Jul 2023 11:36:46 +0000
-Message-ID: <243866.c1645445382@nixpkgs.nixlore.dev>
-In-Reply-To: <243866@nixpkgs.nixlore.dev>
-References: <243866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nanoemoji: init at 0.15.1
+Date: Fri, 21 Jul 2023 12:56:00 +0000
+Message-ID: <243967.rc1270646088@nixpkgs.nixlore.dev>
+In-Reply-To: <243967.patch.0e1c1dad5fb4@nixpkgs.nixlore.dev>
+References: <243967@nixpkgs.nixlore.dev> <243967.patch.0e1c1dad5fb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243866#issuecomment-1645445382
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243967#discussion_r1270646088
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep sure, my intention was mainly to get notified about changes to chromium packaging in general, although I might contribute an update or two as well if I have time
+> diff --git a/pkgs/tools/misc/nanoemoji/default.nix b/pkgs/tools/misc/nanoemoji/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +  makeWrapperArgs = [
+> +    "--prefix PATH : ${lib.makeBinPath [ pngquant resvg ]}"
+> +  ];
+> +
+> +  preCheck = ''
+> +    # make sure the built binaries (nanoemoji/maximum_color) can be found by the test
+> +    export PATH="$out/bin:''${PATH}"
+
+```suggestion
+    export PATH="$out/bin:$PATH"
+```
+we can avoid the quoting hell like this
