@@ -1,120 +1,80 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "Samuel Ainsworth" <sam@jurabio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/46] python3Packages.slack-bolt: init at 1.18.0
-Date: Fri, 21 Jul 2023 13:26:24 +0000
-Message-ID: <244664.patch.9aff2cad80a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/46] python3Packages.google-cloud-artifact-registry: init at 1.8.2
+Date: Fri, 21 Jul 2023 13:26:25 +0000
+Message-ID: <244664.patch.af4b2deeb47a@nixpkgs.nixlore.dev>
 In-Reply-To: <244664@nixpkgs.nixlore.dev>
 References: <244664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664/commits/9aff2cad80a635bee007a47833ca1255f7327c69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664/commits/af4b2deeb47aee00407088804b0f30fa402edd38
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/slack-bolt/default.nix     | 81 +++++++++++++++++++
+ .../default.nix                               | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/development/python-modules/slack-bolt/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
 
-diff --git a/pkgs/development/python-modules/slack-bolt/default.nix b/pkgs/development/python-modules/slack-bolt/default.nix
+diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
 new file mode 100644
-index 000000000000..ca360eb0bd46
+index 000000000000..f88c5e2cef07
 --- /dev/null
-+++ b/pkgs/development/python-modules/slack-bolt/default.nix
-@@ -0,0 +1,81 @@
++++ b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
+@@ -0,0 +1,41 @@
 +{ buildPythonPackage
-+, chalice
-+, cherrypy
-+, django
-+, falcon
-+, fastapi
-+, fetchFromGitHub
-+, flask
-+, flask-sockets
++, fetchPypi
++, google-api-core
++, grpc-google-iam-v1
 +, lib
-+, moto
-+, numpy
-+, pyramid
-+, pytest-asyncio
 +, pytestCheckHook
-+, sanic
-+, sanic-testing
-+, slack-sdk
-+, starlette
-+, tornado
++, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "slack-bolt";
-+  version = "1.18.0";
++  pname = "google-cloud-artifact-registry";
++  version = "1.8.2";
 +  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "slackapi";
-+    repo = "bolt-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-s9djd/MDNnyNkjkeApY6Fb1mhI6iop8RghaSJdi4eAs=";
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-FuuxwOMV7IB1drn5hzX7p4BwJYQCUsgnZNVR+E6XKhM=";
 +  };
 +
-+  propagatedBuildInputs = [ slack-sdk ];
++  propagatedBuildInputs = [
++    google-api-core
++    grpc-google-iam-v1
++  ] ++ google-api-core.optional-dependencies.grpc;
 +
-+  nativeCheckInputs = [
-+    chalice
-+    cherrypy
-+    django
-+    falcon
-+    fastapi
-+    flask
-+    flask-sockets
-+    moto
-+    pyramid
-+    pytest-asyncio
-+    pytestCheckHook
-+    sanic
-+    sanic-testing
-+    starlette
-+    tornado
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [
++    "google.cloud.artifactregistry"
++    "google.cloud.artifactregistry_v1"
++    "google.cloud.artifactregistry_v1beta2"
 +  ];
-+
-+  # Work around "Read-only file system: '/homeless-shelter'" errors
-+  preCheck = ''
-+    export HOME="$(mktemp -d)"
-+  '';
-+
-+  disabledTestPaths = [
-+    # boddle is not packaged as of 2023-07-15
-+    "tests/adapter_tests/bottle/"
-+  ];
-+
-+  disabledTests = [
-+    # Require network access
-+    "test_events"
-+    "test_interactions"
-+    "test_lazy_listener_calls"
-+    "test_lazy_listeners"
-+  ];
-+
-+  pythonImportsCheck = [ "slack_bolt" ];
 +
 +  meta = with lib; {
-+    description = "A framework to build Slack apps using Python";
-+    homepage = "https://github.com/slackapi/bolt-python";
-+    license = licenses.mit;
++    description = "Google Cloud Artifact Registry API client library";
++    homepage = "https://github.com/googleapis/google-cloud-python";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ samuela ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 52f5d9859b4e..2793665e4109 100644
+index 1e7191d7c83c..8c595b738ac4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11527,6 +11527,8 @@ self: super: with self; {
+@@ -4265,6 +4265,8 @@ self: super: with self; {
  
-   skytemple-ssb-debugger = callPackage ../development/python-modules/skytemple-ssb-debugger { };
+   google-cloud-appengine-logging = callPackage ../development/python-modules/google-cloud-appengine-logging { };
  
-+  slack-bolt = callPackage ../development/python-modules/slack-bolt { };
++  google-cloud-artifact-registry = callPackage ../development/python-modules/google-cloud-artifact-registry { };
 +
-   slack-sdk = callPackage ../development/python-modules/slack-sdk { };
+   google-cloud-asset = callPackage ../development/python-modules/google-cloud-asset { };
  
-   slackclient = callPackage ../development/python-modules/slackclient { };
+   google-cloud-audit-log = callPackage ../development/python-modules/google-cloud-audit-log { };
