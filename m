@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python310Packages.pyfibaro: 0.7.1 -> 0.7.2
-Date: Fri, 21 Jul 2023 23:51:09 +0000
-Message-ID: <244738.patch.e4b2ca7f8950@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python310Packages.python-roborock: 0.30.0 -> 0.30.2
+Date: Fri, 21 Jul 2023 23:51:10 +0000
+Message-ID: <244738.patch.87ceb553af01@nixpkgs.nixlore.dev>
 In-Reply-To: <244738@nixpkgs.nixlore.dev>
 References: <244738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244738/commits/e4b2ca7f89506b5d333d06e217b60c71c0252c5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244738/commits/87ceb553af01736ce3e4a8fe48d5f5ebc90d82c0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rappenze/pyfibaro/releases/tag/0.7.2
+https://github.com/humbertogontijo/python-roborock/blob/v0.30.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyfibaro/default.nix | 4 ++--
+ pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfibaro/default.nix b/pkgs/development/python-modules/pyfibaro/default.nix
-index 2a99f637f850..0b5d016a422c 100644
---- a/pkgs/development/python-modules/pyfibaro/default.nix
-+++ b/pkgs/development/python-modules/pyfibaro/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
+index 6a34b756b1c8..473299334801 100644
+--- a/pkgs/development/python-modules/python-roborock/default.nix
++++ b/pkgs/development/python-modules/python-roborock/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "pyfibaro";
--  version = "0.7.1";
-+  version = "0.7.2";
+   pname = "python-roborock";
+-  version = "0.30.0";
++  version = "0.30.2";
    format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "rappenze";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-fgFbwMqlQcF83k345kztw/SN5j447/TuJUPYmFPKiFY=";
-+    hash = "sha256-dAC+jW+Ky+uPsgBXpp81+bxytWYeZbd+zWzEXkmM198=";
+   disabled = pythonOlder "3.10";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "humbertogontijo";
+     repo = "python-roborock";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ut7iaVR/2vGJ4L6/3dl9EmMVly3gvkhHqnBFAeTOQ1Y=";
++    hash = "sha256-mjhHNnhYNMrn4aiPvcq6YM9XCyfzOeZ/yh3RIYiZeaY=";
    };
  
-   nativeBuildInputs = [
+   pythonRelaxDeps = [
