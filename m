@@ -1,44 +1,156 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] frr: fix cross compilation and add advanced options
-Date: Fri, 21 Jul 2023 13:49:08 +0000
-Message-ID: <244670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] frr: fix cross compilation x86-64 -> aarch64
+Date: Fri, 21 Jul 2023 13:49:09 +0000
+Message-ID: <244670.patch.93c0489bdc4d@nixpkgs.nixlore.dev>
+In-Reply-To: <244670@nixpkgs.nixlore.dev>
+References: <244670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244670/commits/93c0489bdc4d4477ee51a1ec2a072c466b537296
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-FRR did not cross-compile from x86-64 to aarch64, because the cli interface helper clippy, needs to be compiled with the build host toolchain. After some failed experiments inside default.nix, I concluded, that it would we cleaner to add a small helper package, which can the be built with the native toolchain and reference clippy from there. As this is frr internal, I did not expose it to all-packages.nix.
-
-SNMP is used with net-snmp-config to obtain the compilation flags. It did not get this working without binfmt, as it either is called in the native form and returns e.g. x86-64 libs, which do no link on aarch64 or it is in aarch64 form, which does not execute without binfmt. Therefore I made snmp support conditional on a working host or binfmt toolchain.
-
-For networking purposes the exposed options of the package where to small, I added most networking relevant options, like route replacement semantics and made it possible to disable most of the daemons if hardening is a need (e.g. only BGP supported).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244670
-base-commit: ce5e4a6ef2e59d89a971bc434ca8ca222b9c7f5e
+ pkgs/servers/frr/clippy-helper.nix | 59 ++++++++++++++++++++++++++++++
+ pkgs/servers/frr/default.nix       | 22 ++++++++++-
+ 2 files changed, 79 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/servers/frr/clippy-helper.nix
+
+diff --git a/pkgs/servers/frr/clippy-helper.nix b/pkgs/servers/frr/clippy-helper.nix
+new file mode 100644
+index 000000000000..9e554d4e17e6
+--- /dev/null
++++ b/pkgs/servers/frr/clippy-helper.nix
+@@ -0,0 +1,59 @@
++{ lib
++, stdenv
++, frr_source
++, frr_version
++
++# build time
++, autoreconfHook
++, flex
++, bison
++, pkg-config
++, libelf
++, perl
++, python3
++
++}:
++
++stdenv.mkDerivation rec {
++  pname = "frr-clippy-helper";
++  version = frr_version;
++
++  src = frr_source;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    bison
++    flex
++    perl
++    pkg-config
++  ];
++
++  buildInputs = [
++    libelf
++    python3
++  ];
++
++  configureFlags = [
++    "--enable-clippy-only"
++  ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp lib/clippy $out/bin
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://frrouting.org/";
++    description = "FRR routing daemon suite: CLI helper tool clippy";
++    longDescription = ''
++      This small tool is used to support generating CLI code for FRR. It is split out here,
++      to support cross-compiling, because it needs to be compiled with the build system toolchain
++      and not the target host one.
++    '';
++    license = with licenses; [ gpl2Plus lgpl21Plus ];
++    maintainers = with maintainers; [ thillux ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index f50e3c0b2a8c..9542e921c5fb 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -9,6 +9,7 @@
+ , perl
+ , pkg-config
+ , texinfo
++, buildPackages
+ 
+ # runtime
+ , c-ares
+@@ -28,8 +29,13 @@
+ # tests
+ , nettools
+ , nixosTests
++
++# options
++, snmpSupport ? true
+ }:
+ 
++assert snmpSupport -> stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
+ stdenv.mkDerivation rec {
+   pname = "frr";
+   version = "8.5.2";
+@@ -57,7 +63,6 @@ stdenv.mkDerivation rec {
+     libelf
+     libunwind
+     libyang
+-    net-snmp
+     openssl
+     pam
+     pcre2
+@@ -66,21 +71,34 @@ stdenv.mkDerivation rec {
+     rtrlib
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap
++  ] ++ lib.optionals snmpSupport [
++    net-snmp
+   ];
+ 
++  # otherwise in cross-compilation: "configure: error: no working python version found"
++  depsBuildBuild = [
++    buildPackages.python3
++  ];
++
++  # cross-compiling: clippy is compiled with the build host toolchain, split it out to ease
++  # navigation in dependency hell
++  clippy-helper = buildPackages.callPackage ./clippy-helper.nix { frr_version = version; frr_source=src; };
++
+   configureFlags = [
++    "--disable-silent-rules"
+     "--disable-exampledir"
+     "--enable-configfile-mask=0640"
+     "--enable-group=frr"
+     "--enable-logfile-mask=0640"
+     "--enable-multipath=64"
+-    "--enable-snmp"
++    (lib.strings.enableFeature snmpSupport "snmp")
+     "--enable-user=frr"
+     "--enable-vty-group=frrvty"
+     "--localstatedir=/run/frr"
+     "--sbindir=$(out)/libexec/frr"
+     "--sysconfdir=/etc/frr"
+     "--enable-rpki"
++    "--with-clippy=${clippy-helper}/bin/clippy"
+   ];
+ 
+   postPatch = ''
