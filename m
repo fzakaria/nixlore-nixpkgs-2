@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: GPU-enabled tests
-Date: Thu, 20 Jul 2023 23:44:10 +0000
-Message-ID: <225912.c1644792301@nixpkgs.nixlore.dev>
-In-Reply-To: <225912@nixpkgs.nixlore.dev>
-References: <225912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] submitting-changes.chapter.md: explain *why* we have three branches
+Date: Fri, 21 Jul 2023 17:04:35 +0000
+Message-ID: <225920.c1646001067@nixpkgs.nixlore.dev>
+In-Reply-To: <225920@nixpkgs.nixlore.dev>
+References: <225920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225912#issuecomment-1644792301
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225920#issuecomment-1646001067
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"the driver currently in use" is a runtime (e.g. it makes sense in NixOS, but not in nixpkgs) concept, nix packages don't know anything about those at build time; this is the reason NixOS deploys driver-related libraries impurely at `/run/opengl-driver/lib` (otherwise it'd just have to rebuild each package on every system against its particular drivers). In short, you don't want to do that, the reliable solution is to resolve the symlinks in the pre-build-hook and in turn instruct nix to mount all the required paths, including `/run/opengl-driver/lib` and the nix store locations it points to
+I'm working on moving the contributing section out of the rendered manual and into CONTRIBUTING.md (see https://github.com/NixOS/nixpkgs/issues/244056), where we can then use [GitHub markdowns mermaid support](https://github.blog/2022-02-14-include-diagrams-markdown-files-mermaid/).
 
-EDIT: you can reference "the (nvidia) driver currently in use" in NixOS as `config.boot.kernelPackages.nvidia_x11`/`config.hardware.nvidia.package`, and sorry this was a pretty lazy answer
+So we don't need to spend time trying to fix it in the rendered manual.
