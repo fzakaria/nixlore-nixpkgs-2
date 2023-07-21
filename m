@@ -1,38 +1,56 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_crow-translate:_2.10.5_=E2=86=92_2.10.7?=
-Date: Fri, 21 Jul 2023 22:32:32 +0000
-Message-ID: <244730@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_crow-translate:_2.10.5_=E2=86=92_2.10.7?=
+Date: Fri, 21 Jul 2023 22:32:33 +0000
+Message-ID: <244730.patch.8dec27a9a7b9@nixpkgs.nixlore.dev>
+In-Reply-To: <244730@nixpkgs.nixlore.dev>
+References: <244730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244730/commits/8dec27a9a7b9c6607f2b4ee61975aadde3593d52
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://github.com/crow-translate/crow-translate/releases)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244730
-base-commit: ef25e7a3dafe03c1134071e0afa28630fe893d6b
+ pkgs/applications/misc/crow-translate/default.nix           | 4 ++--
+ .../misc/crow-translate/fix-qttranslations-path.patch       | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/crow-translate/default.nix b/pkgs/applications/misc/crow-translate/default.nix
+index 044ca97e3474..a9c723d643a9 100644
+--- a/pkgs/applications/misc/crow-translate/default.nix
++++ b/pkgs/applications/misc/crow-translate/default.nix
+@@ -19,11 +19,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "crow-translate";
+-  version = "2.10.5";
++  version = "2.10.7";
+ 
+   src = fetchzip {
+     url = "https://github.com/${pname}/${pname}/releases/download/${version}/${pname}-${version}-source.tar.gz";
+-    hash = "sha256-sAjgG2f0rAWakPd2cZNGXkooIxQQM5OPHm11ahyY1WU=";
++    hash = "sha256-OVRl9yQKK3hJgRVV/W4Fl3LxdFpJs01Mo3pwxLg2RXg=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/applications/misc/crow-translate/fix-qttranslations-path.patch b/pkgs/applications/misc/crow-translate/fix-qttranslations-path.patch
+index 882e4090267b..65cfbdf1acf2 100644
+--- a/pkgs/applications/misc/crow-translate/fix-qttranslations-path.patch
++++ b/pkgs/applications/misc/crow-translate/fix-qttranslations-path.patch
+@@ -1,11 +1,11 @@
+ diff --git i/src/settings/appsettings.cpp w/src/settings/appsettings.cpp
+-index a73371b..b9d66ca 100644
++index 32cabfb..aab92ea 100644
+ --- i/src/settings/appsettings.cpp
+ +++ w/src/settings/appsettings.cpp
+-@@ -75,7 +75,7 @@ void AppSettings::applyLocale(const QLocale &locale)
++@@ -79,7 +79,7 @@ void AppSettings::applyLocale(const QLocale &locale)
+      const QLocale newLocale = locale == defaultLocale() ? QLocale::system() : locale;
+      QLocale::setDefault(newLocale);
+-     s_appTranslator.load(newLocale, QStringLiteral(PROJECT_NAME), QStringLiteral("_"), QStandardPaths::locate(QStandardPaths::AppDataLocation, QStringLiteral("translations"), QStandardPaths::LocateDirectory));
++     s_appTranslator.load(newLocale, QStringLiteral(PROJECT_NAME), QStringLiteral("_"), QStandardPaths::locate(QStandardPaths::AppDataLocation, i18nDir, QStandardPaths::LocateDirectory));
+ -    s_qtTranslator.load(newLocale, QStringLiteral("qt"), QStringLiteral("_"), QLibraryInfo::location(QLibraryInfo::TranslationsPath));
+ +    s_qtTranslator.load(newLocale, QStringLiteral("qt"), QStringLiteral("_"), QLatin1String("@qttranslations@/translations"));
+  }
