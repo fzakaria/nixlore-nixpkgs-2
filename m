@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnunet: 0.17.6 -> 0.19.4
-Date: Fri, 21 Jul 2023 13:25:09 +0000
-Message-ID: <243572.merged.1689945909@nixpkgs.nixlore.dev>
-In-Reply-To: <243572@nixpkgs.nixlore.dev>
-References: <243572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: 1.14.0 -> 1.15.0
+Date: Fri, 21 Jul 2023 14:33:09 +0000
+Message-ID: <243976.c1645690215@nixpkgs.nixlore.dev>
+In-Reply-To: <243976@nixpkgs.nixlore.dev>
+References: <243976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243572
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243976#issuecomment-1645690215
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1708e6ad6340829bda29739ffa16a33c124cffd1.
+This update broke scaling and url selection for me.
+
+Edit:
+
+- URL selection moved to Control+Shift+o (from Control+Shift+u)
+- DPI awareness changes are probably related to the scaling issues I see
