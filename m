@@ -1,40 +1,40 @@
-From: "Michael Vogel" <michael.vogel@cts.co>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] refactor(msodbcsql17) Mark as dontBuild on darwin
-Date: Fri, 21 Jul 2023 10:25:02 +0000
-Message-ID: <244648.patch.2df48a4dc697@nixpkgs.nixlore.dev>
-In-Reply-To: <244648@nixpkgs.nixlore.dev>
-References: <244648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symfony-cli: 5.5.6 -> 5.5.7
+Date: Fri, 21 Jul 2023 10:29:48 +0000
+Message-ID: <244649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244648/commits/2df48a4dc697ad01a92799e91fddfaba0b504f40
-X-GitHub-Login: michaelCTS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244649
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't have any sources in the package and only requires
-extraction+fixup
----
- pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This update fix #228735
 
-diff --git a/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix b/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix
-index 177bedbfa122..6fb2485790fd 100644
---- a/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix
-+++ b/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix
-@@ -26,6 +26,7 @@ in stdenv.mkDerivation {
-   version = "17.10.4.1";
-   src = fetchurl spec;
-   nativeBuildInputs = [ gnused patchDylib];
-+  dontBuild = true;
-   installPhase = ''
-     mkdir $out
-     cp -r . $out
-@@ -40,7 +41,6 @@ in stdenv.mkDerivation {
-   fixupPhase = ''
-     runHook preFixup
- 
--
-     patchDylib "$(ls -1 $out/lib/*.dylib)" "${lib.strings.makeLibraryPath [
-         darwin.libiconv
-         libcxx
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244649
+base-commit: 06bdf1b38ad567a61b65983af15e286fa0b29c3b
