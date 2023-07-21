@@ -1,38 +1,38 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.mwxml: put nose in nativeCheckInputs
-Date: Fri, 21 Jul 2023 13:35:53 +0000
-Message-ID: <244666.patch.2b6c79aaa443@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.mwtypes: put nose in nativeCheckInputs
+Date: Fri, 21 Jul 2023 13:35:54 +0000
+Message-ID: <244666.patch.932c3af52271@nixpkgs.nixlore.dev>
 In-Reply-To: <244666@nixpkgs.nixlore.dev>
 References: <244666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244666/commits/2b6c79aaa443af836c17ca0ca7f628ab972037f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244666/commits/932c3af5227175ea67dcd701eeaa86d70cbee75d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mwxml/default.nix | 9 +++++----
+ pkgs/development/python-modules/mwtypes/default.nix | 9 +++++----
  1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mwxml/default.nix b/pkgs/development/python-modules/mwxml/default.nix
-index 5c66e2269163..792b52f01abc 100644
---- a/pkgs/development/python-modules/mwxml/default.nix
-+++ b/pkgs/development/python-modules/mwxml/default.nix
-@@ -4,8 +4,8 @@
- , jsonschema
- , mwcli
- , mwtypes
+diff --git a/pkgs/development/python-modules/mwtypes/default.nix b/pkgs/development/python-modules/mwtypes/default.nix
+index 13e617599129..89e693dda89a 100644
+--- a/pkgs/development/python-modules/mwtypes/default.nix
++++ b/pkgs/development/python-modules/mwtypes/default.nix
+@@ -2,8 +2,8 @@
+ , buildPythonPackage
+ , fetchPypi
+ , jsonable
 -, pytestCheckHook
  , nose
 +, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-@@ -23,9 +23,10 @@ buildPythonPackage rec {
-     mwtypes
-   ];
+@@ -17,9 +17,10 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ jsonable ];
  
 -  nativeCheckInputs = [ pytestCheckHook ];
 -
@@ -43,4 +43,4 @@ index 5c66e2269163..792b52f01abc 100644
 +  ];
  
    disabledTests = [
-     "test_page_with_discussion"
+     "test_normalize_path_bad_extension"
