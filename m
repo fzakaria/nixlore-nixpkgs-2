@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.52.130 -> 1.56.9
-Date: Fri, 21 Jul 2023 20:53:46 +0000
-Message-ID: <244404.c1646227004@nixpkgs.nixlore.dev>
-In-Reply-To: <244404@nixpkgs.nixlore.dev>
-References: <244404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmplay2: 23.02.05 -> 23.06.17
+Date: Fri, 21 Jul 2023 21:23:02 +0000
+Message-ID: <244502.c1646251649@nixpkgs.nixlore.dev>
+In-Reply-To: <244502@nixpkgs.nixlore.dev>
+References: <244502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244404#issuecomment-1646227004
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244502#issuecomment-1646251649
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #244721
+#244605 resolved updates, so I closing this request.
