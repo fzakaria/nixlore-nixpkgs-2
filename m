@@ -1,29 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
-Date: Thu, 20 Jul 2023 19:49:36 +0000
-Message-ID: <243459.rc1269898977@nixpkgs.nixlore.dev>
-In-Reply-To: <243459.patch.fd18043cc185@nixpkgs.nixlore.dev>
-References: <243459@nixpkgs.nixlore.dev> <243459.patch.fd18043cc185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccemux: 1.1.1 -> unstable-2023-07-08
+Date: Fri, 21 Jul 2023 05:55:47 +0000
+Message-ID: <243451.rc1270253199@nixpkgs.nixlore.dev>
+In-Reply-To: <243451.patch.8217e2362e0d@nixpkgs.nixlore.dev>
+References: <243451@nixpkgs.nixlore.dev> <243451.patch.8217e2362e0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459#discussion_r1269898977
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243451#discussion_r1270253199
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/irrd/default.nix b/pkgs/servers/misc/irrd/default.nix
-> @@ -0,0 +1,159 @@
+> diff --git a/pkgs/applications/emulators/ccemux/default.nix b/pkgs/applications/emulators/ccemux/default.nix
+> @@ -3,19 +3,19 @@
 > [...]
-> +      starlette = prev.starlette.overridePythonAttrs (oldAttrs: rec {
-> +        version = "0.20.4";
-> +        src = fetchPypi {
-> +          inherit (oldAttrs) pname;
-> +          inherit version;
-> +          hash = "sha256-QvzzEi+Zj+/OPixa1+Xtvw8Cz2hdZGqDoI1ARyavUIQ=";
-> +        };
-> +        buildInputs = with final; [
+>  
+>    baseUrl = "https://emux.cc/versions/${lib.substring 0 8 rev}/CCEmuX";
+>    jar =
+>      if useCCTweaked
+>      then fetchurl {
+>        url = "${baseUrl}-cct.jar";
+> -      sha256 = "0d9gzi1h5vz32fp4lfn7dam189jcm7bwbqwmlpj0c47p8l0d4lsv";
+> +      sha256 = "B9Zan6wpYnUtaNbUIrXvkchPiEquMs9R2Kiqg85/VdY=";
+
+[fetchurl hash](https://nixos.org/manual/nixpkgs/stable/#fetchurl)
+>The hash is typically hash, although many more hash algorithms are supported. Nixpkgs contributors are currently recommended to use hash.
 
 ```suggestion
-        nativeBuildInputs = with final; [
+      hash = "sha256-B9Zan6wpYnUtaNbUIrXvkchPiEquMs9R2Kiqg85/VdY=";
 ```
