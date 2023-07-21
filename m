@@ -1,43 +1,38 @@
-From: "Rowan Skewes" <rowan.skewes@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mosquitto: fix bug with firefox wss http/2
-Date: Fri, 21 Jul 2023 02:02:20 +0000
-Message-ID: <244604.patch.6d1fff9e06f8@nixpkgs.nixlore.dev>
-In-Reply-To: <244604@nixpkgs.nixlore.dev>
-References: <244604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] qmplay2 updates
+Date: Fri, 21 Jul 2023 02:07:08 +0000
+Message-ID: <244605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244604/commits/6d1fff9e06f825e24460f348e3ede3aecf3c803d
-X-GitHub-Login: rskew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244605
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox has a bug preventing websockets being created with
-a server that uses http/2. Building libwebsockets without
-http/2 support fixes this issue for mosquitto.
-See https://github.com/eclipse/mosquitto/issues/1211#issuecomment-958137569
----
- pkgs/servers/mqtt/mosquitto/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
-index f241f48ac52e..152332538ff9 100644
---- a/pkgs/servers/mqtt/mosquitto/default.nix
-+++ b/pkgs/servers/mqtt/mosquitto/default.nix
-@@ -17,9 +17,14 @@
- 
- let
-   # Mosquitto needs external poll enabled in libwebsockets.
--  libwebsockets' = libwebsockets.override {
-+  libwebsockets' = (libwebsockets.override {
-     withExternalPoll = true;
--  };
-+  }).overrideAttrs (old: {
-+    # Avoid bug in firefox preventing websockets being created over http/2 connections
-+    # https://github.com/eclipse/mosquitto/issues/1211#issuecomment-958137569
-+    cmakeFlags = old.cmakeFlags ++ [ "-DLWS_WITH_HTTP2=OFF" ];
-+  });
-+
- in
- stdenv.mkDerivation rec {
-   pname = "mosquitto";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244605
+base-commit: 26597fec20f64a61e70223bb88e15842af91efa8
