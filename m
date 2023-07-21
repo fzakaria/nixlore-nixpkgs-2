@@ -1,19 +1,27 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.61 -> 1.0.62
-Date: Fri, 21 Jul 2023 00:31:28 +0000
-Message-ID: <244587.r1540313675@nixpkgs.nixlore.dev>
-In-Reply-To: <244587@nixpkgs.nixlore.dev>
-References: <244587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pydantic: 1.10.9 -> 2.0.3
+Date: Fri, 21 Jul 2023 00:50:36 +0000
+Message-ID: <244564.rc1270130337@nixpkgs.nixlore.dev>
+In-Reply-To: <244564.rc1270099212@nixpkgs.nixlore.dev>
+References: <244564@nixpkgs.nixlore.dev> <244564.rc1270099212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244587#pullrequestreview-1540313675
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244564#discussion_r1270130337
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+> @@ -1,138 +1,73 @@
+> [...]
+> +  email-validator,
+> +  pythonOlder,
+> +  pytestCheckHook,
+> +  dirty-equals,
+> +  pytest-examples,
+> +  pytest-mock,
+> +  faker,
+>  }:
 
-Builds and runs on x86_64-linux.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Fixed in https://github.com/NixOS/nixpkgs/compare/0734be7a465c129a4ff92b1179ca1c8dcbf027a9..27b5cc26162f07368235823ea6f37df7627fd945
