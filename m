@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-providers: update 2023-07-21
-Date: Fri, 21 Jul 2023 09:36:44 +0000
-Message-ID: <244611.merged.1689932204@nixpkgs.nixlore.dev>
-In-Reply-To: <244611@nixpkgs.nixlore.dev>
-References: <244611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-23.05] mullvad.openvpn-mullvad: 2.5.3 -> 2.6.0
+Date: Fri, 21 Jul 2023 09:38:56 +0000
+Message-ID: <244642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244611
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244642
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce7cd06305d9b370f1e1490536310fad094be885.
+Bot-based backport to `release-23.05`, triggered by a label in #242385.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244642
+base-commit: e1bbe258a6dc025221b2bad99d1cd8d17bcc5708
