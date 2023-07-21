@@ -1,15 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildNodePackage produces `ENOTCACHED` when referring to the same package via different hashes (?)
-Date: Tue, 18 Jul 2023 22:39:01 +0000
-Message-ID: <223964.c1641080360@nixpkgs.nixlore.dev>
-In-Reply-To: <223964@nixpkgs.nixlore.dev>
-References: <223964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
+Date: Fri, 21 Jul 2023 23:32:26 +0000
+Message-ID: <223932.c1646336134@nixpkgs.nixlore.dev>
+In-Reply-To: <223932@nixpkgs.nixlore.dev>
+References: <223932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223964#issuecomment-1641080360
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#issuecomment-1646336134
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pinpox Yes, [look here](https://github.com/oddlama/immich/) if you need it right now, but beware that this isn't 100% finished yet (some runtime deps are still missing). Once finished I will upstream this into nixkpgs. (The draft PR #244803)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/users-users-name-createhome-not-creating-home-directory/30779/4
