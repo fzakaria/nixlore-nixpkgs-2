@@ -1,42 +1,38 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdf5: fix static build
-Date: Fri, 21 Jul 2023 07:46:06 +0000
-Message-ID: <244630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf5: fix static build
+Date: Fri, 21 Jul 2023 07:46:07 +0000
+Message-ID: <244630.patch.18d193ad2747@nixpkgs.nixlore.dev>
+In-Reply-To: <244630@nixpkgs.nixlore.dev>
+References: <244630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244630/commits/18d193ad2747b60d1eeea1593cf18e039109e59e
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added some `configureFlags` to circumvent
-```
-configure: error: cannot run test program while cross compiling
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244630
-base-commit: 38823d15f41df81b6a9fad32a77090d79358016b
+ pkgs/tools/misc/hdf5/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 1dc0eda83f67..df0c957c90c0 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -75,7 +75,14 @@ stdenv.mkDerivation rec {
+     ++ optional javaSupport "--enable-java"
+     ++ optional usev110Api "--with-default-api-version=v110"
+     # hdf5 hl (High Level) library is not considered stable with thread safety and should be disabled.
+-    ++ optionals threadsafe [ "--enable-threadsafe" "--disable-hl" ];
++    ++ optionals threadsafe [ "--enable-threadsafe" "--disable-hl" ]
++    ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++      "hdf5_cv_ldouble_to_long_special=no" # disabled except for IBM Power6 Linux
++      "hdf5_cv_long_to_ldouble_special=no" # disabled except for IBM Power6 Linux
++      "hdf5_cv_ldouble_to_llong_accurate=yes" # enabled except for Mac OS 10.4, SGI IRIX64 6.5 and Powerpc Linux using XL compilers
++      "hdf5_cv_llong_to_ldouble_correct=yes" # enabled except Mac OS 10.4 and Powerpc Linux using XL compilers
++      "hdf5_cv_disable_some_ldouble_conv=no" # disabled except for IBM ppc64le
++    ];
+ 
+   patches = [
+     # Avoid non-determinism in autoconf build system:
