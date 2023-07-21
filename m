@@ -1,42 +1,39 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] linuxPackages.rtl88x2bu: unstable-2023-03-17 -> unstable-2023-07-20
-Date: Fri, 21 Jul 2023 06:16:49 +0000
-Message-ID: <244620.patch.af39a65adbcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] linuxPackages.lttng-modules: 2.13.8 -> 2.13.10
+Date: Fri, 21 Jul 2023 06:16:50 +0000
+Message-ID: <244620.patch.a64809bb5f5d@nixpkgs.nixlore.dev>
 In-Reply-To: <244620@nixpkgs.nixlore.dev>
 References: <244620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244620/commits/af39a65adbcb9bf07ec3175b537143e00f587778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244620/commits/a64809bb5f5d64b6cca2f9d7930ba8011125a833
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/morrownr/88x2bu-20210702/compare/f0a2c9c74045cf2c3701084f389e358f9236fc8c...28bcb8b3eb4a531727c7a48001fa91903492fd1a
+Diff: https://github.com/lttng/lttng-modules/compare/v2.13.8...v2.13.10
 ---
- pkgs/os-specific/linux/rtl88x2bu/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/lttng-modules/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-index eb5a795c933b..5c2aa97048dd 100644
---- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
-+++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, kernel, bc }:
+diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
+index f7b5b3fd1fa1..89b49068d40c 100644
+--- a/pkgs/os-specific/linux/lttng-modules/default.nix
++++ b/pkgs/os-specific/linux/lttng-modules/default.nix
+@@ -2,13 +2,13 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "rtl88x2bu";
--  version = "${kernel.version}-unstable-2023-03-17";
-+  version = "${kernel.version}-unstable-2023-07-20";
+ stdenv.mkDerivation rec {
+   pname = "lttng-modules-${kernel.version}";
+-  version = "2.13.8";
++  version = "2.13.10";
  
    src = fetchFromGitHub {
-     owner = "morrownr";
-     repo = "88x2bu-20210702";
--    rev = "f0a2c9c74045cf2c3701084f389e358f9236fc8c";
--    sha256 = "sha256-hquLmEOzdBQ6rJld5kkzVw+hXBFb/ZwpBI0eL0rUrkM=";
-+    rev = "28bcb8b3eb4a531727c7a48001fa91903492fd1a";
-+    sha256 = "sha256-LeCPu9ypJUdKV4lwJIy934g+VqD1S6P0fgnczTI3z7c=";
+     owner = "lttng";
+     repo = "lttng-modules";
+     rev = "v${version}";
+-    hash = "sha256-6ohWsGUGFz7QlHkKWyW5edpSsBTE9DFS3v6EsH9wNZo=";
++    hash = "sha256-R5qwB1ayw0KueMBSSxm0TwINt78N6w356kY7WGBX0zM=";
    };
  
-   hardeningDisable = [ "pic" ];
+   nativeBuildInputs = kernel.moduleBuildDependencies;
