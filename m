@@ -1,12 +1,12 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_xanmod_latest: 6.4.1 -> 6.4.4
-Date: Fri, 21 Jul 2023 19:47:02 +0000
-Message-ID: <244707.patch.5b73fdbd9554@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_xanmod: 6.1.37 -> 6.1.39
+Date: Fri, 21 Jul 2023 19:47:03 +0000
+Message-ID: <244707.patch.f1d07d1b9a3d@nixpkgs.nixlore.dev>
 In-Reply-To: <244707@nixpkgs.nixlore.dev>
 References: <244707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244707/commits/5b73fdbd955435d36bc4c9e67e14e7206f855f90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244707/commits/f1d07d1b9a3d3c92a885d7a49d1f9d759f9ee476
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 3fbdcd2171f4..cbce2f894cdc 100644
+index cbce2f894cdc..4781f5f14e55 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -9,8 +9,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.4.1";
--    hash = "sha256-WPnINDkOj0IoUDLBG/2LOrppVi9o9XSSgMrs/NBbqdA=";
-+    version = "6.4.4";
-+    hash = "sha256-EdyGAdWIPr91SNz68tVhya9YO4/dL/wEmEklo45i2p0=";
-     variant = "main";
+@@ -3,8 +3,8 @@
+ let
+   # These names are how they are designated in https://xanmod.org.
+   ltsVariant = {
+-    version = "6.1.37";
+-    hash = "sha256-g8cmAhsM03jBu7UZoNOLBX7cGg8rz70/xhF7sJj9nCY=";
++    version = "6.1.39";
++    hash = "sha256-H7KoNTl00OCQhUZXNM6PfiknI+lOVNxe2+levmJM5gA=";
+     variant = "lts";
    };
  
