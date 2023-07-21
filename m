@@ -1,15 +1,15 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flyctl: update to 0.1.62, disable autoupdate
-Date: Fri, 21 Jul 2023 06:41:03 +0000
-Message-ID: <244494.c1645060315@nixpkgs.nixlore.dev>
-In-Reply-To: <244494@nixpkgs.nixlore.dev>
-References: <244494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Linux kernel updates 2023-07-20
+Date: Fri, 21 Jul 2023 06:49:32 +0000
+Message-ID: <244508.c1645067556@nixpkgs.nixlore.dev>
+In-Reply-To: <244508@nixpkgs.nixlore.dev>
+References: <244508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244494#issuecomment-1645060315
-X-GitHub-Login: gmemstr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244508#issuecomment-1645067556
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I noticed that shortly after posting the PR -- the rate of publishing is slightly alarming but it's nice that the update bot picks them up.
+Please make sure that also regular kernel updates have a backport label, thanks!
