@@ -1,40 +1,31 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "Stzx" <silence.m@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netdata: Fix package ref
-Date: Fri, 21 Jul 2023 11:06:39 +0000
-Message-ID: <244650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix package ref
+Date: Fri, 21 Jul 2023 11:06:40 +0000
+Message-ID: <244650.patch.3e8f45393d5f@nixpkgs.nixlore.dev>
+In-Reply-To: <244650@nixpkgs.nixlore.dev>
+References: <244650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244650/commits/3e8f45393d5f34ff47ef1f55faa3cd76a195efe8
 X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-If the package is overwritten, this will result in a runtime error
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244650
-base-commit: b042cd2611adec4908a93c5953d59e8fdb95a3d1
+ nixos/modules/services/monitoring/netdata.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index ebfbbf8f37c2..89a842023c88 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -225,7 +225,7 @@ in {
+         ExecStart = "${cfg.package}/bin/netdata -P /run/netdata/netdata.pid -D -c /etc/netdata/netdata.conf";
+         ExecReload = "${pkgs.util-linux}/bin/kill -s HUP -s USR1 -s USR2 $MAINPID";
+         ExecStartPost = pkgs.writeShellScript "wait-for-netdata-up" ''
+-          while [ "$(${pkgs.netdata}/bin/netdatacli ping)" != pong ]; do sleep 0.5; done
++          while [ "$(${cfg.package}/bin/netdatacli ping)" != pong ]; do sleep 0.5; done
+         '';
+ 
+         TimeoutStopSec = cfg.deadlineBeforeStopSec;
