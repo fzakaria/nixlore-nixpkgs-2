@@ -1,37 +1,35 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/46] brave: 1.52.130 -> 1.56.9
-Date: Fri, 21 Jul 2023 13:26:27 +0000
-Message-ID: <244664.patch.693eaad9e607@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/46] apache-jena: 4.8.0 -> 4.9.0
+Date: Fri, 21 Jul 2023 13:26:28 +0000
+Message-ID: <244664.patch.19fcc259f04a@nixpkgs.nixlore.dev>
 In-Reply-To: <244664@nixpkgs.nixlore.dev>
 References: <244664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664/commits/693eaad9e6076a41bd7d3883b4dfec49a43966cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664/commits/19fcc259f04aaff9e3fc97b18b9b08847c32330a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-56-9/497380/1
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
+ pkgs/servers/nosql/apache-jena/binary.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 5f7d0b5ab3e8..bc6dd075ad2d 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -91,11 +91,11 @@ in
+diff --git a/pkgs/servers/nosql/apache-jena/binary.nix b/pkgs/servers/nosql/apache-jena/binary.nix
+index 504f970e90fc..2277c997b7a8 100644
+--- a/pkgs/servers/nosql/apache-jena/binary.nix
++++ b/pkgs/servers/nosql/apache-jena/binary.nix
+@@ -2,10 +2,10 @@
  
  stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.52.130";
-+  version = "1.56.9";
- 
+   pname = "apache-jena";
+-  version = "4.8.0";
++  version = "4.9.0";
    src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-TKCAv1gGdAU9KDcrrREPgFjZOPNwTAfLrCh33DAf41U=";
-+    sha256 = "sha256-cw41xUewYB/M6xHZhhL9nX1J9vnNGA9TFJWI/Qwdu/k=";
+     url = "mirror://apache/jena/binaries/apache-jena-${version}.tar.gz";
+-    hash = "sha256-kAbhH0E2C1ToxDQgFUqWxvknCeFZbtqFhOmiSJ//ciU=";
++    hash = "sha256-kUsEdEKwYjyM5G8YKTt90fWzX21hiulRj3W5jK45Keg=";
    };
- 
-   dontConfigure = true;
+   nativeBuildInputs = [
+     makeWrapper
