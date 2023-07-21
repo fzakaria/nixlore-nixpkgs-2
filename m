@@ -1,20 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: revert change to RuntimeDirectoryMode
-Date: Fri, 21 Jul 2023 14:48:32 +0000
-Message-ID: <242863.c1645711068@nixpkgs.nixlore.dev>
-In-Reply-To: <242863@nixpkgs.nixlore.dev>
-References: <242863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waybar: use upstream service file
+Date: Fri, 21 Jul 2023 14:57:20 +0000
+Message-ID: <242728.c1645722746@nixpkgs.nixlore.dev>
+In-Reply-To: <242728@nixpkgs.nixlore.dev>
+References: <242728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242863#issuecomment-1645711068
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242728#issuecomment-1645722746
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like we are almost all in favor of this revert.
-I would like to get this merged soon.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Any final objections?
-
-cc @Ma27
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2441
