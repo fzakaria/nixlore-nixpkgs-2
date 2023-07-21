@@ -1,26 +1,29 @@
-From: "DPDmancul" <DPDmancul@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter: Improve update script, update grammars
-Date: Fri, 21 Jul 2023 21:41:28 +0000
-Message-ID: <244696.c1646265379@nixpkgs.nixlore.dev>
-In-Reply-To: <244696@nixpkgs.nixlore.dev>
-References: <244696@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pg=5Ftileserv:_1.0.9_=E2=86=92_1.0.10?=
+Date: Fri, 21 Jul 2023 21:42:16 +0000
+Message-ID: <244725.c1646265945@nixpkgs.nixlore.dev>
+In-Reply-To: <244725@nixpkgs.nixlore.dev>
+References: <244725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244696#issuecomment-1646265379
-X-GitHub-Login: DPDmancul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244725#issuecomment-1646265945
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another idea: Do we want a separate attrset of grammars that are all pulled from HEAD rather latest-tagged-when-possible?
-> 
-> (Edit: For the record, I wouldn't use it now that withAllGrammars fixes my problems, but just wanted to throw it out there.)
+Result of `nixpkgs-review pr 244725` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't know what is the usefulness to have outdated grammars only because the grammar maintainers do no more tag them. I agree on the fact pulling HEAD is not the best option, but on the same hand I think we should update them in any case.
+  1 package built:
 
-So I propose a way to pin a specific revision (commit hash) for some grammars (those which are not tagged regularly), so it can be chosen the  version with some logic behind.
+- pg_tileserv
 
+Result of `nixpkgs-review pr 244725` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-> `vimPlugins.nvim-treesitter.withPlugins` has been updated to also use the pinned grammars, and everything should just work as long as they are supported by nvim-treesitter
+  1 package built:
 
-Very good
+- pg_tileserv
+```sh
+$ results/pg_tileserv/bin/pg_tileserv -v
+pg_tileserv 1.0.10
+```
