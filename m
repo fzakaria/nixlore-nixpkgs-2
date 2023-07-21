@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-interactive-rebase-tool: actually run tests
-Date: Fri, 21 Jul 2023 12:55:58 +0000
-Message-ID: <244645.rc1270646066@nixpkgs.nixlore.dev>
-In-Reply-To: <244645.rc1270635463@nixpkgs.nixlore.dev>
-References: <244645@nixpkgs.nixlore.dev> <244645.rc1270635463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plots: init at 0.8.5
+Date: Fri, 21 Jul 2023 12:58:00 +0000
+Message-ID: <244647.rc1270647958@nixpkgs.nixlore.dev>
+In-Reply-To: <244647.rc1270564914@nixpkgs.nixlore.dev>
+References: <244647@nixpkgs.nixlore.dev> <244647.rc1270564914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244645#discussion_r1270646066
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244647#discussion_r1270647958
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-interactive-rebase-tool/default.nix b/pkgs/applications/version-management/git-interactive-rebase-tool/default.nix
-> @@ -27,22 +27,24 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/applications/misc/plots/default.nix b/pkgs/applications/misc/plots/default.nix
+> @@ -0,0 +1,88 @@
 > [...]
-> -    "--skip=external_editor::tests::empty_edit_abort_rebase"
-> -    "--skip=external_editor::tests::empty_edit_error"
-> -    "--skip=external_editor::tests::empty_edit_noop"
-> -    "--skip=external_editor::tests::empty_edit_re_edit_rebase_file"
-> -    "--skip=external_editor::tests::empty_edit_undo_and_edit"
-> +  # Compilation during tests fails if this env var is not set.
-> +  preCheck = "export GIRT_BUILD_GIT_HASH=${version}";
-> +  postCheck = "unset GIRT_BUILD_GIT_HASH";
+> +    for lang_dir in help/*; do
+> +      lang=$(basename "$lang_dir")
+> +      install -D -t $out/share/help/$lang/plots/ $lang_dir/*
+> +    done
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Plots is a graph plotting app for GNOME written on python.";
 
-Disagree, since this is effectively a hack just for the dev/test build, we should unset it right after the corresponding phase IMHO.
+Fixed, thank you
