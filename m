@@ -1,15 +1,18 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libavif: build gdk-pixbuf loader and thumbnailer
-Date: Fri, 21 Jul 2023 21:50:13 +0000
-Message-ID: <244723.c1646271410@nixpkgs.nixlore.dev>
-In-Reply-To: <244723@nixpkgs.nixlore.dev>
-References: <244723@nixpkgs.nixlore.dev>
+Subject: nixos.home-assistant: allow extending the DeviceAllow-list
+Date: Fri, 21 Jul 2023 22:00:38 +0000
+Message-ID: <244726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244723#issuecomment-1646271410
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244726
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, looks like `libavif` is a mass rebuild these days
+If you use a module (such as https://github.com/thecode/ha-rpi_gpio) which uses a device (such as `/dev/gpiochip0`), you somehow need a way to allow the home-assistent systemd service to access that device (by adding something like `/dev/gpiochip0 rw` to `DeviceAllow`).
+
+Perhaps something to build on top of https://github.com/NixOS/nixpkgs/pull/160346
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244726
