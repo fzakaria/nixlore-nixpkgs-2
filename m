@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python310Packages.env-canada: 0.5.35 -> 0.5.36
-Date: Fri, 21 Jul 2023 23:51:08 +0000
-Message-ID: <244738.patch.bb52ea6f789d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python310Packages.pyfibaro: 0.7.1 -> 0.7.2
+Date: Fri, 21 Jul 2023 23:51:09 +0000
+Message-ID: <244738.patch.e4b2ca7f8950@nixpkgs.nixlore.dev>
 In-Reply-To: <244738@nixpkgs.nixlore.dev>
 References: <244738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244738/commits/bb52ea6f789d23f6a08a54b3dde865792fe72053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244738/commits/e4b2ca7f89506b5d333d06e217b60c71c0252c5c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/michaeldavie/env_canada/blob/v0.5.36/CHANGELOG.md
+https://github.com/rappenze/pyfibaro/releases/tag/0.7.2
 ---
- pkgs/development/python-modules/env-canada/default.nix | 4 ++--
+ pkgs/development/python-modules/pyfibaro/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
-index ec35a06c2029..332d4866e09a 100644
---- a/pkgs/development/python-modules/env-canada/default.nix
-+++ b/pkgs/development/python-modules/env-canada/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pyfibaro/default.nix b/pkgs/development/python-modules/pyfibaro/default.nix
+index 2a99f637f850..0b5d016a422c 100644
+--- a/pkgs/development/python-modules/pyfibaro/default.nix
++++ b/pkgs/development/python-modules/pyfibaro/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "env-canada";
--  version = "0.5.35";
-+  version = "0.5.36";
-   format = "setuptools";
+   pname = "pyfibaro";
+-  version = "0.7.1";
++  version = "0.7.2";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "michaeldavie";
-     repo = "env_canada";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gHHLKviU1ZHrlBp4R3WqAwEGWiM7VuB7lOYiUIJ1J7A=";
-+    hash = "sha256-5eA9fqL748VigNgy1G7bZtMstV7EI9LLPhv6xZnCEFA=";
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "rappenze";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-fgFbwMqlQcF83k345kztw/SN5j447/TuJUPYmFPKiFY=";
++    hash = "sha256-dAC+jW+Ky+uPsgBXpp81+bxytWYeZbd+zWzEXkmM198=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
