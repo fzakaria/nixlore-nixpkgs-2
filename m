@@ -1,18 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos.home-assistant: allow extending the DeviceAllow-list
-Date: Fri, 21 Jul 2023 22:00:38 +0000
-Message-ID: <244726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchvision-bin: fix aarch64-darwin build
+Date: Fri, 21 Jul 2023 22:07:44 +0000
+Message-ID: <244716.r1541894053@nixpkgs.nixlore.dev>
+In-Reply-To: <244716@nixpkgs.nixlore.dev>
+References: <244716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244726
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244716#pullrequestreview-1541894053
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you use a module (such as https://github.com/thecode/ha-rpi_gpio) which uses a device (such as `/dev/gpiochip0`), you somehow need a way to allow the home-assistent systemd service to access that device (by adding something like `/dev/gpiochip0 rw` to `DeviceAllow`).
+Approved.
 
-Perhaps something to build on top of https://github.com/NixOS/nixpkgs/pull/160346
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/244726
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
