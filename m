@@ -1,45 +1,88 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "Andrey Petrov" <andrey.petrov@shazow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tree-sitter: Improve update script, update grammars
-Date: Fri, 21 Jul 2023 18:27:51 +0000
-Message-ID: <244696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tree-sitter: improve grammar update script
+Date: Fri, 21 Jul 2023 18:27:52 +0000
+Message-ID: <244696.patch.2ac8874f7d0c@nixpkgs.nixlore.dev>
+In-Reply-To: <244696@nixpkgs.nixlore.dev>
+References: <244696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244696/commits/2ac8874f7d0c5a10a001e07eb1ed086a8bd0d6ae
 X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Fetch HEAD when releases earlier than MIN_TIMESTAMP are not available.
 
-There are lots of tree-sitter grammars that don't have tagged releases that are compatible with the recent versions of neovim in nixpkgs, so we should be using HEAD for them.
-
-1. Improve update script to fall back to HEAD when latest tag is older than `MIN_TIMESTAMP` (currently set to last neovim release). This basically automates the work in #242138.
-2. Update grammars
-
-Shoutout to @DPDmancul for opening #242138 PR. I was concerned that their changes are going to get overwritten next time the update script is run, so I updated the script to automate that work. Hopefully it's good enough!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Lots of grammars don't have tagged releases that are compatible with the
+latest neovim release. This fixes treesitter errors with new neovim.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244696
-base-commit: f5c8c3c410b13882cfd0a26d5a576dd01b671973
+ .../tools/parsing/tree-sitter/update_impl.py  | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update_impl.py b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
+index a53e1ee62c36..2d4d16fa2773 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update_impl.py
++++ b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
+@@ -1,3 +1,4 @@
++from datetime import datetime
+ from urllib.parse import quote
+ import json
+ import subprocess as sub
+@@ -17,6 +18,15 @@ jsonArg: dict = json.loads(sys.argv[2])
+ Args = Iterator[str]
+ 
+ 
++# Latest release from neovim https://api.github.com/repos/tree-sitter/tree-sitter-bash/releases/latest
++# TODO: Unhardcode this? Pass it in from nix?
++MIN_TIMESTAMP = "2023-05-29T11:24:38Z"
++
++
++def parse_timestamp(ts: str) -> datetime:
++    return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")
++
++
+ def log(msg: str) -> None:
+     print(msg, file=sys.stderr)
+ 
+@@ -87,7 +97,7 @@ def run_cmd(args: Args) -> bytes:
+ Dir = str
+ 
+ 
+-def fetchRepo() -> None:
++def fetchRepo(min_timestamp: str | None = None) -> None:
+     """fetch the given repo and write its nix-prefetch output to the corresponding grammar json file"""
+     match jsonArg:
+         case {
+@@ -104,7 +114,9 @@ def fetchRepo() -> None:
+                 )
+             )
+             release: str
+-            match curl_result(out):
++
++            res = curl_result(out)
++            match res:
+                 case "not found":
+                     if "branch" in jsonArg:
+                         branch = jsonArg.get("branch")
+@@ -115,6 +127,11 @@ def fetchRepo() -> None:
+                         release = "HEAD"
+                 case {"tag_name": tag_name}:
+                     release = tag_name
++
++                    # Check whether the latest release is too old
++                    if min_timestamp and parse_timestamp(res["created_at"]) < parse_timestamp(min_timestamp):
++                        log(f"latest release of {orga}/{repo} is too old ({res['created_at'}), using HEAD")
++                        release = "HEAD"
+                 case _:
+                     sys.exit(f"git result for {orga}/{repo} did not have a `tag_name` field")
+ 
+@@ -213,7 +230,7 @@ def fetchAndCheckTreeSitterRepos() -> None:
+ 
+ match mode:
+     case "fetch-repo":
+-        fetchRepo()
++        fetchRepo(MIN_TIMESTAMP)
+     case "fetch-and-check-tree-sitter-repos":
+         fetchAndCheckTreeSitterRepos()
+     case "print-all-grammars-nix-file":
