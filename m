@@ -1,27 +1,25 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: add alternative option to set credentials
-Date: Fri, 21 Jul 2023 06:56:30 +0000
-Message-ID: <244477.rc1270293261@nixpkgs.nixlore.dev>
-In-Reply-To: <244477.rc1269577994@nixpkgs.nixlore.dev>
-References: <244477@nixpkgs.nixlore.dev> <244477.rc1269577994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flyctl: update to 0.1.62, disable autoupdate
+Date: Fri, 21 Jul 2023 07:00:55 +0000
+Message-ID: <244494.rc1270296565@nixpkgs.nixlore.dev>
+In-Reply-To: <244494.rc1270148178@nixpkgs.nixlore.dev>
+References: <244494@nixpkgs.nixlore.dev> <244494.rc1270148178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244477#discussion_r1270293261
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244494#discussion_r1270296565
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-> @@ -566,6 +576,27 @@ let
-> [...]
-> +        inherit (defaultAndText "credentials" {}) default defaultText;
-> +        description = lib.mdDoc ''
-> +          Environment variables to set for the cert's service for your selected
-> +          dnsProvider.
-> +          To find out what values you need to set, consult the documentation at
-> +          <https://go-acme.github.io/lego/dns/> for the corresponding dnsProvider.
-> +          This is an alternative to credentialsFile.
-> +          Variables suffixed by "_FILE" are passed securely with `LoadCredential=`.
+> diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+> @@ -43,6 +43,8 @@ buildGoModule rec {
+>        --fish <($out/bin/flyctl completion fish) \
+>        --zsh <($out/bin/flyctl completion zsh)
+>      ln -s $out/bin/flyctl $out/bin/fly
+> +    # If autoupdate is true, we get into an autoupdate loop
+> +    $out/bin/flyctl settings autoupdate disable
 
-Is there a guideline and/or a tool to format descriptions?
+A patch is likely more effective here... It's a larger file and may include a few cases of a similar line. You can make a patch and add it to `patches = [ ... ];` list in the package.
+
+Although you could also ask upstream to provide some compile-time or environment-variable managed way to turn it off.
