@@ -1,62 +1,40 @@
-From: "michaelCTS" <michaelCTS@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't start VMs using UTM on aarch64-darwin
-Date: Fri, 21 Jul 2023 13:23:48 +0000
-Message-ID: <244663@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/46] Fix spyder build
+Date: Fri, 21 Jul 2023 13:26:17 +0000
+Message-ID: <244664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244663
-X-GitHub-Login: michaelCTS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-When trying to start a VM on mac, it just fails
+This PR updates a few python packages which fixes the build of `spyder`.
 
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install utm using home-manager (might also have the same
-2. open UTM
-3. Create a new linux VM with 4096 memory, 
-4. Attach ubuntu 18.04 x86_64 ISO
-5. Start VM
-
-### Expected behavior
-
-The VM should boot up.
-
-### Screenshots
-
-Config
-![image](https://github.com/NixOS/nixpkgs/assets/132582212/329f037d-1e60-43d8-947d-3956f9c51a59)
-
-
-Error
-![image](https://github.com/NixOS/nixpkgs/assets/132582212/f6895f21-3666-47f9-af3a-9f0804885bf0)
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@rrbutani
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"aarch64-darwin"`
-- host os: `Darwin 22.5.0, macOS 13.4`
-- multi-user?: `yes`
-- sandbox: `no`
-- version: `nix-env (Nix) 2.16.1`
-- channels(root): `"nixpkgs"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/244663
+GitHub: https://github.com/NixOS/nixpkgs/pull/244664
+base-commit: 08f03671b6ec645c62c7c8248a6b2ccb04ba3569
