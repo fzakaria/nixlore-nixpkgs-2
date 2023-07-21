@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-jena: 4.8.0 -> 4.9.0
-Date: Fri, 21 Jul 2023 19:57:00 +0000
-Message-ID: <244708.patch.f24501813030@nixpkgs.nixlore.dev>
-In-Reply-To: <244708@nixpkgs.nixlore.dev>
-References: <244708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: build with meson
+Date: Fri, 21 Jul 2023 19:58:06 +0000
+Message-ID: <244633.rc1271040624@nixpkgs.nixlore.dev>
+In-Reply-To: <244633.patch.3ca33e5ef4f8@nixpkgs.nixlore.dev>
+References: <244633@nixpkgs.nixlore.dev> <244633.patch.3ca33e5ef4f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244708/commits/f24501813030089744870a7edd73e7f61d327ef9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244633#discussion_r1271040624
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 19fcc259f04aaff9e3fc97b18b9b08847c32330a)
----
- pkgs/servers/nosql/apache-jena/binary.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+> @@ -25,66 +24,47 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-paLiRYgYshuedgDgW2nEsv4/Loq6qFyQMjfBJwqtHzw=";
+>    };
+>  
+> -  outputs = [ "out" "bin" "dev"];
+> +  postPatch = ''
+> +    substituteInPlace p11-kit/meson.build \
+> +      --replace 'install_dir: prefix / p11_system_config' "install_dir: '$out/etc/pkcs11'"
+> +  '';
 
-diff --git a/pkgs/servers/nosql/apache-jena/binary.nix b/pkgs/servers/nosql/apache-jena/binary.nix
-index 504f970e90fc..2277c997b7a8 100644
---- a/pkgs/servers/nosql/apache-jena/binary.nix
-+++ b/pkgs/servers/nosql/apache-jena/binary.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apache-jena";
--  version = "4.8.0";
-+  version = "4.9.0";
-   src = fetchurl {
-     url = "mirror://apache/jena/binaries/apache-jena-${version}.tar.gz";
--    hash = "sha256-kAbhH0E2C1ToxDQgFUqWxvknCeFZbtqFhOmiSJ//ciU=";
-+    hash = "sha256-kUsEdEKwYjyM5G8YKTt90fWzX21hiulRj3W5jK45Keg=";
-   };
-   nativeBuildInputs = [
-     makeWrapper
+Commonly, the declarative attributes are on top and procedural like phases and hooks in the bottom, see https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887.
