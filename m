@@ -1,40 +1,57 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torchvision-bin: fix aarch64-darwin build
-Date: Fri, 21 Jul 2023 20:27:43 +0000
-Message-ID: <244716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torchvision-bin: fix aarch64-darwin build
+Date: Fri, 21 Jul 2023 20:27:44 +0000
+Message-ID: <244716.patch.3080e7c051d2@nixpkgs.nixlore.dev>
+In-Reply-To: <244716@nixpkgs.nixlore.dev>
+References: <244716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244716/commits/3080e7c051d23df908bf17633db56b75f389b594
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Turns out that the build on aarch64-darwin was broken for a few reasons.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244716
-base-commit: 6c65f34ee9d5e25079e8058d5c576eff2f017c94
+ pkgs/development/python-modules/torchvision/bin.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
+index bc33961c097b..e1ec53671141 100644
+--- a/pkgs/development/python-modules/torchvision/bin.nix
++++ b/pkgs/development/python-modules/torchvision/bin.nix
+@@ -28,13 +28,14 @@ in buildPythonPackage {
+ 
+   disabled = (pythonOlder "3.8") || (pythonAtLeast "3.12");
+ 
+-  buildInputs = with cudaPackages; [
++  # Note that we don't rely on config.cudaSupport here, because the Linux wheels all come built with CUDA support.
++  buildInputs = with cudaPackages; lib.optionals stdenv.isLinux [
+     # $out/${sitePackages}/torchvision/_C.so wants libcudart.so.11.0 but torchvision.libs only ships
+     # libcudart.$hash.so.11.0
+     cuda_cudart
+   ];
+ 
+-  nativeBuildInputs = [
++  nativeBuildInputs = lib.optionals stdenv.isLinux [
+     autoPatchelfHook
+     addOpenGLRunpath
+   ];
+@@ -49,7 +50,7 @@ in buildPythonPackage {
+ 
+   pythonImportsCheck = [ "torchvision" ];
+ 
+-  preInstall = ''
++  preInstall = lib.optionalString stdenv.isLinux ''
+     addAutoPatchelfSearchPath "${torch-bin}/${python.sitePackages}/torch"
+   '';
+ 
+@@ -62,7 +63,7 @@ in buildPythonPackage {
+     # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
+     license = licenses.bsd3;
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" ];
+     maintainers = with maintainers; [ junjihashimoto ];
+   };
+ }
