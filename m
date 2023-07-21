@@ -1,25 +1,40 @@
-From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] pulsar: 1.104.0 -> 1.106.0
-Date: Fri, 21 Jul 2023 10:57:51 +0000
-Message-ID: <244583.rc1270545517@nixpkgs.nixlore.dev>
-In-Reply-To: <244583.rc1270293793@nixpkgs.nixlore.dev>
-References: <244583@nixpkgs.nixlore.dev> <244583.rc1270293793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netdata: Fix package ref
+Date: Fri, 21 Jul 2023 11:06:39 +0000
+Message-ID: <244650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244583#discussion_r1270545517
-X-GitHub-Login: COLAMAroro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244650
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
-> @@ -23,13 +23,13 @@
->  
->  let
->    pname = "pulsar";
-> -  version = "1.104.0";
-> +  version = "1.106.0";
+###### Description of changes
 
-No, it's not an oversight
+If the package is overwritten, this will result in a runtime error
 
-Upon further investigation, 1.107 does a breaking change, which might affect 3rd party extensions
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244650
+base-commit: b042cd2611adec4908a93c5953d59e8fdb95a3d1
