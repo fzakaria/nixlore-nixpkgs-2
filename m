@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
-Date: Fri, 21 Jul 2023 18:35:06 +0000
-Message-ID: <237838.rc1270974155@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jul 2023 18:35:20 +0000
+Message-ID: <237838.rc1270974297@nixpkgs.nixlore.dev>
 In-Reply-To: <237838.rc1270934142@nixpkgs.nixlore.dev>
 References: <237838@nixpkgs.nixlore.dev> <237838.rc1270934142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1270974155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1270974297
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          exit 0
 > +        fi
 
-A notification system should be added IMHO.
+In the old days, you would have an email "PostgreSQL has completed migration successfully"
