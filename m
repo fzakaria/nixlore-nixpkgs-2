@@ -1,23 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Wed, 19 Jul 2023 13:00:49 +0000
-Message-ID: <218020.c1642041637@nixpkgs.nixlore.dev>
-In-Reply-To: <218020@nixpkgs.nixlore.dev>
-References: <218020@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Kommit
+Date: Fri, 21 Jul 2023 17:03:38 +0000
+Message-ID: <217631.c1646000093@nixpkgs.nixlore.dev>
+In-Reply-To: <217631@nixpkgs.nixlore.dev>
+References: <217631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#issuecomment-1642041637
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217631#issuecomment-1646000093
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> huh?
-> 
-> Anyways sorry, this completely slipped from my radar, unfortunately the last round of changes happened right when I was moving to a new flat 🙃
+Could you please update your issue and rename "gitklient" to "kommit"? It appears that the devs have renamed it some time ago.
 
-There was no Re-request review button on right side.
-
-> Generally it's probably reasonable to implement a VM test to make sure we have something that breaks (and reminds us to fix the config), especially in this case misconfigurations easily land in master unnoticed.
-
-Add `configureNginx` parameter to test?:
+https://invent.kde.org/sdk/kommit
