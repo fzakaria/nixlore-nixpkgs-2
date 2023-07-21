@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: fix after #244449
-Date: Fri, 21 Jul 2023 07:37:19 +0000
-Message-ID: <244627.merged.1689925039@nixpkgs.nixlore.dev>
-In-Reply-To: <244627@nixpkgs.nixlore.dev>
-References: <244627@nixpkgs.nixlore.dev>
+Subject: Re: NixOS flake config won't build because of missing attribute
+Date: Fri, 21 Jul 2023 07:37:27 +0000
+Message-ID: <244556.c1645123112@nixpkgs.nixlore.dev>
+In-Reply-To: <244556@nixpkgs.nixlore.dev>
+References: <244556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244627
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244556#issuecomment-1645123112
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e5121086fb9cc673d1de1eb228a2b21cc4dd488.
+You have to use `linuxPackages_cachyos` rather than `linux_cachyos`. The latter only refers to the kernel, not the package-set _for_ a linux kernel (including kernel modules etc).
+
+Anyways, overriding kernelPackages in nixpkgs works fine, so if something else breaks with that, it's most likely an issue with nyx.
