@@ -1,55 +1,62 @@
 From: "jokatzke" <jokatzke@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.courlan: init at 0.9.5
-Date: Fri, 21 Jul 2023 12:22:31 +0000
-Message-ID: <244656.patch.5731572c47b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.htmldate: init at 1.6.0
+Date: Fri, 21 Jul 2023 12:22:32 +0000
+Message-ID: <244656.patch.b4edc2b43538@nixpkgs.nixlore.dev>
 In-Reply-To: <244656@nixpkgs.nixlore.dev>
 References: <244656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656/commits/5731572c47b948cc9d1c1bb89f21c740b5cf0010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656/commits/b4edc2b435382440c6f99e5bad545a54e7e921e6
 X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/courlan/default.nix        | 54 +++++++++++++++++++
+ .../python-modules/htmldate/default.nix       | 56 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/courlan/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/htmldate/default.nix
 
-diff --git a/pkgs/development/python-modules/courlan/default.nix b/pkgs/development/python-modules/courlan/default.nix
+diff --git a/pkgs/development/python-modules/htmldate/default.nix b/pkgs/development/python-modules/htmldate/default.nix
 new file mode 100644
-index 000000000000..d906f44c0f16
+index 000000000000..464db47f03ed
 --- /dev/null
-+++ b/pkgs/development/python-modules/courlan/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/htmldate/default.nix
+@@ -0,0 +1,56 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, langcodes
-+, pytestCheckHook
-+, tld
-+, urllib3
 +, pythonOlder
++, charset-normalizer
++, dateparser
++, lxml
++, pytestCheckHook
++, python-dateutil
++, urllib3
++, backports-datetime-fromisoformat
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "courlan";
-+  version = "0.9.5";
++  pname = "htmldate";
++  version = "1.6.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-ONw1suO/H11RbQDVGsEuveVD40F8a+b2oic8D8W1s1M=";
++    hash = "sha256-WCfI9iahaACinlfoGIo9MtCwjKTHvWYlN7c7u/IsRaY=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    langcodes
-+    tld
++    charset-normalizer
++    dateparser
++    lxml
++    python-dateutil
 +    urllib3
++  ] ++ lib.optionals (pythonOlder "3.7") [
++    backports-datetime-fromisoformat
 +  ];
 +
 +  nativeCheckInputs = [
@@ -58,36 +65,31 @@ index 000000000000..d906f44c0f16
 +
 +  # disable tests that require an internet connection
 +  disabledTests = [
-+    "test_urlcheck"
++    "test_input"
++    "test_cli"
++    "test_download"
 +  ];
 +
-+  # nixify path to the courlan binary in the test suite
-+  postPatch = ''
-+    substituteInPlace tests/unit_tests.py \
-+      --replace "\"courlan --help\"" "\"$out/bin/courlan --help\"" \
-+      --replace "courlan_bin = \"courlan\"" "courlan_bin = \"$out/bin/courlan\""
-+  '';
-+
-+  pythonImportsCheck = [ "courlan" ];
++  pythonImportsCheck = [ "htmldate" ];
 +
 +  meta = with lib; {
-+    description = "Clean, filter and sample URLs to optimize data collection";
-+    homepage = "https://github.com/adbar/courlan";
-+    changelog = "https://github.com/adbar/courlan/blob/v${version}/HISTORY.md";
++    description = "Fast and robust extraction of original and updated publication dates from URLs and web pages";
++    homepage = "https://htmldate.readthedocs.io";
++    changelog = "https://github.com/adbar/htmldate/blob/v${version}/CHANGELOG.md";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ jokatzke ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d38976064ce..8b869860ebfd 100644
+index 8b869860ebfd..ed437fa524f9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2372,6 +2372,8 @@ self: super: with self; {
+@@ -5229,6 +5229,8 @@ self: super: with self; {
  
-   cot = callPackage ../development/python-modules/cot { };
+   html5-parser = callPackage ../development/python-modules/html5-parser { };
  
-+  courlan = callPackage ../development/python-modules/courlan { };
++  htmldate = callPackage ../development/python-modules/htmldate { };
 +
-   cov-core = callPackage ../development/python-modules/cov-core { };
+   htmllaundry = callPackage ../development/python-modules/htmllaundry { };
  
-   coverage = callPackage ../development/python-modules/coverage { };
+   htmllistparse = callPackage ../development/python-modules/htmllistparse { };
