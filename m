@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] terraform-providers.aws: 5.8.0 -> 5.9.0
-Date: Fri, 21 Jul 2023 03:32:03 +0000
-Message-ID: <244611.patch.1653babc1178@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] terraform-providers.scaleway: 2.25.0 -> 2.25.1
+Date: Fri, 21 Jul 2023 03:32:04 +0000
+Message-ID: <244611.patch.e635825818f3@nixpkgs.nixlore.dev>
 In-Reply-To: <244611@nixpkgs.nixlore.dev>
 References: <244611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244611/commits/1653babc117870c20b44004b6cc0f8c48ab2d8be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244611/commits/e635825818f316957af78d5fb1e57bfe65fe5580
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f5418c8dd8f2..c6685e5f946b 100644
+index c6685e5f946b..e3153bd6a4a6 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -110,13 +110,13 @@
+@@ -971,13 +971,13 @@
      "vendorHash": null
    },
-   "aws": {
--    "hash": "sha256-VDet4IGyd0RXCzlQ+s08QwX9eby5oYfwq2eVRfSS9ME=",
-+    "hash": "sha256-6/KnfV4Gti79nh9Cpic1swfOjDkxRK1Zx57DLqTj/nE=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-aws",
--    "rev": "v5.8.0",
-+    "rev": "v5.9.0",
+   "scaleway": {
+-    "hash": "sha256-W1s4SCxpPsZH31KOExoGX1h5y8twaJQ6qKPiRXUkTZk=",
++    "hash": "sha256-NFBDqRVlSzEHTptAWg3OnK5zYm6JnvuzZnfh8mTtl2Q=",
+     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
+     "owner": "scaleway",
+     "repo": "terraform-provider-scaleway",
+-    "rev": "v2.25.0",
++    "rev": "v2.25.1",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-oNPWz/0jcSL0FYuIW9wnj8Jp94vm9dJdiC9gfhtbQiU="
-+    "vendorHash": "sha256-uBfZLiKLv60WoN+DXf6U62XnHxYt/jx2DRcWP58B6GA="
+-    "vendorHash": "sha256-wwm0edsOwsuCiURFI2Y2Jue0FD+4pAzyDxqSVJYkQYE="
++    "vendorHash": "sha256-rgM+TkygUIUXbw+QNsZOr003A/42iC52Zybw2zBJ15U="
    },
-   "azuread": {
-     "hash": "sha256-6LSvqMi79HW1GdEG0lSVwLF2nWft/JnKyj9EQO4pMW4=",
+   "secret": {
+     "hash": "sha256-MmAnA/4SAPqLY/gYcJSTnEttQTsDd2kEdkQjQj6Bb+A=",
