@@ -1,30 +1,62 @@
-From: "Martino Fontana" <tinozzo123@gmail.com>
+From: "michaelCTS" <michaelCTS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: add `NoDisplay=true` to umpv.desktop
-Date: Fri, 21 Jul 2023 13:17:21 +0000
-Message-ID: <244662.patch.eb0a797a4ec6@nixpkgs.nixlore.dev>
-In-Reply-To: <244662@nixpkgs.nixlore.dev>
-References: <244662@nixpkgs.nixlore.dev>
+Subject: Can't start VMs using UTM on aarch64-darwin
+Date: Fri, 21 Jul 2023 13:23:48 +0000
+Message-ID: <244663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244662/commits/eb0a797a4ec6a4d6c4820facbc94674ce60e313c
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244663
+X-GitHub-Login: michaelCTS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Describe the bug
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 68a8624c5eed..70aaa32526e7 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -201,6 +201,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     cp ../TOOLS/umpv $out/bin
-     cp $out/share/applications/mpv.desktop $out/share/applications/umpv.desktop
-     sed -i '/Icon=/ ! s/mpv/umpv/g; s/^Exec=.*/Exec=umpv %U/' $out/share/applications/umpv.desktop
-+    printf "NoDisplay=true\n" >> $out/share/applications/umpv.desktop
-   '' + lib.optionalString stdenv.isDarwin ''
-     mkdir -p $out/Applications
-     cp -r mpv.app $out/Applications
+When trying to start a VM on mac, it just fails
+
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install utm using home-manager (might also have the same
+2. open UTM
+3. Create a new linux VM with 4096 memory, 
+4. Attach ubuntu 18.04 x86_64 ISO
+5. Start VM
+
+### Expected behavior
+
+The VM should boot up.
+
+### Screenshots
+
+Config
+![image](https://github.com/NixOS/nixpkgs/assets/132582212/329f037d-1e60-43d8-947d-3956f9c51a59)
+
+
+Error
+![image](https://github.com/NixOS/nixpkgs/assets/132582212/f6895f21-3666-47f9-af3a-9f0804885bf0)
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@rrbutani
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"aarch64-darwin"`
+- host os: `Darwin 22.5.0, macOS 13.4`
+- multi-user?: `yes`
+- sandbox: `no`
+- version: `nix-env (Nix) 2.16.1`
+- channels(root): `"nixpkgs"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244663
