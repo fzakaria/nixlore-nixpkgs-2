@@ -1,30 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.path.splitRoot`: init
-Date: Fri, 21 Jul 2023 09:59:19 +0000
-Message-ID: <244358.rc1270494760@nixpkgs.nixlore.dev>
-In-Reply-To: <244358.rc1268266262@nixpkgs.nixlore.dev>
-References: <244358@nixpkgs.nixlore.dev> <244358.rc1268266262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: add alternative option to set credentials
+Date: Fri, 21 Jul 2023 10:04:36 +0000
+Message-ID: <244477.c1645334061@nixpkgs.nixlore.dev>
+In-Reply-To: <244477@nixpkgs.nixlore.dev>
+References: <244477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244358#discussion_r1270494760
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244477#issuecomment-1645334061
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -271,6 +271,46 @@ in /* No rec! Add dependencies on this file at the top. */ {
-> [...]
->          joinRelPath components;
->  
-> +  /*
-> +  Split the filesystem root from a path.
-> +  The result is an attribute set with these attributes:
-> +
-> +  - `root`: The filesystem root of the path, meaning that this directory has no parent directory.
-> +  - `subpath`: The normalised subpath string that leads to the given path from the filesystem root, see `lib.path.subpath.normalise`
+Ah I see :slightly_smiling_face:  There's a small misunderstanding here - environmentFile _can_ be owned by root:root with permissions as low as 0400. Just like credentialsFile, environmentFile is read by the systemd service manager before executing the service as the specified User=/Group=. As such it can be kept secure.
 
-> me: True, it's not _necessary_ for everyone to
+Just to double check, I made sure my secrets were owned by root:root and tested my own acme services on my server:
+```
+[root@web:~]# systemctl cat acme-m1cr0man.com.service | grep EnvironmentFile
+EnvironmentFile=/run/secrets/acme_cloudflare_env
 
-Looks like this comment got stuck in an unsubmitted review. There wasn't a point to be made anymore...
-Also very odd that github will render it as part of a conversation as if it was visible all this time??
+[root@web:~]# ls -al /run/secrets/acme_cloudflare_env 
+-r-------- 1 root root 58 Jul 21 10:59 /run/secrets/acme_cloudflare_env
+```
