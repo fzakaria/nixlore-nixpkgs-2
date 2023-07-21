@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: backport OpenSSL 1.1.1t to the tree
-Date: Fri, 21 Jul 2023 22:26:43 +0000
-Message-ID: <244727.c1646298210@nixpkgs.nixlore.dev>
-In-Reply-To: <244727@nixpkgs.nixlore.dev>
-References: <244727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xssstate: init at 20220924
+Date: Fri, 21 Jul 2023 22:27:24 +0000
+Message-ID: <244592.c1646298588@nixpkgs.nixlore.dev>
+In-Reply-To: <244592@nixpkgs.nixlore.dev>
+References: <244592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244727#issuecomment-1646298210
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244592#issuecomment-1646298588
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please test well this PR.
+Perhaps the short hash of the latest commit as the package version would be preferable to its date, since multiple commits can happen on the same day? If so, how is the `nixpkgs` approach to such versioning?
