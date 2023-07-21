@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pytorch on darwin with GPU (MPS) support
-Date: Fri, 21 Jul 2023 20:35:27 +0000
-Message-ID: <243868.c1646211803@nixpkgs.nixlore.dev>
-In-Reply-To: <243868@nixpkgs.nixlore.dev>
-References: <243868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 3.53 -> 3.54
+Date: Fri, 21 Jul 2023 20:51:05 +0000
+Message-ID: <244029.c1646224408@nixpkgs.nixlore.dev>
+In-Reply-To: <244029@nixpkgs.nixlore.dev>
+References: <244029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243868#issuecomment-1646211803
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244029#issuecomment-1646224408
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that torchvision-bin support on aarch64-darwin effectively prevented MPS from being usable. Submitted https://github.com/NixOS/nixpkgs/pull/244716 to fix.
+Result of `nixpkgs-review pr 244029` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- seaweedfs
