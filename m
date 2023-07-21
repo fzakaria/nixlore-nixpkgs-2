@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amass: 3.23.3 -> 4.0.1
-Date: Fri, 21 Jul 2023 07:23:52 +0000
-Message-ID: <244512.merged.1689924232@nixpkgs.nixlore.dev>
-In-Reply-To: <244512@nixpkgs.nixlore.dev>
-References: <244512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flyctl: update to 0.1.62, disable autoupdate
+Date: Fri, 21 Jul 2023 07:25:11 +0000
+Message-ID: <244494.c1645109669@nixpkgs.nixlore.dev>
+In-Reply-To: <244494@nixpkgs.nixlore.dev>
+References: <244494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244512
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244494#issuecomment-1645109669
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fbb636db8898acbe0beb783663d25fb43c62ef7.
+Auto update disable patch has been created and added.
