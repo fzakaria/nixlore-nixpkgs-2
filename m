@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.trimesh: 3.22.4 -> 3.22.5
-Date: Fri, 21 Jul 2023 05:49:41 +0000
-Message-ID: <244618.patch.e90c865475d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.trimesh: disable on unsupported Python releases
+Date: Fri, 21 Jul 2023 05:49:42 +0000
+Message-ID: <244618.patch.4059e5bdbba2@nixpkgs.nixlore.dev>
 In-Reply-To: <244618@nixpkgs.nixlore.dev>
 References: <244618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244618/commits/e90c865475d9188b2c1d149aa507d6e2270cc77a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244618/commits/4059e5bdbba2352ade72f3379706ce779f0159f1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add changelog to meta
 ---
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/trimesh/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index 0897c317d574..54c9928ba1bb 100644
+index 54c9928ba1bb..6a60b75cc194 100644
 --- a/pkgs/development/python-modules/trimesh/default.nix
 +++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "trimesh";
--  version = "3.22.4";
-+  version = "3.22.5";
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , setuptools
++, pythonOlder
+ , numpy
+ , lxml
+ }:
+@@ -11,6 +12,8 @@ buildPythonPackage rec {
+   version = "3.22.5";
    format = "pyproject";
  
++  disabled = pythonOlder "3.7";
++
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-DFOtanrrc3Jufuu5ybbbc0xJX29CVp2tFOP93QFoJeM=";
-+    hash = "sha256-Lk30HShbVSBeiclfxJUkd7W2HfvLsZiUdYqebLI7otw=";
+     hash = "sha256-Lk30HShbVSBeiclfxJUkd7W2HfvLsZiUdYqebLI7otw=";
+@@ -33,6 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library for loading and using triangular meshes";
+     homepage = "https://trimsh.org/";
++    changelog = "https://github.com/mikedh/trimesh/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ gebner ];
    };
- 
-   nativeBuildInputs = [ setuptools ];
