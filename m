@@ -1,40 +1,75 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "PowerUser64" <blake@blakenorth.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsp-plugins: 1.2.7 -> 1.2.8
-Date: Fri, 21 Jul 2023 08:48:22 +0000
-Message-ID: <244635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsp-plugins: 1.2.7 -> 1.2.8
+Date: Fri, 21 Jul 2023 08:48:23 +0000
+Message-ID: <244635.patch.bb5ead49eb54@nixpkgs.nixlore.dev>
+In-Reply-To: <244635@nixpkgs.nixlore.dev>
+References: <244635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244635/commits/bb5ead49eb547e3e6efb1ef131b5e90ab47b9fbd
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR updates LSP plugins to the latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244635
-base-commit: dbf6c323883ae7e00941f628e65bdd58b3660e9a
+ pkgs/applications/audio/lsp-plugins/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+index ba35300ac0ac..564324c6a4a0 100644
+--- a/pkgs/applications/audio/lsp-plugins/default.nix
++++ b/pkgs/applications/audio/lsp-plugins/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lsp-plugins";
+-  version = "1.2.7";
++  version = "1.2.8";
+ 
+   src = fetchurl {
+     url = "https://github.com/sadko4u/${pname}/releases/download/${version}/${pname}-src-${version}.tar.gz";
+-    sha256 = "sha256-UCyPOGfa8tVTZzE5ynv/Ov0L+Q6SjAAIwb3jX8X/x0M=";
++    sha256 = "sha256-udVYyR6rDOCAKggpvY58jjpoLmB6wXiivvdzYylkE9c=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ];
+@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
+         Contains the following plugins (https://lsp-plug.in/?page=plugins)
+ 
+         Equalizers:
++        - Fliter
+         - Graphic Equalizer
+         - Parametric Equalizer
+         Dynamic Processing:
+@@ -56,10 +57,12 @@ stdenv.mkDerivation rec {
+         - Gate
+         - Limiter
+         Multiband Dynamic Processing:
++        - GOTT Compressor
+         - Multiband Compressor
+-        - Multiband Dynamic Processor
++        - Multiband Dynamics Processor
+         - Multiband Expander
+         - Multiband Gate
++        - Multiband Limiter
+         Convolution / Reverb processing:
+         - Impulse Responses
+         - Impulse Reverb
+@@ -82,6 +85,7 @@ stdenv.mkDerivation rec {
+         - Oscillator
+         Utilitary Plugins:
+         - A/B Test Plugin
++        - Flanger
+         - Latency Meter
+         - Loudness Compensator
+         - Mixer
+@@ -90,7 +94,7 @@ stdenv.mkDerivation rec {
+         - Trigger
+       '';
+       homepage = "https://lsp-plug.in";
+-      maintainers = with maintainers; [ magnetophon ];
++      maintainers = with maintainers; [ magnetophon PowerUser64 ];
+       license = licenses.gpl2;
+       platforms = platforms.linux;
+     };
