@@ -1,16 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metabase: 0.46.6 -> 0.46.6.1
-Date: Fri, 21 Jul 2023 14:08:23 +0000
-Message-ID: <244672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metabase: 0.46.6 -> 0.46.6.1
+Date: Fri, 21 Jul 2023 14:08:24 +0000
+Message-ID: <244672.patch.9d17ec27dcbf@nixpkgs.nixlore.dev>
+In-Reply-To: <244672@nixpkgs.nixlore.dev>
+References: <244672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244672/commits/9d17ec27dcbf30206ca6c493ab9a0ba42f753116
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 https://github.com/metabase/metabase/releases/tag/v0.46.6.1
 
@@ -19,28 +19,25 @@ https://github.com/metabase/metabase/releases/tag/v0.46.6.1
 > A recently discovered security vulnerability almost certainly affects you, and we recommend you upgrade your Metabase Installation right away.
 
 diff: https://github.com/metabase/metabase/compare/v1.46.6...v0.46.6.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244672
-base-commit: 1708e6ad6340829bda29739ffa16a33c124cffd1
+ pkgs/servers/metabase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
+index 63dfb8b79be1..84d6351379ec 100644
+--- a/pkgs/servers/metabase/default.nix
++++ b/pkgs/servers/metabase/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "metabase";
+-  version = "0.46.6";
++  version = "0.46.6.1";
+ 
+   src = fetchurl {
+     url = "https://downloads.metabase.com/v${version}/metabase.jar";
+-    hash = "sha256-hREGkZDlTQjN012/iTM8IDHrW722N+4gVGtsVH6R5ko=";
++    hash = "sha256-EtJnv1FaI4lEu2X87tHvg/WuY0UcEa1bf3rb6vYS5cY=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
