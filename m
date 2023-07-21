@@ -1,17 +1,23 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flyctl: update to 0.1.62, disable autoupdate
-Date: Fri, 21 Jul 2023 01:41:20 +0000
-Message-ID: <244494.c1644871989@nixpkgs.nixlore.dev>
-In-Reply-To: <244494@nixpkgs.nixlore.dev>
-References: <244494@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jul 2023 01:50:17 +0000
+Message-ID: <244494.rc1270152450@nixpkgs.nixlore.dev>
+In-Reply-To: <244494.rc1270148178@nixpkgs.nixlore.dev>
+References: <244494@nixpkgs.nixlore.dev> <244494.rc1270148178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244494#issuecomment-1644871989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244494#discussion_r1270152450
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Current version is rather old
+> diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+> @@ -43,6 +43,8 @@ buildGoModule rec {
+>        --fish <($out/bin/flyctl completion fish) \
+>        --zsh <($out/bin/flyctl completion zsh)
+>      ln -s $out/bin/flyctl $out/bin/fly
+> +    # If autoupdate is true, we get into an autoupdate loop
+> +    $out/bin/flyctl settings autoupdate disable
 
-@gmemstr Flyctl releases new versions very often. The first tag you mention in the PR was released just a week ago. The automatic update picks them up [almost every week](https://github.com/NixOS/nixpkgs/commits/11f79fd8cd690c44fc27f67b2ac52aa093c3f719/pkgs/development/web/flyctl/default.nix) so we're not doing too bad.
+We could change the default for example: https://github.com/superfly/flyctl/blob/e1eef70774c9b1601a68d88713816053528e5d73/internal/config/config.go#L144
