@@ -1,52 +1,87 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mm-common: set strictDeps, add python3 and bash to buildInputs for shebangs
-Date: Fri, 21 Jul 2023 00:58:41 +0000
-Message-ID: <244598.patch.8581d363d907@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] telegram-desktop: override glibmm to 2.78.0
+Date: Fri, 21 Jul 2023 00:58:42 +0000
+Message-ID: <244598.patch.82bddde9da34@nixpkgs.nixlore.dev>
 In-Reply-To: <244598@nixpkgs.nixlore.dev>
 References: <244598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244598/commits/8581d363d907e1293ca80e3595410467a2b2c355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244598/commits/82bddde9da3434d680af6eccca0a936c14c41799
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mm-common/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../telegram/telegram-desktop/default.nix     | 30 ++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/mm-common/default.nix b/pkgs/development/libraries/mm-common/default.nix
-index 225ce967080d..a8afd6e038f8 100644
---- a/pkgs/development/libraries/mm-common/default.nix
-+++ b/pkgs/development/libraries/mm-common/default.nix
-@@ -1,5 +1,7 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
-+, bash
- , gnome
- , meson
- , python3
-@@ -15,12 +17,20 @@ stdenv.mkDerivation rec {
-     sha256 = "cFxtKfQRaim95ONs/BsEbJK274xtrk6uyFAYdH5tpao=";
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index 02c9dd5b3fb8..cbfcad3ed4db 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , fetchFromGitHub
++, fetchurl
+ , fetchpatch
++, fetchpatch2
+ , callPackage
+ , pkg-config
+ , cmake
+@@ -26,6 +28,7 @@
+ , libopus
+ , alsa-lib
+ , libpulseaudio
++, perlPackages
+ , pipewire
+ , range-v3
+ , tl-expected
+@@ -55,6 +58,7 @@
+ , libpsl
+ , brotli
+ , microsoft-gsl
++, mm-common
+ , rlottie
+ , stdenv
+ , nix-update-script
+@@ -73,6 +77,30 @@ let
+       cxxStandard = "20";
+     };
    };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     meson
-     python3
-     ninja
-   ];
- 
-+  # for shebangs
-+  buildInputs = [
-+    python3
-+    bash
-+  ];
-+
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
++  glibmm = glibmm_2_68.overrideAttrs (attrs: {
++    version = "2.78.0";
++    src = fetchurl {
++      url = "mirror://gnome/sources/glibmm/2.78/glibmm-2.78.0.tar.xz";
++      hash = "sha256-XS6HJWSZbwKgbYu6w2d+fDlK+LAN0VJq69R6+EKj71A=";
++    };
++    patches = [
++      # Revert "Glib, Gio: Add new API from glib 2.77.0"
++      (fetchpatch2 {
++        url = "https://github.com/GNOME/glibmm/commit/5b9032c0298cbb49c3ed90d5f71f2636751fa638.patch";
++        revert = true;
++        hash = "sha256-UzrzIOnXh9pxuTDQsp6mnunDNNtc86hE9tCe1NgKsyo=";
++      })
++    ];
++    mesonFlags = [
++      "-Dmaintainer-mode=true"
++      "-Dbuild-documentation=false"
++    ];
++    nativeBuildInputs = attrs.nativeBuildInputs ++ [
++      mm-common
++      perlPackages.perl
++      perlPackages.XMLParser
++    ];
++  });
+ in
+ stdenv.mkDerivation rec {
+   pname = "telegram-desktop";
+@@ -143,7 +171,7 @@ stdenv.mkDerivation rec {
+     range-v3
+     tl-expected
+     hunspell
+-    glibmm_2_68
++    glibmm
+     webkitgtk_6_0
+     jemalloc
+     rnnoise
