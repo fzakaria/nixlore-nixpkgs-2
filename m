@@ -1,24 +1,17 @@
-From: "DPDmancul" <DPDmancul@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tree-sitter: Improve update script, update grammars
-Date: Fri, 21 Jul 2023 21:33:33 +0000
-Message-ID: <244696.rc1271125504@nixpkgs.nixlore.dev>
-In-Reply-To: <244696.rc1270969728@nixpkgs.nixlore.dev>
-References: <244696@nixpkgs.nixlore.dev> <244696.rc1270969728@nixpkgs.nixlore.dev>
+Date: Fri, 21 Jul 2023 21:34:08 +0000
+Message-ID: <244696.c1646259700@nixpkgs.nixlore.dev>
+In-Reply-To: <244696@nixpkgs.nixlore.dev>
+References: <244696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244696#discussion_r1271125504
-X-GitHub-Login: DPDmancul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244696#issuecomment-1646259700
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/update_impl.py b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
-> @@ -17,6 +18,15 @@
->  Args = Iterator[str]
->  
->  
-> +# Latest release from neovim https://api.github.com/repos/tree-sitter/tree-sitter-bash/releases/latest
-> +# TODO: Unhardcode this? Pass it in from nix?
-> +MIN_TIMESTAMP = "2023-05-29T11:24:38Z"
+> one could potentially want to install only some grammars, and `vimPlugins.nvim-treesitter.withAllGrammars` does not achieve this
 
-Yes I could do it in the next days, if this PR should go on
+`vimPlugins.nvim-treesitter.withPlugins` has been updated to also use the pinned grammars, and everything should just work as long as they are supported by nvim-treesitter
