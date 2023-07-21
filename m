@@ -1,27 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plots: init at 0.8.5
-Date: Fri, 21 Jul 2023 11:22:41 +0000
-Message-ID: <244647.rc1270566068@nixpkgs.nixlore.dev>
-In-Reply-To: <244647.rc1270560112@nixpkgs.nixlore.dev>
-References: <244647@nixpkgs.nixlore.dev> <244647.rc1270560112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: Fix package ref
+Date: Fri, 21 Jul 2023 11:30:57 +0000
+Message-ID: <244650.c1645439392@nixpkgs.nixlore.dev>
+In-Reply-To: <244650@nixpkgs.nixlore.dev>
+References: <244650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244647#discussion_r1270566068
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244650#issuecomment-1645439392
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plots/default.nix b/pkgs/applications/misc/plots/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +, libadwaita
-> +, python3Packages
-> +, python3
-> +, wrapGAppsHook4
-> +, fetchPypi
-> +}:
-> +let
-> +  pyglm = python3Packages.buildPythonPackage rec {
-
-No, just a separate commit (and file).
+@ofborg test netdata
