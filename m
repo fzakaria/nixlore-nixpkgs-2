@@ -1,31 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tensorflow: mark as broken
-Date: Fri, 21 Jul 2023 12:52:11 +0000
-Message-ID: <244660.patch.caaace4918cf@nixpkgs.nixlore.dev>
-In-Reply-To: <244660@nixpkgs.nixlore.dev>
-References: <244660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-interactive-rebase-tool: actually run tests
+Date: Fri, 21 Jul 2023 12:55:58 +0000
+Message-ID: <244645.rc1270646066@nixpkgs.nixlore.dev>
+In-Reply-To: <244645.rc1270635463@nixpkgs.nixlore.dev>
+References: <244645@nixpkgs.nixlore.dev> <244645.rc1270635463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244660/commits/caaace4918cff22ca9110152bcc41808d4005007
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244645#discussion_r1270646066
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tensorflow/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/version-management/git-interactive-rebase-tool/default.nix b/pkgs/applications/version-management/git-interactive-rebase-tool/default.nix
+> @@ -27,22 +27,24 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    "--skip=external_editor::tests::empty_edit_abort_rebase"
+> -    "--skip=external_editor::tests::empty_edit_error"
+> -    "--skip=external_editor::tests::empty_edit_noop"
+> -    "--skip=external_editor::tests::empty_edit_re_edit_rebase_file"
+> -    "--skip=external_editor::tests::empty_edit_undo_and_edit"
+> +  # Compilation during tests fails if this env var is not set.
+> +  preCheck = "export GIRT_BUILD_GIT_HASH=${version}";
+> +  postCheck = "unset GIRT_BUILD_GIT_HASH";
 
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index ba7c36c9503c..d9ae5427474a 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -447,7 +447,7 @@ let
-       license = licenses.asl20;
-       maintainers = with maintainers; [ abbradar ];
-       platforms = with platforms; linux ++ darwin;
--      broken = !(xlaSupport -> cudaSupport);
-+      broken = !(xlaSupport -> cudaSupport) || python.pythonVersion == "3.11";
-     } // lib.optionalAttrs stdenv.isDarwin {
-       timeout = 86400; # 24 hours
-       maxSilent = 14400; # 4h, double the default of 7200s
+Disagree, since this is effectively a hack just for the dev/test build, we should unset it right after the corresponding phase IMHO.
