@@ -1,38 +1,36 @@
-From: "yash-garg" <yash-garg@users.noreply.github.com>
+From: "Yash Garg" <me@yashgarg.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maestro: v1.30.3 -> v1.30.4
-Date: Fri, 21 Jul 2023 20:44:48 +0000
-Message-ID: <244718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maestro: v1.30.3 -> v1.30.4
+Date: Fri, 21 Jul 2023 20:44:49 +0000
+Message-ID: <244718.patch.f484a270951b@nixpkgs.nixlore.dev>
+In-Reply-To: <244718@nixpkgs.nixlore.dev>
+References: <244718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244718/commits/f484a270951b297cda2e4bc88308e6bcfea1be38
 X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244718
-base-commit: 6c65f34ee9d5e25079e8058d5c576eff2f017c94
+ pkgs/development/mobile/maestro/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/mobile/maestro/default.nix b/pkgs/development/mobile/maestro/default.nix
+index a06988aa1931..eff9cb4f8794 100644
+--- a/pkgs/development/mobile/maestro/default.nix
++++ b/pkgs/development/mobile/maestro/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "maestro";
+-  version = "1.30.3";
++  version = "1.30.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${version}/maestro.zip";
+-    sha256 = "0y7qcm9f235xvfsavngsw650b3ibmzff2bf32axgp9w06bwfh8rq";
++    sha256 = "1dc02krdysaal1w3lrwr9xcz04r72jgm0kg3bpv70gd830yp9bkr";
+   };
+ 
+   dontUnpack = true;
