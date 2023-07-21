@@ -1,40 +1,62 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swayosd: unstable-2023-05-09 -> unstable-2023-07-18
-Date: Fri, 21 Jul 2023 05:50:12 +0000
-Message-ID: <244619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swayosd: unstable-2023-05-09 -> unstable-2023-07-18
+Date: Fri, 21 Jul 2023 05:50:13 +0000
+Message-ID: <244619.patch.2180ed10de7e@nixpkgs.nixlore.dev>
+In-Reply-To: <244619@nixpkgs.nixlore.dev>
+References: <244619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244619/commits/2180ed10de7e39d3682aa23dfc79c5a4aa897616
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-swayosd: unstable-2023-05-09 -> unstable-2023-07-18
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244619
-base-commit: 104a964b5c9fc941c0a3287b3c576bcd44196839
+ pkgs/applications/window-managers/sway/osd.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/sway/osd.nix b/pkgs/applications/window-managers/sway/osd.nix
+index bc634d1b34be..2b210efedb9d 100644
+--- a/pkgs/applications/window-managers/sway/osd.nix
++++ b/pkgs/applications/window-managers/sway/osd.nix
+@@ -4,21 +4,24 @@
+ , pkg-config
+ , wrapGAppsHook
+ , gtk-layer-shell
++, libevdev
++, libinput
+ , libpulseaudio
++, udev
+ }:
+ 
+ rustPlatform.buildRustPackage {
+   pname = "swayosd";
+-  version = "unstable-2023-05-09";
++  version = "unstable-2023-07-18";
+ 
+   src = fetchFromGitHub {
+     owner = "ErikReider";
+     repo = "SwayOSD";
+-    rev = "5c2176ae6a01a18fdc2b0f5d5f593737b5765914";
+-    hash = "sha256-rh42J6LWgNPOWYLaIwocU1JtQnA5P1jocN3ywVOfYoc=";
++    rev = "b14c83889c7860c174276d05dec6554169a681d9";
++    hash = "sha256-MJuTwEI599Y7q+0u0DMxRYaXsZfpksc2csgnK9Ghp/E=";
+   };
+ 
+-  cargoHash = "sha256-ZcgrUcRQTcEYhw2mpJDuYDz3I/u/2Q+O60ajXYRMeow=";
++  cargoHash = "sha256-pExpzQwuHREhgkj+eZ8drBVsh/B3WiQBBh906O6ymFw=";
+ 
+   nativeBuildInputs = [
+     wrapGAppsHook
+@@ -27,7 +30,10 @@ rustPlatform.buildRustPackage {
+ 
+   buildInputs = [
+     gtk-layer-shell
++    libevdev
++    libinput
+     libpulseaudio
++    udev
+   ];
+ 
+   meta = with lib; {
