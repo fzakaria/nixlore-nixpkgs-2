@@ -1,82 +1,82 @@
 From: "jokatzke" <jokatzke@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.justext: init at 3.0.0
-Date: Fri, 21 Jul 2023 12:22:33 +0000
-Message-ID: <244656.patch.c0980c450417@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.py3langid: init at 0.2.2
+Date: Fri, 21 Jul 2023 12:22:34 +0000
+Message-ID: <244656.patch.16d9eff4673f@nixpkgs.nixlore.dev>
 In-Reply-To: <244656@nixpkgs.nixlore.dev>
 References: <244656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656/commits/c0980c450417dcd95b7d5e047ce7a06d354e419d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656/commits/16d9eff4673f67ff74b9e42109b512f17cee7808
 X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/justext/default.nix        | 43 +++++++++++++++++++
+ .../python-modules/py3langid/default.nix      | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/justext/default.nix
+ create mode 100644 pkgs/development/python-modules/py3langid/default.nix
 
-diff --git a/pkgs/development/python-modules/justext/default.nix b/pkgs/development/python-modules/justext/default.nix
+diff --git a/pkgs/development/python-modules/py3langid/default.nix b/pkgs/development/python-modules/py3langid/default.nix
 new file mode 100644
-index 000000000000..82f0aa804565
+index 000000000000..02631320c4af
 --- /dev/null
-+++ b/pkgs/development/python-modules/justext/default.nix
++++ b/pkgs/development/python-modules/py3langid/default.nix
 @@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
++, pythonOlder
++, numpy
 +, pytestCheckHook
-+, lxml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "justext";
-+  version = "3.0.0";
++  pname = "py3langid";
++  version = "0.2.2";
 +  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "miso-belica";
-+    repo = "jusText";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-WNxDoM5666tEHS9pMl5dOoig4S7dSYaCLZq71tehWqw=";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-tN4B2tfnAfKdIWoJNeheCWzIZ1kD0j6oRFsrtfCQuW8=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    lxml
++    numpy
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  # patch out coverage report
++  # nixify path to the courlan binary in the test suite
 +  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace " --cov=justext --cov-report=term-missing --no-cov-on-fail" ""
++    substituteInPlace tests/test_langid.py --replace "'langid'" "'$out/bin/langid'"
 +  '';
 +
-+  pythonImportsCheck = [ "justext" ];
++  pythonImportsCheck = [ "py3langid" ];
 +
 +  meta = with lib; {
-+    description = "Heuristic based boilerplate removal tool";
-+    homepage = "https://github.com/miso-belica/jusText";
-+    changelog = "https://github.com/miso-belica/jusText/blob/v${version}/CHANGELOG.rst";
-+    license = licenses.bsd2;
++    description = "Fork of the language identification tool langid.py, featuring a modernized codebase and faster execution times";
++    homepage = "https://github.com/adbar/py3langid";
++    changelog = "https://github.com/adbar/py3langid/blob/v${version}/HISTORY.rst";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ jokatzke ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed437fa524f9..bc1f54dd6ddb 100644
+index bc1f54dd6ddb..b908cbe0bfc3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6002,6 +6002,8 @@ self: super: with self; {
+@@ -9982,6 +9982,8 @@ self: super: with self; {
  
-   justbytes = callPackage ../development/python-modules/justbytes { };
+   py3exiv2 = callPackage ../development/python-modules/py3exiv2 { };
  
-+  justext = callPackage ../development/python-modules/justext { };
++  py3langid = callPackage ../development/python-modules/py3langid { };
 +
-   justnimbus = callPackage ../development/python-modules/justnimbus { };
+   py3nvml = callPackage ../development/python-modules/py3nvml { };
  
-   jwcrypto = callPackage ../development/python-modules/jwcrypto { };
+   py3rijndael = callPackage ../development/python-modules/py3rijndael { };
