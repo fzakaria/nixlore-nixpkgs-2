@@ -1,77 +1,66 @@
-From: "TarCV" <tarcv@users.noreply.github.com>
+From: "mode89" <mode89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mullvad.openvpn-mullvad: Update configureFlags to match the flags from mullvadvpn-app-binaries on Linux too
-Date: Fri, 21 Jul 2023 09:39:00 +0000
-Message-ID: <244642.patch.0fb2855387c3@nixpkgs.nixlore.dev>
-In-Reply-To: <244642@nixpkgs.nixlore.dev>
-References: <244642@nixpkgs.nixlore.dev>
+Subject: nixos-install fails if /mnt is not empty
+Date: Fri, 21 Jul 2023 09:42:08 +0000
+Message-ID: <244643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244642/commits/0fb2855387c3dc623d2fd258fc5017c75116c468
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244643
+X-GitHub-Login: mode89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6957eb64cd01ac8524efc07beb2e11526b0403c1)
----
- .../networking/mullvad/openvpn.nix            | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+### Describe the bug
+If there are any files under `/mnt` (of the target's root file system), `nixos-install` fails.
 
-diff --git a/pkgs/applications/networking/mullvad/openvpn.nix b/pkgs/applications/networking/mullvad/openvpn.nix
-index 3d290d49ec8c..ad3317280169 100644
---- a/pkgs/applications/networking/mullvad/openvpn.nix
-+++ b/pkgs/applications/networking/mullvad/openvpn.nix
-@@ -1,13 +1,17 @@
- { lib
-+, stdenv
- , openvpn
- , fetchpatch
- , fetchurl
- , iproute2
-+, libnl
- , autoreconfHook
-+, pkg-config
- }:
- 
- openvpn.overrideAttrs (oldAttrs:
-   let
-+    inherit (lib) optional;
-     fetchMullvadPatch = { commit, sha256 }: fetchpatch {
-       url = "https://github.com/mullvad/openvpn/commit/${commit}.patch";
-       inherit sha256;
-@@ -24,13 +28,15 @@ openvpn.overrideAttrs (oldAttrs:
- 
-     nativeBuildInputs = oldAttrs.nativeBuildInputs or [ ] ++ [
-       autoreconfHook
-+      pkg-config
-     ];
- 
--    buildInputs = oldAttrs.buildInputs or [ ] ++ [
--       iproute2
--    ];
-+    buildInputs = oldAttrs.buildInputs or [ ]
-+       ++ optional stdenv.isLinux [ libnl.dev ];
-+
-+    configureFlags = [
-+      # Assignement instead of appending to make sure to use exactly the flags required by mullvad
- 
--    configureFlags = oldAttrs.configureFlags  or [ ] ++ [
-       # Flags are based on https://github.com/mullvad/mullvadvpn-app-binaries/blob/main/Makefile#L17
-       "--enable-static"
-       "--disable-shared"
-@@ -46,10 +52,11 @@ openvpn.overrideAttrs (oldAttrs:
-       "--disable-lzo"
-       "--disable-lz4"
-       "--enable-comp-stub"
--
--      # TODO: Use '--enable-dco --disable-iproute2' on Linux, see https://github.com/mullvad/mullvadvpn-app-binaries/blob/main/Makefile#L35
--      "--enable-iproute2"
--      "IPROUTE=${iproute2}/sbin/ip"
-+    ]
-+    ++ optional stdenv.isLinux [
-+      # Flags are based on https://github.com/mullvad/mullvadvpn-app-binaries/blob/main/Makefile#L35
-+      "--enable-dco" # requires libnl
-+      "--disable-iproute2"
-     ];
- 
-     patches = oldAttrs.patches or [ ] ++ [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Boot into NixOS live CD.
+2. Mount target's root partition as `/mnt`.
+3. Mount target's boot partition as `/mnt/boot`.
+4. Create `/mnt/mnt` directory.
+5. Create a file under `/mnt/mnt`: `touch /mnt/mnt/file`.
+6. Generate configuration files: `nixos-generate-config --root /mnt`.
+7. Run `nixos-install`.
+
+### Expected behavior
+`nixos-install` should finish normally.
+
+### Additional context
+The last lines of `nixos-install`'s output:
+```
+installing the boot loader...
+setting up /etc...
+updating GRUB 2 menu...
+installing the GRUB 2 boot loader on /dev/sda...
+Installing for i386-pc platform.
+Installation finished. No error reported.
+rmdir: failed to remove '/mnt': Directory not empty
+```
+
+In my usage scenario I keep the NixOS configuration files on a separate partition that should be mounted as a directory under the target's `/mnt`, and `/etc/nixos/configuration.nix` is a relative symbolic link pointing to that location.
+
+I can confirm that `nixos-install` on NixOS 22.05 doesn't have this issue.
+
+I think that the culprit could be [this](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/tools/nixos-install.sh#L209) line, and probably `rmdir` should be replaced by `rm -r`.
+
+### Notify maintainers
+
+@rnhmjoj
+@ncfavier
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: "x86_64-linux"
+- host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05pre-git`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.13.3`
+- channels(root): `"nixos-23.05pre-git"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244643
