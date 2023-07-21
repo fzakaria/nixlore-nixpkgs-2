@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mullvad-2023.3 openvpn plugin loading error
-Date: Tue, 18 Jul 2023 22:02:07 +0000
-Message-ID: <232794.closed.1689717727@nixpkgs.nixlore.dev>
-In-Reply-To: <232794@nixpkgs.nixlore.dev>
-References: <232794@nixpkgs.nixlore.dev>
+Subject: Re: `syncthing-init` broke suddenly because failure to connect to 127.0.0.1:8483
+Date: Fri, 21 Jul 2023 23:02:05 +0000
+Message-ID: <232679.closed.1689980525@nixpkgs.nixlore.dev>
+In-Reply-To: <232679@nixpkgs.nixlore.dev>
+References: <232679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232794
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232679
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
