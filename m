@@ -1,33 +1,32 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Jack Connors" <jack.connors@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/46] stdenvAdapters: Remove 6 year old comment
-Date: Fri, 21 Jul 2023 13:26:31 +0000
-Message-ID: <244664.patch.29b4a92458d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/46] maintainers: add gpg key for gigglesquid
+Date: Fri, 21 Jul 2023 13:26:32 +0000
+Message-ID: <244664.patch.edf7c6408719@nixpkgs.nixlore.dev>
 In-Reply-To: <244664@nixpkgs.nixlore.dev>
 References: <244664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664/commits/29b4a92458d2b3c872b6aac6d6ea9f585dc98b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244664/commits/edf7c64087198b9db413e9b7e8b1619578ca102a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comment was added in 3c36dcc and hasn't been needed because makeStaticBinaries already adds glibc.static
 ---
- pkgs/stdenv/adapters.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ maintainers/maintainer-list.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 50cb11dade5f..f29bdf671c8c 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -121,9 +121,6 @@ rec {
-     # Apple does not provide a static version of libSystem or crt0.o
-     # So we can’t build static binaries without extensive hacks.
-     ++ lib.optional (!stdenv.hostPlatform.isDarwin) makeStaticBinaries
--
--    # Glibc doesn’t come with static runtimes by default.
--    # ++ lib.optional (stdenv.hostPlatform.libc == "glibc") ((lib.flip overrideInStdenv) [ self.glibc.static ])
-   );
- 
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4d4af4c9f47e..4b53f5fe9197 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6047,6 +6047,9 @@
+     github = "gigglesquid";
+     githubId = 3685154;
+     name = "Jack connors";
++    keys = [{
++      fingerprint = "21DF 8034 B212 EDFF 9F19  9C19 F65B 7583 7ABF D019";
++    }];
+   };
+   gila = {
+     email = "jeffry.molanus@gmail.com";
