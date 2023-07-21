@@ -1,17 +1,30 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: set RETICULATE_PYTHON when rWrapper is set
-Date: Fri, 21 Jul 2023 03:26:58 +0000
-Message-ID: <244576.c1644933076@nixpkgs.nixlore.dev>
-In-Reply-To: <244576@nixpkgs.nixlore.dev>
-References: <244576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] terraform-providers: update 2023-07-21
+Date: Fri, 21 Jul 2023 03:32:00 +0000
+Message-ID: <244611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244576#issuecomment-1644933076
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244611
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm actually looking into reticulate currently to see if the python handling can be improved. I think it would be better if reticulate didn't source it from the path, but I haven't understood the code it uses to detect python yet. It would be better to improve reticulate as that would solve numerous problems such as this.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-Good point, I've changed from setting PATH to RETICULATE_PYTHON for now, but it does seem like reticulate should take its Python as input somehow.
+https://github.com/NixOS/nixpkgs/actions/runs/5618158205
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244611
+base-commit: 12ecdc253bc6ed081268e3eaef86cd1a5c533773
