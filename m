@@ -1,94 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gambit-chess: init at 0.1.0
-Date: Fri, 21 Jul 2023 15:31:36 +0000
-Message-ID: <244681.patch.f345a4a164e0@nixpkgs.nixlore.dev>
-In-Reply-To: <244681@nixpkgs.nixlore.dev>
-References: <244681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mastotool: init at 0.2.4
+Date: Fri, 21 Jul 2023 15:39:57 +0000
+Message-ID: <244682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244681/commits/f345a4a164e0b6a5303524542f6c39fa97d8435a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244682
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maaslalani/gambit
----
- pkgs/games/gambit/default.nix   | 54 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/games/gambit/default.nix
+https://github.com/muesli/mastotool
 
-diff --git a/pkgs/games/gambit/default.nix b/pkgs/games/gambit/default.nix
-new file mode 100644
-index 000000000000..4bcd329171cc
---- /dev/null
-+++ b/pkgs/games/gambit/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+, testers
-+, gambit-chess
-+}:
-+
-+buildGoModule rec {
-+  pname = "gambit";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "maaslalani";
-+    repo = "gambit";
-+    rev = "v${version}";
-+    hash = "sha256-RLbD9JK1yJn30WWg7KWDjJoj4WXIoy3Kb8t2F8rFPuk=";
-+  };
-+
-+  vendorHash = "sha256-d9fPlv+ZAzQA42I61B5JEzfYpfJc9vWBcLYTX/s5dhs=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.Version=v${version}"
-+    "-X=main.CommitSHA=${src.rev}"
-+  ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd gambit \
-+      --bash <($out/bin/gambit completion bash) \
-+      --fish <($out/bin/gambit completion fish) \
-+      --zsh <($out/bin/gambit completion zsh)
-+  '';
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = gambit-chess;
-+      version = "v${version}";
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Play chess in your terminal";
-+    homepage = "https://github.com/maaslalani/gambit";
-+    changelog = "https://github.com/maaslalani/gambit/releases/tag/${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c25fca3e3053..a6da7e935e60 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37220,6 +37220,8 @@ with pkgs;
- 
-   gambatte = callPackage ../games/gambatte { };
- 
-+  gambit-chess = callPackage ../games/gambit { };
-+
-   garden-of-coloured-lights = callPackage ../games/garden-of-coloured-lights { allegro = allegro4; };
- 
-   gargoyle = callPackage ../games/gargoyle {
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244682
+base-commit: ebf4e87429ce7faa51a86a36a7b2e615c8bcc735
