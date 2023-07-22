@@ -1,15 +1,29 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
-Date: Sat, 22 Jul 2023 19:07:56 +0000
-Message-ID: <238378.c1646652556@nixpkgs.nixlore.dev>
-In-Reply-To: <238378@nixpkgs.nixlore.dev>
-References: <238378@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2023 21:46:05 +0000
+Message-ID: <238378.rc1271347474@nixpkgs.nixlore.dev>
+In-Reply-To: <238378.patch.b02e3765e7fc@nixpkgs.nixlore.dev>
+References: <238378@nixpkgs.nixlore.dev> <238378.patch.b02e3765e7fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#issuecomment-1646652556
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1271347474
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked Darwin to be broken now.
+> diff --git a/pkgs/development/libraries/hfst/default.nix b/pkgs/development/libraries/hfst/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  ];
+> +
+> +  configureFlags = [ "--enable-all-tools" ];
+> +
+> +  meta = with lib; {
+> +    description = "FST language processing library";
+> +    homepage = "https://github.com/hfst/hfst";
+> +    license = licenses.gpl3;
+
+```suggestion
+    license = licenses.gpl3Plus;
+```
