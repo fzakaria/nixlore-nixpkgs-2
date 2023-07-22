@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kunihir0" <kunihir0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abracadabra: 2.1.1 -> 2.2.1
-Date: Sat, 22 Jul 2023 19:47:22 +0000
-Message-ID: <244889.patch.36df4d8e3eae@nixpkgs.nixlore.dev>
-In-Reply-To: <244889@nixpkgs.nixlore.dev>
-References: <244889@nixpkgs.nixlore.dev>
+Subject: Re: Package request: LatencyFleX
+Date: Sat, 22 Jul 2023 19:49:32 +0000
+Message-ID: <244776.c1646659079@nixpkgs.nixlore.dev>
+In-Reply-To: <244776@nixpkgs.nixlore.dev>
+References: <244776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244889/commits/36df4d8e3eae8143573d737438039e43dfa3d85a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244776#issuecomment-1646659079
+X-GitHub-Login: kunihir0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/abracadabra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> FYI, [LatenxyFleX 2](https://github.com/ishitatsuyuki/latencyflex2) is in development. I don't know if it's meant to be a replacement or an alternative, though.
 
-diff --git a/pkgs/applications/radio/abracadabra/default.nix b/pkgs/applications/radio/abracadabra/default.nix
-index 5058a740b3d8..9ecd846b930c 100644
---- a/pkgs/applications/radio/abracadabra/default.nix
-+++ b/pkgs/applications/radio/abracadabra/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abracadabra";
--  version = "2.1.1";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "KejPi";
-     repo = "AbracaDABra";
-     rev = "v${version}";
--    sha256 = "sha256-pjcao8KTEmgE54dUBxLLnStszR32LryfciMKScBOGdc=";
-+    sha256 = "sha256-hK7mRDJqn0ETgHlvZl3m6lRDbsp5v7a8eGBFdm7ihdA=";
-   };
- 
-   nativeBuildInputs = [
+
+what are you on about, that isn't the same project I have listed
