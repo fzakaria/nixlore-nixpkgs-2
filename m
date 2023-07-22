@@ -1,42 +1,22 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex: 1.32.4.7195-7c8f9d3b6 -> 1.32.5.7328-2632c9d3a
-Date: Sat, 22 Jul 2023 21:06:34 +0000
-Message-ID: <244911.patch.1e08418a13d5@nixpkgs.nixlore.dev>
-In-Reply-To: <244911@nixpkgs.nixlore.dev>
-References: <244911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mypy-boto3-builder: 7.14.6 -> 7.15.1
+Date: Sat, 22 Jul 2023 21:08:59 +0000
+Message-ID: <244899.c1646672297@nixpkgs.nixlore.dev>
+In-Reply-To: <244899@nixpkgs.nixlore.dev>
+References: <244899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244911/commits/1e08418a13d502e838c1d90bcd279f45f2381229
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244899#issuecomment-1646672297
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 244899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index 558da4176b51..9b5e144819a1 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -12,16 +12,16 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.32.4.7195-7c8f9d3b6";
-+  version = "1.32.5.7328-2632c9d3a";
-   pname = "plexmediaserver";
- 
-   # Fetch the source
-   src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
--    sha256 = "sha256-Qb684Mm080QudeLG111cLCSRh1CAJ31IjNOO62XkFTs=";
-+    sha256 = "sha256-Xyk73UW3LQqLpvtwvzpixKlrCJyOcDuq9oQkOd/jsLc=";
-   } else fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
--    sha256 = "sha256-lnkhjzBW9DENCVJNP+4h8fVVUh4LhnJ1XjrCjF3ngKE=";
-+    sha256 = "sha256-p2BynQfAW9FDrdy+KxcnJADwwli7jm2FXGzKjTQPfOE=";
-   };
- 
-   outputs = [ "out" "basedb" ];
+  4 packages built:
+
+- python310Packages.mypy-boto3-builder
+- python310Packages.mypy-boto3-builder.dist
+- python311Packages.mypy-boto3-builder
+- python311Packages.mypy-boto3-builder.dist
