@@ -1,54 +1,67 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] nixos/system/boot/bootloaders: assert at least one bootloader
-Date: Sat, 22 Jul 2023 20:41:25 +0000
-Message-ID: <244907.patch.3daf96c784c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] nixos/tests/all-tests: group all container tests
+Date: Sat, 22 Jul 2023 20:41:26 +0000
+Message-ID: <244907.patch.734f8d3c3d54@nixpkgs.nixlore.dev>
 In-Reply-To: <244907@nixpkgs.nixlore.dev>
 References: <244907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907/commits/3daf96c784c275e6ef73819e4cf3d512cdbe893d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907/commits/734f8d3c3d54c345f6922a1900213fcdd614125e
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures the system is not dysfunctional, even in cases of "no bootloader", e.g. direct boot.
+This makes building them much easier for test.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- nixos/modules/system/boot/loader/bootloaders.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix | 35 +++++++++++++++++++----------------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/bootloaders.nix b/nixos/modules/system/boot/loader/bootloaders.nix
-index f1949524ffe5..3a7df352de55 100644
---- a/nixos/modules/system/boot/loader/bootloaders.nix
-+++ b/nixos/modules/system/boot/loader/bootloaders.nix
-@@ -2,9 +2,10 @@
- let
-   inherit (lib) literalMD mkOption filterAttrs types mkIf;
-   loaders = config.boot.loader;
-+  enabledBootloaders = filterAttrs (utils.enabledBootloader options.boot.loader) loaders;
-   foldEnabledBootloaders = fn: start:
-     lib.lists.foldl fn start
--    (builtins.attrValues (filterAttrs (utils.enabledBootloader options.boot.loader) loaders));
-+    (builtins.attrValues enabledBootloaders);
- in
- {
-   meta = {
-@@ -26,6 +27,16 @@ in
-   };
- 
-   config = {
-+    assertions = [
-+      {
-+        assertion = builtins.length (builtins.attrValues enabledBootloaders) > 0;
-+        message = ''A NixOS system require a bootloader setup to be built.
-+          Consider enabling the direct bootloader if you are booted via external means, e.g. QEMU, containers.
-+          Or, use one of the standard available bootloader.
-+          '';
-+      }
-+    ];
-+
-     system.build = let
-       composedInnerBuilderScript =
-         foldEnabledBootloaders (script: builder: ''
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ea6cb182ad0a..2d646e7b1464 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -205,22 +205,25 @@ in {
+   connman = handleTest ./connman.nix {};
+   consul = handleTest ./consul.nix {};
+   consul-template = handleTest ./consul-template.nix {};
+-  containers-bridge = handleTest ./containers-bridge.nix {};
+-  containers-custom-pkgs.nix = handleTest ./containers-custom-pkgs.nix {};
+-  containers-ephemeral = handleTest ./containers-ephemeral.nix {};
+-  containers-extra_veth = handleTest ./containers-extra_veth.nix {};
+-  containers-hosts = handleTest ./containers-hosts.nix {};
+-  containers-imperative = handleTest ./containers-imperative.nix {};
+-  containers-ip = handleTest ./containers-ip.nix {};
+-  containers-macvlans = handleTest ./containers-macvlans.nix {};
+-  containers-names = handleTest ./containers-names.nix {};
+-  containers-nested = handleTest ./containers-nested.nix {};
+-  containers-physical_interfaces = handleTest ./containers-physical_interfaces.nix {};
+-  containers-portforward = handleTest ./containers-portforward.nix {};
+-  containers-reloadable = handleTest ./containers-reloadable.nix {};
+-  containers-restart_networking = handleTest ./containers-restart_networking.nix {};
+-  containers-tmpfs = handleTest ./containers-tmpfs.nix {};
+-  containers-unified-hierarchy = handleTest ./containers-unified-hierarchy.nix {};
++  # Containers related tests.
++  containers = {
++    bridge = handleTest ./containers-bridge.nix {};
++    custom-pkgs.nix = handleTest ./containers-custom-pkgs.nix {};
++    ephemeral = handleTest ./containers-ephemeral.nix {};
++    extra_veth = handleTest ./containers-extra_veth.nix {};
++    hosts = handleTest ./containers-hosts.nix {};
++    imperative = handleTest ./containers-imperative.nix {};
++    ip = handleTest ./containers-ip.nix {};
++    macvlans = handleTest ./containers-macvlans.nix {};
++    names = handleTest ./containers-names.nix {};
++    nested = handleTest ./containers-nested.nix {};
++    physical_interfaces = handleTest ./containers-physical_interfaces.nix {};
++    portforward = handleTest ./containers-portforward.nix {};
++    reloadable = handleTest ./containers-reloadable.nix {};
++    restart_networking = handleTest ./containers-restart_networking.nix {};
++    tmpfs = handleTest ./containers-tmpfs.nix {};
++    unified-hierarchy = handleTest ./containers-unified-hierarchy.nix {};
++  };
+   convos = handleTest ./convos.nix {};
+   corerad = handleTest ./corerad.nix {};
+   coturn = handleTest ./coturn.nix {};
