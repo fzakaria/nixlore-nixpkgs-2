@@ -1,54 +1,96 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.boto3: 1.26.79 -> 1.28.9
-Date: Sat, 22 Jul 2023 03:15:37 +0000
-Message-ID: <244753.patch.09e66fc4d3e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] awscli: 1.27.79 -> 1.29.9
+Date: Sat, 22 Jul 2023 03:15:38 +0000
+Message-ID: <244753.patch.ed58ca97e6a1@nixpkgs.nixlore.dev>
 In-Reply-To: <244753@nixpkgs.nixlore.dev>
 References: <244753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244753/commits/09e66fc4d3e31e71b941346e8a62c3852b22ee02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244753/commits/ed58ca97e6a19f271b3782083e4b686e66e36808
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/tools/admin/awscli/default.nix | 36 ++++++-----------------------
+ 1 file changed, 7 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 09f0938782a5..e6ac07612c40 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -10,25 +10,26 @@
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index ac119e7d1c31..e65cac675dbd 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -1,39 +1,17 @@
+ { lib
+ , python3
+-, fetchFromGitHub
+ , fetchPypi
+ , groff
+ , less
+ }:
+-let
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-      pyyaml = super.pyyaml.overridePythonAttrs (oldAttrs: rec {
+-        version = "5.4.1";
+-        src = fetchFromGitHub {
+-          owner = "yaml";
+-          repo = "pyyaml";
+-          rev = version;
+-          hash = "sha256-VUqnlOF/8zSOqh6JoEYOsfQ0P4g+eYqxyFTywgCS7gM=";
+-        };
+-        checkPhase = ''
+-          runHook preCheck
+-          PYTHONPATH="tests/lib3:$PYTHONPATH" ${self.python.interpreter} -m test_all
+-          runHook postCheck
+-        '';
+-      });
+-    };
+-    self = py;
+-  };
  
- buildPythonPackage rec {
-   pname = "boto3";
--  version = "1.26.79"; # N.B: if you change this, change botocore and awscli to a matching version
-+  version = "1.28.9"; # N.B: if you change this, change botocore and awscli to a matching version
-   format = "pyproject";
+-in
+-with py.pkgs; buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.27.79"; # N.B: if you change this, change botocore and boto3 to a matching version too
++  version = "1.29.9"; # N.B: if you change this, change botocore and boto3 to a matching version too
  
-   src = fetchFromGitHub {
-     owner = "boto";
-     repo = pname;
-     rev = version;
--    hash = "sha256-9Xsng4xZ+IGNZ3ViYVrOyKZdRH6QPSjZALj9Q3HECBU=";
-+    hash = "sha256-NkNHA20yn1Q7uoq/EL1Wn8F1fpi1waQujutGIKsnxlI=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-A3MVM5MV+PTwR4W2ALrqEtMaFtVAEt8yqkd4ZLsvHGE=";
++    hash = "sha256-8SmOu79FZESL1Hd15wdd1m1Uewswqaum2y8LOZAl9P8=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     botocore
-     jmespath
-     s3transfer
--    setuptools
-   ];
+   # https://github.com/aws/aws-cli/issues/4837
+@@ -44,11 +22,10 @@ with py.pkgs; buildPythonApplication rec {
+       --replace "rsa>=3.1.2,<4.8" "rsa<5,>=3.1.2"
+   '';
  
--  doCheck = true;
--
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
+     botocore
+     bcdoc
+     s3transfer
+-    six
+     colorama
+     docutils
+     rsa
+@@ -68,14 +45,15 @@ with py.pkgs; buildPythonApplication rec {
+   '';
+ 
+   passthru = {
+-    python = py; # for aws_shell
++    python = python3; # for aws_shell
+   };
+ 
+   doInstallCheck = true;
++
+   installCheckPhase = ''
+     runHook preInstallCheck
+ 
+-    $out/bin/aws --version | grep "${py.pkgs.botocore.version}"
++    $out/bin/aws --version | grep "${python3.pkgs.botocore.version}"
+     $out/bin/aws --version | grep "${version}"
+ 
+     runHook postInstallCheck
