@@ -1,99 +1,71 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] nixos/system/boot/loader: boot.loader.timeout -> boot.loader.defaults.timeout
-Date: Sat, 22 Jul 2023 20:41:20 +0000
-Message-ID: <244907.patch.c334748b1378@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] nixos/system/boot/loader: introduce stub direct boot loader
+Date: Sat, 22 Jul 2023 20:41:21 +0000
+Message-ID: <244907.patch.cfbf318697b3@nixpkgs.nixlore.dev>
 In-Reply-To: <244907@nixpkgs.nixlore.dev>
 References: <244907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907/commits/c334748b13785042c37842de85a6e07181d51827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907/commits/cfbf318697b3b151b747ea315d6d50a836ed11eb
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We use here a fake stub module called `defaults` which is always disabled to store
-data-only global settings.
+This is a stub direct boot loader anytime someone needs to direct boot something, usecase: QEMU framework.
 ---
- nixos/modules/module-list.nix                 |  2 ++
- nixos/modules/system/boot/loader/defaults.nix | 36 +++++++++++++++++++
- nixos/modules/system/boot/loader/loader.nix   | 11 +-----
- 3 files changed, 39 insertions(+), 10 deletions(-)
- create mode 100644 nixos/modules/system/boot/loader/defaults.nix
+ .../system/boot/loader/direct-boot.nix        | 24 +++++++++++++++++++
+ nixos/modules/virtualisation/qemu-vm.nix      |  6 +++--
+ 2 files changed, 28 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/modules/system/boot/loader/direct-boot.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c7d68134b946..ee77de8b0124 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1466,6 +1466,8 @@
-   ./system/boot/kernel.nix
-   ./system/boot/kexec.nix
-   ./system/boot/loader/bootloaders.nix
-+  ./system/boot/loader/defaults.nix
-+  ./system/boot/loader/direct-boot.nix
-   ./system/boot/loader/efi.nix
-   ./system/boot/loader/generations-dir/generations-dir.nix
-   ./system/boot/loader/generic-extlinux-compatible
-diff --git a/nixos/modules/system/boot/loader/defaults.nix b/nixos/modules/system/boot/loader/defaults.nix
+diff --git a/nixos/modules/system/boot/loader/direct-boot.nix b/nixos/modules/system/boot/loader/direct-boot.nix
 new file mode 100644
-index 000000000000..48f827d69f8d
+index 000000000000..2c33f27cdba6
 --- /dev/null
-+++ b/nixos/modules/system/boot/loader/defaults.nix
-@@ -0,0 +1,36 @@
++++ b/nixos/modules/system/boot/loader/direct-boot.nix
+@@ -0,0 +1,24 @@
 +{ config, lib, utils, ... }:
 +
 +with lib;
 +
++let
++  cfg = config.boot.loader.directBoot;
++in
 +{
 +  meta = {
 +    maintainers = with maintainers; [ raitobezarius ];
 +  };
 +
-+  options.boot.loader.defaults = utils.mkBootLoaderOption {
-+    enable = mkOption {
-+      default = false;
-+      readOnly = true;
-+      type = types.bool;
-+      internal = true;
-+    };
-+
-+    timeout = mkOption {
-+      default = 5;
-+      type = types.nullOr types.int;
-+      description = lib.mdDoc ''
-+        Timeout (in seconds) until bootloader starts the default menu item.
-+        Use `null` to require the user to select an entry.
-+
-+        Not all bootloaders supports timeouts.
-+      '';
-+    };
++  options.boot.loader.directBoot = utils.mkBootLoaderOption {
++    enable = mkEnableOption (lib.mdDoc "a direct boot 'fake bootloader'");
 +  };
 +
-+  config = {
-+    boot.loader.defaults = {
-+      id = "fake-bootloader-for-defaults";
-+      installHook = "";
++  config = mkIf cfg.enable {
++    boot.loader.directBoot = {
++      id = "direct-boot";
++      installHook = "${pkgs.coreutils}/bin/true";
++      supportsInitrdSecrets = mkForce false;
 +    };
 +  };
 +}
-diff --git a/nixos/modules/system/boot/loader/loader.nix b/nixos/modules/system/boot/loader/loader.nix
-index 0e33264271bf..cbdff88db426 100644
---- a/nixos/modules/system/boot/loader/loader.nix
-+++ b/nixos/modules/system/boot/loader/loader.nix
-@@ -6,15 +6,6 @@ with lib;
-   imports = [
-     (mkRenamedOptionModule [ "boot" "loader" "grub" "timeout" ] [ "boot" "loader" "timeout" ])
-     (mkRenamedOptionModule [ "boot" "loader" "gummiboot" "timeout" ] [ "boot" "loader" "timeout" ])
-+    (mkRenamedOptionModule [ "boot" "loader" "timeout" ] [ "boot" "loader" "defaults" "timeout" ])
-   ];
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 3d7f3ccb62f8..db3dcc17b88f 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -1042,11 +1042,13 @@ in
+     # FIXME: make a sense of this mess wrt to multiple ESP present in the system, probably use boot.efiSysMountpoint?
+     boot.loader.grub.device = mkVMOverride (if cfg.useEFIBoot then "nodev" else cfg.bootLoaderDevice);
+     boot.loader.grub.gfxmodeBios = with cfg.resolution; "${toString x}x${toString y}";
++    # This will turn on a stub boot loader
++    # which will turn off the initrd secrets feature
++    # as it cannot work in the absence of a bootloader.
++    boot.loader.directBoot.enable = cfg.directBoot.enable;
+ 
+     boot.initrd.kernelModules = optionals (cfg.useNixStoreImage && !cfg.writableStore) [ "erofs" ];
+ 
+-    boot.loader.supportsInitrdSecrets = mkIf (!cfg.useBootLoader) (mkVMOverride false);
 -
--    options = {
--        boot.loader.timeout =  mkOption {
--            default = 5;
--            type = types.nullOr types.int;
--            description = lib.mdDoc ''
--              Timeout (in seconds) until loader boots the default menu item. Use null if the loader menu should be displayed indefinitely.
--            '';
--        };
--    };
- }
+     boot.initrd.postMountCommands = lib.mkIf (!config.boot.initrd.systemd.enable)
+       ''
+         # Mark this as a NixOS machine.
