@@ -1,27 +1,27 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lua-ansicolors
-Date: Sat, 22 Jul 2023 05:51:26 +0000
-Message-ID: <244771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nhentai: 0.4.16 -> 0.5.3
+Date: Sat, 22 Jul 2023 06:08:07 +0000
+Message-ID: <244690.rc1271254107@nixpkgs.nixlore.dev>
+In-Reply-To: <244690.patch.396c219fec11@nixpkgs.nixlore.dev>
+References: <244690@nixpkgs.nixlore.dev> <244690.patch.396c219fec11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244771
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244690#discussion_r1271254107
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/applications/misc/nhentai/default.nix b/pkgs/applications/misc/nhentai/default.nix
+> @@ -1,13 +1,21 @@
+> [...]
+>  python3Packages.buildPythonApplication rec {
+>    pname = "nhentai";
+> -  version = "0.4.16";
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "sha256-2lzrQqUx3lPM+OAUO/SwT+fAuG7kWmUnTACNUiP7d1M=";
+> +  version = "0.5.3";
+> +  src = fetchFromGitHub {
 
-ANSI terminal color manipulation module for Lua
-
-- [Archlinux](https://aur.archlinux.org/packages/lua-ansicolors)
-
-**Metadata**
-
-* homepage URL: https://github.com/kikito/ansicolors.lua
-* source URL: https://github.com/kikito/ansicolors.lua
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/244771
+Why fetch from GitHub instead of PyPI?
