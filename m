@@ -1,24 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
-Date: Sat, 22 Jul 2023 15:33:07 +0000
-Message-ID: <241537.rc1271310268@nixpkgs.nixlore.dev>
-In-Reply-To: <241537.rc1253394984@nixpkgs.nixlore.dev>
-References: <241537@nixpkgs.nixlore.dev> <241537.rc1253394984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lomiri.geonames: init at 0.3.0
+Date: Sat, 22 Jul 2023 19:20:38 +0000
+Message-ID: <241259.merged.1690053638@nixpkgs.nixlore.dev>
+In-Reply-To: <241259@nixpkgs.nixlore.dev>
+References: <241259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1271310268
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241259
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/anyqt/default.nix b/pkgs/development/python-modules/anyqt/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +}:
-> +
-> +buildPythonPackage rec {
-
-solved
+Merged into master as 61677c946cf82c2f48492ab81fb4d887f8fedccf.
