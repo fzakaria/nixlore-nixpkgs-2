@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] firefox: remove app.partner.nixos
-Date: Sat, 22 Jul 2023 10:39:20 +0000
-Message-ID: <244811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: remove app.partner.nixos
+Date: Sat, 22 Jul 2023 10:39:21 +0000
+Message-ID: <244766.c1646554084@nixpkgs.nixlore.dev>
+In-Reply-To: <244766@nixpkgs.nixlore.dev>
+References: <244766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244766#issuecomment-1646554084
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #244766.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/244811
-base-commit: 4db879a4f7989426c6efaecf492eed329489b0ba
+Successfully created backport PR for `release-23.05`:
+- #244811
