@@ -1,30 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-python-dateutil: 2.8.19.13 -> 2.8.19.14
-Date: Sat, 22 Jul 2023 20:45:06 +0000
-Message-ID: <244901.c1646668459@nixpkgs.nixlore.dev>
-In-Reply-To: <244901@nixpkgs.nixlore.dev>
-References: <244901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
+Date: Sat, 22 Jul 2023 20:45:11 +0000
+Message-ID: <244907.rc1271340920@nixpkgs.nixlore.dev>
+In-Reply-To: <244907.patch.67f46c173ecd@nixpkgs.nixlore.dev>
+References: <244907@nixpkgs.nixlore.dev> <244907.patch.67f46c173ecd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244901#issuecomment-1646668459
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271340920
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -82,6 +82,14 @@ in {
+> [...]
+>      };
+>  
+> +    finalBuilder = mkOption {
+> +      internal = true;
+> +      type = types.package;
+> +      description = lib.mdDoc ''
+> +        The final builder script to install this bootloader.
+> +        '';
 
-  12 packages built:
-
-- python310Packages.cirq
-- python310Packages.cirq-rigetti
-- python310Packages.cirq-rigetti.dist
-- python310Packages.cirq.dist
-- python310Packages.pyquil
-- python310Packages.pyquil.dist
-- python310Packages.types-python-dateutil
-- python310Packages.types-python-dateutil.dist
-- python311Packages.pyquil
-- python311Packages.pyquil.dist
-- python311Packages.types-python-dateutil
-- python311Packages.types-python-dateutil.dist
+```suggestion
+      '';
+```
