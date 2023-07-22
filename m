@@ -1,17 +1,19 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edit: 20180228 -> unstable-2021-04-05
-Date: Sat, 22 Jul 2023 01:16:17 +0000
-Message-ID: <244745.r1541993999@nixpkgs.nixlore.dev>
-In-Reply-To: <244745@nixpkgs.nixlore.dev>
-References: <244745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gambit-chess: init at 0.1.0
+Date: Sat, 22 Jul 2023 01:17:36 +0000
+Message-ID: <244681.c1646368304@nixpkgs.nixlore.dev>
+In-Reply-To: <244681@nixpkgs.nixlore.dev>
+References: <244681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244745#pullrequestreview-1541993999
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244681#issuecomment-1646368304
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 244681` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: majiru <majiru@users.noreply.github.com>
+  1 package built:
+
+- gambit-chess
