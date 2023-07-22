@@ -1,59 +1,54 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python310Packages.botocore: 1.29.79 -> 1.31.9
-Date: Sat, 22 Jul 2023 03:15:36 +0000
-Message-ID: <244753.patch.4784deed0410@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.boto3: 1.26.79 -> 1.28.9
+Date: Sat, 22 Jul 2023 03:15:37 +0000
+Message-ID: <244753.patch.09e66fc4d3e3@nixpkgs.nixlore.dev>
 In-Reply-To: <244753@nixpkgs.nixlore.dev>
 References: <244753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244753/commits/4784deed041041897af13d967527e880b1620e12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244753/commits/09e66fc4d3e31e71b941346e8a62c3852b22ee02
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/boto3/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index f6d62659cdda..303074c1b3ef 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -3,7 +3,6 @@
- , fetchPypi
- , python-dateutil
- , jmespath
--, docutils
- , urllib3
- , pytestCheckHook
- , jsonschema
-@@ -11,17 +10,16 @@
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index 09f0938782a5..e6ac07612c40 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -10,25 +10,26 @@
  
  buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.29.79"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.31.9"; # N.B: if you change this, change boto3 and awscli to a matching version
+   pname = "boto3";
+-  version = "1.26.79"; # N.B: if you change this, change botocore and awscli to a matching version
++  version = "1.28.9"; # N.B: if you change this, change botocore and awscli to a matching version
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-x97UQGK+07kolEz7CeFXjtP+0OTJjeTyM/PCBWqNSR4=";
-+    hash = "sha256-vYSdOslfF4E4Xtgx11OgSj7IcKWdZZgXWq7dcdwrr18=";
+   src = fetchFromGitHub {
+     owner = "boto";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-9Xsng4xZ+IGNZ3ViYVrOyKZdRH6QPSjZALj9Q3HECBU=";
++    hash = "sha256-NkNHA20yn1Q7uoq/EL1Wn8F1fpi1waQujutGIKsnxlI=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    propagatedBuildInputs = [
-     python-dateutil
+     botocore
      jmespath
--    docutils
-     urllib3
-   ];
- 
-@@ -30,8 +28,6 @@ buildPythonPackage rec {
-     jsonschema
+     s3transfer
+-    setuptools
    ];
  
 -  doCheck = true;
 -
-   disabledTestPaths = [
-     # Integration tests require networking
-     "tests/integration"
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
