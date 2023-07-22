@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates 2023-07-18
-Date: Sat, 22 Jul 2023 18:19:55 +0000
-Message-ID: <244135.rc1271328682@nixpkgs.nixlore.dev>
-In-Reply-To: <244135.patch.02cd4de89cb7@nixpkgs.nixlore.dev>
-References: <244135@nixpkgs.nixlore.dev> <244135.patch.02cd4de89cb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 0.9.43 -> 1.0.0
+Date: Sat, 22 Jul 2023 18:22:49 +0000
+Message-ID: <244483.c1646644546@nixpkgs.nixlore.dev>
+In-Reply-To: <244483@nixpkgs.nixlore.dev>
+References: <244483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135#discussion_r1271328682
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244483#issuecomment-1646644546
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-> @@ -3,25 +3,23 @@
-> [...]
->  , pytestCheckHook
->  , jsonschema
->  }:
->  
->  buildPythonPackage rec {
->    pname = "botocore";
-> -  version = "1.29.79"; # N.B: if you change this, change boto3 and awscli to a matching version
-> +  version = "1.31.9"; # N.B: if you change this, change boto3 and awscli to a matching version
-
-Botocore should specify `format`.
+@andresilva any idea why the `x86_64-darwin` test is [failing](https://github.com/NixOS/nixpkgs/pull/244483/checks?check_run_id=15208373101)?
