@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.zarith: 1.12 -> 1.13
-Date: Sat, 22 Jul 2023 18:18:20 +0000
-Message-ID: <244874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.zarith: 1.12 -> 1.13
+Date: Sat, 22 Jul 2023 18:18:21 +0000
+Message-ID: <244874.patch.e985cd4c3b74@nixpkgs.nixlore.dev>
+In-Reply-To: <244874@nixpkgs.nixlore.dev>
+References: <244874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244874/commits/e985cd4c3b74dbfaa55bf4d3447ac1bda2c39409
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ocaml/Zarith/compare/release-1.12...release-1.13
 
 Changelog: https://github.com/ocaml/Zarith/raw/release-1.13/Changes
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244874
-base-commit: 3db5de3ba9909bc8631fe6808638099a5cad0a49
+ pkgs/development/ocaml-modules/zarith/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/zarith/default.nix b/pkgs/development/ocaml-modules/zarith/default.nix
+index 70f0be8c7af8..b260d946ce1e 100644
+--- a/pkgs/development/ocaml-modules/zarith/default.nix
++++ b/pkgs/development/ocaml-modules/zarith/default.nix
+@@ -9,12 +9,12 @@ else
+ 
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-zarith";
+-  version = "1.12";
++  version = "1.13";
+   src = fetchFromGitHub {
+     owner = "ocaml";
+     repo = "Zarith";
+     rev = "release-${version}";
+-    sha256 = "1jslm1rv1j0ya818yh23wf3bb6hz7qqj9pn5fwl45y9mqyqa01s9";
++    sha256 = "sha256-CNVKoJeO3fsmWaV/dwnUA8lgI4ZlxR/LKCXpCXUrpSg=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ocaml findlib ];
+@@ -30,7 +30,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Fast, arbitrary precision OCaml integers";
+-    homepage    = "http://forge.ocamlcore.org/projects/zarith";
++    homepage    = "https://github.com/ocaml/Zarith";
++    changelog   = "https://github.com/ocaml/Zarith/raw/${src.rev}/Changes";
+     license     = licenses.lgpl2;
+     inherit (ocaml.meta) platforms;
+     maintainers = with maintainers; [ thoughtpolice vbgl ];
