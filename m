@@ -1,17 +1,20 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: 3.12.0-beta9 -> 3.12.0-beta10
-Date: Sat, 22 Jul 2023 10:39:05 +0000
-Message-ID: <244641.r1542079963@nixpkgs.nixlore.dev>
-In-Reply-To: <244641@nixpkgs.nixlore.dev>
-References: <244641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] firefox: remove app.partner.nixos
+Date: Sat, 22 Jul 2023 10:39:20 +0000
+Message-ID: <244811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244641#pullrequestreview-1542079963
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244811
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #244766.
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244811
+base-commit: 4db879a4f7989426c6efaecf492eed329489b0ba
