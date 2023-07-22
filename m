@@ -1,27 +1,22 @@
-From: "m-bdf" <m-bdf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waybar: use upstream service file
-Date: Sat, 22 Jul 2023 06:25:16 +0000
-Message-ID: <242728.rc1271255635@nixpkgs.nixlore.dev>
-In-Reply-To: <242728.rc1271116796@nixpkgs.nixlore.dev>
-References: <242728@nixpkgs.nixlore.dev> <242728.rc1271116796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rauth: init at 0.7.2
+Date: Sat, 22 Jul 2023 06:32:23 +0000
+Message-ID: <242558.c1646503923@nixpkgs.nixlore.dev>
+In-Reply-To: <242558@nixpkgs.nixlore.dev>
+References: <242558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242728#discussion_r1271255635
-X-GitHub-Login: m-bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242558#issuecomment-1646503923
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-> @@ -65,28 +68,17 @@ stdenv.mkDerivation rec {
-> [...]
-> +    ++ lib.optional withMediaPlayer gobject-introspection;
->  
-> -  propagatedBuildInputs = lib.optionals withMediaPlayer [
-> -    glib
-> -    playerctl
-> -    python3.pkgs.pygobject3
-> -  ];
-> +  propagatedBuildInputs = lib.optionals withMediaPlayer [ glib playerctl python3.pkgs.pygobject3 ];
+Result of `nixpkgs-review pr 242558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That was just for consistency, should I then change all the other lists in this file?
+  4 packages built:
+
+- python310Packages.rauth
+- python310Packages.rauth.dist
+- python311Packages.rauth
+- python311Packages.rauth.dist
