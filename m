@@ -1,13 +1,13 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Sat, 22 Jul 2023 08:30:35 +0000
-Message-ID: <244326.rc1271267841@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2023 08:35:55 +0000
+Message-ID: <244326.rc1271268415@nixpkgs.nixlore.dev>
 In-Reply-To: <244326.rc1271263303@nixpkgs.nixlore.dev>
 References: <244326@nixpkgs.nixlore.dev> <244326.rc1271263303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271267841
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271268415
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +}:
 > +stdenv.mkDerivation rec {
 
-I did not quite understand how `finalAttrs` work and what it is used for.
+Let me share a couple of useful links regarding this:
+
+History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+
+Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+
+Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
