@@ -1,38 +1,47 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastly: 10.2.2 -> 10.2.3
-Date: Sat, 22 Jul 2023 15:49:49 +0000
-Message-ID: <244851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastly: 10.2.2 -> 10.2.3
+Date: Sat, 22 Jul 2023 15:49:50 +0000
+Message-ID: <244851.patch.dec7d2954471@nixpkgs.nixlore.dev>
+In-Reply-To: <244851@nixpkgs.nixlore.dev>
+References: <244851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244851/commits/dec7d29544716eadebcc0959c846651fd3b09781
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244851
-base-commit: ad274bf46a418c5db3e3e94ef9295f8824fc2729
+ pkgs/misc/fastly/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+index 3b765b55977e..ec6f213d3612 100644
+--- a/pkgs/misc/fastly/default.nix
++++ b/pkgs/misc/fastly/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule rec {
+   pname = "fastly";
+-  version = "10.2.2";
++  version = "10.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "fastly";
+     repo = "cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-reHC3R6RrIDynttu2GqUfZvwMxk9rLBdIR/r9IKhba8=";
++    hash = "sha256-NSXaDPb1cMLDH1Twf/Nc+O/2hfTPobTvR0lzq2JR1EQ=";
+     # The git commit is part of the `fastly version` original output;
+     # leave that output the same in nixpkgs. Use the `.git` directory
+     # to retrieve the commit SHA, and remove the directory afterwards,
+@@ -33,7 +33,7 @@ buildGoModule rec {
+     "cmd/fastly"
+   ];
+ 
+-  vendorHash = "sha256-L8ylw05g8YkabjK5NDICjYCup+FjCz/vFLzVBNX35Dk=";
++  vendorHash = "sha256-mZg/IApgrYLpyWSWWnZE4Yu/K8daWW+phNuq3e/iwog=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
