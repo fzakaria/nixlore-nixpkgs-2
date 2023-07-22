@@ -1,28 +1,27 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/gitea: reconcile module requirements for forgejo
-Date: Sat, 22 Jul 2023 17:42:04 +0000
-Message-ID: <244866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.botocore: 1.29.79 -> 1.31.9
+Date: Sat, 22 Jul 2023 17:43:30 +0000
+Message-ID: <244753.rc1271325208@nixpkgs.nixlore.dev>
+In-Reply-To: <244753.rc1271313901@nixpkgs.nixlore.dev>
+References: <244753@nixpkgs.nixlore.dev> <244753.rc1271313901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244866
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244753#discussion_r1271325208
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since forgejo's release lags behind gitea a bit, the otherwise assumed feature-parity doesn't hold for the period whan gitea has already been updated, but forgejo has not.
+> diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
+> @@ -85,6 +58,39 @@ with localPython.pkgs; buildPythonApplication rec {
+> [...]
+> +    "pathspec"
+> +    "PyYAML"
+> +    "six"
+> +    "termcolor"
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytest
 
-There is an agreement to support forgejo with the nixos/gitea package, in line with forgejo's self-imposed status of drop-in compatibility with gitea: https://github.com/NixOS/nixpkgs/pull/210790#pullrequestreview-1249115932
-
-Since the 1.19 -> 1.20 disparity window caused a temporary incompatibility - around the systemd unit becoming type `notify` - there have been discussions about supporting forgejo in a separate module.
-
-But before conclusions are taken, maybe we can have another look at possible solutions:
-
-- :-1: do nothing and accept that the disparity window may continue to cause tension
-- :+1: fully split the modules
-- ❤️ partially split the modules, with a shared base and forgejo maintainers moving common options from gitea to gitea-common
-- 🚀 keep single module, when updating gitea, also update forgejo to latest compatible rc (which should be available at that point)
-- :tada: Support multiple gitea versions on a module level, to cover the disparity window.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/244866
+good catch, fixed
