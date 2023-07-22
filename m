@@ -1,38 +1,99 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jadx: add desktop item
-Date: Sat, 22 Jul 2023 07:25:51 +0000
-Message-ID: <244785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jadx: add desktop item
+Date: Sat, 22 Jul 2023 07:25:52 +0000
+Message-ID: <244785.patch.4295b1baf2e6@nixpkgs.nixlore.dev>
+In-Reply-To: <244785@nixpkgs.nixlore.dev>
+References: <244785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244785/commits/4295b1baf2e62e70cc1ebd1ef41ab32ee7e3dddd
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244785
-base-commit: 8c07c67537f96f333afe86f867df6b0e63cf838c
+ pkgs/tools/security/jadx/default.nix | 45 +++++++++++++++++++++++++---
+ 1 file changed, 41 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/jadx/default.nix b/pkgs/tools/security/jadx/default.nix
+index 2911c369b0b7..10f67d5f0b35 100644
+--- a/pkgs/tools/security/jadx/default.nix
++++ b/pkgs/tools/security/jadx/default.nix
+@@ -1,4 +1,15 @@
+-{ lib, stdenv, fetchFromGitHub, gradle, jdk, makeWrapper, perl }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, gradle
++, jdk
++, makeWrapper
++, perl
++, imagemagick
++, makeDesktopItem
++, copyDesktopItems
++, desktopToDarwinBundle
++}:
+ 
+ let
+   pname = "jadx";
+@@ -46,10 +57,11 @@ let
+     outputHashMode = "recursive";
+     outputHash = "sha256-QebPRmfLtXy4ZlyKeGC5XNzhMTsYI0X36My+nTFvQpM=";
+   };
+-in stdenv.mkDerivation {
++in stdenv.mkDerivation (finalAttrs: {
+   inherit pname version src;
+ 
+-  nativeBuildInputs = [ gradle jdk makeWrapper ];
++  nativeBuildInputs = [ gradle jdk imagemagick makeWrapper copyDesktopItems ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
+ 
+   # Otherwise, Gradle fails with `java.net.SocketException: Operation not permitted`
+   __darwinAllowLocalNetworking = true;
+@@ -96,14 +108,39 @@ in stdenv.mkDerivation {
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir $out $out/bin
+     cp -R build/jadx/lib $out
+     for prog in jadx jadx-gui; do
+       cp build/jadx/bin/$prog $out/bin
+       wrapProgram $out/bin/$prog --set JAVA_HOME ${jdk.home}
+     done
++
++    for size in 16 32 48; do
++      install -Dm444 \
++        jadx-gui/src/main/resources/logos/jadx-logo-"$size"px.png \
++        $out/share/icons/hicolor/"$size"x"$size"/apps/jadx.png
++    done
++    for size in 64 128 256; do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      convert -resize "$size"x"$size" jadx-gui/src/main/resources/logos/jadx-logo.png $out/share/icons/hicolor/"$size"x"$size"/apps/jadx.png
++    done
++
++    runHook postInstall
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "jadx";
++      desktopName = "JADX";
++      exec = "jadx-gui";
++      icon = "jadx";
++      comment = finalAttrs.meta.description;
++      categories = [ "Development" "Utility" ];
++    })
++  ];
++
+   meta = with lib; {
+     description = "Dex to Java decompiler";
+     longDescription = ''
+@@ -118,4 +155,4 @@ in stdenv.mkDerivation {
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ delroth ];
+   };
+-}
++})
