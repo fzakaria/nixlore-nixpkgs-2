@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nhentai: 0.4.16 -> 0.5.3
-Date: Sat, 22 Jul 2023 22:09:28 +0000
-Message-ID: <244690.rc1271353650@nixpkgs.nixlore.dev>
-In-Reply-To: <244690.rc1271254107@nixpkgs.nixlore.dev>
-References: <244690@nixpkgs.nixlore.dev> <244690.rc1271254107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
+Date: Sat, 22 Jul 2023 22:09:52 +0000
+Message-ID: <244907.rc1271353687@nixpkgs.nixlore.dev>
+In-Reply-To: <244907.patch.9e39d7d98c74@nixpkgs.nixlore.dev>
+References: <244907@nixpkgs.nixlore.dev> <244907.patch.9e39d7d98c74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244690#discussion_r1271353650
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271353687
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nhentai/default.nix b/pkgs/applications/misc/nhentai/default.nix
-> @@ -1,13 +1,21 @@
+> diff --git a/nixos/modules/system/boot/loader/bootloaders.nix b/nixos/modules/system/boot/loader/bootloaders.nix
+> @@ -0,0 +1,69 @@
 > [...]
->  python3Packages.buildPythonApplication rec {
->    pname = "nhentai";
-> -  version = "0.4.16";
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    sha256 = "sha256-2lzrQqUx3lPM+OAUO/SwT+fAuG7kWmUnTACNUiP7d1M=";
-> +  version = "0.5.3";
-> +  src = fetchFromGitHub {
+> +            description = lib.mdDoc "A string describing the bootloader name";
+> +          };
+> +          script = mkOption {
+> +            type = types.package;
+> +            description = lib.mdDoc "An executable script that ...";
+> +          };
+> +        };
+> +      }));
 
-No reason
+this looks like you really want to use submodule type merging instead (like filesystems already do)
