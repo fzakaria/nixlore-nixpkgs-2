@@ -1,12 +1,12 @@
 From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] alire: init at 1.2.2
-Date: Sat, 22 Jul 2023 01:59:11 +0000
-Message-ID: <244743.rc1271218205@nixpkgs.nixlore.dev>
-In-Reply-To: <244743.rc1271216931@nixpkgs.nixlore.dev>
-References: <244743@nixpkgs.nixlore.dev> <244743.rc1271216931@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2023 01:59:46 +0000
+Message-ID: <244743.rc1271218439@nixpkgs.nixlore.dev>
+In-Reply-To: <244743.patch.aed9b5f4eebc@nixpkgs.nixlore.dev>
+References: <244743@nixpkgs.nixlore.dev> <244743.patch.aed9b5f4eebc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244743#discussion_r1271218205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244743#discussion_r1271218439
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,8 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/build-managers/alire/default.nix b/pkgs/development/tools/build-managers/alire/default.nix
 > @@ -0,0 +1,34 @@
-> +{ lib, stdenv, fetchFromGitHub, gprbuild, gnat }:
+> [...]
+> +  pname = "alire";
+> +  version = "1.2.2";
 > +
-> +stdenv.mkDerivation rec {
+> +  src = fetchFromGitHub {
+> +    owner = "alire-project";
+> +    repo = "alire";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-rwNiSXOIIQR1I8wwp1ROVOfEChT6SCa5c6XnTRqekDc=";
 
-This a suggestion based on: https://github.com/NixOS/nixpkgs/pull/242774#discussion_r1263382624
+```suggestion
+    hash = "sha256-rwNiSXOIIQR1I8wwp1ROVOfEChT6SCa5c6XnTRqekDc=";
+```
