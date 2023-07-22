@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] podman: 4.5.1 -> 4.6.0
-Date: Sat, 22 Jul 2023 23:33:08 +0000
-Message-ID: <244931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman: 4.5.1 -> 4.6.0
+Date: Sat, 22 Jul 2023 23:33:09 +0000
+Message-ID: <244931.patch.0497e97ca1f7@nixpkgs.nixlore.dev>
+In-Reply-To: <244931@nixpkgs.nixlore.dev>
+References: <244931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244931/commits/0497e97ca1f76d5e9ba05eb44f7c4de4b9189a49
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,68 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/containers/podman/compare/v4.5.1...v4.6.0
 
 Changelog: https://github.com/containers/podman/blob/v4.6.0/RELEASE_NOTES.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244931
-base-commit: a8ba422f71f83858209f2312e942e71f5c8f7cd3
+ pkgs/applications/virtualization/podman/default.nix    |  6 +++---
+ .../podman/rm-podman-mac-helper-msg.patch              | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index e3af5774c18d..2bb3dc24fb0d 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -40,7 +40,6 @@ let
+     runc
+     crun
+     conmon
+-    slirp4netns
+     fuse-overlayfs
+     util-linux
+     iptables
+@@ -57,18 +56,19 @@ let
+       aardvark-dns
+       catatonit # added here for the pause image and also set in `containersConf` for `init_path`
+       netavark
++      slirp4netns
+     ];
+   };
+ in
+ buildGoModule rec {
+   pname = "podman";
+-  version = "4.5.1";
++  version = "4.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "podman";
+     rev = "v${version}";
+-    hash = "sha256-PG2/iMsr/shLqhuYSvhT1I1kPDh0g0ebnGUHHzA7u5A=";
++    hash = "sha256-8cfEZBYhR5CWkHEpIZ0j011gyV6lnY7z4KgJPJr0MfQ=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/applications/virtualization/podman/rm-podman-mac-helper-msg.patch b/pkgs/applications/virtualization/podman/rm-podman-mac-helper-msg.patch
+index d1fe9bcc9b0a..db6455cab4c1 100644
+--- a/pkgs/applications/virtualization/podman/rm-podman-mac-helper-msg.patch
++++ b/pkgs/applications/virtualization/podman/rm-podman-mac-helper-msg.patch
+@@ -1,9 +1,9 @@
+ diff --git a/pkg/machine/qemu/machine.go b/pkg/machine/qemu/machine.go
+-index 4f25b4d26..8a79862fd 100644
++index a118285f7..d775f0099 100644
+ --- a/pkg/machine/qemu/machine.go
+ +++ b/pkg/machine/qemu/machine.go
+-@@ -1509,11 +1509,6 @@ func (v *MachineVM) waitAPIAndPrintInfo(forwardState apiForwardingState, forward
+- 			case notInstalled:
++@@ -1560,11 +1560,6 @@ func (v *MachineVM) waitAPIAndPrintInfo(forwardState machine.APIForwardingState,
++ 			case machine.NotInstalled:
+  				fmt.Printf("\nThe system helper service is not installed; the default Docker API socket\n")
+  				fmt.Printf("address can't be used by podman. ")
+ -				if helper := findClaimHelper(); len(helper) > 0 {
+@@ -11,6 +11,6 @@ index 4f25b4d26..8a79862fd 100644
+ -					fmt.Printf("\n\tsudo %s install\n", helper)
+ -					fmt.Printf("\tpodman machine stop%s; podman machine start%s\n\n", suffix, suffix)
+ -				}
+- 			case machineLocal:
++ 			case machine.MachineLocal:
+  				fmt.Printf("\nAnother process was listening on the default Docker API socket address.\n")
+- 			case claimUnsupported:
++ 			case machine.ClaimUnsupported:
