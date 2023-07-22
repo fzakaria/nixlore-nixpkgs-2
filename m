@@ -1,40 +1,84 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blueprint-compiler: 0.8.1 -> 0.10.0
-Date: Sat, 22 Jul 2023 10:55:42 +0000
-Message-ID: <244812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blueprint-compiler: 0.8.1 -> 0.10.0
+Date: Sat, 22 Jul 2023 10:55:43 +0000
+Message-ID: <244812.patch.d9543048920d@nixpkgs.nixlore.dev>
+In-Reply-To: <244812@nixpkgs.nixlore.dev>
+References: <244812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244812/commits/d9543048920d344b0762e2772c547ccab1bf6b86
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.gnome.org/jwestman/blueprint-compiler/-/releases/v0.10.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244812
-base-commit: 864961ee34efd4e53d73078b222760fd15c21f8a
+ .../compilers/blueprint/default.nix           | 21 ++++---------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
+index d75d4eeeef16..1e5dea00f4c4 100644
+--- a/pkgs/development/compilers/blueprint/default.nix
++++ b/pkgs/development/compilers/blueprint/default.nix
+@@ -1,10 +1,8 @@
+ { dbus
+ , fetchFromGitLab
+ , gobject-introspection
+-, gtk4
+ , lib
+ , libadwaita
+-, makeFontsConf
+ , meson
+ , ninja
+ , python3
+@@ -14,14 +12,14 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "blueprint-compiler";
+-  version = "0.8.1";
++  version = "0.10.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "jwestman";
+     repo = "blueprint-compiler";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-3lj9BMN5aNujbhhZjObdTOCQfH5ERQCgGqIAw5eZIQc=";
++    hash = "sha256-pPrQc2ID84N+50j/A6VAJAOK+D1hjaokhFckOnOaeTw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,23 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   nativeCheckInputs = [
+-    xvfb-run
+     dbus
+-    gtk4
++    xvfb-run
+   ];
+ 
+-  env = {
+-    # Fontconfig error: Cannot load default config file: No such file: (null)
+-    FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
+-  };
+-
+   doCheck = true;
+ 
+-  preBuild = ''
+-    # Fontconfig error: No writable cache directories
+-    export XDG_CACHE_HOME="$(mktemp -d)"
+-  '';
+-
+   checkPhase = ''
+     runHook preCheck
+ 
+@@ -77,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "A markup language for GTK user interface files";
+     homepage = "https://gitlab.gnome.org/jwestman/blueprint-compiler";
+     license = licenses.lgpl3Plus;
+-    maintainers = with maintainers; [ benediktbroich ranfdev ];
++    maintainers = with maintainers; [ benediktbroich paveloom ranfdev ];
+     platforms = platforms.linux;
+   };
+ })
