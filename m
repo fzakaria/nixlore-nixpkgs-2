@@ -1,196 +1,40 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] writers: introduce data writers
-Date: Sat, 22 Jul 2023 13:31:46 +0000
-Message-ID: <244835.patch.504e42b559d7@nixpkgs.nixlore.dev>
-In-Reply-To: <244835@nixpkgs.nixlore.dev>
-References: <244835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.20.0 -> 1.20.1
+Date: Sat, 22 Jul 2023 13:34:40 +0000
+Message-ID: <244836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244835/commits/504e42b559d74b013e95d93f5fc3868f756fd46b
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244836
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make it easy to write structured data back to disk.
----
- pkgs/build-support/writers/data.nix    | 80 ++++++++++++++++++++++++++
- pkgs/build-support/writers/default.nix | 12 +++-
- pkgs/build-support/writers/test.nix    | 38 +++++++++++-
- 3 files changed, 126 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/build-support/writers/data.nix
 
-diff --git a/pkgs/build-support/writers/data.nix b/pkgs/build-support/writers/data.nix
-new file mode 100644
-index 000000000000..a080f8c29d0e
---- /dev/null
-+++ b/pkgs/build-support/writers/data.nix
-@@ -0,0 +1,80 @@
-+{ lib, runCommandNoCC, dasel }:
-+let
-+  daselBin = lib.getExe dasel;
-+
-+  inherit (lib)
-+    last
-+    optionalString
-+    types
-+    ;
-+in
-+rec {
-+  # Creates a transformer function that writes input data to disk, transformed
-+  # by both the `input` and `output` arguments.
-+  #
-+  # Type: makeDataWriter :: input -> output -> nameOrPath -> data -> (any -> string) -> string -> string -> any -> derivation
-+  #
-+  #   input :: T -> string: function that takes the nix data and returns a string
-+  #   output :: string: script that takes the $inputFile and write the result into $out
-+  #   nameOrPath :: string: if the name contains a / the files gets written to a sub-folder of $out. The derivation name is the basename of this argument.
-+  #   data :: T: the data that will be converted.
-+  #
-+  # Example:
-+  #   writeJSON = makeDataWriter { input = builtins.toJSON; output = "cp $inputPath $out"; };
-+  #   myConfig = writeJSON "config.json" { hello = "world"; }
-+  #
-+  makeDataWriter = { input ? lib.id, output ? "cp $inputPath $out" }: nameOrPath: data:
-+    assert lib.or (types.path.check nameOrPath) (builtins.match "([0-9A-Za-z._])[0-9A-Za-z._-]*" nameOrPath != null);
-+    let
-+      name = last (builtins.split "/" nameOrPath);
-+    in
-+    runCommandNoCC name
-+      {
-+        input = input data;
-+        passAsFile = [ "input" ];
-+      } ''
-+      ${output}
-+
-+      ${optionalString (types.path.check nameOrPath) ''
-+        mv $out tmp
-+        mkdir -p $out/$(dirname "${nameOrPath}")
-+        mv tmp $out/${nameOrPath}
-+      ''}
-+    '';
-+
-+  # Writes the content to text.
-+  #
-+  # Example:
-+  #   writeText "filename.txt" "file content"
-+  writeText = makeDataWriter {
-+    input = toString;
-+    output = "cp $inputPath $out";
-+  };
-+
-+  # Writes the content to a JSON file.
-+  #
-+  # Example:
-+  #   writeJSON "data.json" { hello = "world"; }
-+  writeJSON = makeDataWriter {
-+    input = builtins.toJSON;
-+    output = "${daselBin} -f $inputPath -r json -w json > $out";
-+  };
-+
-+  # Writes the content to a TOML file.
-+  #
-+  # Example:
-+  #   writeTOML "data.toml" { hello = "world"; }
-+  writeTOML = makeDataWriter {
-+    input = builtins.toJSON;
-+    output = "${daselBin} -f $inputPath -r json -w toml > $out";
-+  };
-+
-+  # Writes the content to a YAML file.
-+  #
-+  # Example:
-+  #   writeYAML "data.yaml" { hello = "world"; }
-+  writeYAML = makeDataWriter {
-+    input = builtins.toJSON;
-+    output = "${daselBin} -f $inputPath -r json -w yaml > $out";
-+  };
-+}
-diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-index c26ada8bc571..5ef579422195 100644
---- a/pkgs/build-support/writers/default.nix
-+++ b/pkgs/build-support/writers/default.nix
-@@ -3,8 +3,16 @@
- let
-   aliases = if config.allowAliases then (import ./aliases.nix lib) else prev: {};
- 
--  scriptWriters = import ./scripts.nix { inherit pkgs lib; };
-+  # Writers for JSON-like data structures
-+  dataWriters = import ./data.nix {
-+    inherit lib; inherit (pkgs) runCommandNoCC dasel;
-+  };
- 
--  writers = scriptWriters;
-+  # Writers for scripts
-+  scriptWriters = import ./scripts.nix {
-+    inherit lib pkgs;
-+  };
-+
-+  writers = scriptWriters // dataWriters;
- in
- writers // (aliases writers)
-diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
-index 9484f8bbe31b..2411f8c03a70 100644
---- a/pkgs/build-support/writers/test.nix
-+++ b/pkgs/build-support/writers/test.nix
-@@ -14,7 +14,7 @@ with writers;
- let
-   expectSuccess = test:
-     runCommand "run-${test.name}" {} ''
--      if test "$(${test})" != "success"; then
-+      if [[ "$(${test})" != success ]]; then
-         echo 'test ${test.name} failed'
-         exit 1
-       fi
-@@ -24,11 +24,24 @@ let
- 
-   expectSuccessBin = test:
-     runCommand "run-${test.name}" {} ''
--      if test "$(${lib.getExe test})" != "success"; then
-+      if [[ "$(${lib.getExe test})" != success ]]; then
-         echo 'test ${test.name} failed'
-         exit 1
-       fi
- 
-+      touch $out
-+    '';
-+
-+  expectDataEqual = { file, expected }:
-+    let
-+      expectedFile = writeText "${file.name}-expected" expected;
-+    in
-+    runCommand "run-${file.name}" {} ''
-+      if ! diff -u ${file} ${expectedFile}; then
-+        echo 'test ${file.name} failed'
-+        exit 1
-+      fi
-+
-       touch $out
-     '';
- in
-@@ -235,4 +248,25 @@ lib.recurseIntoAttrs {
-         _ -> print "fail"
-     ''));
-   };
-+
-+  data = {
-+    json = expectDataEqual {
-+      file = writeJSON "data.json" { hello = "world"; };
-+      expected = ''
-+        {
-+          "hello": "world"
-+        }
-+      '';
-+    };
-+
-+    toml = expectDataEqual {
-+      file = writeTOML "data.toml" { hello = "world"; };
-+      expected = "hello = 'world'\n";
-+    };
-+
-+    yaml = expectDataEqual {
-+      file = writeYAML "data.yaml" { hello = "world"; };
-+      expected = "hello: world\n";
-+    };
-+  };
- }
+###### Description of changes
+ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.20.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244836
+base-commit: 12303c652b881435065a98729eb7278313041e49
