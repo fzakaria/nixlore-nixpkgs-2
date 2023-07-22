@@ -1,50 +1,57 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] netsurf.libutf8proc: rewrite
-Date: Sat, 22 Jul 2023 18:28:42 +0000
-Message-ID: <244876.patch.7fe0bb27f1c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] netsurf.libwapcaplet: rewrite
+Date: Sat, 22 Jul 2023 18:28:43 +0000
+Message-ID: <244876.patch.d9dd6a6ef2af@nixpkgs.nixlore.dev>
 In-Reply-To: <244876@nixpkgs.nixlore.dev>
 References: <244876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/7fe0bb27f1c82591572b124fa6f0762e456deb54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/d9dd6a6ef2afa9fca055d880b580ac51b0f96c69
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/netsurf/libutf8proc.nix  | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../browsers/netsurf/libwapcaplet.nix         | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/libutf8proc.nix b/pkgs/applications/networking/browsers/netsurf/libutf8proc.nix
-index 47b53b4781b5..adbd138b2260 100644
---- a/pkgs/applications/networking/browsers/netsurf/libutf8proc.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/libutf8proc.nix
-@@ -5,13 +5,12 @@
+diff --git a/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix b/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
+index 6a2918fa7d95..01c1b6c67f3a 100644
+--- a/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
++++ b/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
+@@ -1,15 +1,16 @@
+-{ lib, stdenv, fetchurl
++{ lib
++, stdenv
++, fetchurl
  , buildsystem
  }:
  
 -stdenv.mkDerivation rec {
 -  pname = "netsurf-${libname}";
--  libname = "libutf8proc";
+-  libname = "libwapcaplet";
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "netsurf-libutf8proc";
-   version = "2.4.0-1";
++  pname = "netsurf-libwapcaplet";
+   version = "0.4.3";
  
    src = fetchurl {
 -    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
-+    url = "http://download.netsurf-browser.org/libs/releases/libutf8proc-${finalAttrs.version}-src.tar.gz";
-     hash = "sha256-AasdaYnBx3VQkNskw/ZOSflcVgrknCa+xRQrrGgCxHI=";
+-    sha256 = "sha256-myqh3W1mRfjpkrNpf9vYfwwOHaVyH6VO0ptITRMWDFw=";
++    url = "http://download.netsurf-browser.org/libs/releases/libwapcaplet-${finalAttrs.version}-src.tar.gz";
++    hash = "sha256-myqh3W1mRfjpkrNpf9vYfwwOHaVyH6VO0ptITRMWDFw=";
    };
  
-@@ -24,11 +23,10 @@ stdenv.mkDerivation rec {
-     "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
-   ];
+   buildInputs = [ buildsystem ];
+@@ -21,11 +22,10 @@ stdenv.mkDerivation rec {
+ 
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=cast-function-type";
  
 -  meta = with lib; {
+-    homepage = "https://www.netsurf-browser.org/projects/${libname}/";
 +  meta = {
-     homepage = "https://www.netsurf-browser.org/";
-     description = "UTF8 Processing library for netsurf browser";
++    homepage = "https://www.netsurf-browser.org/projects/libwapcaplet/";
+     description = "String internment library for netsurf browser";
 -    license = licenses.mit;
 -    maintainers = [ maintainers.vrthra maintainers.AndersonTorres ];
 -    platforms = platforms.linux;
