@@ -1,17 +1,15 @@
 From: "toloveru" <toloveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: kdeconnect: fatal SSL Error: "The Certificate has expired"
-Date: Sat, 22 Jul 2023 17:24:10 +0000
-Message-ID: <240606.c1646634281@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2023 17:30:25 +0000
+Message-ID: <240606.c1646635350@nixpkgs.nixlore.dev>
 In-Reply-To: <240606@nixpkgs.nixlore.dev>
 References: <240606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240606#issuecomment-1646634281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240606#issuecomment-1646635350
 X-GitHub-Login: toloveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I messed with this for hours now, and finally found the solution. I was looking at KDE Connect's source code, strace'd the executable, tried to use KDE Connect on Android, iOS and iPadOS... Hours upon hours wasted on this, and many profanities exclaimed along the way. Eventually I found that it's as easy as selecting the two options below and restarting the app. Hopefully it will help you and possibly others coming across this issue.
-
-![IMG_2959](https://github.com/NixOS/nixpkgs/assets/19938179/0159781f-13dc-497e-8006-d39382664f9c)
+As for the certificates themselves, it's possible that the iOS application only has a certificate validity of 2 years. Meanwhile the Linux application appears to have a validity of 10 years (at least on Debian). I don't know when exactly I purchased my iPhone anymore, but it may be older than the key on my Linux box. The certificate on my Linux box had a validity from 2021-07-19 until 2031-07-19. It appeared to thus still be valid, but the elapsed validity period of 2 years and 3 days seemed very peculiar to me. In the last 3 days, I don't remember using KDE Connect either. So it may be a matter of 2 years exactly. Granted, I purchased my iPad much later, and that one exhibited the same issue. My Android phone meanwhile didn't have KDE Connect installed until today.
