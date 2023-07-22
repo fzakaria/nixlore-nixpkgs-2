@@ -1,44 +1,46 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] electron_23-bin: 23.3.9 -> 23.3.10
-Date: Sat, 22 Jul 2023 19:34:59 +0000
-Message-ID: <244887.patch.11bf8b5dd33a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] electron_24-bin: 24.6.1 -> 24.6.4
+Date: Sat, 22 Jul 2023 19:35:00 +0000
+Message-ID: <244887.patch.fc106afd597b@nixpkgs.nixlore.dev>
 In-Reply-To: <244887@nixpkgs.nixlore.dev>
 References: <244887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244887/commits/11bf8b5dd33aba8397bc456043421dd6de84c597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244887/commits/fc106afd597b5c0997c26b07cf642ab9df8fd1f3
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v23.3.10
+https://github.com/electron/electron/releases/tag/v24.6.2
+https://github.com/electron/electron/releases/tag/v24.6.3
+https://github.com/electron/electron/releases/tag/v24.6.4
 ---
  pkgs/development/tools/electron/binary/default.nix | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index 6e12f5c9be07..2580631ea81d 100644
+index 2580631ea81d..d93802cc633f 100644
 --- a/pkgs/development/tools/electron/binary/default.nix
 +++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -160,13 +160,13 @@ rec {
-     headers = "0h1d2l8wq10myaxa5xjnrnyjrjm7qlj9r4g3nldcqmsy4w468v66";
+@@ -169,13 +169,13 @@ rec {
+     headers = "04118gdcbnrw5np6r74ysqwfcn1kr5xvjm25jndmnzz8cspch6zq";
    };
  
--  electron_23-bin = mkElectron "23.3.9" {
--    armv7l-linux = "ad1a0c91cdb22371bf9ff99f6d407106ac8298517904de84875ce84cc690086a";
--    aarch64-linux = "8d4ba11d1342898e2b7fea24e0053bc2ec81ab62ae2373ca5a458c8c482899b1";
--    x86_64-linux = "10479bacbba8af4a5ff34c856017b5afb6e27bd806014d6632f552659118a833";
--    x86_64-darwin = "e377786bbc647aa9c3cc0015225e58356e4319b3293438f5930c0b99a84cd190";
--    aarch64-darwin = "12f8ee8fe4aabf98c37cecf48d55126b66704304a56239dd9442dc0d1c21d54b";
--    headers = "0j47gh1f89znkvz9hssl043a6bzcmqy6xapvw0ysw4w9my5zaf07";
-+  electron_23-bin = mkElectron "23.3.10" {
-+    armv7l-linux = "dd5e4395b3851c5561058980c883c1cb5871caae521efbd53a356de7e8e58a81";
-+    aarch64-linux = "be0e65b0920f7d6c2d6efbcf1a5bcfde3e677e28a9f743d003b5089b48fdbe7f";
-+    x86_64-linux = "b8f1a743ae5e9e3cc42b00c77eb91343e289a4d2d77d922cc719963ac4629475";
-+    x86_64-darwin = "6a8cb24879677d7997d1cba018e9630dc561d6646d79c7f282a747c85b17df7e";
-+    aarch64-darwin = "f2157e56f2e94c5a6bb8a5727674fb7e3f42c6ab155f9fdc00e7dacc7df20df7";
-+    headers = "04118gdcbnrw5np6r74ysqwfcn1kr5xvjm25jndmnzz8cspch6zq";
+-  electron_24-bin = mkElectron "24.6.1" {
+-    armv7l-linux = "0e2fe8e8e97dd34809a63a5e3bc1d4ade6ba32a55bd90e5826b85970d983d314";
+-    aarch64-linux = "8c17efd4f5d578f6c93ea363fd4ff6e33c03bec298826be0fc32689ddef4c161";
+-    x86_64-linux = "c997469cb935fbe2e4cffe71769358375e69583d757eb2e19fae0ffc125bcac8";
+-    x86_64-darwin = "dfc3a2c003a81bc7b16ee3d677430d19d6a82894672a58f1622fed32590a9751";
+-    aarch64-darwin = "7f2be8bbab8d4990dd86387b98b44d1df6648988ad7835ce4d5fd592f8db1139";
+-    headers = "0wc7q2vdyc22xmi4z3mxbihd6zcrh7hv3silygb4r7j8f25109l9";
++  electron_24-bin = mkElectron "24.6.4" {
++    armv7l-linux = "60a5d3936d86d78b166f0f62fc5de5de6f3250d2ae630886da297e30d2040eb4";
++    aarch64-linux = "d50662a111e72c71596f614cd022ebe928dc2eea6d5060cb8313b19862abe080";
++    x86_64-linux = "c211f38a7e5e46371a358f1db67b927fe340f8478a5fff306c4acc0ffce840f8";
++    x86_64-darwin = "17293a5148c511cd92a6b08872801bd90de01888251a7b99085818511770fc47";
++    aarch64-darwin = "61696d191710e053a1afccb4cd5ee851ad723c90929f0058b8221d1c840a316a";
++    headers = "0nwwrxsrlx6spi1nwnvi6fy451sk38zxvnwkls4c4i9f6nrfsd4f";
    };
  
-   electron_24-bin = mkElectron "24.6.1" {
+   electron_25-bin = mkElectron "25.2.0" {
