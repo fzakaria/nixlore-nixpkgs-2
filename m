@@ -1,17 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "taurr" <taurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nc4nix: apply patch to fix invalid lock entries, update nextcloud packages
-Date: Sat, 22 Jul 2023 07:42:31 +0000
-Message-ID: <239542.r1542064632@nixpkgs.nixlore.dev>
-In-Reply-To: <239542@nixpkgs.nixlore.dev>
-References: <239542@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OrcaSlicer
+Date: Sat, 22 Jul 2023 15:29:44 +0000
+Message-ID: <239390.c1646607501@nixpkgs.nixlore.dev>
+In-Reply-To: <239390@nixpkgs.nixlore.dev>
+References: <239390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239542#pullrequestreview-1542064632
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239390#issuecomment-1646607501
+X-GitHub-Login: taurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Would be really nice to get this one - actually a must in order to use NixOS on my main.
 
-Reviewed-by: onny <onny@users.noreply.github.com>
+Tried using the `DockerBuild.sh` and `DockeeRun.sh` that are part of OrcaSlicer - and even though this is how I use it under Manjaro, it doesn't work here... It builds but doesn't run.
