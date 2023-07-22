@@ -1,75 +1,75 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openssl_3_1: init at 3.1.1
-Date: Sat, 22 Jul 2023 20:00:35 +0000
-Message-ID: <244893.patch.5a881224c5cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] openssl: use hash, add thillux as maintainer
+Date: Sat, 22 Jul 2023 20:00:36 +0000
+Message-ID: <244893.patch.1bd767f56b3b@nixpkgs.nixlore.dev>
 In-Reply-To: <244893@nixpkgs.nixlore.dev>
 References: <244893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244893/commits/5a881224c5cd34deb1f2f8e24140866e66b310fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244893/commits/1bd767f56b3bd666721f0f1ae90328406dcfee37
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenSSL 3.1 is the most recent release to develop against,
-while OpenSSL 3.0 is a LTS release, most developers should
-probably choose now (see:
-https://github.com/openssl/openssl/issues/20722).
-
-Add OpenSSL 3.1.1 in order to allow development against this
-version with Nix.
-
-Currently OpenSSL 3.0 and 3.1 are independent release lines.
-
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- .../development/libraries/openssl/default.nix | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 ++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/openssl/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 2b0d778ef3d7..ca10574be3f2 100644
+index ca10574be3f2..3a420168f0d3 100644
 --- a/pkgs/development/libraries/openssl/default.nix
 +++ b/pkgs/development/libraries/openssl/default.nix
-@@ -275,4 +275,26 @@ in {
-       license = licenses.asl20;
+@@ -18,14 +18,14 @@
+ # files.
+ 
+ let
+-  common = { version, sha256, patches ? [], withDocs ? false, extraMeta ? {} }:
++  common = { version, hash, patches ? [], withDocs ? false, extraMeta ? {} }:
+    stdenv.mkDerivation (finalAttrs: {
+     pname = "openssl";
+     inherit version;
+ 
+     src = fetchurl {
+       url = "https://www.openssl.org/source/${finalAttrs.pname}-${version}.tar.gz";
+-      inherit sha256;
++      inherit hash;
      };
-   };
-+
-+  openssl_3_1 = common {
-+    version = "3.1.1";
-+    sha256 = "sha256-s6phM0IzuFK2PdsEjfGBF3wsZZ651DdgCBGPnAjQdnQ=";
-+    patches = [
-+      ./3.0/nix-ssl-cert-file.patch
-+
-+      # openssl will only compile in KTLS if the current kernel supports it.
-+      # This patch disables build-time detection.
-+      ./3.0/openssl-disable-kernel-detection.patch
-+
-+      (if stdenv.hostPlatform.isDarwin
-+       then ./use-etc-ssl-certs-darwin.patch
-+       else ./use-etc-ssl-certs.patch)
-+    ];
-+
-+    withDocs = true;
-+
-+    extraMeta = with lib; {
-+      license = licenses.asl20;
-+    };
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90f1baa4973c..6f4764f3d7b8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24578,7 +24578,8 @@ with pkgs;
  
-   inherit (callPackages ../development/libraries/openssl { })
-     openssl_1_1
--    openssl_3;
-+    openssl_3
-+    openssl_3_1;
+     inherit patches;
+@@ -222,6 +222,7 @@ let
+       description = "A cryptographic library that implements the SSL and TLS protocols";
+       license = licenses.openssl;
+       mainProgram = "openssl";
++      maintainers = with maintainers; [ thillux ];
+       pkgConfigModules = [
+         "libcrypto"
+         "libssl"
+@@ -238,7 +239,7 @@ in {
+   # and backport this to stable release (23.05).
+   openssl_1_1 = common {
+     version = "1.1.1w";
+-    sha256 = "sha256-zzCYlQy02FOtlcCEHx+cbT3BAtzPys1SHZOSUgi3asg=";
++    hash = "sha256-zzCYlQy02FOtlcCEHx+cbT3BAtzPys1SHZOSUgi3asg=";
+     patches = [
+       ./1.1/nix-ssl-cert-file.patch
  
-   opensubdiv = callPackage ../development/libraries/opensubdiv { };
+@@ -256,7 +257,7 @@ in {
+ 
+   openssl_3 = common {
+     version = "3.0.11";
+-    sha256 = "sha256-s0JdO7SiIY0Gl+tB9/wM3t4BbtGcpJ0Wi3jo2UeIf1U=";
++    hash = "sha256-s0JdO7SiIY0Gl+tB9/wM3t4BbtGcpJ0Wi3jo2UeIf1U=";
+     patches = [
+       ./3.0/nix-ssl-cert-file.patch
+ 
+@@ -278,7 +279,7 @@ in {
+ 
+   openssl_3_1 = common {
+     version = "3.1.1";
+-    sha256 = "sha256-s6phM0IzuFK2PdsEjfGBF3wsZZ651DdgCBGPnAjQdnQ=";
++    hash = "sha256-s6phM0IzuFK2PdsEjfGBF3wsZZ651DdgCBGPnAjQdnQ=";
+     patches = [
+       ./3.0/nix-ssl-cert-file.patch
  
