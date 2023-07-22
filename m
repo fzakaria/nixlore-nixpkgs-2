@@ -1,15 +1,43 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jadx: add desktop item
-Date: Sat, 22 Jul 2023 11:40:54 +0000
-Message-ID: <244785.merged.1690026054@nixpkgs.nixlore.dev>
-In-Reply-To: <244785@nixpkgs.nixlore.dev>
-References: <244785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: 0.8.1 -> 0.10.0
+Date: Sat, 22 Jul 2023 11:43:40 +0000
+Message-ID: <244812.c1646564426@nixpkgs.nixlore.dev>
+In-Reply-To: <244812@nixpkgs.nixlore.dev>
+References: <244812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244785
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244812#issuecomment-1646564426
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64e738ea609c5eeffa3f24c25dc59e5f280f0a79.
+Result of `nixpkgs-review pr 244812` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- textpieces
+
+  21 packages built:
+
+- blueprint-compiler
+- bottles
+- bottles-unwrapped
+- cartridges
+- denaro
+- dialect
+- dynamic-wallpaper
+- elastic
+- giara
+- gnome-extension-manager
+- gnome-solanum
+- gradience
+- halftone
+- health
+- identity
+- imaginer
+- junction
+- raider
+- tangram
+- video-trimmer
+- whatip
