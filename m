@@ -1,19 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartcrop: init at unstable-2023-03-16
-Date: Sat, 22 Jul 2023 14:18:18 +0000
-Message-ID: <244671.c1646594122@nixpkgs.nixlore.dev>
-In-Reply-To: <244671@nixpkgs.nixlore.dev>
-References: <244671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: detect if pipe exists
+Date: Sat, 22 Jul 2023 14:19:30 +0000
+Message-ID: <244789.rc1271302319@nixpkgs.nixlore.dev>
+In-Reply-To: <244789.rc1271298098@nixpkgs.nixlore.dev>
+References: <244789@nixpkgs.nixlore.dev> <244789.rc1271298098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244671#issuecomment-1646594122
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244789#discussion_r1271302319
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -213,6 +213,7 @@ in {
+>          ++ lib.optional cfg.python.enable (pkgs.python3.withPackages cfg.python.extraPackages)
+>          ++ lib.optional config.virtualisation.libvirtd.enable (config.virtualisation.libvirtd.package);
+>        environment = {
+> +        NETDATA_PIPENAME = "/tmp/netdata-ipc";
 
-  1 package built:
-
-- smartcrop
+How did you test this PR?
