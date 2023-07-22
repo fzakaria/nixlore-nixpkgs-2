@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] linux_xanmod, linux_xanmod_latest: 2023-07-21
-Date: Sat, 22 Jul 2023 18:36:39 +0000
-Message-ID: <244880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-07-21
+Date: Sat, 22 Jul 2023 18:36:40 +0000
+Message-ID: <244707.c1646647367@nixpkgs.nixlore.dev>
+In-Reply-To: <244707@nixpkgs.nixlore.dev>
+References: <244707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244707#issuecomment-1646647367
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #244707.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/244880
-base-commit: 0ee595490f5b1d181cccc17928aa250faf4b91c1
+Successfully created backport PR for `release-23.05`:
+- #244880
