@@ -1,73 +1,44 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] netsurf.libnslog: rewrite
+Subject: [PATCH 1/2] pru: remove rec
 Date: Sat, 22 Jul 2023 18:28:37 +0000
-Message-ID: <244876.patch.8e6f9ac7a152@nixpkgs.nixlore.dev>
-In-Reply-To: <244876@nixpkgs.nixlore.dev>
-References: <244876@nixpkgs.nixlore.dev>
+Message-ID: <244877.patch.300f65ed0c12@nixpkgs.nixlore.dev>
+In-Reply-To: <244877@nixpkgs.nixlore.dev>
+References: <244877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/8e6f9ac7a152b343546612b3936c572aa9e88bf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244877/commits/300f65ed0c12644c715532e954c36ff3099a539c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/netsurf/libnslog.nix  | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ pkgs/tools/text/pru/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/libnslog.nix b/pkgs/applications/networking/browsers/netsurf/libnslog.nix
-index 7189f1c591b3..f9243ec56888 100644
---- a/pkgs/applications/networking/browsers/netsurf/libnslog.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/libnslog.nix
-@@ -1,18 +1,27 @@
--{ lib, stdenv, fetchurl, pkg-config, bison, flex
-+{ lib
-+, stdenv
-+, fetchurl
-+, bison
-+, flex
-+, pkg-config
- , buildsystem
+diff --git a/pkgs/tools/text/pru/default.nix b/pkgs/tools/text/pru/default.nix
+index 26e743442486..ba228c6b6e0a 100644
+--- a/pkgs/tools/text/pru/default.nix
++++ b/pkgs/tools/text/pru/default.nix
+@@ -3,7 +3,7 @@
+ , bundlerUpdateScript
  }:
  
--stdenv.mkDerivation rec {
--  pname = "netsurf-${libname}";
--  libname = "libnslog";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "netsurf-libnslog";
-   version = "0.1.3";
- 
-   src = fetchurl {
--    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
--    sha256 = "sha256-/JjcqdfvpnCWRwpdlsAjFG4lv97AjA23RmHHtNsEU9A=";
-+    url = "http://download.netsurf-browser.org/libs/releases/libnslog-${finalAttrs.version}-src.tar.gz";
-+    hash = "sha256-/JjcqdfvpnCWRwpdlsAjFG4lv97AjA23RmHHtNsEU9A=";
+-bundlerApp rec {
++bundlerApp {
+   pname = "pru";
+   gemdir = ./.;
+   exes = [ "pru" ];
+@@ -16,9 +16,9 @@ bundlerApp rec {
+       higher-level replacement of typical text processing tools (like sed, awk,
+       grep etc.).
+     '';
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ AndersonTorres ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
    };
  
--  nativeBuildInputs = [ pkg-config bison flex ];
-+  nativeBuildInputs = [
-+    bison
-+    flex
-+    pkg-config
-+  ];
-+
-   buildInputs = [ buildsystem ];
- 
-   makeFlags = [
-@@ -20,11 +29,10 @@ stdenv.mkDerivation rec {
-     "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://www.netsurf-browser.org/";
-     description = "NetSurf Parametric Logging Library";
--    license = licenses.isc;
--    maintainers = [ maintainers.samueldr maintainers.AndersonTorres ];
--    platforms = platforms.linux;
-+    license = lib.licenses.isc;
-+    inherit (buildsystem.meta) maintainers platforms;
-   };
--}
-+})
+-  passthru.updateScript = bundlerUpdateScript pname;
++  passthru.updateScript = bundlerUpdateScript "pru";
+ }
