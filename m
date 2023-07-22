@@ -1,95 +1,83 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/tests/boot/iso-media: init
-Date: Sat, 22 Jul 2023 23:39:37 +0000
-Message-ID: <244933.patch.d867c6f39f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/system/boot/firmware/uefi-compatibility: init
+Date: Sat, 22 Jul 2023 23:39:38 +0000
+Message-ID: <244933.patch.34cf2350961a@nixpkgs.nixlore.dev>
 In-Reply-To: <244933@nixpkgs.nixlore.dev>
 References: <244933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244933/commits/d867c6f39f49a69d1ca1e9e0f17f07a6537ce827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244933/commits/34cf2350961af11df954f49769b0484763e79019
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a new boot test using the new bootloader API and modern NixOS test API but not the latest!
----
- nixos/tests/boot/iso-media.nix | 69 ++++++++++++++++++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 nixos/tests/boot/iso-media.nix
+This is an UEFI compatibility layer and the first example of "firmware platform" control in nixpkgs.
 
-diff --git a/nixos/tests/boot/iso-media.nix b/nixos/tests/boot/iso-media.nix
+Here, this U-Boot will act as firmware to boot UEFI bootloaders.
+In practice, it will be used implicitly by nixos/system/boot/loader/bootloaders.nix to install
+U-Boot as a bootloader.
+---
+ .../boot/firmware/uefi-compatibility.md       |  5 +++
+ .../boot/firmware/uefi-compatibility.nix      | 40 +++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 nixos/modules/system/boot/firmware/uefi-compatibility.md
+ create mode 100644 nixos/modules/system/boot/firmware/uefi-compatibility.nix
+
+diff --git a/nixos/modules/system/boot/firmware/uefi-compatibility.md b/nixos/modules/system/boot/firmware/uefi-compatibility.md
 new file mode 100644
-index 000000000000..c122e13f421c
+index 000000000000..3fb6f5040b92
 --- /dev/null
-+++ b/nixos/tests/boot/iso-media.nix
-@@ -0,0 +1,69 @@
-+{ system ? builtins.currentSystem,
-+  config ? {},
-+  pkgs ? import ../../.. { inherit system config; }
-+}:
++++ b/nixos/modules/system/boot/firmware/uefi-compatibility.md
+@@ -0,0 +1,5 @@
++# UEFI compatibility layer {#sec-uefi-compatibility-layer}
 +
-+with import ../../lib/testing-python.nix { inherit system pkgs; };
-+with pkgs.lib;
++This is the implementation of RFC 153 "Non-legacy boot NixOS", it provides
++an optional UEFI compatibility layer based on U-Boot to make
++the current system works like it is on an UEFI-enabled system.
+diff --git a/nixos/modules/system/boot/firmware/uefi-compatibility.nix b/nixos/modules/system/boot/firmware/uefi-compatibility.nix
+new file mode 100644
+index 000000000000..b4c1564271de
+--- /dev/null
++++ b/nixos/modules/system/boot/firmware/uefi-compatibility.nix
+@@ -0,0 +1,40 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
 +
 +let
-+  iso =
-+    (import ../../lib/eval-config.nix {
-+      inherit system;
-+      modules = [
-+        ../../modules/installer/cd-dvd/installation-cd-minimal.nix
-+        ../../modules/testing/test-instrumentation.nix
-+      ];
-+    }).config.system.build.isoImage;
-+
-+  makeBootTest = name: bootloaders: extraMachineConfig:
-+      makeTest {
-+        name = "boot-" + name + "-with-${concatStringsSep "," bootloaders}";
-+        nodes.machine = {
-+          imports = [ extraMachineConfig ];
-+
-+          boot.loader.enabled = mkForce bootloaders;
-+
-+          virtualisation.useBootLoader = true;
-+          virtualisation.memorySize = 768;
-+        };
-+        testScript =
-+          ''
-+            machine.start()
-+            machine.wait_for_unit("multi-user.target")
-+            machine.succeed("nix store verify --no-trust -r --option experimental-features nix-command /run/current-system")
-+
-+            with subtest("Check whether the channel got installed correctly"):
-+                machine.succeed("nix-instantiate --dry-run '<nixpkgs>' -A hello")
-+                machine.succeed("nix-env --dry-run -iA nixos.procps")
-+
-+            machine.shutdown()
-+          '';
-+        };
-+
-+    makeBootMediaTests = bootloaders: {
-+      uefiCdrom = makeBootTest "uefi-cdrom" bootloaders {
-+        virtualisation.useEFIBoot = true;
-+        virtualisation.qemu.options = [ "cdrom=${iso}/iso/${iso.isoName}" ];
-+      };
-+
-+      uefiUsb = makeBootTest "uefi-usb" bootloaders {
-+        virtualisation.useEFIBoot = true;
-+        virtualisation.qemu.options = [ "usb=${iso}/iso/${iso.isoName}" ];
-+      };
-+
-+  } // optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
-+      biosCdrom = makeBootTest "bios-cdrom" bootloaders {
-+        virtualisation.qemu.options = [ "cdrom=${iso}/iso/${iso.isoName}" ];
-+      };
-+
-+      biosUsb = makeBootTest "bios-usb" bootloaders {
-+        virtualisation.qemu.options = [ "usb=${iso}/iso/${iso.isoName}" ];
-+      };
-+    };
-+
++  supportedArchitecture =
++    let platform = config.nixpkgs.stdenv.hostPlatform;
++    in platform == "x86_64-linux" || platform == "i686-linux";
++  suggestedUBoot = {
++    "x86_64-linux" = pkgs.ubootQemuX86;
++    "i686-linux" = pkgs.ubootQemuX86;
++  }.${config.nixpkgs.stdenv.hostPlatform};
 +in
-+  {
-+    grub-only = makeBootMediaTests [ "grub" ];
-+    hybrid = makeBootMediaTests [ "grub" "systemd-boot" ];
-+  }
++{
++  meta = {
++    maintainers = with maintainers; [ raitobezarius ];
++    doc = ./uefi-compatibility.md;
++  };
++
++  options = {
++    boot.firmware.uefi-compatibility = {
++      enable = mkEnableOption "the UEFI compatibility layer shim with U-Boot";
++      package = mkOption {
++        type = types.package;
++        defaultText = "if x86_64 or i686 then ubootQemuX86 else nothing";
++        exampleText = "pkgs.ubootPine64";
++        description = lib.mdDoc ''
++          Provide an U-Boot package as a compatibility layer,
++          by default, it aims to choose one based on your architecture,
++          if it cannot make a sensible choice based on your
++          architecture, you will need to provide it yourself.
++        '';
++      } // lib.optional supportedArchitecture { default = suggestedUBoot; };
++    };
++  };
++
++  config = mkIf cfg.enable {
++
++  };
++}
