@@ -1,38 +1,36 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_simplotask:_1.9.0_=E2=86=92_1.9.2?=
-Date: Sat, 22 Jul 2023 17:00:58 +0000
-Message-ID: <244858.patch.d91dc038f1a8@nixpkgs.nixlore.dev>
-In-Reply-To: <244858@nixpkgs.nixlore.dev>
-References: <244858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alire: init at 1.2.2
+Date: Sat, 22 Jul 2023 17:04:00 +0000
+Message-ID: <244743.rc1271320752@nixpkgs.nixlore.dev>
+In-Reply-To: <244743.patch.aed9b5f4eebc@nixpkgs.nixlore.dev>
+References: <244743@nixpkgs.nixlore.dev> <244743.patch.aed9b5f4eebc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244858/commits/d91dc038f1a869206e7ad915bee1c93b47640182
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244743#discussion_r1271320752
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/simplotask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/alire/default.nix b/pkgs/development/tools/build-managers/alire/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A catalog of ready-to-use Ada/SPARK libraries plus a command-line tool (alr) to obtain, build, and incorporate them into your own projects";
+> +    homepage = "https://alire.ada.dev";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ atalii ];
+> +  };
 
-diff --git a/pkgs/tools/admin/simplotask/default.nix b/pkgs/tools/admin/simplotask/default.nix
-index 556b98add36a..11e19cf99b54 100644
---- a/pkgs/tools/admin/simplotask/default.nix
-+++ b/pkgs/tools/admin/simplotask/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "simplotask";
--  version = "1.9.0";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "umputun";
-     repo = "spot";
-     rev = "v${version}";
--    hash = "sha256-8QlxZ41t7tbi1Z5wjEp6BcjgVFoywM5T5PQGlImZWMk=";
-+    hash = "sha256-cUsxkp/cWA7odhPli00rVodX2FjM0xCl7g/uOlJQl3Y=";
-   };
- 
-   vendorHash = null;
+```suggestion
+  meta = {
+    description = "A source-based package manager for the Ada and SPARK programming languages";
+    homepage = "https://alire.ada.dev";
+    changelog = "https://github.com/alire-project/alire/releases/tag/v${finalAttrs.version}";
+    license = lib.licenses.gpl3Only;
+    maintainers = with lib.maintainers; [ atalii ];
+    platforms = lib.platforms.unix;
+  };
+```
