@@ -1,27 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vst" <vst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Sat, 22 Jul 2023 09:14:09 +0000
-Message-ID: <244326.rc1271272310@nixpkgs.nixlore.dev>
-In-Reply-To: <244326.rc1271263303@nixpkgs.nixlore.dev>
-References: <244326@nixpkgs.nixlore.dev> <244326.rc1271263303@nixpkgs.nixlore.dev>
+Subject: Re: Docker fails to run containers
+Date: Sat, 22 Jul 2023 09:21:46 +0000
+Message-ID: <244159.c1646539906@nixpkgs.nixlore.dev>
+In-Reply-To: <244159@nixpkgs.nixlore.dev>
+References: <244159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271272310
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244159#issuecomment-1646539906
+X-GitHub-Login: vst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rtfm/gtk-docs.nix b/pkgs/applications/misc/rtfm/gtk-docs.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +, fetchFromGitHub
-> +, gi-docgen
-> +, gobject-introspection
-> +, libadwaita
-> +, gtk4
-> +, pango
-> +}:
-> +stdenv.mkDerivation rec {
+I have updated my nixos-23.05 channel that is supposed to have received backported fix by now:
 
-I'll review it when I'm back on a decent laptop
+https://nixpk.gs/pr-tracker.html?pr=244310
+
+However, I still get the same error. I may be missing something, though.
+
+Currently, I am using the (not) so yummy hack to soothe the pain:
+
+```sh
+docker context create localhost --docker "host=ssh://localhost"
+```
+
+.., and then:
+
+```sh
+docker --context localhost run -it hello-world
+```
