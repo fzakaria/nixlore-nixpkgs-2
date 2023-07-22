@@ -1,50 +1,46 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] electron_25-bin: 25.2.0 -> 25.3.1, electron_24-bin: 24.6.1 -> 24.6.4, electron_23-bin: 23.3.9 -> 23.3.10, electron_22-bin: 22.3.15 -> 22.3.18
-Date: Sat, 22 Jul 2023 19:34:57 +0000
-Message-ID: <244887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] electron_22-bin: 22.3.15 -> 22.3.18
+Date: Sat, 22 Jul 2023 19:34:58 +0000
+Message-ID: <244887.patch.e77fef57bece@nixpkgs.nixlore.dev>
+In-Reply-To: <244887@nixpkgs.nixlore.dev>
+References: <244887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244887/commits/e77fef57bece969269823870ad85da4d7719e9d9
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/electron/electron/releases/tag/v22.3.16
 https://github.com/electron/electron/releases/tag/v22.3.17
 https://github.com/electron/electron/releases/tag/v22.3.18
-
-https://github.com/electron/electron/releases/tag/v23.3.10
-
-https://github.com/electron/electron/releases/tag/v24.6.2
-https://github.com/electron/electron/releases/tag/v24.6.3
-https://github.com/electron/electron/releases/tag/v24.6.4
-
-https://github.com/electron/electron/releases/tag/v25.3.0
-https://github.com/electron/electron/releases/tag/v25.3.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244887
-base-commit: 61677c946cf82c2f48492ab81fb4d887f8fedccf
+ pkgs/development/tools/electron/binary/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
+index 9eb8475cee9b..6e12f5c9be07 100644
+--- a/pkgs/development/tools/electron/binary/default.nix
++++ b/pkgs/development/tools/electron/binary/default.nix
+@@ -151,13 +151,13 @@ rec {
+     headers = "0zvwd3gz5y3yq5jgkswnarv75j05lfaz58w37fidq5aib1hi50hn";
+   };
+ 
+-  electron_22-bin = mkElectron "22.3.15" {
+-    armv7l-linux = "b1df49670162f4333e320e39626f50aeae8a0a44a4fd7c68ecddce997f7ac369";
+-    aarch64-linux = "4e1e1ca892d7812b2bfead0757f448549907a60204f7ff275e6b912a7d7691f9";
+-    x86_64-linux = "4c8a12045a7d49488a404a7e09f2fdd342a2755fe8300f3c709715a043d8944c";
+-    x86_64-darwin = "5eb5eb0cc4e0253a3e5bbe0f054040b5b9ba8eb0761ff51f74a8a462a3c81f63";
+-    aarch64-darwin = "1f047a4a136761d93c2ed9080dc8000aa7d48d0dbd7cd001c72834650a6d8511";
+-    headers = "106j087n4z8w8y749hdi4zyc7x7a0dzhw2jmk937frm9qzivjzb1";
++  electron_22-bin = mkElectron "22.3.18" {
++    armv7l-linux = "109cd957e64c728bd1b921385250d413c9546c7ba44d191a9e6a62ea39eb093b";
++    aarch64-linux = "4857d182cffb853b0c85c96e4e99d20316f95068398b7ac5424641e1f2263465";
++    x86_64-linux = "8b65f6c6b960dd6bc52acbb0fc54f232dfa8a9d6ed0e1504ee6baf346c90598b";
++    x86_64-darwin = "d3ecd733a174b8fd16927285f9e9f3a5d401c29578619a6c12aec5c3845d0d51";
++    aarch64-darwin = "a11c41f2b1e740e77fccc1e2e299e89f370cd8153420976c1b16628733969af4";
++    headers = "0h1d2l8wq10myaxa5xjnrnyjrjm7qlj9r4g3nldcqmsy4w468v66";
+   };
+ 
+   electron_23-bin = mkElectron "23.3.9" {
