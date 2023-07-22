@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwise: 0.43 -> 0.50
-Date: Sat, 22 Jul 2023 18:09:28 +0000
-Message-ID: <244870.patch.2e203e05735c@nixpkgs.nixlore.dev>
-In-Reply-To: <244870@nixpkgs.nixlore.dev>
-References: <244870@nixpkgs.nixlore.dev>
+Subject: pkgsCross.aarch64-multiplatform.gcc13 (and other cross-builds) fail to build due to gcc version mismatch
+Date: Sat, 22 Jul 2023 18:10:10 +0000
+Message-ID: <244871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244870/commits/2e203e05735c4736ec03971305ef98067c528fc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244871
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bitwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`pkgsCross.aarch64-multiplatform.gcc13` fails to build on `x86_64-linux`.
 
-diff --git a/pkgs/tools/misc/bitwise/default.nix b/pkgs/tools/misc/bitwise/default.nix
-index fc6f58ca2f4e..e9443f25c0a9 100644
---- a/pkgs/tools/misc/bitwise/default.nix
-+++ b/pkgs/tools/misc/bitwise/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwise";
--  version = "0.43";
-+  version = "0.50";
- 
-   src = fetchFromGitHub {
-     owner = "mellowcandle";
-     repo = "bitwise";
-     rev = "v${version}";
--    sha256 = "18sz7bfpq83s2zhw7c35snz6k3b6rzad2mmfq2qwmyqwypbp1g7l";
-+    sha256 = "sha256-x+ky1X0c0bQZnkNvNNuXN2BoMDtDSCt/8dBAG92jCCQ=";
-   };
- 
-   buildInputs = [ ncurses readline ];
+### Steps To Reproduce
+
+```
+$  nix build --no-link nixpkgs#pkgsCross.aarch64-multiplatform.gcc13 -L
+...
+gcc-aarch64-unknown-linux-gnu> make[2]: *** [../../../gcc-13.1.0/libgcc/shared-object.mk:14: extendbfsf2.o] Error 1
+gcc-aarch64-unknown-linux-gnu> make[2]: *** Waiting for unfinished jobs....
+gcc-aarch64-unknown-linux-gnu> In file included from ../../../gcc-13.1.0/libgcc/soft-fp/trunctfbf2.c:30:
+gcc-aarch64-unknown-linux-gnu> ../../../gcc-13.1.0/libgcc/soft-fp/brain.h:62:1: error: unable to emulate 'BF'
+gcc-aarch64-unknown-linux-gnu>    62 | typedef float BFtype __attribute__ ((mode (BF)));
+gcc-aarch64-unknown-linux-gnu>       | ^~~~~~~
+```
+
+### Expected behavior
+Build should succeed.
+
+### Additional context
+
+I think the main cause is that cross-compiler version used to cross-build `gcc` does not match: cross-building `gcc-13` requires `gcc-13` cross-compiler presence. The build uses `gcc-12` (without recently added bfloat support).
+
+Similar kind of problem happens whee we try to build `nixpkgs#pkgsCross.aarch64-multiplatform.gcc11` where newly added warning in `gcc12` trigger `-Werror=` failures on `gcc-11`.
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.3, NixOS, 23.11 (Tapir), 23.11.20230722.0b411c1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - channels(root): `""`
+ - channels(slyfox): `""`
+ - nixpkgs: `/run/current-system/sw/share/nixos-flakes/inputs/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244871
