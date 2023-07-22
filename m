@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/28] Merge release-23.05 into staging-next-23.05
-Date: Sat, 22 Jul 2023 17:54:07 +0000
-Message-ID: <244867.patch.8da2f3b49ed3@nixpkgs.nixlore.dev>
-In-Reply-To: <244867@nixpkgs.nixlore.dev>
-References: <244867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.botocore: 1.29.79 -> 1.31.9
+Date: Sat, 22 Jul 2023 17:57:23 +0000
+Message-ID: <244753.merged.1690048643@nixpkgs.nixlore.dev>
+In-Reply-To: <244753@nixpkgs.nixlore.dev>
+References: <244753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244867/commits/8da2f3b49ed36a4f05d314f2f0164b0b4b8ea7c0
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244753
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8da2f3b49ed36a4f05d314f2f0164b0b4b8ea7c0 is a merge and has no patch of its own.]
+Merged into python-updates as acfe910dd0f2d71638451f3e20d3af43910c17dd.
