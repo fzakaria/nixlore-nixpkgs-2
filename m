@@ -1,73 +1,61 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] netsurf.libhubbub: rewrite
-Date: Sat, 22 Jul 2023 18:28:33 +0000
-Message-ID: <244876.patch.f1776c618620@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] netsurf.libnsbmp: rewrite
+Date: Sat, 22 Jul 2023 18:28:34 +0000
+Message-ID: <244876.patch.980292860793@nixpkgs.nixlore.dev>
 In-Reply-To: <244876@nixpkgs.nixlore.dev>
 References: <244876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/f1776c618620f7b5ec8a4ede66b4877fcfe73f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/9802928607932c20a29b8b822b42b515f5d078e3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/netsurf/libhubbub.nix | 28 +++++++++++--------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ .../networking/browsers/netsurf/libnsbmp.nix  | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/libhubbub.nix b/pkgs/applications/networking/browsers/netsurf/libhubbub.nix
-index 9fd04904c8e9..29a312928092 100644
---- a/pkgs/applications/networking/browsers/netsurf/libhubbub.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/libhubbub.nix
-@@ -1,30 +1,35 @@
--{ lib, stdenv, fetchurl, pkg-config, perl
+diff --git a/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix b/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix
+index 24790c477d4e..9ae8dafa1b0d 100644
+--- a/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix
++++ b/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix
+@@ -1,18 +1,21 @@
+-{ lib, stdenv, fetchurl, pkg-config
 +{ lib
 +, stdenv
 +, fetchurl
-+, perl
 +, pkg-config
  , buildsystem
- , libparserutils
  }:
  
 -stdenv.mkDerivation rec {
 -  pname = "netsurf-${libname}";
--  libname = "libhubbub";
+-  libname = "libnsbmp";
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "netsurf-libhubbub";
-   version = "0.3.7";
++  pname = "netsurf-libnsbmp";
+   version = "0.1.6";
  
    src = fetchurl {
 -    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
--    sha256 = "sha256-nnriU+bJBp51frmtTkhG84tNtSwMoBUURqn6Spd3NbY=";
-+    url = "http://download.netsurf-browser.org/libs/releases/libhubbub-${finalAttrs.version}-src.tar.gz";
-+    hash = "sha256-nnriU+bJBp51frmtTkhG84tNtSwMoBUURqn6Spd3NbY=";
+-    sha256 = "sha256-ecSTZfhg7UUb/EEJ7d7I3j6bfOWjvgaVlr0qoZJ5Mk8=";
++    url = "http://download.netsurf-browser.org/libs/releases/libnsbmp-${finalAttrs.version}-src.tar.gz";
++    hash = "sha256-ecSTZfhg7UUb/EEJ7d7I3j6bfOWjvgaVlr0qoZJ5Mk8=";
    };
  
    nativeBuildInputs = [ pkg-config ];
 +
-   buildInputs = [
-     perl
-+    buildsystem
-     libparserutils
--    buildsystem ];
-+  ];
+   buildInputs = [ buildsystem ];
  
    makeFlags = [
-     "PREFIX=$(out)"
+@@ -20,11 +23,10 @@ stdenv.mkDerivation rec {
      "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
    ];
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://www.netsurf-browser.org/projects/hubbub/";
-     description = "HTML5 parser library for netsurf browser";
-     longDescription = ''
-@@ -37,8 +42,7 @@ stdenv.mkDerivation rec {
-       parse all markup, both valid and invalid. As a result, Hubbub parses web
-       content well.
-     '';
+     homepage = "https://www.netsurf-browser.org/";
+     description = "BMP Decoder for netsurf browser";
 -    license = licenses.mit;
 -    maintainers = [ maintainers.vrthra maintainers.AndersonTorres ];
 -    platforms = platforms.linux;
