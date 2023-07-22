@@ -1,52 +1,29 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pru: rewrite
-Date: Sat, 22 Jul 2023 22:12:56 +0000
-Message-ID: <244918.patch.cbf63ff1f67e@nixpkgs.nixlore.dev>
-In-Reply-To: <244918@nixpkgs.nixlore.dev>
-References: <244918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
+Date: Sat, 22 Jul 2023 22:13:06 +0000
+Message-ID: <244907.rc1271353889@nixpkgs.nixlore.dev>
+In-Reply-To: <244907.patch.9e39d7d98c74@nixpkgs.nixlore.dev>
+References: <244907@nixpkgs.nixlore.dev> <244907.patch.9e39d7d98c74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244918/commits/cbf63ff1f67ee137e36e4cd6e9b89cb6d7f4dd7c
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271353889
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- remove `rec`
-- remove `with lib`
----
- pkgs/tools/text/pru/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/bootloaders.nix b/nixos/modules/system/boot/loader/bootloaders.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +      description = lib.mdDoc ''
+> +        An attribute set of builder for any potential bootloader.
+> +        This is set internally by each bootloader with their
+> +        final system boot builder script.
+> +      '';
+> +    };
+> +    boot.loader.enabled = mkOption {
+> +      type = types.listOf (types.enum [ "systemd-boot" "grub" ]); # TODO: this will break the doc evaluation? (builtins.attrNames cfg.builders));
 
-diff --git a/pkgs/tools/text/pru/default.nix b/pkgs/tools/text/pru/default.nix
-index 26e743442486..5126c6dc0e27 100644
---- a/pkgs/tools/text/pru/default.nix
-+++ b/pkgs/tools/text/pru/default.nix
-@@ -3,12 +3,12 @@
- , bundlerUpdateScript
- }:
- 
--bundlerApp rec {
-+bundlerApp {
-   pname = "pru";
-   gemdir = ./.;
-   exes = [ "pru" ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/grosser/pru";
-     description = "Pipeable Ruby";
-     longDescription = ''
-@@ -16,9 +16,9 @@ bundlerApp rec {
-       higher-level replacement of typical text processing tools (like sed, awk,
-       grep etc.).
-     '';
--    license = licenses.mit;
--    maintainers = with maintainers; [ AndersonTorres ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-   };
- 
--  passthru.updateScript = bundlerUpdateScript pname;
-+  passthru.updateScript = bundlerUpdateScript "pru";
- }
+is the order even important? if it's not we could just enforce that every loader adds an `enable` option.
+
+the docs problem can be avoided by setting the final type description to something like ``list of available loaders (eg `systemd-boot`)``
