@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] reaper: use ffmpeg4
-Date: Sat, 22 Jul 2023 04:20:54 +0000
-Message-ID: <244759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reaper: use ffmpeg4
+Date: Sat, 22 Jul 2023 04:20:55 +0000
+Message-ID: <244759.patch.b296ca537c40@nixpkgs.nixlore.dev>
+In-Reply-To: <244759@nixpkgs.nixlore.dev>
+References: <244759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244759/commits/b296ca537c4049043f2ecd102e30eda1747ba19e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #242197.
+Fixes #240294
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 59d0262238425b045996933672bd1537c61f929e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244759
-base-commit: e09b68b8c2122d43aab39a3e8cd53124ae203dd1
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f151a92aa1c0..4edc4ce2bcf9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33838,6 +33838,7 @@ with pkgs;
+ 
+   reaper = callPackage ../applications/audio/reaper {
+     jackLibrary = libjack2; # Another option is "pipewire.jack".
++    ffmpeg = ffmpeg_4-headless;
+   };
+ 
+   recapp = callPackage ../applications/video/recapp { };
