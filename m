@@ -1,27 +1,34 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
-Date: Fri, 21 Jul 2023 21:44:56 +0000
-Message-ID: <237838.rc1271130877@nixpkgs.nixlore.dev>
-In-Reply-To: <237838.rc1270937400@nixpkgs.nixlore.dev>
-References: <237838@nixpkgs.nixlore.dev> <237838.rc1270937400@nixpkgs.nixlore.dev>
+Subject: Re: vscode/vscodium: Random crashes
+Date: Sat, 22 Jul 2023 04:35:53 +0000
+Message-ID: <237978.c1646453308@nixpkgs.nixlore.dev>
+In-Reply-To: <237978@nixpkgs.nixlore.dev>
+References: <237978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1271130877
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1646453308
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -36,6 +43,104 @@ let
-> [...]
-> +    };
-> +
-> +  upgradeOptions = upgrade: {
-> +    options = {
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs."postgresql_${defaultPackageVersion}";
-> +        defaultText = literalExpression ''pkgs.postgresql_${defaultPackageVersion}'';
+Maybe related to discoveries [here](https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1646373750) and [here](https://github.com/NixOS/nixpkgs/issues/159267#issuecomment-1646352449) at least worth checking out.
 
-Your opinion is valuable and your are one of the maintainer, so I prefer we follow you here.
+Seems to be not solved for me with codium on 1.80.1.23194 with the mentioned bug from @Kiskae if it is/was not a mix of both issues.
+
+Will try [this](https://github.com/NixOS/nixpkgs/issues/159267#issuecomment-1037372237) for vscodium with the [most promising option](https://github.com/NixOS/nixpkgs/issues/159267#issuecomment-1646352449) (resetting NIXOS_OZONE_WL and adding --use-gl=desktop) for codium and report back. Also planning in switching back for testing to vscode shortly (maybe a day or a few) to see if there are differences.
+
+What I currently use (in home.packages):
+```
+    # https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1646453308
+    (pkgs.writeShellApplication {
+      name = "codium-237978";
+      text = "env -u NIXOS_OZONE_WL ${config.programs.vscode.package}/bin/codium --use-gl=desktop";
+    })
+    (pkgs.makeDesktopItem {
+      name = "VSCodium";
+      exec = "codium-237978";
+      desktopName = "VSCodium";
+    })
+```
+different name to avoid bin name-collision, desktop-file duplicates at least in rofi but that's okay for temp-fix for me.
