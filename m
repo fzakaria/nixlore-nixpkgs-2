@@ -1,79 +1,104 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.magic-filter: init at 1.0.10
-Date: Sat, 22 Jul 2023 20:48:25 +0000
-Message-ID: <244909.patch.029a3f43989f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiogram: init at 2.25.1
+Date: Sat, 22 Jul 2023 20:48:26 +0000
+Message-ID: <244909.patch.6baf91f97429@nixpkgs.nixlore.dev>
 In-Reply-To: <244909@nixpkgs.nixlore.dev>
 References: <244909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244909/commits/029a3f43989febc3b2f9b5dbbfbc7f51edaf1894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244909/commits/6baf91f97429f39dcd9445d08ad772c9c6b1daaa
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/magic-filter/default.nix   | 40 +++++++++++++++++++
+ .../python-modules/aiogram/default.nix        | 65 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/magic-filter/default.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiogram/default.nix
 
-diff --git a/pkgs/development/python-modules/magic-filter/default.nix b/pkgs/development/python-modules/magic-filter/default.nix
+diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
 new file mode 100644
-index 000000000000..8a3a0fff574d
+index 000000000000..ab5499f7ae96
 --- /dev/null
-+++ b/pkgs/development/python-modules/magic-filter/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/aiogram/default.nix
+@@ -0,0 +1,65 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
 +, pytestCheckHook
-+, hatchling
++, aiohttp
++, aiohttp-socks
++, aioredis
++, aresponses
++, babel
++, certifi
++, magic-filter
++, pytest-asyncio
++, pytest-lazy-fixture
++, redis
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "magic-filter";
-+  version = "1.0.10";
-+  format = "pyproject";
++  pname = "aiogram";
++  version = "2.25.1";
++  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "aiogram";
-+    repo = "magic-filter";
++    repo = "aiogram";
 +    rev = "v${version}";
-+    hash = "sha256-mHqq/ci8uMACNutwmxKX1nrl3nTSnSyU2x1VxzWxqzM=";
++    hash = "sha256-g8nuvna7DpXElvjBehnGKHUsrf+nyQcoKNnyR59RALo=";
 +  };
 +
-+  nativeBuildInputs = [
-+    hatchling
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "aiohttp>=3.8.0,<3.9.0" "aiohttp" \
++      --replace "Babel>=2.9.1,<2.10.0" "Babel" \
++      --replace "magic-filter>=1.0.9" "magic-filter"
++  '';
++
++  propagatedBuildInputs = [
++    aiohttp
++    babel
++    certifi
++    magic-filter
 +  ];
 +
 +  nativeCheckInputs = [
++    aiohttp-socks
++    aioredis
++    aresponses
++    pytest-asyncio
++    pytest-lazy-fixture
 +    pytestCheckHook
++    redis
 +  ];
 +
-+  pythonImportsCheck = [ "magic_filter" ];
++  pythonImportsCheck = [ "aiogram" ];
 +
 +  meta = with lib; {
-+    description = "Magic filter based on dynamic attribute getter";
-+    homepage = "https://github.com/aiogram/magic-filter";
-+    changelog = "https://github.com/aiogram/magic-filter/releases/tag/v${version}";
++    description = "Modern and fully asynchronous framework for Telegram Bot API";
++    homepage = "https://github.com/aiogram/aiogram";
++    changelog = "https://github.com/aiogram/aiogram/releases/tag/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ sikmir ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3fcb689e1474..08a8c461668c 100644
+index 08a8c461668c..7087a60caf88 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6149,6 +6149,8 @@ self: super: with self; {
+@@ -194,6 +194,8 @@ self: super: with self; {
  
-   magicgui = callPackage ../development/python-modules/magicgui { };
+   aiogithubapi = callPackage ../development/python-modules/aiogithubapi { };
  
-+  magic-filter = callPackage ../development/python-modules/magic-filter { };
++  aiogram = callPackage ../development/python-modules/aiogram { };
 +
-   magic-wormhole = callPackage ../development/python-modules/magic-wormhole { };
+   aioharmony = callPackage ../development/python-modules/aioharmony { };
  
-   magic-wormhole-mailbox-server = callPackage ../development/python-modules/magic-wormhole-mailbox-server { };
+   aiohomekit = callPackage ../development/python-modules/aiohomekit { };
