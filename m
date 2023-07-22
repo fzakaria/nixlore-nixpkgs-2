@@ -1,29 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
-Date: Sat, 22 Jul 2023 22:13:06 +0000
-Message-ID: <244907.rc1271353889@nixpkgs.nixlore.dev>
-In-Reply-To: <244907.patch.9e39d7d98c74@nixpkgs.nixlore.dev>
-References: <244907@nixpkgs.nixlore.dev> <244907.patch.9e39d7d98c74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nhentai: 0.4.16 -> 0.5.3
+Date: Sat, 22 Jul 2023 22:13:44 +0000
+Message-ID: <244690.rc1271353912@nixpkgs.nixlore.dev>
+In-Reply-To: <244690.rc1271254107@nixpkgs.nixlore.dev>
+References: <244690@nixpkgs.nixlore.dev> <244690.rc1271254107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271353889
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244690#discussion_r1271353912
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/bootloaders.nix b/nixos/modules/system/boot/loader/bootloaders.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/applications/misc/nhentai/default.nix b/pkgs/applications/misc/nhentai/default.nix
+> @@ -1,13 +1,21 @@
 > [...]
-> +      description = lib.mdDoc ''
-> +        An attribute set of builder for any potential bootloader.
-> +        This is set internally by each bootloader with their
-> +        final system boot builder script.
-> +      '';
-> +    };
-> +    boot.loader.enabled = mkOption {
-> +      type = types.listOf (types.enum [ "systemd-boot" "grub" ]); # TODO: this will break the doc evaluation? (builtins.attrNames cfg.builders));
+>  python3Packages.buildPythonApplication rec {
+>    pname = "nhentai";
+> -  version = "0.4.16";
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "sha256-2lzrQqUx3lPM+OAUO/SwT+fAuG7kWmUnTACNUiP7d1M=";
+> +  version = "0.5.3";
+> +  src = fetchFromGitHub {
 
-is the order even important? if it's not we could just enforce that every loader adds an `enable` option.
-
-the docs problem can be avoided by setting the final type description to something like ``list of available loaders (eg `systemd-boot`)``
+I tried fetching from pypi, but the build fails. I think this is the reason why the package was not automatically updated by the bot (r-ryantm)
