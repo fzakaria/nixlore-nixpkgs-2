@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init: chromium darwin
-Date: Sat, 22 Jul 2023 22:12:32 +0000
-Message-ID: <244152.r1542156761@nixpkgs.nixlore.dev>
-In-Reply-To: <244152@nixpkgs.nixlore.dev>
-References: <244152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2023-07-18
+Date: Sat, 22 Jul 2023 22:51:44 +0000
+Message-ID: <244135.c1646686287@nixpkgs.nixlore.dev>
+In-Reply-To: <244135@nixpkgs.nixlore.dev>
+References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#pullrequestreview-1542156761
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135#issuecomment-1646686287
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Much simpler this way, I think making a new package was for the best.
+~When testing on macOS, I found that we need to fix `python310Packages.rpds-py` through https://github.com/NixOS/nixpkgs/pull/244926, because `python310Packages.jsonschema` now requires it.~
