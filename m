@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscli2: 2.12.7 -> 2.13.2
-Date: Sat, 22 Jul 2023 15:21:49 +0000
-Message-ID: <243806.merged.1690039309@nixpkgs.nixlore.dev>
-In-Reply-To: <243806@nixpkgs.nixlore.dev>
-References: <243806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] openssl_3: apply patch for CVE-2023-2975
+Date: Sat, 22 Jul 2023 17:09:57 +0000
+Message-ID: <243938.merged.1690045797@nixpkgs.nixlore.dev>
+In-Reply-To: <243938@nixpkgs.nixlore.dev>
+References: <243938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243806
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243938
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18f0e246a4357e8a1054324d464cd0ffd378f92b.
+Merged into staging-23.05 as c9589f43c0dab2d288498f3de61231a67f4e785f.
