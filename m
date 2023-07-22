@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/gitea: set service type to `notify`"
-Date: Sat, 22 Jul 2023 15:44:34 +0000
-Message-ID: <244843.r1542110860@nixpkgs.nixlore.dev>
-In-Reply-To: <244843@nixpkgs.nixlore.dev>
-References: <244843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchvision-bin: fix aarch64-darwin build
+Date: Sat, 22 Jul 2023 15:44:51 +0000
+Message-ID: <244716.merged.1690040691@nixpkgs.nixlore.dev>
+In-Reply-To: <244716@nixpkgs.nixlore.dev>
+References: <244716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244843#pullrequestreview-1542110860
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244716
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-With this easy change we can easily support both gitea and forgejo
+Merged into master as b12c5027928c79cd048d9b54569ed3c81471ad5f.
