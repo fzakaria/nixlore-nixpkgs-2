@@ -1,36 +1,54 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] lib/modules: colored warnings for obsolete options
-Date: Sat, 22 Jul 2023 20:41:24 +0000
-Message-ID: <244907.patch.8360555a936b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] nixos/system/boot/bootloaders: assert at least one bootloader
+Date: Sat, 22 Jul 2023 20:41:25 +0000
+Message-ID: <244907.patch.3daf96c784c2@nixpkgs.nixlore.dev>
 In-Reply-To: <244907@nixpkgs.nixlore.dev>
 References: <244907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907/commits/8360555a936bec2dad9e7e79c577d8fba02bcf82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907/commits/3daf96c784c275e6ef73819e4cf3d512cdbe893d
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When an option was used with a mkRenamedOptionModule, the warning was not red.
-
-This uses `lib.warn` instead of a manual `builtins.trace`.
+This ensures the system is not dysfunctional, even in cases of "no bootloader", e.g. direct boot.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- lib/modules.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/system/boot/loader/bootloaders.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 0c484fa684aa..83391ae8a710 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1121,7 +1121,7 @@ let
-     inherit from to;
-     visible = false;
-     warn = true;
--    use = builtins.trace "Obsolete option `${showOption from}' is used. It was renamed to `${showOption to}'.";
-+    use = lib.warn "Obsolete option `${showOption from}' is used. It was renamed to `${showOption to}'.";
+diff --git a/nixos/modules/system/boot/loader/bootloaders.nix b/nixos/modules/system/boot/loader/bootloaders.nix
+index f1949524ffe5..3a7df352de55 100644
+--- a/nixos/modules/system/boot/loader/bootloaders.nix
++++ b/nixos/modules/system/boot/loader/bootloaders.nix
+@@ -2,9 +2,10 @@
+ let
+   inherit (lib) literalMD mkOption filterAttrs types mkIf;
+   loaders = config.boot.loader;
++  enabledBootloaders = filterAttrs (utils.enabledBootloader options.boot.loader) loaders;
+   foldEnabledBootloaders = fn: start:
+     lib.lists.foldl fn start
+-    (builtins.attrValues (filterAttrs (utils.enabledBootloader options.boot.loader) loaders));
++    (builtins.attrValues enabledBootloaders);
+ in
+ {
+   meta = {
+@@ -26,6 +27,16 @@ in
    };
  
-   mkRenamedOptionModuleWith = {
+   config = {
++    assertions = [
++      {
++        assertion = builtins.length (builtins.attrValues enabledBootloaders) > 0;
++        message = ''A NixOS system require a bootloader setup to be built.
++          Consider enabling the direct bootloader if you are booted via external means, e.g. QEMU, containers.
++          Or, use one of the standard available bootloader.
++          '';
++      }
++    ];
++
+     system.build = let
+       composedInnerBuilderScript =
+         foldEnabledBootloaders (script: builder: ''
