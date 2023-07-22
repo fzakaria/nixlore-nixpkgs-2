@@ -1,27 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Sat, 22 Jul 2023 12:53:10 +0000
-Message-ID: <244326.rc1271293165@nixpkgs.nixlore.dev>
-In-Reply-To: <244326.rc1271286125@nixpkgs.nixlore.dev>
-References: <244326@nixpkgs.nixlore.dev> <244326.rc1271286125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netsurf.browser: add the infamous -fcommon compiler flag
+Date: Sat, 22 Jul 2023 12:55:09 +0000
+Message-ID: <244435.merged.1690030509@nixpkgs.nixlore.dev>
+In-Reply-To: <244435@nixpkgs.nixlore.dev>
+References: <244435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271293165
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244435
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rtfm/default.nix b/pkgs/applications/misc/rtfm/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +  crystal-docs = fetchurl {
-> +    url = "https://github.com/crystal-lang/crystal/releases/download/${crystal_doc_version}/crystal-${crystal_doc_version}-docs.tar.gz";
-> +    hash = "sha256-OC36durhxEh/OYztjS4r9JSqpqL8f8At7+bFXQQrzhM=";
-> +  };
-> +
-> +  patches = [
-> +    ./make.patch
-
-Sure
+Merged into master as 030420030dcd00238420e628d39ab96fcbc12213.
