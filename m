@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Fri, 21 Jul 2023 19:51:15 +0000
-Message-ID: <235024.c1646171721@nixpkgs.nixlore.dev>
-In-Reply-To: <235024@nixpkgs.nixlore.dev>
-References: <235024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: init at 0.3.1
+Date: Sat, 22 Jul 2023 18:57:58 +0000
+Message-ID: <234672.c1646650829@nixpkgs.nixlore.dev>
+In-Reply-To: <234672@nixpkgs.nixlore.dev>
+References: <234672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#issuecomment-1646171721
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234672#issuecomment-1646650829
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's do one last nixpkgs-review with the latest changes and then check with jsoncpp maintainers @ttuegel @cpages if they have any concerns?
+Hello, very nice work. I have tested a bit and it seems to me that not all tests are failing.
+
+Don't you think we should only disable the failing tests ?
