@@ -1,16 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retroarch: prefer wrapper over patch
-Date: Sat, 22 Jul 2023 17:19:49 +0000
-Message-ID: <244861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retroarch: prefer wrapper over patch
+Date: Sat, 22 Jul 2023 17:19:50 +0000
+Message-ID: <244861.patch.fbab0d0d31da@nixpkgs.nixlore.dev>
+In-Reply-To: <244861@nixpkgs.nixlore.dev>
+References: <244861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244861/commits/fbab0d0d31dad1fcac897c23fdb4af36e8c08766
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 * Remove the nixpkgs specific patch and configure the install paths
   to assets and core info with the wrapper. (The path to the cores
@@ -20,28 +20,109 @@ Content-Transfer-Encoding: 8bit
   they make little sense to keep now.
 * Keep passing --disable-update_assets and --disable-update_core_info
   configure flags, as I think nixpkgs users prefer a declarative setup.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244861
-base-commit: f18b8ec8c6924dc8395b0d865420f5dfe5d9fd9e
+ .../emulators/retroarch/default.nix           | 12 -------
+ ...-libretro_info_path-assets_directory.patch | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  7 ++--
+ 3 files changed, 3 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/retroarch/use-default-values-for-libretro_info_path-assets_directory.patch
+
+diff --git a/pkgs/applications/emulators/retroarch/default.nix b/pkgs/applications/emulators/retroarch/default.nix
+index ba1bfe28b2a3..2abbdb1c46ef 100644
+--- a/pkgs/applications/emulators/retroarch/default.nix
++++ b/pkgs/applications/emulators/retroarch/default.nix
+@@ -2,8 +2,6 @@
+ , stdenv
+ , nixosTests
+ , enableNvidiaCgToolkit ? false
+-, withAssets ? false
+-, withCoreInfo ? false
+ , withGamemode ? stdenv.isLinux
+ , withVulkan ? stdenv.isLinux
+ , withWayland ? stdenv.isLinux
+@@ -61,10 +59,6 @@ stdenv.mkDerivation rec {
+     rev = "v${version}";
+   };
+ 
+-  patches = [
+-    ./use-default-values-for-libretro_info_path-assets_directory.patch
+-  ];
+-
+   nativeBuildInputs = [ pkg-config wrapQtAppsHook ] ++
+     lib.optional withWayland wayland ++
+     lib.optional (runtimeLibs != [ ]) makeWrapper;
+@@ -109,14 +103,8 @@ stdenv.mkDerivation rec {
+     "--enable-systemmbedtls"
+     "--disable-builtinzlib"
+     "--disable-builtinflac"
+-  ] ++
+-  lib.optionals withAssets [
+     "--disable-update_assets"
+-    "--with-assets_dir=${retroarch-assets}/share"
+-  ] ++
+-  lib.optionals withCoreInfo [
+     "--disable-update_core_info"
+-    "--with-core_info_dir=${libretro-core-info}/share"
+   ] ++
+   lib.optionals stdenv.isLinux [
+     "--enable-dbus"
+diff --git a/pkgs/applications/emulators/retroarch/use-default-values-for-libretro_info_path-assets_directory.patch b/pkgs/applications/emulators/retroarch/use-default-values-for-libretro_info_path-assets_directory.patch
+deleted file mode 100644
+index 7ef7f439ecd1..000000000000
+--- a/pkgs/applications/emulators/retroarch/use-default-values-for-libretro_info_path-assets_directory.patch
++++ /dev/null
+@@ -1,34 +0,0 @@
+-From 6960855a0cdfd671d214030260b340a73878af52 Mon Sep 17 00:00:00 2001
+-From: Thiago Kenji Okada <thiagokokada@gmail.com>
+-Date: Fri, 23 Dec 2022 21:42:15 +0000
+-Subject: [PATCH] Use default values for libretro_info_path/assets_directories
+-
+----
+- configuration.c | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/configuration.c b/configuration.c
+-index d9ab8370c4..15b575d8a2 100644
+---- a/configuration.c
+-+++ b/configuration.c
+-@@ -1483,7 +1483,7 @@ static struct config_path_setting *populate_settings_path(
+-    SETTING_PATH("core_options_path",
+-          settings->paths.path_core_options, false, NULL, true);
+-    SETTING_PATH("libretro_info_path",
+--         settings->paths.path_libretro_info, false, NULL, true);
+-+         settings->paths.path_libretro_info, false, NULL, false);
+-    SETTING_PATH("content_database_path",
+-          settings->paths.path_content_database, false, NULL, true);
+-    SETTING_PATH("cheat_database_path",
+-@@ -1539,7 +1539,7 @@ static struct config_path_setting *populate_settings_path(
+-    SETTING_PATH("core_assets_directory",
+-          settings->paths.directory_core_assets, true, NULL, true);
+-    SETTING_PATH("assets_directory",
+--         settings->paths.directory_assets, true, NULL, true);
+-+         settings->paths.directory_assets, true, NULL, false);
+-    SETTING_PATH("dynamic_wallpapers_directory",
+-          settings->paths.directory_dynamic_wallpapers, true, NULL, true);
+-    SETTING_PATH("thumbnails_directory",
+--- 
+-2.38.1
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 951b7b41e4df..576f1416d21d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2672,12 +2672,11 @@ with pkgs;
+       { inherit retroarch settings; };
+ 
+   retroarch = wrapRetroArch {
+-    retroarch = retroarchBare.override {
+-      withAssets = true;
+-      withCoreInfo = true;
+-    };
++    retroarch = retroarchBare;
+     settings = {
++      assets_directory = "${retroarch-assets}/share/retroarch/assets";
+       joypad_autoconfig_dir = "${retroarch-joypad-autoconfig}/share/libretro/autoconfig";
++      libretro_info_path = "${libretro-core-info}/share/retroarch/cores";
+     };
+   };
+ 
