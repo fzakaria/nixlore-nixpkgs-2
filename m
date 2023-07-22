@@ -1,19 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargo-unused-features is installed as "unused-features"
-Date: Sat, 22 Jul 2023 15:52:12 +0000
-Message-ID: <244815.c1646613914@nixpkgs.nixlore.dev>
-In-Reply-To: <244815@nixpkgs.nixlore.dev>
-References: <244815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/gitea: set service type to `notify`"
+Date: Sat, 22 Jul 2023 15:52:51 +0000
+Message-ID: <244843.c1646614022@nixpkgs.nixlore.dev>
+In-Reply-To: <244843@nixpkgs.nixlore.dev>
+References: <244843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244815#issuecomment-1646613914
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244843#issuecomment-1646614022
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be an intentional decision by upstream
+> Can we please not hastily revert things because they broke something somewhere else when we alternatives like making things conditional? Thanks
 
-https://github.com/TimonPost/cargo-unused-features/commit/472ecca1708f7a7e764d1251fb847d65b12fd4db#diff-2e9d962a08321605940b5a657135052fbcef87b5e360662bb527c96d9a615542R30
-
-The binary is named `unused-features`, but the repository (and the package) is named `cargo-unused-features`
+No, reverts are fine whenever they break something because they were merged hastily.
