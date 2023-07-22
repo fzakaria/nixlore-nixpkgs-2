@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.botocore: 1.29.79 -> 1.31.9
-Date: Sat, 22 Jul 2023 16:09:13 +0000
-Message-ID: <244753.r1542113366@nixpkgs.nixlore.dev>
-In-Reply-To: <244753@nixpkgs.nixlore.dev>
-References: <244753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fiona: 1.9.4 -> 1.9.4.post1
+Date: Sat, 22 Jul 2023 16:10:15 +0000
+Message-ID: <244845.merged.1690042215@nixpkgs.nixlore.dev>
+In-Reply-To: <244845@nixpkgs.nixlore.dev>
+References: <244845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244753#pullrequestreview-1542113366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244845
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you retarget to python-updates?
+Merged into master as a9bb103100a2d7912b49c40b3de5d37e9d56159a.
