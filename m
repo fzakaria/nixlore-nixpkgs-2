@@ -1,31 +1,24 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hostapd: possible regression in the NixOS module
-Date: Sat, 22 Jul 2023 02:11:30 +0000
-Message-ID: <244376.c1646383297@nixpkgs.nixlore.dev>
-In-Reply-To: <244376@nixpkgs.nixlore.dev>
-References: <244376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] twingate client: 1.0.60 -> 1.0.83
+Date: Sat, 22 Jul 2023 02:18:07 +0000
+Message-ID: <244164.c1646384994@nixpkgs.nixlore.dev>
+In-Reply-To: <244164@nixpkgs.nixlore.dev>
+References: <244164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244376#issuecomment-1646383297
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244164#issuecomment-1646384994
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lovely Realtek drivers...
+This is something I find to be very weird...
+```
+/nix/store/fzy88hs1y81jfn55ffrh23hch2443zqz-twingate-1.0.83+88994
+[kranzes@pongo ~/devel/nixpkgs]$ (twingate) ./result/bin/twingate --version
+Twingate 1.0.60.47219 | 0.130.0
+[kranzes@pongo ~/devel/nixpkgs]$ (twingate) ./result/bin/twingated --version
+1.0.83+88917
+```
 
-Le sam. 22 juil. 2023 à 04:09, Rishi Desai ***@***.***> a
-écrit :
-
-> Yeah that was it, just tested it locally and adding AF_PACKET made it
-> work. I'll throw up a PR to resolve this
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/244376#issuecomment-1646382009>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACMZRB3PEJSZNK4UPUN6M3XRMY4RANCNFSM6AAAAAA2QF2RUM>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+With the current version in nixpkgs the `twingate` and `twingated` versions do match.
