@@ -1,40 +1,58 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] netsurf: refactor
-Date: Sat, 22 Jul 2023 18:28:27 +0000
-Message-ID: <244876@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] netsurf: rewrite
+Date: Sat, 22 Jul 2023 18:28:28 +0000
+Message-ID: <244876.patch.ab8cfc7756c4@nixpkgs.nixlore.dev>
+In-Reply-To: <244876@nixpkgs.nixlore.dev>
+References: <244876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/ab8cfc7756c43c59cd08107808ae1b301d9b3ca0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-To a more modern style.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To make the expression more clean and modern.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244876
-base-commit: 7d4892c6876d2ed772042c31471da64f97e488a4
+ .../networking/browsers/netsurf/default.nix   | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/netsurf/default.nix b/pkgs/applications/networking/browsers/netsurf/default.nix
+index 409ab80ce3ac..36bfe10d5d24 100644
+--- a/pkgs/applications/networking/browsers/netsurf/default.nix
++++ b/pkgs/applications/networking/browsers/netsurf/default.nix
+@@ -1,20 +1,23 @@
+ { lib, pkgs }:
+ 
+-lib.makeScope pkgs.newScope (self: with self; {
++lib.makeScope pkgs.newScope (self:
++  let
++    inherit (self) callPackage;
++  in {
+   # ui can be: gtk2, gtk3, sixel, framebuffer. Note that console display (sixel)
+   # requires a terminal that supports `sixel` capabilities, such as mlterm
+   # or xterm -ti 340
+   ui = "gtk3";
+-  uilib =
+-    if ui == "gtk2" ||
+-       ui == "gtk3" ||
+-       ui == "framebuffer" then ui
+-    else if ui == "sixel" then "framebuffer"
+-    else null; # Never will happen
+-  SDL =
+-    if ui == "sixel" then pkgs.SDL_sixel
+-    else if ui == "framebuffer" then pkgs.SDL
+-    else null;
++  uilib = {
++    "framebuffer" = "framebuffer";
++    "gtk2" = "gtk2";
++    "gtk3" = "gtk3";
++    "sixel" = "framebuffer";
++  }.${self.ui} or null; # Null will never happen
++  SDL = {
++    "sixel" = pkgs.SDL_sixel;
++    "framebuffer" = pkgs.SDL;
++  }.${self.ui} or null;
+ 
+   browser = callPackage ./browser.nix { };
+ 
