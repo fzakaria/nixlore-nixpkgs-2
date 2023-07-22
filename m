@@ -1,29 +1,19 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "cdmistman" <cdmistman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alire: init at 1.2.2
-Date: Sat, 22 Jul 2023 01:59:46 +0000
-Message-ID: <244743.rc1271218439@nixpkgs.nixlore.dev>
-In-Reply-To: <244743.patch.aed9b5f4eebc@nixpkgs.nixlore.dev>
-References: <244743@nixpkgs.nixlore.dev> <244743.patch.aed9b5f4eebc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bun: 0.6.14 -> 0.7.0
+Date: Sat, 22 Jul 2023 02:03:09 +0000
+Message-ID: <244746.c1646378877@nixpkgs.nixlore.dev>
+In-Reply-To: <244746@nixpkgs.nixlore.dev>
+References: <244746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244743#discussion_r1271218439
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244746#issuecomment-1646378877
+X-GitHub-Login: cdmistman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/alire/default.nix b/pkgs/development/tools/build-managers/alire/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  pname = "alire";
-> +  version = "1.2.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "alire-project";
-> +    repo = "alire";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-rwNiSXOIIQR1I8wwp1ROVOfEChT6SCa5c6XnTRqekDc=";
+> I know you've only updated the package and swapped out the changelog. But is there any reason this package uses fetchurl and builds with unzip, rather than just using fetchzip?
+>
+> Is it for the update script to work?
 
-```suggestion
-    hash = "sha256-rwNiSXOIIQR1I8wwp1ROVOfEChT6SCa5c6XnTRqekDc=";
-```
+@DAlperin wrote the initial package in #180299 with `fetchurl`, but the update script was added #192265. I think it's probably just what Dov was familiar with at the time. Nonetheless, the way the package is written is known to work, so I don't think it's worth rewriting it using `fetchzip`
