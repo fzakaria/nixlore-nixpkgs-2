@@ -1,19 +1,30 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sympy: 1.11.2 -> 1.12
-Date: Sat, 22 Jul 2023 08:44:33 +0000
-Message-ID: <244787.r1542070315@nixpkgs.nixlore.dev>
-In-Reply-To: <244787@nixpkgs.nixlore.dev>
-References: <244787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ilspycmd: init at 8.0
+Date: Sat, 22 Jul 2023 08:50:04 +0000
+Message-ID: <244761.rc1271270215@nixpkgs.nixlore.dev>
+In-Reply-To: <244761.patch.f1a2ebf21f87@nixpkgs.nixlore.dev>
+References: <244761@nixpkgs.nixlore.dev> <244761.patch.f1a2ebf21f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244787#pullrequestreview-1542070315
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244761#discussion_r1271270215
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/ilspycmd/default.nix b/pkgs/development/tools/ilspycmd/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pname = "ilspycmd";
+> +  version = "8.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "icsharpcode";
+> +    repo = "ILSpy";
+> +    rev = "v${version}";
+> +    sha256 = "ERBYXgpBRXISfqBSBEydEQuD/5T1dvJ+wNg2U5pKip4=";
 
-Sage is happy. I haven't run `nixpkgs-review` to ensure other dependents aren't broken, though.
+Would you please use SRI hash?
+> Nixpkgs contributors are currently recommended to use hash.
 
-Reviewed-by: collares <collares@users.noreply.github.com>
+https://nixos.org/manual/nixpkgs/unstable/#fetchurl
