@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Sat, 22 Jul 2023 14:06:43 +0000
-Message-ID: <244326.rc1271300919@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2023 14:12:44 +0000
+Message-ID: <244326.rc1271301695@nixpkgs.nixlore.dev>
 In-Reply-To: <244326.rc1271286263@nixpkgs.nixlore.dev>
 References: <244326@nixpkgs.nixlore.dev> <244326.rc1271286263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271300919
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271301695
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-Or you can ask to the Darwin maintainers team, they are quite reactive. Set it correctly and we'll ask them.
+Done. if I understand correctly how to do it
+```nix
+platforms = platforms.linux ++ platforms.darwin;
+```
