@@ -1,49 +1,40 @@
-From: "akr2002" <akr2002@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Downloading an OS in GNOME Boxes crashes display manager (?)
-Date: Sat, 22 Jul 2023 17:32:15 +0000
-Message-ID: <244863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 25.0.1 -> 25.1.0
+Date: Sat, 22 Jul 2023 17:35:10 +0000
+Message-ID: <244864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244863
-X-GitHub-Login: akr2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244864
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Same as title. But unsure if it is the DE or the display manager. I couldn't find anything helpful in journalctl.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Get GNOME Boxes
-```nix
-nix shell nixpkgs#gnome.gnome-boxes
-```
-2. Run `gnome-boxes`
-3. Click on the '+' button, select an OS (Ubuntu 22.04 in my case)
-4. Instant crash.
+Diff: https://github.com/be5invis/iosevka/compare/v25.0.1...v25.1.0
 
-Version: 44.2
-Tried running both on X11 and Wayland. Same result.
+###### Things done
 
-### Expected behavior
-The OS downloads and the virtual machine should be in install phase.
-
-### Notify maintainers
-@bobby285271
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.38, NixOS, 23.11 (Tapir), 23.11.20230721.9ca7856`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(user): `"home-manager-23.05.tar.gz, nixos-23.05"`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-I am unsure if this issue is specific to GNOME or unique to NixOS.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/244863
+GitHub: https://github.com/NixOS/nixpkgs/pull/244864
+base-commit: f18b8ec8c6924dc8395b0d865420f5dfe5d9fd9e
