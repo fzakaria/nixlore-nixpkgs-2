@@ -1,50 +1,38 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.zarith: 1.12 -> 1.13
-Date: Sat, 22 Jul 2023 18:18:21 +0000
-Message-ID: <244874.patch.e985cd4c3b74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ligo: pin zarith to 1.12
+Date: Sat, 22 Jul 2023 18:18:22 +0000
+Message-ID: <244874.patch.dfe6dad0a77f@nixpkgs.nixlore.dev>
 In-Reply-To: <244874@nixpkgs.nixlore.dev>
 References: <244874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244874/commits/e985cd4c3b74dbfaa55bf4d3447ac1bda2c39409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244874/commits/dfe6dad0a77faf562ac4d6bcc8985b124935bed7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ocaml/Zarith/compare/release-1.12...release-1.13
-
-Changelog: https://github.com/ocaml/Zarith/raw/release-1.13/Changes
 ---
- pkgs/development/ocaml-modules/zarith/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/zarith/default.nix b/pkgs/development/ocaml-modules/zarith/default.nix
-index 70f0be8c7af8..b260d946ce1e 100644
---- a/pkgs/development/ocaml-modules/zarith/default.nix
-+++ b/pkgs/development/ocaml-modules/zarith/default.nix
-@@ -9,12 +9,12 @@ else
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c03327c9de0a..7a3ca84ab016 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9915,7 +9915,14 @@ with pkgs;
+   ldc = callPackage ../development/compilers/ldc { };
  
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-zarith";
--  version = "1.12";
-+  version = "1.13";
-   src = fetchFromGitHub {
-     owner = "ocaml";
-     repo = "Zarith";
-     rev = "release-${version}";
--    sha256 = "1jslm1rv1j0ya818yh23wf3bb6hz7qqj9pn5fwl45y9mqyqa01s9";
-+    sha256 = "sha256-CNVKoJeO3fsmWaV/dwnUA8lgI4ZlxR/LKCXpCXUrpSg=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ocaml findlib ];
-@@ -30,7 +30,8 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Fast, arbitrary precision OCaml integers";
--    homepage    = "http://forge.ocamlcore.org/projects/zarith";
-+    homepage    = "https://github.com/ocaml/Zarith";
-+    changelog   = "https://github.com/ocaml/Zarith/raw/${src.rev}/Changes";
-     license     = licenses.lgpl2;
-     inherit (ocaml.meta) platforms;
-     maintainers = with maintainers; [ thoughtpolice vbgl ];
+   ligo =
+-    let ocaml_p = ocaml-ng.ocamlPackages_4_14_janeStreet_0_15; in
++    let ocaml_p = ocaml-ng.ocamlPackages_4_14_janeStreet_0_15.overrideScope (self: super: {
++      zarith = super.zarith.overrideAttrs (o: {
++        src = fetchzip {
++          url = "https://github.com/ocaml/Zarith/archive/refs/tags/release-1.12.tar.gz";
++          hash = "sha256-SQegsMc1+UIod8XeJDE+H5q1huNDQI8CUh7IsHOoVMs=";
++        };
++      });
++    }); in
+     callPackage ../development/compilers/ligo {
+     coq = coq_8_13.override {
+       customOCamlPackages = ocaml_p;
