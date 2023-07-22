@@ -1,83 +1,86 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/system/boot/firmware/uefi-compatibility: init
-Date: Sat, 22 Jul 2023 23:39:38 +0000
-Message-ID: <244933.patch.34cf2350961a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/boot/uefi-on-legacy: init
+Date: Sat, 22 Jul 2023 23:39:39 +0000
+Message-ID: <244933.patch.41c5cb10da17@nixpkgs.nixlore.dev>
 In-Reply-To: <244933@nixpkgs.nixlore.dev>
 References: <244933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244933/commits/34cf2350961af11df954f49769b0484763e79019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244933/commits/41c5cb10da17aff167b559979f1e3a3b85dea440
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an UEFI compatibility layer and the first example of "firmware platform" control in nixpkgs.
-
-Here, this U-Boot will act as firmware to boot UEFI bootloaders.
-In practice, it will be used implicitly by nixos/system/boot/loader/bootloaders.nix to install
-U-Boot as a bootloader.
 ---
- .../boot/firmware/uefi-compatibility.md       |  5 +++
- .../boot/firmware/uefi-compatibility.nix      | 40 +++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 nixos/modules/system/boot/firmware/uefi-compatibility.md
- create mode 100644 nixos/modules/system/boot/firmware/uefi-compatibility.nix
+ nixos/tests/all-tests.nix           |  1 +
+ nixos/tests/boot/uefi-on-legacy.nix | 48 +++++++++++++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 nixos/tests/boot/uefi-on-legacy.nix
 
-diff --git a/nixos/modules/system/boot/firmware/uefi-compatibility.md b/nixos/modules/system/boot/firmware/uefi-compatibility.md
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 521e12d4b86c..43e1212add0f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -133,6 +133,7 @@ in {
+   blockbook-frontend = handleTest ./blockbook-frontend.nix {};
+   blocky = handleTest ./blocky.nix {};
+   boot = handleTestOn ["x86_64-linux" "aarch64-linux"] ./boot.nix {};
++  uefi-on-legacy = handleTestOn [ "x86_64-linux" ] ./boot/uefi-on-legacy.nix { };
+   bootspec = handleTestOn ["x86_64-linux"] ./bootspec.nix {};
+   boot-stage1 = handleTest ./boot-stage1.nix {};
+   borgbackup = handleTest ./borgbackup.nix {};
+diff --git a/nixos/tests/boot/uefi-on-legacy.nix b/nixos/tests/boot/uefi-on-legacy.nix
 new file mode 100644
-index 000000000000..3fb6f5040b92
+index 000000000000..36b3ca04e203
 --- /dev/null
-+++ b/nixos/modules/system/boot/firmware/uefi-compatibility.md
-@@ -0,0 +1,5 @@
-+# UEFI compatibility layer {#sec-uefi-compatibility-layer}
++++ b/nixos/tests/boot/uefi-on-legacy.nix
+@@ -0,0 +1,48 @@
++{ system ? builtins.currentSystem,
++  config ? {},
++  pkgs ? import ../../.. { inherit system config; }
++}:
 +
-+This is the implementation of RFC 153 "Non-legacy boot NixOS", it provides
-+an optional UEFI compatibility layer based on U-Boot to make
-+the current system works like it is on an UEFI-enabled system.
-diff --git a/nixos/modules/system/boot/firmware/uefi-compatibility.nix b/nixos/modules/system/boot/firmware/uefi-compatibility.nix
-new file mode 100644
-index 000000000000..b4c1564271de
---- /dev/null
-+++ b/nixos/modules/system/boot/firmware/uefi-compatibility.nix
-@@ -0,0 +1,40 @@
-+{ config, lib, pkgs, ... }:
++with import ../../lib/testing-python.nix { inherit system pkgs; };
++with pkgs.lib;
 +
-+with lib;
-+
++assert pkgs.stdenv.hostPlatform.system == "x86_64-linux";
 +let
-+  supportedArchitecture =
-+    let platform = config.nixpkgs.stdenv.hostPlatform;
-+    in platform == "x86_64-linux" || platform == "i686-linux";
-+  suggestedUBoot = {
-+    "x86_64-linux" = pkgs.ubootQemuX86;
-+    "i686-linux" = pkgs.ubootQemuX86;
-+  }.${config.nixpkgs.stdenv.hostPlatform};
-+in
-+{
-+  meta = {
-+    maintainers = with maintainers; [ raitobezarius ];
-+    doc = ./uefi-compatibility.md;
-+  };
++  iso =
++    (import ../../lib/eval-config.nix {
++      inherit system;
++      modules = [
++        ../../modules/installer/cd-dvd/installation-cd-minimal.nix
++        ../../modules/testing/test-instrumentation.nix
++      ];
++    }).config.system.build.isoImage;
 +
-+  options = {
-+    boot.firmware.uefi-compatibility = {
-+      enable = mkEnableOption "the UEFI compatibility layer shim with U-Boot";
-+      package = mkOption {
-+        type = types.package;
-+        defaultText = "if x86_64 or i686 then ubootQemuX86 else nothing";
-+        exampleText = "pkgs.ubootPine64";
-+        description = lib.mdDoc ''
-+          Provide an U-Boot package as a compatibility layer,
-+          by default, it aims to choose one based on your architecture,
-+          if it cannot make a sensible choice based on your
-+          architecture, you will need to provide it yourself.
-+        '';
-+      } // lib.optional supportedArchitecture { default = suggestedUBoot; };
++    makeBootTestWithCompatLayer = name: bootloaders: config:
++    makeBootTest "${name}-with-uefi-compatibility" bootloaders {
++      config = {
++        imports = [ config ];
++
++        boot.firmware.uefi-compatibility.enable = true;
++      };
++
++      postTestScript = ''
++        with subtest("Assert UEFI environment is detected by Linux"):
++          machine.succeed("test -d /sys/firmware/efi")
++      '';
 +    };
-+  };
 +
-+  config = mkIf cfg.enable {
++    makeBootMediaTests = bootloaders: optionalAttrs  {
++      biosCdrom = makeBootTestWithCompatLayer "bios-cdrom" bootloaders {
++        virtualisation.qemu.options = [ "-cdrom=${iso}/iso/${iso.isoName}" ];
++      };
 +
-+  };
-+}
++      biosUsb = makeBootTestWithCompatLayer "bios-usb" bootloaders {
++        virtualisation.qemu.options = [ "-usb=${iso}/iso/${iso.isoName}" ];
++      };
++    };
++
++in
++  {
++    grub = makeBootMediaTests [ "grub" ];
++    systemd-boot = makeBootMediaTests [ "systemd-boot" ];
++  }
