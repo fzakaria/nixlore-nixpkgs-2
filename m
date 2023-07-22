@@ -1,40 +1,63 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "Wu, Zhenyu" <wuzhenyu@ustc.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ansicolors: init at 1.0.2
-Date: Sat, 22 Jul 2023 13:07:02 +0000
-Message-ID: <244830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansicolor: init at 1.0.2
+Date: Sat, 22 Jul 2023 13:07:03 +0000
+Message-ID: <244830.patch.f6283363705b@nixpkgs.nixlore.dev>
+In-Reply-To: <244830@nixpkgs.nixlore.dev>
+References: <244830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244830/commits/f6283363705bac4d5f652be19ff6513ad3de8351
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #244771
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244830
-base-commit: 2bbc9c09badd619028f512f80f47af23a90f3e5d
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 22 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index e9d10e90b8d4..c7333e6c5fae 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -1,5 +1,6 @@
+ name,rockspec,ref,server,version,luaversion,maintainers
+ alt-getopt,,,,,,arobyn
++ansicolors,,,,,,Freed-Wu
+ bit32,,,,5.3.0-1,5.1,lblasc
+ argparse,,,,,,
+ basexx,,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index ffb9f43a234e..13bebe5f8c68 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -31,6 +31,28 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++ansicolors = callPackage({ buildLuarocksPackage, fetchurl, luaOlder }:
++buildLuarocksPackage {
++  pname = "ansicolors";
++  version = "1.0.2-3";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/ansicolors-1.0.2-3.rockspec";
++    sha256 = "19y962xdx5ldl3596ywdl7n825dffz9al6j6rx6pbgmhb7pi8s5v";
++  }).outPath;
++  src = fetchurl {
++    url    = "https://github.com/kikito/ansicolors.lua/archive/v1.0.2.tar.gz";
++    sha256 = "0r4xi57njldmar9pn77l0vr5701rpmilrm51spv45lz0q9js8xps";
++  };
++
++  disabled = luaOlder "5.1";
++
++  meta = {
++    homepage = "https://github.com/kikito/ansicolors.lua";
++    description = "Library for color Manipulation.";
++    license.fullName = "MIT <http://opensource.org/licenses/MIT>";
++  };
++}) {};
++
+ argparse = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luaAtLeast, luaOlder }:
+ buildLuarocksPackage {
+   pname = "argparse";
