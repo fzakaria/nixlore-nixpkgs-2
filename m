@@ -1,33 +1,29 @@
-From: "ipoupaille" <ipoupaille@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker fails to run containers
-Date: Sat, 22 Jul 2023 11:18:13 +0000
-Message-ID: <244159.c1646560621@nixpkgs.nixlore.dev>
-In-Reply-To: <244159@nixpkgs.nixlore.dev>
-References: <244159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
+Date: Sat, 22 Jul 2023 11:42:00 +0000
+Message-ID: <244326.rc1271285878@nixpkgs.nixlore.dev>
+In-Reply-To: <244326.r1542085469@nixpkgs.nixlore.dev>
+References: <244326@nixpkgs.nixlore.dev> <244326.r1542085469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244159#issuecomment-1646560621
-X-GitHub-Login: ipoupaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271285878
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I prefer replacing just docker client with working value like this:
-```nix
-environment.systemPackages =
-    let
-      pinnedPkgs = import(pkgs.fetchFromGitHub {
-        owner = "NixOS";
-        repo = "nixpkgs";
-        rev = "b6bbc53029a31f788ffed9ea2d459f0bb0f0fbfc";
-        sha256 = "sha256-JVFoTY3rs1uDHbh0llRb1BcTNx26fGSLSiPmjojT+KY=";
-      }) { config = config.nixpkgs.config; };
-      pinnedDocker = pkgs.runCommand "pinned-docker" {} ''
-        mkdir -p $out/bin
-        ln -s ${lib.getBin pinnedPkgs.docker}/bin/docker $out/bin/docker
-      '';
-    in
-    [ 
-      (pkgs.hiPrio pinnedDocker)
-    ];
+> diff --git a/pkgs/applications/misc/rtfm/gtk-docs.nix b/pkgs/applications/misc/rtfm/gtk-docs.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +, libadwaita
+> +, gtk4
+> +, pango
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "gtk-docs";
+> +
+> +  adw1_ver = "1.3.3";
+
+```suggestion
+  adw1_version = "1.3.3";
 ```
