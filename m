@@ -1,30 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Sat, 22 Jul 2023 14:12:44 +0000
-Message-ID: <244326.rc1271301695@nixpkgs.nixlore.dev>
-In-Reply-To: <244326.rc1271286263@nixpkgs.nixlore.dev>
-References: <244326@nixpkgs.nixlore.dev> <244326.rc1271286263@nixpkgs.nixlore.dev>
+Subject: Re: Musescore 4.1.0 segfault on launch
+Date: Sat, 22 Jul 2023 14:15:15 +0000
+Message-ID: <244409.c1646593479@nixpkgs.nixlore.dev>
+In-Reply-To: <244409@nixpkgs.nixlore.dev>
+References: <244409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271301695
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244409#issuecomment-1646593479
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rtfm/default.nix b/pkgs/applications/misc/rtfm/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +  preBuild = ''
-> +    tar -xf ${crystal-docs} && mv crystal-${crystal_doc_version}-docs/ crystal-docs/
-> +
-> +    ln -s ${gtk-docs} gtk-docs
-> +  '';
-> +
-> +  meta = with lib; {
-
-Done. if I understand correctly how to do it
-```nix
-platforms = platforms.linux ++ platforms.darwin;
-```
+I'd contact upstream about this issue.
