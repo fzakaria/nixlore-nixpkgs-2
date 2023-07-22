@@ -1,24 +1,20 @@
-From: "akho" <akho@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: consider: mpv should use ffmpeg-full to include things like v4l2 support, etc
-Date: Sat, 22 Jul 2023 09:43:10 +0000
-Message-ID: <244565.c1646544427@nixpkgs.nixlore.dev>
-In-Reply-To: <244565@nixpkgs.nixlore.dev>
-References: <244565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.05] gnutar: 1.34 -> 1.35
+Date: Sat, 22 Jul 2023 09:47:08 +0000
+Message-ID: <244802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244565#issuecomment-1646544427
-X-GitHub-Login: akho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244802
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...just override it yourself if you need it?
-```nix
-{ pkgs ? import <nixpkgs> {}, ... }:
+Bot-based backport to `staging-23.05`, triggered by a label in #244293.
 
-pkgs.mkShell {
-  nativeBuildInputs = with pkgs; [
-    (mpv-unwrapped.override { ffmpeg_5 = ffmpeg_5.override { withV4l2 = true; }; })
-  ];
-}
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244802
+base-commit: e2de54cb973449f2a1329a31b715c8f5a63b59ea
