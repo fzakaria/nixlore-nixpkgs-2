@@ -1,27 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
-Date: Sat, 22 Jul 2023 08:16:15 +0000
-Message-ID: <237838.rc1271266642@nixpkgs.nixlore.dev>
-In-Reply-To: <237838.rc1270930135@nixpkgs.nixlore.dev>
-References: <237838@nixpkgs.nixlore.dev> <237838.rc1270930135@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2023 09:12:56 +0000
+Message-ID: <237838.rc1271272247@nixpkgs.nixlore.dev>
+In-Reply-To: <237838.rc1270940068@nixpkgs.nixlore.dev>
+References: <237838@nixpkgs.nixlore.dev> <237838.rc1270940068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1271266642
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1271272247
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-> @@ -42,68 +42,51 @@ services.postgresql.dataDir = "/data/postgresql";
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -36,6 +43,104 @@ let
 > [...]
-> +}
-> +```
->  
-> -       - For PostgreSQL ≥ 14, use the `vacuumdb` command printed by the upgrades script.
-> -       - For PostgreSQL < 14, run (as `su -l postgres` in the [](#opt-services.postgresql.dataDir), in this example {file}`/var/lib/postgresql/13`):
-> +The next `nixos-rebuild switch` will restart the postgresql systemd service and do the upgrade during pre-start.
-> +Subsequent restarts of the systemd postgresql service will not attempt another upgrade.
-> +The previous data directory is kept intact and the upgraded state will be in `config.services.postgresql.dataDir`.
+> +              description = lib.mdDoc ''
+> +                The desired destination for the upgraded data directory.
+> +                See the [pg_upgrade docs](https://www.postgresql.org/docs/current/pgupgrade.html).
+> +              '';
+> +            };
+> +
+> +            old-bindir = mkOption {
+> +              type = types.path;
 
-Shouldn't we check that `du ${old} < df`?
+Agreed!
+
+But since it'd be possible and is an easy mistake, we should still prohibit it on a typesystem-level here %) 
+
+If I had to write a path type for this case here, I'd only allow strings (prefixed with `/` or something similar).
