@@ -1,21 +1,52 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When using systemd in initrd, journald's configuration is not respected
-Date: Sat, 22 Jul 2023 20:08:43 +0000
-Message-ID: <244892.c1646662630@nixpkgs.nixlore.dev>
-In-Reply-To: <244892@nixpkgs.nixlore.dev>
-References: <244892@nixpkgs.nixlore.dev>
+Subject: GTK/Qt theme not working
+Date: Sat, 22 Jul 2023 20:09:05 +0000
+Message-ID: <244895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244892#issuecomment-1646662630
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244895
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some additional issues going on here, I think:
+### Describe the bug
+I've followed the instructions described in the [manual](https://nixos.org/manual/nixos/unstable/#sec-x11-gtk-and-qt-themes), but Qt applications are not using my GTK theme.
 
-1. Even though `journalctl -b` shows messages for the current boot, it doesn't seem to be storing these messages persistently in `/var/log/journal/...`.
-2. Consequently, `journalctl` is not able to show messages for previous boots that had the same configuration.
-3. More importantly, `journald` doesn't seem to be forwarding messages to `/dev/kmsg` during the initial stages of the boot, so the messages that `journalctl -b` shows are not being sent to `/dev/kmsg`, thus not being captured by `rsyslog` (when configured to log messages from `/dev/kmsg`) and therefore are not being stored persistently anywhere.
+### Steps To Reproduce
+```nix
+qt.enable = true;
+qt.platformTheme = "gtk2";
+qt.style = "gtk2";
+environment.systemPackages = [ pkgs.qalculate-qt ];
+```
 
-However, messages that don't go through `journald`, or that go through `journald` after the system has booted, do get stored persistently by `rsyslog`.
+Running `qalculate-qt` will yield the following error:
+
+```bash
+QApplication: invalid style override 'gtk2' passed, ignoring it.
+	Available styles: Windows, Fusion
+```
+
+### Expected behavior
+Qt applications should properly detect the `gtk2` style.
+
+### Notify maintainers
+
+@romildo 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.39, NixOS, 23.11 (Tapir), 23.11.20230721.9ca7856`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - nixpkgs: `/nix/store/d1fspdh09fpk7dkl5s667vhpkgv12dsx-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244895
