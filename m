@@ -1,38 +1,27 @@
-From: "ayes-web" <ayes2022@protonmail.com>
+From: "atalii" <atalii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duperemove: 0.11.3 -> 0.12
-Date: Sat, 22 Jul 2023 17:11:59 +0000
-Message-ID: <244860.patch.077ae8173423@nixpkgs.nixlore.dev>
-In-Reply-To: <244860@nixpkgs.nixlore.dev>
-References: <244860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alire: init at 1.2.2
+Date: Sat, 22 Jul 2023 17:12:04 +0000
+Message-ID: <244743.rc1271321683@nixpkgs.nixlore.dev>
+In-Reply-To: <244743.rc1271320752@nixpkgs.nixlore.dev>
+References: <244743@nixpkgs.nixlore.dev> <244743.rc1271320752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244860/commits/077ae8173423684268ae89df14732e9934f1bbc7
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244743#discussion_r1271321683
+X-GitHub-Login: atalii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/duperemove/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/alire/default.nix b/pkgs/development/tools/build-managers/alire/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A catalog of ready-to-use Ada/SPARK libraries plus a command-line tool (alr) to obtain, build, and incorporate them into your own projects";
+> +    homepage = "https://alire.ada.dev";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ atalii ];
+> +  };
 
-diff --git a/pkgs/tools/filesystems/duperemove/default.nix b/pkgs/tools/filesystems/duperemove/default.nix
-index 98e652a05f9d..7e53ae290215 100644
---- a/pkgs/tools/filesystems/duperemove/default.nix
-+++ b/pkgs/tools/filesystems/duperemove/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "duperemove";
--  version = "0.11.3";
-+  version = "0.12";
- 
-   src = fetchFromGitHub {
-     owner = "markfasheh";
-     repo = "duperemove";
-     rev = "v${version}";
--    sha256 = "sha256-WjUM52IqMDvBzeGHo7p4JcvMO5iPWPVOr8GJ3RSsnUs=";
-+    hash = "sha256-VPwcWAENCRnU51F78FhMPjQZaCTewQRUdeFwK1blJbs=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Committed; but just to double check: Does lib.platforms.unix imply support for Darwin?
