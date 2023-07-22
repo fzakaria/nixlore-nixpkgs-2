@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easyrpg-player: update, enable on Darwin
-Date: Sat, 22 Jul 2023 00:22:50 +0000
-Message-ID: <242625.c1646354153@nixpkgs.nixlore.dev>
-In-Reply-To: <242625@nixpkgs.nixlore.dev>
-References: <242625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.barcodenumber: init at 0.5.0
+Date: Sat, 22 Jul 2023 04:15:58 +0000
+Message-ID: <242577.rc1271241255@nixpkgs.nixlore.dev>
+In-Reply-To: <242577.patch.12d03eed2a43@nixpkgs.nixlore.dev>
+References: <242577@nixpkgs.nixlore.dev> <242577.patch.12d03eed2a43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242625#issuecomment-1646354153
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242577#discussion_r1271241255
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/barcodenumber/default.nix b/pkgs/development/python-modules/barcodenumber/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "barcodenumber";
+> +  version = "0.2.1";
+> +  format = "setuptools";
+> +
+> +  # bitbucked repo is no longer public or does no longer exist
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1027
+```suggestion
+  # Bitbucket repo is no longer public or does no longer exist
+```
