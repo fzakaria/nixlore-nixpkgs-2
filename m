@@ -1,29 +1,19 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suricata: 6.0.13 -> 7.0.0
-Date: Sat, 22 Jul 2023 04:30:27 +0000
-Message-ID: <244299.r1542038742@nixpkgs.nixlore.dev>
-In-Reply-To: <244299@nixpkgs.nixlore.dev>
-References: <244299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.27-14840-842edbcbe -> 0.0.28-15372-38a5313ed
+Date: Sat, 22 Jul 2023 04:34:01 +0000
+Message-ID: <244501.rc1271242718@nixpkgs.nixlore.dev>
+In-Reply-To: <244501.rc1270885930@nixpkgs.nixlore.dev>
+References: <244501@nixpkgs.nixlore.dev> <244501.rc1270885930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244299#pullrequestreview-1542038742
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244501#discussion_r1271242718
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/emulators/rpcs3/default.nix b/pkgs/applications/emulators/rpcs3/default.nix
+> @@ -32,8 +24,6 @@ stdenv.mkDerivation {
+>      sha256 = rpcs3Sha256;
 
-Tested with
-```fish
-> nix shell github:erdnaxe/nixpkgs/suricata7#suricata
-> suricata -r ~/Downloads/data.pcap
-Error: conf-yaml-loader: failed to open file: /etc/suricata//suricata.yaml: No such file or directory
-> suricata -c suricata.yaml -r data.pcap
-> ls -l eve.json
--rw-r--r-- 1 tobim users 548,647,703 Jul 22 06:23 eve.json
-```
-The produced data looks fine.
-Failing to start without a config file in `/etc` is not nice, but technically an upstream bug that should not block this update.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+Yup, I'm running it through `nix hash to-sri --type sha256`, just rerunning the update script to check it works.
