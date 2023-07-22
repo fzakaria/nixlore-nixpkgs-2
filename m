@@ -1,43 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.certipy-ad: 4.5.1 -> 4.7.0
-Date: Sat, 22 Jul 2023 20:32:55 +0000
-Message-ID: <244900.patch.29e3730a28be@nixpkgs.nixlore.dev>
-In-Reply-To: <244900@nixpkgs.nixlore.dev>
-References: <244900@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gitea: reconcile module requirements for forgejo
+Date: Sat, 22 Jul 2023 20:34:08 +0000
+Message-ID: <244866.c1646666854@nixpkgs.nixlore.dev>
+In-Reply-To: <244866@nixpkgs.nixlore.dev>
+References: <244866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244900/commits/29e3730a28be0edefe284595435678aecd967947
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244866#issuecomment-1646666854
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ly4k/Certipy/compare/refs/tags/4.5.1...4.7.0
+I am now very much in favor of splitting the module and even the VM test.
 
-Changelog: https://github.com/ly4k/Certipy/releases/tag/4.7.0
----
- pkgs/development/python-modules/certipy-ad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There have been multiple occasions where interactions between gitea and forgejo maintainers in nixpkgs haven't really worked out.
 
-diff --git a/pkgs/development/python-modules/certipy-ad/default.nix b/pkgs/development/python-modules/certipy-ad/default.nix
-index 4efedc3ddc93..37a1c750b319 100644
---- a/pkgs/development/python-modules/certipy-ad/default.nix
-+++ b/pkgs/development/python-modules/certipy-ad/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "certipy-ad";
--  version = "4.5.1";
-+  version = "4.7.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "ly4k";
-     repo = "Certipy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-OxSTg9yFzyiAnRUcSTG5EzFk5ForzEVt/tUyi+cz9XI=";
-+    hash = "sha256-CkIxk+Aps9TRA2wEE/zZKl9t4CyjxEsgLntbn9kWY6o=";
-   };
- 
-   postPatch = ''
+And it's probably for the better, to part ways.
+At least for now, maybe we can reconsider this in the future.
+
+Edit: I talked to @bendlas in private, and we are now both in favor of splitting. I'll try to start working on it tomorrow, as I think this fairly time-critical. We did not hear from @urandom2 back, yet.
