@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
-Date: Sat, 22 Jul 2023 22:14:05 +0000
-Message-ID: <244907.rc1271353928@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2023 22:14:16 +0000
+Message-ID: <244907.rc1271353935@nixpkgs.nixlore.dev>
 In-Reply-To: <244907.rc1271353889@nixpkgs.nixlore.dev>
 References: <244907@nixpkgs.nixlore.dev> <244907.rc1271353889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271353928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271353935
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    boot.loader.enabled = mkOption {
 > +      type = types.listOf (types.enum [ "systemd-boot" "grub" ]); # TODO: this will break the doc evaluation? (builtins.attrNames cfg.builders));
 
-I'm not sure yet if order is important for all the usecases… A bootloader may want to depend on another in the list in an opportunistic fashion for example?
+Though, I feel like we should not necessarily try to concern ourselves with those problems.
