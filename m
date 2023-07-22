@@ -1,66 +1,88 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] netsurf.libnspsl: rewrite
+Subject: [PATCH 2/2] pyp: init at 1.1.0
 Date: Sat, 22 Jul 2023 18:28:38 +0000
-Message-ID: <244876.patch.f04924684fff@nixpkgs.nixlore.dev>
-In-Reply-To: <244876@nixpkgs.nixlore.dev>
-References: <244876@nixpkgs.nixlore.dev>
+Message-ID: <244877.patch.12cb5b3150cc@nixpkgs.nixlore.dev>
+In-Reply-To: <244877@nixpkgs.nixlore.dev>
+References: <244877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/f04924684fff1c897d394b8ceedbde5235572095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244877/commits/12cb5b3150cc62aa4163ba589fbb6a5bcb726430
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/netsurf/libnspsl.nix  | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ pkgs/tools/text/pyp/default.nix | 49 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/tools/text/pyp/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/libnspsl.nix b/pkgs/applications/networking/browsers/netsurf/libnspsl.nix
-index 01e3e401a787..30c91908d9f3 100644
---- a/pkgs/applications/networking/browsers/netsurf/libnspsl.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/libnspsl.nix
-@@ -1,18 +1,21 @@
--{ lib, stdenv, fetchurl, pkg-config
+diff --git a/pkgs/tools/text/pyp/default.nix b/pkgs/tools/text/pyp/default.nix
+new file mode 100644
+index 000000000000..b3889853f9f7
+--- /dev/null
++++ b/pkgs/tools/text/pyp/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
-+, stdenv
-+, fetchurl
-+, pkg-config
- , buildsystem
- }:
- 
--stdenv.mkDerivation rec {
--  pname = "netsurf-${libname}";
--  libname = "libnspsl";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "netsurf-libnspsl";
-   version = "0.1.6";
- 
-   src = fetchurl {
--    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
--    sha256 = "sha256-08WCBct40xC/gcpVNHotCYcZzsrHBGvDZ5g7E4tFAgs=";
-+    url = "http://download.netsurf-browser.org/libs/releases/libnspsl-${finalAttrs.version}-src.tar.gz";
-+    hash = "sha256-08WCBct40xC/gcpVNHotCYcZzsrHBGvDZ5g7E4tFAgs=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
++, fetchFromGitHub
++, python3
++, bc
++, jq
++}:
 +
-   buildInputs = [ buildsystem ];
- 
-   makeFlags = [
-@@ -20,11 +23,10 @@ stdenv.mkDerivation rec {
-     "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
-   ];
- 
--  meta = with lib; {
++let
++  pname = "pyp";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "hauntsaninja";
++    repo = "pyp";
++    rev = "v${version}";
++    hash = "sha256-A1Ip41kxH17BakHEWEuymfa24eBEl5FIHAWL+iZFM4I=";
++  };
++in
++python3.pkgs.buildPythonApplication {
++  inherit pname version src;
++
++  format = "pyproject";
++
++  nativeBuildInputs = [
++    python3.pkgs.flit-core
++  ];
++
++  nativeCheckInputs = [
++    python3.pkgs.pytest
++    bc
++    jq
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    PATH=$out/bin:$PATH pytest
++
++    runHook postCheck
++  '';
++
 +  meta = {
-     homepage = "https://www.netsurf-browser.org/";
-     description = "NetSurf Public Suffix List - Handling library";
--    license = licenses.mit;
--    maintainers =  [ maintainers.samueldr maintainers.AndersonTorres ];
--    platforms = platforms.linux;
++    homepage = "https://github.com/hauntsaninja/pyp";
++    description = "Easily run Python at the shell";
++    changelog = "https://github.com/hauntsaninja/pyp/blob/${version}/CHANGELOG.md";
 +    license = lib.licenses.mit;
-+    inherit (buildsystem.meta) maintainers platforms;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 951b7b41e4df..b755a27878f4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24189,6 +24189,8 @@ with pkgs;
+     buildPythonApplication click future six;
    };
--}
-+})
+ 
++  pyp = callPackage ../tools/text/pyp { };
++
+   pru = callPackage ../tools/text/pru { };
+ 
+   prospector = callPackage ../development/tools/prospector { };
