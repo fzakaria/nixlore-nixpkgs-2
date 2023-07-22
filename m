@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] famistudio: 4.0.6 -> 4.1.1
-Date: Fri, 21 Jul 2023 23:12:15 +0000
-Message-ID: <243019.c1646327665@nixpkgs.nixlore.dev>
-In-Reply-To: <243019@nixpkgs.nixlore.dev>
-References: <243019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easyrpg-player: update, enable on Darwin
+Date: Sat, 22 Jul 2023 00:22:50 +0000
+Message-ID: <242625.c1646354153@nixpkgs.nixlore.dev>
+In-Reply-To: <242625@nixpkgs.nixlore.dev>
+References: <242625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243019#issuecomment-1646327665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242625#issuecomment-1646354153
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2443
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1027
