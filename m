@@ -1,61 +1,65 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] netsurf.libnsbmp: rewrite
-Date: Sat, 22 Jul 2023 18:28:34 +0000
-Message-ID: <244876.patch.980292860793@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] netsurf.libnsfb: rewrite
+Date: Sat, 22 Jul 2023 18:28:35 +0000
+Message-ID: <244876.patch.0f356c99adea@nixpkgs.nixlore.dev>
 In-Reply-To: <244876@nixpkgs.nixlore.dev>
 References: <244876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/9802928607932c20a29b8b822b42b515f5d078e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/0f356c99adeaa329e93bca5614cd6374d73a1386
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/netsurf/libnsbmp.nix  | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ .../networking/browsers/netsurf/libnsfb.nix   | 29 ++++++++++---------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix b/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix
-index 24790c477d4e..9ae8dafa1b0d 100644
---- a/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/libnsbmp.nix
-@@ -1,18 +1,21 @@
+diff --git a/pkgs/applications/networking/browsers/netsurf/libnsfb.nix b/pkgs/applications/networking/browsers/netsurf/libnsfb.nix
+index d093df466298..079e351ab18a 100644
+--- a/pkgs/applications/networking/browsers/netsurf/libnsfb.nix
++++ b/pkgs/applications/networking/browsers/netsurf/libnsfb.nix
+@@ -1,19 +1,23 @@
 -{ lib, stdenv, fetchurl, pkg-config
+-, uilib, SDL
 +{ lib
 +, stdenv
 +, fetchurl
++, SDL
 +, pkg-config
  , buildsystem
++, uilib
  }:
  
 -stdenv.mkDerivation rec {
 -  pname = "netsurf-${libname}";
--  libname = "libnsbmp";
+-  libname = "libnsfb";
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "netsurf-libnsbmp";
-   version = "0.1.6";
++  pname = "netsurf-libnsfb";
+   version = "0.2.2";
  
    src = fetchurl {
 -    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
--    sha256 = "sha256-ecSTZfhg7UUb/EEJ7d7I3j6bfOWjvgaVlr0qoZJ5Mk8=";
-+    url = "http://download.netsurf-browser.org/libs/releases/libnsbmp-${finalAttrs.version}-src.tar.gz";
-+    hash = "sha256-ecSTZfhg7UUb/EEJ7d7I3j6bfOWjvgaVlr0qoZJ5Mk8=";
+-    sha256 = "sha256-vkRso+tU35A/LamDEdEH11dM0R9awHE+YZFW1NGeo5o=";
++    url = "http://download.netsurf-browser.org/libs/releases/libnsfb-${finalAttrs.version}-src.tar.gz";
++    hash = "sha256-vkRso+tU35A/LamDEdEH11dM0R9awHE+YZFW1NGeo5o=";
    };
  
    nativeBuildInputs = [ pkg-config ];
 +
-   buildInputs = [ buildsystem ];
+   buildInputs = [ SDL buildsystem ];
  
    makeFlags = [
-@@ -20,11 +23,10 @@ stdenv.mkDerivation rec {
-     "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
+@@ -22,11 +26,10 @@ stdenv.mkDerivation rec {
+     "TARGET=${uilib}"
    ];
  
 -  meta = with lib; {
+-    homepage = "https://www.netsurf-browser.org/projects/${libname}/";
 +  meta = {
-     homepage = "https://www.netsurf-browser.org/";
-     description = "BMP Decoder for netsurf browser";
++    homepage = "https://www.netsurf-browser.org/projects/libnsfb/";
+     description = "Netsurf framebuffer abstraction library";
 -    license = licenses.mit;
 -    maintainers = [ maintainers.vrthra maintainers.AndersonTorres ];
 -    platforms = platforms.linux;
