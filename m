@@ -1,88 +1,66 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyp: init at 1.1.0
-Date: Sat, 22 Jul 2023 18:28:38 +0000
-Message-ID: <244877.patch.12cb5b3150cc@nixpkgs.nixlore.dev>
-In-Reply-To: <244877@nixpkgs.nixlore.dev>
-References: <244877@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] netsurf.libnsutils: rewrite
+Date: Sat, 22 Jul 2023 18:28:39 +0000
+Message-ID: <244876.patch.b3483591c324@nixpkgs.nixlore.dev>
+In-Reply-To: <244876@nixpkgs.nixlore.dev>
+References: <244876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244877/commits/12cb5b3150cc62aa4163ba589fbb6a5bcb726430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/b3483591c324295d0e3b7985fb479507b25896f1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/pyp/default.nix | 49 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/tools/text/pyp/default.nix
+ .../browsers/netsurf/libnsutils.nix           | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/text/pyp/default.nix b/pkgs/tools/text/pyp/default.nix
-new file mode 100644
-index 000000000000..b3889853f9f7
---- /dev/null
-+++ b/pkgs/tools/text/pyp/default.nix
-@@ -0,0 +1,49 @@
+diff --git a/pkgs/applications/networking/browsers/netsurf/libnsutils.nix b/pkgs/applications/networking/browsers/netsurf/libnsutils.nix
+index bba457674c7d..80e883e4b244 100644
+--- a/pkgs/applications/networking/browsers/netsurf/libnsutils.nix
++++ b/pkgs/applications/networking/browsers/netsurf/libnsutils.nix
+@@ -1,18 +1,21 @@
+-{ lib, stdenv, fetchurl, pkg-config
 +{ lib
-+, fetchFromGitHub
-+, python3
-+, bc
-+, jq
-+}:
-+
-+let
-+  pname = "pyp";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "hauntsaninja";
-+    repo = "pyp";
-+    rev = "v${version}";
-+    hash = "sha256-A1Ip41kxH17BakHEWEuymfa24eBEl5FIHAWL+iZFM4I=";
-+  };
-+in
-+python3.pkgs.buildPythonApplication {
-+  inherit pname version src;
-+
-+  format = "pyproject";
-+
-+  nativeBuildInputs = [
-+    python3.pkgs.flit-core
-+  ];
-+
-+  nativeCheckInputs = [
-+    python3.pkgs.pytest
-+    bc
-+    jq
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    PATH=$out/bin:$PATH pytest
-+
-+    runHook postCheck
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/hauntsaninja/pyp";
-+    description = "Easily run Python at the shell";
-+    changelog = "https://github.com/hauntsaninja/pyp/blob/${version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 951b7b41e4df..b755a27878f4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24189,6 +24189,8 @@ with pkgs;
-     buildPythonApplication click future six;
++, stdenv
++, fetchurl
++, pkg-config
+ , buildsystem
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  pname = "netsurf-${libname}";
+-  libname = "libnsutils";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "netsurf-libnsutils";
+   version = "0.1.0";
+ 
+   src = fetchurl {
+-    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
+-    sha256 = "sha256-eQxlFjRKvoL2KJ1lY5LpzOvkdbIMx+Hi2EMBE4X3rvA=";
++    url = "http://download.netsurf-browser.org/libs/releases/libnsutils-${finalAttrs.version}-src.tar.gz";
++    hash = "sha256-eQxlFjRKvoL2KJ1lY5LpzOvkdbIMx+Hi2EMBE4X3rvA=";
    };
  
-+  pyp = callPackage ../tools/text/pyp { };
+   nativeBuildInputs = [ pkg-config ];
 +
-   pru = callPackage ../tools/text/pru { };
+   buildInputs = [ buildsystem ];
  
-   prospector = callPackage ../development/tools/prospector { };
+   makeFlags = [
+@@ -20,11 +23,10 @@ stdenv.mkDerivation rec {
+     "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.netsurf-browser.org/";
+     description = "Generalised utility library for netsurf browser";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.vrthra maintainers.AndersonTorres ];
+-    platforms = platforms.linux;
++    license = lib.licenses.mit;
++    inherit (buildsystem.meta) maintainers platforms;
+   };
+-}
++})
