@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to properly setup labwc in nixos ?
-Date: Thu, 20 Jul 2023 09:58:02 +0000
-Message-ID: <184324.closed.1689847082@nixpkgs.nixlore.dev>
-In-Reply-To: <184324@nixpkgs.nixlore.dev>
-References: <184324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitterentropy: 3.3.1 -> 3.4.1
+Date: Sat, 22 Jul 2023 06:39:20 +0000
+Message-ID: <184249.closed.1690007960@nixpkgs.nixlore.dev>
+In-Reply-To: <184249@nixpkgs.nixlore.dev>
+References: <184249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184324
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184249
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
