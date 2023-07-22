@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Sat, 22 Jul 2023 07:37:59 +0000
-Message-ID: <244326.rc1271263303@nixpkgs.nixlore.dev>
-In-Reply-To: <244326@nixpkgs.nixlore.dev>
-References: <244326@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2023 08:30:35 +0000
+Message-ID: <244326.rc1271267841@nixpkgs.nixlore.dev>
+In-Reply-To: <244326.rc1271263303@nixpkgs.nixlore.dev>
+References: <244326@nixpkgs.nixlore.dev> <244326.rc1271263303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271263303
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271267841
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +}:
 > +stdenv.mkDerivation rec {
 
-Use the `finalAttrs` pattern please
+I did not quite understand how `finalAttrs` work and what it is used for.
