@@ -1,40 +1,53 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "Sridhar Ratnakumar" <3998+srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perseus-cli: 0.3.1 -> 0.4.2
-Date: Sat, 22 Jul 2023 18:59:42 +0000
-Message-ID: <244884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perseus-cli: 0.3.1 -> 0.4.2
+Date: Sat, 22 Jul 2023 18:59:43 +0000
+Message-ID: <244884.patch.086ff93cf999@nixpkgs.nixlore.dev>
+In-Reply-To: <244884@nixpkgs.nixlore.dev>
+References: <244884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244884/commits/086ff93cf9996c9ba335a0b300c83a8a538bd958
 X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade to 0.4.2. Also disable tests due to missing tests in the published crate: https://github.com/framesurge/perseus/issues/305
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244884
-base-commit: 6aa7193426aa47d8762edd2cd95c33a37017e693
+ pkgs/development/tools/perseus-cli/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/perseus-cli/default.nix b/pkgs/development/tools/perseus-cli/default.nix
+index 4b39fccdd366..eab14b02911c 100644
+--- a/pkgs/development/tools/perseus-cli/default.nix
++++ b/pkgs/development/tools/perseus-cli/default.nix
+@@ -9,14 +9,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "perseus-cli";
+-  version = "0.3.1";
++  version = "0.4.2";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-IYjLx9/4oWSXa4jhOtGw1GOHmrR7LQ6bWyN5zbOuEFs=";
++    sha256 = "sha256-Qq+DQOJP11A5WMG+l3F1Uh+VjK7A9fKej2UOmFIIYXs=";
+   };
+ 
+-  cargoSha256 = "sha256-i7MPmO9MoANZLzmR5gsD+v0gyDtFbzhsmE9xOsb88L0=";
++  cargoSha256 = "sha256-W1colldWSJ9/M3C8lWxgHCVGgksS9grzFZsMLd4ZFAo=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+@@ -26,8 +26,11 @@ rustPlatform.buildRustPackage rec {
+       --prefix PATH : "${lib.makeBinPath [ wasm-pack ]}"
+   '';
+ 
++  # Disable tests for https://github.com/framesurge/perseus/issues/305
++  doCheck = false;
++
+   meta = with lib; {
+-    homepage = "https://arctic-hen7.github.io/perseus";
++    homepage = "https://framesurge.sh/perseus/en-US";
+     description = "A high-level web development framework for Rust with full support for server-side rendering and static generation";
+     maintainers = with maintainers; [ max-niederman ];
+     license = with licenses; [ mit ];
