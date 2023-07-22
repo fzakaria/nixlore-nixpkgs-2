@@ -1,38 +1,40 @@
-From: "kalebpace" <kalebpace@users.noreply.github.com>
+From: "Kaleb Pace" <kaleb.pace@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] balena-cli: 16.6.2 -> 16.7.5
-Date: Sat, 22 Jul 2023 05:31:54 +0000
-Message-ID: <244768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] balena-cli: 16.6.2 -> 16.7.5
+Date: Sat, 22 Jul 2023 05:31:55 +0000
+Message-ID: <244768.patch.8a1a9ffe48ee@nixpkgs.nixlore.dev>
+In-Reply-To: <244768@nixpkgs.nixlore.dev>
+References: <244768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244768/commits/8a1a9ffe48ee23fe0d5b9a46493f4dea9bf020ee
 X-GitHub-Login: kalebpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- closes #242252
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244768
-base-commit: 057d63a7970f7bee9590013c63864b0cafcfa40c
+ pkgs/tools/admin/balena-cli/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
+index f892edc5f54c..8246707fec0c 100644
+--- a/pkgs/tools/admin/balena-cli/default.nix
++++ b/pkgs/tools/admin/balena-cli/default.nix
+@@ -15,12 +15,12 @@ let
+   }.${system} or throwSystem;
+ 
+   sha256 = {
+-    x86_64-linux = "sha256-yNyQ3cmy0Rc2+8EygMJwB/kmmmOiyq5V+7dyFFHyaVA=";
+-    x86_64-darwin = "sha256-sODceZObYQned+opKQ4BgRZxlJQ12c2D01+FG8JF2N0=";
+-    aarch64-darwin = "sha256-sODceZObYQned+opKQ4BgRZxlJQ12c2D01+FG8JF2N0=";
++    x86_64-linux = "sha256-/Die6tpidmt3dTzW7mEnQJG5vlxue4sT44PcAa7lrgk=";
++    x86_64-darwin = "sha256-VB5075VfQRtlLoG3lfkVz8ASoODiwleTYC2JJR51LtI=";
++    aarch64-darwin = "sha256-VB5075VfQRtlLoG3lfkVz8ASoODiwleTYC2JJR51LtI=";
+   }.${system} or throwSystem;
+ 
+-  version = "16.6.2";
++  version = "16.7.5";
+   src = fetchzip {
+     url = "https://github.com/balena-io/balena-cli/releases/download/v${version}/balena-cli-v${version}-${plat}-standalone.zip";
+     inherit sha256;
