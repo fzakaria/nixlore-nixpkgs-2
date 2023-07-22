@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mypy-boto3-builder: 7.14.6 -> 7.15.1
-Date: Sat, 22 Jul 2023 20:32:37 +0000
-Message-ID: <244899.patch.e1e57fcd66d0@nixpkgs.nixlore.dev>
-In-Reply-To: <244899@nixpkgs.nixlore.dev>
-References: <244899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_3: drop as EOL
+Date: Sat, 22 Jul 2023 20:32:41 +0000
+Message-ID: <244883.rc1271339886@nixpkgs.nixlore.dev>
+In-Reply-To: <244883.rc1271339307@nixpkgs.nixlore.dev>
+References: <244883@nixpkgs.nixlore.dev> <244883.rc1271339307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244899/commits/e1e57fcd66d0260d3397a91847a19a168c8df864
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244883#discussion_r1271339886
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/youtype/mypy_boto3_builder/compare/refs/tags/7.14.6...7.15.1
+> diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+> @@ -11,17 +11,11 @@ let
+> [...]
+>    kernelCompatible = if stdenv'.isx86_64 || removeLinuxDRM
+>      then kernel.kernelOlder "6.4"
+>      else kernel.kernelOlder "6.2";
+> 
+> -  latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM then
+> -    linuxKernel.packages.linux_6_3
+> -  else
+> -    linuxKernel.packages.linux_6_1;
 
-Changelog: https://github.com/youtype/mypy_boto3_builder/releases/tag/7.15.1
----
- .../development/python-modules/mypy-boto3-builder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-index f7c6a7e24a6f..9952ade339c4 100644
---- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "mypy-boto3-builder";
--  version = "7.14.6";
-+  version = "7.15.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "youtype";
-     repo = "mypy_boto3_builder";
-     rev = "refs/tags/${version}";
--    hash = "sha256-7GAF583sr8ackeqalcd3rZsrSqeknlTZ82jsP2XJL7I=";
-+    hash = "sha256-pZBAzy1MK8Mm9QyUM5/t8JKs3q/cYOmzCWRC4H0aWjY=";
-   };
- 
-   nativeBuildInputs = [
+Also, no rush, I don't think dropping this kernel is time sensitive. :3
