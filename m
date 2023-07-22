@@ -1,38 +1,73 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Updates
-Date: Sat, 22 Jul 2023 18:28:36 +0000
-Message-ID: <244877@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] netsurf.libnslog: rewrite
+Date: Sat, 22 Jul 2023 18:28:37 +0000
+Message-ID: <244876.patch.8e6f9ac7a152@nixpkgs.nixlore.dev>
+In-Reply-To: <244876@nixpkgs.nixlore.dev>
+References: <244876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/8e6f9ac7a152b343546612b3936c572aa9e88bf8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244877
-base-commit: a5872e5b1b11ac8ef7c60d39bc2ecb1fd4cd1dd7
+ .../networking/browsers/netsurf/libnslog.nix  | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/netsurf/libnslog.nix b/pkgs/applications/networking/browsers/netsurf/libnslog.nix
+index 7189f1c591b3..f9243ec56888 100644
+--- a/pkgs/applications/networking/browsers/netsurf/libnslog.nix
++++ b/pkgs/applications/networking/browsers/netsurf/libnslog.nix
+@@ -1,18 +1,27 @@
+-{ lib, stdenv, fetchurl, pkg-config, bison, flex
++{ lib
++, stdenv
++, fetchurl
++, bison
++, flex
++, pkg-config
+ , buildsystem
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  pname = "netsurf-${libname}";
+-  libname = "libnslog";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "netsurf-libnslog";
+   version = "0.1.3";
+ 
+   src = fetchurl {
+-    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
+-    sha256 = "sha256-/JjcqdfvpnCWRwpdlsAjFG4lv97AjA23RmHHtNsEU9A=";
++    url = "http://download.netsurf-browser.org/libs/releases/libnslog-${finalAttrs.version}-src.tar.gz";
++    hash = "sha256-/JjcqdfvpnCWRwpdlsAjFG4lv97AjA23RmHHtNsEU9A=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config bison flex ];
++  nativeBuildInputs = [
++    bison
++    flex
++    pkg-config
++  ];
++
+   buildInputs = [ buildsystem ];
+ 
+   makeFlags = [
+@@ -20,11 +29,10 @@ stdenv.mkDerivation rec {
+     "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.netsurf-browser.org/";
+     description = "NetSurf Parametric Logging Library";
+-    license = licenses.isc;
+-    maintainers = [ maintainers.samueldr maintainers.AndersonTorres ];
+-    platforms = platforms.linux;
++    license = lib.licenses.isc;
++    inherit (buildsystem.meta) maintainers platforms;
+   };
+-}
++})
