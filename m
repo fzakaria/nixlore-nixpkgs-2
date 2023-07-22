@@ -1,27 +1,25 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alire: init at 1.2.2
-Date: Sat, 22 Jul 2023 17:12:04 +0000
-Message-ID: <244743.rc1271321683@nixpkgs.nixlore.dev>
-In-Reply-To: <244743.rc1271320752@nixpkgs.nixlore.dev>
-References: <244743@nixpkgs.nixlore.dev> <244743.rc1271320752@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_simplotask:_1.9.0_=E2=86=92_1.9.2?=
+Date: Sat, 22 Jul 2023 17:13:03 +0000
+Message-ID: <244858.c1646632405@nixpkgs.nixlore.dev>
+In-Reply-To: <244858@nixpkgs.nixlore.dev>
+References: <244858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244743#discussion_r1271321683
-X-GitHub-Login: atalii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244858#issuecomment-1646632405
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/alire/default.nix b/pkgs/development/tools/build-managers/alire/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A catalog of ready-to-use Ada/SPARK libraries plus a command-line tool (alr) to obtain, build, and incorporate them into your own projects";
-> +    homepage = "https://alire.ada.dev";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ atalii ];
-> +  };
+Result of `nixpkgs-review pr 244858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Committed; but just to double check: Does lib.platforms.unix imply support for Darwin?
+  1 package built:
+
+- simplotask
+
+Result of `nixpkgs-review pr 244858` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- simplotask
