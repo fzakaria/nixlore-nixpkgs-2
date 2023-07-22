@@ -1,172 +1,40 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] netsurf.browser: rewrite
-Date: Sat, 22 Jul 2023 18:28:45 +0000
-Message-ID: <244876.patch.aefa42fa6d0f@nixpkgs.nixlore.dev>
-In-Reply-To: <244876@nixpkgs.nixlore.dev>
-References: <244876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.botocore: add format = "setuptools"
+Date: Sat, 22 Jul 2023 18:30:45 +0000
+Message-ID: <244878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244876/commits/aefa42fa6d0f14c995e72381d6f91aee90bd7bcb
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244878
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/netsurf/browser.nix   | 112 ++++++++++++------
- 1 file changed, 74 insertions(+), 38 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/browser.nix b/pkgs/applications/networking/browsers/netsurf/browser.nix
-index d529ba2f9380..d9df75b00c2b 100644
---- a/pkgs/applications/networking/browsers/netsurf/browser.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/browser.nix
-@@ -1,58 +1,95 @@
--{ lib, stdenv, fetchurl, makeWrapper, wrapGAppsHook
-+{ lib
-+, stdenv
-+, fetchurl
-+, SDL
-+, check
-+, curl
-+, expat
-+, gtk2
-+, gtk3
-+, libXcursor
-+, libXrandr
-+, libidn
-+, libjpeg
-+, libpng
-+, libwebp
-+, libxml2
-+, makeWrapper
-+, openssl
-+, perlPackages
-+, pkg-config
-+, wrapGAppsHook
-+, xxd
- 
--# Buildtime dependencies.
--, check, pkg-config, xxd
--
--# Runtime dependencies.
--, curl, expat, libXcursor, libXrandr, libidn, libjpeg, libpng, libwebp, libxml2
--, openssl, perl, perlPackages
--
--# uilib-specific dependencies
--, gtk2 # GTK 2
--, gtk3 # GTK 3
--, SDL  # Framebuffer
-+# Netsurf-specific dependencies
-+, buildsystem
-+, libcss
-+, libdom
-+, libhubbub
-+, libnsbmp
-+, libnsfb
-+, libnsgif
-+, libnslog
-+, libnspsl
-+, libnsutils
-+, libparserutils
-+, libsvgtiny
-+, libutf8proc
-+, libwapcaplet
-+, nsgenbind
- 
- # Configuration
- , uilib
--
--# Netsurf-specific dependencies
--, libcss, libdom, libhubbub, libnsbmp, libnsfb, libnsgif
--, libnslog, libnspsl, libnsutils, libparserutils, libsvgtiny, libutf8proc
--, libwapcaplet, nsgenbind
- }:
- 
--let
--  inherit (lib) optional optionals;
--in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "netsurf";
-   version = "3.10";
- 
-   src = fetchurl {
--    url = "http://download.netsurf-browser.org/netsurf/releases/source/${pname}-${version}-src.tar.gz";
--    sha256 = "sha256-NkhEKeGTYUaFwv8kb1W9Cm3d8xoBi+5F4NH3wohRmV4=";
-+    url = "http://download.netsurf-browser.org/netsurf/releases/source/netsurf-${finalAttrs.version}-src.tar.gz";
-+    hash = "sha256-NkhEKeGTYUaFwv8kb1W9Cm3d8xoBi+5F4NH3wohRmV4=";
-   };
- 
-   nativeBuildInputs = [
-     makeWrapper
--    perl
-     perlPackages.HTMLParser
-+    perlPackages.perl
-     pkg-config
-     xxd
-   ]
--  ++ optional (uilib == "gtk2" || uilib == "gtk3") wrapGAppsHook
--  ;
-+  ++ lib.optional (uilib == "gtk2" || uilib == "gtk3") wrapGAppsHook;
- 
-   buildInputs = [
--    check curl libXcursor libXrandr libidn libjpeg libpng libwebp libxml2 openssl
--    # Netsurf-specific libraries
--    nsgenbind libnsfb libwapcaplet libparserutils libnslog libcss
--    libhubbub libdom libnsbmp libnsgif libsvgtiny libnsutils libnspsl
-+    check
-+    curl
-+    libXcursor
-+    libXrandr
-+    libidn
-+    libjpeg
-+    libpng
-+    libwebp
-+    libxml2
-+    openssl
-+
-+    libcss
-+    libdom
-+    libhubbub
-+    libnsbmp
-+    libnsfb
-+    libnsgif
-+    libnslog
-+    libnspsl
-+    libnsutils
-+    libparserutils
-+    libsvgtiny
-     libutf8proc
-+    libwapcaplet
-+    nsgenbind
-   ]
--  ++ optionals (uilib == "framebuffer") [ expat SDL ]
--  ++ optional (uilib == "gtk2") gtk2
--  ++ optional (uilib == "gtk3") gtk3
-+  ++ lib.optionals (uilib == "framebuffer") [ expat SDL ]
-+  ++ lib.optional (uilib == "gtk2") gtk2
-+  ++ lib.optional (uilib == "gtk3") gtk3
-   ;
- 
-   # Since at least 2018 AD, GCC and other compilers run in `-fno-common` mode as
-@@ -78,7 +115,7 @@ stdenv.mkDerivation rec {
-     "TARGET=${uilib}"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://www.netsurf-browser.org/";
-     description = "A free, open source, small web browser";
-     longDescription = ''
-@@ -87,8 +124,7 @@ stdenv.mkDerivation rec {
-       layout and rendering engine entirely written from scratch. It is small and
-       capable of handling many of the web standards in use today.
-     '';
--    license = licenses.gpl2Only;
--    maintainers = [ maintainers.vrthra maintainers.AndersonTorres ];
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl2Only;
-+    inherit (buildsystem.meta) maintainers platforms;
-   };
--}
-+})
+Follow up from https://github.com/NixOS/nixpkgs/pull/244135#discussion_r1271328682.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244878
+base-commit: e5a5a86ea1764d1d61fe7201b11447f5071edbd0
