@@ -1,15 +1,15 @@
-From: "LostAttractor" <LostAttractor@users.noreply.github.com>
+From: "viluon" <viluon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: 1475 -> 1495, yuzu-ea: 3702-> 3754
-Date: Sat, 22 Jul 2023 09:23:21 +0000
-Message-ID: <243304.closed.1690017801@nixpkgs.nixlore.dev>
-In-Reply-To: <243304@nixpkgs.nixlore.dev>
-References: <243304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccemux: 1.1.1 -> unstable-2023-07-08
+Date: Sat, 22 Jul 2023 10:03:52 +0000
+Message-ID: <243451.c1646548155@nixpkgs.nixlore.dev>
+In-Reply-To: <243451@nixpkgs.nixlore.dev>
+References: <243451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243304
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243451#issuecomment-1646548155
+X-GitHub-Login: viluon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you @GiggleSquid for the beginner-friendly review. I've integrated your suggestions and switched to `hash = "sha256-..."` for the desktop icon while I was at it.
