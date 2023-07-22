@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/typesense: init at 0.24.1
-Date: Sat, 22 Jul 2023 14:37:34 +0000
-Message-ID: <244233.rc1271303991@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2023 14:41:30 +0000
+Message-ID: <244233.rc1271304425@nixpkgs.nixlore.dev>
 In-Reply-To: <244233.rc1271299349@nixpkgs.nixlore.dev>
 References: <244233@nixpkgs.nixlore.dev> <244233.rc1271299349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244233#discussion_r1271303991
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244233#discussion_r1271304425
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  sourceRoot = ".";
 
-Consider adding a comment then! :)
+Already did that when explaining by source-build attempt. So should exist now :D
