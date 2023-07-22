@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eopb" <eopb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.robotframework-pythonlibcore: 4.1.2 -> 4.2.0
-Date: Sat, 22 Jul 2023 12:47:27 +0000
-Message-ID: <244825.patch.e1874ace476b@nixpkgs.nixlore.dev>
-In-Reply-To: <244825@nixpkgs.nixlore.dev>
-References: <244825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-generate-config: Add help message when `btrfs subvol` fails for non root user
+Date: Sat, 22 Jul 2023 12:47:31 +0000
+Message-ID: <244826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244825/commits/e1874ace476bba6db32cfd2d27da9f8752c67bde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244826
+X-GitHub-Login: eopb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/robotframework-pythonlibcore/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix b/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix
-index fd5655bcd156..43da9125f1ae 100644
---- a/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix
-+++ b/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "robotframework-pythonlibcore";
--  version = "4.1.2";
-+  version = "4.2.0";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -18,8 +18,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "robotframework";
-     repo = "PythonLibCore";
--    rev = "v${version}";
--    hash = "sha256-uS0NwyFqidhrMG7thHM0qau22B/kI16c8aXEUuNdioQ=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-RJTn1zSVJYgbh93Idr77uHl02u0wpj6p6llSJfQVTQk=";
-   };
- 
-   nativeCheckInputs = [
+When I first tried running `nixos-generate-config` on my NixOS install I bumped into this error. I did not think to try as root so I decided to Google the issue.
+
+It seems that I wasn't the only one unsure of how to fix it. There was a post on reddit asking my question. https://www.reddit.com/r/NixOS/comments/yv44zx/comment/iwr7n85/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
+
+I hope that this improved error will reduce potential confusion.
+
+
+###### Things done
+
+N/A: this is not a change to a package
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244826
+base-commit: 99d35f1630062af5d59f8e08830e076512c6a173
