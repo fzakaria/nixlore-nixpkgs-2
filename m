@@ -1,15 +1,19 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alire: init at 1.2.2
-Date: Sat, 22 Jul 2023 00:50:26 +0000
-Message-ID: <244743.c1646361950@nixpkgs.nixlore.dev>
-In-Reply-To: <244743@nixpkgs.nixlore.dev>
-References: <244743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gen-license: init at 0.1.2
+Date: Sat, 22 Jul 2023 00:51:57 +0000
+Message-ID: <244600.c1646362351@nixpkgs.nixlore.dev>
+In-Reply-To: <244600@nixpkgs.nixlore.dev>
+References: <244600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244743#issuecomment-1646361950
-X-GitHub-Login: atalii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244600#issuecomment-1646362351
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #199825.
+Result of `nixpkgs-review pr 244600` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gen-license
