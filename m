@@ -1,27 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mpv:_0.35.1_=E2=86=92_0.36.0?=
-Date: Sun, 23 Jul 2023 22:40:43 +0000
-Message-ID: <245104.rc1271570589@nixpkgs.nixlore.dev>
-In-Reply-To: <245104.rc1271570070@nixpkgs.nixlore.dev>
-References: <245104@nixpkgs.nixlore.dev> <245104.rc1271570070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytest-testinfra: fix build
+Date: Sun, 23 Jul 2023 22:42:50 +0000
+Message-ID: <245098.merged.1690152170@nixpkgs.nixlore.dev>
+In-Reply-To: <245098@nixpkgs.nixlore.dev>
+References: <245098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245104#discussion_r1271570589
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245098
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -84,23 +84,24 @@ let
-> [...]
->      repo = "mpv";
->      rev = "v${finalAttrs.version}";
-> -    sha256 = "sha256-CoYTX9hgxLo72YdMoa0sEywg4kybHbFsypHk1rCM6tM=";
-> +    hash = "sha256-82moFbWvfc1awXih0d0D+dHqYbIoGNZ77RmafQ80IOY=";
->    };
->  
->    patches = [
-> +    # Revert "meson: use the new build_options method" to avoid a
-
-Yeah. Not sure what’s confusing about that.
+Merged into master as c935eeeca31d27a0a742442cdeba9b43f98ede5e.
