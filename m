@@ -1,38 +1,49 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] bmake update and refactor
-Date: Sun, 23 Jul 2023 22:32:08 +0000
-Message-ID: <245108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] bmake: remove fix-localtime-test.patch
+Date: Sun, 23 Jul 2023 22:32:09 +0000
+Message-ID: <245108.patch.79575b4db784@nixpkgs.nixlore.dev>
+In-Reply-To: <245108@nixpkgs.nixlore.dev>
+References: <245108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245108/commits/79575b4db7845fa128690ee736ace46b4ecf1432
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This file is not referenced anywhere in the expression.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245108
-base-commit: 094f4083b41035b9e00680da6a3fd2b0ffcc8150
+ .../bmake/fix-localtime-test.patch            | 23 -------------------
+ 1 file changed, 23 deletions(-)
+ delete mode 100644 pkgs/development/tools/build-managers/bmake/fix-localtime-test.patch
+
+diff --git a/pkgs/development/tools/build-managers/bmake/fix-localtime-test.patch b/pkgs/development/tools/build-managers/bmake/fix-localtime-test.patch
+deleted file mode 100644
+index b377292cce28..000000000000
+--- a/pkgs/development/tools/build-managers/bmake/fix-localtime-test.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+---- bmake/unit-tests/Makefile.orig	2021-05-30 14:24:38.822484317 +0200
+-+++ bmake/unit-tests/Makefile	2021-05-31 13:25:21.645751428 +0200
+-@@ -455,7 +455,8 @@
+- ENV.varmisc=		FROM_ENV=env
+- ENV.varmisc+=		FROM_ENV_BEFORE=env
+- ENV.varmisc+=		FROM_ENV_AFTER=env
+--ENV.varmod-localtime+=	TZ=Europe/Berlin
+-+# Set absolute path to tz file since musl doesn't support TZDIR
+-+ENV.varmod-localtime+=	TZDIR=${TZDIR} TZ=:${TZDIR}/Europe/Berlin
+- ENV.varname-vpath+=	VPATH=varname-vpath.dir:varname-vpath.dir2
+- 
+- # Override make flags for some of the tests; default is -k.
+---- bmake/unit-tests/varmod-localtime.mk.orig	2021-05-30 14:30:34.397986246 +0200
+-+++ bmake/unit-tests/varmod-localtime.mk	2021-05-31 13:24:41.430906606 +0200
+-@@ -3,7 +3,7 @@
+- # Tests for the :localtime variable modifier, which formats a timestamp
+- # using strftime(3) in local time.
+- 
+--.if ${TZ} != "Europe/Berlin"	# see unit-tests/Makefile
+-+.if ${TZ} != ":${TZDIR}/Europe/Berlin"	# see unit-tests/Makefile
+- .  error
+- .endif
+- 
