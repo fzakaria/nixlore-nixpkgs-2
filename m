@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-tui: 0.7.0 -> 0.8.0
-Date: Sun, 23 Jul 2023 15:11:49 +0000
-Message-ID: <244965.merged.1690125109@nixpkgs.nixlore.dev>
-In-Reply-To: <244965@nixpkgs.nixlore.dev>
-References: <244965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ansible-compat: 4.1.2 -> 4.1.5
+Date: Sun, 23 Jul 2023 15:12:22 +0000
+Message-ID: <244999.merged.1690125142@nixpkgs.nixlore.dev>
+In-Reply-To: <244999@nixpkgs.nixlore.dev>
+References: <244999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244999
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b3a669df48cbe08ea0cfc68f7032b2997de0fd5.
+Merged into master as 100665197d16b3f64a7c88e40585c2462dbf50b2.
