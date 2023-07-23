@@ -1,16 +1,15 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gorilla-cli: init at 0.0.9
-Date: Sun, 23 Jul 2023 07:12:12 +0000
-Message-ID: <244964.c1646765772@nixpkgs.nixlore.dev>
-In-Reply-To: <244964@nixpkgs.nixlore.dev>
-References: <244964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.notifications-python-client: 8.0.0 -> 8.0.1
+Date: Sun, 23 Jul 2023 07:13:17 +0000
+Message-ID: <244910.merged.1690096397@nixpkgs.nixlore.dev>
+In-Reply-To: <244910@nixpkgs.nixlore.dev>
+References: <244910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244964#issuecomment-1646765772
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244910
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to have them grouped.
-I'll make a PR for moving it to the llm directory, thank you!
+Merged into master as 3dda1edd29e254fe2923e571c9e18cd0f4b96506.
