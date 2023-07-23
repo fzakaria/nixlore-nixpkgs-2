@@ -1,27 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayosd: refactor build to install all files
-Date: Sun, 23 Jul 2023 16:30:03 +0000
-Message-ID: <245011.rc1271477181@nixpkgs.nixlore.dev>
-In-Reply-To: <245011.rc1271472800@nixpkgs.nixlore.dev>
-References: <245011@nixpkgs.nixlore.dev> <245011.rc1271472800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.44.0 -> 1.46.0
+Date: Sun, 23 Jul 2023 16:44:20 +0000
+Message-ID: <244763.c1646887011@nixpkgs.nixlore.dev>
+In-Reply-To: <244763@nixpkgs.nixlore.dev>
+References: <244763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245011#discussion_r1271477181
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244763#issuecomment-1646887011
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/osd.nix b/pkgs/applications/window-managers/sway/osd.nix
-> @@ -21,26 +27,47 @@ rustPlatform.buildRustPackage {
-> [...]
-> +    rustc
-> +    cargo
-> +    ninja
-> +    rustPlatform.cargoSetupHook
->    ];
->  
->    buildInputs = [
-> +    coreutils
-
-corrected
+This is something we encountered on Tailscale's internal build system as well. We couldn't figure out what it was, all we could conclude is that something is broken in Nix's xcode wrapper :( We fixed our builds by not using Nix in darwin builds, which obviously doesn't help here.
