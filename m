@@ -1,23 +1,22 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitea: add WORK_PATH to config, fix 1.20
-Date: Sun, 23 Jul 2023 09:13:29 +0000
-Message-ID: <241497.c1646789236@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 09:26:26 +0000
+Message-ID: <241497.c1646791825@nixpkgs.nixlore.dev>
 In-Reply-To: <241497@nixpkgs.nixlore.dev>
 References: <241497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241497#issuecomment-1646789236
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241497#issuecomment-1646791825
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume you are using Forgejo via `services.gitea.packages` and your systemd service is restarting every 90 seconds?
+No, Im using just gitea and the issue i have is gitea wanting to set the missing WORK_PATH variable in its config, but failing because its read-only and aborting immediately. 
+```
+Jul 23 10:56:50 patchouli gitea[1129269]: 2023/07/23 10:56:46 cmd/web.go:170:serveInstalled() [E] Unable to update WORK_PATH=/var/lib/gitea to config "/var/lib/gitea/custom/conf/app.ini": failed to save "/var/lib/gitea/custom/conf/app.ini": open /var/lib/gitea/custom/conf/app.ini: permission denied
+Jul 23 10:56:50 patchouli gitea[1129269]: You must set it manually, otherwise there might be bugs when accessing the git repositories.
+```
+Which is also why im so confused this got closed in favour of #244843 because I dont see said fix there or a mention in the upstream changelog that the behaviour changed, i dont think the service type has anything to do with what this PR originally fixed?
 
-If so, the commit in question (b61919e5e0b4a6ad12eededfee4af703a9182c4e) has been reverted in #244843 and should land in `nixos-unstable-small` and `nixos-unstable` shortly, which _should_ solves this.
-See https://nixpk.gs/pr-tracker.html?pr=244843
-and https://github.com/NixOS/nixpkgs/pull/243883#issuecomment-1646589753
-
-Also, on a related note:
-Forgejo will split out of `nixos/gitea` (a new `services.forgejo`) soon, which hopefully prevents such issues in the future.
-See #244866
+EDIT: as i was removing a deprecated entry from gitea.settings it still gives me that error but now stays active (so more of a warning i suppose) so im guessing this didnt cause the crash but using a deprecated setting (`[indexer].UPDATE_BUFFER_LEN`) did? Works for me i suppose
