@@ -1,16 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 114.0.5735.198 -> 115.0.5790.98
-Date: Sun, 23 Jul 2023 21:16:53 +0000
-Message-ID: <244411.c1646961356@nixpkgs.nixlore.dev>
-In-Reply-To: <244411@nixpkgs.nixlore.dev>
-References: <244411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timoni: init at 0.10.0
+Date: Sun, 23 Jul 2023 21:17:33 +0000
+Message-ID: <244441.rc1271559095@nixpkgs.nixlore.dev>
+In-Reply-To: <244441.patch.83c185b899ca@nixpkgs.nixlore.dev>
+References: <244441@nixpkgs.nixlore.dev> <244441.patch.83c185b899ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244411#issuecomment-1646961356
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244441#discussion_r1271559095
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #245093
+> diff --git a/pkgs/applications/networking/cluster/timoni/default.nix b/pkgs/applications/networking/cluster/timoni/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    --zsh <($out/bin/timoni completion zsh)
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://timoni.sh";
+> +    changelog = "https://github.com/stefanprodan/timoni/releases/tag/${src.rev}";
+> +    description = "Timoni is a package manager for Kubernetes, powered by CUE and inspired by Helm.";
+> +    platforms = platforms.linux ++ platforms.darwin;
+
+```suggestion
+```
+
+That's already the default in `buildGoModule`; redundant
