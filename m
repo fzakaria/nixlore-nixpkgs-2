@@ -1,23 +1,25 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limesuite: fix darwin build
-Date: Sun, 23 Jul 2023 02:16:40 +0000
-Message-ID: <243817.rc1271370555@nixpkgs.nixlore.dev>
-In-Reply-To: <243817.rc1265509557@nixpkgs.nixlore.dev>
-References: <243817@nixpkgs.nixlore.dev> <243817.rc1265509557@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `darwin.linux-builder`
+Date: Sun, 23 Jul 2023 07:02:14 +0000
+Message-ID: <243685.c1646764140@nixpkgs.nixlore.dev>
+In-Reply-To: <243685@nixpkgs.nixlore.dev>
+References: <243685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243817#discussion_r1271370555
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243685#issuecomment-1646764140
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/limesuite/default.nix b/pkgs/applications/radio/limesuite/default.nix
-> @@ -2,7 +2,7 @@
->  , sqlite, wxGTK32, libusb1, soapysdr
->  , mesa_glu, libX11, gnuplot, fltk
->  , GLUT
-> -, withGui ? true
-> +, withGui ? !stdenv.isDarwin
+I was able to run the builder in the meantime with this command:
 
-comment added
+```sh
+nix run nixpkgs/nixpkgs-23.05-darwin#darwin.builder
+```
+
+the default SSH port in that version is `22`.
+
+found it in [this discussion](https://discourse.nixos.org/t/darwin-builder-on-an-m1-mac-problems-with-mkfs-ext4/29523/6?u=woile)
+
+these are the [docs](https://github.com/NixOS/nixpkgs/blob/master/doc/builders/special/darwin-builder.section.md) for reference.
