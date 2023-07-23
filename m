@@ -1,38 +1,55 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.xdebug: 3.2.1 -> 3.2.2
-Date: Sun, 23 Jul 2023 20:17:03 +0000
-Message-ID: <245082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.xdebug: 3.2.1 -> 3.2.2
+Date: Sun, 23 Jul 2023 20:17:04 +0000
+Message-ID: <245082.patch.c7c411bab087@nixpkgs.nixlore.dev>
+In-Reply-To: <245082@nixpkgs.nixlore.dev>
+References: <245082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245082/commits/c7c411bab0875fd3c6bcb52129655744bac9d830
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245082
-base-commit: bc7a300e28fbf804345a2fc142851a27c6fe1b40
+ pkgs/development/php-packages/xdebug/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
+index a64c1e3ebe4f..61e83d918765 100644
+--- a/pkgs/development/php-packages/xdebug/default.nix
++++ b/pkgs/development/php-packages/xdebug/default.nix
+@@ -1,7 +1,7 @@
+ { buildPecl, lib, fetchFromGitHub }:
+ 
+ let
+-  version = "3.2.1";
++  version = "3.2.2";
+ in buildPecl {
+   inherit version;
+ 
+@@ -11,7 +11,7 @@ in buildPecl {
+     owner = "xdebug";
+     repo = "xdebug";
+     rev = version;
+-    sha256 = "sha256-WKvMnn8yp6JBFu7xzPOt6sdg5JE8SRniLZbSBvi3ecQ=";
++    hash = "sha256-zbgJw2oPzyUTK0UwLAqpShBi+toVsEQcjoG4tIBder0=";
+   };
+ 
+   doCheck = true;
+@@ -19,11 +19,11 @@ in buildPecl {
+ 
+   zendExtension = true;
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/xdebug/xdebug/releases/tag/${version}";
+     description = "Provides functions for function traces and profiling";
+-    license = licenses.php301;
+     homepage = "https://xdebug.org/";
+-    maintainers = teams.php.members;
++    license = lib.licenses.php301;
++    maintainers = lib.teams.php.members;
+   };
+ }
