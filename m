@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: adopt a few packages that sandro dropped maintainership for
-Date: Sun, 23 Jul 2023 21:25:33 +0000
-Message-ID: <245090.r1542396061@nixpkgs.nixlore.dev>
-In-Reply-To: <245090@nixpkgs.nixlore.dev>
-References: <245090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [release-23.05] Prepare for backporting Chromium M115
+Date: Sun, 23 Jul 2023 21:27:20 +0000
+Message-ID: <245087.merged.1690147640@nixpkgs.nixlore.dev>
+In-Reply-To: <245087@nixpkgs.nixlore.dev>
+References: <245087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245090#pullrequestreview-1542396061
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245087
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-please merge when ofborg is done
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into release-23.05 as d70127e36d59d84b4556ae275d02de08eaad6919.
