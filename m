@@ -1,30 +1,29 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.opentelemetry-instrumentation-grpc: init at 0.39b0
-Date: Sun, 23 Jul 2023 12:46:36 +0000
-Message-ID: <245028.patch.f715dc8af275@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.opentelemetry-instrumentation-aiohttp-client: init at 0.39b0
+Date: Sun, 23 Jul 2023 12:46:37 +0000
+Message-ID: <245028.patch.3af1d0e0c495@nixpkgs.nixlore.dev>
 In-Reply-To: <245028@nixpkgs.nixlore.dev>
 References: <245028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245028/commits/f715dc8af2756fa056b5abeb99272c066abe4094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245028/commits/3af1d0e0c49597c1b6b84b171bd3d7c182bc323a
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-grpc formatting fix
 ---
- .../default.nix                               | 61 +++++++++++++++++++
+ .../default.nix                               | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
 new file mode 100644
-index 000000000000..abeed7f05882
+index 000000000000..379b5a608ae3
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
+@@ -0,0 +1,63 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
@@ -32,24 +31,26 @@ index 000000000000..abeed7f05882
 +, hatchling
 +, opentelemetry-api
 +, opentelemetry-instrumentation
-+, opentelemetry-sdk
 +, opentelemetry-semantic-conventions
 +, opentelemetry-test-utils
++, opentelemetry-util-http
 +, wrapt
 +, pytestCheckHook
-+, grpcio
++, aiohttp
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "opentelemetry-instrumentation-grpc";
++let
++  pname = "opentelemetry-instrumentation-aiohttp-client";
 +  version = "0.39b0";
++in
++buildPythonPackage {
++  inherit pname version;
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "open-telemetry";
 +    repo = "opentelemetry-python-contrib";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-DkDAE0MsF9HdywxlFzqJaqNor4O/jpnSqINsKTuiVqU=";
++    hash = "sha256-HFDebR3d1osFAIlNuIbs5s+uPeTTJ1xkz+BpE5BpciU=";
 +    sparseCheckout = [ "/instrumentation/${pname}" ];
 +  } + "/instrumentation/${pname}";
 +
@@ -62,40 +63,40 @@ index 000000000000..abeed7f05882
 +  propagatedBuildInputs = [
 +    opentelemetry-api
 +    opentelemetry-instrumentation
-+    opentelemetry-sdk
 +    opentelemetry-semantic-conventions
++    opentelemetry-util-http
 +    wrapt
++    aiohttp
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    instruments = [ grpcio ];
-+  };
++  # missing https://github.com/ezequielramos/http-server-mock
++  # which looks unmaintained
++  doCheck = false;
 +
 +  nativeCheckInputs = [
 +    opentelemetry-test-utils
-+    grpcio
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.grpc" ];
++  pythonImportsCheck = [ "opentelemetry.instrumentation.aiohttp_client" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-grpc";
-+    description = "OpenTelemetry Instrumentation for grpc";
++    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-aiohttp-client";
++    description = "OpenTelemetry Instrumentation for aiohttp-client";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ happysalada ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87edab702ac9..9400e61f6d29 100644
+index 9400e61f6d29..8d3565113cb0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7386,6 +7386,8 @@ self: super: with self; {
+@@ -7382,6 +7382,8 @@ self: super: with self; {
+ 
+   opentelemetry-instrumentation = callPackage ../development/python-modules/opentelemetry-instrumentation { };
+ 
++  opentelemetry-instrumentation-aiohttp-client = callPackage ../development/python-modules/opentelemetry-instrumentation-aiohttp-client { };
++
+   opentelemetry-instrumentation-asgi = callPackage ../development/python-modules/opentelemetry-instrumentation-asgi { };
  
    opentelemetry-instrumentation-django = callPackage ../development/python-modules/opentelemetry-instrumentation-django { };
- 
-+  opentelemetry-instrumentation-grpc = callPackage ../development/python-modules/opentelemetry-instrumentation-grpc { };
-+
-   opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
- 
-   opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
