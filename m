@@ -1,42 +1,77 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ubootOdroidN2: init
-Date: Sun, 23 Jul 2023 21:39:02 +0000
-Message-ID: <245100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meson64-tools: init at b09cefd1
+Date: Sun, 23 Jul 2023 21:39:03 +0000
+Message-ID: <245100.patch.81bb0a4536f6@nixpkgs.nixlore.dev>
+In-Reply-To: <245100@nixpkgs.nixlore.dev>
+References: <245100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245100/commits/81bb0a4536f6c6cf3f54885f0e7a567311f01b4c
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds a u-boot build for the N2 and N2+.
-Requires proprietary blobs from https://github.com/LibreELEC/amlogic-boot-fi
-U-boot wiki for the boards: https://u-boot.readthedocs.io/en/latest/board/amlogic/odroid-n2.html
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245100
-base-commit: 87678783d01353aab40133d49f028c2c6960e4ff
+ pkgs/by-name/me/meson64-tools/package.nix | 52 +++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/me/meson64-tools/package.nix
+
+diff --git a/pkgs/by-name/me/meson64-tools/package.nix b/pkgs/by-name/me/meson64-tools/package.nix
+new file mode 100644
+index 000000000000..5572585b5ee4
+--- /dev/null
++++ b/pkgs/by-name/me/meson64-tools/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildPackages,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "meson64-tools";
++  version = "unstable-2023-07-25";
++
++  src = fetchFromGitHub {
++    owner = "angerman";
++    repo = pname;
++    rev = "b09cefd1e001dbba14036857bf6e167bf1833f26";
++    hash = "sha256-/koIsslDNpaFHf1TV/0Xt0TiyhjL6tCz2oHQraYNhPA=";
++  };
++
++  nativeBuildInputs = with buildPackages; [
++    openssl
++    bison
++    flex
++    bc
++    python3
++  ];
++
++  preBuild = ''
++    patchShebangs --build .
++    patchShebangs --build ./mbedtls/scripts/generate_psa_constants.py
++    substituteInPlace mbedtls/programs/fuzz/Makefile --replace "python2" "python"
++    substituteInPlace mbedtls/tests/Makefile --replace "python2" "python"
++  '';
++
++  # Also prefix tool names since some names are really generic (e.g. `pkg`).
++  # Otherwise something could shadow those generic names in other builds.
++  postInstall = ''
++    (cd $out/bin
++      for bin in *; do
++        ln -s $bin meson64-g12-$bin
++      done
++    )
++  '';
++
++  makeFlags = [ "PREFIX=$(out)/bin" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/angerman/meson64-tools";
++    description = "Tools for Amlogic G12 platforms";
++    license = licenses.mit;
++    maintainers = with maintainers; [ oddlama ];
++  };
++}
