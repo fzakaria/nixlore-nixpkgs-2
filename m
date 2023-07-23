@@ -1,17 +1,29 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cemu: crash with Vulkan
-Date: Sat, 22 Jul 2023 08:31:21 +0000
-Message-ID: <236482.c1646526733@nixpkgs.nixlore.dev>
-In-Reply-To: <236482@nixpkgs.nixlore.dev>
-References: <236482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] applyPatches: skip creating additional drv when no patches
+Date: Sun, 23 Jul 2023 20:59:53 +0000
+Message-ID: <236370.rc1271557269@nixpkgs.nixlore.dev>
+In-Reply-To: <236370.rc1231049265@nixpkgs.nixlore.dev>
+References: <236370@nixpkgs.nixlore.dev> <236370.rc1231049265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236482#issuecomment-1646526733
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236370#discussion_r1271557269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->cemu-2.0-13
+> diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
+> @@ -48,7 +48,7 @@ let
+>    desktop-native = rustPlatform.buildRustPackage {
+>      pname = "bitwarden-desktop-native";
+>      inherit src version;
+> -    sourceRoot = "source-patched/apps/desktop/desktop_native";
+> +    sourceRoot = "${src.name}/apps/desktop/desktop_native";
 
-We'll be on cemu-45 soon enough. Is this still a nixpkg issue?
+> Is it that it may cause unforseen breakage upon merge? Confuse future users?
+
+yes and yes
+
+---
+
+I don't, please ask in nixos-dev on matrix
