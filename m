@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trafficserver: 9.1.4 -> 9.2.1
-Date: Sun, 23 Jul 2023 16:16:31 +0000
-Message-ID: <244806.c1646879977@nixpkgs.nixlore.dev>
-In-Reply-To: <244806@nixpkgs.nixlore.dev>
-References: <244806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayosd: refactor build to install all files
+Date: Sun, 23 Jul 2023 16:29:59 +0000
+Message-ID: <245011.rc1271477177@nixpkgs.nixlore.dev>
+In-Reply-To: <245011.rc1271472814@nixpkgs.nixlore.dev>
+References: <245011@nixpkgs.nixlore.dev> <245011.rc1271472814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244806#issuecomment-1646879977
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245011#discussion_r1271477177
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will try and gather the patches for 23.05...
+> diff --git a/pkgs/applications/window-managers/sway/osd.nix b/pkgs/applications/window-managers/sway/osd.nix
+> @@ -21,26 +27,47 @@ rustPlatform.buildRustPackage {
+> [...]
+> +  meta = with lib;
+> +    {
+> +      description = "A GTK based on screen display for keyboard shortcuts";
+> +      homepage = "https://github.com/ErikReider/SwayOSD";
+> +      license = licenses.gpl3Plus;
+> +      maintainers = with maintainers; [ aleksana ];
+> +      platforms = platforms.linux;
+> +    };
+
+corrected
