@@ -1,15 +1,15 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cli: fix build
-Date: Sun, 23 Jul 2023 14:48:13 +0000
-Message-ID: <244153.c1646860347@nixpkgs.nixlore.dev>
-In-Reply-To: <244153@nixpkgs.nixlore.dev>
-References: <244153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reuse: 1.1.2 -> 2.1.0
+Date: Sun, 23 Jul 2023 15:51:35 +0000
+Message-ID: <244203.merged.1690127495@nixpkgs.nixlore.dev>
+In-Reply-To: <244203@nixpkgs.nixlore.dev>
+References: <244203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244153#issuecomment-1646860347
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244203
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin builds again with no changes after another upgrade in https://github.com/NixOS/nixpkgs/pull/244482
+Merged into master as 994151c78d79ace01f2f7ca9549092db1c4ac794.
