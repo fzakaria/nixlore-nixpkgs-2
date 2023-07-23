@@ -1,15 +1,27 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Insync don't open again after config and close
-Date: Sun, 23 Jul 2023 11:44:20 +0000
-Message-ID: <244813.c1646818714@nixpkgs.nixlore.dev>
-In-Reply-To: <244813@nixpkgs.nixlore.dev>
-References: <244813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Grpcio additions
+Date: Sun, 23 Jul 2023 11:48:37 +0000
+Message-ID: <245001.rc1271433090@nixpkgs.nixlore.dev>
+In-Reply-To: <245001.rc1271431124@nixpkgs.nixlore.dev>
+References: <245001@nixpkgs.nixlore.dev> <245001.rc1271431124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244813#issuecomment-1646818714
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245001#discussion_r1271433090
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report @ajmasia , I will be taking a look.
+> diff --git a/pkgs/development/python-modules/grpcio-health-checking/default.nix b/pkgs/development/python-modules/grpcio-health-checking/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  # no tests
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Standard Health Checking Service for gRPC";
+> +    homepage = "https://pypi.org/project/grpcio-health-checking/";
+> +    license = with licenses; [ ];
+> +    maintainers = with maintainers; [ ];
+
+Thanks for catching this!
