@@ -1,22 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
-Date: Sun, 23 Jul 2023 21:56:35 +0000
-Message-ID: <243288.rc1271563731@nixpkgs.nixlore.dev>
-In-Reply-To: <243288@nixpkgs.nixlore.dev>
-References: <243288@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 21:57:16 +0000
+Message-ID: <243288.rc1271563808@nixpkgs.nixlore.dev>
+In-Reply-To: <243288.patch.46f48e86a8b7@nixpkgs.nixlore.dev>
+References: <243288@nixpkgs.nixlore.dev> <243288.patch.46f48e86a8b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#discussion_r1271563731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#discussion_r1271563808
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -88,6 +88,8 @@
->  
->  - The `go-ethereum` package has been updated to v1.12.0. This drops support for proof-of-work. Its GraphQL API now encodes all numeric values as hex strings and the GraphQL UI is updated to version 2.0. The default database has changed from `leveldb` to `pebble` but `leveldb` can be forced with the --db.engine=leveldb flag. The `checkpoint-admin` command was [removed along with trusted checkpoints](https://github.com/ethereum/go-ethereum/pull/27147).
->  
-> +- `libpulsar` Python wrapper support has been removed and is now a standalone Python package `pythonPackages.pulsar`. See new standalone [repository](https://github.com/apache/pulsar-client-python) for more details.
+> diff --git a/pkgs/development/python-modules/pulsar/default.nix b/pkgs/development/python-modules/pulsar/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-7YFU7l4NKEwMPWo+XVKfX40eFun+AZBDStaT6KeKJSY=";
+> +  };
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +
+> +  nativeBuildInputs = [
 
-It should be enough to add an alias for this or are there any other changes that people must know?
+```suggestion
+  disabled = pythonOlder "3.7";
+
+  nativeBuildInputs = [
+```
