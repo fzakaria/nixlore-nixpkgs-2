@@ -1,15 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-cyclonedx: 0.3.7 -> 0.3.8
-Date: Sun, 23 Jul 2023 15:52:56 +0000
-Message-ID: <245022.merged.1690127576@nixpkgs.nixlore.dev>
-In-Reply-To: <245022@nixpkgs.nixlore.dev>
-References: <245022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayosd: refactor build to install all files
+Date: Sun, 23 Jul 2023 15:53:03 +0000
+Message-ID: <245011.rc1271472800@nixpkgs.nixlore.dev>
+In-Reply-To: <245011.patch.d0915ace9db0@nixpkgs.nixlore.dev>
+References: <245011@nixpkgs.nixlore.dev> <245011.patch.d0915ace9db0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245022
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245011#discussion_r1271472800
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1a6a219785c8fd705b908e0a38a6fa9853319b3.
+> diff --git a/pkgs/applications/window-managers/sway/osd.nix b/pkgs/applications/window-managers/sway/osd.nix
+> @@ -21,26 +27,47 @@ rustPlatform.buildRustPackage {
+> [...]
+> +    rustc
+> +    cargo
+> +    ninja
+> +    rustPlatform.cargoSetupHook
+>    ];
+>  
+>    buildInputs = [
+> +    coreutils
+
+```suggestion
+```
+that's unused and not required for postPatch to work
