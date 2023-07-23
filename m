@@ -1,17 +1,29 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gitea: reconcile module requirements for forgejo
-Date: Sun, 23 Jul 2023 00:12:39 +0000
-Message-ID: <244866.c1646698535@nixpkgs.nixlore.dev>
-In-Reply-To: <244866@nixpkgs.nixlore.dev>
-References: <244866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeus-zmq: init at 1.1.0
+Date: Sun, 23 Jul 2023 00:18:12 +0000
+Message-ID: <244775.rc1271362916@nixpkgs.nixlore.dev>
+In-Reply-To: <244775.rc1271320955@nixpkgs.nixlore.dev>
+References: <244775@nixpkgs.nixlore.dev> <244775.rc1271320955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244866#issuecomment-1646698535
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244775#discussion_r1271362916
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for sharing that context @RaitoBezarius :)
+> diff --git a/pkgs/development/libraries/xeus-zmq/default.nix b/pkgs/development/libraries/xeus-zmq/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +, cppzmq
+> +, libuuid
+> +, nlohmann_json
+> +, openssl
+> +, xeus
+> +, xtl
+> +, zeromq
+> +}:
 
-I'll abstain from voting, but hope that whatever the outcome is something that everyone is ok with. If there is anything I can do from the Gitea project itself, please let me know :)
+This is not too useful. This is just a declaration of variables; their use will be made clear by the code inside  `mkDerivation`.
+
+Such commentaries are therefore redundant and have no relevance.
