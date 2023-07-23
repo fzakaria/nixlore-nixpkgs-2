@@ -1,40 +1,158 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] minimal-bootstrap.bash: init at 5.2.15
-Date: Sun, 23 Jul 2023 04:48:10 +0000
-Message-ID: <244970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] minimal-bootstrap.gnused: rebuild with glibc to fix pipe behaviour
+Date: Sun, 23 Jul 2023 04:48:11 +0000
+Message-ID: <244970.patch.6ce1c9235414@nixpkgs.nixlore.dev>
+In-Reply-To: <244970@nixpkgs.nixlore.dev>
+References: <244970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244970/commits/6ce1c9235414df17207d2a348e93120d58ddcbb8
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrades from bash 2.05. Related #227914
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244970
-base-commit: af8cd5ded7735ca1df1a1174864daab75feeb64a
+ .../linux/minimal-bootstrap/default.nix       | 12 ++++++
+ .../minimal-bootstrap/gnused/default.nix      | 42 ++++++++++++++++---
+ 2 files changed, 49 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index 45175b987cad..ca22c4898f91 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -39,6 +39,7 @@ lib.makeScope
+     gawk = callPackage ./gawk {
+       bash = bash_2_05;
+       tinycc = tinycc-mes;
++      gnused = gnused-mes;
+     };
+ 
+     gcc2 = callPackage ./gcc/2.nix {
+@@ -56,6 +57,7 @@ lib.makeScope
+ 
+     inherit (callPackage ./glibc {
+       bash = bash_2_05;
++      gnused = gnused-mes;
+     }) glibc22;
+ 
+     gnugrep = callPackage ./gnugrep {
+@@ -68,18 +70,27 @@ lib.makeScope
+     gnupatch = callPackage ./gnupatch { tinycc = tinycc-mes; };
+ 
+     gnused = callPackage ./gnused {
++      bash = bash_2_05;
++      gcc = gcc2;
++      glibc = glibc22;
++      gnused = gnused-mes;
++    };
++    gnused-mes = callPackage ./gnused {
+       bash = bash_2_05;
+       tinycc = tinycc-mes;
++      mesBootstrap = true;
+     };
+ 
+     gnutar = callPackage ./gnutar {
+       bash = bash_2_05;
+       tinycc = tinycc-mes;
++      gnused = gnused-mes;
+     };
+ 
+     gzip = callPackage ./gzip {
+       bash = bash_2_05;
+       tinycc = tinycc-mes;
++      gnused = gnused-mes;
+     };
+ 
+     heirloom = callPackage ./heirloom {
+@@ -121,6 +132,7 @@ lib.makeScope
+       echo ${gcc2-mes.tests.get-version}
+       echo ${gnugrep.tests.get-version}
+       echo ${gnused.tests.get-version}
++      echo ${gnused-mes.tests.get-version}
+       echo ${gnutar.tests.get-version}
+       echo ${gzip.tests.get-version}
+       echo ${heirloom.tests.get-version}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnused/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnused/default.nix
+index b6b1f9f198c7..b5647b96ee3c 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnused/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnused/default.nix
+@@ -1,11 +1,16 @@
+ { lib
++, buildPlatform
++, hostPlatform
+ , fetchurl
+ , bash
+-, tinycc
+ , gnumake
++, mesBootstrap ? false, tinycc ? null
++, gcc ? null, glibc ? null, binutils ? null, gnused ? null, linux-headers, gnugrep
+ }:
++assert mesBootstrap -> tinycc != null;
++assert !mesBootstrap -> gcc != null && glibc != null && binutils != null && gnused != null;
+ let
+-  pname = "gnused";
++  pname = "gnused" + lib.optionalString mesBootstrap "-mes";
+   # last version that can be compiled with mes-libc
+   version = "4.0.9";
+ 
+@@ -25,8 +30,15 @@ bash.runCommand "${pname}-${version}" {
+   inherit pname version;
+ 
+   nativeBuildInputs = [
+-    tinycc.compiler
+     gnumake
++  ] ++ lib.optionals mesBootstrap [
++    tinycc.compiler
++  ] ++ lib.optionals (!mesBootstrap) [
++    gcc
++    glibc
++    binutils
++    gnused
++    gnugrep
+   ];
+ 
+   passthru.tests.get-version = result:
+@@ -43,13 +55,14 @@ bash.runCommand "${pname}-${version}" {
+     mainProgram = "sed";
+     platforms = platforms.unix;
+   };
+-} ''
++} (''
+   # Unpack
+   ungz --file ${src} --output sed.tar
+   untar --file sed.tar
+   rm sed.tar
+   cd sed-${version}
+ 
++'' + lib.optionalString mesBootstrap ''
+   # Configure
+   cp ${makefile} Makefile
+   catm config.h
+@@ -59,6 +72,25 @@ bash.runCommand "${pname}-${version}" {
+     CC="tcc -B ${tinycc.libs}/lib" \
+     LIBC=mes
+ 
++'' + lib.optionalString (!mesBootstrap) ''
++  # Configure
++  export CC="gcc -I${glibc}/include -I${linux-headers}/include"
++  export LIBRARY_PATH="${glibc}/lib"
++  export LIBS="-lc -lnss_files -lnss_dns -lresolv"
++  chmod +x configure
++  ./configure \
++    --build=${buildPlatform.config} \
++    --host=${hostPlatform.config} \
++    --disable-shared \
++    --disable-nls \
++    --disable-dependency-tracking \
++    --without-included-regex \
++    --prefix=$out
++
++  # Build
++  make
++
++'' + ''
+   # Install
+   make install PREFIX=$out
+-''
++'')
