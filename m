@@ -1,13 +1,13 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
-Date: Sun, 23 Jul 2023 12:46:42 +0000
-Message-ID: <238378.rc1271442421@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 12:53:00 +0000
+Message-ID: <238378.rc1271443321@nixpkgs.nixlore.dev>
 In-Reply-To: <238378.rc1271354188@nixpkgs.nixlore.dev>
 References: <238378@nixpkgs.nixlore.dev> <238378.rc1271354188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1271442421
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1271443321
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Ofborg build error
 > +    broken = stdenv.isDarwin;
 
-Doesn't `platforms.unix` include Darwin?
+Sure, unix = linux + darwin.
