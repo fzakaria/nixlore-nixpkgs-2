@@ -1,41 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.18.15 -> 0.18.16
-Date: Sun, 23 Jul 2023 05:32:18 +0000
-Message-ID: <244975.patch.b38c264af91d@nixpkgs.nixlore.dev>
-In-Reply-To: <244975@nixpkgs.nixlore.dev>
-References: <244975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vector: compatibility with rust 1.71
+Date: Sun, 23 Jul 2023 05:50:36 +0000
+Message-ID: <244976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244975/commits/b38c264af91dfdd8053bca5b6d651a3a8c41c9ba
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244976
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/evanw/esbuild/compare/v0.18.15...v0.18.16
+###### Description of changes
 
-Changelog: https://github.com/evanw/esbuild/blob/v0.18.16/CHANGELOG.md
+In Rust 1.71, the compiler is smarter and notices two places where `mut` is unnecessary and fails vector's build. I reported it upstream at https://github.com/vectordotdev/vector/issues/17978. In the meantime, we can commit a patch so that this will continue to build once https://github.com/NixOS/nixpkgs/pull/243283 makes it to `master`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index 45a781b0544e..66d3dea888a9 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.18.15";
-+  version = "0.18.16";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    hash = "sha256-JvGtLz9YqRQdCY2jff7T9xUeQ2+GCA/coI4MIBPupDc=";
-+    hash = "sha256-Oilz8X2tR90EfYq089NgqApoFtqNxDFs0zyxnOyS/9I=";
-   };
- 
-   vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/244976
+base-commit: af8cd5ded7735ca1df1a1174864daab75feeb64a
