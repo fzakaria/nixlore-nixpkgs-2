@@ -1,38 +1,26 @@
-From: "Isa" <hi@f2k1.de>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazygit: 0.38.2 -> 0.39.3
-Date: Sun, 23 Jul 2023 10:29:40 +0000
-Message-ID: <245010.patch.250f8d953bcd@nixpkgs.nixlore.dev>
-In-Reply-To: <245010@nixpkgs.nixlore.dev>
-References: <245010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.humanize: 4.6.0 -> 4.7.0
+Date: Sun, 23 Jul 2023 10:30:18 +0000
+Message-ID: <244890.rc1271422023@nixpkgs.nixlore.dev>
+In-Reply-To: <244890.rc1271357376@nixpkgs.nixlore.dev>
+References: <244890@nixpkgs.nixlore.dev> <244890.rc1271357376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245010/commits/250f8d953bcd97fa718f0992ba5bd78785f5a06e
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244890#discussion_r1271422023
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/lazygit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
+> @@ -12,7 +12,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "humanize";
+> -  version = "4.6.0";
+> +  version = "4.7.0";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.7";
 
-diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
-index 262204c067ee..70e92fabcc6c 100644
---- a/pkgs/development/tools/lazygit/default.nix
-+++ b/pkgs/development/tools/lazygit/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "lazygit";
--  version = "0.38.2";
-+  version = "0.39.3";
- 
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-HxOM2M2EoeM0IHCrFQqLdP9Rai6DbC1uRG0CiQyqRdE=";
-+    sha256 = "sha256-VIWNuCHO41Wf6KM6Fz6BGzl/nS/SFprZpJUz7ZxaoJc=";
-   };
- 
-   vendorHash = null;
+Thanks for noticing!
