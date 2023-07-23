@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gauge: 1.5.1 -> 1.5.2
-Date: Sun, 23 Jul 2023 02:03:15 +0000
-Message-ID: <244917.r1542174821@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 02:03:20 +0000
+Message-ID: <244917.merged.1690077800@nixpkgs.nixlore.dev>
 In-Reply-To: <244917@nixpkgs.nixlore.dev>
 References: <244917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244917#pullrequestreview-1542174821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244917
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 37d38039170029a151e92de3e43fd6708a201f0f.
