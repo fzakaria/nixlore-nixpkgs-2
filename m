@@ -1,27 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Sun, 23 Jul 2023 20:33:52 +0000
-Message-ID: <244326.rc1271554746@nixpkgs.nixlore.dev>
-In-Reply-To: <244326.patch.b90555efe6e5@nixpkgs.nixlore.dev>
-References: <244326@nixpkgs.nixlore.dev> <244326.patch.b90555efe6e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.numpy: mass-rebuild clean up
+Date: Sun, 23 Jul 2023 20:39:08 +0000
+Message-ID: <244461.rc1271555278@nixpkgs.nixlore.dev>
+In-Reply-To: <244461.rc1271552496@nixpkgs.nixlore.dev>
+References: <244461@nixpkgs.nixlore.dev> <244461.rc1271552496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271554746
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244461#discussion_r1271555278
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rtfm/default.nix b/pkgs/applications/misc/rtfm/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +, gobject-introspection
-> +, desktopToDarwinBundle
-> +, webkitgtk_6_0
-> +, sqlite
-> +, gi-crystal
-> +}:
-> +let
-> +  gtk-docs = callPackage ./gtk-docs.nix { };
+> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+> @@ -91,6 +89,9 @@ in buildPythonPackage (rec {
+>    nativeBuildInputs = [ gfortran cython ];
+>    buildInputs = [ blas lapack ];
+>  
+> +  # Causes `error: argument unused during compilation: '-fno-strict-overflow'` due to `-Werror`.
+> +  hardeningDisable = lib.optionals stdenv.cc.isClang [ "strictoverflow" ];
 
-Should we passthru this?
+Doesn’t it make more sense to stop passing the unused argument than to hack at the build scripts to suppress the unused argument warning?
+
+See #243595 regarding `-fno-strict-overflow` and Clang.
