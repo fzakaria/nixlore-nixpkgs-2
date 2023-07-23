@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: fix tests
-Date: Sun, 23 Jul 2023 06:16:49 +0000
-Message-ID: <244956.merged.1690093009@nixpkgs.nixlore.dev>
-In-Reply-To: <244956@nixpkgs.nixlore.dev>
-References: <244956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vieb: 10.1.0 -> 10.1.1
+Date: Sun, 23 Jul 2023 06:17:55 +0000
+Message-ID: <244958.r1542190983@nixpkgs.nixlore.dev>
+In-Reply-To: <244958@nixpkgs.nixlore.dev>
+References: <244958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244958#pullrequestreview-1542190983
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14c78a235618f64c64ef496c183f05c990d7e32b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
