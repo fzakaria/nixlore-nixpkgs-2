@@ -1,102 +1,42 @@
-From: "happysalada" <raphael@megzari.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.opentelemetry-instrumentation-aiohttp-client: init at 0.39b0
-Date: Sun, 23 Jul 2023 12:46:37 +0000
-Message-ID: <245028.patch.3af1d0e0c495@nixpkgs.nixlore.dev>
-In-Reply-To: <245028@nixpkgs.nixlore.dev>
-References: <245028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] apktool: 2.8.0 -> 2.8.1 and use free aapt
+Date: Sun, 23 Jul 2023 12:51:18 +0000
+Message-ID: <245029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245028/commits/3af1d0e0c49597c1b6b84b171bd3d7c182bc323a
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245029
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
-new file mode 100644
-index 000000000000..379b5a608ae3
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
-@@ -0,0 +1,63 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-semantic-conventions
-+, opentelemetry-test-utils
-+, opentelemetry-util-http
-+, wrapt
-+, pytestCheckHook
-+, aiohttp
-+}:
-+let
-+  pname = "opentelemetry-instrumentation-aiohttp-client";
-+  version = "0.39b0";
-+in
-+buildPythonPackage {
-+  inherit pname version;
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-python-contrib";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-HFDebR3d1osFAIlNuIbs5s+uPeTTJ1xkz+BpE5BpciU=";
-+    sparseCheckout = [ "/instrumentation/${pname}" ];
-+  } + "/instrumentation/${pname}";
-+
-+  format = "pyproject";
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-semantic-conventions
-+    opentelemetry-util-http
-+    wrapt
-+    aiohttp
-+  ];
-+
-+  # missing https://github.com/ezequielramos/http-server-mock
-+  # which looks unmaintained
-+  doCheck = false;
-+
-+  nativeCheckInputs = [
-+    opentelemetry-test-utils
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.aiohttp_client" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-aiohttp-client";
-+    description = "OpenTelemetry Instrumentation for aiohttp-client";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ happysalada ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9400e61f6d29..8d3565113cb0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7382,6 +7382,8 @@ self: super: with self; {
- 
-   opentelemetry-instrumentation = callPackage ../development/python-modules/opentelemetry-instrumentation { };
- 
-+  opentelemetry-instrumentation-aiohttp-client = callPackage ../development/python-modules/opentelemetry-instrumentation-aiohttp-client { };
-+
-   opentelemetry-instrumentation-asgi = callPackage ../development/python-modules/opentelemetry-instrumentation-asgi { };
- 
-   opentelemetry-instrumentation-django = callPackage ../development/python-modules/opentelemetry-instrumentation-django { };
+The android sdk is licensed under an unfree license but the aapt from Google Maven is [licensed under Apache-2.0 only](https://maven.google.com/web/index.html#com.android.tools.build:aapt2:8.0.2-9289358). So I extract it there for a free aapt package. This also decrease the closure size of apktool from 2.2G to 599.5M.
+
+Since apktool is free now, the unfree flag in diffoscope is not needed anymore.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245029
+base-commit: 6847465f6f464e7a1351676c51ca40707f9f26b4
