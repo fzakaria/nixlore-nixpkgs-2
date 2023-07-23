@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] go_1_21: init at 1.21rc3
-Date: Sun, 23 Jul 2023 01:39:55 +0000
-Message-ID: <238100.rc1271367927@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 01:45:50 +0000
+Message-ID: <238100.rc1271368206@nixpkgs.nixlore.dev>
 In-Reply-To: <238100.rc1264404941@nixpkgs.nixlore.dev>
 References: <238100@nixpkgs.nixlore.dev> <238100.rc1264404941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100#discussion_r1271367927
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100#discussion_r1271368206
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >        export GOPATH="$TMPDIR/go"
 > +      export GOPROXY="''${GOPROXY:-direct}" # respect impureEnvVars
 
-What does GOTOOLCHAIN have to do with the GOPROXY error?
+oh, my bad, I clicked it and read the comment below ;D
+
+In that case, I think setting it to `https://proxy.golang.org,direct` is the best approach (assuming it fixes the error).
