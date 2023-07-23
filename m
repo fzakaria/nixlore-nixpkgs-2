@@ -1,39 +1,21 @@
-From: "t184256" <t184256@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: regression: installer ISO is no longer bootable using ventoy after grub update
-Date: Sun, 23 Jul 2023 21:40:49 +0000
-Message-ID: <245101@nixpkgs.nixlore.dev>
+Subject: Re: Strange nondeterministic boot failure when `boot.initrd.systemd.enable=true`
+Date: Sun, 23 Jul 2023 21:41:46 +0000
+Message-ID: <245089.c1646966283@nixpkgs.nixlore.dev>
+In-Reply-To: <245089@nixpkgs.nixlore.dev>
+References: <245089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245101
-X-GitHub-Login: t184256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245089#issuecomment-1646966283
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Installer ISO is no longer bootable under ventoy.
-git bisect landed me on a grub update: 163b243c2a1c4ce666d69635a90e4e08cf27d899 grub2: 2.06 -> unstable-2023-07-03
+> When the failure happens, it doesn't allow me to log in, as the messages suggest I should. Instead, it says Cannot open access to console, the root account is locked. See sulogin(8) man page for more details. I had never experienced such issues regarding logging in as root.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. gh repo clone nixpkgs && cd nixpkgs/nixos
-2. nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix -o iso
-3. copy iso/iso/nixos-23.11pre-git-x86_64-linux.iso to a flashdrive with Ventoy (EFI)
-4. boot Ventoy using EFI, select copied ISO, select normal boot
-5. stare at an underscore-style cursor on a blank screen instead of nixos ISO GRUB
+Currently the root account is not shared by default with systemd stage 1. You can set `boot.initrd.systemd.emergencyAccess` to change this. The valid values are a hashed password, true for unauthenticated access, or false for no access (default false). I personally use `boot.initrd.systemd.emergencyAccess = config.user.users.root.hashedPassword;` but this assumes you're using `hashedPassword` on your regular root account.
 
-### Expected behavior
-Image boots to NixOS grub, then I boot NixOS successfully.
+Anyway, the problem is clearly that right after `systemd-sysroot-fstab-check` (which is `initrd-parse-etc.service`), everything starts getting unmounted. I don't even see a hint of `initrd-nixos-activation.service` running first, which is a huge red flag. It looks like it's trying to `systemctl isolate` something without the proper dependencies existing. Now, `initrd-parse-etc.service` does have a final effect of starting `initrd-cleanup.service`, which does do `systemctl --no-block isolate initrd-switch-root.target`, but `initrd-cleanup.service` is still ordered `After=initrd.target`, so it should still let everything else happen first, which is not happening here. I do not think it's `initrd-cleanup.service` that's the culprit.
 
-### Additional context
-Unfortunately, I'm not a bootloader expert and I don't have further insights =(
-
-### Notify maintainers
-
-@K900 (updater), @samueldr (maintainer)
-
-### Metadata
-not applicable
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245101
+I mean, it's *immediate*. It mounts `/sysroot`, then it immediately (correctly) does `initrd-parse-etc.service` (the `systemd-sysroot-fstab-check` stuff), but then it *immediately* goes to isolate for switch-root, which is very hard to explain.
