@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.lmfit: 1.2.1 -> 1.2.2
-Date: Sun, 23 Jul 2023 02:13:18 +0000
-Message-ID: <244844.merged.1690078398@nixpkgs.nixlore.dev>
-In-Reply-To: <244844@nixpkgs.nixlore.dev>
-References: <244844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciicam: init at unstable-2022-06-25
+Date: Sun, 23 Jul 2023 02:17:19 +0000
+Message-ID: <244674.merged.1690078639@nixpkgs.nixlore.dev>
+In-Reply-To: <244674@nixpkgs.nixlore.dev>
+References: <244674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244844
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244674
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c9830a303923f76589c5e58bccda54a8966cadb.
+Merged into master as 3233d82674aca208d8cdf924967dbacc6a44ed7c.
