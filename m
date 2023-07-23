@@ -1,42 +1,106 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fcitx5: add settings
-Date: Sun, 23 Jul 2023 06:27:37 +0000
-Message-ID: <244982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fcitx5: add settings
+Date: Sun, 23 Jul 2023 06:27:38 +0000
+Message-ID: <244982.patch.30bb15152e0e@nixpkgs.nixlore.dev>
+In-Reply-To: <244982@nixpkgs.nixlore.dev>
+References: <244982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244982/commits/30bb15152e0ee83d9be9be77b08af267966bb31c
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add global settings for fcitx5. User config files overrides settings in `/etc/xdg/fcitx5`.
-
-Addon settings are ini files with global section. The type will be added in https://github.com/NixOS/nixpkgs/pull/228051.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244982
-base-commit: 450d6437aeda4c90bb948f6f1f7d25a005ab9bb2
+ nixos/modules/i18n/input-method/fcitx5.nix | 57 ++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+
+diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
+index b72f4be9b57a..36022b2af824 100644
+--- a/nixos/modules/i18n/input-method/fcitx5.nix
++++ b/nixos/modules/i18n/input-method/fcitx5.nix
+@@ -6,6 +6,7 @@ let
+   im = config.i18n.inputMethod;
+   cfg = im.fcitx5;
+   fcitx5Package = pkgs.fcitx5-with-addons.override { inherit (cfg) addons; };
++  settingsFormat = pkgs.formats.ini { };
+ in
+ {
+   options = {
+@@ -40,6 +41,44 @@ in
+         '';
+         description = lib.mdDoc "Quick phrase files.";
+       };
++      settings = {
++        globalOptions = lib.mkOption {
++          type = lib.types.submodule {
++            freeformType = settingsFormat.type;
++          };
++          default = { };
++          description = lib.mdDoc ''
++            The global options in `config` file in ini format.
++          '';
++        };
++        inputMethod = lib.mkOption {
++          type = lib.types.submodule {
++            freeformType = settingsFormat.type;
++          };
++          default = { };
++          description = lib.mdDoc ''
++            The input method configure in `profile` file in ini format.
++          '';
++        };
++        addons = lib.mkOption {
++          type = with lib.types; (attrsOf anything);
++          default = { };
++          description = lib.mdDoc ''
++            The addon configures in `conf` folder in ini format with global sections.
++            Each item is written to the corresponding file.
++          '';
++          example = literalExpression "{ pinyin.globalSection.EmojiEnabled = \"True\"; }";
++        };
++      };
++      ignoreUserConfig = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Ignore the user configures. **Warning**: When this is enabled, the
++          user config files are totally ignored and the user dict can't be saved
++          and loaded.
++        '';
++      };
+     };
+   };
+ 
+@@ -61,12 +100,30 @@ in
+         (name: value: lib.nameValuePair ("share/fcitx5/data/quickphrase.d/${name}.mb") value)
+         cfg.quickPhraseFiles))
+     ];
++    environment.etc =
++      let
++        optionalFile = p: f: v: lib.optionalAttrs (v != { }) {
++          "xdg/fcitx5/${p}".text = f v;
++        };
++      in
++      lib.attrsets.mergeAttrsList [
++        (optionalFile "config" (lib.generators.toINI { }) sts.globalOptions)
++        (optionalFile "profile" (lib.generators.toINI { }) sts.inputMethod)
++        (lib.concatMapAttrs
++          (name: value: optionalFile
++            "conf/${name}.conf"
++            (lib.generators.toINIWithGlobalSection { })
++            value)
++          sts.addons)
++      ];
+ 
+     environment.variables = {
+       GTK_IM_MODULE = "fcitx";
+       QT_IM_MODULE = "fcitx";
+       XMODIFIERS = "@im=fcitx";
+       QT_PLUGIN_PATH = [ "${fcitx5Package}/${pkgs.qt6.qtbase.qtPluginPrefix}" ];
++    } // lib.optionalAttrs cfg.ignoreUserConfig {
++      SKIP_FCITX_USER_PATH = "1";
+     };
+   };
+ }
