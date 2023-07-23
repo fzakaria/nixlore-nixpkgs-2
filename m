@@ -1,40 +1,41 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] chromium: (cross): use cc-wrapper-clang instead of bare clang
-Date: Sun, 23 Jul 2023 20:56:04 +0000
-Message-ID: <245087.patch.0fd0be3e123e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] chromium: take gnChromium from buildPackages
+Date: Sun, 23 Jul 2023 20:56:05 +0000
+Message-ID: <245087.patch.5ea62313fe64@nixpkgs.nixlore.dev>
 In-Reply-To: <245087@nixpkgs.nixlore.dev>
 References: <245087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245087/commits/0fd0be3e123ecfb2647fbbd932c7c24a3bb836aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245087/commits/5ea62313fe641eb779202233d4122caaba4c2b60
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this commit chromium was writing the bare, unwrapped
-`clang` path into `gnFlags`.  When called without the wrapper, clang
-doesn't know that the linker for cross compilation isn't called
-`lld` anymore -- it is called `${targetPrefix}-lld`.
+${gnChromium}/bin/gn needs to be compiled for the buildPlatform
+since it is run at build time.
 
-This commit fixes that problem by referencing the cc-wrapper-ified
-clang which is part of `llvmPackages.stdenv`.
-
-(cherry picked from commit 10706a026b481344a17e45d44ef01f8e65076744)
+(cherry picked from commit 58c67d2bdb911fb62f8efa142ef0b2a670a54c5c)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/chromium/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 1fcd488de8d0..36e25939962a 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -304,7 +304,7 @@ let
-       rtc_use_pipewire = true;
-       # Disable PGO because the profile data requires a newer compiler version (LLVM 14 isn't sufficient):
-       chrome_pgo_phase = 0;
--      clang_base_path = "${llvmPackages.clang}";
-+      clang_base_path = "${llvmPackages.stdenv.cc}";
-       use_qt = false;
-       # To fix the build as we don't provide libffi_pic.a
-       # (ld.lld: error: unable to find library -l:libffi_pic.a):
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 77f4def41f33..3b4826930ec0 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -1,4 +1,5 @@
+ { newScope, config, stdenv, fetchurl, makeWrapper
++, buildPackages
+ , llvmPackages_16
+ , ed, gnugrep, coreutils, xdg-utils
+ , glib, gtk3, gtk4, gnome, gsettings-desktop-schemas, gn, fetchgit
+@@ -47,7 +48,7 @@ let
+       inherit channel chromiumVersionAtLeast versionRange;
+       inherit proprietaryCodecs
+               cupsSupport pulseSupport ungoogled;
+-      gnChromium = gn.overrideAttrs (oldAttrs: {
++      gnChromium = buildPackages.gn.overrideAttrs (oldAttrs: {
+         inherit (upstream-info.deps.gn) version;
+         src = fetchgit {
+           inherit (upstream-info.deps.gn) url rev sha256;
