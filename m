@@ -1,40 +1,30 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sam-cli: unpin pyopenssl
-Date: Sun, 23 Jul 2023 00:03:45 +0000
-Message-ID: <244935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sam-cli: unpin pyopenssl
+Date: Sun, 23 Jul 2023 00:03:46 +0000
+Message-ID: <244935.patch.9f047c7d7015@nixpkgs.nixlore.dev>
+In-Reply-To: <244935@nixpkgs.nixlore.dev>
+References: <244935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244935/commits/9f047c7d7015ca6c2930e64e987be368e9b890bb
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-So that it works with updating pyopenssl to 23.2.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244935
-base-commit: e5a5a86ea1764d1d61fe7201b11447f5071edbd0
+ pkgs/development/tools/aws-sam-cli/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+index a91500e14948..90bfa83ca8d8 100644
+--- a/pkgs/development/tools/aws-sam-cli/default.nix
++++ b/pkgs/development/tools/aws-sam-cli/default.nix
+@@ -46,7 +46,6 @@ python3.pkgs.buildPythonApplication rec {
+       --replace 'boto3>=' 'boto3>=1.26.79 #' \
+       --replace 'cfn-lint~=0.77.9' 'cfn-lint~=0.73.2' \
+       --replace 'docker~=6.1.0' 'docker~=6.0.1' \
+-      --replace 'pyopenssl~=23.2.0' 'pyopenssl~=23.1.0' \
+       --replace 'ruamel_yaml~=0.17.32' 'ruamel_yaml~=0.17.21' \
+       --replace 'tomlkit==0.11.8' 'tomlkit~=0.11.6' \
+       --replace 'typing_extensions~=4.4.0' 'typing_extensions~=4.4' \
