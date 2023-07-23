@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aliyun-python-sdk-iot: 8.54.0 -> 8.55.0
-Date: Sun, 23 Jul 2023 07:55:40 +0000
-Message-ID: <244989.closed.1690098940@nixpkgs.nixlore.dev>
-In-Reply-To: <244989@nixpkgs.nixlore.dev>
-References: <244989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitter: unstable-2023-07-10 -> unstable-2023-07-21
+Date: Sun, 23 Jul 2023 08:03:25 +0000
+Message-ID: <244693.r1542204187@nixpkgs.nixlore.dev>
+In-Reply-To: <244693@nixpkgs.nixlore.dev>
+References: <244693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244989
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244693#pullrequestreview-1542204187
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: erdnaxe <erdnaxe@users.noreply.github.com>
