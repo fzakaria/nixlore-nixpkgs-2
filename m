@@ -1,41 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/5]_libshumate:_1.0.4_=E2=86=92_1.0.5?=
-Date: Sun, 23 Jul 2023 09:32:44 +0000
-Message-ID: <245003.patch.797d8178f431@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/5]_libdmapsharing:_3.9.12_=E2=86=92_3.9.13?=
+Date: Sun, 23 Jul 2023 09:32:45 +0000
+Message-ID: <245003.patch.f132c04237cc@nixpkgs.nixlore.dev>
 In-Reply-To: <245003@nixpkgs.nixlore.dev>
 References: <245003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245003/commits/797d8178f431a06ab4e3dbe398aaf1ce00f7e748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245003/commits/f132c04237cce489169771dbc8eb68c67645d12b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libshumate/-/compare/1.0.4...1.0.5
+https://gitlab.gnome.org/GNOME/libdmapsharing/-/compare/LIBDMAPSHARING_3_9_12...LIBDMAPSHARING_3_9_13
 ---
- pkgs/development/libraries/libshumate/default.nix | 4 ++--
+ pkgs/development/libraries/libdmapsharing/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libshumate/default.nix b/pkgs/development/libraries/libshumate/default.nix
-index 3274f22d654a..e449a9085bbe 100644
---- a/pkgs/development/libraries/libshumate/default.nix
-+++ b/pkgs/development/libraries/libshumate/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/libraries/libdmapsharing/default.nix b/pkgs/development/libraries/libdmapsharing/default.nix
+index 8f8354ae8587..ba1b3c05f1a6 100644
+--- a/pkgs/development/libraries/libdmapsharing/default.nix
++++ b/pkgs/development/libraries/libdmapsharing/default.nix
+@@ -21,7 +21,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "libshumate";
--  version = "1.0.4";
-+  version = "1.0.5";
+   pname = "libdmapsharing";
+-  version = "3.9.12";
++  version = "3.9.13";
  
    outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   outputBin = "dev";
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
      owner = "GNOME";
-     repo = "libshumate";
-     rev = version;
--    sha256 = "yiPHrI0QU6AcyPWlJoMlI3GvGZU+7+3mFcyR3ViJGzc=";
-+    sha256 = "mHfhCKzLfP1BkqM+FiLUlo/I0TCe3G8C0lmO6007pMY=";
+     repo = pname;
+     rev = "${lib.toUpper pname}_${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "tnQ25RR/bAZJKa8vTwzkGK1iPc7CMGFbyX8mBf6TKr4=";
++    sha256 = "oR9lpOFxgGfrtzncFT6dbmhKQfcuH/NvhOR/USHAHQc=";
    };
  
    nativeBuildInputs = [
