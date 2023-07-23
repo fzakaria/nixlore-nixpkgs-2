@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mode89" <mode89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netmaker-full: 0.20.3 -> 0.20.4
-Date: Sun, 23 Jul 2023 01:59:31 +0000
-Message-ID: <244942.merged.1690077571@nixpkgs.nixlore.dev>
-In-Reply-To: <244942@nixpkgs.nixlore.dev>
-References: <244942@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails if /mnt is not empty
+Date: Sun, 23 Jul 2023 02:00:25 +0000
+Message-ID: <244643.c1646722651@nixpkgs.nixlore.dev>
+In-Reply-To: <244643@nixpkgs.nixlore.dev>
+References: <244643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244942
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244643#issuecomment-1646722651
+X-GitHub-Login: mode89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82bf0a1eaec77049b098a9543e917ebeee46af6a.
+Hi @rnhmjoj :)
+
+> The installer should not be removing files it didn't create in the first place: there's a potential for disaster doing this.
+
+Oh, I see.
+
+I have a partition mounted on `/mn/mnt/data`, which has a repository with the NixOS configuration files, and `/mnt/etc/nixos/configuration.nix` is a symbolic link to one of those files.
+
+We are making an embedded system, and to simplify maintenance I want to keep all the source code (required during development) in one place and outside of the system partition.
