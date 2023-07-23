@@ -1,42 +1,30 @@
-From: "figsoda" <figsoda@pm.me>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] browsr: 1.11.0 -> 1.12.0
-Date: Sun, 23 Jul 2023 01:35:21 +0000
-Message-ID: <244948.patch.2a1b11d677aa@nixpkgs.nixlore.dev>
-In-Reply-To: <244948@nixpkgs.nixlore.dev>
-References: <244948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
+Date: Sun, 23 Jul 2023 01:36:23 +0000
+Message-ID: <244907.rc1271367699@nixpkgs.nixlore.dev>
+In-Reply-To: <244907.patch.67f46c173ecd@nixpkgs.nixlore.dev>
+References: <244907@nixpkgs.nixlore.dev> <244907.patch.67f46c173ecd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244948/commits/2a1b11d677aa2811d6cf2bef622a5238a7b9d315
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271367699
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/juftin/browsr/compare/v1.11.0...v1.12.0
+> diff --git a/nixos/modules/system/boot/loader/external/external.nix b/nixos/modules/system/boot/loader/external/external.nix
+> @@ -25,12 +30,6 @@ in
+> [...]
+> -    boot.loader = {
+> -      grub.enable = mkDefault false;
+> -      systemd-boot.enable = mkDefault false;
+> -      supportsInitrdSecrets = mkDefault false;
+> -    };
+> -
+> -    system.build.installBootLoader = cfg.installHook;
+> +    boot.loader.external.supportsInitrdSecrets = mkDefault false;
 
-Changelog: https://github.com/juftin/browsr/releases/tag/v1.12.0
----
- pkgs/applications/file-managers/browsr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/file-managers/browsr/default.nix b/pkgs/applications/file-managers/browsr/default.nix
-index e5ee64c28a6a..d828b7a002b6 100644
---- a/pkgs/applications/file-managers/browsr/default.nix
-+++ b/pkgs/applications/file-managers/browsr/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "browsr";
--  version = "1.11.0";
-+  version = "1.12.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "juftin";
-     repo = "browsr";
-     rev = "v${version}";
--    hash = "sha256-LhrMQFkvdkYra/6jQtMAooGy76qLYldHoxEGMPhde7Q=";
-+    hash = "sha256-4i9jm4Rz2GepJHUvYXfjfNa/RxY2+16CmtLP70pb/DQ=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+```suggestion
+    boot.loader.external.supportsInitrdSecrets = false;
+```
+would like this to be a `uniq bool` tbh, but that would not allow defaults to be set. we should still catch accidental assignments by users though.
