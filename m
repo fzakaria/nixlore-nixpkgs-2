@@ -1,15 +1,36 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] temporal-cli: fix missing meta.platforms preventing Hydra builds
-Date: Sun, 23 Jul 2023 22:40:47 +0000
-Message-ID: <243518.c1646977944@nixpkgs.nixlore.dev>
-In-Reply-To: <243518@nixpkgs.nixlore.dev>
-References: <243518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kingstvis: init at 3.6.1
+Date: Sun, 23 Jul 2023 23:00:02 +0000
+Message-ID: <243315.rc1271573386@nixpkgs.nixlore.dev>
+In-Reply-To: <243315.patch.183e7ca1b7dc@nixpkgs.nixlore.dev>
+References: <243315@nixpkgs.nixlore.dev> <243315.patch.183e7ca1b7dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243518#issuecomment-1646977944
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#discussion_r1271573386
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for the review! I’ve rebased off master (resolving conflicts), improved the existing meta desc and homepage, minimized the common metadata to avoid unnecessary bits and cleaned them up.
+> diff --git a/pkgs/applications/science/electronics/kingstvis/default.nix b/pkgs/applications/science/electronics/kingstvis/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  name = "kingstvis";
+> +  version = "3.6.1";
+> +  src = fetchzip {
+> +    url = "http://res.kingst.site/kfs/KingstVIS_v${version}.tar.gz";
+> +    hash = "sha256-eZJ3RZWdmNx/El3Hh5kUf44pIwdvwOEkRysYBgUkS18=";
+> +  };
+> +
+> +in
+
+```suggestion
+let
+  pname = "kingstvis";
+  version = "3.6.1";
+  src = fetchzip {
+    url = "http://res.kingst.site/kfs/KingstVIS_v${version}.tar.gz";
+    hash = "sha256-eZJ3RZWdmNx/El3Hh5kUf44pIwdvwOEkRysYBgUkS18=";
+  };
+in
+```
