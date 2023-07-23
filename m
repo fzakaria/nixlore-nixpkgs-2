@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.13.5 -> 2.14.0
-Date: Sun, 23 Jul 2023 19:35:46 +0000
-Message-ID: <245077.patch.b75f4d748c20@nixpkgs.nixlore.dev>
-In-Reply-To: <245077@nixpkgs.nixlore.dev>
-References: <245077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] imagemagick: 7.1.1-13 -> 7.1.1-14
+Date: Sun, 23 Jul 2023 19:38:18 +0000
+Message-ID: <245078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245077/commits/b75f4d748c20c3c6dc62dfa9a124360d49a90a5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245078
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #245057.
 
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index 3e005d86b477..8a2789e0bc87 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.13.5";
-+  version = "2.14.0";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "sha256-/carrJ87XvnD5Pd+MJAqNdXxA5vyJl0mX1hEbykhSUk=";
-+    sha256 = "sha256-ogodg7BFacM5gMMB04R7SBPiVGHBea/lwzTZo04jtWY=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245078
+base-commit: 7b138d80b4cc04cd9d4df6944dd914234fcc090a
