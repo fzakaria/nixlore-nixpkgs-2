@@ -1,26 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zigHook: init
-Date: Sun, 23 Jul 2023 12:19:52 +0000
-Message-ID: <242397.rc1271437827@nixpkgs.nixlore.dev>
-In-Reply-To: <242397.rc1271367494@nixpkgs.nixlore.dev>
-References: <242397@nixpkgs.nixlore.dev> <242397.rc1271367494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: fix gapps wrapper
+Date: Sun, 23 Jul 2023 13:53:52 +0000
+Message-ID: <242513.c1646846250@nixpkgs.nixlore.dev>
+In-Reply-To: <242513@nixpkgs.nixlore.dev>
+References: <242513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242397#discussion_r1271437827
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242513#issuecomment-1646846250
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/zig.section.md b/doc/hooks/zig.section.md
-> @@ -0,0 +1,51 @@
-> +# zigHook {#zighook}
-> +
-> +[Zig](https://ziglang.org/) is a general-purpose programming language and toolchain for maintaining robust, optimal and reusable software.
-> +
-> +In Nixpkgs, `zigHook` overrides the default build, check and install phases.
-> +
-> +## Example code snippet {#example-code-snippet}
-> +
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I prefer to keep it.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2453
