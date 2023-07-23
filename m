@@ -1,19 +1,17 @@
 From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lazygit: 0.38.2 -> 0.39.3
-Date: Sun, 23 Jul 2023 07:21:02 +0000
-Message-ID: <244631.c1646767344@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 07:21:35 +0000
+Message-ID: <244631.r1542198864@nixpkgs.nixlore.dev>
 In-Reply-To: <244631@nixpkgs.nixlore.dev>
 References: <244631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244631#issuecomment-1646767344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244631#pullrequestreview-1542198864
 X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244631` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- lazygit
+Reviewed-by: equirosa <equirosa@users.noreply.github.com>
