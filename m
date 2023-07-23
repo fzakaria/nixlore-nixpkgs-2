@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frp: 0.51.0 -> 0.51.1
-Date: Sun, 23 Jul 2023 19:39:54 +0000
-Message-ID: <245049.merged.1690141194@nixpkgs.nixlore.dev>
-In-Reply-To: <245049@nixpkgs.nixlore.dev>
-References: <245049@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pg=5Ftileserv:_1.0.9_=E2=86=92_1.0.10?=
+Date: Sun, 23 Jul 2023 19:46:33 +0000
+Message-ID: <244725.rc1271549546@nixpkgs.nixlore.dev>
+In-Reply-To: <244725.rc1271332291@nixpkgs.nixlore.dev>
+References: <244725@nixpkgs.nixlore.dev> <244725.rc1271332291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245049
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244725#discussion_r1271549546
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc7a300e28fbf804345a2fc142851a27c6fe1b40.
+> diff --git a/pkgs/servers/geospatial/pg_tileserv/fix-go-version-error.patch b/pkgs/servers/geospatial/pg_tileserv/fix-go-version-error.patch
+> @@ -0,0 +1,61 @@
+> [...]
+> +index 8ee3eec..dadae0d 100644
+> +--- i/go.mod
+> ++++ w/go.mod
+> +@@ -1,6 +1,6 @@
+> + module github.com/CrunchyData/pg_tileserv
+> + 
+> +-go 1.15
+> ++go 1.17
+
+https://github.com/CrunchyData/pg_tileserv/pull/182
