@@ -1,15 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: fix gapps wrapper
-Date: Sun, 23 Jul 2023 15:55:55 +0000
-Message-ID: <242513.r1542281962@nixpkgs.nixlore.dev>
-In-Reply-To: <242513@nixpkgs.nixlore.dev>
-References: <242513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackvoxel: init at 2.5
+Date: Sun, 23 Jul 2023 16:01:41 +0000
+Message-ID: <242445.rc1271473807@nixpkgs.nixlore.dev>
+In-Reply-To: <242445.patch.2e47793acbf4@nixpkgs.nixlore.dev>
+References: <242445@nixpkgs.nixlore.dev> <242445.patch.2e47793acbf4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242513#pullrequestreview-1542281962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242445#discussion_r1271473807
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/games/blackvoxel/default.nix b/pkgs/games/blackvoxel/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, glew110, SDL
+
+```suggestion
+, glew110
+, SDL
+```
