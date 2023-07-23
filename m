@@ -1,27 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
+Subject: Re: [PATCH 0/1] terraform-backend-git: 0.1.4 -> 0.1.5
 Date: Sun, 23 Jul 2023 01:45:06 +0000
-Message-ID: <244907.rc1271368145@nixpkgs.nixlore.dev>
-In-Reply-To: <244907.rc1271368022@nixpkgs.nixlore.dev>
-References: <244907@nixpkgs.nixlore.dev> <244907.rc1271368022@nixpkgs.nixlore.dev>
+Message-ID: <244944.r1542173228@nixpkgs.nixlore.dev>
+In-Reply-To: <244944@nixpkgs.nixlore.dev>
+References: <244944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271368145
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244944#pullrequestreview-1542173228
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-> @@ -230,4 +230,16 @@ rec {
-> [...]
-> +  /* This will detect if a bootloader is enabled
-> +   * without triggering deprecation notices     */
-> +  enabledBootloader = name: value:
-> +  let
-> +    option = options.boot.loader.${name}.enable or null;
-> +    acceptableBootloader = if option == null then false else option.definitions != [];
-> +  in
-> +  acceptableBootloader && value.enable;
+Approved.
 
-OK, will do that!
+Good, run `--help` locally, checked changelog: add GCP to sops
+
+Reviewed-by: blaggacao <blaggacao@users.noreply.github.com>
