@@ -1,41 +1,20 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zeronet-conservancy: 0.7.9 -> 0.7.10
-Date: Sun, 23 Jul 2023 21:12:20 +0000
-Message-ID: <245091.patch.6c28e7cf19bd@nixpkgs.nixlore.dev>
-In-Reply-To: <245091@nixpkgs.nixlore.dev>
-References: <245091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] chromium: 114.0.5735.198 -> 115.0.5790.98
+Date: Sun, 23 Jul 2023 21:14:43 +0000
+Message-ID: <245092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245091/commits/6c28e7cf19bd2410fe3d57878160dba2c92f92b4
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245092
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zeronet-conservancy/zeronet-conservancy/releases/tag/v0.7.9
-Diff: https://github.com/zeronet-conservancy/zeronet-conservancy/compare/v0.7.9...v0.7.10
----
- .../networking/p2p/zeronet-conservancy/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #244410.
 
-diff --git a/pkgs/applications/networking/p2p/zeronet-conservancy/default.nix b/pkgs/applications/networking/p2p/zeronet-conservancy/default.nix
-index de48646eef33..c8ac75683ae2 100644
---- a/pkgs/applications/networking/p2p/zeronet-conservancy/default.nix
-+++ b/pkgs/applications/networking/p2p/zeronet-conservancy/default.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "zeronet-conservancy";
--  version = "0.7.9";
-+  version = "0.7.10";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "zeronet-conservancy";
-     repo = "zeronet-conservancy";
-     rev = "v${version}";
--    sha256 = "sha256-dS10T6r91xjylXiiXKMPdlbqwdEXbKoHWn6pS3L+bYU=";
-+    sha256 = "sha256-ZQYdK0B0z0cXTx7ujFngW3wSa/j8sEuwHB+BC5Xqq8o=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245092
+base-commit: 0ee22e8204374c4566b9f0edb262ef23882d9879
