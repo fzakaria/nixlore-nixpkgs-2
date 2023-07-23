@@ -1,40 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.homeassistant-stubs: 2023.7.2 -> 2023.7.3
-Date: Sun, 23 Jul 2023 00:26:52 +0000
-Message-ID: <244939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.homeassistant-stubs: 2023.7.2 -> 2023.7.3
+Date: Sun, 23 Jul 2023 00:26:53 +0000
+Message-ID: <244939.patch.9ac5c613af5d@nixpkgs.nixlore.dev>
+In-Reply-To: <244939@nixpkgs.nixlore.dev>
+References: <244939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244939/commits/9ac5c613af5d65ff238589fda5d8d1be00ed1986
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.7.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244939
-base-commit: a8ba422f71f83858209f2312e942e71f5c8f7cd3
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index e1c41449b851..2539c4bc5a38 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
+-  version = "2023.7.2";
++  version = "2023.7.3";
+   format = "pyproject";
+ 
+   disabled = python.version != home-assistant.python.version;
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0Kx1qfeWvDH3JDbziwmAwJcpb7Loix1oGAZGPKvfHac=";
++    hash = "sha256-M7AGGGB7PpZBrNf9bUNX13SbQ8raK6nEUNkHbTIYuXQ=";
+   };
+ 
+   nativeBuildInputs = [
