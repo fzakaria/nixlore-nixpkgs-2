@@ -1,79 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backends: move meta to the end, fix formatting
-Date: Sun, 23 Jul 2023 21:42:23 +0000
-Message-ID: <245102.patch.1aa855331bfc@nixpkgs.nixlore.dev>
-In-Reply-To: <245102@nixpkgs.nixlore.dev>
-References: <245102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [23.05] trafficserver: add patches for CVE-2022-47184, CVE-2023-33933 & CVE-2023-30631
+Date: Sun, 23 Jul 2023 21:44:06 +0000
+Message-ID: <245103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245102/commits/1aa855331bfc91bd7c9fa70de693f3c2904f09bd
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245103
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in accordance with contributing guide
----
- .../libraries/phonon/backends/gstreamer.nix   | 37 +++++++++----------
- 1 file changed, 18 insertions(+), 19 deletions(-)
+###### Description of changes
+https://security-tracker.debian.org/tracker/CVE-2022-47184
+https://security-tracker.debian.org/tracker/CVE-2023-33933
+https://security-tracker.debian.org/tracker/CVE-2023-30631
 
-diff --git a/pkgs/development/libraries/phonon/backends/gstreamer.nix b/pkgs/development/libraries/phonon/backends/gstreamer.nix
-index e0614c737417..fc0afbe2184c 100644
---- a/pkgs/development/libraries/phonon/backends/gstreamer.nix
-+++ b/pkgs/development/libraries/phonon/backends/gstreamer.nix
-@@ -7,14 +7,6 @@ stdenv.mkDerivation rec {
-   pname = "phonon-backend-gstreamer";
-   version = "4.10.0";
- 
--  meta = with lib; {
--    homepage = "https://phonon.kde.org/";
--    description = "GStreamer backend for Phonon";
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ ttuegel ];
--    license = licenses.lgpl21;
--  };
--
-   src = fetchurl {
-     url = "mirror://kde/stable/phonon/${pname}/${version}/${pname}-${version}.tar.xz";
-     sha256 = "1wk1ip2w7fkh65zk6rilj314dna0hgsv2xhjmpr5w08xa8sii1y5";
-@@ -34,17 +26,16 @@ stdenv.mkDerivation rec {
- 
-   dontWrapQtApps = true;
- 
--  env.NIX_CFLAGS_COMPILE =
--    let gstPluginPaths =
--          lib.makeSearchPathOutput "lib" "/lib/gstreamer-1.0"
--          (with gst_all_1; [
--            gstreamer
--            gst-plugins-base
--            gst-plugins-good
--            gst-plugins-ugly
--            gst-plugins-bad
--            gst-libav
--          ]);
-+  env.NIX_CFLAGS_COMPILE = let
-+    gstPluginPaths = lib.makeSearchPathOutput "lib" "/lib/gstreamer-1.0"
-+      (with gst_all_1; [
-+        gstreamer
-+        gst-plugins-base
-+        gst-plugins-good
-+        gst-plugins-ugly
-+        gst-plugins-bad
-+        gst-libav
-+      ]);
-     in toString [
-       # This flag should be picked up through pkg-config, but it isn't.
-       "-I${gst_all_1.gstreamer.dev}/lib/gstreamer-1.0/include"
-@@ -70,4 +61,12 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DCMAKE_BUILD_TYPE=${if debug then "Debug" else "Release"}"
-   ];
-+
-+  meta = with lib; {
-+    homepage = "https://phonon.kde.org/";
-+    description = "GStreamer backend for Phonon";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ttuegel ];
-+    license = licenses.lgpl21;
-+  };
- }
+See #244806 for master.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245103
+base-commit: d70127e36d59d84b4556ae275d02de08eaad6919
