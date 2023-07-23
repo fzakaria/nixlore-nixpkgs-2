@@ -1,15 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.ruamel-yaml: 0.17.21 -> 0.17.32
-Date: Sun, 23 Jul 2023 22:23:34 +0000
-Message-ID: <238951.c1646974678@nixpkgs.nixlore.dev>
-In-Reply-To: <238951@nixpkgs.nixlore.dev>
-References: <238951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsl-vpnkit: init at 0.4.1
+Date: Sun, 23 Jul 2023 22:42:03 +0000
+Message-ID: <238702.merged.1690152123@nixpkgs.nixlore.dev>
+In-Reply-To: <238702@nixpkgs.nixlore.dev>
+References: <238702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238951#issuecomment-1646974678
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238702
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/244135
+Merged into master as 9275ed13be3793dc4c5938e98d0e563a0c7623af.
