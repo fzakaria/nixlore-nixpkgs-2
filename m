@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.xnu: Fix stripDirs
-Date: Sun, 23 Jul 2023 11:55:01 +0000
-Message-ID: <245021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.xnu: Fix stripDirs
+Date: Sun, 23 Jul 2023 11:55:02 +0000
+Message-ID: <245021.patch.afaab4f120eb@nixpkgs.nixlore.dev>
+In-Reply-To: <245021@nixpkgs.nixlore.dev>
+References: <245021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245021/commits/afaab4f120eb7ed4a01ffc9d89eacb4accb34bbb
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,19 @@ Content-Transfer-Encoding: 8bit
 `stripDirs: Ranlib command is empty`
 
 Exposed by f46c8c1bcd9830d5e7b0d9264c8dd8f688518d9d
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245021
-base-commit: 9d44a850f9d09f7a730b37387c77fc23ab8fbe6e
+ pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
+index b05d973bb3d3..7650dcdc8c70 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
+@@ -63,6 +63,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
+   MIG = "mig";
+   MIGCOM = "migcom";
+   STRIP = "${stdenv.cc.bintools.targetPrefix or ""}strip";
++  RANLIB = "${stdenv.cc.bintools.targetPrefix or ""}ranlib";
+   NM = "${stdenv.cc.bintools.targetPrefix or ""}nm";
+   UNIFDEF = "unifdef";
+   DSYMUTIL = "dsymutil";
