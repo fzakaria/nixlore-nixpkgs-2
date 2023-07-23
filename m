@@ -1,17 +1,17 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stalwart-mail: init at 0.3.1
-Date: Sun, 23 Jul 2023 15:50:18 +0000
-Message-ID: <234672.c1646874381@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 16:15:54 +0000
+Message-ID: <234672.c1646879847@nixpkgs.nixlore.dev>
 In-Reply-To: <234672@nixpkgs.nixlore.dev>
 References: <234672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234672#issuecomment-1646874381
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234672#issuecomment-1646879847
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I called it "stalwart-mail-server".
+switched to stalwart-mail.
 
-not to bike-shed too much, but I think "-server" is redundant in this case. Less than 10% of packages in the pkgs/server/ folder have "server" in the package name, and many times it's because that's part of the upstream project name. It's simpler to just use the package's main binary name as the package name in my (relatively new) experience
+I won't have time to work on the nixos-module for the next month probably. So if anyone wants to pick it up they are welcome. I should be back home in september.
