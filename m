@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: 1.20.0 -> 1.21.0
-Date: Sun, 23 Jul 2023 17:32:33 +0000
-Message-ID: <243417.merged.1690133553@nixpkgs.nixlore.dev>
-In-Reply-To: <243417@nixpkgs.nixlore.dev>
-References: <243417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dbt: init at 1.5.3
+Date: Sun, 23 Jul 2023 18:07:02 +0000
+Message-ID: <243415.rc1271535643@nixpkgs.nixlore.dev>
+In-Reply-To: <243415.rc1271476527@nixpkgs.nixlore.dev>
+References: <243415@nixpkgs.nixlore.dev> <243415.rc1271476527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243417
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243415#discussion_r1271535643
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eed6072883d4f7a5fa7428aa28664e71a478bcf6.
+> diff --git a/pkgs/development/python-modules/minimal-snowplow-tracker/default.nix b/pkgs/development/python-modules/minimal-snowplow-tracker/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "snowplow_tracker"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Minimal snowplow event tracker";
+> +    homepage = "https://pypi.org/project/minimal-snowplow-tracker";
+
+I found a repository for it and updated the link.
