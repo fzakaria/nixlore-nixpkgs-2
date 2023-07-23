@@ -1,27 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutar: pull missing `libintl` dependency on Darwin
-Date: Sun, 23 Jul 2023 08:40:27 +0000
-Message-ID: <244996.rc1271407196@nixpkgs.nixlore.dev>
-In-Reply-To: <244996.rc1271406746@nixpkgs.nixlore.dev>
-References: <244996@nixpkgs.nixlore.dev> <244996.rc1271406746@nixpkgs.nixlore.dev>
+Subject: Re: Downloading an OS in GNOME Boxes crashes display manager (?)
+Date: Sun, 23 Jul 2023 08:53:33 +0000
+Message-ID: <244863.c1646784993@nixpkgs.nixlore.dev>
+In-Reply-To: <244863@nixpkgs.nixlore.dev>
+References: <244863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244996#discussion_r1271407196
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244863#issuecomment-1646784993
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
-> @@ -31,7 +31,12 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeBuildInputs = lib.optional stdenv.isDarwin autoreconfHook;
-> -  buildInputs = lib.optional stdenv.isLinux acl;
-> +  # Add libintl on Darwin specifically as it fails to link (or skip)
-> +  # NLS on it's own:
-> +  #  "_libintl_textdomain", referenced from:
-> +  #    _main in tar.o
-> +  #  ld: symbol(s) not found for architecture x86_64
-> +  buildInputs = lib.optional stdenv.isLinux acl ++ lib.optional stdenv.isDarwin [ libintl ];
-
-Oh, good point! Dropped brackets.
+So this is probabaly https://github.com/NixOS/nixpkgs/issues/226355? The upstream issue is at https://gitlab.gnome.org/GNOME/gnome-session/-/issues/113
