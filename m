@@ -1,149 +1,42 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] minimal-bootstrap.bash: init at 5.2.15
-Date: Sun, 23 Jul 2023 04:48:13 +0000
-Message-ID: <244970.patch.3c850627a608@nixpkgs.nixlore.dev>
-In-Reply-To: <244970@nixpkgs.nixlore.dev>
-References: <244970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.nbformat: 5.7.3 -> 5.9.1
+Date: Sun, 23 Jul 2023 04:53:08 +0000
+Message-ID: <244971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244970/commits/3c850627a608e387aed1fbc3884b41ac66cb5e99
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244971
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/minimal-bootstrap/bash/default.nix  | 98 +++++++++++++++++++
- .../linux/minimal-bootstrap/default.nix       |  7 ++
- 2 files changed, 105 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
-new file mode 100644
-index 000000000000..9c9682fdf9d5
---- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
-@@ -0,0 +1,98 @@
-+{ lib
-+, buildPlatform
-+, hostPlatform
-+, fetchurl
-+, bootBash
-+, gnumake
-+, gnused
-+, gnugrep
-+, gnutar
-+, gawk
-+, gzip
-+, gcc
-+, glibc
-+, binutils
-+, linux-headers
-+, derivationWithMeta
-+, bash
-+, coreutils
-+}:
-+let
-+  pname = "bash";
-+  version = "5.2.15";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/bash/bash-${version}.tar.gz";
-+    sha256 = "132qng0jy600mv1fs95ylnlisx2wavkkgpb19c6kmz7lnmjhjwhk";
-+  };
-+in
-+bootBash.runCommand "${pname}-${version}" {
-+  inherit pname version;
-+
-+  nativeBuildInputs = [
-+    gcc
-+    binutils
-+    gnumake
-+    gnused
-+    gnugrep
-+    gnutar
-+    gawk
-+    gzip
-+  ];
-+
-+  passthru.runCommand = name: env: buildCommand:
-+    derivationWithMeta ({
-+      inherit name buildCommand;
-+      builder = "${bash}/bin/bash";
-+      args = [
-+        "-e"
-+        (builtins.toFile "bash-builder.sh" ''
-+          export CONFIG_SHELL=$SHELL
-+          bash -eux $buildCommandPath
-+        '')
-+      ];
-+      passAsFile = [ "buildCommand" ];
-+
-+      SHELL = "${bash}/bin/bash";
-+      PATH = lib.makeBinPath ((env.nativeBuildInputs or []) ++ [
-+        bash
-+        coreutils
-+      ]);
-+    } // (builtins.removeAttrs env [ "nativeBuildInputs" ]));
-+
-+  passthru.tests.get-version = result:
-+    bootBash.runCommand "${pname}-get-version-${version}" {} ''
-+      ${result}/bin/bash --version
-+      mkdir $out
-+    '';
-+
-+  meta = with lib; {
-+    description = "GNU Bourne-Again Shell, the de facto standard shell on Linux";
-+    homepage = "https://www.gnu.org/software/bash";
-+    license = licenses.gpl3Plus;
-+    maintainers = teams.minimal-bootstrap.members;
-+    platforms = platforms.unix;
-+  };
-+} ''
-+  # Unpack
-+  tar xzf ${src}
-+  cd bash-${version}
-+
-+  # Configure
-+  export CC="gcc -I${glibc}/include -I${linux-headers}/include"
-+  export LIBRARY_PATH="${glibc}/lib"
-+  export LIBS="-lc -lnss_files -lnss_dns -lresolv"
-+  export ac_cv_func_dlopen=no
-+  bash ./configure \
-+    --prefix=$out \
-+    --build=${buildPlatform.config} \
-+    --host=${hostPlatform.config} \
-+    --disable-nls \
-+    --disable-net-redirections
-+
-+  # Build
-+  make SHELL=bash
-+
-+  # Install
-+  make install
-+''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index ca22c4898f91..5dd0860ac1f9 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -15,6 +15,12 @@ lib.makeScope
- 
-     bash_2_05 = callPackage ./bash/2.nix { tinycc = tinycc-mes; };
- 
-+    bash = callPackage ./bash {
-+      bootBash = bash_2_05;
-+      gcc = gcc2;
-+      glibc = glibc22;
-+    };
-+
-     binutils = callPackage ./binutils {
-       bash = bash_2_05;
-       gcc = gcc2;
-@@ -123,6 +129,7 @@ lib.makeScope
-     inherit (callPackage ./utils.nix { }) derivationWithMeta writeTextFile writeText;
- 
-     test = kaem.runCommand "minimal-bootstrap-test" {} ''
-+      echo ${bash.tests.get-version}
-       echo ${bash_2_05.tests.get-version}
-       echo ${binutils.tests.get-version}
-       echo ${binutils-mes.tests.get-version}
+Pulls in https://github.com/jupyter/nbformat/pull/368 and also takes the opportunity to update to the latest version.
+
+https://github.com/jupyter/nbformat/blob/main/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244971
+base-commit: e5a5a86ea1764d1d61fe7201b11447f5071edbd0
