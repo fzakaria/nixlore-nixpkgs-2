@@ -1,69 +1,31 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/hedgedoc: harden systemd unit
-Date: Sun, 23 Jul 2023 00:49:08 +0000
-Message-ID: <244941.patch.a70a3e61d77e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/hedgedoc: add SuperSandro2000 and h7x4 as maintainer
+Date: Sun, 23 Jul 2023 00:49:09 +0000
+Message-ID: <244941.patch.abe468822f04@nixpkgs.nixlore.dev>
 In-Reply-To: <244941@nixpkgs.nixlore.dev>
 References: <244941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941/commits/a70a3e61d77e64233b12e6ed678fbdf4b694c262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941/commits/abe468822f042f8d1b71beddbdc520601e32f7b6
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/hedgedoc.nix | 39 ++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ nixos/modules/services/web-apps/hedgedoc.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-index 2cc732636e6d..3ad60678647d 100644
+index 3ad60678647d..1a66f077b09d 100644
 --- a/nixos/modules/services/web-apps/hedgedoc.nix
 +++ b/nixos/modules/services/web-apps/hedgedoc.nix
-@@ -273,7 +273,46 @@ in
-           "CMD_CONFIG_FILE=/run/${name}/config.json"
-           "NODE_ENV=production"
-         ];
+@@ -17,6 +17,8 @@ let
+   settingsFormat = pkgs.formats.json { };
+ in
+ {
++  meta.maintainers = with lib.maintainers; [ SuperSandro2000 h7x4 ];
 +
-+        # Hardening
-+        AmbientCapabilities = "";
-+        CapabilityBoundingSet = "";
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateMounts = true;
-         PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          # Required for connecting to database sockets,
-+          # and listening to unix socket at `cfg.settings.path`
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SocketBindAllow = lib.mkIf (cfg.settings.path == null) cfg.settings.port;
-+        SocketBindDeny = "any";
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged @obsolete"
-+          "@pkey"
-+        ];
-+        UMask = "0007";
-       };
-     };
-   };
+   imports = [
+     (lib.mkRenamedOptionModule [ "services" "codimd" ] [ "services" "hedgedoc" ])
+     (lib.mkRenamedOptionModule [ "services" "hedgedoc" "configuration" ] [ "services" "hedgedoc" "settings" ])
