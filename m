@@ -1,28 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pg=5Ftileserv:_1.0.9_=E2=86=92_1.0.10?=
-Date: Sun, 23 Jul 2023 21:49:16 +0000
-Message-ID: <244725.rc1271562405@nixpkgs.nixlore.dev>
-In-Reply-To: <244725.rc1271332291@nixpkgs.nixlore.dev>
-References: <244725@nixpkgs.nixlore.dev> <244725.rc1271332291@nixpkgs.nixlore.dev>
+Subject: Re: `/run/wrappers` not mounted when `boot.initrd.systemd.enable = true`
+Date: Sun, 23 Jul 2023 21:51:47 +0000
+Message-ID: <244737.c1646968178@nixpkgs.nixlore.dev>
+In-Reply-To: <244737@nixpkgs.nixlore.dev>
+References: <244737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244725#discussion_r1271562405
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244737#issuecomment-1646968178
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/geospatial/pg_tileserv/fix-go-version-error.patch b/pkgs/servers/geospatial/pg_tileserv/fix-go-version-error.patch
-> @@ -0,0 +1,61 @@
-> [...]
-> +index 8ee3eec..dadae0d 100644
-> +--- i/go.mod
-> ++++ w/go.mod
-> +@@ -1,6 +1,6 @@
-> + module github.com/CrunchyData/pg_tileserv
-> + 
-> +-go 1.15
-> ++go 1.17
+I'm attaching a log of my boot process, but **please note that the timestamps are highly misleading**, i.e. the order of events should be correct but the time between events is not:
 
-Thank you! 
-One last thing: can you use fetchpatch with https://github.com/CrunchyData/pg_tileserv/commit/d8e01469344895267ead9fa35ee7bdb8f966a710 and a comment to that PR. fetchpatch is preffered in nixpkgs to avoid increasing the size of the repository.
+[log2.txt](https://github.com/NixOS/nixpkgs/files/12140028/log2.txt)
+
+When I compare it to the log in #245089, in which I had the same configuration but `/run/wrappers` actually did mount successfully, here's what jumps out the most for me:
+
+1. In the boot where `/run/wrappers` was not mounted properly, the `NixOS Activation` service runs **before** `/sysroot/run/wrappers` gets unmounted.
+2. In the boot where `/run/wrappers` was mounted properly, the `NixOS Activation` service runs **after** `/sysroot/run/wrappers` gets unmounted.
+
+I'm not sure if this is the root cause, as I am out of my depth here, but maybe it helps.
