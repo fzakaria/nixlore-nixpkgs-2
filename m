@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: rename jaraco_* to jaraco-*
-Date: Sun, 23 Jul 2023 18:39:19 +0000
-Message-ID: <243549.merged.1690137559@nixpkgs.nixlore.dev>
-In-Reply-To: <243549@nixpkgs.nixlore.dev>
-References: <243549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
+Date: Sun, 23 Jul 2023 20:20:11 +0000
+Message-ID: <243169.c1646950747@nixpkgs.nixlore.dev>
+In-Reply-To: <243169@nixpkgs.nixlore.dev>
+References: <243169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243549
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#issuecomment-1646950747
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a5266e136913890d8cc376d12bf89134430a15a.
+> Actually, since this has incompatible changes anyway, might it be a good idea to move this module under security (like security.ipa)?
+
+sure, why not
