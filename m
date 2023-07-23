@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcard: init at 0.15.4
-Date: Sun, 23 Jul 2023 21:52:50 +0000
-Message-ID: <244267.rc1271562716@nixpkgs.nixlore.dev>
-In-Reply-To: <244267.patch.893526b3971b@nixpkgs.nixlore.dev>
-References: <244267@nixpkgs.nixlore.dev> <244267.patch.893526b3971b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: add alternative option to set credentials
+Date: Sun, 23 Jul 2023 22:03:41 +0000
+Message-ID: <244477.rc1271564494@nixpkgs.nixlore.dev>
+In-Reply-To: <244477.rc1269577994@nixpkgs.nixlore.dev>
+References: <244477@nixpkgs.nixlore.dev> <244477.rc1269577994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244267#discussion_r1271562716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244477#discussion_r1271564494
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vcard/default.nix b/pkgs/development/python-modules/vcard/default.nix
-> @@ -0,0 +1,35 @@
-> +{ buildPythonPackage
-> +, fetchFromGitLab
-> +, lib
-> +, pytestCheckHook
-> +, python
+> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+> @@ -566,6 +576,27 @@ let
+> [...]
+> +        inherit (defaultAndText "credentials" {}) default defaultText;
+> +        description = lib.mdDoc ''
+> +          Environment variables to set for the cert's service for your selected
+> +          dnsProvider.
+> +          To find out what values you need to set, consult the documentation at
+> +          <https://go-acme.github.io/lego/dns/> for the corresponding dnsProvider.
+> +          This is an alternative to credentialsFile.
+> +          Variables suffixed by "_FILE" are passed securely with `LoadCredential=`.
 
-Isn't python unused now?
+It is easier to read and we don't have a hard 80 character line limit
