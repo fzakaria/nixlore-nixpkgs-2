@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.12.4 -> 2.12.5
-Date: Sun, 23 Jul 2023 02:04:23 +0000
-Message-ID: <244913.merged.1690077863@nixpkgs.nixlore.dev>
-In-Reply-To: <244913@nixpkgs.nixlore.dev>
-References: <244913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.certipy-ad: 4.5.1 -> 4.7.0
+Date: Sun, 23 Jul 2023 02:05:42 +0000
+Message-ID: <244900.r1542174951@nixpkgs.nixlore.dev>
+In-Reply-To: <244900@nixpkgs.nixlore.dev>
+References: <244900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244900#pullrequestreview-1542174951
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 369218faa793a139313f2fa69bc8849a3f761091.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
