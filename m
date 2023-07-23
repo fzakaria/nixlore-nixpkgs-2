@@ -1,17 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/syncthing: Use API to merge / override configurations
-Date: Sun, 23 Jul 2023 15:02:14 +0000
-Message-ID: <230196.r1542272822@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 15:09:22 +0000
+Message-ID: <230196.c1646865419@nixpkgs.nixlore.dev>
 In-Reply-To: <230196@nixpkgs.nixlore.dev>
 References: <230196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230196#pullrequestreview-1542272822
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230196#issuecomment-1646865419
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ofborg test syncthing syncthing-init syncthing-no-settings
 
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+Thanks for the review @Lassulus. do you think we should have another eye approving this?
