@@ -1,17 +1,19 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.mypy-boto3-s3: 1.28.3.post2 -> 1.28.8
-Date: Sun, 23 Jul 2023 07:20:46 +0000
-Message-ID: <244898.r1542198757@nixpkgs.nixlore.dev>
-In-Reply-To: <244898@nixpkgs.nixlore.dev>
-References: <244898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.38.2 -> 0.39.3
+Date: Sun, 23 Jul 2023 07:21:02 +0000
+Message-ID: <244631.c1646767344@nixpkgs.nixlore.dev>
+In-Reply-To: <244631@nixpkgs.nixlore.dev>
+References: <244631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244898#pullrequestreview-1542198757
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244631#issuecomment-1646767344
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 244631` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+  1 package built:
+
+- lazygit
