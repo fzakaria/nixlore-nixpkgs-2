@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmltermwidget: 2018-11-24 -> unstable-2022-01-09
-Date: Sun, 23 Jul 2023 16:54:24 +0000
-Message-ID: <244503.merged.1690131264@nixpkgs.nixlore.dev>
-In-Reply-To: <244503@nixpkgs.nixlore.dev>
-References: <244503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ical: 4.5.4 -> 5.0.0
+Date: Sun, 23 Jul 2023 17:34:48 +0000
+Message-ID: <244199.merged.1690133688@nixpkgs.nixlore.dev>
+In-Reply-To: <244199@nixpkgs.nixlore.dev>
+References: <244199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244503
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244199
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b373c3322762d14e5aa0cedd18877047e3c3f7f4.
+Merged into master as 3909f0fd209a4eb77fba50997bf709ad454bd6d7.
