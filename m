@@ -1,43 +1,27 @@
-From: "FlafyDev" <flafyarazi@gmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-daemon: change regular if to mkIf
-Date: Sun, 23 Jul 2023 01:39:45 +0000
-Message-ID: <244949.patch.519a71edc35a@nixpkgs.nixlore.dev>
-In-Reply-To: <244949@nixpkgs.nixlore.dev>
-References: <244949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
+Date: Sun, 23 Jul 2023 01:41:15 +0000
+Message-ID: <244907.rc1271368022@nixpkgs.nixlore.dev>
+In-Reply-To: <244907.patch.d347407f5337@nixpkgs.nixlore.dev>
+References: <244907@nixpkgs.nixlore.dev> <244907.patch.d347407f5337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244949/commits/519a71edc35ac651bd6132272b8beb087c06984d
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271368022
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/system/nix-daemon.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+> @@ -230,4 +230,16 @@ rec {
+> [...]
+> +  /* This will detect if a bootloader is enabled
+> +   * without triggering deprecation notices     */
+> +  enabledBootloader = name: value:
+> +  let
+> +    option = options.boot.loader.${name}.enable or null;
+> +    acceptableBootloader = if option == null then false else option.definitions != [];
+> +  in
+> +  acceptableBootloader && value.enable;
 
-diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-index 0d6bec888395..c9df20196dbd 100644
---- a/nixos/modules/services/system/nix-daemon.nix
-+++ b/nixos/modules/services/system/nix-daemon.nix
-@@ -168,14 +168,16 @@ in
- 
-     systemd.packages = [ nixPackage ];
- 
--    systemd.tmpfiles =
--      if (isNixAtLeast "2.8") then {
-+    systemd.tmpfiles = mkMerge [
-+      (mkIf (isNixAtLeast "2.8") {
-         packages = [ nixPackage ];
--      } else {
-+      })
-+      (mkIf (!isNixAtLeast "2.8") {
-         rules = [
-           "d /nix/var/nix/daemon-socket 0755 root root - -"
-         ];
--      };
-+      })
-+    ];
- 
-     systemd.sockets.nix-daemon.wantedBy = [ "sockets.target" ];
- 
+seems unwise to couple `utils` and `options` like that. passing `options.boot.loader` as another argument would be preferrable
