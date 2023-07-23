@@ -1,50 +1,123 @@
-From: "woile" <woile@users.noreply.github.com>
+From: "Santiago Fraire" <santiwilly@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docs: more info for darwin.linux-builder
-Date: Sun, 23 Jul 2023 09:43:12 +0000
-Message-ID: <245004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docs: update darwin.linux-builder
+Date: Sun, 23 Jul 2023 09:43:13 +0000
+Message-ID: <245004.patch.fed57ba418ce@nixpkgs.nixlore.dev>
+In-Reply-To: <245004@nixpkgs.nixlore.dev>
+References: <245004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245004/commits/fed57ba418cef243a8dc59522f1b26bb6caaee14
 X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Allow group `nixbld` to read the priv key, in order to be able to ping the store.
-
-I've also added some more docs:
-- how to add user to the group
-- updates after port 22 is no longer used as default
-
-Missing docs:
-- [ ] how to use the builder
-- [ ] how to copy from the builder (?) is it required?
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-relates to #243685
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245004
-base-commit: 057d63a7970f7bee9590013c63864b0cafcfa40c
+ .../special/darwin-builder.section.md         | 59 +++++++++++++++----
+ 1 file changed, 46 insertions(+), 13 deletions(-)
+
+diff --git a/doc/builders/special/darwin-builder.section.md b/doc/builders/special/darwin-builder.section.md
+index 13d01a0e3af8..3d8bac5acada 100644
+--- a/doc/builders/special/darwin-builder.section.md
++++ b/doc/builders/special/darwin-builder.section.md
+@@ -4,7 +4,7 @@
+ 
+ This requires macOS version 12.4 or later.
+ 
+-The builder runs on host port 31022 by default.
++The builder runs on host port `31022` by default.
+ You can change it by overriding `virtualisation.darwin-builder.hostPort`.
+ See the [example](#sec-darwin-builder-example-flake).
+ 
+@@ -21,15 +21,16 @@ To launch the builder, run the following flake:
+ $ nix run nixpkgs#darwin.linux-builder
+ ```
+ 
+-That will prompt you to enter your `sudo` password:
++The script will first prompt you to enter your host `sudo` password:
+ 
+ ```
+ + sudo --reset-timestamp /nix/store/…-install-credentials.sh ./keys
+ Password:
+ ```
+ 
+-… so that it can install a private key used to `ssh` into the build server.
+-After that the script will launch the virtual machine and automatically log you
++… to install a private key used to `ssh` into the build server.
++
++After that, the virtual machine will be launched and you will be automatically logged
+ in as the `builder` user:
+ 
+ ```
+@@ -45,10 +46,39 @@ nixos login: builder (automatic login)
+ 
+ > Note: When you need to stop the VM, run `shutdown now` as the `builder` user.
+ 
++Because the builder is not running by default on port 22, you will also need to create a new file at `/etc/ssh/ssh_config.d/100-linux-builder.conf`:
++
++```
++Host linux-builder
++  Hostname localhost
++  HostKeyAlias linux-builder
++  Port 31022
++```
++
++… and then restart your Nix daemon to apply the change:
++
++```ShellSession
++$ sudo launchctl kickstart -k system/org.nixos.nix-daemon
++```
++
++Your host user should belong to the group `nixbld`:
++
++```ShellSession
++$ sudo dseditgroup -o edit -a $(whoami) -t user nixbld
++```
++
++To test that the builder is working run (you'll have to run it as sudo):
++
++```ShellSession
++$ sudo nix store ping --store ssh-ng://builder@linux-builder
++```
++
++## Delegating builds to the remote builder {#delegating-builds}
++
+ To delegate builds to the remote builder, add the following options to your
+ `nix.conf` file:
+ 
+-```
++```conf
+ # - Replace ${ARCH} with either aarch64 or x86_64 to match your host machine
+ # - Replace ${MAX_JOBS} with the maximum number of builds (pick 4 if you're not sure)
+ builders = ssh-ng://builder@linux-builder ${ARCH}-linux /etc/nix/builder_ed25519 ${MAX_JOBS} - - - c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUpCV2N4Yi9CbGFxdDFhdU90RStGOFFVV3JVb3RpQzVxQkorVXVFV2RWQ2Igcm9vdEBuaXhvcwo=
+@@ -57,19 +87,22 @@ builders = ssh-ng://builder@linux-builder ${ARCH}-linux /etc/nix/builder_ed25519
+ builders-use-substitutes = true
+ ```
+ 
+-To allow Nix to connect to a builder not running on port 22, you will also need to create a new file at `/etc/ssh/ssh_config.d/100-linux-builder.conf`:
++… and you are ready to use it.
+ 
+-```
+-Host linux-builder
+-  Hostname localhost
+-  HostKeyAlias linux-builder
+-  Port 31022
++In order to build a flake with the builder, you can
++use something like:
++
++
++
++```ShellSession
++$ nix build --system x86_64-linux --max-jobs 0 .#YOUR_PACKAGE --json
+ ```
+ 
+-… and then restart your Nix daemon to apply the change:
++… we attach the `--json` flag in order to retrieve the output.
++Which can be used to copy the result from the builder to your host's nix store.
+ 
+ ```ShellSession
+-$ sudo launchctl kickstart -k system/org.nixos.nix-daemon
++nix copy --from ssh-ng://builder@linux-builder OUTPUT
+ ```
+ 
+ ## Example flake usage {#sec-darwin-builder-example-flake}
