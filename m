@@ -1,37 +1,31 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentabletdriver: fix hash for .deb
-Date: Sun, 23 Jul 2023 19:25:29 +0000
-Message-ID: <245076.patch.f70bc6e95bc6@nixpkgs.nixlore.dev>
-In-Reply-To: <245076@nixpkgs.nixlore.dev>
-References: <245076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulationstation: 2.0.1a -> 2.12.0.rp-dev
+Date: Sun, 23 Jul 2023 19:25:43 +0000
+Message-ID: <245067.rc1271546949@nixpkgs.nixlore.dev>
+In-Reply-To: <245067.patch.3cd3df9d2baa@nixpkgs.nixlore.dev>
+References: <245067@nixpkgs.nixlore.dev> <245067.patch.3cd3df9d2baa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245076/commits/f70bc6e95bc636862fa3f95a7a56b3ddbdaf37f0
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245067#discussion_r1271546949
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/opentabletdriver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/emulators/emulationstation/default.nix b/pkgs/applications/emulators/emulationstation/default.nix
+> @@ -1,34 +1,72 @@
+> [...]
+> +, rapidjson
+> +, pugixml
+> +}:
+>  
+>  stdenv.mkDerivation {
+>    pname = "emulationstation";
+> -  version = "2.0.1a";
+> +  version = "2.12.0rp-dev";
 
-diff --git a/pkgs/tools/X11/opentabletdriver/default.nix b/pkgs/tools/X11/opentabletdriver/default.nix
-index d4061abf93b4..11e090b97300 100644
---- a/pkgs/tools/X11/opentabletdriver/default.nix
-+++ b/pkgs/tools/X11/opentabletdriver/default.nix
-@@ -24,12 +24,12 @@ buildDotnetModule rec {
-     owner = "OpenTabletDriver";
-     repo = "OpenTabletDriver";
-     rev = "v${version}";
--    sha256 = "sha256-D1/DGvSBgG8wZMmyJ7QAHDcsMjC1YgSpxmSYzs6ntJg=";
-+    hash = "sha256-D1/DGvSBgG8wZMmyJ7QAHDcsMjC1YgSpxmSYzs6ntJg=";
-   };
- 
-   debPkg = fetchurl {
-     url = "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${version}/OpenTabletDriver.deb";
--    sha256 = "sha256-LJqH3+JckPF7S/1uBE2X81jxWg0MF9ff92Ei8WPEA2w=";
-+    hash = "sha256-zWSJlkn7K/meTycWNTinC0hp0JubF22dJNOJeEIfGtI=";
-   };
- 
-   dotnetInstallFlags = [ "--framework=net6.0" ];
+```suggestion
+  version = "2.11.2";
+```
+
+We don't like  to add such decorations when they are not present.
