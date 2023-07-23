@@ -1,21 +1,28 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails if /mnt is not empty
-Date: Sun, 23 Jul 2023 20:43:33 +0000
-Message-ID: <244643.c1646955284@nixpkgs.nixlore.dev>
-In-Reply-To: <244643@nixpkgs.nixlore.dev>
-References: <244643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gen-license: init at 0.1.2
+Date: Sun, 23 Jul 2023 20:50:33 +0000
+Message-ID: <244600.r1542393052@nixpkgs.nixlore.dev>
+In-Reply-To: <244600@nixpkgs.nixlore.dev>
+References: <244600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244643#issuecomment-1646955284
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244600#pullrequestreview-1542393052
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mode89 
+Changes requested.
 
-> The installer should not be removing files it didn't create in the first place: there's a potential for disaster doing this.
+Welcome to nixpkgs!
 
-I agree with this statement, less unexpected behaviors is better.
+Looks good, just one thing:
+Could you please split the change to `maintainer-list.nix` into its own separate commit?
 
-Is there a reason why you can simply use `nixos-install -I nixos-config=/path/to/configuration.nix` ?
+Meaning two commits in total:
+1. `maintainers: add ryanccn`
+1. `gen-license: init at 0.1.2`
+
+Thanks!
+
+See https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers for reference :)
