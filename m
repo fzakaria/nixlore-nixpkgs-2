@@ -1,23 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "felipelalli" <felipelalli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: build wheels in separate derivation
-Date: Tue, 18 Jul 2023 09:26:23 +0000
-Message-ID: <170577.c1639866770@nixpkgs.nixlore.dev>
-In-Reply-To: <170577@nixpkgs.nixlore.dev>
-References: <170577@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: Bluetooth not working (seems to be a bluez issue)
+Date: Sun, 23 Jul 2023 13:25:39 +0000
+Message-ID: <170573.c1646840538@nixpkgs.nixlore.dev>
+In-Reply-To: <170573@nixpkgs.nixlore.dev>
+References: <170573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170577#issuecomment-1639866770
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170573#issuecomment-1646840538
+X-GitHub-Login: felipelalli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW today I found another use case for this: python circular dependencies.
+> I have got the same error a few days ago, when reinstall my laptop in nixos-unstable channel. But it was easy to fix, Run `sudo install -dm700 /var/lib/bluetooth` and restart then it works. Maybe related with **systemd**. @dasJ
 
-Here you have an issue from the past where this was a problem for nix: https://github.com/mkdocstrings/mkdocstrings/issues/376
-
-Today I'm hitting it in other project.
-
-The truth is that it's not a problem for python resolvers because they split the build dependencies from the runtime ones. Thus, for building, it won't have circular dependencies; it's usually just setuptools, hatchling, poetry-core, etc. However, for runtime, circulars aren't a problem because all is already built, so you just have to put them all together in the same env.
-
-I guess splitting build and runtime deps in nixpkgs just like pypi does would let us safely support circular dependencies.
+Hi! Thank you, I am back from the future (July 2023) to say that after my first reboot on a fresh install I had the same issue and this fixed to me. Thx.
