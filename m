@@ -1,19 +1,27 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/syncthing: Use API to merge / override configurations
-Date: Sun, 23 Jul 2023 13:05:18 +0000
-Message-ID: <230196.c1646836095@nixpkgs.nixlore.dev>
-In-Reply-To: <230196@nixpkgs.nixlore.dev>
-References: <230196@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 14:18:51 +0000
+Message-ID: <230196.rc1271455997@nixpkgs.nixlore.dev>
+In-Reply-To: <230196.patch.047fa8dbdfc3@nixpkgs.nixlore.dev>
+References: <230196@nixpkgs.nixlore.dev> <230196.patch.047fa8dbdfc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230196#issuecomment-1646836095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230196#discussion_r1271455997
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm a bit unhappy that we are no longer atomic if we do multiple curl requests
-> 
-> Why is a single, atomic curl request better? If there's a single, minor problem with it, it completely fails, and it's hard to debug why. This is exactly what happened in #230146, and what took me hours to debug.
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -51,25 +51,85 @@ let
+> [...]
+> +  ]) +
+> +  /* Now we update the other settings defined in cleanedConfig which are not
+> +  "folders" or "devices". */
+> +  (lib.pipe cleanedConfig [
+> +    builtins.attrNames
+> +    (lib.subtractLists ["folders" "devices"])
+> +    (map (subOption: ''
+> +      curl -X PUT -d ${lib.escapeShellArg (builtins.toJSON cleanedConfig.${subOption})} \
 
-Ah indeed. then we had no atomic behavior before also. So it's not a regression but an improvement
+is there a reason to use PUT here and not POST as above?
