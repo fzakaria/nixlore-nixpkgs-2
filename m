@@ -1,54 +1,42 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "pjstadig" <pjstadig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_mpv:_0.35.1_=E2=86=92_0.36.0?=
-Date: Sun, 23 Jul 2023 21:55:05 +0000
-Message-ID: <245104.patch.8348a7557094@nixpkgs.nixlore.dev>
-In-Reply-To: <245104@nixpkgs.nixlore.dev>
-References: <245104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/xfce: add environment.xfce.excludePackages option
+Date: Sun, 23 Jul 2023 21:58:01 +0000
+Message-ID: <245105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245104/commits/8348a755709468691f1981bf6d5f121c45d54a15
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245105
+X-GitHub-Login: pjstadig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/applications/video/mpv/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Packages in environment.xfce.excludePackages will be excluded from the default environment.
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index b93d7d6606c4..057b9874162a 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -97,7 +97,7 @@ let
-     else stdenv;
- in stdenv'.mkDerivation (finalAttrs: {
-   pname = "mpv";
--  version = "0.35.1";
-+  version = "0.36.0";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-@@ -105,15 +105,16 @@ in stdenv'.mkDerivation (finalAttrs: {
-     owner = "mpv-player";
-     repo = "mpv";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-CoYTX9hgxLo72YdMoa0sEywg4kybHbFsypHk1rCM6tM=";
-+    hash = "sha256-82moFbWvfc1awXih0d0D+dHqYbIoGNZ77RmafQ80IOY=";
-   };
- 
-   patches = [
-+    # Revert "meson: use the new build_options method" to avoid a
-+    # cycle between the out and dev outputs.
-     (fetchpatch {
--      # fixes EDL error on youtube DASH streams https://github.com/mpv-player/mpv/issues/11392
--      # to be removed on next release
--      url = "https://github.com/mpv-player/mpv/commit/94c189dae76ba280d9883b16346c3dfb9720687e.patch";
--      sha256 = "sha256-GeAltLAwkOKk82YfXYSrkNEX08uPauh7+kVbBGPWeT8=";
-+      url = "https://github.com/mpv-player/mpv/commit/3c1686488b48bd2760e9b19f42e7d3be1363d00a.patch";
-+      hash = "sha256-eYXfX8Y08q4Bl41VHBpwbxYRMZgm/iziXeK6AOp8O6I=";
-+      revert = true;
-     })
-   ];
- 
+There are analogous options for gnome, cinnamon, lxqt, etc.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245105
+base-commit: bba6788b375c6f55b0778008016db8a4e95286f6
