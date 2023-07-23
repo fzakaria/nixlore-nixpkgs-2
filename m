@@ -1,27 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrogen-web: init at 0.4.0
-Date: Sun, 23 Jul 2023 13:54:04 +0000
-Message-ID: <244352.rc1271452542@nixpkgs.nixlore.dev>
-In-Reply-To: <244352.rc1268531600@nixpkgs.nixlore.dev>
-References: <244352@nixpkgs.nixlore.dev> <244352.rc1268531600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samba: 4.17.7 -> 4.18.5
+Date: Sun, 23 Jul 2023 14:21:06 +0000
+Message-ID: <244505.c1646852299@nixpkgs.nixlore.dev>
+In-Reply-To: <244505@nixpkgs.nixlore.dev>
+References: <244505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244352#discussion_r1271452542
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244505#issuecomment-1646852299
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/hydrogen-web/unwrapped.nix b/pkgs/applications/networking/instant-messengers/hydrogen-web/unwrapped.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +    cp -R target $out
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Lightweight matrix client with legacy and mobile browser support";
+@ofborg build sambaFull
 
-Done.
+Fails for me, nixos x86_64
+
+Seems to arise through the dependency chain `samba` -> `zfs-user` -> `ceph` ...
