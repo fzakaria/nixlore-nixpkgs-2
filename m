@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/fonts: rename fonts.fonts option to fonts.packages, other cleanups
-Date: Sun, 23 Jul 2023 20:28:16 +0000
-Message-ID: <244332.c1646952360@nixpkgs.nixlore.dev>
-In-Reply-To: <244332@nixpkgs.nixlore.dev>
-References: <244332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
+Date: Sun, 23 Jul 2023 20:31:08 +0000
+Message-ID: <244326.rc1271554362@nixpkgs.nixlore.dev>
+In-Reply-To: <244326@nixpkgs.nixlore.dev>
+References: <244326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244332#issuecomment-1646952360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271554362
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure why the evaluation succeeded, it shouldn't have with those missed.
+> diff --git a/pkgs/applications/misc/rtfm/gtk-docs.nix b/pkgs/applications/misc/rtfm/gtk-docs.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir $out
+> +    cp -r  * $out
+> +
+> +    runHook postInstall
+> +  '';
 
-> Also, should we handle this gracefully, with a deprecation message?
-
-This should already be the case with the mkRenamedOptionModule
-
-> And it should be mentioned in the release notes for the next NixOS version, I believe?
-
-Upsi, missed that. I thought I already wrote that, maybe I didn't commit it.
+This should also get a meta section
