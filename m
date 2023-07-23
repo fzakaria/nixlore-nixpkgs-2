@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Sun, 23 Jul 2023 20:32:33 +0000
-Message-ID: <244326.rc1271554543@nixpkgs.nixlore.dev>
-In-Reply-To: <244326@nixpkgs.nixlore.dev>
-References: <244326@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 20:32:47 +0000
+Message-ID: <244326.rc1271554571@nixpkgs.nixlore.dev>
+In-Reply-To: <244326.patch.b90555efe6e5@nixpkgs.nixlore.dev>
+References: <244326@nixpkgs.nixlore.dev> <244326.patch.b90555efe6e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271554543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271554571
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rtfm/gtk-docs.nix b/pkgs/applications/misc/rtfm/gtk-docs.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/applications/misc/rtfm/default.nix b/pkgs/applications/misc/rtfm/default.nix
+> @@ -0,0 +1,76 @@
 > [...]
-> +, gi-docgen
-> +, gobject-introspection
-> +, libadwaita
-> +, gtk4
-> +, pango
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  name = "gtk-docs";
+> +    ln -s ${gtk-docs} gtk-docs
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Read the Formidable Manual is a dash/docset reader with built in documentation for Crystal and GTK APIs.";
+> +    homepage = "https://github.com/hugopl/rtfm/";
+> +    license = licenses.mit;
+> +    mainProgram = "rtfm";
 
-It should get pname+version even if version is just dummy or from rtfm or so
+```suggestion
+```
+that's already the default
