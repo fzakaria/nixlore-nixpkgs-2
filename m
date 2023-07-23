@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_azure-cli:_2.49.0_=E2=86=92_2.50.0?=
-Date: Sun, 23 Jul 2023 12:56:55 +0000
-Message-ID: <244781.c1646834149@nixpkgs.nixlore.dev>
-In-Reply-To: <244781@nixpkgs.nixlore.dev>
-References: <244781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.7.15 -> 1.8.0
+Date: Sun, 23 Jul 2023 12:56:57 +0000
+Message-ID: <244795.c1646834155@nixpkgs.nixlore.dev>
+In-Reply-To: <244795@nixpkgs.nixlore.dev>
+References: <244795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244781#issuecomment-1646834149
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244795#issuecomment-1646834155
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> #721: Remove configuration sections ("location:", "storage:", "hooks:" etc.), while still keeping
+deprecated support for them. Now, all options are at the same level, and you don't need to worry
+about commenting/uncommenting section headers when you change an option (if you remove your
+sections first).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2452
+The `location` section is deprecated, maybe we should also update the options?
+
+https://github.com/NixOS/nixpkgs/blob/bc07f0a/nixos/modules/services/backup/borgmatic.nix#L11
