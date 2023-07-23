@@ -1,25 +1,21 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.numpy: mass-rebuild clean up
-Date: Sun, 23 Jul 2023 20:39:08 +0000
-Message-ID: <244461.rc1271555278@nixpkgs.nixlore.dev>
-In-Reply-To: <244461.rc1271552496@nixpkgs.nixlore.dev>
-References: <244461@nixpkgs.nixlore.dev> <244461.rc1271552496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pc: init at 0.4
+Date: Sun, 23 Jul 2023 20:39:58 +0000
+Message-ID: <244234.c1646954714@nixpkgs.nixlore.dev>
+In-Reply-To: <244234@nixpkgs.nixlore.dev>
+References: <244234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244461#discussion_r1271555278
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244234#issuecomment-1646954714
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-> @@ -91,6 +89,9 @@ in buildPythonPackage (rec {
->    nativeBuildInputs = [ gfortran cython ];
->    buildInputs = [ blas lapack ];
->  
-> +  # Causes `error: argument unused during compilation: '-fno-strict-overflow'` due to `-Werror`.
-> +  hardeningDisable = lib.optionals stdenv.cc.isClang [ "strictoverflow" ];
+The commit message still reads
+`pc: init at 2022-05-20`
+while it should be
+`pc: init at 0.4`
+(the PR title does it right).
 
-Doesn’t it make more sense to stop passing the unused argument than to hack at the build scripts to suppress the unused argument warning?
-
-See #243595 regarding `-fno-strict-overflow` and Clang.
+Looks good otherwise!
