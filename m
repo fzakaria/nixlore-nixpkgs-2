@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bloodhound: init at 4.1.0
-Date: Sun, 23 Jul 2023 16:00:38 +0000
-Message-ID: <164043.rc1271473621@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 16:00:54 +0000
+Message-ID: <164043.rc1271473674@nixpkgs.nixlore.dev>
 In-Reply-To: <164043.patch.517a0d600d3b@nixpkgs.nixlore.dev>
 References: <164043@nixpkgs.nixlore.dev> <164043.patch.517a0d600d3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164043#discussion_r1271473621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164043#discussion_r1271473674
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/bloodhound/default.nix b/pkgs/applications/misc/bloodhound/default.nix
 > @@ -0,0 +1,127 @@
 > [...]
-> +, systemd
-> +, unzip
-> +, xdg-utils
-> +, xorg
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname = "bloodhound";
-> +  binaryName = "BloodHound";
+> +    mkdir -p $out/{bin,lib/${binaryName}}
+> +    mv BloodHound-linux-x64/* $out/lib/${binaryName}
+> +    chmod +x $out/lib/${binaryName}/${binaryName}
+> +
+> +    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
+> +       $out/lib/${binaryName}/${binaryName}
+> +
+> +    makeWrapper $out/lib/${binaryName}/${binaryName} $out/bin/${binaryName} \
 
-This should be in meta.mainProgram
+Please just hardcode binaryName to reduce complexity
