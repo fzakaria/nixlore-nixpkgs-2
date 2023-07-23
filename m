@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible-compat: 4.1.2 -> 4.1.5
-Date: Sun, 23 Jul 2023 15:12:22 +0000
-Message-ID: <244999.merged.1690125142@nixpkgs.nixlore.dev>
-In-Reply-To: <244999@nixpkgs.nixlore.dev>
-References: <244999@nixpkgs.nixlore.dev>
+Subject: Re: Mesa broke rendering in Chromium/Chrome/Electron
+Date: Sun, 23 Jul 2023 15:12:56 +0000
+Message-ID: <244742.c1646866253@nixpkgs.nixlore.dev>
+In-Reply-To: <244742@nixpkgs.nixlore.dev>
+References: <244742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244999
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244742#issuecomment-1646866253
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 100665197d16b3f64a7c88e40585c2462dbf50b2.
+> Yesterday I also observed this issue on 23.05 stable, so it does not seem to be exclusive to unstable.
+
+Thanks, fixed it.
