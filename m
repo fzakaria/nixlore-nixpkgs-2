@@ -1,48 +1,38 @@
-From: "pjstadig" <pjstadig@users.noreply.github.com>
+From: "Paul Stadig" <paul@thoughtfull.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-pulseaudio-plugin: enable playing sound with volume change
-Date: Sun, 23 Jul 2023 23:32:51 +0000
-Message-ID: <245114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce: enable playing sound with volume change
+Date: Sun, 23 Jul 2023 23:32:52 +0000
+Message-ID: <245114.patch.4731c75095bd@nixpkgs.nixlore.dev>
+In-Reply-To: <245114@nixpkgs.nixlore.dev>
+References: <245114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245114/commits/4731c75095bd21efdc0da2780a75e616a8cc856e
 X-GitHub-Login: pjstadig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When libcanberra is a build input to `xfce4-pulseaudio-plugin` it enables an option to play a sound with volume changes. Before:
-
-![2023-07-23_19-21](https://github.com/NixOS/nixpkgs/assets/5656/4ea6524f-7754-40d0-be72-80cdbe76bb5e)
-
-After:
-
-![2023-07-23_19-19](https://github.com/NixOS/nixpkgs/assets/5656/948c94ef-a627-44b0-9253-d13bcfd20c22)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@bobby285271 @romildo @muscaln
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245114
-base-commit: 300a19f91b3c4a42878fc6aa470725b6f9c8db69
+ .../xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix      | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
+index 179a3672ab02..bc18e289817e 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
+@@ -3,6 +3,7 @@
+ , automakeAddFlags
+ , exo
+ , gtk3
++, libcanberra
+ , libpulseaudio
+ , libnotify
+ , libxfce4ui
+@@ -32,6 +33,7 @@ mkXfceDerivation {
+     glib
+     gtk3
+     keybinder3
++    libcanberra
+     libnotify
+     libpulseaudio
+     libxfce4ui
