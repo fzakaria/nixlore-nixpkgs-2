@@ -1,42 +1,19 @@
-From: "Jeremie Huchet" <jeremiehuchet@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8821au: 2023-07-20 -> 2023-07-23
-Date: Sun, 23 Jul 2023 12:29:47 +0000
-Message-ID: <245027.patch.710796a1b547@nixpkgs.nixlore.dev>
-In-Reply-To: <245027@nixpkgs.nixlore.dev>
-References: <245027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dssp: 4.3.1 -> 4.4.2
+Date: Sun, 23 Jul 2023 12:30:35 +0000
+Message-ID: <245026.c1646828639@nixpkgs.nixlore.dev>
+In-Reply-To: <245026@nixpkgs.nixlore.dev>
+References: <245026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245027/commits/710796a1b547784852a6713544653a28196bf942
-X-GitHub-Login: jeremiehuchet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245026#issuecomment-1646828639
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix module build with kernel 6.1.39+
+Result of `nixpkgs-review pr 245026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Diff: https://github.com/morrownr/8821au-20210708/compare/072413261b6966b0c666898e69d7d41fb281094f...0dc022287b0ab534efa885881eaa65c5503291be
----
- pkgs/os-specific/linux/rtl8821au/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/os-specific/linux/rtl8821au/default.nix b/pkgs/os-specific/linux/rtl8821au/default.nix
-index 509c2470d8f8..b89cddbfc73b 100644
---- a/pkgs/os-specific/linux/rtl8821au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821au/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "rtl8821au";
--  version = "${kernel.version}-unstable-2023-07-20";
-+  version = "${kernel.version}-unstable-2023-07-23";
- 
-   src = fetchFromGitHub {
-     owner = "morrownr";
-     repo = "8821au-20210708";
--    rev = "072413261b6966b0c666898e69d7d41fb281094f";
--    hash = "sha256-yC9knXR+bZwQ4S22zG188b3p3iTzUAFbvSqOFdne7po=";
-+    rev = "0dc022287b0ab534efa885881eaa65c5503291be";
-+    hash = "sha256-pLRBWdqlv9A39VbCS8dymTCJHcwJooqD8v6mTbOsBz0=";
-   };
- 
-   nativeBuildInputs = [ bc nukeReferences ] ++ kernel.moduleBuildDependencies;
+- dssp
