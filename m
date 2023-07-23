@@ -1,35 +1,44 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: remove zgrannan
-Date: Sun, 23 Jul 2023 02:24:08 +0000
-Message-ID: <244954.patch.62f0ad8113ff@nixpkgs.nixlore.dev>
-In-Reply-To: <244954@nixpkgs.nixlore.dev>
-References: <244954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] browsr: 1.12.0 -> 1.13.0
+Date: Sun, 23 Jul 2023 02:25:21 +0000
+Message-ID: <244955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244954/commits/62f0ad8113ffe870f74c065bfadc4347c9c24b65
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244955
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+Diff: https://github.com/juftin/browsr/compare/v1.12.0...v1.13.0
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0fd3bf287ec8..7a3f7b5ed06f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18455,12 +18455,6 @@
-     github = "zfnmxt";
-     githubId = 37446532;
-   };
--  zgrannan = {
--    email = "zgrannan@gmail.com";
--    github = "zgrannan";
--    githubId = 1141948;
--    name = "Zack Grannan";
--  };
-   zhaofengli = {
-     email = "hello@zhaofeng.li";
-     matrix = "@zhaofeng:zhaofeng.li";
+Changelog: https://github.com/juftin/browsr/releases/tag/v1.13.0
+
+###### Description of changes
+
+another one
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/244955
+base-commit: 3233d82674aca208d8cdf924967dbacc6a44ed7c
