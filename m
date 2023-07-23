@@ -1,40 +1,95 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samply: init at 0.11.0
-Date: Sun, 23 Jul 2023 02:09:56 +0000
-Message-ID: <244951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samply: init at 0.11.0
+Date: Sun, 23 Jul 2023 02:09:57 +0000
+Message-ID: <244951.patch.ffe2bb9584c7@nixpkgs.nixlore.dev>
+In-Reply-To: <244951@nixpkgs.nixlore.dev>
+References: <244951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244951/commits/ffe2bb9584c7be6cd86f4df84807c0e36393293b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mstange/samply
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244951
-base-commit: 669e97b1274ad4e7902e4758a1c0371c990a716e
+ .../development/tools/misc/samply/default.nix | 55 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/samply/default.nix
+
+diff --git a/pkgs/development/tools/misc/samply/default.nix b/pkgs/development/tools/misc/samply/default.nix
+new file mode 100644
+index 000000000000..9d70b9bc14d6
+--- /dev/null
++++ b/pkgs/development/tools/misc/samply/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, rustPlatform
++, fetchCrate
++, jq
++, moreutils
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "samply";
++  version = "0.11.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-V0uAS7Oo7wv0yU5CgqqYhltwM5PXJ3GP/TLVZV2GkkI=";
++  };
++
++  cargoHash = "sha256-jsuICNVY3noZi/+mgVj9uUu53z+5bW9Vi5CBKcHOqSI=";
++
++  # the dependencies linux-perf-data and linux-perf-event-reader contains both README.md and Readme.md,
++  # which causes a hash mismatch on systems with a case-insensitive filesystem
++  # this removes the readme files and updates cargo's checksum file accordingly
++  depsExtraArgs = {
++    nativeBuildInputs = [
++      jq
++      moreutils
++    ];
++
++    postBuild = ''
++      for crate in linux-perf-data linux-perf-event-reader; do
++        pushd $name/$crate
++
++        rm -f README.md Readme.md
++        jq 'del(.files."README.md") | del(.files."Readme.md")' \
++          .cargo-checksum.json -c \
++          | sponge .cargo-checksum.json
++
++        popd
++      done
++    '';
++  };
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
++
++  meta = with lib; {
++    description = "A command line profiler for macOS and Linux";
++    homepage = "https://github.com/mstange/samply";
++    changelog = "https://github.com/mstange/samply/releases/tag/samply-v${version}";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5d2853b39d6..de7949db8879 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19729,6 +19729,8 @@ with pkgs;
+ 
+   saleae-logic-2 = callPackage ../development/tools/misc/saleae-logic-2 { };
+ 
++  samply = callPackage ../development/tools/misc/samply { };
++
+   sauce-connect = callPackage ../development/tools/sauce-connect { };
+ 
+   sawjap = callPackage ../development/tools/java/sawjap { };
