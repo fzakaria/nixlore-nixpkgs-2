@@ -1,38 +1,40 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] [release-23.05] Prepare for backporting Chromium M115
-Date: Sun, 23 Jul 2023 20:56:02 +0000
-Message-ID: <245087@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] chromium: (cross) strip aarch64-linux-gnu- toolprefix only for native builds
+Date: Sun, 23 Jul 2023 20:56:03 +0000
+Message-ID: <245087.patch.5c27b454aeb4@nixpkgs.nixlore.dev>
+In-Reply-To: <245087@nixpkgs.nixlore.dev>
+References: <245087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245087/commits/5c27b454aeb4005af5e98879ca815d3bf613dba9
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Our existing chromium expression strips the `aarch64-linux-gnu-`
+prefix off of toolchain names (like `aarch64-linux-gnu-gcc`) for all
+`Aarch64` builds.  But when we are doing a cross compile *to* an
+`Aarch64` hostPlatform we need to leave those prefixes in place.
 
-###### Things done
+This commit makes the prefix-stripping conditional on the build
+being a native build.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 954e7dc3d1bd11001d4edc995f8980adf33d85db)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245087
-base-commit: 0ee22e8204374c4566b9f0edb262ef23882d9879
+ pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 115e984bbaaa..1fcd488de8d0 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -250,7 +250,7 @@ let
+       # Allow building against system libraries in official builds
+       sed -i 's/OFFICIAL_BUILD/GOOGLE_CHROME_BUILD/' tools/generate_shim_headers/generate_shim_headers.py
+ 
+-    '' + lib.optionalString stdenv.isAarch64 ''
++    '' + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform && stdenv.hostPlatform.isAarch64) ''
+       substituteInPlace build/toolchain/linux/BUILD.gn \
+         --replace 'toolprefix = "aarch64-linux-gnu-"' 'toolprefix = ""'
+     '' + lib.optionalString ungoogled ''
