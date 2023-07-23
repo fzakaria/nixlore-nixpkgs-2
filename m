@@ -1,15 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtickit: init at 0.4.3
-Date: Fri, 21 Jul 2023 12:34:58 +0000
-Message-ID: <238657.c1645513450@nixpkgs.nixlore.dev>
-In-Reply-To: <238657@nixpkgs.nixlore.dev>
-References: <238657@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud: can't upgrade to NC27 with extraApps
+Date: Sun, 23 Jul 2023 20:34:36 +0000
+Message-ID: <239011.closed.1690144476@nixpkgs.nixlore.dev>
+In-Reply-To: <239011@nixpkgs.nixlore.dev>
+References: <239011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238657#issuecomment-1645513450
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed commits.
+Closed.
