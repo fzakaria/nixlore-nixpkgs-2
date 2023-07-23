@@ -1,39 +1,71 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clap: init at 1.1.8
-Date: Sun, 23 Jul 2023 13:31:41 +0000
-Message-ID: <245036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clap: init at 1.1.8
+Date: Sun, 23 Jul 2023 13:31:42 +0000
+Message-ID: <245036.patch.0ee36e16a3d7@nixpkgs.nixlore.dev>
+In-Reply-To: <245036@nixpkgs.nixlore.dev>
+References: <245036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245036/commits/0ee36e16a3d757c65bc5d113cb79c4f8c185d384
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Our existing CLAP-plugin-building packages seemingly use bundled headers, but having them available as a nix package with working cmake includes remains useful.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245036
-base-commit: 88fc4998ff5e106193a1742c8058bd0bf7adc06b
+ pkgs/development/libraries/clap/default.nix | 32 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/clap/default.nix
+
+diff --git a/pkgs/development/libraries/clap/default.nix b/pkgs/development/libraries/clap/default.nix
+new file mode 100644
+index 000000000000..832ca66d6d78
+--- /dev/null
++++ b/pkgs/development/libraries/clap/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "clap";
++  version = "1.1.8";
++
++  src = fetchFromGitHub {
++    owner = "free-audio";
++    repo = "clap";
++    rev = version;
++    hash = "sha256-UY6HSth3xuXVfiKolttpYf19rZ2c/X1FXHV7TA/hAiM=";
++  };
++
++  postPatch = ''
++    substituteInPlace clap.pc.in \
++      --replace '$'"{prefix}/@CMAKE_INSTALL_INCLUDEDIR@" '@CMAKE_INSTALL_FULL_INCLUDEDIR@'
++  '';
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "Clever Audio Plugin API interface headers";
++    homepage = "https://cleveraudio.org/";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ ris ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b7b067f71fe7..b2cc14b3f7d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20522,6 +20522,8 @@ with pkgs;
+ 
+   clanlib = callPackage ../development/libraries/clanlib { };
+ 
++  clap = callPackage ../development/libraries/clap { };
++
+   classads = callPackage ../development/libraries/classads { };
+ 
+   clfft = callPackage ../development/libraries/clfft { };
