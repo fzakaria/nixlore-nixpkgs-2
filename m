@@ -1,44 +1,131 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stunnel: Allow "accept" _or_ "sni" in server configs
-Date: Sun, 23 Jul 2023 23:21:07 +0000
-Message-ID: <245112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/stunnel: Allow "accept" _or_ "sni" in server configs
+Date: Sun, 23 Jul 2023 23:21:08 +0000
+Message-ID: <245112.patch.44335b9657be@nixpkgs.nixlore.dev>
+In-Reply-To: <245112@nixpkgs.nixlore.dev>
+References: <245112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245112/commits/44335b9657bee1e93e8d21f2ca12e0346517ccc8
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The current stunnel module requires server configs to have an `accept` field.  But there are legal stunnel configs that do not contain an `accept` field.  In particular, using [Server Name Indication (SNI)](https://en.wikipedia.org/wiki/Server_Name_Indication) requires configurations without an `accept` field.
-
-This PR loosens this requirement, allowing a config to contain _either_ the  `accept` field _or_ the `sni` field.
-
-This PR also adds a test case for stunnel SNI functionality.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245112
-base-commit: 9e210b6f584f1644e39a1b755e7d5f1898a2142a
+ nixos/modules/services/networking/stunnel.nix | 16 ++---
+ nixos/tests/stunnel.nix                       | 59 ++++++++++++++++++-
+ 2 files changed, 64 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/services/networking/stunnel.nix b/nixos/modules/services/networking/stunnel.nix
+index 996e9b225392..3c97375e60e1 100644
+--- a/nixos/modules/services/networking/stunnel.nix
++++ b/nixos/modules/services/networking/stunnel.nix
+@@ -7,9 +7,9 @@ let
+   cfg = config.services.stunnel;
+   yesNo = val: if val then "yes" else "no";
+ 
+-  verifyRequiredField = type: field: n: c: {
+-    assertion = hasAttr field c;
+-    message =  "stunnel: \"${n}\" ${type} configuration - Field ${field} is required.";
++  verifyRequiredField = type: fields: n: c: {
++    assertion = any (field: hasAttr field c) fields;
++    message =  "stunnel: \"${n}\" ${type} configuration - Field ${concatStringsSep " or " fields} is required.";
+   };
+ 
+   verifyChainPathAssert = n: c: {
+@@ -144,11 +144,11 @@ in
+       })
+ 
+       (mapAttrsToList verifyChainPathAssert cfg.clients)
+-      (mapAttrsToList (verifyRequiredField "client" "accept") cfg.clients)
+-      (mapAttrsToList (verifyRequiredField "client" "connect") cfg.clients)
+-      (mapAttrsToList (verifyRequiredField "server" "accept") cfg.servers)
+-      (mapAttrsToList (verifyRequiredField "server" "cert") cfg.servers)
+-      (mapAttrsToList (verifyRequiredField "server" "connect") cfg.servers)
++      (mapAttrsToList (verifyRequiredField "client" ["accept"]) cfg.clients)
++      (mapAttrsToList (verifyRequiredField "client" ["connect"]) cfg.clients)
++      (mapAttrsToList (verifyRequiredField "server" ["accept" "sni"]) cfg.servers)
++      (mapAttrsToList (verifyRequiredField "server" ["cert"]) cfg.servers)
++      (mapAttrsToList (verifyRequiredField "server" ["connect"]) cfg.servers)
+     ];
+ 
+     environment.systemPackages = [ pkgs.stunnel ];
+diff --git a/nixos/tests/stunnel.nix b/nixos/tests/stunnel.nix
+index 22c087290fc7..afb2b86875db 100644
+--- a/nixos/tests/stunnel.nix
++++ b/nixos/tests/stunnel.nix
+@@ -38,12 +38,13 @@ let
+       '';
+     };
+   };
+-  copyCert = src: dest: filename: ''
++  copyThisCert = waitfile: serverfile: src: dest: filename: ''
+     from shlex import quote
+-    ${src}.wait_for_file("/test-key-and-cert.pem")
+-    server_cert = ${src}.succeed("cat /test-cert.pem")
++    ${src}.wait_for_file("${waitfile}")
++    server_cert = ${src}.succeed("cat ${serverfile}")
+     ${dest}.succeed("echo %s > ${filename}" % quote(server_cert))
+   '';
++  copyCert = copyThisCert "/test-key-and-cert.pem" "/test-cert.pem";
+ 
+ in {
+   basicServer = makeTest {
+@@ -171,4 +172,56 @@ in {
+       wrongclient.succeed('[[ "$(< out)" == "" ]]')
+     '';
+   };
++
++  sni = makeTest {
++    name = "sni";
++
++    nodes = {
++      client = { environment.systemPackages = with pkgs; [ openssl ]; };
++      server = {
++        imports = [ makeCert serverCommon stunnelCommon ];
++        environment.etc."webroot/index.html".text = "Christine!";
++        services.stunnel.servers.phantom = {
++          sni = "https:phantom";
++          connect = 80;
++          cert = "/phantom-key-and-cert.pem";
++        };
++      system.activationScripts.create-phantom-cert = stringAfter [ "users" ] ''
++        ${pkgs.openssl}/bin/openssl req -batch -x509 -newkey rsa -nodes -out /phantom-cert.pem -keyout /phantom-key.pem -subj /CN=phantom
++        ( umask 077; cat /phantom-key.pem /phantom-cert.pem > /phantom-key-and-cert.pem )
++        chown stunnel /phantom-key.pem /phantom-key-and-cert.pem
++      '';
++      };
++    };
++
++    testScript = ''
++      start_all()
++
++      ${copyThisCert "/test-key-and-cert.pem" "/test-cert.pem" "server" "client" "/authorized-server-cert.crt"}
++      ${copyThisCert "/phantom-key-and-cert.pem" "/phantom-cert.pem" "server" "client" "/phantom-server-cert.crt"}
++      client.succeed("cat /authorized-server-cert.crt /phantom-server-cert.crt > /both-server-certs.crt")
++
++      server.wait_for_unit("simple-webserver")
++      server.wait_for_unit("stunnel")
++
++      client.succeed("curl --fail --cacert /both-server-certs.crt https://server/ > out")
++      client.succeed('[[ "$(< out)" == "Christine!" ]]')
++
++      client.succeed("curl --fail --cacert /both-server-certs.crt --connect-to phantom:443:server:443 https://phantom/ > pout")
++      client.succeed('[[ "$(< pout)" == "Christine!" ]]')
++
++      client.succeed("openssl s_client -connect server:443 < /dev/null > tls-info-0 2>&1")
++      client.succeed("openssl s_client -connect server:443 -servername server < /dev/null > tls-info-server 2>&1")
++      client.succeed("openssl s_client -connect server:443 -servername phantom < /dev/null > tls-info-phantom 2>&1")
++
++      client.succeed("grep 'CN = server' tls-info-0")
++      client.succeed("grep 'CN = server' tls-info-server")
++      client.fail("grep 'CN = server' tls-info-phantom")
++
++      client.fail("grep 'CN = phantom' tls-info-0")
++      client.fail("grep 'CN = phantom' tls-info-server")
++      client.succeed("grep 'CN = phantom' tls-info-phantom")
++    '';
++  };
++
+ }
