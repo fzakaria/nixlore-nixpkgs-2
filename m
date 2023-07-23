@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/monado: add test
-Date: Sun, 23 Jul 2023 09:44:18 +0000
-Message-ID: <245005.patch.8fc2690b73a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/monado: make CAP_SYS_NICE wrapper configurable
+Date: Sun, 23 Jul 2023 09:44:19 +0000
+Message-ID: <245005.patch.0e585a63e2f2@nixpkgs.nixlore.dev>
 In-Reply-To: <245005@nixpkgs.nixlore.dev>
 References: <245005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005/commits/8fc2690b73a3c0376f69c34a37dc716c5d6bd6bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245005/commits/0e585a63e2f2ae03d658d41ab99cd41c0b0de9c1
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,89 +14,53 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/monado.nix                        | 39 +++++++++++++++++++
- pkgs/applications/graphics/monado/default.nix |  5 +++
- 3 files changed, 45 insertions(+)
- create mode 100644 nixos/tests/monado.nix
+ nixos/modules/services/hardware/monado.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1144a5611dcf..138753131654 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -535,6 +535,7 @@ in {
-   mobilizon = handleTest ./mobilizon.nix {};
-   mod_perl = handleTest ./mod_perl.nix {};
-   molly-brown = handleTest ./molly-brown.nix {};
-+  monado = handleTest ./monado.nix {};
-   monica = handleTest ./web-apps/monica.nix {};
-   mongodb = handleTest ./mongodb.nix {};
-   moodle = handleTest ./moodle.nix {};
-diff --git a/nixos/tests/monado.nix b/nixos/tests/monado.nix
-new file mode 100644
-index 000000000000..8368950951e7
---- /dev/null
-+++ b/nixos/tests/monado.nix
-@@ -0,0 +1,39 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "monado";
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+
-+    {
-+      hardware.opengl.enable = true;
-+      users.users.alice = {
-+        isNormalUser = true;
-+        uid = 1000;
-+      };
-+
-+      services.monado = {
-+        enable = true;
-+        defaultRuntime = true;
-+      };
-+      # Stop Monado from probing for any hardware
-+      systemd.user.services.monado.environment.SIMULATED_ENABLE = "1";
-+
-+      environment.systemPackages = with pkgs; [ openxr-loader ];
-+    };
-+
-+  testScript = { nodes, ... }:
-+    let
-+      userId = toString nodes.machine.users.users.alice.uid;
-+      runtimePath = "/run/user/${userId}";
-+    in
-+    ''
-+      machine.succeed("loginctl enable-linger alice")
-+      machine.wait_for_unit("user@${userId}.service")
-+
-+      machine.wait_for_unit("monado.socket", "alice")
-+      machine.systemctl("start monado.service", "alice")
-+      machine.wait_for_unit("monado.service", "alice")
-+
-+      machine.succeed("su -- alice -c env XDG_RUNTIME_DIR=${runtimePath} openxr_runtime_list")
-+    '';
-+})
-diff --git a/pkgs/applications/graphics/monado/default.nix b/pkgs/applications/graphics/monado/default.nix
-index 40e5f916f3f3..7442f192fe24 100644
---- a/pkgs/applications/graphics/monado/default.nix
-+++ b/pkgs/applications/graphics/monado/default.nix
-@@ -41,6 +41,7 @@
- , wayland-scanner
- , libdrm
- , zlib
-+, nixosTests
- # Set as 'false' to build monado without service support, i.e. allow VR
- # applications linking against libopenxr_monado.so to use OpenXR standalone
- # instead of via the monado-service program. For more information see:
-@@ -137,6 +138,10 @@ stdenv.mkDerivation {
-     ./force-enable-steamvr_lh.patch
-   ];
+diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
+index 09895bfab2f0..0fb822bb21e8 100644
+--- a/nixos/modules/services/hardware/monado.nix
++++ b/nixos/modules/services/hardware/monado.nix
+@@ -11,7 +11,7 @@ let
+ in
+ {
+   options.services.monado = {
+-    enable = mkEnableOption "Monado wrapper and user service";
++    enable = mkEnableOption "Monado user service";
  
-+  passthru.tests = {
-+    basic-service = nixosTests.monado;
-+  };
+     package = mkPackageOption pkgs "monado" { };
+ 
+@@ -26,16 +26,19 @@ in
+       default = false;
+       example = true;
+     };
 +
-   meta = with lib; {
-     description = "Open source XR runtime";
-     homepage = "https://monado.freedesktop.org/";
++    highPriority = mkEnableOption "high priority capability for monado-service"
++      // mkOption { default = true; };
+   };
+ 
+   config = mkIf cfg.enable {
+-    security.wrappers."monado-service" = {
++    security.wrappers."monado-service" = mkIf cfg.highPriority {
+       setuid = false;
+       owner = "root";
+       group = "root";
+       # cap_sys_nice needed for asynchronous reprojection
+       capabilities = "cap_sys_nice+eip";
+-      source = "${cfg.package}/bin/monado-service";
++      source = lib.getExe' cfg.package "monado-service";
+     };
+ 
+     services.udev.packages = with pkgs; [ xr-hardware ];
+@@ -57,7 +60,10 @@ in
+         };
+ 
+         serviceConfig = {
+-          ExecStart = "${config.security.wrapperDir}/monado-service";
++          ExecStart =
++            if cfg.highPriority
++            then "${config.security.wrapperDir}/monado-service"
++            else lib.getExe' cfg.package "monado-service";
+           Restart = "no";
+         };
+ 
