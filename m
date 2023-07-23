@@ -1,10 +1,12 @@
-From: "pjstadig" <pjstadig@users.noreply.github.com>
+From: "Paul Stadig" <paul@thoughtfull.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/xfce: add environment.xfce.excludePackages option
-Date: Sun, 23 Jul 2023 21:58:01 +0000
-Message-ID: <245105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/xfce: add environment.xfce.excludePackages option
+Date: Sun, 23 Jul 2023 21:58:02 +0000
+Message-ID: <245105.patch.1c5e23c40559@nixpkgs.nixlore.dev>
+In-Reply-To: <245105@nixpkgs.nixlore.dev>
+References: <245105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245105/commits/1c5e23c40559f0711b3a5b5ee94c230a5c852683
 X-GitHub-Login: pjstadig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Packages in environment.xfce.excludePackages will be excluded from the default environment.
 
-There are analogous options for gnome, cinnamon, lxqt, etc.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #91169
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245105
-base-commit: bba6788b375c6f55b0778008016db8a4e95286f6
+ .../modules/services/x11/desktop-managers/xfce.nix  | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index eee1f63ebdcc..d15c6d183f0a 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
+ 
+ with lib;
+ 
+@@ -69,10 +69,17 @@ in
+         description = lib.mdDoc "Enable the XFCE screensaver.";
+       };
+     };
++
++    environment.xfce.excludePackages = mkOption {
++      default = [];
++      example = literalExpression "[ pkgs.xfce.xfce4-volumed-pulse ]";
++      type = types.listOf types.package;
++      description = lib.mdDoc "Which packages XFCE should exclude from the default environment";
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+-    environment.systemPackages = with pkgs.xfce // pkgs; [
++    environment.systemPackages = utils.removePackagesByName (with pkgs.xfce // pkgs; [
+       glib # for gsettings
+       gtk3.out # gtk-update-icon-cache
+ 
+@@ -121,7 +128,7 @@ in
+       ] ++ optionals (!cfg.noDesktop) [
+         xfce4-panel
+         xfdesktop
+-      ] ++ optional cfg.enableScreensaver xfce4-screensaver;
++      ] ++ optional cfg.enableScreensaver xfce4-screensaver) config.environment.xfce.excludePackages;
+ 
+     programs.xfconf.enable = true;
+     programs.thunar.enable = true;
