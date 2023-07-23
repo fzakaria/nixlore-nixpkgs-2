@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_librsvg:_fix_cross_compilation_by_using_emulato?= =?utf-8?q?r_for_shell_completion=E2=80=A6?=
-Date: Sun, 23 Jul 2023 01:56:40 +0000
-Message-ID: <244602.c1646721146@nixpkgs.nixlore.dev>
-In-Reply-To: <244602@nixpkgs.nixlore.dev>
-References: <244602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ooniprobe-cli: 3.18.0 -> 3.18.1
+Date: Sun, 23 Jul 2023 01:56:46 +0000
+Message-ID: <244947.merged.1690077406@nixpkgs.nixlore.dev>
+In-Reply-To: <244947@nixpkgs.nixlore.dev>
+References: <244947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244602#issuecomment-1646721146
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244947
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:( I don't want cross compilation work to always have to be based on staging for the next month https://github.com/NixOS/nixpkgs/pull/244950
-
-let's merge it then periodic merge and then rebase this pr
+Merged into master as b2565ee6197d8dcda9c53ecf5638d49a34fdc8fe.
