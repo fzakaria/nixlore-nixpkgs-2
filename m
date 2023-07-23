@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/krb5: cleanup, fix and RFC42-ify
-Date: Sun, 23 Jul 2023 20:20:11 +0000
-Message-ID: <243169.c1646950747@nixpkgs.nixlore.dev>
-In-Reply-To: <243169@nixpkgs.nixlore.dev>
-References: <243169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kingstvis: init at 3.6.1
+Date: Sun, 23 Jul 2023 20:41:40 +0000
+Message-ID: <243315.rc1271555566@nixpkgs.nixlore.dev>
+In-Reply-To: <243315.rc1263005744@nixpkgs.nixlore.dev>
+References: <243315@nixpkgs.nixlore.dev> <243315.rc1263005744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243169#issuecomment-1646950747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#discussion_r1271555566
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, since this has incompatible changes anyway, might it be a good idea to move this module under security (like security.ipa)?
+> diff --git a/pkgs/applications/science/electronics/kingstvis/default.nix b/pkgs/applications/science/electronics/kingstvis/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +      sha256 = "sha256-WWLlUm7031E8v5EVobXpNo9sURh+S4aVfmhDlWjK7qA=";
+> +    };
+> +
+> +    dontBuild = true;
+> +    installPhase = ''
+> +      cp -R . $out
+> +    '';
+> +  });
 
-sure, why not
+yes :)
