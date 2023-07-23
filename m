@@ -1,40 +1,101 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synthesia: init at 10.9
-Date: Sun, 23 Jul 2023 20:57:52 +0000
-Message-ID: <245088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synthesia: init at 10.9
+Date: Sun, 23 Jul 2023 20:57:53 +0000
+Message-ID: <245088.patch.0d02ee12c0a5@nixpkgs.nixlore.dev>
+In-Reply-To: <245088@nixpkgs.nixlore.dev>
+References: <245088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245088/commits/0d02ee12c0a58895de36f85af142521824be2a20
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A very simple Wine package, roughly modeled after Winbox.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stablewriteTextFile/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245088
-base-commit: 028029876bfa413723e05630cce969ad6312b3d0
+ pkgs/by-name/sy/synthesia/package.nix | 76 +++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/sy/synthesia/package.nix
+
+diff --git a/pkgs/by-name/sy/synthesia/package.nix b/pkgs/by-name/sy/synthesia/package.nix
+new file mode 100644
+index 000000000000..44c48bb59b03
+--- /dev/null
++++ b/pkgs/by-name/sy/synthesia/package.nix
+@@ -0,0 +1,76 @@
++{ lib
++, fetchurl
++, stdenvNoCC
++, runtimeShell
++, copyDesktopItems
++, makeDesktopItem
++, wineWowPackages
++}:
++
++let
++  icon = fetchurl {
++    name = "synthesia.png";
++    url = "https://cdn.synthesia.app/images/headerIcon.png";
++    hash = "sha256-M9cQqHwwjko5pchdNtIMjYwd4joIvBphAYnpw73qYzM=";
++  };
++in
++stdenvNoCC.mkDerivation rec {
++  pname = "synthesia";
++  version = "10.9";
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = "Synthesia";
++      comment = meta.description;
++      exec = pname;
++      icon = pname;
++      categories = [ "Game" "Audio" ];
++      startupWMClass = "synthesia.exe";
++    })
++  ];
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    wineWowPackages.stable
++  ];
++
++  src = fetchurl {
++    url = "https://cdn.synthesia.app/files/Synthesia-${version}-installer.exe";
++    hash = "sha256-BFTsbesfMqxY1731ss6S0w8BcUaoqjVrr62VeU1BfrU=";
++  };
++
++  dontUnpack = true;
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cat <<'EOF' > $out/bin/${pname}
++    #!${runtimeShell}
++    export PATH=${wineWowPackages.stable}/bin:$PATH
++    export WINEARCH=win64
++    export WINEPREFIX="''${SYNTHESIA_HOME:-"''${XDG_DATA_HOME:-"''${HOME}/.local/share"}/${pname}"}/wine"
++    export WINEDLLOVERRIDES="mscoree=" # disable mono
++    if [ ! -d "$WINEPREFIX" ] ; then
++      mkdir -p "$WINEPREFIX"
++      wine ${src} /S
++    fi
++    wine "$WINEPREFIX/drive_c/Program Files (x86)/Synthesia/Synthesia.exe"
++    EOF
++    chmod +x $out/bin/${pname}
++    install -Dm644 ${icon} $out/share/icons/hicolor/48x48/apps/${pname}.png
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A fun way to learn how to play the piano";
++    homepage = "https://synthesiagame.com/";
++    downloadPage = "https://synthesiagame.com/download";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.unfree;
++    maintainers = with maintainers; [ ners ];
++    platforms = wineWowPackages.stable.meta.platforms;
++  };
++}
