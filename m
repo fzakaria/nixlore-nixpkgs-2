@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 1.4.5 -> 1.4.6
-Date: Sun, 23 Jul 2023 01:21:11 +0000
-Message-ID: <244914.merged.1690075271@nixpkgs.nixlore.dev>
-In-Reply-To: <244914@nixpkgs.nixlore.dev>
-References: <244914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmedge: 0.13.0 -> 0.13.2
+Date: Sun, 23 Jul 2023 01:25:13 +0000
+Message-ID: <244916.r1542172330@nixpkgs.nixlore.dev>
+In-Reply-To: <244916@nixpkgs.nixlore.dev>
+References: <244916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244916#pullrequestreview-1542172330
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26cb492e6024f8ad05ab4b2760164662b8edb39c.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
