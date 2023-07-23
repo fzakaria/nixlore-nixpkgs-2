@@ -1,27 +1,24 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/nano:_add_enable,_package_option,_do_not_?= =?utf-8?q?create_/etc/nanorc_by_=E2=80=A6?=
-Date: Sun, 23 Jul 2023 18:56:15 +0000
-Message-ID: <244324.rc1271543545@nixpkgs.nixlore.dev>
-In-Reply-To: <244324.patch.5b9cdda1c2ae@nixpkgs.nixlore.dev>
-References: <244324@nixpkgs.nixlore.dev> <244324.patch.5b9cdda1c2ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.numpy: mass-rebuild clean up
+Date: Sun, 23 Jul 2023 19:22:42 +0000
+Message-ID: <244461.rc1271546513@nixpkgs.nixlore.dev>
+In-Reply-To: <244461.rc1269214706@nixpkgs.nixlore.dev>
+References: <244461@nixpkgs.nixlore.dev> <244461.rc1269214706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244324#discussion_r1271543545
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244461#discussion_r1271546513
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nano.nix b/nixos/modules/programs/nano.nix
-> @@ -32,20 +33,15 @@ in
-> [...]
-> -          ""
-> -      ])
-> -      ++ ( lib.optionals (cfg.nanorc != "") [
-> -        "# The lines below have been set from value of programs.nano.nanorc"
-> -        cfg.nanorc
-> -      ])
-> -    );
-> +    programs.nano.nanorc = lib.mkIf cfg.syntaxHighlight (lib.mkBefore ''
+> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+> @@ -56,16 +56,14 @@ in buildPythonPackage (rec {
+>      # Patching of numpy.distutils is needed to prevent it from undoing the
+>      # patch to distutils.
+>      ./numpy-distutils-C++.patch
+> -  ]
+> -  ++ lib.optionals stdenv.cc.isClang [
+> +
 
-not sure this is a great idea. `mkForce`ing `nanorc` probably should not override `syntaxHighlight`, otherwise having that as a separate option instead of a `nanorc` default value doesn't make that much sense
+I think I mistook this PR for the original and not the cleanup, upsi, sorry
