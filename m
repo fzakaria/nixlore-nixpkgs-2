@@ -1,12 +1,12 @@
 From: "clhodapp" <clhodapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Sun, 23 Jul 2023 21:29:22 +0000
-Message-ID: <231951.rc1271560175@nixpkgs.nixlore.dev>
-In-Reply-To: <231951@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 21:51:58 +0000
+Message-ID: <231951.rc1271562625@nixpkgs.nixlore.dev>
+In-Reply-To: <231951.rc1271560175@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev> <231951.rc1271560175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1271560175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1271562625
 X-GitHub-Login: clhodapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ${efi.efiSysMountPoint} \
 > +      /nix/var/nix/profiles/system-*-link
 
-I believe that the bootloader installer gets passed the toplevel of the current profile as an argument, so this seems weird. You can see the place where it seems to get passed here: https://github.com/NixOS/nixpkgs/blob/aa958deeb9542b516db9f71129fa166f208cb604/nixos/modules/system/activation/switch-to-configuration.pl#L101C12-L101C44
-
-I know it's a super-edge-case for them to differ, but who's to say that system profiles really match the path-pattern that you gave?
-
-It kinda seems like managing the limit on the number of profiles should be something that `nixos-rebuild` does, instead of the bootloader installers. Perhaps there should be an extension/companion to bootspec where the various installers update a JSON manifest on the boot partition, to indicate what they've installed?
+Alternately, if it _is_ the right thing for the bootloader backends to manage this, it seems like each one should get passed a properly-lengthed list of profile toplevels (instead of just passing the latest one).
