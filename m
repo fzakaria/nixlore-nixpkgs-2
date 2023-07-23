@@ -1,55 +1,32 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/nix-channel: fix editorconfig warnings and apply nixpkgs-fmt
-Date: Sun, 23 Jul 2023 13:45:55 +0000
-Message-ID: <245038.patch.668e2dafb6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nix-channel: only try to remove the nix-channel binary if it exists
+Date: Sun, 23 Jul 2023 13:45:56 +0000
+Message-ID: <245038.patch.b825f65c9010@nixpkgs.nixlore.dev>
 In-Reply-To: <245038@nixpkgs.nixlore.dev>
 References: <245038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245038/commits/668e2dafb6b1aa2d57cd438979ad25b98d5e5764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245038/commits/b825f65c90107d5ae49cb5fdcd0c52532f60fc42
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It may not be there if `system.disableInstallerTools = true`.
 ---
- nixos/modules/config/nix-channel.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/modules/config/nix-channel.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index 8f6caaabde86..a152933e9095 100644
+index a152933e9095..3f8e088ede92 100644
 --- a/nixos/modules/config/nix-channel.nix
 +++ b/nixos/modules/config/nix-channel.nix
-@@ -3,8 +3,8 @@
-   configuration to work.
+@@ -86,7 +86,7 @@ in
+       '';
  
-   See also
--   - ./nix.nix
--   - ./nix-flakes.nix
-+  - ./nix.nix
-+  - ./nix-flakes.nix
-  */
- { config, lib, ... }:
- let
-@@ -28,9 +28,9 @@ in
-             Whether the `nix-channel` command and state files are made available on the machine.
+     environment.extraSetup = mkIf (!cfg.channel.enable) ''
+-      rm $out/bin/nix-channel
++      rm --force $out/bin/nix-channel
+     '';
  
-             The following files are initialized when enabled:
--             - `/nix/var/nix/profiles/per-user/root/channels`
--             - `/root/.nix-channels`
--             - `$HOME/.nix-defexpr/channels` (on login)
-+              - `/nix/var/nix/profiles/per-user/root/channels`
-+              - `/root/.nix-channels`
-+              - `$HOME/.nix-defexpr/channels` (on login)
- 
-             Disabling this option will not remove the state files from the system.
-           '';
-@@ -48,7 +48,7 @@ in
-             "nixos-config=/etc/nixos/configuration.nix"
-             "/nix/var/nix/profiles/per-user/root/channels"
-           ]
--          else [];
-+          else [ ];
-         defaultText = ''
-           if nix.channel.enable
-           then [
+     # NIX_PATH has a non-empty default according to Nix docs, so we don't unset
