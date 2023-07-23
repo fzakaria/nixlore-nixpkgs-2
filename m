@@ -1,31 +1,19 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urh: enable on unix
-Date: Sun, 23 Jul 2023 09:59:39 +0000
-Message-ID: <245008.patch.570b049c2ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <245008@nixpkgs.nixlore.dev>
-References: <245008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows-lv2: 18.0 -> 20.0
+Date: Sun, 23 Jul 2023 10:00:12 +0000
+Message-ID: <244872.c1646798441@nixpkgs.nixlore.dev>
+In-Reply-To: <244872@nixpkgs.nixlore.dev>
+References: <244872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245008/commits/570b049c2ebf23d875a8cb198d5e7e892a2f6644
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244872#issuecomment-1646798441
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/urh/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 244872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/radio/urh/default.nix b/pkgs/applications/radio/urh/default.nix
-index 3dd7a5422537..9a5d3c3cbbb1 100644
---- a/pkgs/applications/radio/urh/default.nix
-+++ b/pkgs/applications/radio/urh/default.nix
-@@ -33,7 +33,7 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/jopohl/urh";
-     description = "Universal Radio Hacker: investigate wireless protocols like a boss";
-     license = licenses.gpl3;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ fpletz ];
-   };
- }
+  1 package failed to build:
+
+- airwindows-lv2
