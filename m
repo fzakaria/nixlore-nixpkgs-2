@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dbt: init at 1.5.3
-Date: Sun, 23 Jul 2023 16:24:28 +0000
-Message-ID: <243415.rc1271476539@nixpkgs.nixlore.dev>
-In-Reply-To: <243415.patch.0b8b643e8561@nixpkgs.nixlore.dev>
-References: <243415@nixpkgs.nixlore.dev> <243415.patch.0b8b643e8561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: 1.20.0 -> 1.21.0
+Date: Sun, 23 Jul 2023 17:32:33 +0000
+Message-ID: <243417.merged.1690133553@nixpkgs.nixlore.dev>
+In-Reply-To: <243417@nixpkgs.nixlore.dev>
+References: <243417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243415#discussion_r1271476539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243417
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/minimal-snowplow-tracker/default.nix b/pkgs/development/python-modules/minimal-snowplow-tracker/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    hash = "sha256-rKv3Vy2w5/XL9pg9SV7vVAgfcb45IzDrOq25zLOdqqQ=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    requests
-> +    six
-> +  ];
-> +
-
-Do we have tests to run?
+Merged into staging as eed6072883d4f7a5fa7428aa28664e71a478bcf6.
