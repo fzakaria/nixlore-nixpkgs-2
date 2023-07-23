@@ -1,22 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.notifications-python-client: 8.0.0 -> 8.0.1
-Date: Sun, 23 Jul 2023 07:05:54 +0000
-Message-ID: <244910.c1646764716@nixpkgs.nixlore.dev>
-In-Reply-To: <244910@nixpkgs.nixlore.dev>
-References: <244910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plaid-python: 15.0.0 -> 15.1.0
+Date: Sun, 23 Jul 2023 07:07:18 +0000
+Message-ID: <244980.r1542197134@nixpkgs.nixlore.dev>
+In-Reply-To: <244980@nixpkgs.nixlore.dev>
+References: <244980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244910#issuecomment-1646764716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244980#pullrequestreview-1542197134
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Change looks good to me.
 
-- python310Packages.notifications-python-client
-- python310Packages.notifications-python-client.dist
-- python311Packages.notifications-python-client
-- python311Packages.notifications-python-client.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
