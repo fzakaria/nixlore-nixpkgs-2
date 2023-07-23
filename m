@@ -1,41 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs29: 29.0.92 -> 29.1-rc1
-Date: Sun, 23 Jul 2023 18:11:46 +0000
-Message-ID: <245068.patch.503c869a4286@nixpkgs.nixlore.dev>
-In-Reply-To: <245068@nixpkgs.nixlore.dev>
-References: <245068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-spanner: 3.37.0 -> 3.38.0
+Date: Sun, 23 Jul 2023 18:23:30 +0000
+Message-ID: <245065.merged.1690136610@nixpkgs.nixlore.dev>
+In-Reply-To: <245065@nixpkgs.nixlore.dev>
+References: <245065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245068/commits/503c869a4286dc846e2b769231b02a784492956c
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245065
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.savannah.gnu.org/cgit/emacs.git/tree/etc/NEWS?h=emacs-29
-
-Release Notes: https://lists.gnu.org/archive/html/emacs-devel/2023-07/msg00704.html
----
- pkgs/applications/editors/emacs/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 9eaa4d119e53..91a60d5145b0 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -50,12 +50,12 @@ in
- 
-   emacs29 = import ./generic.nix {
-     pname = "emacs";
--    version = "29.0.92";
-+    version = "29.1-rc1";
-     variant = "mainline";
-     src = fetchFromSavannah {
-       repo = "emacs";
--      rev = "29.0.92";
--      hash = "sha256-Vkry+2zYejZVwZKQlmQiAJnbjsj87DiIZ1ungooYd8A=";
-+      rev = "29.1-rc1";
-+      hash = "sha256-p0lBSKsHrFwYTqO5UVIF/PgiqwdhYQE4oUVcPtd+gsU=";
-     };
- 
-     meta = mainlineMeta;
+Merged into master as 9157d050982cb8b20d64f4e501e67885e3ebd517.
