@@ -1,8 +1,8 @@
 From: "70m6" <70m6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mqtt_cpp: init at 13.2.1
-Date: Sun, 23 Jul 2023 17:50:03 +0000
-Message-ID: <245042.closed.1690134603@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 17:50:19 +0000
+Message-ID: <245042.reopened.1690134619@nixpkgs.nixlore.dev>
 In-Reply-To: <245042@nixpkgs.nixlore.dev>
 References: <245042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
