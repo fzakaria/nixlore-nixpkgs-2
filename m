@@ -1,15 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `darwin.linux-builder`
-Date: Sun, 23 Jul 2023 09:59:05 +0000
-Message-ID: <243685.closed.1690106345@nixpkgs.nixlore.dev>
-In-Reply-To: <243685@nixpkgs.nixlore.dev>
-References: <243685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetch9front: init
+Date: Sun, 23 Jul 2023 16:13:06 +0000
+Message-ID: <244010.rc1271475041@nixpkgs.nixlore.dev>
+In-Reply-To: <244010.patch.a978e48e5201@nixpkgs.nixlore.dev>
+References: <244010@nixpkgs.nixlore.dev> <244010.patch.a978e48e5201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243685
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244010#discussion_r1271475041
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/shells/rc-9front/default.nix b/pkgs/shells/rc-9front/default.nix
+> @@ -32,6 +35,7 @@ stdenv.mkDerivation {
+>    '';
+>  
+>    passthru.shellPath = "/bin/rc";
+> +  passthru.updateScript = unstableGitUpdater { deepClone = true; };
+
+```suggestion
+  passthru = {
+    shellPath = "/bin/rc";
+    updateScript = unstableGitUpdater { deepClone = true; };
+  };
+```
