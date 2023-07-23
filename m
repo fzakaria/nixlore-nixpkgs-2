@@ -1,15 +1,15 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gdlauncher: init at 1.1.30
-Date: Tue, 18 Jul 2023 21:04:40 +0000
-Message-ID: <240023.closed.1689714280@nixpkgs.nixlore.dev>
-In-Reply-To: <240023@nixpkgs.nixlore.dev>
-References: <240023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.mautrix: 0.19.16 -> 0.20.0
+Date: Sun, 23 Jul 2023 03:05:24 +0000
+Message-ID: <239927.merged.1690081524@nixpkgs.nixlore.dev>
+In-Reply-To: <239927@nixpkgs.nixlore.dev>
+References: <239927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240023
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239927
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 445fae800d3ad4fa831e744b17604237e0bde0d9.
