@@ -1,29 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/syncthing: Use API to merge / override configurations
-Date: Sun, 23 Jul 2023 12:29:39 +0000
-Message-ID: <230196.rc1271439756@nixpkgs.nixlore.dev>
-In-Reply-To: <230196.rc1271419534@nixpkgs.nixlore.dev>
-References: <230196@nixpkgs.nixlore.dev> <230196.rc1271419534@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 13:05:18 +0000
+Message-ID: <230196.c1646836095@nixpkgs.nixlore.dev>
+In-Reply-To: <230196@nixpkgs.nixlore.dev>
+References: <230196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230196#discussion_r1271439756
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230196#issuecomment-1646836095
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -51,25 +53,91 @@ let
-> [...]
-> +      }.${conf_type};
-> +      # The API's id naming is slightly different for devices and folders
-> +      GET_IdAttrName = {
-> +        devices = "deviceID";
-> +        folders = "id";
-> +      }.${conf_type};
-> +      # All URLs and curl commands are based on: https://docs.syncthing.net/rest/config.html
-> +      baseAddress = "${cfg.guiAddress}/rest/config/${conf_type}";
+> > I'm a bit unhappy that we are no longer atomic if we do multiple curl requests
+> 
+> Why is a single, atomic curl request better? If there's a single, minor problem with it, it completely fails, and it's hard to debug why. This is exactly what happened in #230146, and what took me hours to debug.
 
-> not sure if building one attrset per device/folder would be more readable? so I mean something like { devices = { new_conf_IDs = deviceIds; override = cfg.overrideDevices ...
-
-Yes I agree. I pushed something with even more usage of `lib.pipe` which perhaps will be better.
+Ah indeed. then we had no atomic behavior before also. So it's not a regression but an improvement
