@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
-Date: Sun, 23 Jul 2023 18:15:09 +0000
-Message-ID: <241558.rc1271539031@nixpkgs.nixlore.dev>
-In-Reply-To: <241558.patch.c11849c760e4@nixpkgs.nixlore.dev>
-References: <241558@nixpkgs.nixlore.dev> <241558.patch.c11849c760e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnm: init, libproxy: use libnm instead of full networkmanager
+Date: Sun, 23 Jul 2023 20:24:10 +0000
+Message-ID: <241762.rc1271553511@nixpkgs.nixlore.dev>
+In-Reply-To: <241762.patch.9c6eb258dfca@nixpkgs.nixlore.dev>
+References: <241762@nixpkgs.nixlore.dev> <241762.patch.9c6eb258dfca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558#discussion_r1271539031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241762#discussion_r1271553511
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-> @@ -0,0 +1,204 @@
+> diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+> @@ -145,15 +146,18 @@ stdenv.mkDerivation rec {
 > [...]
-> +, boto3
-> +}:
-> +
-> +let
-> +  # breaks way too frquently
-> +  shapWorks = (builtins.tryEval shap.outPath).success;
-> +in
-> +
+> -    modemmanager
+> -    readline
+> -    newt
+>      libsoup
+> -    jansson
+> -    dbus # used to get directory paths with pkg-config during configuration
+> +    mobile-broadband-provider-info
+> +    modemmanager
 
-that's rather hacky, I would like to avoid this
+I moved most plugin dependencies out here, so build and runtime closure size should both be significant smaller now.
