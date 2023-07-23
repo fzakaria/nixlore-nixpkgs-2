@@ -1,49 +1,109 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "Wu, Zhenyu" <wuzhenyu@ustc.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitmoji-changelog: init at 2.3.0
-Date: Sun, 23 Jul 2023 11:08:39 +0000
-Message-ID: <245016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitmoji-changelog: init at 2.3.0
+Date: Sun, 23 Jul 2023 11:08:40 +0000
+Message-ID: <245016.patch.37bff7acdc41@nixpkgs.nixlore.dev>
+In-Reply-To: <245016@nixpkgs.nixlore.dev>
+References: <245016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245016/commits/37bff7acdc4110f6c40122285415a8415b9fa6f1
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Generate CHANGELOG.md from `git log`
-
-**Metadata**
-
-* homepage URL: https://github.com/frinyvonnick/gitmoji-changelog
-* source URL: https://github.com/frinyvonnick/gitmoji-changelog
-* license: mit
-* platforms: unix, linux, darwin, ...
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245016
-base-commit: b4fd65b198c599cbe814fcb9f42d25d021595ec9
+ pkgs/by-name/gi/gitmoji-changelog/package.nix | 84 +++++++++++++++++++
+ 1 file changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/gi/gitmoji-changelog/package.nix
+
+diff --git a/pkgs/by-name/gi/gitmoji-changelog/package.nix b/pkgs/by-name/gi/gitmoji-changelog/package.nix
+new file mode 100644
+index 000000000000..5804684cc3ca
+--- /dev/null
++++ b/pkgs/by-name/gi/gitmoji-changelog/package.nix
+@@ -0,0 +1,84 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  yarnConfigHook,
++  nodejs,
++  makeBinaryWrapper,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gitmoji-changelog";
++  version = "2.3.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "frinyvonnick";
++    repo = "gitmoji-changelog";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-U2BoFthnXemVj85NGCEPOtUTbFJQ1zgEJNIXEIqO768=";
++  };
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = "${finalAttrs.src}/yarn.lock";
++    hash = "sha256-d+aTvrqa02QxoyDAkHlizFbGWcVHLrRwLp45RqdFZvw=";
++  };
++
++  nativeBuildInputs = [
++    yarnConfigHook
++    nodejs
++    makeBinaryWrapper
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    local packageOut="$out/lib/node_modules/gitmoji-changelog"
++    mkdir -p "$packageOut"
++
++    cp -r . "$packageOut/"
++
++    rm -rf "$packageOut/.git"
++    find "$packageOut" -type d -name "node_modules" -exec rm -rf {} + 2>/dev/null || true
++    find "$packageOut" -type f -name "*.ts" -delete 2>/dev/null || true
++
++    cp -r node_modules "$packageOut/"
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    local packageOut="$out/lib/node_modules/gitmoji-changelog"
++
++    rm -f "$packageOut/node_modules/@gitmoji-changelog/core"
++    rm -f "$packageOut/node_modules/@gitmoji-changelog/markdown"
++    rm -f "$packageOut/node_modules/@gitmoji-changelog/documentation"
++
++    ln -sf "$packageOut/packages/gitmoji-changelog-core" "$packageOut/node_modules/@gitmoji-changelog/core"
++    ln -sf "$packageOut/packages/gitmoji-changelog-markdown" "$packageOut/node_modules/@gitmoji-changelog/markdown"
++    ln -sf "$packageOut/packages/gitmoji-changelog-documentation" "$packageOut/node_modules/@gitmoji-changelog/documentation"
++
++    mkdir -p "$out/bin"
++
++    makeWrapper ${nodejs}/bin/node "$out/bin/gitmoji-changelog" \
++      --add-flags "$packageOut/packages/gitmoji-changelog-cli/src/index.js" \
++      --set NODE_PATH "$packageOut/node_modules"
++
++    runHook postInstall
++  '';
++
++  dontCheckForBrokenSymlinks = true;
++
++  meta = {
++    description = "A changelog generator based on gitmoji commits";
++    homepage = "https://github.com/frinyvonnick/gitmoji-changelog";
++    license = lib.licenses.mit;
++    mainProgram = "gitmoji-changelog";
++    maintainers = with lib.maintainers; [ Freed-Wu ];
++  };
++})
