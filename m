@@ -1,13 +1,13 @@
-From: "clhodapp" <clhodapp@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Sun, 23 Jul 2023 21:51:58 +0000
-Message-ID: <231951.rc1271562625@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 21:52:00 +0000
+Message-ID: <231951.rc1271562645@nixpkgs.nixlore.dev>
 In-Reply-To: <231951.rc1271560175@nixpkgs.nixlore.dev>
 References: <231951@nixpkgs.nixlore.dev> <231951.rc1271560175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1271562625
-X-GitHub-Login: clhodapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1271562645
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +      ${efi.efiSysMountPoint} \
 > +      /nix/var/nix/profiles/system-*-link
 
-Alternately, if it _is_ the right thing for the bootloader backends to manage this, it seems like each one should get passed a properly-lengthed list of profile toplevels (instead of just passing the latest one).
+cc @nikstur who wrote this code originally.
+
+More specifically, we had harder problems like https://github.com/nix-community/lanzaboote/issues/135 too.
+
+Anyway, 
+
+> It kinda seems like managing the limit on the number of profiles should be something that nixos-rebuild does, instead of the bootloader installers. Perhaps there should be an extension/companion to bootspec where the various installers update a JSON manifest on the boot partition, to indicate what they've installed?
+
+Potentially. This should be brought to the next Bootspec v2 discussion.
