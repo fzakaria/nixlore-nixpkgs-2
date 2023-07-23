@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.xontrib-*: init at various
-Date: Sun, 23 Jul 2023 22:38:52 +0000
-Message-ID: <241386.rc1271570282@nixpkgs.nixlore.dev>
-In-Reply-To: <241386.r1542410357@nixpkgs.nixlore.dev>
-References: <241386@nixpkgs.nixlore.dev> <241386.r1542410357@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2023 22:39:00 +0000
+Message-ID: <241386.r1542410357@nixpkgs.nixlore.dev>
+In-Reply-To: <241386@nixpkgs.nixlore.dev>
+References: <241386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241386#discussion_r1271570282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241386#pullrequestreview-1542410357
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
-> @@ -1,82 +1,22 @@
-> [...]
-> -, fetchFromGitHub
-> -, python3
-> -, glibcLocales
-> -, coreutils
-> -, git
-> +{
-> +  python3,
->  }:
-
-```suggestion
-{ python3 }:
-```
+please apply the other comment to all files
