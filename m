@@ -1,47 +1,28 @@
-From: "Georg Haas" <hax404foogit@hax404.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-signal: 0.4.2 -> 0.4.3
-Date: Sun, 23 Jul 2023 22:35:36 +0000
-Message-ID: <245109.patch.a9a80133c12f@nixpkgs.nixlore.dev>
-In-Reply-To: <245109@nixpkgs.nixlore.dev>
-References: <245109@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mpv:_0.35.1_=E2=86=92_0.36.0?=
+Date: Sun, 23 Jul 2023 22:37:07 +0000
+Message-ID: <245104.rc1271570070@nixpkgs.nixlore.dev>
+In-Reply-To: <245104.patch.8348a7557094@nixpkgs.nixlore.dev>
+References: <245104@nixpkgs.nixlore.dev> <245104.patch.8348a7557094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245109/commits/a9a80133c12f0f343c2e103db371718cde4a6576
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245104#discussion_r1271570070
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add aiosqlite to dependencies to support sqlite for databases
----
- pkgs/servers/mautrix-signal/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -84,23 +84,24 @@ let
+> [...]
+>      repo = "mpv";
+>      rev = "v${finalAttrs.version}";
+> -    sha256 = "sha256-CoYTX9hgxLo72YdMoa0sEywg4kybHbFsypHk1rCM6tM=";
+> +    hash = "sha256-82moFbWvfc1awXih0d0D+dHqYbIoGNZ77RmafQ80IOY=";
+>    };
+>  
+>    patches = [
+> +    # Revert "meson: use the new build_options method" to avoid a
 
-diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-index c1dbb84930b7..fb18bfff3585 100644
---- a/pkgs/servers/mautrix-signal/default.nix
-+++ b/pkgs/servers/mautrix-signal/default.nix
-@@ -2,13 +2,13 @@
- 
- python3.pkgs.buildPythonPackage rec {
-   pname = "mautrix-signal";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "signal";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-UbetU1n9zD/mVFaJc9FECDq/Zell1TI/aYPsGXGB8Js=";
-+    sha256 = "sha256-QShyuwHiWRcP1hGkvCQfixvoUQ/FXr2DYC5VrcMKX48=";
-   };
- 
-   postPatch = ''
-@@ -28,6 +28,7 @@ python3.pkgs.buildPythonPackage rec {
-   propagatedBuildInputs = with python3.pkgs; [
-     commonmark
-     aiohttp
-+    aiosqlite
-     asyncpg
-     attrs
-     commonmark
+I am confused.
+The old patch was removed and now we have a new patch?
