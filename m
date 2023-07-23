@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: disable parallel building on darwin
-Date: Sun, 23 Jul 2023 21:56:09 +0000
-Message-ID: <245066.c1646969206@nixpkgs.nixlore.dev>
-In-Reply-To: <245066@nixpkgs.nixlore.dev>
-References: <245066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.14.2 -> 8.14.3
+Date: Sun, 23 Jul 2023 22:28:25 +0000
+Message-ID: <245056.merged.1690151305@nixpkgs.nixlore.dev>
+In-Reply-To: <245056@nixpkgs.nixlore.dev>
+References: <245056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245066#issuecomment-1646969206
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245056
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi can you help out here?
+Merged into master as 842da12711b8baad06979bed07ef807c836e76ae.
