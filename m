@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ctranslate2: 3.16.1 -> 3.17.1
-Date: Sun, 23 Jul 2023 10:53:45 +0000
-Message-ID: <245014.patch.cc4061b896f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.faster-whisper: 0.6.0 -> 0.7.0
+Date: Sun, 23 Jul 2023 10:53:46 +0000
+Message-ID: <245014.patch.4e7b378df33d@nixpkgs.nixlore.dev>
 In-Reply-To: <245014@nixpkgs.nixlore.dev>
 References: <245014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245014/commits/cc4061b896f6477b485740baedc32a03fbbd668d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245014/commits/4e7b378df33dc46eba6f482e7b1990f85650f479
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenNMT/CTranslate2/blob/v3.17.1/CHANGELOG.md
+https://github.com/guillaumekln/faster-whisper/releases/tag/v0.7.0
 ---
- pkgs/development/libraries/ctranslate2/default.nix | 4 ++--
+ pkgs/development/python-modules/faster-whisper/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ctranslate2/default.nix b/pkgs/development/libraries/ctranslate2/default.nix
-index 5dbd959b5e96..e512321c5051 100644
---- a/pkgs/development/libraries/ctranslate2/default.nix
-+++ b/pkgs/development/libraries/ctranslate2/default.nix
-@@ -17,13 +17,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "ctranslate2";
--  version = "3.16.1";
-+  version = "3.17.1";
+diff --git a/pkgs/development/python-modules/faster-whisper/default.nix b/pkgs/development/python-modules/faster-whisper/default.nix
+index 86529151e91c..4dc36fd5fc24 100644
+--- a/pkgs/development/python-modules/faster-whisper/default.nix
++++ b/pkgs/development/python-modules/faster-whisper/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "faster-whisper";
+-  version = "0.6.0";
++  version = "0.7.0";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "OpenNMT";
-     repo = "CTranslate2";
+     owner = "guillaumekln";
+     repo = "faster-whisper";
      rev = "v${version}";
--    hash = "sha256-6K4TQnm9va+oxwWuKfV+txF7rRBRzE6PoUEDA2v3lEM=";
-+    hash = "sha256-aSYE8+vhCsgZf1gBqJFRK8cn91AxrRutJc3LzHQQHVc=";
-     fetchSubmodules = true;
+-    hash = "sha256-tBajxrAhV7R9VnAzUr7ONAYH9h8Uh/UUeu2YZAAotBo=";
++    hash = "sha256-p8BJ+Bdvn+AQSUS6b2GeYNh2l4KXfPx3o0kImu7xVgw=";
    };
  
+   postPatch = ''
