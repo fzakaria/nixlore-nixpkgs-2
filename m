@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rpds-py: link to libiconv on darwin
-Date: Sun, 23 Jul 2023 02:02:44 +0000
-Message-ID: <244926.merged.1690077764@nixpkgs.nixlore.dev>
-In-Reply-To: <244926@nixpkgs.nixlore.dev>
-References: <244926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge: 1.5.1 -> 1.5.2
+Date: Sun, 23 Jul 2023 02:03:15 +0000
+Message-ID: <244917.r1542174821@nixpkgs.nixlore.dev>
+In-Reply-To: <244917@nixpkgs.nixlore.dev>
+References: <244917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244917#pullrequestreview-1542174821
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e37decdc21e4d4cae7b51f09485df92fd74f70fe.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
