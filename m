@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: M4i -> M5b
-Date: Sun, 23 Jul 2023 14:21:56 +0000
-Message-ID: <244225.merged.1690122116@nixpkgs.nixlore.dev>
-In-Reply-To: <244225@nixpkgs.nixlore.dev>
-References: <244225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-cli: fix build
+Date: Sun, 23 Jul 2023 14:48:13 +0000
+Message-ID: <244153.c1646860347@nixpkgs.nixlore.dev>
+In-Reply-To: <244153@nixpkgs.nixlore.dev>
+References: <244153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244225
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244153#issuecomment-1646860347
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9699a81f6bd1174bbcc36a69df6a3a5bb8445dca.
+darwin builds again with no changes after another upgrade in https://github.com/NixOS/nixpkgs/pull/244482
