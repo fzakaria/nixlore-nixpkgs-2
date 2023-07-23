@@ -1,17 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.mypy-boto3-s3: 1.28.3.post2 -> 1.28.8
-Date: Sun, 23 Jul 2023 07:17:08 +0000
-Message-ID: <244898.r1542198291@nixpkgs.nixlore.dev>
-In-Reply-To: <244898@nixpkgs.nixlore.dev>
-References: <244898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] linux_xanmod, linux_xanmod_latest: 2023-07-21
+Date: Sun, 23 Jul 2023 07:18:22 +0000
+Message-ID: <244880.merged.1690096702@nixpkgs.nixlore.dev>
+In-Reply-To: <244880@nixpkgs.nixlore.dev>
+References: <244880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244898#pullrequestreview-1542198291
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244880
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+Merged into release-23.05 as a9e593ed2380f0d39ddeac9c16912452af74e316.
