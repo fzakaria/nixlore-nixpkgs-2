@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: Disable nix-channel
-Date: Sat, 22 Jul 2023 18:11:18 +0000
-Message-ID: <242098.rc1271327730@nixpkgs.nixlore.dev>
-In-Reply-To: <242098.rc1269891427@nixpkgs.nixlore.dev>
-References: <242098@nixpkgs.nixlore.dev> <242098.rc1269891427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2p: 2.2.1 -> 2.3.0
+Date: Sun, 23 Jul 2023 13:53:51 +0000
+Message-ID: <242067.c1646846247@nixpkgs.nixlore.dev>
+In-Reply-To: <242067@nixpkgs.nixlore.dev>
+References: <242067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242098#discussion_r1271327730
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242067#issuecomment-1646846247
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-> @@ -49,22 +79,30 @@ in
-> [...]
-> +    # it when empty.
->      environment.sessionVariables = {
->        NIX_PATH = cfg.nixPath;
->      };
->  
-> -    system.activationScripts.nix-channel = stringAfter [ "etc" "users" ]
-> -      ''
-> +    nix.settings.nix-path = mkIf (! cfg.channel.enable) (mkDefault "");
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-hmmm, yeah, that sounds about right. Maybe I misunderstood the feature a bit.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2453
