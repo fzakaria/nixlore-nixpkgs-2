@@ -1,46 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 115.0.5790.98 -> 115.0.5790.102
-Date: Sun, 23 Jul 2023 21:20:40 +0000
-Message-ID: <245097.patch.3aeac3991ffb@nixpkgs.nixlore.dev>
-In-Reply-To: <245097@nixpkgs.nixlore.dev>
-References: <245097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mkdocstrings-python: 1.2.0 -> 1.2.1
+Date: Sun, 23 Jul 2023 21:23:07 +0000
+Message-ID: <245080.r1542395880@nixpkgs.nixlore.dev>
+In-Reply-To: <245080@nixpkgs.nixlore.dev>
+References: <245080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245097/commits/3aeac3991ffb383a051e87df4a5e58eb3a67448d
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245080#pullrequestreview-1542395880
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 70555db874bc..197acc5e94ab 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,9 +45,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "115.0.5790.98",
--    "sha256": "1wbasmwdqkg5jcmzpidvzjsq2n2dr73bxz85pr8a5j4grw767gpz",
--    "sha256bin64": "0pyy348dgz2i8a8gacakli1brf6h1qx3m885ai9blkx1w1czvrj2",
-+    "version": "115.0.5790.102",
-+    "sha256": "0sxhhsrn4cg9akpnb2qpn7kkgp286rh8y2mmypm2409s5grf1xh6",
-+    "sha256bin64": "18n7xqbvcdd68856wmbrxx1f5lqj61g9cyiir9dzlfmf0a9wxvml",
-     "deps": {
-       "gn": {
-         "version": "2023-05-19",
-@@ -56,8 +56,8 @@
-         "sha256": "0y07c18xskq4mclqiz3a63fz8jicz2kqridnvdhqdf75lhp61f8a"
-       },
-       "ungoogled-patches": {
--        "rev": "115.0.5790.98-1",
--        "sha256": "1n5djr4bkq5y4b8fp8g9bkwfjqmz2kqlpsscizxpm7n3p8c2m3yn"
-+        "rev": "115.0.5790.102-1",
-+        "sha256": "0g3igkca75d4h1ydzhh2xsp4lw6i6420pvhv71f92msppmsz83n8"
-       }
-     }
-   }
+Reviewed-by: marsam <marsam@users.noreply.github.com>
