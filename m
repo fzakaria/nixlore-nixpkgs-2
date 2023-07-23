@@ -1,23 +1,25 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutar: 1.34 -> 1.35
-Date: Sun, 23 Jul 2023 06:27:14 +0000
-Message-ID: <244293.c1646758825@nixpkgs.nixlore.dev>
-In-Reply-To: <244293@nixpkgs.nixlore.dev>
-References: <244293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] setup-hooks/strip: print strip stderr if command fails
+Date: Sun, 23 Jul 2023 08:03:51 +0000
+Message-ID: <244400.c1646774584@nixpkgs.nixlore.dev>
+In-Reply-To: <244400@nixpkgs.nixlore.dev>
+References: <244400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244293#issuecomment-1646758825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244400#issuecomment-1646774584
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  "_libintl_setlocale", referenced from:
-      _main in tar.o
-  "_libintl_textdomain", referenced from:
-      _main in tar.o
-ld: symbol(s) not found for architecture x86_64
-```
+>    [ -z "$ranlibCmd" ] && echo "stripDirs: Ranlib command is empty" 1>&2 && exit 1
 
-Might be easy to workaround with `--disable-nls` (or by adding `gettext` depend). Looking.
+Looks like this broke macos `xnu` package building in `staging` (somewhere early in the bootstrap):
+
+```
+...
+@nix { "action": "setPhase", "phase": "fixupPhase" }
+post-installation fixup
+checking for references to /private/tmp/nix-build-xnu-3789.70.16.drv-0/ in /nix/store/xm41xjvqazqwxjlk38aispfprrc6xyri-xnu-3789.70.16...
+stripDirs: Ranlib command is empty
+```
