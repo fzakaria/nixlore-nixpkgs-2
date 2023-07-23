@@ -1,86 +1,49 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/boot/uefi-on-legacy: init
-Date: Sat, 22 Jul 2023 23:39:39 +0000
-Message-ID: <244933.patch.41c5cb10da17@nixpkgs.nixlore.dev>
-In-Reply-To: <244933@nixpkgs.nixlore.dev>
-References: <244933@nixpkgs.nixlore.dev>
+Subject: Handbrake: Cannot load libnvidia-encode.so.1
+Date: Sun, 23 Jul 2023 00:02:28 +0000
+Message-ID: <244934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244933/commits/41c5cb10da17aff167b559979f1e3a3b85dea440
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244934
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix           |  1 +
- nixos/tests/boot/uefi-on-legacy.nix | 48 +++++++++++++++++++++++++++++
- 2 files changed, 49 insertions(+)
- create mode 100644 nixos/tests/boot/uefi-on-legacy.nix
+### Describe the bug
+If I install Handbrake it wont be able to use the nvenc encoding option.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 521e12d4b86c..43e1212add0f 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -133,6 +133,7 @@ in {
-   blockbook-frontend = handleTest ./blockbook-frontend.nix {};
-   blocky = handleTest ./blocky.nix {};
-   boot = handleTestOn ["x86_64-linux" "aarch64-linux"] ./boot.nix {};
-+  uefi-on-legacy = handleTestOn [ "x86_64-linux" ] ./boot/uefi-on-legacy.nix { };
-   bootspec = handleTestOn ["x86_64-linux"] ./bootspec.nix {};
-   boot-stage1 = handleTest ./boot-stage1.nix {};
-   borgbackup = handleTest ./borgbackup.nix {};
-diff --git a/nixos/tests/boot/uefi-on-legacy.nix b/nixos/tests/boot/uefi-on-legacy.nix
-new file mode 100644
-index 000000000000..36b3ca04e203
---- /dev/null
-+++ b/nixos/tests/boot/uefi-on-legacy.nix
-@@ -0,0 +1,48 @@
-+{ system ? builtins.currentSystem,
-+  config ? {},
-+  pkgs ? import ../../.. { inherit system config; }
-+}:
-+
-+with import ../../lib/testing-python.nix { inherit system pkgs; };
-+with pkgs.lib;
-+
-+assert pkgs.stdenv.hostPlatform.system == "x86_64-linux";
-+let
-+  iso =
-+    (import ../../lib/eval-config.nix {
-+      inherit system;
-+      modules = [
-+        ../../modules/installer/cd-dvd/installation-cd-minimal.nix
-+        ../../modules/testing/test-instrumentation.nix
-+      ];
-+    }).config.system.build.isoImage;
-+
-+    makeBootTestWithCompatLayer = name: bootloaders: config:
-+    makeBootTest "${name}-with-uefi-compatibility" bootloaders {
-+      config = {
-+        imports = [ config ];
-+
-+        boot.firmware.uefi-compatibility.enable = true;
-+      };
-+
-+      postTestScript = ''
-+        with subtest("Assert UEFI environment is detected by Linux"):
-+          machine.succeed("test -d /sys/firmware/efi")
-+      '';
-+    };
-+
-+    makeBootMediaTests = bootloaders: optionalAttrs  {
-+      biosCdrom = makeBootTestWithCompatLayer "bios-cdrom" bootloaders {
-+        virtualisation.qemu.options = [ "-cdrom=${iso}/iso/${iso.isoName}" ];
-+      };
-+
-+      biosUsb = makeBootTestWithCompatLayer "bios-usb" bootloaders {
-+        virtualisation.qemu.options = [ "-usb=${iso}/iso/${iso.isoName}" ];
-+      };
-+    };
-+
-+in
-+  {
-+    grub = makeBootMediaTests [ "grub" ];
-+    systemd-boot = makeBootMediaTests [ "systemd-boot" ];
-+  }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable Nvidia Drive with openGL (https://nixos.wiki/wiki/Nvidia)
+2. install Handbrake (environment.systemPackages = with pkgs; [ handbrake ];)
+3. Open Handbrake and search in the Videos Tab for Nvenc Encoding
+
+### Expected behavior
+There should be the Option to use the Nvenc Encoding Option.
+
+### Screenshots
+![Screenshot_20230723_015631](https://github.com/NixOS/nixpkgs/assets/43136984/4df7d6f8-91ed-4c0f-b92a-ff49a29c7458)
+
+### Additional context
+I use Flake. Maybe the reason is that stdenv.isLinux does not work correctly. The nv-codec-headers only get installed if stdenv.isLinux is true.
+
+### Notify maintainers
+@Anton-Latukha
+@wmertens
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.36, NixOS, 23.11 (Tapir), 23.11.20230701.645ff62`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/244934
