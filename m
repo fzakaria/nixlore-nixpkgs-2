@@ -1,37 +1,50 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_shotwell:_0.32.1_=E2=86=92_0.32.2?=
-Date: Sun, 23 Jul 2023 09:32:48 +0000
-Message-ID: <245003.patch.fe53ee6c938e@nixpkgs.nixlore.dev>
-In-Reply-To: <245003@nixpkgs.nixlore.dev>
-References: <245003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: more info for darwin.linux-builder
+Date: Sun, 23 Jul 2023 09:43:12 +0000
+Message-ID: <245004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245003/commits/fe53ee6c938e1033fb42f6d319178f8278186d45
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245004
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/shotwell/-/compare/shotwell-0.32.1...shotwell-0.32.2
----
- pkgs/applications/graphics/shotwell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
-index 555770f7e187..f7ee044d42ed 100644
---- a/pkgs/applications/graphics/shotwell/default.nix
-+++ b/pkgs/applications/graphics/shotwell/default.nix
-@@ -40,11 +40,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "shotwell";
--  version = "0.32.1";
-+  version = "0.32.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-SsRRdBatiqI7ROdcNL1uFrq3Nj+iCZG7CbrN+rP3Y84=";
-+    sha256 = "sha256-pd5T6HMhbfj1mWyWgnvtlj1sY1TgReF5bf0ybGGIwmM=";
-   };
- 
-   nativeBuildInputs = [
+Allow group `nixbld` to read the priv key, in order to be able to ping the store.
+
+I've also added some more docs:
+- how to add user to the group
+- updates after port 22 is no longer used as default
+
+Missing docs:
+- [ ] how to use the builder
+- [ ] how to copy from the builder (?) is it required?
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+relates to #243685
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245004
+base-commit: 057d63a7970f7bee9590013c63864b0cafcfa40c
