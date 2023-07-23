@@ -1,39 +1,28 @@
-From: "K900" <me@0upti.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux: 6.4.4 -> 6.4.5
-Date: Sun, 23 Jul 2023 19:15:28 +0000
-Message-ID: <245074.patch.f1237348f36c@nixpkgs.nixlore.dev>
-In-Reply-To: <245074@nixpkgs.nixlore.dev>
-References: <245074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulationstation: 2.0.1a -> 2.12.0.rp-dev
+Date: Sun, 23 Jul 2023 19:20:15 +0000
+Message-ID: <245067.rc1271546280@nixpkgs.nixlore.dev>
+In-Reply-To: <245067.patch.3cd3df9d2baa@nixpkgs.nixlore.dev>
+References: <245067@nixpkgs.nixlore.dev> <245067.patch.3cd3df9d2baa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245074/commits/f1237348f36c98cb5f74e9d7211b8f62969716bf
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245067#discussion_r1271546280
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-6.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/emulators/emulationstation/default.nix b/pkgs/applications/emulators/emulationstation/default.nix
+> @@ -1,34 +1,72 @@
+> -{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, curl, boost, eigen
+> -, freeimage, freetype, libGLU, libGL, SDL2, alsa-lib, libarchive
+> -, fetchpatch }:
+> +{ lib
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.4.nix b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-index 189f4da7ecae..b87269589ae3 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.4.4";
-+  version = "6.4.5";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "0apzfnn04w6jda9yw5cbgj8784frvqrryb1iw5ad390lwwmlmg4w";
-+    sha256 = "1dz9inr1bf7jx5s9n0dfa0srfzrwnz1zmdq42bbxyl9w8q3jqkip";
-   };
- } // (args.argsOverride or { }))
+The typical order is
+- lib
+- stdenv
+- fetchers (asciibetical)
+- all the rest (asciibetical)
+
+No, this is not documented and no, not everyone aggrees with this, but it is the easiest way of reducing the diff sizes.
