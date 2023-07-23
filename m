@@ -1,67 +1,38 @@
-From: "squalus" <squalus@squalus.net>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nitter: unstable-2023-07-10 -> unstable-2023-07-21
-Date: Sun, 23 Jul 2023 22:24:42 +0000
-Message-ID: <245107.patch.ea6c6a4c1ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <245107@nixpkgs.nixlore.dev>
-References: <245107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] bmake update and refactor
+Date: Sun, 23 Jul 2023 22:32:08 +0000
+Message-ID: <245108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245107/commits/ea6c6a4c1ec33d3e9ef7db9771eec3d1b593cf0f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245108
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update to unstable-2023-07-21
-- add updateScript
+###### Description of changes
 
-(cherry picked from commit 5aa3c52e119965ad980fb2b6ef307fa96399fdd6)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/nitter/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/servers/nitter/default.nix b/pkgs/servers/nitter/default.nix
-index 2be39b7c2fa3..fb0f797457b9 100644
---- a/pkgs/servers/nitter/default.nix
-+++ b/pkgs/servers/nitter/default.nix
-@@ -3,17 +3,18 @@
- , nimPackages
- , nixosTests
- , substituteAll
-+, unstableGitUpdater
- }:
- 
- nimPackages.buildNimPackage rec {
-   pname = "nitter";
--  version = "unstable-2023-07-10";
-+  version = "unstable-2023-07-21";
- 
-   src = fetchFromGitHub {
-     owner = "zedeus";
-     repo = "nitter";
--    rev = "0bc3c153d9b38a3c02f321fb64a375fef6b97e8e";
--    hash = "sha256-msx14FZl2uRZvZjTlF7c3Va742HhiU6R2jdh4neIEV4=";
-+    rev = "cc5841df308506356d329662d0f0c2ec4713a35c";
-+    hash = "sha256-QuWLoKy7suUCTYK79ghdf3o/FGFIDNyN1Iu69DFp6wg=";
-   };
- 
-   patches = [
-@@ -52,6 +53,11 @@ nimPackages.buildNimPackage rec {
-     cp -r public $out/share/nitter/public
-   '';
- 
-+  passthru = {
-+    tests = { inherit (nixosTests) nitter; };
-+    updateScript = unstableGitUpdater {};
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/zedeus/nitter";
-     description = "Alternative Twitter front-end";
-@@ -59,6 +65,4 @@ nimPackages.buildNimPackage rec {
-     maintainers = with maintainers; [ erdnaxe infinidoge ];
-     mainProgram = "nitter";
-   };
--
--  passthru.tests = { inherit (nixosTests) nitter; };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/245108
+base-commit: 094f4083b41035b9e00680da6a3fd2b0ffcc8150
