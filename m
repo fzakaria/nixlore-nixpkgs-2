@@ -1,32 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ralismark" <ralismark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
-Date: Sat, 22 Jul 2023 13:39:42 +0000
-Message-ID: <237838.rc1271297602@nixpkgs.nixlore.dev>
-In-Reply-To: <237838.rc1270940068@nixpkgs.nixlore.dev>
-References: <237838@nixpkgs.nixlore.dev> <237838.rc1270940068@nixpkgs.nixlore.dev>
+Subject: Re: firefox gets wrong timezone on NixOS
+Date: Sun, 23 Jul 2023 04:38:44 +0000
+Message-ID: <238025.c1646744451@nixpkgs.nixlore.dev>
+In-Reply-To: <238025@nixpkgs.nixlore.dev>
+References: <238025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1271297602
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238025#issuecomment-1646744451
+X-GitHub-Login: ralismark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -36,6 +43,104 @@ let
-> [...]
-> +              description = lib.mdDoc ''
-> +                The desired destination for the upgraded data directory.
-> +                See the [pg_upgrade docs](https://www.postgresql.org/docs/current/pgupgrade.html).
-> +              '';
-> +            };
-> +
-> +            old-bindir = mkOption {
-> +              type = types.path;
+> If it is a sandbox issue, would not using `security.sandbox.content.read_path_whitelist` in `about:config` be a workaround to this? I cannot reproduce the issue for some reason to test.
 
-> I'll just mention that this feels like a "one more lane will fix it" situation
-
-I don't think we're inducing demand, and if we do, it's a good thing.
-A type for non-read-only system paths would make a lot of sense to me. (although that's not this use case)
-
-In this specific instance though, we shouldn't ask for a bindir, but just a package, or even better, don't ask anything at all because it's better to track this in the system state where the data lives.
+setting `security.sandbox.content.read_path_whitelist` to `/etc/localtime,/etc/static/zoneinfo,/etc/static/zoneinfo/,/etc/zoneinfo,/etc/zoneinfo/,/nix/store/jhgh02lyizd1kyl71brvc01ygsmgi40a-tzdata-2023c/share/zoneinfo/,/nix/store/jhgh02lyizd1kyl71brvc01ygsmgi40a-tzdata-2023c/share/zoneinfo,/nix/store/9sv16r56wlhx39ms050ksi2axc1i5zn2-etc/etc,/nix/store/9sv16r56wlhx39ms050ksi2axc1i5zn2-etc/etc/` (basically, every single path that should be relevant) still shows the wrong timezone on https://webbrowsertools.com/timezone/
