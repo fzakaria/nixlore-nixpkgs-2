@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kingstvis: init at 3.6.1
-Date: Sun, 23 Jul 2023 20:41:40 +0000
-Message-ID: <243315.rc1271555566@nixpkgs.nixlore.dev>
-In-Reply-To: <243315.rc1263005744@nixpkgs.nixlore.dev>
-References: <243315@nixpkgs.nixlore.dev> <243315.rc1263005744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpano: init 0.16.1
+Date: Sun, 23 Jul 2023 20:42:21 +0000
+Message-ID: <243301.merged.1690144941@nixpkgs.nixlore.dev>
+In-Reply-To: <243301@nixpkgs.nixlore.dev>
+References: <243301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#discussion_r1271555566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243301
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kingstvis/default.nix b/pkgs/applications/science/electronics/kingstvis/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +      sha256 = "sha256-WWLlUm7031E8v5EVobXpNo9sURh+S4aVfmhDlWjK7qA=";
-> +    };
-> +
-> +    dontBuild = true;
-> +    installPhase = ''
-> +      cp -R . $out
-> +    '';
-> +  });
-
-yes :)
+Merged into master as c457450bf43c6b396226fa9982f0f2c186ef3866.
