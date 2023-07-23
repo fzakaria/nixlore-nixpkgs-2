@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] artem: 1.2.1 -> 2.0.0
-Date: Sun, 23 Jul 2023 15:30:49 +0000
-Message-ID: <245053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] artem: 1.2.1 -> 2.0.0
+Date: Sun, 23 Jul 2023 15:30:50 +0000
+Message-ID: <245053.patch.5c731712f2e9@nixpkgs.nixlore.dev>
+In-Reply-To: <245053@nixpkgs.nixlore.dev>
+References: <245053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245053/commits/5c731712f2e9d60d36babe1f5494fd6e2630970c
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,51 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/finefindus/artem/compare/v1.2.1...v2.0.0
 
 Changelog: https://github.com/finefindus/artem/blob/v2.0.0/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245053
-base-commit: f37241d241b8653c199c833856645a7272827cf7
+ pkgs/applications/graphics/artem/default.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/graphics/artem/default.nix b/pkgs/applications/graphics/artem/default.nix
+index 1662f65a9193..b98e7a4fb405 100644
+--- a/pkgs/applications/graphics/artem/default.nix
++++ b/pkgs/applications/graphics/artem/default.nix
+@@ -2,28 +2,30 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , installShellFiles
+-, pkg-config
+-, openssl
++, stdenv
++, darwin
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "artem";
+-  version = "1.2.1";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "finefindus";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-T652cdKVZqoZ+EwXmTSs9x+ftjvWOELjy37trCP7V+0=";
++    hash = "sha256-liYZloaXN9doNyPO76iCaiZO9ZkNGBm+BxxNX87ZqBM=";
+   };
+ 
+-  cargoSha256 = "sha256-2LXpvAbkpk2sJHZJvytwLYksZK4coVYyKvuNRiDK0Gg=";
++  cargoHash = "sha256-fTAuh4jbfNpFaEu1X0LwVA30ghQ6mh5/Afap7gUjzMc=";
+ 
+-  nativeBuildInputs = [ installShellFiles pkg-config ];
+-
+-  buildInputs = [ openssl ];
++  nativeBuildInputs = [
++    installShellFiles
++  ];
+ 
+-  OPENSSL_NO_VENDOR = 1;
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
+ 
+   checkFlags = [
+     # require internet access
