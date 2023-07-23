@@ -1,41 +1,80 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] api-linter: init at 1.54.1
-Date: Sun, 23 Jul 2023 10:20:23 +0000
-Message-ID: <245009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] api-linter: init at 1.54.1
+Date: Sun, 23 Jul 2023 10:20:24 +0000
+Message-ID: <245009.patch.478e0e9e4a58@nixpkgs.nixlore.dev>
+In-Reply-To: <245009@nixpkgs.nixlore.dev>
+References: <245009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245009/commits/478e0e9e4a58b217731f42b9e841a888b74e82a1
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add `api-linter`.
-https://github.com/googleapis/api-linter
-https://github.com/googleapis/api-linter/releases/tag/v1.54.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245009
-base-commit: 4214c79d6935b20630beaa03e35a8568444fcbd4
+ pkgs/development/tools/api-linter/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/tools/api-linter/default.nix
+
+diff --git a/pkgs/development/tools/api-linter/default.nix b/pkgs/development/tools/api-linter/default.nix
+new file mode 100644
+index 000000000000..593d7d7a681b
+--- /dev/null
++++ b/pkgs/development/tools/api-linter/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "api-linter";
++  version = "1.54.1";
++
++  src = fetchFromGitHub {
++    owner = "googleapis";
++    repo = "api-linter";
++    rev = "v${version}";
++    hash = "sha256-Z3VhjBI1WYLs3uEONgbItkqUX8P5ZTZ84B1YC6hPgu8=";
++  };
++
++  vendorHash = "sha256-EXmS3ys5uFY+7vv22+a/82V2RjTaEMas8SFOXwSS9qY=";
++
++  subPackages = [ "cmd/api-linter" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  # reference: https://github.com/googleapis/api-linter/blob/v1.54.1/.github/workflows/release.yaml#L76
++  preBuild = ''
++    cat > cmd/api-linter/version.go <<EOF
++    package main
++    const version = "${version}"
++    EOF
++  '';
++
++  meta = with lib; {
++    description = "Linter for APIs defined in protocol buffers";
++    homepage = "https://github.com/googleapis/api-linter/";
++    changelog = "https://github.com/googleapis/api-linter/releases/tag/${src.rev}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ xrelkd ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 52f0e843a448..407a5d16b8d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3023,6 +3023,8 @@ with pkgs;
+ 
+   apfsprogs = callPackage ../tools/filesystems/apfsprogs { };
+ 
++  api-linter = callPackage ../development/tools/api-linter { };
++
+   apk-tools = callPackage ../tools/package-management/apk-tools {
+     lua = lua5_3;
+   };
