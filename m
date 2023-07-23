@@ -1,15 +1,26 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.38.2 -> 0.39.3
-Date: Sun, 23 Jul 2023 20:56:52 +0000
-Message-ID: <244631.closed.1690145812@nixpkgs.nixlore.dev>
-In-Reply-To: <244631@nixpkgs.nixlore.dev>
-References: <244631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitter: unstable-2023-07-10 -> unstable-2023-07-21
+Date: Sun, 23 Jul 2023 20:57:25 +0000
+Message-ID: <244693.rc1271557057@nixpkgs.nixlore.dev>
+In-Reply-To: <244693.rc1271486254@nixpkgs.nixlore.dev>
+References: <244693@nixpkgs.nixlore.dev> <244693.rc1271486254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244631
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244693#discussion_r1271557057
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/servers/nitter/default.nix b/pkgs/servers/nitter/default.nix
+> @@ -60,5 +61,8 @@ nimPackages.buildNimPackage rec {
+>      mainProgram = "nitter";
+>    };
+>  
+> -  passthru.tests = { inherit (nixosTests) nitter; };
+> +  passthru = {
+> +    tests = { inherit (nixosTests) nitter; };
+> +    updateScript = unstableGitUpdater {};
+> +  };
+
+Updated.
