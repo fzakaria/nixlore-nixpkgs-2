@@ -1,44 +1,36 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-verge: 1.3.4 -> 1.3.5
-Date: Sun, 23 Jul 2023 13:59:44 +0000
-Message-ID: <245040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-verge: 1.3.4 -> 1.3.5
+Date: Sun, 23 Jul 2023 13:59:45 +0000
+Message-ID: <245040.patch.6bac82c50482@nixpkgs.nixlore.dev>
+In-Reply-To: <245040@nixpkgs.nixlore.dev>
+References: <245040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245040/commits/6bac82c50482568030816cf0ed7ba1504f4f4d80
 X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixed with disappearing upstream links
-
-Diff: https://github.com/zzzgydi/clash-verge/compare/v1.3.4...v1.3.5
-
-Changelog: https://github.com/zzzgydi/clash-verge/releases/tag/v1.3.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245040
-base-commit: 88fc4998ff5e106193a1742c8058bd0bf7adc06b
+ pkgs/applications/networking/clash-verge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/clash-verge/default.nix b/pkgs/applications/networking/clash-verge/default.nix
+index aa10ae9f26e7..7869ed9a1f75 100644
+--- a/pkgs/applications/networking/clash-verge/default.nix
++++ b/pkgs/applications/networking/clash-verge/default.nix
+@@ -14,11 +14,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clash-verge";
+-  version = "1.3.4";
++  version = "1.3.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/zzzgydi/clash-verge/releases/download/v${version}/clash-verge_${version}_amd64.deb";
+-    hash = "sha256-Jqp+bGxOuKH3BTmwnjo2RVB0c2rBVjDqZmFSw5RD/ew=";
++    hash = "sha256-dMlJ7f1wpaiJrK5Xwx+e1tsWkGG9gJUyiIjhvVCWEJQ=";
+   };
+ 
+   nativeBuildInputs = [
