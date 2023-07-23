@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme-square: 23.07.08 -> 23.07.21
-Date: Sun, 23 Jul 2023 13:26:40 +0000
-Message-ID: <245034.patch.ae246d5e99ee@nixpkgs.nixlore.dev>
-In-Reply-To: <245034@nixpkgs.nixlore.dev>
-References: <245034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge: 1.3.3 -> 1.3.4
+Date: Sun, 23 Jul 2023 13:27:12 +0000
+Message-ID: <244946.c1646840809@nixpkgs.nixlore.dev>
+In-Reply-To: <244946@nixpkgs.nixlore.dev>
+References: <244946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245034/commits/ae246d5e99eee698985caec08375b10f644ae306
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244946#issuecomment-1646840809
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme-square/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
-index 2bb2aca73da6..ecfea598a55e 100644
---- a/pkgs/data/icons/numix-icon-theme-square/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme-square/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "numix-icon-theme-square";
--  version = "23.07.08";
-+  version = "23.07.21";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-wT71uGYaZ1URzDrtpWPvcMxuwoJoztJPCtnEOVJ1xUY=";
-+    sha256 = "sha256-rHT4lD+RcwRmE63Dd7/oXVAltRTfpisptzyD1EQG4Aw=";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+My guess is that they're hinting that people should update to 1.3.5 instead?
