@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] api-linter: init at 1.54.1
-Date: Sun, 23 Jul 2023 15:54:06 +0000
-Message-ID: <245009.merged.1690127646@nixpkgs.nixlore.dev>
-In-Reply-To: <245009@nixpkgs.nixlore.dev>
-References: <245009@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_azure-cli:_2.49.0_=E2=86=92_2.50.0?=
+Date: Sun, 23 Jul 2023 15:54:23 +0000
+Message-ID: <244781.merged.1690127663@nixpkgs.nixlore.dev>
+In-Reply-To: <244781@nixpkgs.nixlore.dev>
+References: <244781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245009
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244781
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c0bb7288ab6d021a94bc0a7692ecb27c8b813f0.
+Merged into master as bccd27ba997223c61fe8f27b4f0dce3cc2200509.
