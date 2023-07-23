@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc94.gi-gtk: unbreak dependencies and package
-Date: Mon, 10 Jul 2023 02:43:04 +0000
-Message-ID: <205814.closed.1688956984@nixpkgs.nixlore.dev>
-In-Reply-To: <205814@nixpkgs.nixlore.dev>
-References: <205814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Coredns add plugins
+Date: Sun, 23 Jul 2023 09:24:26 +0000
+Message-ID: <205649.c1646791506@nixpkgs.nixlore.dev>
+In-Reply-To: <205649@nixpkgs.nixlore.dev>
+References: <205649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205814
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205649#issuecomment-1646791506
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The initial `go-modules` derivation fails to build for me (in `installPhase`) with `mv: target directory 'vendor': No such file or directory`.
+
+It works if I add `go mod vendor` to the end of `modBuildPhase`.
