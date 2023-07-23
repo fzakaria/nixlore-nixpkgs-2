@@ -1,44 +1,33 @@
-From: "70m6" <70m6@users.noreply.github.com>
+From: "tom barrett" <tom@tombarrett.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mqtt_cpp: init at 13.2.1
-Date: Sun, 23 Jul 2023 14:40:22 +0000
-Message-ID: <245042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add spalf
+Date: Sun, 23 Jul 2023 14:40:23 +0000
+Message-ID: <245042.patch.a494e4572b55@nixpkgs.nixlore.dev>
+In-Reply-To: <245042@nixpkgs.nixlore.dev>
+References: <245042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245042/commits/a494e4572b5537de0f4358b98fc6f54d26f4bc9e
 X-GitHub-Login: 70m6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-added new package:
-https://github.com/redboltz/mqtt_cpp
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
-I bulit another tool depending on this, looked to work well.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245042
-base-commit: 7ce0abe77d2ace6d6fc43ff7077019e62a77e741
+ maintainers/maintainer-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5668a61cedd5..00fdde16b9fb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15560,6 +15560,10 @@
+     githubId = 7669898;
+     name = "Katharina Fey";
+   };
++  spalf = {
++    email = "tom@tombarrett.xyz";
++    name = "tom barrett";
++  };
+   spease = {
+     email = "peasteven@gmail.com";
+     github = "spease";
