@@ -1,10 +1,12 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.moderngl-window: 2.4.2 -> 2.4.4
-Date: Sun, 23 Jul 2023 15:05:53 +0000
-Message-ID: <245046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.moderngl-window: 2.4.2 -> 2.4.4
+Date: Sun, 23 Jul 2023 15:05:54 +0000
+Message-ID: <245046.patch.d6a8f303ef33@nixpkgs.nixlore.dev>
+In-Reply-To: <245046@nixpkgs.nixlore.dev>
+References: <245046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245046/commits/d6a8f303ef33f10d469ae5f4c2168b3e2e64dc0f
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,30 +19,53 @@ Enables import testing.
 Rename to use - instead of _ in accordance with nixpkgs guidelines.
 
 Corrects use of platform attribute and correctly sets meta.broken.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245046
-base-commit: 7d050b98e51cdbdd88ad960152d398d41c7ff5b4
+ .../python-modules/moderngl_window/default.nix   | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/moderngl_window/default.nix b/pkgs/development/python-modules/moderngl_window/default.nix
+index 36294fab76fe..e2d498bc4215 100644
+--- a/pkgs/development/python-modules/moderngl_window/default.nix
++++ b/pkgs/development/python-modules/moderngl_window/default.nix
+@@ -1,4 +1,5 @@
+-{ lib
++{ stdenv
++, lib
+ , buildPythonPackage
+ , fetchFromGitHub
+ , isPy3k
+@@ -11,14 +12,14 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "moderngl_window";
+-  version = "2.4.2";
++  pname = "moderngl-window";
++  version = "2.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "moderngl";
+-    repo = pname;
++    repo = "moderngl_window";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-jsASGYrsH9UNanswX2bZyWS3co/2Y1joaQ98virWcBE=";
++    hash = "sha256-mg3j5ZoMwdk39L5xjcoEJo9buqssM1VLJtndSFsuCB0=";
+   };
+ 
+   propagatedBuildInputs = [ numpy moderngl pyglet pillow pyrr glcontext ];
+@@ -28,11 +29,14 @@ buildPythonPackage rec {
+   # Tests need a display to run.
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "moderngl_window" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/moderngl/moderngl_window";
+     description = "Cross platform helper library for ModernGL making window creation and resource loading simple";
+     license = licenses.mit;
+-    platforms = platforms.linux; # should be mesaPlatforms, darwin build breaks.
++    broken = stdenv.isDarwin; # darwin build breaks
++    platforms = platforms.mesaPlatforms;
+     maintainers = with maintainers; [ c0deaddict ];
+   };
+ }
