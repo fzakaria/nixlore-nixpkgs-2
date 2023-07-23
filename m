@@ -1,45 +1,43 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conan: relax dependency on pyyaml
-Date: Sun, 23 Jul 2023 00:50:52 +0000
-Message-ID: <244943.patch.f4a084307336@nixpkgs.nixlore.dev>
-In-Reply-To: <244943@nixpkgs.nixlore.dev>
-References: <244943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy: 1.3.0 -> 1.4.1
+Date: Sun, 23 Jul 2023 00:51:27 +0000
+Message-ID: <244567.c1646712858@nixpkgs.nixlore.dev>
+In-Reply-To: <244567@nixpkgs.nixlore.dev>
+References: <244567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244943/commits/f4a084307336ad651b49a134315220c100c46a15
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244567#issuecomment-1646712858
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/conan/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Unfortunately, for reasons I don't quite understand, the following diff does not afford [the required `hatchling` for tests](https://github.com/python/mypy/blob/master/test-data/packages/typedpkg_ns_a/pyproject.toml#L10), which is causing the above 17 test failures.
 
-diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
-index 7370aee6f575..9ea57a27f027 100644
---- a/pkgs/development/tools/build-managers/conan/default.nix
-+++ b/pkgs/development/tools/build-managers/conan/default.nix
-@@ -19,6 +19,10 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-+ohUOQ9WBER/X0TDklf/qZCm9LhM1I1QRmED4FnkweM=";
-   };
+diff
+```diff
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index a566d4b5a7f..384e7cf036d 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -22,6 +22,7 @@
+ # tests
+ , attrs
+ , filelock
++, hatchling
+ , pytest-xdist
+ , pytest-forked
+ , pytestCheckHook
+@@ -90,9 +91,10 @@ buildPythonPackage rec {
+     "mypy.report"
+   ];insights
  
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     bottle
-     colorama
-@@ -41,6 +45,11 @@ python3.pkgs.buildPythonApplication rec {
-     pyopenssl
-   ];
- 
-+  pythonRelaxDeps = [
-+    # This can be removed once conan is updated to 2.0.7+
-+    "PyYAML"
-+  ];
-+
-   nativeCheckInputs = [
-     git
-     pkg-config
+-  checkInputs = [
++  nativeCheckInputs = [
+     attrs
+     filelock
++    hatchling
+     pytest-xdist
+     pytest-forked
+     pytestCheckHook
+```
