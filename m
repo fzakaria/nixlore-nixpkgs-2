@@ -1,51 +1,61 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "Stzx" <silence.m@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udisks2: fix conf file loading warnings
-Date: Sun, 23 Jul 2023 04:31:00 +0000
-Message-ID: <244969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udisks2: fix conf file loading warnings
+Date: Sun, 23 Jul 2023 04:31:01 +0000
+Message-ID: <244969.patch.e196c81a2343@nixpkgs.nixlore.dev>
+In-Reply-To: <244969@nixpkgs.nixlore.dev>
+References: <244969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244969/commits/e196c81a2343895fa9fd3782c20c67f180619dcc
 X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`libblockdev` has changed its default configuration folder location since `3.0.1`.
-
-[DEFAULT_CONF_DIR_PATH](https://github.com/storaged-project/libblockdev/blob/986e9ac2e9f3a20aae192dae1faeac1f9ed58104/src/lib/blockdev.c.in#L44)
-```c
-#define DEFAULT_CONF_DIR_PATH "/etc/libblockdev/@MAJOR_VER@/conf.d/"
-```
-
-Or use a patch?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Fixed #243944
-
-Closed #43989
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/244969
-base-commit: 7fc27444daf36b95a063a6d89e759288c966305d
+ nixos/modules/services/hardware/udisks2.nix | 14 +++++++++-----
+ pkgs/os-specific/linux/udisks/2-default.nix |  5 ++++-
+ 2 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/udisks2.nix b/nixos/modules/services/hardware/udisks2.nix
+index c53dbf477742..5c058f1f0a6f 100644
+--- a/nixos/modules/services/hardware/udisks2.nix
++++ b/nixos/modules/services/hardware/udisks2.nix
+@@ -71,12 +71,16 @@ in
+ 
+     environment.systemPackages = [ pkgs.udisks2 ];
+ 
+-    environment.etc = (mapAttrs' (name: value: nameValuePair "udisks2/${name}" { source = value; } ) configFiles) // {
+-      # We need to make sure /etc/libblockdev/conf.d is populated to avoid
++    environment.etc = (mapAttrs' (name: value: nameValuePair "udisks2/${name}" { source = value; } ) configFiles) // (
++    let
++      libblockdev = pkgs.udisks2.libblockdev;
++      majorVer = versions.major libblockdev.version;
++    in {
++      # We need to make sure /etc/libblockdev/@major_ver@/conf.d is populated to avoid
+       # warnings
+-      "libblockdev/conf.d/00-default.cfg".source = "${pkgs.libblockdev}/etc/libblockdev/conf.d/00-default.cfg";
+-      "libblockdev/conf.d/10-lvm-dbus.cfg".source = "${pkgs.libblockdev}/etc/libblockdev/conf.d/10-lvm-dbus.cfg";
+-    };
++      "libblockdev/${majorVer}/conf.d/00-default.cfg".source = "${libblockdev}/etc/libblockdev/${majorVer}/conf.d/00-default.cfg";
++      "libblockdev/${majorVer}/conf.d/10-lvm-dbus.cfg".source = "${libblockdev}/etc/libblockdev/${majorVer}/conf.d/10-lvm-dbus.cfg";
++    });
+ 
+     security.polkit.enable = true;
+ 
+diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
+index 36f0963935bb..07a9ceaa5173 100644
+--- a/pkgs/os-specific/linux/udisks/2-default.nix
++++ b/pkgs/os-specific/linux/udisks/2-default.nix
+@@ -83,7 +83,10 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
+-  passthru.tests.vm = nixosTests.udisks2;
++  passthru = {
++    inherit libblockdev;
++    tests.vm = nixosTests.udisks2;
++  };
+ 
+   meta = with lib; {
+     description = "A daemon, tools and libraries to access and manipulate disks, storage devices and technologies";
