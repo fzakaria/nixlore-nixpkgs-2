@@ -1,87 +1,93 @@
 From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] aapt: init at 8.0.2-9289358
-Date: Sun, 23 Jul 2023 12:51:19 +0000
-Message-ID: <245029.patch.a660f5bcb50f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] apktool: 2.8.0 -> 2.8.1
+Date: Sun, 23 Jul 2023 12:51:20 +0000
+Message-ID: <245029.patch.ef8e1c480e7b@nixpkgs.nixlore.dev>
 In-Reply-To: <245029@nixpkgs.nixlore.dev>
 References: <245029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245029/commits/a660f5bcb50fcf01e71f96360cd08be66c961a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245029/commits/ef8e1c480e7b57c60c5e5e5d4d2b260da11dba49
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/aapt/default.nix | 48 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/tools/aapt/default.nix
+ pkgs/development/tools/apktool/default.nix | 27 ++++++++++++----------
+ pkgs/top-level/all-packages.nix            |  4 +---
+ 2 files changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/tools/aapt/default.nix b/pkgs/development/tools/aapt/default.nix
-new file mode 100644
-index 000000000000..0d59f3ae6f8a
---- /dev/null
-+++ b/pkgs/development/tools/aapt/default.nix
-@@ -0,0 +1,48 @@
+diff --git a/pkgs/development/tools/apktool/default.nix b/pkgs/development/tools/apktool/default.nix
+index abf9bbb48653..99ee4d101b29 100644
+--- a/pkgs/development/tools/apktool/default.nix
++++ b/pkgs/development/tools/apktool/default.nix
+@@ -1,15 +1,21 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jre, build-tools }:
 +{ lib
-+, stdenvNoCC
-+, fetchzip
-+, autoPatchelfHook
-+, libcxx
++, stdenv
++, fetchurl
++, makeWrapper
++, jdk_headless
++, aapt
 +}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "aapt";
-+  version = "8.0.2-9289358";
-+
-+  src =
-+    let
-+      urlAndHash =
-+        if stdenvNoCC.isLinux then {
-+          url = "https://dl.google.com/android/maven2/com/android/tools/build/aapt2/${version}/aapt2-${version}-linux.jar";
-+          hash = "sha256-P8eVIS6zaZGPh4Z7SXUiLtZaX1YIsSmGOdvF6Xb1WHI=";
-+        } else if stdenvNoCC.isDarwin then {
-+          url = "https://dl.google.com/android/maven2/com/android/tools/build/aapt2/${version}/aapt2-${version}-osx.jar";
-+          hash = "sha256-hDfEPk3IJt+8FbRVEiHQbn24vsuOe6m36UcQsT6tGsQ=";
-+        } else throw "Unsupport platform: ${stdenvNoCC.system}";
-+    in
-+    fetchzip (urlAndHash // {
-+      extension = "zip";
-+      stripRoot = false;
-+    });
-+
-+  nativeBuildInputs = lib.optionals stdenvNoCC.isLinux [ autoPatchelfHook ];
-+  buildInputs = lib.optionals stdenvNoCC.isLinux [ libcxx ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D aapt2 $out/bin/aapt2
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "A build tool that compiles and packages Android app's resources";
-+    homepage = "https://developer.android.com/tools/aapt2";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ linsui ];
-+    platforms = lib.platforms.unix;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
-+
+ 
+ stdenv.mkDerivation rec {
+   pname = "apktool";
+-  version = "2.8.0";
++  version = "2.8.1";
+ 
+   src = fetchurl {
+     urls = [
+       "https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_${version}.jar"
+       "https://github.com/iBotPeaches/Apktool/releases/download/v${version}/apktool_${version}.jar"
+     ];
+-    sha256 = "sha256-szEyPr8yXWPhM3WmFHkV+drASPDx+GeDgG+SWUF0jbw=";
++    hash = "sha256-e0qOFwPiKNIG2ylkS3EUFofYoRG1WwObCLAt+kQ6sPk=";
+   };
+ 
+   dontUnpack = true;
+@@ -19,23 +25,20 @@ stdenv.mkDerivation rec {
+   sourceRoot = ".";
+ 
+   installPhase =
+-    let
+-      tools = builtins.head build-tools;
+-    in ''
++    ''
+       install -D ${src} "$out/libexec/apktool/apktool.jar"
+       mkdir -p "$out/bin"
+-      makeWrapper "${jre}/bin/java" "$out/bin/apktool" \
++      makeWrapper "${jdk_headless}/bin/java" "$out/bin/apktool" \
+           --add-flags "-jar $out/libexec/apktool/apktool.jar" \
+-          --prefix PATH : "${tools}/libexec/android-sdk/build-tools/${tools.version}"
++          --prefix PATH : ${lib.getBin aapt}
+     '';
+ 
+   meta = with lib; {
+     description = "A tool for reverse engineering Android apk files";
+-    homepage    = "https://ibotpeaches.github.io/Apktool/";
++    homepage = "https://ibotpeaches.github.io/Apktool/";
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license     = licenses.asl20;
++    license = licenses.asl20;
+     maintainers = with maintainers; [ offline ];
+-    platforms   = with platforms; unix;
++    platforms = with platforms; unix;
+   };
+-
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b56b102989a3..1984b3890d75 100644
+index 1984b3890d75..74b581e33fa9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -39811,6 +39811,8 @@ with pkgs;
+@@ -3055,9 +3055,7 @@ with pkgs;
  
-   aaphoto = callPackage ../tools/graphics/aaphoto { };
+   apksigner = callPackage ../development/tools/apksigner { };
  
-+  aapt = callPackage ../development/tools/aapt { };
-+
-   flam3 = callPackage ../tools/graphics/flam3 { };
+-  apktool = callPackage ../development/tools/apktool {
+-    inherit (androidenv.androidPkgs_9_0) build-tools;
+-  };
++  apktool = callPackage ../development/tools/apktool { };
  
-   glee = callPackage ../tools/graphics/glee { };
+   appimage-run = callPackage ../tools/package-management/appimage-run { };
+   appimage-run-tests = callPackage ../tools/package-management/appimage-run/test.nix {
