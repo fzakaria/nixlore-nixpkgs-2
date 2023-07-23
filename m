@@ -1,32 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ch1keen" <Ch1keen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/system/boot/bootloaders: init
-Date: Sun, 23 Jul 2023 14:19:27 +0000
-Message-ID: <244907.rc1271456064@nixpkgs.nixlore.dev>
-In-Reply-To: <244907.patch.c334748b1378@nixpkgs.nixlore.dev>
-References: <244907@nixpkgs.nixlore.dev> <244907.patch.c334748b1378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ronin: 2.0.3 -> 2.0.4
+Date: Sun, 23 Jul 2023 14:23:40 +0000
+Message-ID: <245041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271456064
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245041
+X-GitHub-Login: Ch1keen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/defaults.nix b/nixos/modules/system/boot/loader/defaults.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +    timeout = mkOption {
-> +      default = 5;
-> +      type = types.nullOr types.int;
-> +      description = lib.mdDoc ''
-> +        Timeout (in seconds) until loader boots the default menu item. Use null if the loader menu should be displayed indefinitely.
-> +
-> +        Not all bootloaders supports timeouts.
+###### Description of changes
 
-```suggestion
-        :::NOTE
-        Not all bootloaders supports timeouts.
-        :::
-```
-Was that the syntax? Can't remember and searching on mobile is not fun.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245041
+base-commit: f70d518b208490f1878f3d399c8888dc7760ddff
