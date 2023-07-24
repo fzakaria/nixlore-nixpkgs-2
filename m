@@ -1,40 +1,52 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.maestral/maestral-qt: 1.7.3 -> 1.8.0; python3Packages.survey 3.4.3 -> 4.5.4
-Date: Mon, 24 Jul 2023 22:16:58 +0000
-Message-ID: <245249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.survey: 3.4.3 -> 4.5.4
+Date: Mon, 24 Jul 2023 22:16:59 +0000
+Message-ID: <245249.patch.72bcbb75f639@nixpkgs.nixlore.dev>
+In-Reply-To: <245249@nixpkgs.nixlore.dev>
+References: <245249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245249/commits/72bcbb75f639e6d11111b3be2d83f031f78723bb
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Maestral has updated its `survey` version requirements, so this includes an update to that package that supersedes https://github.com/NixOS/nixpkgs/pull/238427 .
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245249
-base-commit: 9516089caec5389f2f7e03acf50e4ef2912bb3e9
+ pkgs/development/python-modules/survey/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/survey/default.nix b/pkgs/development/python-modules/survey/default.nix
+index f03ad5070102..2ce5a49b8d14 100644
+--- a/pkgs/development/python-modules/survey/default.nix
++++ b/pkgs/development/python-modules/survey/default.nix
+@@ -2,22 +2,23 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchPypi
+-, wrapio
++, setuptools-scm
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "survey";
+-  version = "3.4.3";
++  version = "4.5.4";
++  format = "setuptools";
+ 
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-TK89quY3bpNIEz1n3Ecew4FnTH6QgeSLdDNV86gq7+I=";
++    hash = "sha256-wjpO1+9AXi75uPXOTE5/owEiZgtffkkMAaZ+gDO0t5I=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    wrapio
++  nativeBuildInputs = [
++    setuptools-scm
+   ];
+ 
+   doCheck = false;
