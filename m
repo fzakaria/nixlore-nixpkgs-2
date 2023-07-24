@@ -1,29 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
-Date: Mon, 24 Jul 2023 15:21:58 +0000
-Message-ID: <238378.rc1272416145@nixpkgs.nixlore.dev>
-In-Reply-To: <238378.patch.8d34b31b3179@nixpkgs.nixlore.dev>
-References: <238378@nixpkgs.nixlore.dev> <238378.patch.8d34b31b3179@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 18:31:28 +0000
+Message-ID: <238378.rc1272613094@nixpkgs.nixlore.dev>
+In-Reply-To: <238378.patch.b02e3765e7fc@nixpkgs.nixlore.dev>
+References: <238378@nixpkgs.nixlore.dev> <238378.patch.b02e3765e7fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1272416145
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1272613094
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/omorfi/default.nix b/pkgs/development/libraries/omorfi/default.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/development/python-modules/hfst/default.nix b/pkgs/development/python-modules/hfst/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +    pkg-config
-> +    python3
-> +    zip
-> +    python3Packages.wrapPython
 > +  ];
 > +
-> +  buildInputs = [
-> +    python3Packages.hfst
+> +  setupPyBuildFlags = [
+> +    "--inplace"
+> +  ];
+> +
+> +  # Package builds but tests fail on Darwin
+> +  doCheck = !stdenv.isDarwin;
 
+I've figured out how to fix tests on darwin:
 ```suggestion
-    python3.pkgs.hfst
+  preCheck = lib.optionalString stdenv.isDarwin ''
+    export DYLD_LIBRARY_PATH="${foma}/lib"
+  '';
 ```
