@@ -1,15 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkg: 0.4.0 -> 0.4.1
-Date: Mon, 24 Jul 2023 12:43:51 +0000
-Message-ID: <244634.merged.1690202631@nixpkgs.nixlore.dev>
-In-Reply-To: <244634@nixpkgs.nixlore.dev>
-References: <244634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Opentelemetry additions
+Date: Mon, 24 Jul 2023 12:47:29 +0000
+Message-ID: <245028.rc1272216679@nixpkgs.nixlore.dev>
+In-Reply-To: <245028.patch.f715dc8af275@nixpkgs.nixlore.dev>
+References: <245028@nixpkgs.nixlore.dev> <245028.patch.f715dc8af275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244634
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245028#discussion_r1272216679
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07d6e1828442db30acfc09e652b2c68fdade720a.
+> diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    opentelemetry-api
+> +    opentelemetry-instrumentation
+> +    opentelemetry-sdk
+> +    opentelemetry-semantic-conventions
+> +    wrapt
+> +  ];
+
+```suggestion
+  ];
+  
+  passthru.optional-dependencies = {
+    instruments = [ grpcio ];
+  };
+```
