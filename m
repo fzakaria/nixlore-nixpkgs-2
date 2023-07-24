@@ -1,27 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/image: systemd-repart based GPT image builder
-Date: Mon, 24 Jul 2023 23:13:59 +0000
-Message-ID: <245250.rc1272844721@nixpkgs.nixlore.dev>
-In-Reply-To: <245250.rc1272825929@nixpkgs.nixlore.dev>
-References: <245250@nixpkgs.nixlore.dev> <245250.rc1272825929@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 23:14:18 +0000
+Message-ID: <245250.rc1272844862@nixpkgs.nixlore.dev>
+In-Reply-To: <245250.rc1272823782@nixpkgs.nixlore.dev>
+References: <245250@nixpkgs.nixlore.dev> <245250.rc1272823782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250#discussion_r1272844721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250#discussion_r1272844862
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/appliance-gpt-image.nix b/nixos/tests/appliance-gpt-image.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/nixos/modules/image/gpt.nix b/nixos/modules/image/gpt.nix
+> @@ -0,0 +1,199 @@
 > [...]
-> +            let
-> +              efiArch = config.nixpkgs.hostPlatform.efiArch;
-> +            in
-> +            {
-> +              "/EFI/BOOT/BOOT${lib.toUpper efiArch}.EFI".source =
-> +                "${pkgs.systemd}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
+> +          ] ++ fileSystemTools;
+> +        } ''
+> +        amendedRepartDefinitions=$(${amendRepartDefinitions} ${partitions} ${definitionsDirectory})
 > +
-> +              "${bootLoaderConfigPath}".source = pkgs.writeText "nixos.conf" ''
+> +        mkdir -p $out
+> +        cd $out
+> +
+> +        fakeroot systemd-repart \
 
-Yeah, a TODO is good for this one.
+Unshare just spawn a new user namespace unprivileged with root UID mapped inside of it.
