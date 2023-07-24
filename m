@@ -1,27 +1,26 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rotp: init at 1.04
-Date: Mon, 24 Jul 2023 21:13:13 +0000
-Message-ID: <213867.rc1272761937@nixpkgs.nixlore.dev>
-In-Reply-To: <213867.rc1249567907@nixpkgs.nixlore.dev>
-References: <213867@nixpkgs.nixlore.dev> <213867.rc1249567907@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 22:32:13 +0000
+Message-ID: <213867.rc1272823453@nixpkgs.nixlore.dev>
+In-Reply-To: <213867@nixpkgs.nixlore.dev>
+References: <213867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213867#discussion_r1272761937
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213867#discussion_r1272823453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/rotp/default.nix b/pkgs/games/rotp/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = ''Open-source modernization of the 1993 classic "Master of Orion", written in Java'';
-> +    homepage = "https://www.remnantsoftheprecursors.com/";
-> +    license = {
-> +      fullName = "ROTP License";
-> +      url = "https://github.com/rayfowler/rotp-public/blob/e3726fc22c2c44316306c50c79779e3da1c4c140/LICENSE";
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -246,6 +246,12 @@ in mkLicense lset) ({
+>      free = false;
+>    };
+>  
+> +  cc-by-nc-nd-40 = {
+> +    spdxId = "CC-BY-NC-ND-4.0";
+> +    fullName = "Creative Commons Attribution Non Commercial No Derivatives 4.0 International";
+> +    free = false;
+> +  };
 
-Ok, I got really specific with the licenses this time.
+This got added in the meantime, so to fix eval it needs to be dropped again
