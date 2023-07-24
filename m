@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] repgrep: 0.14.1 -> 0.14.2
-Date: Mon, 24 Jul 2023 13:39:09 +0000
-Message-ID: <245181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] repgrep: 0.14.1 -> 0.14.2
+Date: Mon, 24 Jul 2023 13:39:10 +0000
+Message-ID: <245181.patch.048928fa014f@nixpkgs.nixlore.dev>
+In-Reply-To: <245181@nixpkgs.nixlore.dev>
+References: <245181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245181/commits/048928fa014fdeb76c65e0b96a3b8a6b03b11f66
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/acheronfail/repgrep/compare/0.14.1...0.14.2
 
 Changelog: https://github.com/acheronfail/repgrep/blob/0.14.2/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245181
-base-commit: 34d8dbb93ddf91fb665b186d1c832b2d2f8e7ff7
+ pkgs/tools/text/repgrep/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/repgrep/default.nix b/pkgs/tools/text/repgrep/default.nix
+index d732687b342c..5bce7d2f2b92 100644
+--- a/pkgs/tools/text/repgrep/default.nix
++++ b/pkgs/tools/text/repgrep/default.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "repgrep";
+-  version = "0.14.1";
++  version = "0.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "acheronfail";
+     repo = "repgrep";
+     rev = version;
+-    hash = "sha256-B3p1h1A8To7yDdioTr7d+C4/231YA7F45QKnzPb0AZs=";
++    hash = "sha256-sclBzv3F3M3oARRm0cNg/ABomzfgbDp0cFOXkRYjGEY=";
+   };
+ 
+-  cargoHash = "sha256-V2jsH48QavHlCQQ3w3IoqlgOkY3SKXwVYhoa4KURruk=";
++  cargoHash = "sha256-o6pF32sNiDuCjsBaa5beZyFCv1PoqALZOhAb0GF0XyQ=";
+ 
+   nativeBuildInputs = [
+     asciidoctor
