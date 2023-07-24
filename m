@@ -1,33 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "kquote03" <kquote03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.05] trafficserver: add patches for CVE-2022-47184, CVE-2023-33933 & CVE-2023-30631
-Date: Mon, 24 Jul 2023 09:51:12 +0000
-Message-ID: <245103.r1543106722@nixpkgs.nixlore.dev>
-In-Reply-To: <245103@nixpkgs.nixlore.dev>
-References: <245103@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Syncthing "merge-syncthing-config" fails configuration updater preventing Syncthing service from running
+Date: Mon, 24 Jul 2023 09:51:14 +0000
+Message-ID: <245121.c1647585373@nixpkgs.nixlore.dev>
+In-Reply-To: <245121@nixpkgs.nixlore.dev>
+References: <245121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245103#pullrequestreview-1543106722
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245121#issuecomment-1647585373
+X-GitHub-Login: kquote03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> #230196 just got merged, so this should be fixed. I will keep this open in the meantime until #230196 gets into the channels so people will find this issue.
 
-nixpkgs-review happy on x86_64 and tests succeed. Patches looks fine.
-
-Thanks for dealing with the backports!
-
-Result of `nixpkgs-review pr 245103` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  2 packages built:
-
-- trafficserver
-- trafficserver.man
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Thank you for the fix, how long does it usually take for it to get into channels? Thank you
