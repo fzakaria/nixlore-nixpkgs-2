@@ -1,27 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkg: 0.4.0 -> 0.4.1
-Date: Mon, 24 Jul 2023 05:25:07 +0000
-Message-ID: <244634.rc1271760585@nixpkgs.nixlore.dev>
-In-Reply-To: <244634.rc1271564456@nixpkgs.nixlore.dev>
-References: <244634@nixpkgs.nixlore.dev> <244634.rc1271564456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] thunderbird-unwrapped: 115.0 -> 115.0.1
+Date: Mon, 24 Jul 2023 05:29:13 +0000
+Message-ID: <244691.merged.1690176553@nixpkgs.nixlore.dev>
+In-Reply-To: <244691@nixpkgs.nixlore.dev>
+References: <244691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244634#discussion_r1271760585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244691
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/apkg/default.nix b/pkgs/tools/package-management/apkg/default.nix
-> @@ -4,47 +4,38 @@
-> [...]
->      jinja2           # templating
->      packaging        # version parsing
->      requests         # HTTP for humans™
-> -    setuptools       # required by minver
->      toml             # config files
-> +
-> +    hatchling
->    ];
-
-Right, amended.  I don't expect cross-compilation but it will be better.
+Merged into release-23.05 as a58eb89c7fcb703554aa53b4d25b50bd62e16786.
