@@ -1,45 +1,61 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "David Arnold" <david.arnold@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.werkzeug: 2.2.3 -> 2.3.6
-Date: Mon, 24 Jul 2023 05:25:58 +0000
-Message-ID: <245145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.werkzeug: 2.2.3 -> 2.3.6
+Date: Mon, 24 Jul 2023 05:25:59 +0000
+Message-ID: <245145.patch.dbcce779f33b@nixpkgs.nixlore.dev>
+In-Reply-To: <245145@nixpkgs.nixlore.dev>
+References: <245145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245145/commits/dbcce779f33b588f0958943de4750069b92c16d8
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python310Packages.werkzeug: 2.2.3 -> 2.3.6
-- python310Packages.httpbin: disable failing tests with werkzeug 2.3.6
-
-###### Description of changes
-
 Changelog: https://werkzeug.palletsprojects.com/en/2.3.x/changes/
 
 Mainly motivated by: https://github.com/pallets/werkzeug/issues/2603
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245145
-base-commit: 55fe9225c835aae15a1127ff51137f1b651cef8c
+ .../python-modules/werkzeug/default.nix           | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+index e5b6a93eae6d..024421eb54d3 100644
+--- a/pkgs/development/python-modules/werkzeug/default.nix
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -3,6 +3,8 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchPypi
++, setuptools
++, wheel
+ , watchdog
+ , ephemeral-port-reserve
+ , pytest-timeout
+@@ -15,17 +17,22 @@
+ 
+ buildPythonPackage rec {
+   pname = "werkzeug";
+-  version = "2.2.3";
+-  format = "setuptools";
++  version = "2.3.6";
++  format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     pname = "Werkzeug";
+     inherit version;
+-    hash = "sha256-LhzMlBfU2jWLnebxdOOsCUOR6h1PvvLWZ4ZdgZ39Cv4=";
++    hash = "sha256-mMd03y+RsFVQB4iR3uXw6wy3l6Uix1eiRSuc7lsgIzA=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
+   propagatedBuildInputs = [
+     markupsafe
+   ] ++ lib.optionals (!stdenv.isDarwin) [
