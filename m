@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Mon, 24 Jul 2023 20:47:42 +0000
-Message-ID: <244941.rc1272739576@nixpkgs.nixlore.dev>
-In-Reply-To: <244941.rc1272678047@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev> <244941.rc1272678047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moderngl-window: 2.4.2 -> 2.4.4
+Date: Mon, 24 Jul 2023 20:47:46 +0000
+Message-ID: <245046.r1544251856@nixpkgs.nixlore.dev>
+In-Reply-To: <245046@nixpkgs.nixlore.dev>
+References: <245046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1272739576
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245046#pullrequestreview-1544251856
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -1018,58 +271,99 @@ in
-> [...]
-> +            defaultNotePath
-> +            dhParamPath
-> +            docsPath
-> +            sslCertPath
-> +            sslKeyPath
-> +            viewPath
-> +          ] ++ sslCAPath);
-> +          ReadWriteDirectories = [ "-${cfg.settings.uploadsPath}" ];
-
-Good catch!
+the attr should also be with minus instead of underline, see python language docs for details
