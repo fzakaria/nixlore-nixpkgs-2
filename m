@@ -1,29 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moderngl-window: 2.4.2 -> 2.4.4
-Date: Mon, 24 Jul 2023 20:47:27 +0000
-Message-ID: <245046.rc1272739354@nixpkgs.nixlore.dev>
-In-Reply-To: <245046.patch.d6a8f303ef33@nixpkgs.nixlore.dev>
-References: <245046@nixpkgs.nixlore.dev> <245046.patch.d6a8f303ef33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
+Date: Mon, 24 Jul 2023 20:47:38 +0000
+Message-ID: <244941.rc1272739495@nixpkgs.nixlore.dev>
+In-Reply-To: <244941.rc1272678860@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev> <244941.rc1272678860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245046#discussion_r1272739354
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1272739495
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/moderngl_window/default.nix b/pkgs/development/python-modules/moderngl_window/default.nix
-> @@ -12,13 +12,13 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "moderngl_window";
-> -  version = "2.4.2";
-> +  version = "2.4.4";
->  
->    src = fetchFromGitHub {
->      owner = "moderngl";
->      repo = pname;
+> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+> @@ -1,1001 +1,254 @@
+>  { config, lib, pkgs, ... }:
+> -
+> -with lib;
+> -
+>  let
+> +  inherit (lib) versionAtLeast mkEnableOption mkOption types mdDoc mkIf
+> +    optionals mkPackageOption mkRemovedOptionModule mkDefault
+> +    mkRenamedOptionModule literalExpression maintainers;
 
-```suggestion
-    repo = "moderngl_window";
-```
+I was trying to avoid using `with lib;`. I'll go ahead and prefix the functions with `lib.`
