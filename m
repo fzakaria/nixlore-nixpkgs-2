@@ -1,33 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Opentelemetry additions
-Date: Mon, 24 Jul 2023 12:51:55 +0000
-Message-ID: <245028.rc1272221639@nixpkgs.nixlore.dev>
-In-Reply-To: <245028.patch.3af1d0e0c495@nixpkgs.nixlore.dev>
-References: <245028@nixpkgs.nixlore.dev> <245028.patch.3af1d0e0c495@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Minimise accidental users of `minimal-bootstrap` package set
+Date: Mon, 24 Jul 2023 12:52:14 +0000
+Message-ID: <244966.c1647855639@nixpkgs.nixlore.dev>
+In-Reply-To: <244966@nixpkgs.nixlore.dev>
+References: <244966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245028#discussion_r1272221639
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244966#issuecomment-1647855639
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    opentelemetry-api
-> +    opentelemetry-instrumentation
-> +    opentelemetry-semantic-conventions
-> +    opentelemetry-util-http
-> +    wrapt
-> +    aiohttp
-> +  ];
-
-```suggestion
-  ];
-  
-  passthru.optional-dependencies = {
-    instruments = [ aiohttp ];
-  };
-```
+I would not like to just put in `pkgs/stdenv` because I have long wanted to separate "bootstrapping" and "the standard environment" as two independent concepts.
