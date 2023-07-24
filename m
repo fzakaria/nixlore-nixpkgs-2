@@ -1,350 +1,154 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/image: add repart builder
-Date: Mon, 24 Jul 2023 22:23:00 +0000
-Message-ID: <245250.patch.ec8d30cc50e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/appliance-repart-image: init
+Date: Mon, 24 Jul 2023 22:23:01 +0000
+Message-ID: <245250.patch.87ecda9a21fb@nixpkgs.nixlore.dev>
 In-Reply-To: <245250@nixpkgs.nixlore.dev>
 References: <245250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250/commits/ec8d30cc50e49f3d6a50b27a8f351d1f1bb6a7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250/commits/87ecda9a21fbf6060923baeaacdc862474183ac7
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/image/amend-repart-definitions.py | 113 ++++++++++
- nixos/modules/image/repart.nix                | 204 ++++++++++++++++++
- 2 files changed, 317 insertions(+)
- create mode 100644 nixos/modules/image/amend-repart-definitions.py
- create mode 100644 nixos/modules/image/repart.nix
+ nixos/tests/all-tests.nix              |   1 +
+ nixos/tests/appliance-repart-image.nix | 116 +++++++++++++++++++++++++
+ 2 files changed, 117 insertions(+)
+ create mode 100644 nixos/tests/appliance-repart-image.nix
 
-diff --git a/nixos/modules/image/amend-repart-definitions.py b/nixos/modules/image/amend-repart-definitions.py
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c9ce2ebe91f3..c707200def09 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -112,6 +112,7 @@ in {
+   anuko-time-tracker = handleTest ./anuko-time-tracker.nix {};
+   apcupsd = handleTest ./apcupsd.nix {};
+   apfs = runTest ./apfs.nix;
++  appliance-repart-image = runTest ./appliance-repart-image.nix;
+   apparmor = handleTest ./apparmor.nix {};
+   atd = handleTest ./atd.nix {};
+   atop = handleTest ./atop.nix {};
+diff --git a/nixos/tests/appliance-repart-image.nix b/nixos/tests/appliance-repart-image.nix
 new file mode 100644
-index 000000000000..e50ed6fd39a7
+index 000000000000..3f256db84621
 --- /dev/null
-+++ b/nixos/modules/image/amend-repart-definitions.py
-@@ -0,0 +1,113 @@
-+#!/usr/bin/env python
++++ b/nixos/tests/appliance-repart-image.nix
+@@ -0,0 +1,116 @@
++# Tests building and running a GUID Partition Table (GPT) appliance image.
++# "Appliance" here means that the image does not contain the normal NixOS
++# infrastructure of a system profile and cannot be re-built via
++# `nixos-rebuild`.
 +
-+"""Amend systemd-repart definiton files.
-+
-+In order to avoid Import-From-Derivation (IFD) when building images with
-+systemd-repart, the definition files created by Nix need to be amended with the
-+store paths from the closure.
-+
-+This is achieved by adding CopyFiles= instructions to the definition files.
-+
-+The arbitrary files configured via `contents` are also added to the definition
-+files using the same mechanism.
-+"""
-+
-+import json
-+import sys
-+import shutil
-+import os
-+import tempfile
-+from pathlib import Path
-+
-+
-+def add_contents_to_definition(
-+    definition: Path, contents: dict[str, dict[str, str]] | None
-+) -> None:
-+    """Add CopyFiles= instructions to a definition for all files in contents."""
-+    if not contents:
-+        return
-+
-+    copy_files_lines: list[str] = []
-+    for target, options in contents.items():
-+        source = options["source"]
-+
-+        copy_files_lines.append(f"CopyFiles={source}:{target}\n")
-+
-+    with open(definition, "a") as f:
-+        f.writelines(copy_files_lines)
-+
-+
-+def add_closure_to_definition(
-+    definition: Path, closure: Path | None, strip_nix_store_prefix: bool | None
-+) -> None:
-+    """Add CopyFiles= instructions to a definition for all paths in the closure.
-+
-+    If strip_nix_store_prefix is True, `/nix/store` is stripped from the target path.
-+    """
-+    if not closure:
-+        return
-+
-+    copy_files_lines: list[str] = []
-+    with open(closure, "r") as f:
-+        for line in f:
-+            if not isinstance(line, str):
-+                continue
-+
-+            source = Path(line.strip())
-+            target = str(source.relative_to("/nix/store/"))
-+            target = f":{target}" if strip_nix_store_prefix else ""
-+
-+            copy_files_lines.append(f"CopyFiles={source}{target}\n")
-+
-+    with open(definition, "a") as f:
-+        f.writelines(copy_files_lines)
-+
-+
-+def main() -> None:
-+    """Amend the provided repart definitions by adding CopyFiles= instructions.
-+
-+    For each file specified in the `contents` field of a partition in the
-+    partiton config file, a `CopyFiles=` instruction is added to the
-+    corresponding definition file.
-+
-+    The same is done for every store path of the `closure` field.
-+
-+    Print the path to a directory that contains the amended repart
-+    definitions to stdout.
-+    """
-+    partition_config_file = sys.argv[1]
-+    if not partition_config_file:
-+        print("No partition config file was supplied.")
-+        sys.exit(1)
-+
-+    repart_definitions = sys.argv[2]
-+    if not repart_definitions:
-+        print("No repart definitions were supplied.")
-+        sys.exit(1)
-+
-+    with open(partition_config_file, "rb") as f:
-+        partition_config = json.load(f)
-+
-+    if not partition_config:
-+        print("Partition config is empty.")
-+        sys.exit(1)
-+
-+    temp = tempfile.mkdtemp()
-+    shutil.copytree(repart_definitions, temp, dirs_exist_ok=True)
-+
-+    for name, config in partition_config.items():
-+        definition = Path(f"{temp}/{name}.conf")
-+        os.chmod(definition, 0o644)
-+
-+        contents = config.get("contents")
-+        add_contents_to_definition(definition, contents)
-+
-+        closure = config.get("closure")
-+        strip_nix_store_prefix = config.get("stripStorePaths")
-+        add_closure_to_definition(definition, closure, strip_nix_store_prefix)
-+
-+    print(temp)
-+
-+
-+if __name__ == "__main__":
-+    main()
-diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-new file mode 100644
-index 000000000000..c885200a8604
---- /dev/null
-+++ b/nixos/modules/image/repart.nix
-@@ -0,0 +1,204 @@
-+# This module exposes options to build a disk image with a GUID Partition Table
-+# (GPT). It uses systemd-repart to build the image.
-+
-+{ config, pkgs, lib, utils, ... }:
++{ lib, ... }:
 +
 +let
-+  cfg = config.image.repart;
++  rootPartitionLabel = "root";
 +
-+  partitionOptions = {
-+    options = {
-+      storePaths = lib.mkOption {
-+        type = with lib.types; listOf path;
-+        default = [ ];
-+        description = lib.mdDoc "The store paths to include in the partition.";
-+      };
-+
-+      stripNixStorePrefix = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = lib.mdDoc ''
-+          Whether to strip `/nix/store/` from the store paths. This is useful
-+          when you want to build a partition that only contains store paths and
-+          is mounted under `/nix/store`.
-+        '';
-+      };
-+
-+      contents = lib.mkOption {
-+        type = with lib.types; attrsOf (submodule {
-+          options = {
-+            source = lib.mkOption {
-+              type = types.path;
-+              description = lib.mdDoc "Path of the source file.";
-+            };
-+          };
-+        });
-+        default = { };
-+        example = lib.literalExpression '' {
-+          "/EFI/BOOT/BOOTX64.EFI".source =
-+            "''${pkgs.systemd}/lib/systemd/boot/efi/systemd-bootx64.efi";
-+
-+          "/loader/entries/nixos.conf".source = systemdBootEntry;
-+        }
-+        '';
-+        description = lib.mdDoc "The contents to end up in the filesystem image.";
-+      };
-+
-+      repartConfig = lib.mkOption {
-+        type = with lib.types; attrsOf (oneOf [ str int bool ]);
-+        example = {
-+          Type = "home";
-+          SizeMinBytes = "512M";
-+          SizeMaxBytes = "2G";
-+        };
-+        description = lib.mdDoc ''
-+          Specify the repart options for a partiton as a structural setting.
-+          See <https://www.freedesktop.org/software/systemd/man/repart.d.html>
-+          for all available options.
-+        '';
-+      };
-+    };
-+  };
++  bootLoaderConfigPath = "/loader/entries/nixos.conf";
++  kernelPath = "/EFI/nixos/kernel.efi";
++  initrdPath = "/EFI/nixos/initrd.efi";
 +in
 +{
-+  options.image.repart = {
++  name = "appliance-gpt-image";
 +
-+    name = lib.mkOption {
-+      type = lib.types.str;
-+      description = lib.mdDoc "The name of the image.";
++  meta.maintainers = with lib.maintainers; [ nikstur ];
++
++  nodes.machine = { config, lib, pkgs, ... }: {
++
++    imports = [ ../modules/image/repart.nix ];
++
++    virtualisation.directBoot.enable = false;
++    virtualisation.mountHostNixStore = false;
++    virtualisation.useEFIBoot = true;
++
++    # Disable boot loaders because we install one "manually".
++    # TODO(raitobezarius): revisit this when #244907 lands
++    boot.loader.grub.enable = false;
++
++    virtualisation.fileSystems = lib.mkForce {
++      "/" = {
++        device = "/dev/disk/by-partlabel/${rootPartitionLabel}";
++        fsType = "ext4";
++      };
 +    };
 +
-+    seed = lib.mkOption {
-+      type = with lib.types; nullOr str;
-+      # Generated with `uuidgen`. Random but fixed to improve reproducibility.
-+      default = "0867da16-f251-457d-a9e8-c31f9a3c220b";
-+      description = lib.mdDoc ''
-+        A UUID to use as a seed. You can set this to `null` to explicitly
-+        randomize the partition UUIDs.
-+      '';
-+    };
++    image.repart = {
++      name = "appliance-gpt-image";
++      partitions = {
++        "esp" = {
++          contents =
++            let
++              efiArch = config.nixpkgs.hostPlatform.efiArch;
++            in
++            {
++              "/EFI/BOOT/BOOT${lib.toUpper efiArch}.EFI".source =
++                "${pkgs.systemd}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
 +
-+    split = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = lib.mdDoc ''
-+        Enables generation of split artifacts from partitions. If enabled, for
-+        each partition with SplitName= set, a separate output file containing
-+        just the contents of that partition is generated.
-+      '';
-+    };
++              # TODO: create an abstraction for Boot Loader Specification (BLS) entries.
++              "${bootLoaderConfigPath}".source = pkgs.writeText "nixos.conf" ''
++                title NixOS
++                linux ${kernelPath}
++                initrd ${initrdPath}
++                options init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams}
++              '';
 +
-+    partitions = lib.mkOption {
-+      type = with lib.types; attrsOf (submodule partitionOptions);
-+      default = { };
-+      example = lib.literalExpression '' {
-+        "10-esp" = {
-+          contents = {
-+            "/EFI/BOOT/BOOTX64.EFI".source =
-+              "''${pkgs.systemd}/lib/systemd/boot/efi/systemd-bootx64.efi";
-+          }
++              "${kernelPath}".source =
++                "${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}";
++
++              "${initrdPath}".source =
++                "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}";
++            };
 +          repartConfig = {
 +            Type = "esp";
-+            Format = "fat";
++            Format = "vfat";
++            # Minimize = "guess" seems to not work very vell for vfat
++            # partitons. It's better to set a sensible default instead. The
++            # aarch64 kernel seems to generally be a little bigger than the
++            # x86_64 kernel. To stay on the safe side, leave some more slack
++            # for every platform other than x86_64.
++            SizeMinBytes = if config.nixpkgs.hostPlatform.isx86_64 then "64M" else "96M";
 +          };
 +        };
-+        "20-root" = {
++        "root" = {
 +          storePaths = [ config.system.build.toplevel ];
 +          repartConfig = {
 +            Type = "root";
-+            Format = "ext4";
++            Format = config.fileSystems."/".fsType;
++            Label = rootPartitionLabel;
 +            Minimize = "guess";
 +          };
 +        };
 +      };
-+      '';
-+      description = lib.mdDoc ''
-+        Specify partitions as a set of the names of the partitions with their
-+        configuration as the key.
-+      '';
 +    };
-+
 +  };
 +
-+  config = {
++  testScript = { nodes, ... }: ''
++    import os
++    import subprocess
++    import tempfile
 +
-+    system.build.image =
-+      let
-+        fileSystemToolMapping = with pkgs; {
-+          "vfat" = [ dosfstools mtools ];
-+          "ext4" = [ e2fsprogs.bin ];
-+          "squashfs" = [ squashfsTools ];
-+          "erofs" = [ erofs-utils ];
-+          "btrfs" = [ btrfs-progs ];
-+          "xfs" = [ xfsprogs ];
-+        };
++    tmp_disk_image = tempfile.NamedTemporaryFile()
 +
-+        fileSystems = lib.filter
-+          (f: f != null)
-+          (lib.mapAttrsToList (_n: v: v.repartConfig.Format or null) cfg.partitions);
++    subprocess.run([
++      "${nodes.machine.virtualisation.qemu.package}/bin/qemu-img",
++      "create",
++      "-f",
++      "qcow2",
++      "-b",
++      "${nodes.machine.system.build.image}/image.raw",
++      "-F",
++      "raw",
++      tmp_disk_image.name,
++    ])
 +
-+        fileSystemTools = builtins.concatMap (f: fileSystemToolMapping."${f}") fileSystems;
++    # Set NIX_DISK_IMAGE so that the qemu script finds the right disk image.
++    os.environ['NIX_DISK_IMAGE'] = tmp_disk_image.name
 +
-+
-+        makeClosure = paths: pkgs.closureInfo { rootPaths = paths; };
-+
-+        # Add the closure of the provided Nix store paths to cfg.partitions so
-+        # that amend-repart-definitions.py can read it.
-+        addClosure = _name: partitionConfig: partitionConfig // (
-+          lib.optionalAttrs
-+            (partitionConfig.storePaths or [ ] != [ ])
-+            { closure = "${makeClosure partitionConfig.storePaths}/store-paths"; }
-+        );
-+
-+
-+        finalPartitions = lib.mapAttrs addClosure cfg.partitions;
-+
-+
-+        amendRepartDefinitions = pkgs.runCommand "amend-repart-definitions.py"
-+          {
-+            nativeBuildInputs = with pkgs; [ black ruff mypy ];
-+            buildInputs = [ pkgs.python3 ];
-+          } ''
-+          install ${./amend-repart-definitions.py} $out
-+          patchShebangs --host $out
-+
-+          black --check --diff $out
-+          ruff --line-length 88 $out
-+          mypy --strict $out
-+        '';
-+
-+        format = pkgs.formats.ini { };
-+
-+        definitionsDirectory = utils.systemdUtils.lib.definitions
-+          "repart.d"
-+          format
-+          (lib.mapAttrs (_n: v: { Partition = v.repartConfig; }) finalPartitions);
-+
-+        partitions = pkgs.writeText "partitions.json" (builtins.toJSON finalPartitions);
-+      in
-+      pkgs.runCommand cfg.name
-+        {
-+          nativeBuildInputs = with pkgs; [
-+            fakeroot
-+            systemd
-+          ] ++ fileSystemTools;
-+        } ''
-+        amendedRepartDefinitions=$(${amendRepartDefinitions} ${partitions} ${definitionsDirectory})
-+
-+        mkdir -p $out
-+        cd $out
-+
-+        fakeroot systemd-repart \
-+          --dry-run=no \
-+          --empty=create \
-+          --size=auto \
-+          --seed="${cfg.seed}" \
-+          --definitions="$amendedRepartDefinitions" \
-+          --split="${lib.boolToString cfg.split}" \
-+          image.raw
-+      '';
-+
-+    meta.maintainers = with lib.maintainers; [ nikstur ];
-+
-+  };
++    bootctl_status = machine.succeed("bootctl status")
++    assert "${bootLoaderConfigPath}" in bootctl_status
++    assert "${kernelPath}" in bootctl_status
++    assert "${initrdPath}" in bootctl_status
++  '';
 +}
