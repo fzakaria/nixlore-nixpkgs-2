@@ -1,19 +1,21 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/kanidm: add package option
-Date: Mon, 24 Jul 2023 16:41:18 +0000
-Message-ID: <219700.c1648252017@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 17:08:33 +0000
+Message-ID: <219700.c1648287363@nixpkgs.nixlore.dev>
 In-Reply-To: <219700@nixpkgs.nixlore.dev>
 References: <219700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219700#issuecomment-1648252017
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219700#issuecomment-1648287363
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original reason behind the PR is long gone, so I don't think I'll reopen it unless you really want me to.
+@nrabulinski I know that `package` is used across Nixpkgs. Linking the occurences is not helpful as you could also point at the modules that don't have the option as a counter argument. But your reference to `mkPackageOptionMD` actually brought me to [some piece of written guideline](https://github.com/NixOS/nixpkgs/blob/9da8193c08def95294724aecb2059475d959d8d7/nixos/doc/manual/development/option-declarations.section.md#mkpackageoption-mkpackageoptionmd-sec-option-declarations-util-mkpackageoption), even though it is not very specific.
 
-At the time of making this I was not aware of RFC 42, and I had probably seen a bunch of pre RFC 42 modules with this option that didn't have several available packages. In addition, home-manager is full of them.
+> Note: You shouldn’t necessarily make package options for all of your modules. You can always overwrite a specific package throughout nixpkgs by using [nixpkgs overlays](https://nixos.org/manual/nixpkgs/stable/#chap-overlays).
 
-It would be nice if we could come to some kind of conclusion, and write it down as a guideline somewhere.
+@max-privatevoid My point was that adding an option increases costs for everybody. Adding an Overlay only increases costs for the user that needs it.
+
+I'm a bit surprised by the attention this long closed PR is getting. Are you three all interested in an `package` option for kanidm specifically, or is it just about discussing wether package options are viable in general? In the first case I guess we can add it, if it really makes your life easier. In the latter case I'd advise you to seek out the aproppriate mechanisms for building community consensus, e.g. by opening an RFC.
