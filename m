@@ -1,50 +1,113 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/image: systemd-repart based GPT image builder
-Date: Mon, 24 Jul 2023 22:22:58 +0000
-Message-ID: <245250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/lib: systemd definition files function
+Date: Mon, 24 Jul 2023 22:22:59 +0000
+Message-ID: <245250.patch.a662dc8b7369@nixpkgs.nixlore.dev>
+In-Reply-To: <245250@nixpkgs.nixlore.dev>
+References: <245250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250/commits/a662dc8b7369605e4b8e977d76797be982897b0c
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a new module to build images via `systemd-repart`. This module exposes a shallow wrapper around `systemd-repart` that can be used to assemble appliance images by populating the Efi System Partition (ESP) yourself.
-
-The eventual ambitions for this image builder are much larger though:
-
-- Have the ability to install all supported boot loaders (by assembling the ESP beforehand and simply copying the contents into the image)
-- Expose the builder as a snippet, to optionally build disk images just-in-time (so they are not stored in the Nix store and thus not cached)
-- Replace `make-disk-image.nix` for all GPT/UEFI use cases (including as the default image creator for qemu-vm.nix)
-
-Generally, this module wants to remain a shallow wrapper around `systemd-repart` and all additional funcitonality should be implemented outside of this module (e.g. populating an ESP) and then just copy into the image via the provided mechanisms.
-
-I'm not sure where the docs should go. I feel they are too early in the manual. Also these are not really reference material, so I'm not sure if they even belong in the manual. Maybe nix.dev is a better place?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add a re-usable function that converts an attrset to a directory
+containing systemd definition files.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245250
-base-commit: 0c7765a38ad7bd8182c6284a8b5877218bfa078a
+ nixos/lib/systemd-lib.nix                     | 17 ++++++++++++
+ nixos/modules/system/boot/systemd/repart.nix  | 27 +++++--------------
+ .../modules/system/boot/systemd/sysupdate.nix | 14 +++-------
+ 3 files changed, 28 insertions(+), 30 deletions(-)
+
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 585c4e514628..641b47def039 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -443,4 +443,21 @@ in rec {
+           ${attrsToSection def.sliceConfig}
+         '';
+     };
++
++  # Create a directory that contains systemd definition files from an attrset
++  # that contains the file names as keys and the content as values. The values
++  # in that attrset are determined by the supplied format.
++  definitions = directoryName: format: definitionAttrs:
++    let
++      listOfDefinitions = lib.mapAttrsToList
++        (name: format.generate "${name}.conf")
++        definitionAttrs;
++    in
++    pkgs.runCommand directoryName { } ''
++      mkdir -p $out
++      ${(lib.concatStringsSep "\n"
++        (map (pkg: "cp ${pkg} $out/${pkg.name}") listOfDefinitions)
++      )}
++    '';
++
+ }
+diff --git a/nixos/modules/system/boot/systemd/repart.nix b/nixos/modules/system/boot/systemd/repart.nix
+index e81b3e4ff2a1..2431c68ea17b 100644
+--- a/nixos/modules/system/boot/systemd/repart.nix
++++ b/nixos/modules/system/boot/systemd/repart.nix
+@@ -1,28 +1,15 @@
+-{ config, pkgs, lib, utils, ... }:
++{ config, lib, pkgs, utils, ... }:
+ 
+ let
+   cfg = config.systemd.repart;
+   initrdCfg = config.boot.initrd.systemd.repart;
+ 
+-  writeDefinition = name: partitionConfig: pkgs.writeText
+-    "${name}.conf"
+-    (lib.generators.toINI { } { Partition = partitionConfig; });
+-
+-  listOfDefinitions = lib.mapAttrsToList
+-    writeDefinition
+-    (lib.filterAttrs (k: _: !(lib.hasPrefix "_" k)) cfg.partitions);
+-
+-  # Create a directory in the store that contains a copy of all definition
+-  # files. This is then passed to systemd-repart in the initrd so it can access
+-  # the definition files after the sysroot has been mounted but before
+-  # activation. This needs a hard copy of the files and not just symlinks
+-  # because otherwise the files do not show up in the sysroot.
+-  definitionsDirectory = pkgs.runCommand "systemd-repart-definitions" { } ''
+-    mkdir -p $out
+-    ${(lib.concatStringsSep "\n"
+-      (map (pkg: "cp ${pkg} $out/${pkg.name}") listOfDefinitions)
+-    )}
+-  '';
++  format = pkgs.formats.ini { };
++
++  definitionsDirectory = utils.systemdUtils.lib.definitions
++    "repart.d"
++    format
++    (lib.mapAttrs (_n: v: { Partition = v; }) cfg.partitions);
+ in
+ {
+   options = {
+diff --git a/nixos/modules/system/boot/systemd/sysupdate.nix b/nixos/modules/system/boot/systemd/sysupdate.nix
+index 2921e97f7560..b1914a9c4e76 100644
+--- a/nixos/modules/system/boot/systemd/sysupdate.nix
++++ b/nixos/modules/system/boot/systemd/sysupdate.nix
+@@ -5,16 +5,10 @@ let
+ 
+   format = pkgs.formats.ini { };
+ 
+-  listOfDefinitions = lib.mapAttrsToList
+-    (name: format.generate "${name}.conf")
+-    (lib.filterAttrs (k: _: !(lib.hasPrefix "_" k)) cfg.transfers);
+-
+-  definitionsDirectory = pkgs.runCommand "sysupdate.d" { } ''
+-    mkdir -p $out
+-    ${(lib.concatStringsSep "\n"
+-      (map (pkg: "cp ${pkg} $out/${pkg.name}") listOfDefinitions)
+-    )}
+-  '';
++  definitionsDirectory = utils.systemdUtils.lib.definitions
++    "sysupdate.d"
++    format
++    cfg.transfers;
+ in
+ {
+   options.systemd.sysupdate = {
