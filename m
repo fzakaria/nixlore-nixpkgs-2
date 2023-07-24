@@ -1,62 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vorta: strip away output dependency on `qt5.qtwayland.dev`
-Date: Mon, 24 Jul 2023 15:46:59 +0000
-Message-ID: <245197.patch.acc4cfd48b3b@nixpkgs.nixlore.dev>
-In-Reply-To: <245197@nixpkgs.nixlore.dev>
-References: <245197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nextcloud: Move database options into freeForm settings
+Date: Mon, 24 Jul 2023 15:47:12 +0000
+Message-ID: <245155.rc1272447486@nixpkgs.nixlore.dev>
+In-Reply-To: <245155.r1543779879@nixpkgs.nixlore.dev>
+References: <245155@nixpkgs.nixlore.dev> <245155.r1543779879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245197/commits/acc4cfd48b3bf17b50a8394ea0d6a12c6fc11b2a
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245155#discussion_r1272447486
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`propagatedBuildInputs` is only required in this case to correctly build
-the `PYTHONPATH` for the final application. The QT hook doesn't need
-`qtwayland` in `propagatedBuildInputs`, `buildInputs` is sufficient for
-it to work.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -106,6 +106,10 @@
+>    - If [`system.stateVersion`](#opt-system.stateVersion) is >=23.05, `pkgs.nextcloud26` will be installed by default.
+>    - Please note that an upgrade from v25 (or older) to v27 directly is not possible. Please upgrade to `nextcloud26` (or earlier) first. Nextcloud prohibits skipping major versions while upgrading. You can upgrade by declaring [`services.nextcloud.package = pkgs.nextcloud26;`](options.html#opt-services.nextcloud.package).
+>  
+> +- Following options of the Nextcloud module got moved into a new namespace and should be migrated:
+> + - Convered by `extraOptions` now: `logLevel` (now `extraOptions.loglevel`), `logType` (`extraOptions.log_type`), `defaultPhoneRegion` (`extraOptions.default_phone_region`), `overwriteProtocol` (`extraOptions.overwriteProtocol`), `skeletonDirectory` (`extraOptions.skeletondirectory`), `globalProfiles` (`extraOptions.profile.enabled`), `extraTrustedDomains` (`extraOptions.trusted_domains`) and `trustedProxies` (`èxtraOptions.trusted_proxies`).
+> + - Moved into `database` namespace: `config.dbtype` (now `database.type`), `config.dbname` (`database.name`), `config.dbuser` (`database.user`), `config.dbpassFile` (`database.passFile`), `config.dbhost` (`database.host`), `config.dbport` (`database.port`), `config.dbtableüprefix` (`database.tableprefix`).
 
-Additionally, this causes a closure-size reduction of ~22.5% because we
-get rid of the dependency to the `dev` output of `qtwayland`:
-
-    $ nix path-info -Sh ./result-old
-    /nix/store/i8i4p2i3wkjv4y95pp3i421nwg0f1shh-vorta-0.8.12	775.2M
-    $ nix path-info -Sh ./result-new
-    /nix/store/jcyrkk89my2lh00z7dy8z19xyvlf8yhr-vorta-0.8.12	599.5M
----
- pkgs/applications/backup/vorta/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
-index 8c8d399d7d8b..7870b3c11ee6 100644
---- a/pkgs/applications/backup/vorta/default.nix
-+++ b/pkgs/applications/backup/vorta/default.nix
-@@ -4,6 +4,7 @@
- , wrapQtAppsHook
- , borgbackup
- , qt5
-+, stdenv
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -19,6 +20,10 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeBuildInputs = [ wrapQtAppsHook ];
- 
-+  buildInputs = lib.optionals stdenv.isLinux [
-+    qt5.qtwayland
-+  ];
-+
-   propagatedBuildInputs = with python3Packages; [
-     peewee
-     pyqt5
-@@ -29,8 +34,6 @@ python3Packages.buildPythonApplication rec {
-     appdirs
-     setuptools
-     platformdirs
--  ] ++ lib.optionals stdenv.isLinux [
--    qt5.qtwayland
-   ];
- 
-   postPatch = ''
+Typo?
+```suggestion
+ - Moved into `database` namespace: `config.dbtype` (now `database.type`), `config.dbname` (`database.name`), `config.dbuser` (`database.user`), `config.dbpassFile` (`database.passFile`), `config.dbhost` (`database.host`), `config.dbport` (`database.port`), `config.dbtableprefix` (`database.tableprefix`).
+```
