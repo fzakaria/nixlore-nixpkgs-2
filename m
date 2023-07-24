@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 116.0.5845.42 -> 117.0.5897.3
-Date: Mon, 24 Jul 2023 18:18:50 +0000
-Message-ID: <245094.merged.1690222730@nixpkgs.nixlore.dev>
-In-Reply-To: <245094@nixpkgs.nixlore.dev>
-References: <245094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: 1.9.7 -> 1.9.8 and redo package
+Date: Mon, 24 Jul 2023 18:18:54 +0000
+Message-ID: <245170.rc1272602277@nixpkgs.nixlore.dev>
+In-Reply-To: <245170.rc1272590131@nixpkgs.nixlore.dev>
+References: <245170@nixpkgs.nixlore.dev> <245170.rc1272590131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245094
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245170#discussion_r1272602277
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85b47554d7d19a7a80333d6a267dde13ceaacedb.
+> diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
+> @@ -1,73 +1,94 @@
+> [...]
+> +
+> +    outputHashMode = "recursive";
+> +    outputHash = "sha256-4TPc9J9u0rO9WfZVbFWwVAM5WY3n5zJdhIlNYiZNRoM=";
+> +  };
+>  
+> -  packageJSON = ./package.json;
+> -  yarnFlags = [ "--production" ];
+> +in stdenv.mkDerivation rec {
+
+Actually, now that I look at it: does it even have to be rec?
