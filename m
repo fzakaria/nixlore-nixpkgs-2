@@ -1,40 +1,67 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] psitop: init at 1.0.0
-Date: Mon, 24 Jul 2023 19:11:33 +0000
-Message-ID: <245231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psitop: init at 1.0.0
+Date: Mon, 24 Jul 2023 19:11:34 +0000
+Message-ID: <245231.patch.6937f7e4e808@nixpkgs.nixlore.dev>
+In-Reply-To: <245231@nixpkgs.nixlore.dev>
+References: <245231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245231/commits/6937f7e4e808cdb9224647cb2e2897aae7e56c77
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/jamespwilliams/psitop
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245231
-base-commit: 1233c422061342ea668ca4210b97533e3832a15c
+ pkgs/applications/system/psitop/default.nix | 27 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/system/psitop/default.nix
+
+diff --git a/pkgs/applications/system/psitop/default.nix b/pkgs/applications/system/psitop/default.nix
+new file mode 100644
+index 000000000000..a3080338b89a
+--- /dev/null
++++ b/pkgs/applications/system/psitop/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "psitop";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "jamespwilliams";
++    repo = "psitop";
++    rev = version;
++    hash = "sha256-C8WEbA7XXohKFz7QgII0LPU1eJ4Z7CSlmEOamgo4wQI=";
++  };
++
++  vendorHash = "sha256-oLtKpBvTsM5TbzfWIDfqgb7DL5D3Mldu0oimVeiUeSc=";
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = "Top for /proc/pressure";
++    homepage = "https://github.com/jamespwilliams/psitop";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1a9d5200adf5..8fd6567bb627 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11940,6 +11940,8 @@ with pkgs;
+ 
+   pscircle = callPackage ../os-specific/linux/pscircle { };
+ 
++  psitop = callPackage ../applications/system/psitop { };
++
+   psmisc = callPackage ../os-specific/linux/psmisc { };
+ 
+   pssh = callPackage ../tools/networking/pssh { };
