@@ -1,131 +1,136 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/42] CONTRIBUTING.md: Write a new section on how to propose a change
-Date: Mon, 24 Jul 2023 21:20:12 +0000
-Message-ID: <245243.patch.67ae88c0724a@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/42] CONTRIBUTING.md: Clean up "Making patches" section
+Date: Mon, 24 Jul 2023 21:20:13 +0000
+Message-ID: <245243.patch.5789cc3754a8@nixpkgs.nixlore.dev>
 In-Reply-To: <245243@nixpkgs.nixlore.dev>
 References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/67ae88c0724a03b770baa013f27afcc960c9f002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/5789cc3754a8b97900d09bca0e3ef29c5879e13b
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing paragraphs from the other sections that aren't necessary anymore
+Moving and collecting bits into the appropriate places, also writing
+some new sentences
 ---
- CONTRIBUTING.md | 91 +++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 66 insertions(+), 25 deletions(-)
+ CONTRIBUTING.md | 51 ++++++++++++++++++++++---------------------------
+ nixos/README.md |  4 ++++
+ pkgs/README.md  |  9 +++++++++
+ 3 files changed, 36 insertions(+), 28 deletions(-)
 
 diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index 314e174cf5d2..0b0efb640e35 100644
+index 0b0efb640e35..76be3515f306 100644
 --- a/CONTRIBUTING.md
 +++ b/CONTRIBUTING.md
-@@ -16,30 +16,75 @@ This file contains general contributing information, but individual parts also h
- - [`doc`](./doc): Sources and infrastructure for the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/)
- - [`nixos`](./nixos): Implementation of [NixOS](https://nixos.org/manual/nixos/stable/)
+@@ -83,35 +83,28 @@ This section describes in some detail how changes can be made and proposed with
+    See <!-- TODO branch section link --> for when a different branch should be used instead.
+    Make sure to go through the [pull request template](#pull-request-template) in the pre-filled default description.
  
--## (Proposing a change) | Submitting changes
+-### Making patches {#submitting-changes-making-patches}
 -
--Note: contributing implies licensing those contributions
--under the terms of [COPYING](COPYING), which is an MIT-like license.
-+## How to propose a change
-+
-+This section describes in some detail how changes can be made and proposed with pull requests.
-+
-+> **Note**
-+> Be aware that contributing implies licensing those contributions under the terms of [COPYING](./COPYING), an MIT-like license.
-+
-+0. Set up a local version of Nixpkgs to work with using GitHub and Git
-+   1. [Fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo#forking-a-repository) the [Nixpkgs repository](https://github.com/nixos/nixpkgs/).
-+   1. [Clone the forked repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo#cloning-your-forked-repository) into a local `nixpkgs` directory.
-+   1. [Configure the upstream Nixpkgs repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo#configuring-git-to-sync-your-fork-with-the-upstream-repository).
-+
-+1. Create and switch to a new Git branch, ideally such that:
-+   - The name of the branch hints at the change you'd like to implement, e.g. `update-hello`.
-+   - The base of the branch includes the most recent changes on the `master` branch.
-+     > **Note**
-+     > Depending on the change you may want to use a different branch, see <!-- TODO link to branch section -->
-+
-+   ```bash
-+   # Make sure you have the latest changes from upstream Nixpkgs
+-- If you removed pkgs or made some major NixOS changes, write about it in the release notes for the next stable release. For example `nixos/doc/manual/release-notes/rl-2003.xml`.
+-
+-- Test your changes. If you work with
+-
+-  - nixpkgs:
+-
+-    - update pkg
+-      - `nix-env -iA pkg-attribute-name -f <path to your local nixpkgs folder>`
+-    - add pkg
+-      - Make sure it’s in `pkgs/top-level/all-packages.nix`
+-      - `nix-env -iA pkg-attribute-name -f <path to your local nixpkgs folder>`
+-    - _If you don’t want to install pkg in you profile_.
+-      - `nix-build -A pkg-attribute-name <path to your local nixpkgs folder>` and check results in the folder `result`. It will appear in the same directory where you did `nix-build`.
+-    - If you installed your package with `nix-env`, you can run `nix-env -e pkg-name` where `pkg-name` is as reported by `nix-env -q` to uninstall it from your system.
+-
+-  - NixOS and its modules:
+-    - You can add new module to your NixOS configuration file (usually it’s `/etc/nixos/configuration.nix`). And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> --fast`.
+-
+-
+-- [Rebase](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) your branch against current `master`.
++6. Respond to review comments, potential CI failures and potential merge conflicts by updating the pull request.
++   Always keep the pull request in a mergeable state.
+ 
++   To add new commits, repeat steps 2-3 and push the result using
++   ```
++   git push
++   ```
+ 
+-### (Creating a pull request)
++   To change existing commits you will have to [rewrite Git history](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History).
++   Useful Git commands that can help a lot with this are `git commit --patch --amend` and `git rebase --interactive`.
++   With a rewritten history you need to force-push the commits using
++   ```
++   git push --force-with-lease
++   ```
+ 
+-When pull requests are made, our tooling automation bot,
+-[OfBorg](https://github.com/NixOS/ofborg) will perform various checks
+-to help ensure expression quality.
++   In case of merge conflicts you will also have to [rebasing the branch](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) on top of current `master`.
++   Sometimes this can be done [on GitHub directly](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch#updating-your-pull-request-branch), but if not you will have to rebase locally using
++   ```
 +   git fetch upstream
-+
-+   # Create and switch to a new branch based off the master branch in Nixpkgs
-+   git switch --create update-hello upstream/master
++   git rebase upstream/master
++   git push --force-with-lease
 +   ```
-+
-+   To avoid having to download and build potentially many derivations, at the expense of using a potentially outdated version, you can base the branch off a specific [Git commit](https://www.git-scm.com/docs/gitglossary#def_commit) instead:
-+   - The commit of the latest `nixpkgs-unstable` channel, available [here](https://channels.nixos.org/nixpkgs-unstable/git-revision).
-+   - The commit of a local Nixpkgs downloaded using [nix-channel](https://nixos.org/manual/nix/stable/command-ref/nix-channel), available using `nix-instantiate --eval --expr '(import <nixpkgs/lib>).trivial.revisionWithDefault null'`
-+   - If you're using NixOS, the commit of your NixOS installation, available with `nixos-version --revision`.
-+
-+   Once you have an appropriate commit you can use it instead of `upstream/master` in the above command:
-+   ```bash
-+   git switch --create update-hello <the desired base commit>
-+   ```
-+
-+2. Make the desired changes in the local Nixpkgs repository using an editor of your choice.
-+   Make sure to:
-+   - Adhere to both the [general code conventions](#code-conventions), and the code conventions specific to the part you're making changes to.
-+     See the [overview section](#overview) for more specific information.
-+   - Test the changes.
-+     See the [overview section](#overview) for more specific information.
-+   - If necessary, document the change.
-+     See the [overview section](#overview) for more specific information.
-+
-+3. Commit your changes using `git commit`.
-+   Make sure to adhere to the [commit conventions](#commit-conventions).
-+
-+   Repeat the steps 2 and 3 as many times as necessary.
-+   Advance to the next step if all the commits (viewable with `git log`) make sense together.
-+
-+4. Push your commits to your fork of Nixpkgs.
-+   ```
-+   git push --set-upstream origin HEAD
-+   ```
-+
-+   The above command will output a link that allows you to directly quickly do the next step:
-+   ```
-+   remote: Create a pull request for 'update-hello' on GitHub by visiting:
-+   remote:      https://github.com/myUser/nixpkgs/pull/new/update-hello
-+   ```
-+
-+5. [Create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request#creating-the-pull-request) from the new branch in your Nixpkgs fork to the upstream Nixpkgs repository.
-+   Generally you should use `master` as the pull requests base branch.
-+   See <!-- TODO branch section link --> for when a different branch should be used instead.
-+   Make sure to go through the [pull request template](#pull-request-template) in the pre-filled default description.
  
- ### Making patches {#submitting-changes-making-patches}
+ #### Rebasing between branches (i.e. from master to staging)
  
--- Read [Manual (How to write packages for Nix)](https://nixos.org/nixpkgs/manual/).
--
--- Fork [the Nixpkgs repository](https://github.com/nixos/nixpkgs/) on GitHub.
--
--- Create a branch for your future fix.
--
--  - You can make branch from a commit of your local `nixos-version`. That will help you to avoid additional local compilations. Because you will receive packages from binary cache. For example
--
--    ```ShellSession
--    $ nixos-version --hash
--    0998212
--    $ git checkout 0998212
--    $ git checkout -b 'fix/pkg-name-update'
--    ```
--
--  - Please avoid working directly on the `master` branch.
--
- - If you removed pkgs or made some major NixOS changes, write about it in the release notes for the next stable release. For example `nixos/doc/manual/release-notes/rl-2003.xml`.
+@@ -417,6 +410,10 @@ However, many changes are able to be backported, including:
  
- - Test your changes. If you work with
-@@ -64,10 +109,6 @@ under the terms of [COPYING](COPYING), which is an MIT-like license.
+ ## Code conventions
  
- ### (Creating a pull request)
++### Release notes
++
++If you removed pkgs or made some major NixOS changes, write about it in the release notes for the next stable release. For example `nixos/doc/manual/release-notes/rl-2003.xml`.
++
+ ### File naming and organisation {#sec-organisation}
  
--- Push your changes to your fork of nixpkgs.
--- Create the pull request
--- Follow [the contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes).
--
- When pull requests are made, our tooling automation bot,
- [OfBorg](https://github.com/NixOS/ofborg) will perform various checks
- to help ensure expression quality.
+ Names of files and directories should be in lowercase, with dashes between words — not in camel case. For instance, it should be `all-packages.nix`, not `allPackages.nix` or `AllPackages.nix`.
+@@ -657,8 +654,6 @@ In addition to writing properly formatted commit messages, it's important to inc
+ Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
+ 
+ Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
+-This means that, when addressing review comments in order to keep the pull request in an always mergeable status, you will sometimes need to rewrite your branch's history and then force-push it with `git push --force-with-lease`.
+-Useful git commands that can help a lot with this are `git commit --patch --amend` and `git rebase --interactive`. For more details consult the git man pages or online resources like [git-rebase.io](https://git-rebase.io/) or [The Pro Git Book](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History).
+ 
+ ## Pull Request Template {#submitting-changes-pull-request-template}
+ 
+diff --git a/nixos/README.md b/nixos/README.md
+index 913f1eb48fbc..6e966e7a65d0 100644
+--- a/nixos/README.md
++++ b/nixos/README.md
+@@ -4,6 +4,10 @@ NixOS is a Linux distribution based on the purely functional package
+ management system Nix.  More information can be found at
+ https://nixos.org/nixos and in the manual in doc/manual.
+ 
++## Testing changes
++
++You can add new module to your NixOS configuration file (usually it’s `/etc/nixos/configuration.nix`). And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> --fast`.
++
+ ## (Reviewing contributions)
+ 
+ ### Module updates {#reviewing-contributions-module-updates}
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 2f511a35c5d7..055c8e76a5c4 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -544,6 +544,15 @@ This is how the pull request looks like in this case: [https://github.com/NixOS/
+ 
+ ## Testing changes | Package tests {#sec-package-tests}
+ 
++- update pkg
++  - `nix-env -iA pkg-attribute-name -f <path to your local nixpkgs folder>`
++- add pkg
++  - Make sure it’s in `pkgs/top-level/all-packages.nix`
++  - `nix-env -iA pkg-attribute-name -f <path to your local nixpkgs folder>`
++- _If you don’t want to install pkg in you profile_.
++  - `nix-build -A pkg-attribute-name <path to your local nixpkgs folder>` and check results in the folder `result`. It will appear in the same directory where you did `nix-build`.
++- If you installed your package with `nix-env`, you can run `nix-env -e pkg-name` where `pkg-name` is as reported by `nix-env -q` to uninstall it from your system.
++
+ To run the main types of tests locally:
+ 
+ - Run package-internal tests with `nix-build --attr pkgs.PACKAGE.passthru.tests`
