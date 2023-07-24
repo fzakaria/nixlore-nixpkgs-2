@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Mon, 24 Jul 2023 19:41:16 +0000
-Message-ID: <244941.rc1272677427@nixpkgs.nixlore.dev>
-In-Reply-To: <244941.patch.abe468822f04@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev> <244941.patch.abe468822f04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] norminette: 3.3.51 -> 3.3.53
+Date: Mon, 24 Jul 2023 19:41:39 +0000
+Message-ID: <244783.c1648503793@nixpkgs.nixlore.dev>
+In-Reply-To: <244783@nixpkgs.nixlore.dev>
+References: <244783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1272677427
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244783#issuecomment-1648503793
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -1018,58 +271,99 @@ in
-> [...]
-> +          ReadOnlyPaths = builtins.filter (x: x != null) (with cfg.settings; [
-> +            defaultNotePath
-> +            dhParamPath
-> +            docsPath
-> +            sslCertPath
-> +            sslKeyPath
-> +            viewPath
-> +          ] ++ sslCAPath);
+Result of `nixpkgs-review pr 244783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am not a fan of setting this as it is a huge pain to debug when things go wrong. With the *Directories above we should already better than nothing
+  2 packages built:
+
+- norminette
+- norminette.dist
