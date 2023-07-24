@@ -1,32 +1,27 @@
-From: "matt" <gnumber13@e.mail.de>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] alsa-scarlett-gui: light refactoring
-Date: Mon, 24 Jul 2023 23:12:53 +0000
-Message-ID: <245260.patch.6966289136de@nixpkgs.nixlore.dev>
-In-Reply-To: <245260@nixpkgs.nixlore.dev>
-References: <245260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/image: systemd-repart based GPT image builder
+Date: Mon, 24 Jul 2023 23:13:43 +0000
+Message-ID: <245250.rc1272844615@nixpkgs.nixlore.dev>
+In-Reply-To: <245250.rc1272824680@nixpkgs.nixlore.dev>
+References: <245250@nixpkgs.nixlore.dev> <245250.rc1272824680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245260/commits/6966289136de3611901c34d5b227d0843806e3d7
-X-GitHub-Login: inyourfoss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250#discussion_r1272844615
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/alsa-scarlett-gui/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/nixos/modules/image/gpt.nix b/nixos/modules/image/gpt.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +          --size=auto \
+> +          --seed="${cfg.seed}" \
+> +          --definitions="$amendedRepartDefinitions" \
+> +          --split="${lib.boolToString cfg.split}" \
+> +          image.raw
+> +      '';
+> +
+> +    meta.maintainers = with lib.maintainers; [ nikstur ];
 
-diff --git a/pkgs/applications/audio/alsa-scarlett-gui/default.nix b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
-index 3673549ebb7b..fec5cd304476 100644
---- a/pkgs/applications/audio/alsa-scarlett-gui/default.nix
-+++ b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
-@@ -26,8 +26,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ gtk4 alsa-lib ];
-   postInstall = ''
-       substituteInPlace $out/share/applications/vu.b4.${pname}.desktop \
--        --replace "Exec=/bin/alsa-scarlett-gui" "Exec=$out/bin/${pname}" \
--        --replace "Icon=alsa-scarlett-gui" "Icon=${pname}"
-+        --replace "Exec=/bin/alsa-scarlett-gui" "Exec=$out/bin/${pname}"
-   '';
- 
-   # causes redefinition of _FORTIFY_SOURCE
+https://github.com/NixOS/nixpkgs/tree/master/nixos/modules/system/boot/loader/external
