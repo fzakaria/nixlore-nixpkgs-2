@@ -1,27 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Mon, 24 Jul 2023 20:47:24 +0000
-Message-ID: <244941.rc1272739317@nixpkgs.nixlore.dev>
-In-Reply-To: <244941.rc1272679075@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev> <244941.rc1272679075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moderngl-window: 2.4.2 -> 2.4.4
+Date: Mon, 24 Jul 2023 20:47:27 +0000
+Message-ID: <245046.rc1272739354@nixpkgs.nixlore.dev>
+In-Reply-To: <245046.patch.d6a8f303ef33@nixpkgs.nixlore.dev>
+References: <245046@nixpkgs.nixlore.dev> <245046.patch.d6a8f303ef33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1272739317
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245046#discussion_r1272739354
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -1,1001 +1,254 @@
+> diff --git a/pkgs/development/python-modules/moderngl_window/default.nix b/pkgs/development/python-modules/moderngl_window/default.nix
+> @@ -12,13 +12,13 @@
 > [...]
->    # versionAtLeast statement remains set to 21.03 for backwards compatibility.
->    # See https://github.com/NixOS/nixpkgs/pull/108899 and
->    # https://github.com/NixOS/rfcs/blob/master/rfcs/0080-nixos-release-schedule.md.
-> -  name = if versionAtLeast config.system.stateVersion "21.03"
-> +  name =
-> +    if versionAtLeast config.system.stateVersion "21.03"
->      then "hedgedoc"
->      else "codimd";
+>  buildPythonPackage rec {
+>    pname = "moderngl_window";
+> -  version = "2.4.2";
+> +  version = "2.4.4";
+>  
+>    src = fetchFromGitHub {
+>      owner = "moderngl";
+>      repo = pname;
 
-This is interesting. I used `nixpkgs-fmt` on the code before making this PR. Are there other style guides or tools which are better?
+```suggestion
+    repo = "moderngl_window";
+```
