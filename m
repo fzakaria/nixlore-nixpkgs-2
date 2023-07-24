@@ -1,12 +1,12 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/42] doc/contributing-to-documentation: Rough move to new contribution doc files
-Date: Mon, 24 Jul 2023 21:19:57 +0000
-Message-ID: <245243.patch.74b17a515f8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/42] doc/quick-start: Rough move to new contribution doc files
+Date: Mon, 24 Jul 2023 21:19:58 +0000
+Message-ID: <245243.patch.90bf25d03770@nixpkgs.nixlore.dev>
 In-Reply-To: <245243@nixpkgs.nixlore.dev>
 References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/74b17a515f8fb8cb59e54bf21e7be4861e239009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/90bf25d0377046e006d41971795e04d7530e22c1
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,254 +16,178 @@ Section in the manual have been preserved with a simple redirect to
 GitHub, the proper anchors should be filled out in a future commit once
 the new section names are decided.
 ---
- doc/README.md                                 | 116 ++++++++++++++++++
- .../contributing-to-documentation.chapter.md  | 110 +----------------
- 2 files changed, 119 insertions(+), 107 deletions(-)
+ doc/contributing/quick-start.chapter.md | 76 +-----------------------
+ pkgs/README.md                          | 78 +++++++++++++++++++++++++
+ 2 files changed, 79 insertions(+), 75 deletions(-)
 
-diff --git a/doc/README.md b/doc/README.md
-index eea797403808..19b61233bc28 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -9,3 +9,119 @@ You can find the [rendered documentation for Nixpkgs `unstable` on nixos.org](ht
- If you want to contribute to the documentation, [here's how to do it](https://nixos.org/manual/nixpkgs/unstable/#chap-contributing).
+diff --git a/doc/contributing/quick-start.chapter.md b/doc/contributing/quick-start.chapter.md
+index e6bb5f2b0b60..e482de7bc7b0 100644
+--- a/doc/contributing/quick-start.chapter.md
++++ b/doc/contributing/quick-start.chapter.md
+@@ -1,77 +1,3 @@
+ # Quick Start to Adding a Package {#chap-quick-start}
  
- If you're only getting started with Nix, go to [nixos.org/learn](https://nixos.org/learn).
-+
-+## Contributing to this documentation {#chap-contributing}
-+
-+The sources of the Nixpkgs manual are in the [doc](https://github.com/NixOS/nixpkgs/tree/master/doc) subdirectory of the Nixpkgs repository.
-+
-+You can quickly check your edits with `nix-build`:
-+
-+```ShellSession
-+$ cd /path/to/nixpkgs
-+$ nix-build doc
-+```
-+
-+If the build succeeds, the manual will be in `./result/share/doc/nixpkgs/manual.html`.
-+
-+### devmode {#sec-contributing-devmode}
-+
-+The shell in the manual source directory makes available a command, `devmode`.
-+It is a daemon, that:
-+1. watches the manual's source for changes and when they occur — rebuilds
-+2. HTTP serves the manual, injecting a script that triggers reload on changes
-+3. opens the manual in the default browser
-+
-+### Syntax {#sec-contributing-markup}
-+
-+As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), all new documentation content should be written in [CommonMark](https://commonmark.org/) Markdown dialect.
-+
-+Additional syntax extensions are available, all of which can be used in NixOS option documentation. The following extensions are currently used:
-+
-+- []{#ssec-contributing-markup-tables}
-+  Tables, using the [GitHub-flavored Markdown syntax](https://github.github.com/gfm/#tables-extension-).
-+
-+- []{#ssec-contributing-markup-anchors}
-+  Explicitly defined **anchors** on headings, to allow linking to sections. These should be always used, to ensure the anchors can be linked even when the heading text changes, and to prevent conflicts between [automatically assigned identifiers](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/auto_identifiers.md).
-+
-+  It uses the widely compatible [header attributes](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/attributes.md) syntax:
-+
-+  ```markdown
-+  ## Syntax {#sec-contributing-markup}
-+  ```
-+
-+  ::: {.note}
-+  NixOS option documentation does not support headings in general.
-+  :::
-+
-+- []{#ssec-contributing-markup-anchors-inline}
-+  **Inline anchors**, which allow linking arbitrary place in the text (e.g. individual list items, sentences…).
-+
-+  They are defined using a hybrid of the link syntax with the attributes syntax known from headings, called [bracketed spans](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/bracketed_spans.md):
-+
-+  ```markdown
-+  - []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGAppsHook` will prepend it to `XDG_DATA_DIRS`.
-+  ```
-+
-+- []{#ssec-contributing-markup-automatic-links}
-+  If you **omit a link text** for a link pointing to a section, the text will be substituted automatically. For example, `[](#chap-contributing)` will result in [](#chap-contributing).
-+
-+  This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/using/syntax.html#targets-and-cross-referencing).
-+
-+- []{#ssec-contributing-markup-inline-roles}
-+  If you want to link to a man page, you can use `` {manpage}`nix.conf(5)` ``, which will turn into {manpage}`nix.conf(5)`. The references will turn into links when a mapping exists in {file}`doc/manpage-urls.json`.
-+
-+  A few markups for other kinds of literals are also available:
-+
-+  - `` {command}`rm -rfi` `` turns into {command}`rm -rfi`
-+  - `` {env}`XDG_DATA_DIRS` `` turns into {env}`XDG_DATA_DIRS`
-+  - `` {file}`/etc/passwd` `` turns into {file}`/etc/passwd`
-+  - `` {option}`networking.useDHCP` `` turns into {option}`networking.useDHCP`
-+  - `` {var}`/etc/passwd` `` turns into {var}`/etc/passwd`
-+
-+  These literal kinds are used mostly in NixOS option documentation.
-+
-+  This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#roles-an-in-line-extension-point). Though, the feature originates from [reStructuredText](https://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html#role-manpage) with slightly different syntax.
-+
-+- []{#ssec-contributing-markup-admonitions}
-+  **Admonitions**, set off from the text to bring attention to something.
-+
-+  It uses pandoc’s [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
-+
-+  ```markdown
-+  ::: {.warning}
-+  This is a warning
-+  :::
-+  ```
-+
-+  which renders as
-+
-+  > ::: {.warning}
-+  > This is a warning.
-+  > :::
-+
-+  The following are supported:
-+
-+    - [`caution`](https://tdg.docbook.org/tdg/5.0/caution.html)
-+    - [`important`](https://tdg.docbook.org/tdg/5.0/important.html)
-+    - [`note`](https://tdg.docbook.org/tdg/5.0/note.html)
-+    - [`tip`](https://tdg.docbook.org/tdg/5.0/tip.html)
-+    - [`warning`](https://tdg.docbook.org/tdg/5.0/warning.html)
-+
-+- []{#ssec-contributing-markup-definition-lists}
-+  [**Definition lists**](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md), for defining a group of terms:
-+
-+  ```markdown
-+  pear
-+  :   green or yellow bulbous fruit
-+
-+  watermelon
-+  :   green fruit with red flesh
-+  ```
-+
-+  which renders as
-+
-+  > pear
-+  > :   green or yellow bulbous fruit
-+  >
-+  > watermelon
-+  > :   green fruit with red flesh
-diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
-index 09cc3160df3c..777858b901c3 100644
---- a/doc/contributing/contributing-to-documentation.chapter.md
-+++ b/doc/contributing/contributing-to-documentation.chapter.md
-@@ -1,115 +1,11 @@
- # Contributing to Nixpkgs documentation {#chap-contributing}
+-To add a package to Nixpkgs:
+-
+-1. Checkout the Nixpkgs source tree:
+-
+-   ```ShellSession
+-   $ git clone https://github.com/NixOS/nixpkgs
+-   $ cd nixpkgs
+-   ```
+-
+-2. Find a good place in the Nixpkgs tree to add the Nix expression for your package. For instance, a library package typically goes into `pkgs/development/libraries/pkgname`, while a web browser goes into `pkgs/applications/networking/browsers/pkgname`. See [](#sec-organisation) for some hints on the tree organisation. Create a directory for your package, e.g.
+-
+-   ```ShellSession
+-   $ mkdir pkgs/development/libraries/libfoo
+-   ```
+-
+-3. In the package directory, create a Nix expression — a piece of code that describes how to build the package. In this case, it should be a _function_ that is called with the package dependencies as arguments, and returns a build of the package in the Nix store. The expression should usually be called `default.nix`.
+-
+-   ```ShellSession
+-   $ emacs pkgs/development/libraries/libfoo/default.nix
+-   $ git add pkgs/development/libraries/libfoo/default.nix
+-   ```
+-
+-   You can have a look at the existing Nix expressions under `pkgs/` to see how it’s done. Here are some good ones:
+-
+-   - GNU Hello: [`pkgs/applications/misc/hello/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/hello/default.nix). Trivial package, which specifies some `meta` attributes which is good practice.
+-
+-   - GNU cpio: [`pkgs/tools/archivers/cpio/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/archivers/cpio/default.nix). Also a simple package. The generic builder in `stdenv` does everything for you. It has no dependencies beyond `stdenv`.
+-
+-   - GNU Multiple Precision arithmetic library (GMP): [`pkgs/development/libraries/gmp/5.1.x.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gmp/5.1.x.nix). Also done by the generic builder, but has a dependency on `m4`.
+-
+-   - Pan, a GTK-based newsreader: [`pkgs/applications/networking/newsreaders/pan/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/newsreaders/pan/default.nix). Has an optional dependency on `gtkspell`, which is only built if `spellCheck` is `true`.
+-
+-   - Apache HTTPD: [`pkgs/servers/http/apache-httpd/2.4.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/http/apache-httpd/2.4.nix). A bunch of optional features, variable substitutions in the configure flags, a post-install hook, and miscellaneous hackery.
+-
+-   - buildMozillaMach: [`pkgs/applications/networking/browser/firefox/common.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox/common.nix). A reusable build function for Firefox, Thunderbird and Librewolf.
+-
+-   - JDiskReport, a Java utility: [`pkgs/tools/misc/jdiskreport/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/jdiskreport/default.nix). Nixpkgs doesn’t have a decent `stdenv` for Java yet so this is pretty ad-hoc.
+-
+-   - XML::Simple, a Perl module: [`pkgs/top-level/perl-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix) (search for the `XMLSimple` attribute). Most Perl modules are so simple to build that they are defined directly in `perl-packages.nix`; no need to make a separate file for them.
+-
+-   - Adobe Reader: [`pkgs/applications/misc/adobe-reader/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/adobe-reader/default.nix). Shows how binary-only packages can be supported. In particular the [builder](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/adobe-reader/builder.sh) uses `patchelf` to set the RUNPATH and ELF interpreter of the executables so that the right libraries are found at runtime.
+-
+-   Some notes:
+-
+-   - All [`meta`](#chap-meta) attributes are optional, but it’s still a good idea to provide at least the `description`, `homepage` and [`license`](#sec-meta-license).
+-
+-   - You can use `nix-prefetch-url url` to get the SHA-256 hash of source distributions. There are similar commands as `nix-prefetch-git` and `nix-prefetch-hg` available in `nix-prefetch-scripts` package.
+-
+-   - A list of schemes for `mirror://` URLs can be found in [`pkgs/build-support/fetchurl/mirrors.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/mirrors.nix).
+-
+-   The exact syntax and semantics of the Nix expression language, including the built-in function, are described in the Nix manual in the [chapter on writing Nix expressions](https://hydra.nixos.org/job/nix/trunk/tarball/latest/download-by-type/doc/manual/#chap-writing-nix-expressions).
+-
+-4. Add a call to the function defined in the previous step to [`pkgs/top-level/all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix) with some descriptive name for the variable, e.g. `libfoo`.
+-
+-   ```ShellSession
+-   $ emacs pkgs/top-level/all-packages.nix
+-   ```
+-
+-   The attributes in that file are sorted by category (like “Development / Libraries”) that more-or-less correspond to the directory structure of Nixpkgs, and then by attribute name.
+-
+-5. To test whether the package builds, run the following command from the root of the nixpkgs source tree:
+-
+-   ```ShellSession
+-   $ nix-build -A libfoo
+-   ```
+-
+-   where `libfoo` should be the variable name defined in the previous step. You may want to add the flag `-K` to keep the temporary build directory in case something fails. If the build succeeds, a symlink `./result` to the package in the Nix store is created.
+-
+-6. If you want to install the package into your profile (optional), do
+-
+-   ```ShellSession
+-   $ nix-env -f . -iA libfoo
+-   ```
+-
+-7. Optionally commit the new package and open a pull request [to nixpkgs](https://github.com/NixOS/nixpkgs/pulls), or use [the Patches category](https://discourse.nixos.org/t/about-the-patches-category/477) on Discourse for sending a patch without a GitHub account.
++This section has been moved to [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md).
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 2ef5ac3614a9..3f607564c3c6 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -1,5 +1,83 @@
+ # Contributing to Nixpkgs packages
  
--The sources of the Nixpkgs manual are in the [doc](https://github.com/NixOS/nixpkgs/tree/master/doc) subdirectory of the Nixpkgs repository.
--
--You can quickly check your edits with `nix-build`:
--
--```ShellSession
--$ cd /path/to/nixpkgs
--$ nix-build doc
--```
--
--If the build succeeds, the manual will be in `./result/share/doc/nixpkgs/manual.html`.
-+This section has been moved to [doc/README.md](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md).
++## Quick Start to Adding a Package {#chap-quick-start}
++
++To add a package to Nixpkgs:
++
++1. Checkout the Nixpkgs source tree:
++
++   ```ShellSession
++   $ git clone https://github.com/NixOS/nixpkgs
++   $ cd nixpkgs
++   ```
++
++2. Find a good place in the Nixpkgs tree to add the Nix expression for your package. For instance, a library package typically goes into `pkgs/development/libraries/pkgname`, while a web browser goes into `pkgs/applications/networking/browsers/pkgname`. See [](#sec-organisation) for some hints on the tree organisation. Create a directory for your package, e.g.
++
++   ```ShellSession
++   $ mkdir pkgs/development/libraries/libfoo
++   ```
++
++3. In the package directory, create a Nix expression — a piece of code that describes how to build the package. In this case, it should be a _function_ that is called with the package dependencies as arguments, and returns a build of the package in the Nix store. The expression should usually be called `default.nix`.
++
++   ```ShellSession
++   $ emacs pkgs/development/libraries/libfoo/default.nix
++   $ git add pkgs/development/libraries/libfoo/default.nix
++   ```
++
++   You can have a look at the existing Nix expressions under `pkgs/` to see how it’s done. Here are some good ones:
++
++   - GNU Hello: [`pkgs/applications/misc/hello/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/hello/default.nix). Trivial package, which specifies some `meta` attributes which is good practice.
++
++   - GNU cpio: [`pkgs/tools/archivers/cpio/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/archivers/cpio/default.nix). Also a simple package. The generic builder in `stdenv` does everything for you. It has no dependencies beyond `stdenv`.
++
++   - GNU Multiple Precision arithmetic library (GMP): [`pkgs/development/libraries/gmp/5.1.x.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gmp/5.1.x.nix). Also done by the generic builder, but has a dependency on `m4`.
++
++   - Pan, a GTK-based newsreader: [`pkgs/applications/networking/newsreaders/pan/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/newsreaders/pan/default.nix). Has an optional dependency on `gtkspell`, which is only built if `spellCheck` is `true`.
++
++   - Apache HTTPD: [`pkgs/servers/http/apache-httpd/2.4.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/http/apache-httpd/2.4.nix). A bunch of optional features, variable substitutions in the configure flags, a post-install hook, and miscellaneous hackery.
++
++   - buildMozillaMach: [`pkgs/applications/networking/browser/firefox/common.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox/common.nix). A reusable build function for Firefox, Thunderbird and Librewolf.
++
++   - JDiskReport, a Java utility: [`pkgs/tools/misc/jdiskreport/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/jdiskreport/default.nix). Nixpkgs doesn’t have a decent `stdenv` for Java yet so this is pretty ad-hoc.
++
++   - XML::Simple, a Perl module: [`pkgs/top-level/perl-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix) (search for the `XMLSimple` attribute). Most Perl modules are so simple to build that they are defined directly in `perl-packages.nix`; no need to make a separate file for them.
++
++   - Adobe Reader: [`pkgs/applications/misc/adobe-reader/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/adobe-reader/default.nix). Shows how binary-only packages can be supported. In particular the [builder](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/adobe-reader/builder.sh) uses `patchelf` to set the RUNPATH and ELF interpreter of the executables so that the right libraries are found at runtime.
++
++   Some notes:
++
++   - All [`meta`](#chap-meta) attributes are optional, but it’s still a good idea to provide at least the `description`, `homepage` and [`license`](#sec-meta-license).
++
++   - You can use `nix-prefetch-url url` to get the SHA-256 hash of source distributions. There are similar commands as `nix-prefetch-git` and `nix-prefetch-hg` available in `nix-prefetch-scripts` package.
++
++   - A list of schemes for `mirror://` URLs can be found in [`pkgs/build-support/fetchurl/mirrors.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/mirrors.nix).
++
++   The exact syntax and semantics of the Nix expression language, including the built-in function, are described in the Nix manual in the [chapter on writing Nix expressions](https://hydra.nixos.org/job/nix/trunk/tarball/latest/download-by-type/doc/manual/#chap-writing-nix-expressions).
++
++4. Add a call to the function defined in the previous step to [`pkgs/top-level/all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix) with some descriptive name for the variable, e.g. `libfoo`.
++
++   ```ShellSession
++   $ emacs pkgs/top-level/all-packages.nix
++   ```
++
++   The attributes in that file are sorted by category (like “Development / Libraries”) that more-or-less correspond to the directory structure of Nixpkgs, and then by attribute name.
++
++5. To test whether the package builds, run the following command from the root of the nixpkgs source tree:
++
++   ```ShellSession
++   $ nix-build -A libfoo
++   ```
++
++   where `libfoo` should be the variable name defined in the previous step. You may want to add the flag `-K` to keep the temporary build directory in case something fails. If the build succeeds, a symlink `./result` to the package in the Nix store is created.
++
++6. If you want to install the package into your profile (optional), do
++
++   ```ShellSession
++   $ nix-env -f . -iA libfoo
++   ```
++
++7. Optionally commit the new package and open a pull request [to nixpkgs](https://github.com/NixOS/nixpkgs/pulls), or use [the Patches category](https://discourse.nixos.org/t/about-the-patches-category/477) on Discourse for sending a patch without a GitHub account.
++
+ ## Hierarchy {#sec-hierarchy}
  
- ## devmode {#sec-contributing-devmode}
- 
--The shell in the manual source directory makes available a command, `devmode`.
--It is a daemon, that:
--1. watches the manual's source for changes and when they occur — rebuilds
--2. HTTP serves the manual, injecting a script that triggers reload on changes
--3. opens the manual in the default browser
-+This section has been moved to [doc/README.md](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md).
- 
- ## Syntax {#sec-contributing-markup}
- 
--As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), all new documentation content should be written in [CommonMark](https://commonmark.org/) Markdown dialect.
--
--Additional syntax extensions are available, all of which can be used in NixOS option documentation. The following extensions are currently used:
--
--- []{#ssec-contributing-markup-tables}
--  Tables, using the [GitHub-flavored Markdown syntax](https://github.github.com/gfm/#tables-extension-).
--
--- []{#ssec-contributing-markup-anchors}
--  Explicitly defined **anchors** on headings, to allow linking to sections. These should be always used, to ensure the anchors can be linked even when the heading text changes, and to prevent conflicts between [automatically assigned identifiers](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/auto_identifiers.md).
--
--  It uses the widely compatible [header attributes](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/attributes.md) syntax:
--
--  ```markdown
--  ## Syntax {#sec-contributing-markup}
--  ```
--
--  ::: {.note}
--  NixOS option documentation does not support headings in general.
--  :::
--
--- []{#ssec-contributing-markup-anchors-inline}
--  **Inline anchors**, which allow linking arbitrary place in the text (e.g. individual list items, sentences…).
--
--  They are defined using a hybrid of the link syntax with the attributes syntax known from headings, called [bracketed spans](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/bracketed_spans.md):
--
--  ```markdown
--  - []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGAppsHook` will prepend it to `XDG_DATA_DIRS`.
--  ```
--
--- []{#ssec-contributing-markup-automatic-links}
--  If you **omit a link text** for a link pointing to a section, the text will be substituted automatically. For example, `[](#chap-contributing)` will result in [](#chap-contributing).
--
--  This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/using/syntax.html#targets-and-cross-referencing).
--
--- []{#ssec-contributing-markup-inline-roles}
--  If you want to link to a man page, you can use `` {manpage}`nix.conf(5)` ``, which will turn into {manpage}`nix.conf(5)`. The references will turn into links when a mapping exists in {file}`doc/manpage-urls.json`.
--
--  A few markups for other kinds of literals are also available:
--
--  - `` {command}`rm -rfi` `` turns into {command}`rm -rfi`
--  - `` {env}`XDG_DATA_DIRS` `` turns into {env}`XDG_DATA_DIRS`
--  - `` {file}`/etc/passwd` `` turns into {file}`/etc/passwd`
--  - `` {option}`networking.useDHCP` `` turns into {option}`networking.useDHCP`
--  - `` {var}`/etc/passwd` `` turns into {var}`/etc/passwd`
--
--  These literal kinds are used mostly in NixOS option documentation.
--
--  This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#roles-an-in-line-extension-point). Though, the feature originates from [reStructuredText](https://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html#role-manpage) with slightly different syntax.
--
--- []{#ssec-contributing-markup-admonitions}
--  **Admonitions**, set off from the text to bring attention to something.
--
--  It uses pandoc’s [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
--
--  ```markdown
--  ::: {.warning}
--  This is a warning
--  :::
--  ```
--
--  which renders as
--
--  > ::: {.warning}
--  > This is a warning.
--  > :::
--
--  The following are supported:
--
--    - [`caution`](https://tdg.docbook.org/tdg/5.0/caution.html)
--    - [`important`](https://tdg.docbook.org/tdg/5.0/important.html)
--    - [`note`](https://tdg.docbook.org/tdg/5.0/note.html)
--    - [`tip`](https://tdg.docbook.org/tdg/5.0/tip.html)
--    - [`warning`](https://tdg.docbook.org/tdg/5.0/warning.html)
--
--- []{#ssec-contributing-markup-definition-lists}
--  [**Definition lists**](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/definition_lists.md), for defining a group of terms:
--
--  ```markdown
--  pear
--  :   green or yellow bulbous fruit
--
--  watermelon
--  :   green fruit with red flesh
--  ```
--
--  which renders as
--
--  > pear
--  > :   green or yellow bulbous fruit
--  >
--  > watermelon
--  > :   green fruit with red flesh
-+This section has been moved to [doc/README.md](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md).
+ Each package should be stored in its own directory somewhere in the `pkgs/` tree, i.e. in `pkgs/category/subcategory/.../pkgname`. Below are some rules for picking the right category for a package. Many packages fall under several categories; what matters is the _primary_ purpose of a package. For example, the `libxml2` package builds both a library and some tools; but it’s a library foremost, so it goes under `pkgs/development/libraries`.
