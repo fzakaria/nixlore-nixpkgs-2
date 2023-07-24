@@ -1,27 +1,49 @@
 From: "nviets" <nathan.viets@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] updated yarn files and package.json. thanks @b-rodrigues
-Date: Mon, 24 Jul 2023 23:51:14 +0000
-Message-ID: <245269.patch.26cedb9b7ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] Almost build. Working through quarto issues
+Date: Mon, 24 Jul 2023 23:51:15 +0000
+Message-ID: <245269.patch.c6474277afd2@nixpkgs.nixlore.dev>
 In-Reply-To: <245269@nixpkgs.nixlore.dev>
 References: <245269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245269/commits/26cedb9b7ecc037a20a95216e0e6b8bb6933a372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245269/commits/c6474277afd279d4cfbea6308f15ca930fa14c4a
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/editors/rstudio/package.json |   94 +-
- pkgs/applications/editors/rstudio/yarn.lock   | 8300 +++++++++++------
- .../applications/editors/rstudio/yarndeps.nix | 8162 +++++++++++-----
- 3 files changed, 11474 insertions(+), 5082 deletions(-)
+ pkgs/applications/editors/rstudio/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-[nixlore: this patch is 1005338 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/rstudio/package.json b/pkgs/applications/editors/rstudio/package.json
-diff --git a/pkgs/applications/editors/rstudio/yarn.lock b/pkgs/applications/editors/rstudio/yarn.lock
-diff --git a/pkgs/applications/editors/rstudio/yarndeps.nix b/pkgs/applications/editors/rstudio/yarndeps.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/26cedb9b7ecc037a20a95216e0e6b8bb6933a372.patch
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+index 6616a4597a1c..4d9b3651c658 100644
+--- a/pkgs/applications/editors/rstudio/default.nix
++++ b/pkgs/applications/editors/rstudio/default.nix
+@@ -137,9 +137,9 @@ in
+     patches = [
+       ./r-location.patch
+       ./clang-location.patch
+-      #./use-system-node.patch
++      ./use-system-node.patch
+       ./fix-resources-path.patch
+-      #./pandoc-nix-path.patch
++      ./pandoc-nix-path.patch
+       #./remove-quarto-from-generator.patch
+       ./do-not-install-pandoc.patch
+     ];
+@@ -147,11 +147,11 @@ in
+     postPatch = ''
+       substituteInPlace src/cpp/core/r_util/REnvironmentPosix.cpp --replace '@R@' ${R}
+ 
+-#      substituteInPlace src/cpp/CMakeLists.txt \
+-#        --replace 'SOCI_LIBRARY_DIR "/usr/lib"' 'SOCI_LIBRARY_DIR "${soci}/lib"'
++      substituteInPlace src/cpp/CMakeLists.txt \
++        --replace 'SOCI_LIBRARY_DIR "/usr/lib"' 'SOCI_LIBRARY_DIR "${soci}/lib"'
+ 
+       substituteInPlace src/gwt/build.xml \
+-        --replace '../../dependencies/common/node/$\{node.version}' ${nodejs} \
++        --replace '@node@' ${nodejs} \
+         --replace './lib/quarto' ${quartoSrc}
+ 
+       substituteInPlace src/cpp/core/libclang/LibClang.cpp \
