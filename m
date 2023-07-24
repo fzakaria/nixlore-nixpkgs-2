@@ -1,68 +1,39 @@
-From: "Keto" <therealketo@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ldid-procursus: init at 2.1.5-procursus7
-Date: Mon, 24 Jul 2023 02:25:32 +0000
-Message-ID: <245131.patch.112b8fd025fc@nixpkgs.nixlore.dev>
-In-Reply-To: <245131@nixpkgs.nixlore.dev>
-References: <245131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: adopt a few packages that sandro dropped maintainership for
+Date: Mon, 24 Jul 2023 02:32:54 +0000
+Message-ID: <245132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245131/commits/112b8fd025fc76bd2a84fc0b2eec32f66633012e
-X-GitHub-Login: TheRealKeto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245132
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/ldid-procursus/default.nix          | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/tools/ldid-procursus/default.nix
+###### Description of changes
+See https://github.com/NixOS/nixpkgs/pull/245063, these are the ones I don't want them to bitrot.
 
-diff --git a/pkgs/development/tools/ldid-procursus/default.nix b/pkgs/development/tools/ldid-procursus/default.nix
-new file mode 100644
-index 000000000000..52866b041c0c
---- /dev/null
-+++ b/pkgs/development/tools/ldid-procursus/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, libplist
-+, openssl
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ldid-procursus";
-+  version = "2.1.5-procursus7";
-+  src = fetchFromGitHub {
-+    owner = "ProcursusTeam";
-+    repo = "ldid";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-QnSmWY9zCOPYAn2VHc5H+VQXjTCyr0EuosxvKGGpDtQ=";
-+  };
-+  nativeBuildInputs = [ pkg-config libplist openssl ];
-+  stripDebugFlags = [ "--strip-unneeded" ];
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  meta = with lib; {
-+    description = "Put real or fake signatures in a Mach-O binary";
-+    homepage = "https://github.com/ProcursusTeam/ldid";
-+    maintainers = with maintainers; [ keto ];
-+    platforms = platforms.unix;
-+    license = licenses.agpl3Only;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4371f9e00af3..594c2b7cfd81 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41397,6 +41397,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-   };
- 
-+  ldid-procursus = callPackage ../development/tools/ldid-procursus { };
-+
-   xcolor = callPackage ../tools/graphics/xcolor { };
- 
-   xcfun = callPackage ../development/libraries/science/chemistry/xcfun { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245132
+base-commit: c56c6e9ba8c1cb5839add5e29953f00f5a5cebb0
