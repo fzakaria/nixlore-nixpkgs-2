@@ -1,25 +1,15 @@
-From: "AriFordsham" <AriFordsham@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to build behind SSL proxy
-Date: Sun, 23 Jul 2023 16:31:44 +0000
-Message-ID: <201189.c1646883723@nixpkgs.nixlore.dev>
-In-Reply-To: <201189@nixpkgs.nixlore.dev>
-References: <201189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Audiobookshelf package and module
+Date: Mon, 24 Jul 2023 13:47:02 +0000
+Message-ID: <201552.c1647950363@nixpkgs.nixlore.dev>
+In-Reply-To: <201552@nixpkgs.nixlore.dev>
+References: <201552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201189#issuecomment-1646883723
-X-GitHub-Login: AriFordsham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201552#issuecomment-1647950363
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zoranbosnjak It seems the working workaround is to add these lines:
-```
-Environment=NIX_GIT_SSL_CAINFO=/etc/ssl/certs/ca-certificates.crt
-Environment=NIX_SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
-```
-
-To the `[Service]` section of `/etc/systemd/system/nix-daemon.service` and then restarting the machine.
-
-This ensures that derivations that are built under the Nix daemon process get the correct environment variables.
-
-Source: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-918216461
+Hey I created a pr with just the module (and small update to package): [#245184](https://github.com/NixOS/nixpkgs/pull/245184)
