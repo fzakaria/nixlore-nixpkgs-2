@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.okonomiyaki: 1.3.2 -> 1.4.0
-Date: Mon, 24 Jul 2023 22:55:15 +0000
-Message-ID: <245257.patch.cfc43b993366@nixpkgs.nixlore.dev>
-In-Reply-To: <245257@nixpkgs.nixlore.dev>
-References: <245257@nixpkgs.nixlore.dev>
+Subject: Package request: build123d
+Date: Mon, 24 Jul 2023 22:55:58 +0000
+Message-ID: <245258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245257/commits/cfc43b993366f6bed865711a5916d627c4e18ade
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245258
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/okonomiyaki/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/okonomiyaki/default.nix b/pkgs/development/python-modules/okonomiyaki/default.nix
-index f1699e209666..c82b13cc2ee7 100644
---- a/pkgs/development/python-modules/okonomiyaki/default.nix
-+++ b/pkgs/development/python-modules/okonomiyaki/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "okonomiyaki";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "enthought";
-     repo = pname;
--    rev = version;
--    hash = "sha256-eWCOuGtdjBGThAyu15aerclkSWC593VGDPHJ98l30iY=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-MEll1H7l41m8uz2/WK/Ilm7Dubg0uqYwe+ZgakO1aXQ=";
-   };
- 
-   propagatedBuildInputs = [ distro attrs jsonschema six zipfile2 ];
+> Build123d is a python-based, parametric, boundary representation (BREP) modeling framework for 2D and 3D CAD. [...] Build123d could be considered as an evolution of [CadQuery](https://cadquery.readthedocs.io/en/latest/index.html).
+
+As a descendant of cadquery, build123d is based on the same "OCP" Python bindings of the C++ Open Cascade geometry kernel. These are incredibly difficult to package, especially for someone with little Python (let alone nixpkgs Python) background. They are customarily distributed by upstream as precompiled binaries. Several previous attempts at packaging OCP have been made for cadquery; see https://github.com/NixOS/nixpkgs/issues/222736 for context.
+
+I've attempted this in https://github.com/marcus7070/cq-flake/pull/42, but got stuck at an infinite recursion in the Nix expression which I haven't been able to track down.
+
+**Metadata**
+
+* homepage URL: https://build123d.readthedocs.io/en/latest/
+* source URL: https://github.com/gumyr/build123d
+* license: Apache-2.0
+* platforms: unix, darwin(?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245258
