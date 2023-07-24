@@ -1,162 +1,65 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cereal: "revert" update
-Date: Mon, 24 Jul 2023 02:40:39 +0000
-Message-ID: <245133.patch.8ae61f55559b@nixpkgs.nixlore.dev>
-In-Reply-To: <245133@nixpkgs.nixlore.dev>
-References: <245133@nixpkgs.nixlore.dev>
+Subject: Re: Strange nondeterministic boot failure when `boot.initrd.systemd.enable=true`
+Date: Mon, 24 Jul 2023 02:47:36 +0000
+Message-ID: <245089.c1647117621@nixpkgs.nixlore.dev>
+In-Reply-To: <245089@nixpkgs.nixlore.dev>
+References: <245089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245133/commits/8ae61f55559b31daa63f93de0fed2559b5351ac1
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245089#issuecomment-1647117621
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some softwares still need version 1.3.0.
+> I personally use boot.initrd.systemd.emergencyAccess = config.user.users.root.hashedPassword; but this assumes you're using hashedPassword on your regular root account.
 
-Links:
-- https://github.com/NixOS/nixpkgs/commit/fa9859507ba72b72f157b42da4ef0cc89a082074#commitcomment-122454897
----
- pkgs/development/libraries/cereal/1.3.0.nix   | 39 +++++++++++++++++++
- pkgs/development/libraries/cereal/1.3.2.nix   | 31 +++++++++++++++
- pkgs/development/libraries/cereal/default.nix | 31 ---------------
- pkgs/top-level/all-packages.nix               |  4 +-
- 4 files changed, 73 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/development/libraries/cereal/1.3.0.nix
- create mode 100644 pkgs/development/libraries/cereal/1.3.2.nix
- delete mode 100644 pkgs/development/libraries/cereal/default.nix
+I will try this, thanks!
 
-diff --git a/pkgs/development/libraries/cereal/1.3.0.nix b/pkgs/development/libraries/cereal/1.3.0.nix
-new file mode 100644
-index 000000000000..ab438eb6a8bf
---- /dev/null
-+++ b/pkgs/development/libraries/cereal/1.3.0.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cereal";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "USCiLab";
-+    repo = "cereal";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-NwyUVeqXxfdyuDevjum6r8LyNtHa0eJ+4IFd3hLkiEE=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2020-11105.patch";
-+      url = "https://github.com/USCiLab/cereal/commit/f27c12d491955c94583512603bf32c4568f20929.patch";
-+      hash = "sha256-CIkbJ7bAN0MXBhTXQdoQKXUmY60/wQvsdn99FaWt31w=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [ "-DJUST_INSTALL_CEREAL=yes" ];
-+
-+  meta = {
-+    homepage = "https://uscilab.github.io/cereal/";
-+    description = "A header-only C++11 serialization library";
-+    changelog = "https://github.com/USCiLab/cereal/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/development/libraries/cereal/1.3.2.nix b/pkgs/development/libraries/cereal/1.3.2.nix
-new file mode 100644
-index 000000000000..5a44b26426c7
---- /dev/null
-+++ b/pkgs/development/libraries/cereal/1.3.2.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cereal";
-+  version = "1.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "USCiLab";
-+    repo = "cereal";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-HapnwM5oSNKuqoKm5x7+i2zt0sny8z8CePwobz1ITQs=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [ "-DJUST_INSTALL_CEREAL=yes" ];
-+
-+  meta = {
-+    homepage = "https://uscilab.github.io/cereal/";
-+    description = "A header-only C++11 serialization library";
-+    changelog = "https://github.com/USCiLab/cereal/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/development/libraries/cereal/default.nix b/pkgs/development/libraries/cereal/default.nix
-deleted file mode 100644
-index 5a44b26426c7..000000000000
---- a/pkgs/development/libraries/cereal/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, fetchpatch
--, cmake
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "cereal";
--  version = "1.3.2";
--
--  src = fetchFromGitHub {
--    owner = "USCiLab";
--    repo = "cereal";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-HapnwM5oSNKuqoKm5x7+i2zt0sny8z8CePwobz1ITQs=";
--  };
--
--  nativeBuildInputs = [ cmake ];
--
--  cmakeFlags = [ "-DJUST_INSTALL_CEREAL=yes" ];
--
--  meta = {
--    homepage = "https://uscilab.github.io/cereal/";
--    description = "A header-only C++11 serialization library";
--    changelog = "https://github.com/USCiLab/cereal/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ AndersonTorres ];
--    platforms = lib.platforms.all;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 01238171751f..127f3ac3ce45 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -425,7 +425,9 @@ with pkgs;
- 
-   ccal = callPackage ../tools/misc/ccal { };
- 
--  cereal = callPackage ../development/libraries/cereal { };
-+  cereal = cereal_1_3_0;
-+  cereal_1_3_0 = callPackage ../development/libraries/cereal/1.3.0.nix { };
-+  cereal_1_3_2 = callPackage ../development/libraries/cereal/1.3.2.nix { };
- 
-   cdecrypt = callPackage ../development/tools/cdecrypt { };
- 
+@ElvishJerricco Regarding your diagnosis, did you check the full log which I had appended at the bottom of the initial description of this issue?
+
+The events you mentioned seem to be happening like you expect they should:
+
+```
+023-07-23T20:15:03.277858+00:00 wizylap daemon.info systemd-sysroot-fstab-check[680]: /sysroot should be mounted in the initrd, will request daemon-reload.
+2023-07-23T20:15:03.277862+00:00 wizylap daemon.info systemd[1]: Reloading requested from client PID 680 (unit initrd-parse-etc.service)...
+2023-07-23T20:15:03.277865+00:00 wizylap daemon.info systemd[1]: Reloading...
+2023-07-23T20:15:03.277869+00:00 wizylap daemon.info systemd[1]: Reloading finished in 128 ms.
+2023-07-23T20:15:03.277874+00:00 wizylap daemon.info systemd-sysroot-fstab-check[680]: Requesting initrd-fs.target/start/replace...
+2023-07-23T20:15:03.277879+00:00 wizylap daemon.info systemd-sysroot-fstab-check[680]: Requesting swap.target/start/replace...
+2023-07-23T20:15:03.277884+00:00 wizylap daemon.info systemd[1]: initrd-parse-etc.service: Deactivated successfully.
+```
+
+Here we just saw `systemd-sysroot-fstab-check` / `initrd-parse-etc.service` running.
+Immediately afterwards:
+
+```
+2023-07-23T20:15:03.277888+00:00 wizylap daemon.info systemd[1]: Finished Mountpoints Configured in the Real Root.
+2023-07-23T20:15:03.277891+00:00 wizylap daemon.info systemd[1]: Reached target Initrd File Systems.
+2023-07-23T20:15:03.277895+00:00 wizylap daemon.info systemd[1]: Starting NixOS Activation...
+2023-07-23T20:15:03.277900+00:00 wizylap daemon.info initrd-nixos-activation-start[690]: booting system configuration /nix/store/6gzh1m84v0y05ckp5yjmq4xdcliwph4x-nixos-system
+-wizylap-23.05.git.c5683679fda4
+2023-07-23T20:15:03.277905+00:00 wizylap daemon.info initrd-nixos-activation-start[690]: running activation script...
+2023-07-23T20:15:03.277909+00:00 wizylap daemon.info initrd-nixos-activation-start[721]: setting up /etc...
+2023-07-23T20:15:03.277914+00:00 wizylap daemon.info systemd[1]: initrd-nixos-activation.service: Deactivated successfully.
+2023-07-23T20:15:03.277918+00:00 wizylap daemon.info systemd[1]: Finished NixOS Activation.
+```
+
+Here we saw `initrd-nixos-activation` script / service running. Immediately afterwards:
+
+```
+2023-07-23T20:15:03.277921+00:00 wizylap daemon.info systemd[1]: Reached target Initrd Default Target.
+2023-07-23T20:15:03.277926+00:00 wizylap daemon.info systemd[1]: Starting Cleaning Up and Shutting Down Daemons...
+```
+
+Here we saw `initrd.target` being reached and only afterwards did we see `initrd-cleanup.service` starting.
+
+So as far as I can tell there is nothing wrong with any of the issues you mentioned?
+
+I have noticed that after all this has happened, `/sysroot` gets unmounted, then `initrd-switch-root.service` tries to start but fails because the `os-release` file is missing inside `/sysroot`.
+
+I have also noticed that in those boots where I don't experience this issue, `/sysroot` does not get unmounted before `initrd-switch-root.service` starts.
+
+But the other mountpoints such as `/sysroot/{dev,run,...}` always do get unmounted just before `initrd-switch-root.service` starts, whether I experience this issue or not.
+
+I don't know what is causing `/sysroot` to get unmounted, though. I have enabled the `rd.systemd.log_level=debug`  kernel parameter so when I experience this issue again, I will provide more verbose logs.
