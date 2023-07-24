@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Mon, 24 Jul 2023 13:00:16 +0000
-Message-ID: <244326.rc1272231164@nixpkgs.nixlore.dev>
-In-Reply-To: <244326.rc1271554746@nixpkgs.nixlore.dev>
-References: <244326@nixpkgs.nixlore.dev> <244326.rc1271554746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 0.6.21 -> 0.6.23
+Date: Mon, 24 Jul 2023 13:13:03 +0000
+Message-ID: <244454.c1647887082@nixpkgs.nixlore.dev>
+In-Reply-To: <244454@nixpkgs.nixlore.dev>
+References: <244454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1272231164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244454#issuecomment-1647887082
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rtfm/default.nix b/pkgs/applications/misc/rtfm/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +, gobject-introspection
-> +, desktopToDarwinBundle
-> +, webkitgtk_6_0
-> +, sqlite
-> +, gi-crystal
-> +}:
-> +let
-> +  gtk-docs = callPackage ./gtk-docs.nix { };
+Hey @emilazy :) I applied your patch and indeed the package now builds, though for some reason the nixos tests fail on x86_64-darwin: [logs here](https://logs.ofborg.org/?attempt_id=01b47dbd-cf01-4199-89bc-9e3d69abaf08&key=nixos%2Fnixpkgs.244454).
 
-normally we inherit into passthru so that overriding passthru is not changing things
+Any experience with this sort of error? Thank you!
+
+EDIT: Okay, figured it out. Thanks anyway!
