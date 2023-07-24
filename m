@@ -1,15 +1,24 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echidna: 2.0.5 -> 2.1.0
-Date: Fri, 21 Jul 2023 18:15:51 +0000
-Message-ID: <224837.closed.1689963351@nixpkgs.nixlore.dev>
-In-Reply-To: <224837@nixpkgs.nixlore.dev>
-References: <224837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wooting: update udev rules
+Date: Mon, 24 Jul 2023 20:36:17 +0000
+Message-ID: <225055.rc1272728619@nixpkgs.nixlore.dev>
+In-Reply-To: <225055.rc1249566859@nixpkgs.nixlore.dev>
+References: <225055@nixpkgs.nixlore.dev> <225055.rc1249566859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224837
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225055#discussion_r1272728619
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/hardware/wooting.nix b/nixos/modules/hardware/wooting.nix
+> @@ -2,8 +2,15 @@
+>  
+>  with lib;
+>  {
+> -  options.hardware.wooting.enable =
+> -    mkEnableOption (lib.mdDoc "support for Wooting keyboards");
+> +  options.hardware.wooting.enable = mkOption {
+
+Done.
