@@ -1,45 +1,29 @@
-From: "figsoda" <figsoda@pm.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] repgrep: 0.14.1 -> 0.14.2
-Date: Mon, 24 Jul 2023 13:39:10 +0000
-Message-ID: <245181.patch.048928fa014f@nixpkgs.nixlore.dev>
-In-Reply-To: <245181@nixpkgs.nixlore.dev>
-References: <245181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_qgnomeplatform:_0.8.4_=E2=86=92_0.9.1?=
+Date: Mon, 24 Jul 2023 13:39:45 +0000
+Message-ID: <245166.c1647937013@nixpkgs.nixlore.dev>
+In-Reply-To: <245166@nixpkgs.nixlore.dev>
+References: <245166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245181/commits/048928fa014fdeb76c65e0b96a3b8a6b03b11f66
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245166#issuecomment-1647937013
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/acheronfail/repgrep/compare/0.14.1...0.14.2
+Ah forgot to test Pantheon...
 
-Changelog: https://github.com/acheronfail/repgrep/blob/0.14.2/CHANGELOG.md
+### Pantheon
+
+GSettings backend is used.
+
+elementary provides gtk.css & gtk-dark.css for each of their themes, and does not have theme which has `-dark` in its name. And it use `io.elementary.settings-daemon.prefers-color-scheme` to manage color scheme, so fcitx5-config-qt is always light for me unless I start to set `QT_STYLE_OVERRIDE`.
+
+https://github.com/NixOS/nixpkgs/assets/20080233/f6733cc5-6d85-4361-b7a7-c9a31c27937a
+
 ---
- pkgs/tools/text/repgrep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/text/repgrep/default.nix b/pkgs/tools/text/repgrep/default.nix
-index d732687b342c..5bce7d2f2b92 100644
---- a/pkgs/tools/text/repgrep/default.nix
-+++ b/pkgs/tools/text/repgrep/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "repgrep";
--  version = "0.14.1";
-+  version = "0.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "acheronfail";
-     repo = "repgrep";
-     rev = version;
--    hash = "sha256-B3p1h1A8To7yDdioTr7d+C4/231YA7F45QKnzPb0AZs=";
-+    hash = "sha256-sclBzv3F3M3oARRm0cNg/ABomzfgbDp0cFOXkRYjGEY=";
-   };
- 
--  cargoHash = "sha256-V2jsH48QavHlCQQ3w3IoqlgOkY3SKXwVYhoa4KURruk=";
-+  cargoHash = "sha256-o6pF32sNiDuCjsBaa5beZyFCv1PoqALZOhAb0GF0XyQ=";
- 
-   nativeBuildInputs = [
-     asciidoctor
+I think I would consider (at least) the cinnamon one as a blocker, since the default experience is not good :upside_down_face: (Luckily since qgnomeplatform is shipped by default on Fedora Cinnamon, I think doing tests shouldn't be hard...)
+
+Edit: ~~Oh a bad (good?) news is Fedora Cinnamon 38 does not ship xdg-desktop-portal-xapp by default (it does have cinnamon 5.8 after upgrade), it has to be manually installed so I don't think many Fedora users are affected...~~ They are affected since it is the gsettings backend...
