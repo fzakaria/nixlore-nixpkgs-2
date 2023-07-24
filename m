@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/soft-serve: init
-Date: Sun, 23 Jul 2023 22:37:41 +0000
-Message-ID: <242467.rc1271570107@nixpkgs.nixlore.dev>
-In-Reply-To: <242467.rc1262973156@nixpkgs.nixlore.dev>
-References: <242467@nixpkgs.nixlore.dev> <242467.rc1262973156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zigHook: init
+Date: Mon, 24 Jul 2023 00:03:04 +0000
+Message-ID: <242397.rc1271586389@nixpkgs.nixlore.dev>
+In-Reply-To: <242397.rc1271482882@nixpkgs.nixlore.dev>
+References: <242397@nixpkgs.nixlore.dev> <242397.rc1271482882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242467#discussion_r1271570107
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242397#discussion_r1271586389
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/soft-serve/default.nix b/pkgs/servers/soft-serve/default.nix
-> @@ -19,9 +19,16 @@ buildGoModule rec {
+> diff --git a/pkgs/development/compilers/zig/hook.nix b/pkgs/development/compilers/zig/hook.nix
+> @@ -0,0 +1,16 @@
 > [...]
-> +  };
 > +
->    postInstall = ''
->      wrapProgram $out/bin/soft \
-> -      --prefix PATH : "${lib.makeBinPath [ git ]}"
-> +      --prefix PATH : "${lib.makeBinPath [
-> +        git
-> +        bash # For commit hook
+> +makeSetupHook {
+> +  name = "zig-setup-hook";
+> +
+> +  propagatedBuildInputs = [ zig ];
+> +
+> +  meta = {
+> +    description = "A setup hook for using Zig compiler in Nixpkgs";
 
-then that's actually fine
+I'll keep.
