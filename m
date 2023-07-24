@@ -1,16 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsCross.armv7l-hf-multiplatform.fail2ban`
-Date: Mon, 24 Jul 2023 19:58:39 +0000
-Message-ID: <243132.c1648522891@nixpkgs.nixlore.dev>
-In-Reply-To: <243132@nixpkgs.nixlore.dev>
-References: <243132@nixpkgs.nixlore.dev>
+Subject: Re: vscode: fails to find libGLESv2.so.2, which causes gpu acceleration to be disabled
+Date: Mon, 24 Jul 2023 20:13:09 +0000
+Message-ID: <243372.c1648540101@nixpkgs.nixlore.dev>
+In-Reply-To: <243372@nixpkgs.nixlore.dev>
+References: <243372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243132#issuecomment-1648522891
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243372#issuecomment-1648540101
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix in https://github.com/NixOS/nixpkgs/pull/228139
-> we also somehow get a correctly spliced python in nativeBuildInputs for free
+I can't get it to work with vscode sadly.
+
+`vscode = super.vscode.overrideAttrs (super: {
+	libPath = lib.makeLibraryPath [pkgs.libglvnd];
+});`
