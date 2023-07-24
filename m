@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyslurm: 23.2.1 -> 23.2.2
-Date: Mon, 24 Jul 2023 03:09:52 +0000
-Message-ID: <245134.patch.15b3b8065c6b@nixpkgs.nixlore.dev>
-In-Reply-To: <245134@nixpkgs.nixlore.dev>
-References: <245134@nixpkgs.nixlore.dev>
+Subject: Re: Strange nondeterministic boot failure when `boot.initrd.systemd.enable=true`
+Date: Mon, 24 Jul 2023 03:31:11 +0000
+Message-ID: <245089.c1647145766@nixpkgs.nixlore.dev>
+In-Reply-To: <245089@nixpkgs.nixlore.dev>
+References: <245089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245134/commits/15b3b8065c6b29810eceff554b128ab5961c7095
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245089#issuecomment-1647145766
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyslurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>  In summary, `initrd-cleanup.service` runs the `systemctl isolate` command, which in turn seems to be stopping the `sysroot.mount` unit (but only sometimes, for some reason), because nothing seems to prevent it from doing so?
 
-diff --git a/pkgs/development/python-modules/pyslurm/default.nix b/pkgs/development/python-modules/pyslurm/default.nix
-index e9848a3ad824..52649fed6710 100644
---- a/pkgs/development/python-modules/pyslurm/default.nix
-+++ b/pkgs/development/python-modules/pyslurm/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyslurm";
--  version = "23.2.1";
-+  version = "23.2.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     repo = "pyslurm";
-     owner = "PySlurm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EYXVkQGe5A+fmzcBdhMnALzX8k7hxaCYsL1Ehrikme4=";
-+    hash = "sha256-M8seh5pkw2OTiDU4O96D0Lg3+FrlB2w4ehy53kSxyoU=";
-   };
- 
-   buildInputs = [ cython slurm ];
+Actually, there may be something that should be preventing it from being unmounted.
+
+So, the full command is `systemctl --no-block isolate initrd-switch-root.target` and `initrd-switch-root.target` seems to have a `Want=initrd-root-fs.target` as a dependency.
+
+The `initrd-root-fs.target` unit does not seem to depend on `sysroot.mount` unit explicitly, but the `systemd.special` man page says the following:
+
+```
+      initrd-root-fs.target
+           systemd-fstab-generator(3) automatically adds dependencies of type Before= to the sysroot.mount unit, which is generated from the kernel command line's root=
+           setting (or equivalent).
+```
+
+So now there are 2 additional questions:
+1. Does the `systemctl isolate` command consider a `Before=` option to be a dependency that shouldn't be stopped?
+2. Is `systemd-fstab-generator` correctly generating this dependency?
+
+Regarding the second question, my kernel command line does not have a `root=` parameter, so perhaps this is the issue?
