@@ -1,43 +1,38 @@
-From: "Gianmarco Gargiulo" <me@gianmarco.gg>
+From: "dnkmmr69420" <dnkmmr69420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gogs: fix deprecations for 0.13.0
-Date: Mon, 24 Jul 2023 19:43:26 +0000
-Message-ID: <245233.patch.b34a51f5a7ec@nixpkgs.nixlore.dev>
-In-Reply-To: <245233@nixpkgs.nixlore.dev>
-References: <245233@nixpkgs.nixlore.dev>
+Subject: [Bug] Steam Proton games default back to the old xcursor
+Date: Mon, 24 Jul 2023 19:44:31 +0000
+Message-ID: <245234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245233/commits/b34a51f5a7ec2b7f57ed291fee7852f03634a409
-X-GitHub-Login: gianmarcogg03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245234
+X-GitHub-Login: dnkmmr69420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed APP_NAME to BRAND_NAME, DB_TYPE to TYPE and PASSWD to PASSWORD.
----
- nixos/modules/services/misc/gogs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-index fa172ed277dc..dabcdc486688 100644
---- a/nixos/modules/services/misc/gogs.nix
-+++ b/nixos/modules/services/misc/gogs.nix
-@@ -6,16 +6,16 @@ let
-   cfg = config.services.gogs;
-   opt = options.services.gogs;
-   configFile = pkgs.writeText "app.ini" ''
--    APP_NAME = ${cfg.appName}
-+    BRAND_NAME = ${cfg.appName}
-     RUN_USER = ${cfg.user}
-     RUN_MODE = prod
- 
-     [database]
--    DB_TYPE = ${cfg.database.type}
-+    TYPE = ${cfg.database.type}
-     HOST = ${cfg.database.host}:${toString cfg.database.port}
-     NAME = ${cfg.database.name}
-     USER = ${cfg.database.user}
--    PASSWD = #dbpass#
-+    PASSWORD = #dbpass#
-     PATH = ${cfg.database.path}
- 
-     [repository]
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `programs.steam.enable = true;` to `/etc/nixos/configuration.nix`
+2. Rebuild NixOS
+3. Set up steam and its games
+4. Run a game using steam proton experimental
+5. You see that the older xcursor is used instead of the desktop default, only happens in Steam Proton games.
+
+### Expected behavior
+The default DE cursor is used for Proton
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/104856296/5183fd09-1017-466c-a75c-6717fadb908c)
+
+### Additional context
+- I am using this on an NVIDIA system. Same thing happens for both XOrg and Wayland
+
+- This also happens using the steam runtime as well
+
+### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245234
