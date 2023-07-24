@@ -1,41 +1,35 @@
-From: "inyourfoss" <inyourfoss@users.noreply.github.com>
+From: "matt" <gnumber13@e.mail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] alsa-scarlett-gui: fixed desktop entry
-Date: Mon, 24 Jul 2023 23:12:48 +0000
-Message-ID: <245260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] alsa-scarlett-gui: fixed desktop entry
+Date: Mon, 24 Jul 2023 23:12:49 +0000
+Message-ID: <245260.patch.963dff04b9cb@nixpkgs.nixlore.dev>
+In-Reply-To: <245260@nixpkgs.nixlore.dev>
+References: <245260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245260/commits/963dff04b9cb24669ad859bd3e7fc58dae105c35
 X-GitHub-Login: inyourfoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed desktop entry of the app so that it shows up in the menu. 
-
-###### Description of changes
-In place search and replace was implemented in the postInstall phase using sed.
-
-@SebTM as requested the solution now is all in one file.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixed desktop entry of the app so that it shows up in the menu.
+In place search and replace was implemented in the postInstall phase
+using sed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245260
-base-commit: 916f31cd84c79b83ded53f491c846ee86c2341e8
+ pkgs/applications/audio/alsa-scarlett-gui/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/audio/alsa-scarlett-gui/default.nix b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
+index 80db9e85d3db..19a19d85609d 100644
+--- a/pkgs/applications/audio/alsa-scarlett-gui/default.nix
++++ b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
+@@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
+   sourceRoot = "source/src";
+   nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
+   buildInputs = [ gtk4 alsa-lib ];
++  postInstall = ''
++      sed -Ei "s/(Exec\s?=\s?).*/\1alsa-scarlett-gui\nTryExec=alsa-scarlett-gui/" $out/share/applications/vu.b4.${pname}.desktop
++  '';
+ 
+   # causes redefinition of _FORTIFY_SOURCE
+   hardeningDisable = [ "fortify3" ];
