@@ -1,19 +1,15 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `/run/wrappers` not mounted when `boot.initrd.systemd.enable = true`
-Date: Mon, 24 Jul 2023 01:21:44 +0000
-Message-ID: <244737.c1647057553@nixpkgs.nixlore.dev>
-In-Reply-To: <244737@nixpkgs.nixlore.dev>
-References: <244737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.piccolo-theme: 0.15.0 -> 0.16.1
+Date: Mon, 24 Jul 2023 01:27:34 +0000
+Message-ID: <244820.merged.1690162054@nixpkgs.nixlore.dev>
+In-Reply-To: <244820@nixpkgs.nixlore.dev>
+References: <244820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244737#issuecomment-1647057553
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244820
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are the requested logs:
-
-[log3.txt](https://github.com/NixOS/nixpkgs/files/12140776/log3.txt)
-
-Thanks!
+Merged into master as ca881a531015148e914176a627b3bcd5982a8fdb.
