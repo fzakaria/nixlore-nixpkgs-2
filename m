@@ -1,32 +1,32 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/gnome: Default qt.style to "none"
-Date: Mon, 24 Jul 2023 10:22:31 +0000
-Message-ID: <245166.patch.5ace915ee4d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/qt: Add qqc2-desktop-style when using qgnomeplatform
+Date: Mon, 24 Jul 2023 10:22:32 +0000
+Message-ID: <245166.patch.ba4e683e0bb6@nixpkgs.nixlore.dev>
 In-Reply-To: <245166@nixpkgs.nixlore.dev>
 References: <245166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245166/commits/5ace915ee4d1948ca2f00689e2483ae6dd2208dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245166/commits/ba4e683e0bb67c3e6966f2167ced61d443775140
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows us to follow system-wide dark preference when possible.
+This is needed for QtQuick Controls 2 applications integration.
 ---
- nixos/modules/services/x11/desktop-managers/gnome.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/config/qt.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 5d950f7d7fc5..9df5b7165170 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -356,7 +356,7 @@ in
-       qt = {
-         enable = mkDefault true;
-         platformTheme = mkDefault "gnome";
--        style = mkDefault "adwaita";
-+        style = mkDefault "none";
-       };
- 
-       networking.networkmanager.enable = mkDefault true;
+diff --git a/nixos/modules/config/qt.nix b/nixos/modules/config/qt.nix
+index 2f0245f0fa90..77444f405be9 100644
+--- a/nixos/modules/config/qt.nix
++++ b/nixos/modules/config/qt.nix
+@@ -18,6 +18,8 @@ let
+       pkgs.adwaita-qt
+       pkgs.qgnomeplatform-qt6
+       pkgs.adwaita-qt6
++      # https://github.com/FedoraQt/QGnomePlatform/commit/2c3bd4019b61e1abf46bdcc547cf4683e7b9e5ba
++      pkgs.libsForQt5.qqc2-desktop-style
+     ]
+     else if isQtStyle then [ pkgs.libsForQt5.qtstyleplugins pkgs.qt6Packages.qt6gtk2 ]
+     else if isQt5ct then [ pkgs.libsForQt5.qt5ct pkgs.qt6Packages.qt6ct ]
