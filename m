@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jsbeautifier: 1.14.8 -> 1.14.9
-Date: Mon, 24 Jul 2023 21:16:24 +0000
-Message-ID: <245241.patch.7a59cd3dc9a0@nixpkgs.nixlore.dev>
-In-Reply-To: <245241@nixpkgs.nixlore.dev>
-References: <245241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.opentelemetry: unified the source code
+Date: Mon, 24 Jul 2023 21:16:26 +0000
+Message-ID: <245210.rc1272764293@nixpkgs.nixlore.dev>
+In-Reply-To: <245210.patch.24ea314e2dc5@nixpkgs.nixlore.dev>
+References: <245210@nixpkgs.nixlore.dev> <245210.patch.24ea314e2dc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245241/commits/7a59cd3dc9a0a1353b835ed2c563a0e8ca09d5b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245210#discussion_r1272764293
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsbeautifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-common/default.nix
+> @@ -1,26 +1,20 @@
+> [...]
+>  , opentelemetry-sdk
+>  , opentelemetry-test-utils
+>  , pytestCheckHook
+>  }:
+>  
+> -buildPythonPackage rec {
+> +buildPythonPackage {
+> +  inherit (opentelemetry-api) version src;
 
-diff --git a/pkgs/development/python-modules/jsbeautifier/default.nix b/pkgs/development/python-modules/jsbeautifier/default.nix
-index 94d67e131c04..4cd2a2886d6c 100644
---- a/pkgs/development/python-modules/jsbeautifier/default.nix
-+++ b/pkgs/development/python-modules/jsbeautifier/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "jsbeautifier";
--  version = "1.14.8";
-+  version = "1.14.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1MTiY6Qt1hlK+52+VHEL48VgRJLL7D6JyS3ZhRP5i58=";
-+    hash = "sha256-xzjrw2tHvZTkym3RepAEw8x07a1YLKHWDg5dWUWmPLk=";
-   };
- 
-   propagatedBuildInputs = [
+Ah I see!
