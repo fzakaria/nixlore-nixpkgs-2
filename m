@@ -1,35 +1,16 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_scheherazade-new:_3.300_=E2=86=92_4.000?=
-Date: Mon, 24 Jul 2023 05:12:05 +0000
-Message-ID: <245144.patch.0082f033363f@nixpkgs.nixlore.dev>
-In-Reply-To: <245144@nixpkgs.nixlore.dev>
-References: <245144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tpm2-pytss: fixup build
+Date: Mon, 24 Jul 2023 05:25:52 +0000
+Message-ID: <245139.c1647230448@nixpkgs.nixlore.dev>
+In-Reply-To: <245139@nixpkgs.nixlore.dev>
+References: <245139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245144/commits/0082f033363f82f9129c34d9d371d5b1ce771114
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245139#issuecomment-1647230448
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/scheherazade/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/data/fonts/scheherazade/default.nix b/pkgs/data/fonts/scheherazade/default.nix
-index 9960248b0d75..ffaf8aeb7824 100644
---- a/pkgs/data/fonts/scheherazade/default.nix
-+++ b/pkgs/data/fonts/scheherazade/default.nix
-@@ -1,10 +1,11 @@
--{ lib, stdenvNoCC, fetchzip, version ? "3.300" }:
-+{ lib, stdenvNoCC, fetchzip, version ? "4.000" }:
- 
- let
-   new = lib.versionAtLeast version "3.000";
-   hash = {
-     "2.100" = "sha256-d2UyOOOnmE1afCwyIrM1bL3lQC7XRwh03hzetk/4V30=";
-     "3.300" = "sha256-LaaA6DWAE2dcwVVX4go9cJaiuwI6efYbPk82ym3W3IY=";
-+    "4.000" = "sha256-FhgHlHCfojIl3Y11EDYhNTmLYwQ60OrwnA9nbZbZGJE=";
-   }."${version}";
-   pname = "scheherazade${lib.optionalString new "-new"}";
- in
+That also works, but I don't know if that's worth it.
+This only patches the preprocessor call used to "auto detect" the types pytss wants to bind to. I'm afraid that `hardeningDisable` will also disable fortify of the newly built objects (there is an `_libtpm2_pytss.abi3.so` used for ffi).
