@@ -1,27 +1,27 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Mon, 24 Jul 2023 20:56:05 +0000
-Message-ID: <244941.rc1272747712@nixpkgs.nixlore.dev>
-In-Reply-To: <244941.rc1272673577@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev> <244941.rc1272673577@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 21:05:38 +0000
+Message-ID: <244941.rc1272755666@nixpkgs.nixlore.dev>
+In-Reply-To: <244941.rc1272679075@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev> <244941.rc1272679075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1272747712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1272755666
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/hedgedoc.nix b/nixos/tests/hedgedoc.nix
-> @@ -8,20 +8,22 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+> @@ -1,1001 +1,254 @@
 > [...]
->        services = {
->          hedgedoc = {
->            enable = true;
-> -          settings.dbURL = "postgres://hedgedoc:\${DB_PASSWORD}@localhost:5432/hedgedocdb";
-> +          settings.db = {
-> +            dialect = "postgres";
-> +            user = "hedgedoc";
-> +            password = "\${DB_PASSWORD}";
+>    # versionAtLeast statement remains set to 21.03 for backwards compatibility.
+>    # See https://github.com/NixOS/nixpkgs/pull/108899 and
+>    # https://github.com/NixOS/rfcs/blob/master/rfcs/0080-nixos-release-schedule.md.
+> -  name = if versionAtLeast config.system.stateVersion "21.03"
+> +  name =
+> +    if versionAtLeast config.system.stateVersion "21.03"
+>      then "hedgedoc"
+>      else "codimd";
 
-:sweat_smile: :+1:
+Also, what's the deal with the `else` being indented 3 spaces for 2 space indendation? Is it like semi-indented, but just not quite?
