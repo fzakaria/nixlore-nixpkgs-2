@@ -1,64 +1,40 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "elwin" <elwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otus-lisp: init at 2.4
-Date: Mon, 24 Jul 2023 08:39:20 +0000
-Message-ID: <245156.patch.cb589b7ec81b@nixpkgs.nixlore.dev>
-In-Reply-To: <245156@nixpkgs.nixlore.dev>
-References: <245156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add franz/kafka
+Date: Mon, 24 Jul 2023 09:00:46 +0000
+Message-ID: <245157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245156/commits/cb589b7ec81b51498f92b916441e8163221319ed
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245157
+X-GitHub-Login: elwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/otus-lisp/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/compilers/otus-lisp/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/otus-lisp/default.nix b/pkgs/development/compilers/otus-lisp/default.nix
-new file mode 100644
-index 000000000000..5338734e6c6d
---- /dev/null
-+++ b/pkgs/development/compilers/otus-lisp/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, fetchFromGitHub, xxd }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "otus-lisp";
-+  version = "2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "yuriy-chumak";
-+    repo = "ol";
-+    rev = version;
-+    sha256 = "sha256-+6qH1BhvMkuG2rUOfo9qMjMjhCib9KONQTBWS27c3Ts=";
-+  };
-+
-+  nativeBuildInputs = [ xxd ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = {
-+    description = "A purely functional dialect of Lisp";
-+    homepage = "https://yuriy-chumak.github.io/ol/";
-+    license = with lib.licenses; [ mit lgpl3Only ]; # dual licensed
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ nagy ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 71be4c50eee4..c798c7b5b55e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3122,6 +3122,8 @@ with pkgs;
- 
-   owl-lisp = callPackage ../development/compilers/owl-lisp { };
- 
-+  otus-lisp = callPackage ../development/compilers/otus-lisp { };
-+
-   ascii = callPackage ../tools/text/ascii { };
- 
-   asciinema = callPackage ../tools/misc/asciinema { };
+Your Swiss-Army Knife tool for interacting with Kafka
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245157
+base-commit: 1de5c5027b2bd0c3ef698e5e5cf929bc53228639
