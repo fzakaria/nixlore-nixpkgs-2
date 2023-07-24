@@ -1,15 +1,21 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.30.0 -> 2023.32.0
-Date: Mon, 24 Jul 2023 19:25:32 +0000
-Message-ID: <242017.merged.1690226732@nixpkgs.nixlore.dev>
-In-Reply-To: <242017@nixpkgs.nixlore.dev>
-References: <242017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: init at 3.71.16
+Date: Mon, 24 Jul 2023 19:26:56 +0000
+Message-ID: <241992.rc1272663971@nixpkgs.nixlore.dev>
+In-Reply-To: <241992.patch.f88c7b0f71c0@nixpkgs.nixlore.dev>
+References: <241992@nixpkgs.nixlore.dev> <241992.patch.f88c7b0f71c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241992#discussion_r1272663971
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5a10826f653e91ef7d3161f6387f9730268d4ba.
+> diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, mkDerivation, fetchurl, appimageTools, imagemagick, libsecret, ... }:
+
+```suggestion
+{ lib, mkDerivation, fetchurl, appimageTools, imagemagick, libsecret }:
+```
