@@ -1,15 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 243 -> 245
-Date: Mon, 24 Jul 2023 22:25:13 +0000
-Message-ID: <244169.r1544372432@nixpkgs.nixlore.dev>
-In-Reply-To: <244169@nixpkgs.nixlore.dev>
-References: <244169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fonts: rename fonts.fonts option to fonts.packages, other cleanups
+Date: Mon, 24 Jul 2023 22:55:31 +0000
+Message-ID: <244332.rc1272835546@nixpkgs.nixlore.dev>
+In-Reply-To: <244332.rc1272719875@nixpkgs.nixlore.dev>
+References: <244332@nixpkgs.nixlore.dev> <244332.rc1272719875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244169#pullrequestreview-1544372432
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244332#discussion_r1272835546
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found in the context of the diff: `Note: when upgrading this package, please run the list-missing-tools.sh script as described below!`
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -121,6 +121,8 @@
+>  
+>  - `buildGoModule` `go-modules` attrs have been renamed to `goModules`.
+>  
+> +- The `fonts.fonts` option has been renamed to `fonts.packages`.
+
+derp
