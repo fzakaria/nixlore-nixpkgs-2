@@ -1,27 +1,40 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "jamesla" <jamesla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/image: systemd-repart based GPT image builder
-Date: Mon, 24 Jul 2023 23:09:20 +0000
-Message-ID: <245250.rc1272842560@nixpkgs.nixlore.dev>
-In-Reply-To: <245250.rc1272825364@nixpkgs.nixlore.dev>
-References: <245250@nixpkgs.nixlore.dev> <245250.rc1272825364@nixpkgs.nixlore.dev>
+Subject: parallels-guest.nix clipboard intermittently broken
+Date: Mon, 24 Jul 2023 23:09:59 +0000
+Message-ID: <245259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250#discussion_r1272842560
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245259
+X-GitHub-Login: jamesla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/appliance-gpt-image.nix b/nixos/tests/appliance-gpt-image.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +    imports = [ ../modules/image/gpt.nix ];
-> +
-> +    virtualisation.directBoot.enable = false;
-> +    virtualisation.mountHostNixStore = false;
-> +    virtualisation.useEFIBoot = true;
-> +
-> +    # Disable boot loaders because we install one "manually".
-> +    boot.loader.grub.enable = false;
+### Describe the bug
+Two copies of parallels clipboard manager daemon `prlcp` are started when installing parallels guest tools via the following:
 
-Cool, let's remove this once https://github.com/NixOS/nixpkgs/pull/244907 lands.
+```nix
+hardware.parallels = {
+  enable = true;
+};
+```
+
+This creates a race condition with the clipboard which is both slow and non-performant as well as sometimes not copying or pasting and requiring you to hit copy or paste twice.
+
+Temporary workaround appears to be:
+
+```
+ps -A | grep prlcp
+kill %id of second prlcp%
+```
+
+I am unsure how to resolve in the nix package so posting it here.
+
+I've also reproduced this on a seperate fresh machine that has nothing installed but nixos and prltools.`
+
+Duplicate processes here:
+
+![image](https://github.com/NixOS/nixpkgs/assets/5243178/d0a8dced-cb32-4dbe-9a52-936efb46e8e4)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245259
