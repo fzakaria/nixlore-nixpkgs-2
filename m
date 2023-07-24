@@ -1,27 +1,15 @@
-From: "dummy987654321" <dummy987654321@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] split uboot initrds into own builds
-Date: Mon, 24 Jul 2023 15:31:05 +0000
-Message-ID: <182853.rc1272427758@nixpkgs.nixlore.dev>
-In-Reply-To: <182853.patch.32ea13d58ef4@nixpkgs.nixlore.dev>
-References: <182853@nixpkgs.nixlore.dev> <182853.patch.32ea13d58ef4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: include dev output as header path hint
+Date: Mon, 24 Jul 2023 18:31:13 +0000
+Message-ID: <182918.merged.1690223473@nixpkgs.nixlore.dev>
+In-Reply-To: <182918@nixpkgs.nixlore.dev>
+References: <182918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182853#discussion_r1272427758
-X-GitHub-Login: dummy987654321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182918
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
-> @@ -44,35 +44,17 @@ in
-> [...]
->  }: runCommand name {
->    compress = "${_compressorExecutable} ${lib.escapeShellArgs _compressorArgsReal}";
->    passthru = {
->      compressorExecutableFunction = _compressorFunction;
->      compressorArgs = _compressorArgsReal;
->    };
->  
-> -  inherit extension makeUInitrd uInitrdArch prepend;
-
-I believe `inherit extension prepend;` is missing
+Merged into staging as 5867d146dc9d43a430141139ee1e64d57b7d9e10.
