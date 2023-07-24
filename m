@@ -1,27 +1,42 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 24 Jul 2023 22:01:36 +0000
-Message-ID: <245243.rc1272800725@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.rc1272792485@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.rc1272792485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wallust: refactor src fetching
+Date: Mon, 24 Jul 2023 22:15:08 +0000
+Message-ID: <245248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1272800725
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245248
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -61,16 +239,103 @@ Pull requests should not be squash merged in order to keep complete commit messa
-> [...]
-> +- If you created a branch based on your current NixOS, [rebase](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) your branch against current `master`.
-> +
-> +- Push your changes to your fork of nixpkgs.
-> +- Create the pull request
-> +
-> +(pushing, creating a pull request, select the right branch (link to above section))
-> +
-> +When pull requests are made, our tooling automation bot,
+Since the wallust project is hosted on Codeberg, it is possible to use an specific fetcher, i. e., `fetchFromGitea`.
 
-In that case, let's not write more things like the `(optional) ` ? :D
+###### Description of changes
+
+Change the derivation to use `fetchFromGitea` instead of `fetchgit`.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245248
+base-commit: 795819f91576b7f722480a4011efe0249cc03445
