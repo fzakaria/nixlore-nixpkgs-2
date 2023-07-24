@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ilspycmd: init at 8.0
-Date: Mon, 24 Jul 2023 10:17:33 +0000
-Message-ID: <244761.c1647626870@nixpkgs.nixlore.dev>
-In-Reply-To: <244761@nixpkgs.nixlore.dev>
-References: <244761@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.40.3_=E2=86=92_2.40.4?=
+Date: Mon, 24 Jul 2023 10:20:16 +0000
+Message-ID: <244728.r1543157379@nixpkgs.nixlore.dev>
+In-Reply-To: <244728@nixpkgs.nixlore.dev>
+References: <244728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244761#issuecomment-1647626870
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244728#pullrequestreview-1543157379
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2458
+Reviewed-by: drupol <drupol@users.noreply.github.com>
