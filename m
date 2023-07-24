@@ -1,17 +1,15 @@
-From: "gradientvera" <gradientvera@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] programs.steam: add localNetworkGameTransfers.openFirewall option
-Date: Sun, 23 Jul 2023 11:04:43 +0000
-Message-ID: <235274.r1542229601@nixpkgs.nixlore.dev>
-In-Reply-To: <235274@nixpkgs.nixlore.dev>
-References: <235274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.mousepad: allow to disable polkit
+Date: Mon, 24 Jul 2023 04:15:10 +0000
+Message-ID: <235360.c1647172115@nixpkgs.nixlore.dev>
+In-Reply-To: <235360@nixpkgs.nixlore.dev>
+References: <235360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235274#pullrequestreview-1542229601
-X-GitHub-Login: gradientvera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235360#issuecomment-1647172115
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gradientvera <gradientvera@users.noreply.github.com>
+The main difference is that it won't depend on `polkit`.
