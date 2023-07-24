@@ -1,41 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.xenstore-tool:_fix_for_OCaml_?= =?utf-8?q?=E2=89=A5_5.0?=
-Date: Mon, 24 Jul 2023 06:21:43 +0000
-Message-ID: <245150.patch.bec97a4401e1@nixpkgs.nixlore.dev>
-In-Reply-To: <245150@nixpkgs.nixlore.dev>
-References: <245150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driversi686Linux.mesa: 23.1.3 -> 23.1.4
+Date: Mon, 24 Jul 2023 06:24:11 +0000
+Message-ID: <245141.closed.1690179851@nixpkgs.nixlore.dev>
+In-Reply-To: <245141@nixpkgs.nixlore.dev>
+References: <245141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245150/commits/bec97a4401e179358f875e1d3593d0b64aeb7853
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245141
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/xenstore-tool/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/xenstore-tool/default.nix b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-index b3c8c241ae41..e75a2036642f 100644
---- a/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-@@ -1,13 +1,15 @@
--{ buildDunePackage, xenstore_transport, xenstore, lwt }:
-+{ buildDunePackage, camlp-streams, xenstore_transport, xenstore, lwt }:
- 
- buildDunePackage {
-   pname = "xenstore-tool";
- 
-   inherit (xenstore_transport) src version;
- 
--  duneVersion = "3";
-+  postPatch = ''
-+    substituteInPlace cli/dune --replace 'libraries ' 'libraries camlp-streams '
-+  '';
- 
--  buildInputs = [ xenstore_transport xenstore lwt ];
-+  buildInputs = [ camlp-streams xenstore_transport xenstore lwt ];
- 
-   meta = xenstore_transport.meta // {
-     description = "Command line tool for interfacing with xenstore";
+Closed without merging.
