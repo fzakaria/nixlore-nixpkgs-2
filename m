@@ -1,17 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
-Date: Mon, 24 Jul 2023 01:22:31 +0000
-Message-ID: <241558.c1647058074@nixpkgs.nixlore.dev>
-In-Reply-To: <241558@nixpkgs.nixlore.dev>
-References: <241558@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 06:34:56 +0000
+Message-ID: <241558.rc1271809241@nixpkgs.nixlore.dev>
+In-Reply-To: <241558.rc1271538972@nixpkgs.nixlore.dev>
+References: <241558@nixpkgs.nixlore.dev> <241558.rc1271538972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558#issuecomment-1647058074
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558#discussion_r1271809241
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I think I've addressed all of your comments, but let me know if there is something that you think should be addressed differently.
+> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+> @@ -0,0 +1,204 @@
+> [...]
+> +    hash = "sha256-oG97GwehyBWjWXzDqyfj+x2mAfM6OQhYKdA3j0Rv8Vs=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace \
+> +        "mdit-py-plugins<=0.3.3" \
+> +        "mdit-py-plugins"
 
-I've also just tested to make sure this actually works.
+isn't that what `pythonRelaxDeps = [ ];` is for?
