@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xlambein" <xlambein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs dired-x.info is not symlinked in profile
-Date: Mon, 24 Jul 2023 06:16:55 +0000
-Message-ID: <242394.closed.1690179415@nixpkgs.nixlore.dev>
-In-Reply-To: <242394@nixpkgs.nixlore.dev>
-References: <242394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlr-which-key: init at 0.1.0
+Date: Mon, 24 Jul 2023 07:00:19 +0000
+Message-ID: <242456.c1647326208@nixpkgs.nixlore.dev>
+In-Reply-To: <242456@nixpkgs.nixlore.dev>
+References: <242456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242394
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242456#issuecomment-1647326208
+X-GitHub-Login: xlambein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks @majiru ! 😊
