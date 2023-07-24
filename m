@@ -1,42 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CODEOWNERS: add ajoseph for kernel/manual-config.nix
-Date: Mon, 24 Jul 2023 04:30:34 +0000
-Message-ID: <245137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CODEOWNERS: add ajoseph for kernel/manual-config.nix
+Date: Mon, 24 Jul 2023 04:30:35 +0000
+Message-ID: <245137.patch.0310e3c7ac01@nixpkgs.nixlore.dev>
+In-Reply-To: <245137@nixpkgs.nixlore.dev>
+References: <245137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245137/commits/0310e3c7ac017b9fb2600ef90f7141e4f0e67a41
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+It is hard to get people to test changes to our kernel expression on
+anything other than x86_64 and aarch64 before merging changes.
 
-It is hard to get people to test changes to our kernel expression on anything other than x86_64 and aarch64 before merging changes.
-
-Therefore, I would like to be notified of PRs opened agains this file, so that I can hopefully catch breakage before it is merged, rather than afterwards.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Therefore, I would like to be notified of PRs opened agains this
+file, so that I can hopefully catch breakage before it is merged,
+rather than afterwards.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245137
-base-commit: 5e424292851e9c10004600453db18bde587aaa84
+ .github/CODEOWNERS | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 73523dee3167..c15fccd28f81 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -313,3 +313,6 @@ nixos/lib/make-single-disk-zfs-image.nix  @raitobezarius
+ nixos/lib/make-multi-disk-zfs-image.nix   @raitobezarius
+ nixos/modules/tasks/filesystems/zfs.nix   @raitobezarius
+ nixos/tests/zfs.nix                       @raitobezarius
++
++# Linux Kernel
++pkgs/os-specific/linux/kernel/manual-config.nix   @amjoseph-nixpkgs
