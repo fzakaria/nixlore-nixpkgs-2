@@ -1,40 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_qgnomeplatform:_0.8.4_=E2=86=92_0.9.1?=
-Date: Mon, 24 Jul 2023 13:01:54 +0000
-Message-ID: <245166.c1647869834@nixpkgs.nixlore.dev>
-In-Reply-To: <245166@nixpkgs.nixlore.dev>
-References: <245166@nixpkgs.nixlore.dev>
+Subject: Re: gccStdenv on Darwin broken (locally?)
+Date: Mon, 24 Jul 2023 13:09:03 +0000
+Message-ID: <245167.c1647881057@nixpkgs.nixlore.dev>
+In-Reply-To: <245167@nixpkgs.nixlore.dev>
+References: <245167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245166#issuecomment-1647869834
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245167#issuecomment-1647881057
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Observations:
+I think I know what the problem is, but it doesn’t make sense to me. The stdenv rework included a change to make use of response files conditional based on the size of `ARG_MAX`. acme-client builds locally for me because I’m on aarch64-darwin (where it’s large enough not to need response files). _However_, if I manually force it to use a response file …
 
-### GNOME
+```console
+$ NIX_CC_USE_RESPONSE_FILE=1 gcc
+ld: unknown option: -fPIC
+collect2: error: ld returned 1 exit status
+```
 
-`QT_LOGGING_RULES="qt.qpa.qgnomeplatform*=true"` says `xdg-desktop-portal` backend is used.
-
-A matrix of no-preference, prefer-dark color scheme & Adwaita, Adwaita-dark gtk theme with no QT_STYLE_OVERRIDE set:
-
-| ![](https://github.com/NixOS/nixpkgs/assets/20080233/1705811b-a0fd-4204-a568-da1ffffd5a69) | ![](https://github.com/NixOS/nixpkgs/assets/20080233/47ce0807-77c2-474c-9022-3e4d8a9fe4b3) | ![](https://github.com/NixOS/nixpkgs/assets/20080233/b96d419d-6330-4fb1-8261-b3c4a9b498bf) | ![](https://github.com/NixOS/nixpkgs/assets/20080233/30898563-c096-452a-9ed9-456ea3cfae06)
-|---|---|---|---|
-
-However, when setting `QT_STYLE_OVERRIDE=adwaita` under prefer-dark color scheme and Adwaita gtk theme, things seem to mess up, you have to use `QT_STYLE_OVERRIDE=adwaita-dark` or unset the variable to make the entire view go dark.
-
-https://github.com/NixOS/nixpkgs/assets/20080233/3d5045c7-6e4e-4041-8bcf-af24661a905d
-
-### Cinnamon
-
-`QT_LOGGING_RULES="qt.qpa.qgnomeplatform*=true"` says GSettings backend is used, I saw https://github.com/FedoraQt/QGnomePlatform/blob/0.9.1/src/common/gnomesettings.cpp#L85
-
-In Cinnamon 5.8 when changing appearance, [both GTK theme and dark mode preference](https://github.com/linuxmint/cinnamon/commit/0f9ef1688556e61413e56419e50e59812eae5a11) will update. With a first look things sound good, but looking at the logs only gtk-theme gsetting property change are detected, and after restarting fcitx5-config-qt was messed up like the previous screenshot. I might do a Fedora Cinnamon installation later to confirm this, but I don't think it knows `org.x.apps.portal`. A workaround is manually `gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'`
-
-### Xfce
-
-GSettings backend is used.
-
-I got `qt.qpa.qgnomeplatform: Could not find color scheme  ""` warnings on both Qt5, Qt6 apps. Things look the simplest here. When GTK theme contains "-dark", prefer dark theme (shown in the debug outputs) will be true.
+If I hack up the cc-wrapper script to put the response file in a file, it works. Does GCC not support response files when they’re created via process substitution?
