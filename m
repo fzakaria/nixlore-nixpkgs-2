@@ -1,28 +1,29 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-wide: make rust jemalloc-sys use nixpkgs jemalloc build
-Date: Mon, 24 Jul 2023 07:36:53 +0000
-Message-ID: <243324.rc1271865161@nixpkgs.nixlore.dev>
-In-Reply-To: <243324.rc1271558247@nixpkgs.nixlore.dev>
-References: <243324@nixpkgs.nixlore.dev> <243324.rc1271558247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
+Date: Mon, 24 Jul 2023 08:10:40 +0000
+Message-ID: <243071.rc1271899829@nixpkgs.nixlore.dev>
+In-Reply-To: <243071.rc1271574263@nixpkgs.nixlore.dev>
+References: <243071@nixpkgs.nixlore.dev> <243071.rc1271574263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243324#discussion_r1271865161
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#discussion_r1271899829
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jemalloc/rust.nix b/pkgs/development/libraries/jemalloc/rust.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+> @@ -45,14 +46,24 @@ stdenv.mkDerivation rec {
 > [...]
-> +  postFixup = ''
-> +    touch $out/rust-jemalloc
-> +  '';
+> +  ] ++ lib.optional doCheck [
+> +    "-DINDI_BUILD_UNITTESTS=ON"
+> +    "-DINDI_BUILD_INTEGTESTS=ON"
+>    ];
+>  
+> +  checkInputs = [ gtest ];
 > +
-> +  setupHook = writeText "setup-hook.sh" ''
-> +    addRustJemalloc () {
-> +      if test -f "$1/rust-jemalloc"; then
-> +        export JEMALLOC_OVERRIDE="$1/lib/libjemalloc${stdenv.hostPlatform.extensions.library}"
+> +  doCheck = true;
 
-If you look at the options passed `pkgs/development/libraries/jemalloc/default.nix`, they are applying more fixes specifically for arm 32-bit, x86 darwin, and enabling up to 64K pagesize.
-We could pass all of these options, but  then it gets more complicated to keep them in sync, compared to just one JEMALLOC_OVERRIDE.
+Isn't this the default behavior already?
+
+https://github.com/NixOS/nixpkgs/blob/d75ba3d7a2b5c4952f89f498e435cb5648c0f0cb/pkgs/stdenv/generic/make-derivation.nix#L171
