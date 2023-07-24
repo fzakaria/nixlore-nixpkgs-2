@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setzer: 55 -> 56
-Date: Mon, 24 Jul 2023 17:33:00 +0000
-Message-ID: <244420.c1648325501@nixpkgs.nixlore.dev>
-In-Reply-To: <244420@nixpkgs.nixlore.dev>
-References: <244420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.batisteo.vscode-django: init at 1.10.0
+Date: Mon, 24 Jul 2023 19:14:27 +0000
+Message-ID: <244510.r1544102494@nixpkgs.nixlore.dev>
+In-Reply-To: <244510@nixpkgs.nixlore.dev>
+References: <244510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244420#issuecomment-1648325501
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244510#pullrequestreview-1544102494
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2462
+Reviewed-by: drupol <drupol@users.noreply.github.com>
