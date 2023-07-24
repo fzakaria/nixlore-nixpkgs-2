@@ -1,23 +1,38 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xeus-zmq: init at 1.1.0
-Date: Mon, 24 Jul 2023 10:39:44 +0000
-Message-ID: <244775.c1647661139@nixpkgs.nixlore.dev>
-In-Reply-To: <244775@nixpkgs.nixlore.dev>
-References: <244775@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.aarch64-multiplatform.gcc13 (and other cross-builds) fail to build due to gcc version mismatch
+Date: Mon, 24 Jul 2023 10:55:24 +0000
+Message-ID: <244871.c1647684025@nixpkgs.nixlore.dev>
+In-Reply-To: <244871@nixpkgs.nixlore.dev>
+References: <244871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244775#issuecomment-1647661139
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244871#issuecomment-1647684025
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for explaining @AndersonTorres ! I appreciate the review, and I'll make these changes if you insist. But I'd like to lodge a slight protest at this way of effecting change. I've been in this situation before:
+So, this is basically a special case of a more general problem with nixpkgs:
 
-* Someone has an idea for a new best practice for the codebase.
-* A formal style guide or RFC ratifying this best practice has not yet been adopted by the community,
-* But a reviewer wants some new code to adopt the new practice anyway.
+- https://github.com/NixOS/nixpkgs/issues/245168
 
-This has the effect that the PR gets landed and is "weird" and at odds with the large previously existing codebase. And yet it doesn't actually save any work in the long term, since at some point someone will have to do things the "right way" by doing a full treewide change, presumably by automated means. And who knows, maybe the community will not end up adopting the practice and we'll have introduced divergence into the codebase for nothing.
+For this *particular* case, the solution -- for now -- is to not use `pkgsCross` for this.  Instead, instantiate `nixpkgs` explicitly, passing an overlay.  In other words, instead of
 
-I say all this without making any comment on the specific merits of the proposals, though of course they're debatable. And I salute efforts to improve the codebase. I just think it's better for new code to favor consistency with existing code and for new practices to be introduced via a proper process.
+```
+nix-instantiate . -A pkgsCross.aarch64-multiplatform.gcc13
+```
+
+you should use https://github.com/NixOS/nixpkgs/pull/245169 and
+
+```
+nix-instantiate . -A gcc13 \
+  --argstr crossSystem "aarch64-linux" \
+  --arg overlays '[(final: prev: final.lib.optionalAttrs (with prev.stdenv; hostPlatform!=targetPlatform) { default-gcc-version = 13; })]'
+```
+
+The important part here is that `gcc.libc.stdenv.cc.cc.version` needs to exactly match `gcc.version`.  In prose, this means that the `glibc` which is passed as the `libc` argument to `gcc` must have been compiled by exactly the same version of `gcc`.  This is because `glibc` is linked against the `libgcc` that came from the `gcc` that compiled it.
+
+- We meet this requirement in the native bootstrap by using the same source code for both `xgcc` and `gcc`.
+- We meet this requirement in a `(build==host)!=target` compiler by using the same `gcc` for both `gccWithoutTargetLibc` and `gcc`.
+
+However for a `build!=(host==target)` compiler *which is not the default gcc version*, the final compiler will be a non-default version, but we have no way to tell `pkgsCross` to compile it using something other than the default version (i.e. https://github.com/NixOS/nixpkgs/issues/245168).  So we don't have any way to satisfy the requirement.  So the best we can do for now is to simply *change the default*.
