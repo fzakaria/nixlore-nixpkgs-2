@@ -1,15 +1,20 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazz2: 2.0.0 -> 2.1.0
-Date: Mon, 24 Jul 2023 14:41:31 +0000
-Message-ID: <245173.merged.1690209691@nixpkgs.nixlore.dev>
-In-Reply-To: <245173@nixpkgs.nixlore.dev>
-References: <245173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] jabref: fix gapps wrapper
+Date: Mon, 24 Jul 2023 14:43:24 +0000
+Message-ID: <245190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245173
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245190
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5f01f3983899d2a6a6c53c89d41260e70de609b.
+Bot-based backport to `release-23.05`, triggered by a label in #242513.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245190
+base-commit: d772b59d1acbeee128b6f1c2c51130754a226d02
