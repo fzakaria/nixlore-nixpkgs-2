@@ -1,12 +1,12 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxKernel.kernels.linux_zen: 6.4.2-zen1 -> 6.4.6-zen1
-Date: Mon, 24 Jul 2023 20:21:12 +0000
-Message-ID: <245237.patch.6e5d526c5eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.4.2-lqx1 -> 6.4.6-lqx1
+Date: Mon, 24 Jul 2023 20:21:13 +0000
+Message-ID: <245237.patch.760bd2acfa68@nixpkgs.nixlore.dev>
 In-Reply-To: <245237@nixpkgs.nixlore.dev>
 References: <245237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245237/commits/6e5d526c5eb1e78c8d37cfbece9b5a035e995a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245237/commits/760bd2acfa68857b0190362985e9f9fa70ed9074
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 9455f887dd28..4d82d3001a21 100644
+index 4d82d3001a21..91250611ef98 100644
 --- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,9 +4,9 @@ let
-   # comments with variant added for update script
-   # ./update-zen.py zen
-   zenVariant = {
--    version = "6.4.2"; #zen
-+    version = "6.4.6"; #zen
-     suffix = "zen1"; #zen
--    sha256 = "1swd3y97w55wh9vl6k1bsrx6fqi6b6ssbw306h87nxn36xwzx8cd"; #zen
-+    sha256 = "0vsdqyb5416004dq0r03q2j6x3z8lw7a9632ji6acjhc5rd84s6a"; #zen
-     isLqx = false;
+@@ -11,9 +11,9 @@ let
    };
    # ./update-zen.py lqx
+   lqxVariant = {
+-    version = "6.4.2"; #lqx
++    version = "6.4.6"; #lqx
+     suffix = "lqx1"; #lqx
+-    sha256 = "14hr88lbwm2pz3knw6nxlahdk4pwwb4ya63mrd7zg7g1x2xhfb59"; #lqx
++    sha256 = "1xz2z1smy7xmwkc0l23nabz7sgbp8ipkcbxhnb91azql006mz80h"; #lqx
+     isLqx = true;
+   };
+   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
