@@ -1,587 +1,359 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/42] CONTRIBUTING.md: Move sections around
-Date: Mon, 24 Jul 2023 21:20:24 +0000
-Message-ID: <245243.patch.b069d2dfec73@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/42] pkgs/README.md: Minor header and link fixes
+Date: Mon, 24 Jul 2023 21:20:25 +0000
+Message-ID: <245243.patch.e6307807a8c8@nixpkgs.nixlore.dev>
 In-Reply-To: <245243@nixpkgs.nixlore.dev>
 References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/b069d2dfec737e0d22b8daa52bc2d6aac3e910ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/e6307807a8c84243b3bb2468660d5422a250b261
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I'm totally getting lazy with the commits, but it's really hard and
-takes a long time..
 ---
- CONTRIBUTING.md | 432 +++++++++++++++++++++++++-----------------------
- 1 file changed, 223 insertions(+), 209 deletions(-)
+ pkgs/README.md | 123 +++++++++++++++++++++++++------------------------
+ 1 file changed, 63 insertions(+), 60 deletions(-)
 
-diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index 7e4ae122f518..933fb0e2efe2 100644
---- a/CONTRIBUTING.md
-+++ b/CONTRIBUTING.md
-@@ -8,6 +8,7 @@ Additionally this document assumes that you already know how to use GitHub and G
- If that's not the case, we recommend learning about it first [here](https://docs.github.com/en/get-started/quickstart/hello-world).
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 055c8e76a5c4..2f8ad026484a 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -13,15 +13,15 @@ See the [CONTRIBUTING.md](../CONTRIBUTING.md) document for more general informat
+   - `release*.nix`, [`make-tarball.nix`](./top-level/make-tarball.nix), [`packages-config.nix`](./top-level/packages-config.nix), [`metrics.nix`](./top-level/metrics.nix), [`nixpkgs-basic-release-checks.nix`](./top-level/nixpkgs-basic-release-checks.nix): Entry-points and utilities used by Hydra for continuous integration
+ - [`development`](./development)
+   - `*-modules`, `*-packages`, `*-pkgs`: Package definitions for nested package sets
+-  - All other directories loosely categorise top-level package definitions, see [category hierarchy](#category-hierarchy)
++  - All other directories loosely categorise top-level package definitions, see [category hierarchy][categories]
+ - [`build-support`](./build-support): [Builders](https://nixos.org/manual/nixpkgs/stable/#part-builders)
+   - `fetch*`: [Fetchers](https://nixos.org/manual/nixpkgs/stable/#chap-pkgs-fetchers)
+ - [`stdenv`](./stdenv): [Standard environment](https://nixos.org/manual/nixpkgs/stable/#part-stdenv)
+ - [`pkgs-lib`](./pkgs-lib): Definitions for utilities that need packages but are not needed for packages
+ - [`test`](./test): Tests not directly associated with any specific packages
+-- All other directories loosely categorise top-level packages definitions, see [category hierarchy](#category-hierarchy)
++- All other directories loosely categorise top-level packages definitions, see [category hierarchy][categories]
  
- ## Overview
-+[overview]: #overview
+-## Quick Start to Adding a Package {#chap-quick-start}
++## Quick Start to Adding a Package
  
- This file contains general contributing information, but individual parts also have more specific information to them in their respective `README.md` files, linked here:
- - [`lib`](./lib/README.md): Sources and documentation of the [library functions](https://nixos.org/manual/nixpkgs/stable/#chap-functions)
-@@ -16,7 +17,10 @@ This file contains general contributing information, but individual parts also h
- - [`doc`](./doc/README.md): Sources and infrastructure for the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/)
- - [`nixos`](./nixos/README.md): Implementation of [NixOS](https://nixos.org/manual/nixos/stable/)
+ To add a package to Nixpkgs:
  
--## How to propose a change
-+# How to's
-+
-+## How to create pull requests
-+[pr-create]: #how-to-create-pull-requests
- 
- This section describes in some detail how changes can be made and proposed with pull requests.
- 
-@@ -30,7 +34,7 @@ This section describes in some detail how changes can be made and proposed with
- 
- 1. Figure out the branch that should be used for this change by going through [this section][branch].
-    If in doubt use `master`, that's where most changes should go.
--   This can be changed later by [rebasing][rebasing].
-+   This can be changed later by [rebasing][rebase].
- 
- 2. Create and switch to a new Git branch, ideally such that:
-    - The name of the branch hints at the change you'd like to implement, e.g. `update-hello`.
-@@ -56,12 +60,12 @@ This section describes in some detail how changes can be made and proposed with
- 
- 3. Make the desired changes in the local Nixpkgs repository using an editor of your choice.
-    Make sure to:
--   - Adhere to both the [general code conventions](#code-conventions), and the code conventions specific to the part you're making changes to.
--     See the [overview section](#overview) for more specific information.
-+   - Adhere to both the [general code conventions][code-conventions], and the code conventions specific to the part you're making changes to.
-+     See the [overview section][overview] for more specific information.
-    - Test the changes.
--     See the [overview section](#overview) for more specific information.
-+     See the [overview section][overview] for more specific information.
-    - If necessary, document the change.
--     See the [overview section](#overview) for more specific information.
-+     See the [overview section][overview] for more specific information.
- 
- 4. Commit your changes using `git commit`.
-    Make sure to adhere to the [commit conventions](#commit-conventions).
-@@ -81,7 +85,7 @@ This section describes in some detail how changes can be made and proposed with
+@@ -32,7 +32,7 @@ To add a package to Nixpkgs:
+    $ cd nixpkgs
     ```
  
- 6. [Create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request#creating-the-pull-request) from the new branch in your Nixpkgs fork to the upstream Nixpkgs repository.
--   Use the branch from step 2 as the pull requests base branch, you can change this later by [rebasing][rebasing] if necessary.
-+   Use the branch from step 2 as the pull requests base branch.
-    Go through the [pull request template](#pull-request-template) in the pre-filled default description.
+-2. Find a good place in the Nixpkgs tree to add the Nix expression for your package. For instance, a library package typically goes into `pkgs/development/libraries/pkgname`, while a web browser goes into `pkgs/applications/networking/browsers/pkgname`. See [](#sec-organisation) for some hints on the tree organisation. Create a directory for your package, e.g.
++2. Find a good place in the Nixpkgs tree to add the Nix expression for your package. For instance, a library package typically goes into `pkgs/development/libraries/pkgname`, while a web browser goes into `pkgs/applications/networking/browsers/pkgname`. See the [category hierarchy section][categories] for some hints on the tree organisation. Create a directory for your package, e.g.
  
- 7. Respond to review comments, potential CI failures and potential merge conflicts by updating the pull request.
-@@ -107,56 +111,83 @@ This section describes in some detail how changes can be made and proposed with
-      git push --force-with-lease
-      ```
+    ```ShellSession
+    $ mkdir pkgs/development/libraries/libfoo
+@@ -47,35 +47,35 @@ To add a package to Nixpkgs:
  
--### Which branch to use
--[branch]: #which-branch-to-use
-+   - If you need to change the base branch of the pull request, you can do so by [rebasing][rebase].
+    You can have a look at the existing Nix expressions under `pkgs/` to see how it’s done. Here are some good ones:
  
--Most changes should go to the `master` branch, but sometimes other branches should be used instead.
--Use the following decision process to figure out which one it should be:
-+8. If your pull request is merged and [acceptable for releases][release-acceptable] you may [backport][pr-backport] the pull request.
+-   - GNU Hello: [`pkgs/applications/misc/hello/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/hello/default.nix). Trivial package, which specifies some `meta` attributes which is good practice.
++   - GNU Hello: [`pkgs/applications/misc/hello/default.nix`](applications/misc/hello/default.nix). Trivial package, which specifies some `meta` attributes which is good practice.
  
--Is the change [acceptable for releases][release-acceptable] and do you wish to have the change in the release?
--- No: Use the `master` branch, do not backport the pull request.
--- Yes: Can the change be implemented the same way on the `master` and release branches?
--  For example, a packages major version might differ between the `master` and release branches, such that separate security patches are required.
--  - Yes: Use the `master` branch and [backport the pull request](#backporting-changes).
--  - No: Create separate pull requests to the `master` and `release-XX.YY` branches.
-+### Pull request template
-+[pr-template]: #pull-request-template
+-   - GNU cpio: [`pkgs/tools/archivers/cpio/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/archivers/cpio/default.nix). Also a simple package. The generic builder in `stdenv` does everything for you. It has no dependencies beyond `stdenv`.
++   - GNU cpio: [`pkgs/tools/archivers/cpio/default.nix`](tools/archivers/cpio/default.nix). Also a simple package. The generic builder in `stdenv` does everything for you. It has no dependencies beyond `stdenv`.
  
--Furthermore, if the change causes a [mass rebuild][mass-rebuilds], use the appropriate staging branch instead:
--- Mass rebuilds to `master` should go to `staging` instead.
--- Mass rebuilds to `release-XX.YY` should go to `staging-XX.YY` instead.
-+The pull request template helps determine what steps have been made for a contribution so far, and will help guide maintainers on the status of a change. The motivation section of the PR should include any extra details the title does not address and link any existing issues related to the pull request.
+-   - GNU Multiple Precision arithmetic library (GMP): [`pkgs/development/libraries/gmp/5.1.x.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gmp/5.1.x.nix). Also done by the generic builder, but has a dependency on `m4`.
++   - GNU Multiple Precision arithmetic library (GMP): [`pkgs/development/libraries/gmp/5.1.x.nix`](development/libraries/gmp/5.1.x.nix). Also done by the generic builder, but has a dependency on `m4`.
  
--See [staging](#staging) for more details about such changes propagate between the branches.
-+When a PR is created, it will be pre-populated with some checkboxes detailed below:
+-   - Pan, a GTK-based newsreader: [`pkgs/applications/networking/newsreaders/pan/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/newsreaders/pan/default.nix). Has an optional dependency on `gtkspell`, which is only built if `spellCheck` is `true`.
++   - Pan, a GTK-based newsreader: [`pkgs/applications/networking/newsreaders/pan/default.nix`](applications/networking/newsreaders/pan/default.nix). Has an optional dependency on `gtkspell`, which is only built if `spellCheck` is `true`.
  
--#### Changes acceptable for releases
--[release-acceptable]: #changes-acceptable-for-releases
-+#### Tested using sandboxing
+-   - Apache HTTPD: [`pkgs/servers/http/apache-httpd/2.4.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/http/apache-httpd/2.4.nix). A bunch of optional features, variable substitutions in the configure flags, a post-install hook, and miscellaneous hackery.
++   - Apache HTTPD: [`pkgs/servers/http/apache-httpd/2.4.nix`](servers/http/apache-httpd/2.4.nix). A bunch of optional features, variable substitutions in the configure flags, a post-install hook, and miscellaneous hackery.
  
--Only changes to supported releases may be accepted.
--The oldest supported release (`YYMM`) can be found using
-+When sandbox builds are enabled, Nix will setup an isolated environment for each build process. It is used to remove further hidden dependencies set by the build environment to improve reproducibility. This includes access to the network during the build outside of `fetch*` functions and files outside the Nix store. Depending on the operating system access to other resources are blocked as well (ex. inter process communication is isolated on Linux); see [sandbox](https://nixos.org/nix/manual/#conf-sandbox) in Nix manual for details.
-+
-+Sandboxing is not enabled by default in Nix due to a small performance hit on each build. In pull requests for [nixpkgs](https://github.com/NixOS/nixpkgs/) people are asked to test builds with sandboxing enabled (see `Tested using sandboxing` in the pull request template) because in [Hydra](https://nixos.org/hydra/) sandboxing is also used.
-+
-+Depending if you use NixOS or other platforms you can use one of the following methods to enable sandboxing **before** building the package:
-+
-+- **Globally enable sandboxing on NixOS**: add the following to `configuration.nix`
-+
-+  ```nix
-+  nix.useSandbox = true;
-+  ```
-+
-+- **Globally enable sandboxing on non-NixOS platforms**: add the following to: `/etc/nix/nix.conf`
-+
-+  ```ini
-+  sandbox = true
-+  ```
-+
-+#### Built on platform(s)
-+
-+Many Nix packages are designed to run on multiple platforms. As such, it’s important to let the maintainer know which platforms your changes have been tested on. It’s not always practical to test a change on all platforms, and is not required for a pull request to be merged. Only check the systems you tested the build on in this section.
-+
-+#### Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)
-+
-+Packages with automated tests are much more likely to be merged in a timely fashion because it doesn’t require as much manual testing by the maintainer to verify the functionality of the package. If there are existing tests for the package, they should be run to verify your changes do not break the tests. Tests can only be run on Linux. For more details on writing and running tests, see the [section in the NixOS manual](https://nixos.org/nixos/manual/index.html#sec-nixos-tests).
-+
-+#### Tested compilation of all pkgs that depend on this change using `nixpkgs-review`
-+
-+If you are updating a package’s version, you can use `nixpkgs-review` to make sure all packages that depend on the updated package still compile correctly. The `nixpkgs-review` utility can look for and build all dependencies either based on uncommitted changes with the `wip` option or specifying a GitHub pull request number.
-+
-+Review changes from pull request number 12345:
-+
-+```ShellSession
-+nix-shell -p nixpkgs-review --run "nixpkgs-review pr 12345"
- ```
--nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
-+
-+Alternatively, with flakes (and analogously for the other commands below):
-+
-+```ShellSession
-+nix run nixpkgs#nixpkgs-review -- pr 12345
- ```
+-   - buildMozillaMach: [`pkgs/applications/networking/browser/firefox/common.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox/common.nix). A reusable build function for Firefox, Thunderbird and Librewolf.
++   - buildMozillaMach: [`pkgs/applications/networking/browser/firefox/common.nix`](applications/networking/browsers/firefox/common.nix). A reusable build function for Firefox, Thunderbird and Librewolf.
  
--The release branches should generally not receive any breaking changes, both for the Nix expressions and derivations.
--So these changes are acceptable to backport:
--- New packages, modules and functions
--- Security fixes
--- Package version updates
--  - Patch versions with fixes
--  - Minor versions with new functionality, but no breaking changes
-+Review uncommitted changes:
+-   - JDiskReport, a Java utility: [`pkgs/tools/misc/jdiskreport/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/jdiskreport/default.nix). Nixpkgs doesn’t have a decent `stdenv` for Java yet so this is pretty ad-hoc.
++   - JDiskReport, a Java utility: [`pkgs/tools/misc/jdiskreport/default.nix`](tools/misc/jdiskreport/default.nix). Nixpkgs doesn’t have a decent `stdenv` for Java yet so this is pretty ad-hoc.
  
--In addition, major package version updates with breaking changes are also acceptable for:
--- Services that would fail without up-to-date client software, such as `spotify`, `steam`, and `discord`
--- Security critical applications, such as `firefox` and `chromium`
-+```ShellSession
-+nix-shell -p nixpkgs-review --run "nixpkgs-review wip"
-+```
+-   - XML::Simple, a Perl module: [`pkgs/top-level/perl-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix) (search for the `XMLSimple` attribute). Most Perl modules are so simple to build that they are defined directly in `perl-packages.nix`; no need to make a separate file for them.
++   - XML::Simple, a Perl module: [`pkgs/top-level/perl-packages.nix`](top-level/perl-packages.nix) (search for the `XMLSimple` attribute). Most Perl modules are so simple to build that they are defined directly in `perl-packages.nix`; no need to make a separate file for them.
  
--#### Changes causing mass rebuilds
--[mass-rebuilds]: #changes-causing-mass-rebuilds
-+Review changes from last commit:
+-   - Adobe Reader: [`pkgs/applications/misc/adobe-reader/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/adobe-reader/default.nix). Shows how binary-only packages can be supported. In particular the [builder](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/adobe-reader/builder.sh) uses `patchelf` to set the RUNPATH and ELF interpreter of the executables so that the right libraries are found at runtime.
++   - Adobe Reader: [`pkgs/applications/misc/adobe-reader/default.nix`](applications/misc/adobe-reader/default.nix). Shows how binary-only packages can be supported. In particular the [builder](applications/misc/adobe-reader/builder.sh) uses `patchelf` to set the RUNPATH and ELF interpreter of the executables so that the right libraries are found at runtime.
  
--Which changes cause mass rebuilds is not formally defined.
--In order to help the decision, CI automatically assigns [`rebuild` labels](https://github.com/NixOS/nixpkgs/labels?q=rebuild) to pull requests based on the number of packages they cause rebuilds for.
--As a rule of thumb, if the number of rebuilds is **over 500**, it can be considered a mass rebuild.
--To get a sense for what changes are considered mass rebuilds, see [previously merged pull requests to the staging branches](https://github.com/NixOS/nixpkgs/issues?q=base%3Astaging+-base%3Astaging-next+is%3Amerged).
-+```ShellSession
-+nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
-+```
-+
-+#### Tested execution of all binary files (usually in `./result/bin/`)
-+
-+It’s important to test any executables generated by a build when you change or create a package in nixpkgs. This can be done by looking in `./result/bin` and running any files in there, or at a minimum, the main executable for the package. For example, if you make a change to texlive, you probably would only check the binaries associated with the change you made rather than testing all of them.
-+
-+#### Meets Nixpkgs contribution standards
-+
-+The last checkbox is fits the guidelines in this `CONTRIBUTING.md` file. The contributing document has detailed information on standards the Nix community has for commit messages, reviews, licensing of contributions you make to the project, etc... Everyone should read and understand the standards the community has for contributing before submitting a pull request.
+    Some notes:
  
- ### Rebasing between branches (i.e. from master to staging)
--[rebasing]: #rebasing-between-branches-ie-from-master-to-staging
-+[rebase]: #rebasing-between-branches-ie-from-master-to-staging
+-   - All [`meta`](#chap-meta) attributes are optional, but it’s still a good idea to provide at least the `description`, `homepage` and [`license`](#sec-meta-license).
++   - All [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are optional, but it’s still a good idea to provide at least the `description`, `homepage` and [`license`](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license).
  
- From time to time, changes between branches must be rebased, for example, if the
- number of new rebuilds they would cause is too large for the target branch. When
-@@ -230,30 +261,12 @@ for review, which allows you to sidestep this issue.
- This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.
- ```
+    - You can use `nix-prefetch-url url` to get the SHA-256 hash of source distributions. There are similar commands as `nix-prefetch-git` and `nix-prefetch-hg` available in `nix-prefetch-scripts` package.
  
--## Flow of changes
--
--After a Nixpkgs pull requests is merged, it eventually makes it to the [official Hydra CI](https://hydra.nixos.org/).
--Hydra regularly evaluates and builds Nixpkgs, updating [the official channels](http://channels.nixos.org/) when specific Hydra jobs succeeded.
--See [Nix Channel Status](https://status.nixos.org/) for the current channels and their state.
--Here's a brief overview of the main Git branches and what channels they're used for:
--
--- `master`: The main branch, used for the unstable channels such as `nixpkgs-unstable`, `nixos-unstable` and `nixos-unstable-small`.
--- `release-YY.MM` (e.g. `release-23.05`): The NixOS release branches, used for the stable channels such as `nixos-23.05`, `nixos-23.05-small` and `nixpkgs-23.05-darwin`.
--
--When a channel is updated, a corresponding Git branch is also updated to point to the corresponding commit.
--So e.g. the [`nixpkgs-unstable` branch](https://github.com/nixos/nixpkgs/tree/nixpkgs-unstable) corresponds to the Git commit from the [`nixpkgs-unstable` channel](https://channels.nixos.org/nixpkgs-unstable).
--
--### Releases
--
--Nixpkgs in its entirety is tied to the NixOS release process, which is documented in the [NixOS Release Wiki](https://nixos.github.io/release-wiki/).
--
--See [this section][branch] to know when to use the release branches.
--
--#### Backporting changes
-+## How to backport pull requests
-+[pr-backport]: #how-to-backport-pull-requests
+-   - A list of schemes for `mirror://` URLs can be found in [`pkgs/build-support/fetchurl/mirrors.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/mirrors.nix).
++   - A list of schemes for `mirror://` URLs can be found in [`pkgs/build-support/fetchurl/mirrors.nix`](build-support/fetchurl/mirrors.nix).
  
- Once a pull request has been merged into `master`, a backport pull request to the corresponding `release-YY.MM` branch can be created either automatically or manually.
+-   The exact syntax and semantics of the Nix expression language, including the built-in function, are described in the Nix manual in the [chapter on writing Nix expressions](https://hydra.nixos.org/job/nix/trunk/tarball/latest/download-by-type/doc/manual/#chap-writing-nix-expressions).
++   The exact syntax and semantics of the Nix expression language, including the built-in function, are [described in the Nix manual](https://nixos.org/manual/nix/stable/language/).
  
--##### Automatically backporting changes
-+### Automatically backporting changes
+-4. Add a call to the function defined in the previous step to [`pkgs/top-level/all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix) with some descriptive name for the variable, e.g. `libfoo`.
++4. Add a call to the function defined in the previous step to [`pkgs/top-level/all-packages.nix`](top-level/all-packages.nix) with some descriptive name for the variable, e.g. `libfoo`.
  
- > **Note**
- > You have to be a [Nixpkgs maintainer](./maintainers) to automatically create a backport pull request.
-@@ -262,16 +275,16 @@ Add the [`backport release-YY.MM` label](https://github.com/NixOS/nixpkgs/labels
- This will cause [a GitHub Action](.github/workflows/backport.yml) to open a pull request to the `release-YY.MM` branch a few minutes later.
- This can be done on both open or already merged pull requests.
+    ```ShellSession
+    $ emacs pkgs/top-level/all-packages.nix
+@@ -100,6 +100,7 @@ To add a package to Nixpkgs:
+ 7. Optionally commit the new package and open a pull request [to nixpkgs](https://github.com/NixOS/nixpkgs/pulls), or use [the Patches category](https://discourse.nixos.org/t/about-the-patches-category/477) on Discourse for sending a patch without a GitHub account.
  
--##### Manually backporting changes
-+### Manually backporting changes
+ ## Category Hierarchy
++[categories]: #category-hierarchy
  
--To manually create a backport pull request, follow [the standard pull request process](#how-to-propose-a-change), with these notable differences:
-+To manually create a backport pull request, follow [the standard pull request process][pr-create], with these notable differences:
+ Each package should be stored in its own directory somewhere in the `pkgs/` tree, i.e. in `pkgs/category/subcategory/.../pkgname`. Below are some rules for picking the right category for a package. Many packages fall under several categories; what matters is the _primary_ purpose of a package. For example, the `libxml2` package builds both a library and some tools; but it’s a library foremost, so it goes under `pkgs/development/libraries`.
  
- - Use `release-YY.MM` for the base branch, both for the local branch and the pull request.
-   > **Warning**
-   > Do not use the `nixos-YY.MM` branch, that is a branch pointing to the tested release channel commit
+@@ -279,9 +280,9 @@ A (typically large) program with a distinct user interface, primarily used inter
  
- - Instead of making manually making and committing the changes, use [`git cherry-pick -x`](https://git-scm.com/docs/git-cherry-pick) for each commit from the pull request you'd like to backport.
--  Either `git cherry-pick -x <commit>` when the reason for the backport is obvious (such as minor versions, fixes, etc.), otherwise use `git cherry-pickx -xe <commit>` to add a reason for the backport to the commit message.
-+  Either `git cherry-pick -x <commit>` when the reason for the backport is obvious (such as minor versions, fixes, etc.), otherwise use `git cherry-pick -xe <commit>` to add a reason for the backport to the commit message.
-   Here is [an example](https://github.com/nixos/nixpkgs/commit/5688c39af5a6c5f3d646343443683da880eaefb8) of this.
+ - `misc`
  
-   > **Warning**
-@@ -284,11 +297,77 @@ To manually create a backport pull request, follow [the standard pull request pr
- - When the backport pull request is merged and you have the necessary privileges you can also replace the label `9.needs: port to stable` with `8.has: port to stable` on the original pull request.
-   This way maintainers can keep track of missing backports easier.
- 
--### Staging
-+## How to review pull requests
-+[pr-review]: #how-to-review-pull-requests
-+
-+> **Warning**
-+> The following section is a draft, and the policy for reviewing is still being discussed in issues such as [#11166](https://github.com/NixOS/nixpkgs/issues/11166) and [#20836](https://github.com/NixOS/nixpkgs/issues/20836).
-+
-+The Nixpkgs project receives a fairly high number of contributions via GitHub pull requests. Reviewing and approving these is an important task and a way to contribute to the project.
-+
-+The high change rate of Nixpkgs makes any pull request that remains open for too long subject to conflicts that will require extra work from the submitter or the merger. Reviewing pull requests in a timely manner and being responsive to the comments is the key to avoid this issue. GitHub provides sort filters that can be used to see the [most recently](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc) and the [least recently](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-asc) updated pull requests. We highly encourage looking at [this list of ready to merge, unreviewed pull requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+review%3Anone+status%3Asuccess+-label%3A%222.status%3A+work-in-progress%22+no%3Aproject+no%3Aassignee+no%3Amilestone).
-+
-+When reviewing a pull request, please always be nice and polite. Controversial changes can lead to controversial opinions, but it is important to respect every community member and their work.
-+
-+GitHub provides reactions as a simple and quick way to provide feedback to pull requests or any comments. The thumb-down reaction should be used with care and if possible accompanied with some explanation so the submitter has directions to improve their contribution.
-+
-+Pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
-+
-+All the review template samples provided in this section are generic and meant as examples. Their usage is optional and the reviewer is free to adapt them to their liking.
-+
-+To get more information about how to review specific parts of Nixpkgs, refer to the documents linked to in the [overview section][overview].
-+
-+If you consider having enough knowledge and experience in a topic and would like to be a long-term reviewer for related submissions, please contact the current reviewers for that topic. They will give you information about the reviewing process. The main reviewers for a topic can be hard to find as there is no list, but checking past pull requests to see who reviewed or git-blaming the code to see who committed to that topic can give some hints.
-+
-+Container system, boot system and library changes are some examples of the pull requests fitting this category.
-+
-+## How to merge pull requests
-+[pr-merge]: #how-to-merge-pull-requests
-+
-+The *Nixpkgs committers* are people who have been given
-+permission to merge.
-+
-+It is possible for community members that have enough knowledge and experience on a special topic to contribute by merging pull requests.
-+
-+In case the PR is stuck waiting for the original author to apply a trivial
-+change (a typo, capitalisation change, etc.) and the author allowed the members
-+to modify the PR, consider applying it yourself. (or commit the existing review
-+suggestion) You should pay extra attention to make sure the addition doesn't go
-+against the idea of the original PR and would not be opposed by the author.
-+
-+<!--
-+The following paragraphs about how to deal with unactive contributors is just a proposition and should be modified to what the community agrees to be the right policy.
-+
-+Please note that contributors with commit rights unactive for more than three months will have their commit rights revoked.
-+-->
-+
-+Please see the discussion in [GitHub nixpkgs issue #50105](https://github.com/NixOS/nixpkgs/issues/50105) for information on how to proceed to be granted this level of access.
-+
-+In a case a contributor definitively leaves the Nix community, they should create an issue or post on [Discourse](https://discourse.nixos.org) with references of packages and modules they maintain so the maintainership can be taken over by other contributors.
-+
-+# Flow of merged pull requests
-+
-+After a pull requests is merged, it eventually makes it to the [official Hydra CI](https://hydra.nixos.org/).
-+Hydra regularly evaluates and builds Nixpkgs, updating [the official channels](http://channels.nixos.org/) when specific Hydra jobs succeeded.
-+See [Nix Channel Status](https://status.nixos.org/) for the current channels and their state.
-+Here's a brief overview of the main Git branches and what channels they're used for:
-+
-+- `master`: The main branch, used for the unstable channels such as `nixpkgs-unstable`, `nixos-unstable` and `nixos-unstable-small`.
-+- `release-YY.MM` (e.g. `release-23.05`): The NixOS release branches, used for the stable channels such as `nixos-23.05`, `nixos-23.05-small` and `nixpkgs-23.05-darwin`.
-+
-+When a channel is updated, a corresponding Git branch is also updated to point to the corresponding commit.
-+So e.g. the [`nixpkgs-unstable` branch](https://github.com/nixos/nixpkgs/tree/nixpkgs-unstable) corresponds to the Git commit from the [`nixpkgs-unstable` channel](https://channels.nixos.org/nixpkgs-unstable).
-+
-+Nixpkgs in its entirety is tied to the NixOS release process, which is documented in the [NixOS Release Wiki](https://nixos.github.io/release-wiki/).
-+
-+See [this section][branch] to know when to use the release branches.
-+
-+## Staging
-+[staging]: #staging
- 
- The staging workflow exists to batch Hydra builds of many packages together.
- 
--It works by directing commits that cause [mass rebuilds](#mass-rebuilds) to a separate `staging` branch that isn't directly built by Hydra.
-+It works by directing commits that cause [mass rebuilds][mass-rebuild] to a separate `staging` branch that isn't directly built by Hydra.
- Regularly, the `staging` branch is _manually_ merged into a `staging-next` branch to be built by Hydra using the [`nixpkgs:staging-next` jobset](https://hydra.nixos.org/jobset/nixpkgs/staging-next).
- The `staging-next` branch should then only receive direct commits in order to fix Hydra builds.
- Once it is verified that there are no major regressions, it is merged into `master` using [a pull requests](https://github.com/NixOS/nixpkgs/pulls?q=head%3Astaging-next).
-@@ -358,7 +437,7 @@ Here's an overview of the different branches:
- | --- | --- | --- | --- |
- | Used for development | :heavy_check_mark: | :heavy_check_mark: | :x: |
- | Built by Hydra | :heavy_check_mark: | :x: | :heavy_check_mark: |
--| [Mass rebuilds](#mass-rebuilds) | :x: | :heavy_check_mark: | :warning: Only to fix Hydra builds |
-+| [Mass rebuilds][mass-rebuild] | :x: | :heavy_check_mark: | :warning: Only to fix Hydra builds |
- | Critical security fixes | :heavy_check_mark: for non-mass-rebuilds | :x: | :heavy_check_mark: for mass-rebuilds |
- | Automatically merged into | `staging-next` | - | `staging` |
- | Manually merged into | - | `staging-next` | `master` |
-@@ -368,54 +447,101 @@ The staging workflow is used for all main branches, `master` and `release-YY.MM`
- - `staging`/`staging-YY.MM`
- - `staging-next`/`staging-next-YY.MM`
- 
--## Reviewing contributions
+-## (Conventions)
 +# Conventions
  
--> **Warning**
--> The following section is a draft, and the policy for reviewing is still being discussed in issues such as [#11166](https://github.com/NixOS/nixpkgs/issues/11166) and [#20836](https://github.com/NixOS/nixpkgs/issues/20836).
-+## Branch conventions
-+<!-- This section is relevant to both contributors and reviewers -->
-+[branch]: #branch-conventions
+-### Package naming {#sec-package-naming}
++## Package naming
  
--The Nixpkgs project receives a fairly high number of contributions via GitHub pull requests. Reviewing and approving these is an important task and a way to contribute to the project.
-+Most changes should go to the `master` branch, but sometimes other branches should be used instead.
-+Use the following decision process to figure out which one it should be:
+ The key words _must_, _must not_, _required_, _shall_, _shall not_, _should_, _should not_, _recommended_, _may_, and _optional_ in this section are to be interpreted as described in [RFC 2119](https://tools.ietf.org/html/rfc2119). Only _emphasized_ words are to be interpreted in this way.
  
--The high change rate of Nixpkgs makes any pull request that remains open for too long subject to conflicts that will require extra work from the submitter or the merger. Reviewing pull requests in a timely manner and being responsive to the comments is the key to avoid this issue. GitHub provides sort filters that can be used to see the [most recently](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc) and the [least recently](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-asc) updated pull requests. We highly encourage looking at [this list of ready to merge, unreviewed pull requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+review%3Anone+status%3Asuccess+-label%3A%222.status%3A+work-in-progress%22+no%3Aproject+no%3Aassignee+no%3Amilestone).
-+Is the change [acceptable for releases][release-acceptable] and do you wish to have the change in the release?
-+- No: Use the `master` branch, do not backport the pull request.
-+- Yes: Can the change be implemented the same way on the `master` and release branches?
-+  For example, a packages major version might differ between the `master` and release branches, such that separate security patches are required.
-+  - Yes: Use the `master` branch and [backport the pull request](#backporting-changes).
-+  - No: Create separate pull requests to the `master` and `release-XX.YY` branches.
+@@ -309,9 +310,10 @@ Example: Given a project had its latest releases `2.2` in November 2021, and `3.
  
--When reviewing a pull request, please always be nice and polite. Controversial changes can lead to controversial opinions, but it is important to respect every community member and their work.
-+Furthermore, if the change causes a [mass rebuild][mass-rebuild], use the appropriate staging branch instead:
-+- Mass rebuilds to `master` should go to `staging` instead.
-+- Mass rebuilds to `release-XX.YY` should go to `staging-XX.YY` instead.
+ - Dashes in the package `pname` _should_ be preserved in new variable names, rather than converted to underscores or camel cased — e.g., `http-parser` instead of `http_parser` or `httpParser`. The hyphenated style is preferred in all three package names.
  
--GitHub provides reactions as a simple and quick way to provide feedback to pull requests or any comments. The thumb-down reaction should be used with care and if possible accompanied with some explanation so the submitter has directions to improve their contribution.
-+See [this section][staging] for more details about such changes propagate between the branches.
+-- If there are multiple versions of a package, this _should_ be reflected in the variable names in `all-packages.nix`, e.g. `json-c_0_9` and `json-c_0_11`. If there is an obvious “default” version, make an attribute like `json-c = json-c_0_9;`. See also [](#sec-versioning)
++- If there are multiple versions of a package, this _should_ be reflected in the variable names in `all-packages.nix`, e.g. `json-c_0_9` and `json-c_0_11`. If there is an obvious “default” version, make an attribute like `json-c = json-c_0_9;`. See also [versioning][versioning].
  
--Pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
-+### Changes acceptable for releases
-+[release-acceptable]: #changes-acceptable-for-releases
+-### Versioning {#sec-versioning}
++## Versioning
++[versioning]: #versioning
  
--All the review template samples provided in this section are generic and meant as examples. Their usage is optional and the reviewer is free to adapt them to their liking.
-+Only changes to supported releases may be accepted.
-+The oldest supported release (`YYMM`) can be found using
-+```
-+nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
-+```
+ Because every version of a package in Nixpkgs creates a potential maintenance burden, old versions of a package should not be kept unless there is a good reason to do so. For instance, Nixpkgs contains several versions of GCC because other packages don’t build with the latest version of GCC. Other examples are having both the latest stable and latest pre-release version of a package, or to keep several major releases of an application that differ significantly in functionality.
  
--To get more information about how to review specific parts of Nixpkgs, refer to the documents linked to in the [overview section](#overview).
-+The release branches should generally not receive any breaking changes, both for the Nix expressions and derivations.
-+So these changes are acceptable to backport:
-+- New packages, modules and functions
-+- Security fixes
-+- Package version updates
-+  - Patch versions with fixes
-+  - Minor versions with new functionality, but no breaking changes
+@@ -319,7 +321,7 @@ If there is only one version of a package, its Nix expression should be named `e
  
--If you consider having enough knowledge and experience in a topic and would like to be a long-term reviewer for related submissions, please contact the current reviewers for that topic. They will give you information about the reviewing process. The main reviewers for a topic can be hard to find as there is no list, but checking past pull requests to see who reviewed or git-blaming the code to see who committed to that topic can give some hints.
-+In addition, major package version updates with breaking changes are also acceptable for:
-+- Services that would fail without up-to-date client software, such as `spotify`, `steam`, and `discord`
-+- Security critical applications, such as `firefox` and `chromium`
+ All versions of a package _must_ be included in `all-packages.nix` to make sure that they evaluate correctly.
  
--Container system, boot system and library changes are some examples of the pull requests fitting this category.
-+### Changes causing mass rebuilds
-+[mass-rebuild]: #changes-causing-mass-rebuilds
+-### (Meta attributes)
++## Meta attributes
  
--## Merging pull requests
-+Which changes cause mass rebuilds is not formally defined.
-+In order to help the decision, CI automatically assigns [`rebuild` labels](https://github.com/NixOS/nixpkgs/labels?q=rebuild) to pull requests based on the number of packages they cause rebuilds for.
-+As a rule of thumb, if the number of rebuilds is **over 500**, it can be considered a mass rebuild.
-+To get a sense for what changes are considered mass rebuilds, see [previously merged pull requests to the staging branches](https://github.com/NixOS/nixpkgs/issues?q=base%3Astaging+-base%3Astaging-next+is%3Amerged).
+ * `meta.description` must:
+   * Be short, just one sentence.
+@@ -336,7 +338,7 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
  
--The *Nixpkgs committers* are people who have been given
--permission to merge.
-+## Commit conventions
-+[commit-conventions]: #commit-conventions
+ See the nixpkgs manual for more details on [standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes).
  
--It is possible for community members that have enough knowledge and experience on a special topic to contribute by merging pull requests.
-+- When changing the bootloader installation process, extra care must be taken. Grub installations cannot be rolled back, hence changes may break people’s installations forever. For any non-trivial change to the bootloader please file a PR asking for review, especially from \@edolstra.
+-### Import From Derivation {#ssec-import-from-derivation}
++### Import From Derivation
  
--In case the PR is stuck waiting for the original author to apply a trivial
--change (a typo, capitalisation change, etc.) and the author allowed the members
--to modify the PR, consider applying it yourself. (or commit the existing review
--suggestion) You should pay extra attention to make sure the addition doesn't go
--against the idea of the original PR and would not be opposed by the author.
-+- Create a commit for each logical unit.
+ Import From Derivation (IFD) is disallowed in Nixpkgs for performance reasons:
+ [Hydra] evaluates the entire package set, and sequential builds during evaluation would increase evaluation times to become impractical.
+@@ -351,9 +353,9 @@ See also [NixOS Wiki: Import From Derivation].
  
--<!--
--The following paragraphs about how to deal with unactive contributors is just a proposition and should be modified to what the community agrees to be the right policy.
-+- Check for unnecessary whitespace with `git diff --check` before committing.
+ [NixOS Wiki: Import From Derivation]: https://nixos.wiki/wiki/Import_From_Derivation
  
--Please note that contributors with commit rights unactive for more than three months will have their commit rights revoked.
---->
-+- If you have commits `pkg-name: oh, forgot to insert whitespace`: squash commits in this case. Use `git rebase -i`.
+-## (Sources)
++## Sources
  
--Please see the discussion in [GitHub nixpkgs issue #50105](https://github.com/NixOS/nixpkgs/issues/50105) for information on how to proceed to be granted this level of access.
-+- Format the commit messages in the following way:
+-### Fetching Sources {#sec-sources}
++### Fetching Sources
  
--In a case a contributor definitively leaves the Nix community, they should create an issue or post on [Discourse](https://discourse.nixos.org) with references of packages and modules they maintain so the maintainership can be taken over by other contributors.
-+  ```
-+  (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
+ There are multiple ways to fetch a package source in nixpkgs. The general guideline is that you should package reproducible sources with a high degree of availability. Right now there is only one fetcher which has mirroring support and that is `fetchurl`. Note that you should also prefer protocols which have a corresponding proxy environment variable.
  
-+  (Motivation for change. Link to release notes. Additional information.)
-+  ```
-+
-+  For consistency, there should not be a period at the end of the commit message's summary line (the first line of the commit message).
-+
-+  Examples:
-+
-+  * nginx: init at 2.0.1
-+  * firefox: 54.0.1 -> 55.0
-+
-+    https://www.mozilla.org/en-US/firefox/55.0/releasenotes/
-+  * nixos/hydra: add bazBaz option
-+
-+    Dual baz behavior is needed to do foo.
-+  * nixos/nginx: refactor config generation
-+
-+    The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
-+
-+### Writing good commit messages
-+
-+In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
-+
-+Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
-+
-+Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
+@@ -398,7 +400,7 @@ It is a practical vector for a denial-of-service attack by pushing large amounts
  
- ## Code conventions
-+[code-conventions]: #code-conventions
+ Find the value to put as `hash` by running `nix-shell -p nix-prefetch-github --run "nix-prefetch-github --rev 1f795f9f44607cc5bec70d1300150bfefcef2aae NixOS nix"`.
  
- ### Release notes
+-#### Obtaining source hash {#sec-source-hashes}
++#### Obtaining source hash
  
-@@ -622,115 +748,3 @@ Names of files and directories should be in lowercase, with dashes between words
-   If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
+ Preferred source hash type is sha256. There are several ways to get it.
  
- - Arguments should be listed in the order they are used, with the exception of `lib`, which always goes first.
+@@ -429,16 +431,15 @@ Preferred source hash type is sha256. There are several ways to get it.
+ 
+    in the package expression, attempt build and extract correct hash from error messages.
+ 
+-   ::: {.warning}
+-   You must use one of these four fake hashes and not some arbitrarily-chosen hash.
++   > **Warning**
++   > You must use one of these four fake hashes and not some arbitrarily-chosen hash.
++   > See [here][secure-hashes]
+ 
+-   See [](#sec-source-hashes-security).
+-   :::
++   This is last resort method when reconstructing source URL is non-trivial and `nix-prefetch-url -A` isn’t applicable (for example, [one of `kodi` dependencies](https://github.com/NixOS/nixpkgs/blob/d2ab091dd308b99e4912b805a5eb088dd536adb9/pkgs/applications/video/kodi/default.nix#L73)). The easiest way then would be replace hash with a fake one and rebuild. Nix build will fail and error message will contain desired hash.
+ 
+-    This is last resort method when reconstructing source URL is non-trivial and `nix-prefetch-url -A` isn’t applicable (for example, [one of `kodi` dependencies](https://github.com/NixOS/nixpkgs/blob/d2ab091dd308b99e4912b805a5eb088dd536adb9/pkgs/applications/video/kodi/default.nix#L73)). The easiest way then would be replace hash with a fake one and rebuild. Nix build will fail and error message will contain desired hash.
+ 
 -
--## Commit conventions
--
--
--- When changing the bootloader installation process, extra care must be taken. Grub installations cannot be rolled back, hence changes may break people’s installations forever. For any non-trivial change to the bootloader please file a PR asking for review, especially from \@edolstra.
--
--- Create a commit for each logical unit.
--
--- Check for unnecessary whitespace with `git diff --check` before committing.
--
--- If you have commits `pkg-name: oh, forgot to insert whitespace`: squash commits in this case. Use `git rebase -i`.
--
--- Format the commit messages in the following way:
--
--  ```
--  (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
--
--  (Motivation for change. Link to release notes. Additional information.)
--  ```
--
--  For consistency, there should not be a period at the end of the commit message's summary line (the first line of the commit message).
--
--  Examples:
--
--  * nginx: init at 2.0.1
--  * firefox: 54.0.1 -> 55.0
--
--    https://www.mozilla.org/en-US/firefox/55.0/releasenotes/
--  * nixos/hydra: add bazBaz option
--
--    Dual baz behavior is needed to do foo.
--  * nixos/nginx: refactor config generation
--
--    The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
--
--### Writing good commit messages
--
--In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
--
--Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
--
--Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
--
--## Pull Request Template
--
--The pull request template helps determine what steps have been made for a contribution so far, and will help guide maintainers on the status of a change. The motivation section of the PR should include any extra details the title does not address and link any existing issues related to the pull request.
--
--When a PR is created, it will be pre-populated with some checkboxes detailed below:
--
--### Tested using sandboxing
--
--When sandbox builds are enabled, Nix will setup an isolated environment for each build process. It is used to remove further hidden dependencies set by the build environment to improve reproducibility. This includes access to the network during the build outside of `fetch*` functions and files outside the Nix store. Depending on the operating system access to other resources are blocked as well (ex. inter process communication is isolated on Linux); see [sandbox](https://nixos.org/nix/manual/#conf-sandbox) in Nix manual for details.
--
--Sandboxing is not enabled by default in Nix due to a small performance hit on each build. In pull requests for [nixpkgs](https://github.com/NixOS/nixpkgs/) people are asked to test builds with sandboxing enabled (see `Tested using sandboxing` in the pull request template) because in [Hydra](https://nixos.org/hydra/) sandboxing is also used.
--
--Depending if you use NixOS or other platforms you can use one of the following methods to enable sandboxing **before** building the package:
--
--- **Globally enable sandboxing on NixOS**: add the following to `configuration.nix`
--
--  ```nix
--  nix.useSandbox = true;
--  ```
--
--- **Globally enable sandboxing on non-NixOS platforms**: add the following to: `/etc/nix/nix.conf`
--
--  ```ini
--  sandbox = true
--  ```
--
--### Built on platform(s)
--
--Many Nix packages are designed to run on multiple platforms. As such, it’s important to let the maintainer know which platforms your changes have been tested on. It’s not always practical to test a change on all platforms, and is not required for a pull request to be merged. Only check the systems you tested the build on in this section.
--
--### Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)
--
--Packages with automated tests are much more likely to be merged in a timely fashion because it doesn’t require as much manual testing by the maintainer to verify the functionality of the package. If there are existing tests for the package, they should be run to verify your changes do not break the tests. Tests can only be run on Linux. For more details on writing and running tests, see the [section in the NixOS manual](https://nixos.org/nixos/manual/index.html#sec-nixos-tests).
--
--### Tested compilation of all pkgs that depend on this change using `nixpkgs-review`
--
--If you are updating a package’s version, you can use `nixpkgs-review` to make sure all packages that depend on the updated package still compile correctly. The `nixpkgs-review` utility can look for and build all dependencies either based on uncommitted changes with the `wip` option or specifying a GitHub pull request number.
--
--Review changes from pull request number 12345:
--
--```ShellSession
--nix-shell -p nixpkgs-review --run "nixpkgs-review pr 12345"
--```
--
--Alternatively, with flakes (and analogously for the other commands below):
--
--```ShellSession
--nix run nixpkgs#nixpkgs-review -- pr 12345
--```
--
--Review uncommitted changes:
--
--```ShellSession
--nix-shell -p nixpkgs-review --run "nixpkgs-review wip"
--```
--
--Review changes from last commit:
--
--```ShellSession
--nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
--```
--
--### Tested execution of all binary files (usually in `./result/bin/`)
--
--It’s important to test any executables generated by a build when you change or create a package in nixpkgs. This can be done by looking in `./result/bin` and running any files in there, or at a minimum, the main executable for the package. For example, if you make a change to texlive, you probably would only check the binaries associated with the change you made rather than testing all of them.
--
--### Meets Nixpkgs contribution standards
--
--The last checkbox is fits the guidelines in this `CONTRIBUTING.md` file. The contributing document has detailed information on standards the Nix community has for commit messages, reviews, licensing of contributions you make to the project, etc... Everyone should read and understand the standards the community has for contributing before submitting a pull request.
+-#### Obtaining hashes securely {#sec-source-hashes-security}
++#### Obtaining hashes securely
++[secure-hashes]: #obtaining-hashes-securely
+ 
+ Let's say Man-in-the-Middle (MITM) sits close to your network. Then instead of fetching source you can fetch malware, and instead of source hash you get hash of malware. Here are security considerations for this scenario:
+ 
+@@ -450,7 +451,7 @@ Let's say Man-in-the-Middle (MITM) sits close to your network. Then instead of f
+ 
+ - `https://` URLs are secure in method 5 *only if* you use one of the listed fake hashes. If you use any other hash, `fetchurl` will pass `--insecure` to `curl` and may then degrade to HTTP in case of TLS certificate expiration.
+ 
+-### Patches {#sec-patches}
++### Patches
+ 
+ Patches available online should be retrieved using `fetchpatch`.
+ 
+@@ -466,7 +467,7 @@ patches = [
+ 
+ Otherwise, you can add a `.patch` file to the `nixpkgs` repository. In the interest of keeping our maintenance burden to a minimum, only patches that are unique to `nixpkgs` should be added in this way.
+ 
+-If a patch is available online but does not cleanly apply, it can be modified in some fixed ways by using additional optional arguments for `fetchpatch`. Check [](#fetchpatch) for details.
++If a patch is available online but does not cleanly apply, it can be modified in some fixed ways by using additional optional arguments for `fetchpatch`. Check [the `fetchpatch` reference](https://nixos.org/manual/nixpkgs/unstable/#fetchpatch) for details.
+ 
+ ```nix
+ patches = [ ./0001-changes.patch ];
+@@ -495,13 +496,13 @@ If you do need to do create this sort of patch file, one way to do so is with gi
+     $ git diff -a > nixpkgs/pkgs/the/package/0001-changes.patch
+     ```
+ 
+-## Deprecating/removing packages {#submitting-changes-deprecating-packages}
++## Deprecating/removing packages
+ 
+ There is currently no policy when to remove a package.
+ 
+ Before removing a package, one should try to find a new maintainer or fix smaller issues first.
+ 
+-### Steps to remove a package from Nixpkgs {#steps-to-remove-a-package-from-nixpkgs}
++### Steps to remove a package from Nixpkgs
+ 
+ We use jbidwatcher as an example for a discontinued project here.
+ 
+@@ -542,7 +543,7 @@ We use jbidwatcher as an example for a discontinued project here.
+ 
+ This is how the pull request looks like in this case: [https://github.com/NixOS/nixpkgs/pull/116470](https://github.com/NixOS/nixpkgs/pull/116470)
+ 
+-## Testing changes | Package tests {#sec-package-tests}
++## Package tests
+ 
+ - update pkg
+   - `nix-env -iA pkg-attribute-name -f <path to your local nixpkgs folder>`
+@@ -570,7 +571,7 @@ The following types of tests exists:
+ 
+ Here in the nixpkgs manual we describe mostly _package tests_; for _module tests_ head over to the corresponding [section in the NixOS manual](https://nixos.org/manual/nixos/stable/#sec-nixos-tests).
+ 
+-### Writing inline package tests {#ssec-inline-package-tests-writing}
++### Writing inline package tests
+ 
+ For very simple tests, they can be written inline:
+ 
+@@ -589,7 +590,8 @@ buildGoModule rec {
+ }
+ ```
+ 
+-### Writing larger package tests {#ssec-package-tests-writing}
++### Writing larger package tests
++[larger-package-tests]: #writing-larger-package-tests
+ 
+ This is an example using the `phoronix-test-suite` package with the current best practices.
+ 
+@@ -634,7 +636,7 @@ runCommand "${pname}-tests" { meta.timeout = 60; }
+   ''
+ ```
+ 
+-### Running package tests {#ssec-package-tests-running}
++### Running package tests
+ 
+ You can run these tests with:
+ 
+@@ -643,19 +645,19 @@ $ cd path/to/nixpkgs
+ $ nix-build -A phoronix-test-suite.tests
+ ```
+ 
+-### Examples of package tests {#ssec-package-tests-examples}
++### Examples of package tests
+ 
+ Here are examples of package tests:
+ 
+-- [Jasmin compile test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/jasmin/test-assemble-hello-world/default.nix)
+-- [Lobster compile test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/lobster/test-can-run-hello-world.nix)
+-- [Spacy annotation test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/spacy/annotation-test/default.nix)
+-- [Libtorch test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/science/math/libtorch/test/default.nix)
+-- [Multiple tests for nanopb](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/nanopb/default.nix)
++- [Jasmin compile test](development/compilers/jasmin/test-assemble-hello-world/default.nix)
++- [Lobster compile test](development/compilers/lobster/test-can-run-hello-world.nix)
++- [Spacy annotation test](development/python-modules/spacy/annotation-test/default.nix)
++- [Libtorch test](development/libraries/science/math/libtorch/test/default.nix)
++- [Multiple tests for nanopb](development/libraries/nanopb/default.nix)
+ 
+-### Linking NixOS module tests to a package {#ssec-nixos-tests-linking}
++### Linking NixOS module tests to a package
+ 
+-Like [package tests](#ssec-package-tests-writing) as shown above, [NixOS module tests](https://nixos.org/manual/nixos/stable/#sec-nixos-tests) can also be linked to a package, so that the tests can be easily run when changing the related package.
++Like [package tests][larger-package-tests] as shown above, [NixOS module tests](https://nixos.org/manual/nixos/stable/#sec-nixos-tests) can also be linked to a package, so that the tests can be easily run when changing the related package.
+ 
+ For example, assuming we're packaging `nginx`, we can link its module test via `passthru.tests`:
+ 
+@@ -673,9 +675,9 @@ stdenv.mkDerivation {
+ }
+ ```
+ 
+-## (Reviewing contributions)
++## Reviewing contributions
+ 
+-### Package updates {#reviewing-contributions-package-updates}
++### Package updates
+ 
+ A package update is the most trivial and common type of pull request. These pull requests mainly consist of updating the version part of the package name and the source hash.
+ 
+@@ -729,7 +731,7 @@ Sample template for a package update review is provided below.
+ ##### Comments
+ ```
+ 
+-### New packages {#reviewing-contributions-new-packages}
++### New packages
+ 
+ New packages are a common type of pull requests. These pull requests consists in adding a new nix-expression for a package.
+ 
+@@ -774,9 +776,10 @@ Sample template for a new package review is provided below.
+ ##### Comments
+ ```
+ 
+-## (Security)
++## Security
+ 
+-### Submitting security fixes {#submitting-changes-submitting-security-fixes}
++### Submitting security fixes
++[security-fixes]: #submitting-security-fixes
+ 
+ Security fixes are submitted in the same way as other changes and thus the same guidelines apply.
+ 
+@@ -796,9 +799,9 @@ If a security fix applies to both master and a stable release then, similar to r
+ 
+ Critical security fixes may by-pass the staging branches and be delivered directly to release branches such as `master` and `release-*`.
+ 
+-### Vulnerability Roundup {#chap-vulnerability-roundup}
++### Vulnerability Roundup
+ 
+-#### Issues {#vulnerability-roundup-issues}
++#### Issues
+ 
+ Vulnerable packages in Nixpkgs are managed using issues.
+ Currently opened ones can be found using the following:
+@@ -827,7 +830,7 @@ A "Vulnerability roundup" issue usually respects the following format:
+ Note that there can be an extra comment containing links to previously reported (and still open) issues for the same package.
+ 
+ 
+-#### Triaging and Fixing {#vulnerability-roundup-triaging-and-fixing}
++#### Triaging and Fixing
+ 
+ **Note**: An issue can be a "false positive" (i.e. automatically opened, but without the package it refers to being actually vulnerable).
+ If you find such a "false positive", comment on the issue an explanation of why it falls into this category, linking as much information as the necessary to help maintainers double check.
+@@ -837,7 +840,7 @@ If you are investigating a "true positive":
+ - Find the earliest patched version or a code patch in the CVE details;
+ - Is the issue already patched (version up-to-date or patch applied manually) in Nixpkgs's `master` branch?
+   - **No**:
+-    - [Submit a security fix](#submitting-changes-submitting-security-fixes);
+-    - Once the fix is merged into `master`, [submit the change to the vulnerable release branch(es)](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches);
+-  - **Yes**: [Backport the change to the vulnerable release branch(es)](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches).
++    - [Submit a security fix][security-fixes];
++    - Once the fix is merged into `master`, [submit the change to the vulnerable release branch(es)](../CONTRIBUTING.md#how-to-backport-pull-requests);
++  - **Yes**: [Backport the change to the vulnerable release branch(es)](../CONTRIBUTING.md#how-to-backport-pull-requests).
+ - When the patch has made it into all the relevant branches (`master`, and the vulnerable releases), close the relevant issue(s).
