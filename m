@@ -1,20 +1,27 @@
-From: "0x241F31" <0x241F31@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig: 6.19.3 -> 6.20.0
-Date: Mon, 24 Jul 2023 20:55:45 +0000
-Message-ID: <242546.c1648601370@nixpkgs.nixlore.dev>
-In-Reply-To: <242546@nixpkgs.nixlore.dev>
-References: <242546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.imagededup: init at 0.3.2
+Date: Mon, 24 Jul 2023 22:27:06 +0000
+Message-ID: <242522.rc1272820755@nixpkgs.nixlore.dev>
+In-Reply-To: <242522.rc1271541016@nixpkgs.nixlore.dev>
+References: <242522@nixpkgs.nixlore.dev> <242522.rc1271541016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242546#issuecomment-1648601370
-X-GitHub-Login: 0x241F31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242522#discussion_r1272820755
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @MrFoxPro
-> 
-> I don't have any mining rigs anymore, but feel free to ping me if this version fixes you issue. If not, I can debug it later.
+> diff --git a/pkgs/development/python-modules/imagededup/default.nix b/pkgs/development/python-modules/imagededup/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  ViT = fetchurl {
+> +    url = "https://download.pytorch.org/models/vit_b_16_swag-9ac1b537.pth";
+> +    hash = "sha256-msG1N42ZJ71sg3TODNVX74Dhs/j7wYWd8zLE3J0P2CU=";
+> +  };
+> +  EfficientNet = fetchurl {
+> +    url = "https://download.pytorch.org/models/efficientnet_b4_rwightman-7eb33cd5.pth";
+> +    hash = "sha256-I6uLzVvb72GnpDuRrcrYH2Iv1/NvtJNaVpgo13iIxE4=";
+> +  };
 
-Unfortunately, I already tried 6.20.0 myself and issue was same.
-My report in Xmrig repo is based on 6.20.0, it's on screenshot
+I think I mean to write that
