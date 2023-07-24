@@ -1,27 +1,23 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Mon, 24 Jul 2023 21:41:24 +0000
-Message-ID: <244941.rc1272787152@nixpkgs.nixlore.dev>
-In-Reply-To: <244941.rc1272679075@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev> <244941.rc1272679075@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gitea: reconcile module requirements for forgejo
+Date: Mon, 24 Jul 2023 22:12:06 +0000
+Message-ID: <244866.c1648695272@nixpkgs.nixlore.dev>
+In-Reply-To: <244866@nixpkgs.nixlore.dev>
+References: <244866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1272787152
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244866#issuecomment-1648695272
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -1,1001 +1,254 @@
-> [...]
->    # versionAtLeast statement remains set to 21.03 for backwards compatibility.
->    # See https://github.com/NixOS/nixpkgs/pull/108899 and
->    # https://github.com/NixOS/rfcs/blob/master/rfcs/0080-nixos-release-schedule.md.
-> -  name = if versionAtLeast config.system.stateVersion "21.03"
-> +  name =
-> +    if versionAtLeast config.system.stateVersion "21.03"
->      then "hedgedoc"
->      else "codimd";
+OK, now that everybody got to speak their piece and the decision seems to be settled, I feel less bad about potentially hijacking the thread, while we wait for the new forgejo module:
 
-I've updated this, but I'm leaving it open out of curiosity
+@techknowlogick: first of all thank you very much, for holding your hand out on part of gitea!
+
+> ... contributed some bug fixes, they have let the Gitea team that there are many parts that they won't be contributing upstream ...
+
+From the outset forgejo looks to me like 2.5 pages of moderately well-kept cherry-tip / rebase-outbox commits. A lot of it dealing with CI and branding. So for me, it's also a how-to for which places to look at in gitea for customization.
+
+Are there any parts from forgejo, that you'd look at having in gitea?
