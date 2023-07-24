@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-signal: 0.4.2 -> 0.4.3
-Date: Mon, 24 Jul 2023 04:37:49 +0000
-Message-ID: <245109.merged.1690173469@nixpkgs.nixlore.dev>
-In-Reply-To: <245109@nixpkgs.nixlore.dev>
-References: <245109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.7.4 -> 4.8.1
+Date: Mon, 24 Jul 2023 04:38:08 +0000
+Message-ID: <245120.r1542654864@nixpkgs.nixlore.dev>
+In-Reply-To: <245120@nixpkgs.nixlore.dev>
+References: <245120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245120#pullrequestreview-1542654864
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb550d57f71cb4bf95a786c483172c023b3bd3ed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
