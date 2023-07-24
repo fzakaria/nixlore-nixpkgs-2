@@ -1,56 +1,44 @@
 From: "s.seidenath" <sebastian.seidenath@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] crawl: code formatting cleanup
-Date: Mon, 24 Jul 2023 18:53:17 +0000
-Message-ID: <245227.patch.4dcbf6cce1ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] crawl: use substituteAllInPlace
+Date: Mon, 24 Jul 2023 18:53:18 +0000
+Message-ID: <245227.patch.bd64e7a6e277@nixpkgs.nixlore.dev>
 In-Reply-To: <245227@nixpkgs.nixlore.dev>
 References: <245227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245227/commits/4dcbf6cce1edd8fb64c075cdb169f62d208e8abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245227/commits/bd64e7a6e2778a179a482020b1611948d9687afe
 X-GitHub-Login: FurstPlattner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/crawl/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/games/crawl/crawl_purify.patch | 2 +-
+ pkgs/games/crawl/default.nix        | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
+diff --git a/pkgs/games/crawl/crawl_purify.patch b/pkgs/games/crawl/crawl_purify.patch
+index 54aa01c03ce8..aada2920f3f9 100644
+--- a/pkgs/games/crawl/crawl_purify.patch
++++ b/pkgs/games/crawl/crawl_purify.patch
+@@ -7,7 +7,7 @@ index 9ba151e982..496e2cf2bf 100755
+  # font-config with other directories, you don't need to edit this -- that case
+  # is handled by the `fc-list` call below.
+ -FONTDIRS="/usr/share/fonts /usr/local/share/fonts /usr/*/lib/X11/fonts"
+-+FONTDIRS="${fontsPath}/share/fonts"
+++FONTDIRS="@fontsPath@/share/fonts"
+  
+  name=$1
+  [ "$name" ] || { echo "Usage: $0 <fontname.ttf>" >&2; exit 100; }
 diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
-index ccc797128139..22edd69cd5a9 100644
+index 22edd69cd5a9..d9944a69dbf2 100644
 --- a/pkgs/games/crawl/default.nix
 +++ b/pkgs/games/crawl/default.nix
-@@ -22,8 +22,6 @@
- , tileMode ? false
- , enableSound ? tileMode
- , buildPackages
--
--  # MacOS / Darwin builds
- , darwin
- }:
- 
-@@ -54,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # Still unstable with luajit
-   buildInputs = [ lua5_1 ncurses sqlite zlib ]
-     ++ (with python3.pkgs; [ pyyaml ])
--    ++ lib.optionals tileMode [ freetype libGL libGLU libpng SDL2 SDL2_image  ]
-+    ++ lib.optionals tileMode [ freetype libGL libGLU libpng SDL2 SDL2_image ]
-     ++ lib.optional enableSound SDL2_mixer
-     ++ (lib.optionals stdenv.isDarwin (
-     with darwin.apple_sdk.frameworks; [
-@@ -92,11 +90,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postInstall = ''
-     make install-xdg-data ${builtins.concatStringsSep " " finalAttrs.makeFlags}
--    ${lib.optionalString tileMode ''
--      mv $out/bin/crawl $out/bin/crawl-tiles
--      sed -i 's/bin\/crawl/bin\/crawl-tiles/' \
--        $out/share/applications/org.develz.Crawl_tiles.desktop
--    ''}
-+  '' + lib.optionalString tileMode ''
-+    mv $out/bin/crawl $out/bin/crawl-tiles
-+    sed -i 's/bin\/crawl/bin\/crawl-tiles/' \
-+      $out/share/applications/org.develz.Crawl_tiles.desktop
+@@ -71,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     echo "${finalAttrs.version}" > util/release_ver
+     patchShebangs 'util'
+     patchShebangs util/gen-mi-enum
++    substituteAllInPlace util/find_font
+     rm -rf contrib
    '';
  
-   enableParallelBuilding = true;
