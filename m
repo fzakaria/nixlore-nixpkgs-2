@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `/run/wrappers` not mounted when `boot.initrd.systemd.enable = true`
-Date: Mon, 24 Jul 2023 01:02:31 +0000
-Message-ID: <244737.c1647044411@nixpkgs.nixlore.dev>
-In-Reply-To: <244737@nixpkgs.nixlore.dev>
-References: <244737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/usb-modeswitch: Rename module from usbWwan
+Date: Mon, 24 Jul 2023 01:07:17 +0000
+Message-ID: <244572.c1647047427@nixpkgs.nixlore.dev>
+In-Reply-To: <244572@nixpkgs.nixlore.dev>
+References: <244572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244737#issuecomment-1647044411
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244572#issuecomment-1647047427
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe some logs with `rd.systemd.log_level=debug` on the cmdline would help. As described so far, the ordering of systemd events makes absolutely no sense.
+First of all, definitely the right thing to do, so :+1: from here.
+
+Secondly, while we are at it, please let's change the description. "Enable this option to support USB WLAN and WWAN adapters." is really not true and doesn't say anything. It should be something along the lines of "Enable this option to support certain USB WLAN and WWAN adapters that require switching from CD storage mode to become available as network devices". Not particularly well worded - but something to that effect.
