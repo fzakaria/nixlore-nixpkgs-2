@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-icon-theme-square: 23.07.08 -> 23.07.21
-Date: Mon, 24 Jul 2023 02:24:03 +0000
-Message-ID: <245034.merged.1690165443@nixpkgs.nixlore.dev>
-In-Reply-To: <245034@nixpkgs.nixlore.dev>
-References: <245034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyp: init at 1.1.0
+Date: Mon, 24 Jul 2023 02:52:27 +0000
+Message-ID: <244924.merged.1690167147@nixpkgs.nixlore.dev>
+In-Reply-To: <244924@nixpkgs.nixlore.dev>
+References: <244924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245034
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244924
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c56c6e9ba8c1cb5839add5e29953f00f5a5cebb0.
+Merged into master as 65b78f3a9ba1bc86e7c4083941b8a91f747b4bf3.
