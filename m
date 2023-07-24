@@ -1,22 +1,27 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: add alternative option to set credentials
-Date: Mon, 24 Jul 2023 06:34:41 +0000
-Message-ID: <244477.rc1271809040@nixpkgs.nixlore.dev>
-In-Reply-To: <244477.rc1270956151@nixpkgs.nixlore.dev>
-References: <244477@nixpkgs.nixlore.dev> <244477.rc1270956151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fonts: rename fonts.fonts option to fonts.packages, other cleanups
+Date: Mon, 24 Jul 2023 06:38:07 +0000
+Message-ID: <244332.rc1271812377@nixpkgs.nixlore.dev>
+In-Reply-To: <244332.patch.83793ca89802@nixpkgs.nixlore.dev>
+References: <244332@nixpkgs.nixlore.dev> <244332.patch.83793ca89802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244477#discussion_r1271809040
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244332#discussion_r1271812377
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-> @@ -566,6 +572,22 @@ let
->          example = "/var/src/secrets/example.org-route53-api-token";
->        };
->  
-> +      credentialFiles = mkOption {
+> diff --git a/nixos/modules/config/fonts/packages.nix b/nixos/modules/config/fonts/packages.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +      packages = lib.mkOption {
+> +        type = with lib.types; listOf path;
+> +        default = [];
+> +        example = lib.literalExpression "[ pkgs.dejavu_fonts ]";
+> +        description = lib.mdDoc "List of primary font packages.";
+> +      };
+> +
+> +      enableDefaultFonts = lib.mkOption {
 
-I agree that having both `credentialsFile` and `credentialFiles` is confusing. But I feel like the new option `credentialFiles` is correctly named as it describes the intent with the same terminology as lego. `secretFiles` is not bad but it misleads the intent for secret-only files while it can be used for any credentials. However, the existing option `credentialsFile` could be renamed `environmentFile` to better represent its intent. That would solve the confusion.
+Should this then become `enableDefaultPackages`? Or actually, I think `enableDefault` is even better.
