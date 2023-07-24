@@ -1,27 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/image: systemd-repart based GPT image builder
-Date: Mon, 24 Jul 2023 22:28:42 +0000
-Message-ID: <245250.rc1272821610@nixpkgs.nixlore.dev>
-In-Reply-To: <245250.rc1272820735@nixpkgs.nixlore.dev>
-References: <245250@nixpkgs.nixlore.dev> <245250.rc1272820735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fanout: init fanout oneshot module
+Date: Mon, 24 Jul 2023 22:28:45 +0000
+Message-ID: <245246.rc1272821633@nixpkgs.nixlore.dev>
+In-Reply-To: <245246.patch.1f222c38d442@nixpkgs.nixlore.dev>
+References: <245246@nixpkgs.nixlore.dev> <245246.patch.1f222c38d442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250#discussion_r1272821610
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245246#discussion_r1272821633
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/gpt.nix b/nixos/modules/image/gpt.nix
-> @@ -0,0 +1,199 @@
+> diff --git a/nixos/modules/config/fanout.nix b/nixos/modules/config/fanout.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +          for all available options.
-> +        '';
-> +      };
-> +    };
-> +  };
-> +in
-> +{
-> +  options.image = {
+> +    systemd.services.fanout = {
+> +      description = "Bring up /dev/fanout devices";
+> +      script = ''
+> +        MAJOR=`${pkgs.gnugrep}/bin/grep fanout /proc/devices | ${pkgs.gawk}/bin/awk '{print $1}'`
+> +        for ((i = 0; i < ${builtins.toString cfg.fanoutDevices}; i++))
+> +        do
+> +          mknod /dev/fanout$i c $MAJOR $i
+> +        done
 
-Mhmm does it need to encode systemd-repart though? Seems like a leaky abstraction that is not ncessary. But I can see that `options.image` is very fundamental. Would `options.diskImage` be better or what do you have in mind?
+We can generate the commands in nix
