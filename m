@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_qgnomeplatform:_0.8.4_=E2=86=92_0.9.1?=
-Date: Mon, 24 Jul 2023 15:33:43 +0000
-Message-ID: <245166.c1648148338@nixpkgs.nixlore.dev>
-In-Reply-To: <245166@nixpkgs.nixlore.dev>
-References: <245166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.discogs-client: 2.6 -> 2.7
+Date: Mon, 24 Jul 2023 15:34:21 +0000
+Message-ID: <245164.r1543755424@nixpkgs.nixlore.dev>
+In-Reply-To: <245164@nixpkgs.nixlore.dev>
+References: <245164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245166#issuecomment-1648148338
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245164#pullrequestreview-1543755424
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reproduced on Fedora, [filed an issue](//github.com/FedoraQt/QGnomePlatform/issues/147).
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
