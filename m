@@ -1,18 +1,22 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncast: 0.0.13 -> 0.1.1
-Date: Mon, 24 Jul 2023 17:03:04 +0000
-Message-ID: <243867.c1648280160@nixpkgs.nixlore.dev>
-In-Reply-To: <243867@nixpkgs.nixlore.dev>
-References: <243867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages.cudnn: fixes libcublas not found error #236070
+Date: Mon, 24 Jul 2023 18:13:37 +0000
+Message-ID: <243729.rc1272597721@nixpkgs.nixlore.dev>
+In-Reply-To: <243729.rc1268824967@nixpkgs.nixlore.dev>
+References: <243729@nixpkgs.nixlore.dev> <243729.rc1268824967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243867#issuecomment-1648280160
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243729#discussion_r1272597721
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to take a closer look at this after my exam on Wednesday!
-The changes seem to make sense, since the resources are now bundles in the app 👍🏻
+> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+> @@ -94,6 +94,7 @@ in
+>      # Without --add-needed autoPatchelf forgets $ORIGIN on cuda>=8.0.5.
+>      postFixup = strings.optionalString (strings.versionAtLeast versionTriple "8.0.5") ''
+>        patchelf $out/lib/libcudnn.so --add-needed libcudnn_cnn_infer.so
+> +    patchelf $out/lib/libcudnn_ops_infer.so --add-needed libcublas.so.11 --add-needed libcublasLt.so.11
 
-Thank you for the PR - I haven't found time to work on it!
+attempted to test on `cudaPackages_10` but ran into https://github.com/NixOS/nixpkgs/issues/245218
