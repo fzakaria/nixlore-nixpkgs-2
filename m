@@ -1,15 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-iris: 3.64.0 -> 3.67.0
-Date: Mon, 24 Jul 2023 17:02:26 +0000
-Message-ID: <239772.c1648279325@nixpkgs.nixlore.dev>
-In-Reply-To: <239772@nixpkgs.nixlore.dev>
-References: <239772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
+Date: Mon, 24 Jul 2023 19:26:26 +0000
+Message-ID: <239722.c1648486156@nixpkgs.nixlore.dev>
+In-Reply-To: <239722@nixpkgs.nixlore.dev>
+References: <239722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239772#issuecomment-1648279325
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#issuecomment-1648486156
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine on x86_64-linux
+how are we going to continue here?
