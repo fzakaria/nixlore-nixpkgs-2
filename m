@@ -1,18 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: no way to override pkgsCross.*.stdenv.cc
-Date: Mon, 24 Jul 2023 10:51:04 +0000
-Message-ID: <245168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pbm: 1.3.1 -> 1.3.2
+Date: Mon, 24 Jul 2023 10:54:23 +0000
+Message-ID: <245086.r1543228282@nixpkgs.nixlore.dev>
+In-Reply-To: <245086@nixpkgs.nixlore.dev>
+References: <245086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245168
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245086#pullrequestreview-1543228282
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The construction of `pkgsCross` doesn't give us any way to override `stdenv.cc`.
+Approved.
 
-For example, you can't use `pkgsCross` to build a *specific version* of a `(build==host)!=target` compiler.
+LGTM
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245168
+Reviewed-by: anpin <anpin@users.noreply.github.com>
