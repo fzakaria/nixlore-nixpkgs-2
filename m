@@ -1,32 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
-Date: Sun, 23 Jul 2023 22:52:58 +0000
-Message-ID: <237640.rc1271572547@nixpkgs.nixlore.dev>
-In-Reply-To: <237640.rc1259876130@nixpkgs.nixlore.dev>
-References: <237640@nixpkgs.nixlore.dev> <237640.rc1259876130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] slipstream: init at 1.9.1
+Date: Mon, 24 Jul 2023 02:49:56 +0000
+Message-ID: <237651.r1542561264@nixpkgs.nixlore.dev>
+In-Reply-To: <237651@nixpkgs.nixlore.dev>
+References: <237651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1271572547
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#pullrequestreview-1542561264
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-rapyd-modernauth/default.nix b/pkgs/development/python-modules/django-rapyd-modernauth/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  };
-> +
-> +  # Tests are not part of the released package, so we cannot run them
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    echo 'LOG_LEVEL="INFO"' > .env
-> +    echo DJANGO_SECRET_KEY="$(base64 /dev/urandom | head -c50)" >> .env
-> +    python3 ./testrunner.py
+Approved.
 
-```suggestion
-    echo 'LOG_LEVEL="INFO"' > .env
-    echo DJANGO_SECRET_KEY="$(base64 /dev/urandom | head -c50)" >> .env
-    ${python.interpreter} ./testrunner.py
-```
-then we want to do this
+Reviewed-by: drupol <drupol@users.noreply.github.com>
