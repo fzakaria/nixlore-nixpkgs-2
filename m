@@ -1,32 +1,17 @@
-From: "Robert James Hernandez" <rob@sarcasticadmin.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ax25-apps: set localstatedir to /var/lib
-Date: Mon, 24 Jul 2023 21:27:02 +0000
-Message-ID: <245245.patch.1269a601e325@nixpkgs.nixlore.dev>
-In-Reply-To: <245245@nixpkgs.nixlore.dev>
-References: <245245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bmake update and refactor
+Date: Mon, 24 Jul 2023 21:37:32 +0000
+Message-ID: <245108.c1648663458@nixpkgs.nixlore.dev>
+In-Reply-To: <245108@nixpkgs.nixlore.dev>
+References: <245108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245245/commits/1269a601e3253b99026aa473c7a5faef472ea62e
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245108#issuecomment-1648663458
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, localstatedir was being defaulting to path inside /nix/store
-so some AX.25 applications were not able to write their state to disk.
----
- pkgs/applications/radio/ax25-apps/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Why the failure on Linux ARM?
 
-diff --git a/pkgs/applications/radio/ax25-apps/default.nix b/pkgs/applications/radio/ax25-apps/default.nix
-index 4f9ecd3580f8..ea53d7c38b5a 100644
---- a/pkgs/applications/radio/ax25-apps/default.nix
-+++ b/pkgs/applications/radio/ax25-apps/default.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     "--sysconfdir=/etc"
-+    "--localstatedir=/var/lib"
-     "--program-transform-name=s@^call$@ax&@;s@^listen$@ax&@"
-   ];
- 
+https://logs.ofborg.org/?key=nixos/nixpkgs.245108&attempt_id=2529b0ed-b85d-47af-9d76-44521504c7fa
