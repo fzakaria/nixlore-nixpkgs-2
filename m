@@ -1,8 +1,8 @@
 From: "elwin" <elwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add franz/kafka
-Date: Mon, 24 Jul 2023 09:01:19 +0000
-Message-ID: <245157.reopened.1690189279@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 09:03:57 +0000
+Message-ID: <245157.closed.1690189437@nixpkgs.nixlore.dev>
 In-Reply-To: <245157@nixpkgs.nixlore.dev>
 References: <245157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
