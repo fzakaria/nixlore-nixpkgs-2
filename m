@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 24 Jul 2023 21:58:22 +0000
-Message-ID: <245243.rc1272798700@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 22:01:36 +0000
+Message-ID: <245243.rc1272800725@nixpkgs.nixlore.dev>
 In-Reply-To: <245243.rc1272792485@nixpkgs.nixlore.dev>
 References: <245243@nixpkgs.nixlore.dev> <245243.rc1272792485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1272798700
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1272800725
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +When pull requests are made, our tooling automation bot,
 
-In the first iteration of this PR I'm just going to move existing documentation without writing new one, and I want to only limit new docs to holes that need to be filled, otherwise this would quickly get too big. I think this here in particular should be out of scope for this initial PR.
+In that case, let's not write more things like the `(optional) ` ? :D
