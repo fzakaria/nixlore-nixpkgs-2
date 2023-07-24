@@ -1,29 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs/python: clarify allowance of using toosl to autogenerate packages
-Date: Sun, 23 Jul 2023 22:53:32 +0000
-Message-ID: <243848.rc1271572608@nixpkgs.nixlore.dev>
-In-Reply-To: <243848.patch.0a47d548015e@nixpkgs.nixlore.dev>
-References: <243848@nixpkgs.nixlore.dev> <243848.patch.0a47d548015e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 116.0b2 -> 116.0b5
+Date: Mon, 24 Jul 2023 01:39:55 +0000
+Message-ID: <243663.c1647075473@nixpkgs.nixlore.dev>
+In-Reply-To: <243663@nixpkgs.nixlore.dev>
+References: <243663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243848#discussion_r1271572608
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243663#issuecomment-1647075473
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1514,11 +1514,11 @@ Note: There is a boolean value `lib.inNixShell` set to `true` if nix-shell is in
-> [...]
-> -Packages inside nixpkgs are written by hand. However many tools exist in
-> -community to help save time. No tool is preferred at the moment.
-> +Packages inside nixpkgs must use the `buildPythonPackage` or `buildPythonApplication` function directly,
-> +because we can only provide security support for non-vendored dependencies.
->  
-> -- [nixpkgs-pytools](https://github.com/nix-community/nixpkgs-pytools)
-> -- [poetry2nix](https://github.com/nix-community/poetry2nix)
-> +We recommend [nix-init](https://github.com/nix-community/nix-init) for creating new nixpkgs packages,
-
-```suggestion
-We recommend [nix-init](https://github.com/nix-community/nix-init) for creating new python packages within nixpkgs,
-```
+Successfully created backport PR for `release-23.05`:
+- #245129
