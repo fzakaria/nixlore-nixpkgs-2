@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux: expose `KBUILD_IMAGE` as a property of the kernel
-Date: Mon, 24 Jul 2023 04:22:00 +0000
-Message-ID: <244706.c1647183126@nixpkgs.nixlore.dev>
-In-Reply-To: <244706@nixpkgs.nixlore.dev>
-References: <244706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxHash: 0.8.1 -> 0.8.2
+Date: Mon, 24 Jul 2023 04:26:39 +0000
+Message-ID: <244791.r1542648229@nixpkgs.nixlore.dev>
+In-Reply-To: <244791@nixpkgs.nixlore.dev>
+References: <244791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244706#issuecomment-1647183126
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244791#pullrequestreview-1542648229
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.powernv.linux
+Approved.
+
+I also built this on aarch64-darwin and x86_64-darwin. LGTM.
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>
