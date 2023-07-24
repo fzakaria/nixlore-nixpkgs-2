@@ -1,55 +1,23 @@
-From: "one-d-wide" <one-d-wide@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i2pd module options map to outdated configuration, has no extraConfig or configFile option
-Date: Sun, 23 Jul 2023 14:27:43 +0000
-Message-ID: <228182.c1646853631@nixpkgs.nixlore.dev>
-In-Reply-To: <228182@nixpkgs.nixlore.dev>
-References: <228182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python: don't use keep for hooks, so they will be spliced
+Date: Mon, 24 Jul 2023 20:46:11 +0000
+Message-ID: <228139.rc1272738153@nixpkgs.nixlore.dev>
+In-Reply-To: <228139.rc1176540217@nixpkgs.nixlore.dev>
+References: <228139@nixpkgs.nixlore.dev> <228139.rc1176540217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228182#issuecomment-1646853631
-X-GitHub-Login: one-d-wide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228139#discussion_r1272738153
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have already refactored this module [here](https://github.com/NixOS/nixpkgs/pull/225601) with addition of some new features (optional enumerators for indexed parameters like `bandwidth`, config validation by actual `i2pd` executable, runtime  secrets passing, etc.). But @edwtjo seems to be busy ever since.
+> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+> @@ -61,7 +61,7 @@
+>              selfTargetTarget = pythonOnTargetForTarget.pkgs or {}; # There is no Python TargetTarget.
+>            };
+>            hooks = import ./hooks/default.nix;
+> -          keep = lib.extends hooks pythonPackagesFun;
+> +          keep = self: { inherit (self) wrapPython; };
 
-You can help advance this PR by testing it and leaving your review:
-
-```nix
-$ cat configuration.nix
-{ inputs, pkgs, ... }:
-
-let
-  # With flakes
-  i2pd_override = inputs.i2pd_override;
-  # Without flakes
-  i2pd_override = pkgs.fetchFromGitHub {
-    owner = "one-d-wide";
-    repo = "nixpkgs";
-    rev = "363360f33bbd379dda3a38eda0ede0d3330667e4";
-    sha256 = "sha256-0fv/oHtM7at5/bUgiVlog+CYBPAm7xDGK/Hk0axY+gY=";
-  };
-in
-{
-  ...
-  # Override `i2pd` module
-  disabledModules = [ "services/networking/i2pd.nix" ];
-  imports = [ "${i2pd_override}/nixos/modules/services/networking/i2pd.nix" ];
-  ...
-}
-
-$ cat flake.nix
-inputs = {
-  ...
-  i2pd_override = {
-    url = "github:one-d-wide/nixpkgs/i2pd-refactor-freeform";
-    flake = false;
-  };
-  ...
-}
-```
-
-Then rebuild your system and type `man configuration.nix` to list availible options.
-
-I added support for free-formed configuration (RFC42), so all official options are now directly accessible with automatic validation!
+done
