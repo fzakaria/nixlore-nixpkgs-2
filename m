@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setzer: 55 -> 56
-Date: Mon, 24 Jul 2023 20:51:29 +0000
-Message-ID: <244420.merged.1690231889@nixpkgs.nixlore.dev>
-In-Reply-To: <244420@nixpkgs.nixlore.dev>
-References: <244420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-ansible: disable tests that fail in darwin sandbox
+Date: Mon, 24 Jul 2023 21:00:14 +0000
+Message-ID: <244091.c1648606433@nixpkgs.nixlore.dev>
+In-Reply-To: <244091@nixpkgs.nixlore.dev>
+References: <244091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244091#issuecomment-1648606433
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 639e85ed53e373b49bd1c741779fa6a9c9bccf42.
+Result of `nixpkgs-review pr 244091` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.pytest-ansible
+- python310Packages.pytest-ansible.dist
+- python311Packages.pytest-ansible
+- python311Packages.pytest-ansible.dist
