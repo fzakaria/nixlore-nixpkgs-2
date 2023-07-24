@@ -1,28 +1,17 @@
-From: "propet" <propet@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kingstvis: init at 3.6.1
-Date: Mon, 24 Jul 2023 18:54:45 +0000
-Message-ID: <243315.rc1272635011@nixpkgs.nixlore.dev>
-In-Reply-To: <243315.rc1271573397@nixpkgs.nixlore.dev>
-References: <243315@nixpkgs.nixlore.dev> <243315.rc1271573397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat-extras: 2023.03.21 -> 2023.06.15
+Date: Mon, 24 Jul 2023 19:22:12 +0000
+Message-ID: <243273.r1544112958@nixpkgs.nixlore.dev>
+In-Reply-To: <243273@nixpkgs.nixlore.dev>
+References: <243273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#discussion_r1272635011
-X-GitHub-Login: propet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243273#pullrequestreview-1544112958
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kingstvis/default.nix b/pkgs/applications/science/electronics/kingstvis/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    url = "http://res.kingst.site/kfs/KingstVIS_v${version}.tar.gz";
-> +    hash = "sha256-eZJ3RZWdmNx/El3Hh5kUf44pIwdvwOEkRysYBgUkS18=";
-> +  };
-> +
-> +in
-> +
-> +buildFHSEnv {
-> +  inherit name;
+Approved.
 
-buildFHSEnv requires the "name" property.
-Won't work with "pname" and "version" combo.
+Reviewed-by: drupol <drupol@users.noreply.github.com>
