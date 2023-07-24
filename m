@@ -1,27 +1,41 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "inyourfoss" <inyourfoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/image: systemd-repart based GPT image builder
-Date: Mon, 24 Jul 2023 23:11:43 +0000
-Message-ID: <245250.rc1272843698@nixpkgs.nixlore.dev>
-In-Reply-To: <245250.rc1272825929@nixpkgs.nixlore.dev>
-References: <245250@nixpkgs.nixlore.dev> <245250.rc1272825929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] alsa-scarlett-gui: fixed desktop entry
+Date: Mon, 24 Jul 2023 23:12:48 +0000
+Message-ID: <245260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250#discussion_r1272843698
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245260
+X-GitHub-Login: inyourfoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/appliance-gpt-image.nix b/nixos/tests/appliance-gpt-image.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +            let
-> +              efiArch = config.nixpkgs.hostPlatform.efiArch;
-> +            in
-> +            {
-> +              "/EFI/BOOT/BOOT${lib.toUpper efiArch}.EFI".source =
-> +                "${pkgs.systemd}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
-> +
-> +              "${bootLoaderConfigPath}".source = pkgs.writeText "nixos.conf" ''
+Fixed desktop entry of the app so that it shows up in the menu. 
 
-A simple wrapper around a structural setting for boot loader configs would be nice. A time for this is if/when we add another abstraction for building appliances.
+###### Description of changes
+In place search and replace was implemented in the postInstall phase using sed.
+
+@SebTM as requested the solution now is all in one file.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245260
+base-commit: 916f31cd84c79b83ded53f491c846ee86c2341e8
