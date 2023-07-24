@@ -1,131 +1,140 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/42] CONTRIBUTING.md: New section on which branch to use
-Date: Mon, 24 Jul 2023 21:20:22 +0000
-Message-ID: <245243.patch.0bd8c9b4f9e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/42] CONTRIBUTING.md: Minor fixes
+Date: Mon, 24 Jul 2023 21:20:23 +0000
+Message-ID: <245243.patch.16651342ea5c@nixpkgs.nixlore.dev>
 In-Reply-To: <245243@nixpkgs.nixlore.dev>
 References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/0bd8c9b4f9e2af62795dfbc257aa63bcb89e33e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/16651342ea5cfe8a2cb1700865ed5e60ddae3603
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- CONTRIBUTING.md | 81 ++++++++++++++++++++++++++++++-------------------
- 1 file changed, 50 insertions(+), 31 deletions(-)
+ CONTRIBUTING.md | 68 +++++++++++++++++++++++++------------------------
+ 1 file changed, 35 insertions(+), 33 deletions(-)
 
 diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index a5706acd153b..9876d4d9e6b5 100644
+index 9876d4d9e6b5..7e4ae122f518 100644
 --- a/CONTRIBUTING.md
 +++ b/CONTRIBUTING.md
-@@ -32,7 +32,7 @@ This section describes in some detail how changes can be made and proposed with
+@@ -28,11 +28,13 @@ This section describes in some detail how changes can be made and proposed with
+    1. [Clone the forked repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo#cloning-your-forked-repository) into a local `nixpkgs` directory.
+    1. [Configure the upstream Nixpkgs repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo#configuring-git-to-sync-your-fork-with-the-upstream-repository).
+ 
+-1. Create and switch to a new Git branch, ideally such that:
++1. Figure out the branch that should be used for this change by going through [this section][branch].
++   If in doubt use `master`, that's where most changes should go.
++   This can be changed later by [rebasing][rebasing].
++
++2. Create and switch to a new Git branch, ideally such that:
     - The name of the branch hints at the change you'd like to implement, e.g. `update-hello`.
-    - The base of the branch includes the most recent changes on the `master` branch.
-      > **Note**
--     > Depending on the change you may want to use a different branch, see <!-- TODO link to branch section -->
-+     > Depending on the change you may want to use a different branch, see [][branch].
+-   - The base of the branch includes the most recent changes on the `master` branch.
+-     > **Note**
+-     > Depending on the change you may want to use a different branch, see [][branch].
++   - The base of the branch includes the most recent changes on the base branch from step 1, we'll assume `master` here.
  
     ```bash
     # Make sure you have the latest changes from upstream Nixpkgs
-@@ -106,6 +106,54 @@ This section describes in some detail how changes can be made and proposed with
-    git push --force-with-lease
+@@ -52,7 +54,7 @@ This section describes in some detail how changes can be made and proposed with
+    git switch --create update-hello <the desired base commit>
     ```
  
-+### Which branch to use
-+[branch]: #which-branch-to-use
+-2. Make the desired changes in the local Nixpkgs repository using an editor of your choice.
++3. Make the desired changes in the local Nixpkgs repository using an editor of your choice.
+    Make sure to:
+    - Adhere to both the [general code conventions](#code-conventions), and the code conventions specific to the part you're making changes to.
+      See the [overview section](#overview) for more specific information.
+@@ -61,13 +63,13 @@ This section describes in some detail how changes can be made and proposed with
+    - If necessary, document the change.
+      See the [overview section](#overview) for more specific information.
+ 
+-3. Commit your changes using `git commit`.
++4. Commit your changes using `git commit`.
+    Make sure to adhere to the [commit conventions](#commit-conventions).
+ 
+-   Repeat the steps 2 and 3 as many times as necessary.
++   Repeat the steps 3-4 as many times as necessary.
+    Advance to the next step if all the commits (viewable with `git log`) make sense together.
+ 
+-4. Push your commits to your fork of Nixpkgs.
++5. Push your commits to your fork of Nixpkgs.
+    ```
+    git push --set-upstream origin HEAD
+    ```
+@@ -78,33 +80,32 @@ This section describes in some detail how changes can be made and proposed with
+    remote:      https://github.com/myUser/nixpkgs/pull/new/update-hello
+    ```
+ 
+-5. [Create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request#creating-the-pull-request) from the new branch in your Nixpkgs fork to the upstream Nixpkgs repository.
+-   Generally you should use `master` as the pull requests base branch.
+-   See <!-- TODO branch section link --> for when a different branch should be used instead.
+-   Make sure to go through the [pull request template](#pull-request-template) in the pre-filled default description.
++6. [Create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request#creating-the-pull-request) from the new branch in your Nixpkgs fork to the upstream Nixpkgs repository.
++   Use the branch from step 2 as the pull requests base branch, you can change this later by [rebasing][rebasing] if necessary.
++   Go through the [pull request template](#pull-request-template) in the pre-filled default description.
+ 
+-6. Respond to review comments, potential CI failures and potential merge conflicts by updating the pull request.
++7. Respond to review comments, potential CI failures and potential merge conflicts by updating the pull request.
+    Always keep the pull request in a mergeable state.
+ 
+-   To add new commits, repeat steps 2-3 and push the result using
+-   ```
+-   git push
+-   ```
+-
+-   To change existing commits you will have to [rewrite Git history](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History).
+-   Useful Git commands that can help a lot with this are `git commit --patch --amend` and `git rebase --interactive`.
+-   With a rewritten history you need to force-push the commits using
+-   ```
+-   git push --force-with-lease
+-   ```
+-
+-   In case of merge conflicts you will also have to [rebase the branch](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) on top of current `master`.
+-   Sometimes this can be done [on GitHub directly](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch#updating-your-pull-request-branch), but if not you will have to rebase locally using
+-   ```
+-   git fetch upstream
+-   git rebase upstream/master
+-   git push --force-with-lease
+-   ```
++   - To add new commits, repeat steps 3-4 and push the result using
++     ```
++     git push
++     ```
 +
-+Most changes should go to the `master` branch, but sometimes other branches should be used instead.
-+Use the following decision process to figure out which one it should be:
++   - To change existing commits you will have to [rewrite Git history](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History).
++     Useful Git commands that can help a lot with this are `git commit --patch --amend` and `git rebase --interactive`.
++     With a rewritten history you need to force-push the commits using
++     ```
++     git push --force-with-lease
++     ```
 +
-+Is the change [acceptable for releases][release-acceptable] and do you wish to have the change in the release?
-+- No: Use the `master` branch, do not backport the pull request.
-+- Yes: Can the change be implemented the same way on the `master` and release branches?
-+  For example, a packages major version might differ between the `master` and release branches, such that separate security patches are required.
-+  - Yes: Use the `master` branch and [backport the pull request](#backporting-changes).
-+  - No: Create separate pull requests to the `master` and `release-XX.YY` branches.
-+
-+Furthermore, if the change causes a [mass rebuild][mass-rebuilds], use the appropriate staging branch instead:
-+- Mass rebuilds to `master` should go to `staging` instead.
-+- Mass rebuilds to `release-XX.YY` should go to `staging-XX.YY` instead.
-+
-+See [staging](#staging) for more details about such changes propagate between the branches.
-+
-+#### Changes acceptable for releases
-+[release-acceptable]: #changes-acceptable-for-releases
-+
-+Only changes to supported releases may be accepted.
-+The oldest supported release (`YYMM`) can be found using
-+```
-+nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
-+```
-+
-+The release branches should generally not receive any breaking changes, both for the Nix expressions and derivations.
-+So these changes are acceptable to backport:
-+- New packages, modules and functions
-+- Security fixes
-+- Package version updates
-+  - Patch versions with fixes
-+  - Minor versions with new functionality, but no breaking changes
-+
-+In addition, major package version updates with breaking changes are also acceptable for:
-+- Services that would fail without up-to-date client software, such as `spotify`, `steam`, and `discord`
-+- Security critical applications, such as `firefox` and `chromium`
-+
-+#### Changes causing mass rebuilds
-+[mass-rebuilds]: #changes-causing-mass-rebuilds
-+
-+Which changes cause mass rebuilds is not formally defined.
-+In order to help the decision, CI automatically assigns [`rebuild` labels](https://github.com/NixOS/nixpkgs/labels?q=rebuild) to pull requests based on the number of packages they cause rebuilds for.
-+As a rule of thumb, if the number of rebuilds is **over 500**, it can be considered a mass rebuild.
-+To get a sense for what changes are considered mass rebuilds, see [previously merged pull requests to the staging branches](https://github.com/NixOS/nixpkgs/issues?q=base%3Astaging+-base%3Astaging-next+is%3Amerged).
-+
++   - In case of merge conflicts you will also have to [rebase the branch](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) on top of current `master`.
++     Sometimes this can be done [on GitHub directly](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch#updating-your-pull-request-branch), but if not you will have to rebase locally using
++     ```
++     git fetch upstream
++     git rebase upstream/master
++     git push --force-with-lease
++     ```
+ 
+ ### Which branch to use
+ [branch]: #which-branch-to-use
+@@ -155,6 +156,7 @@ As a rule of thumb, if the number of rebuilds is **over 500**, it can be conside
+ To get a sense for what changes are considered mass rebuilds, see [previously merged pull requests to the staging branches](https://github.com/NixOS/nixpkgs/issues?q=base%3Astaging+-base%3Astaging-next+is%3Amerged).
+ 
  ### Rebasing between branches (i.e. from master to staging)
++[rebasing]: #rebasing-between-branches-ie-from-master-to-staging
  
  From time to time, changes between branches must be rebased, for example, if the
-@@ -197,29 +245,7 @@ So e.g. the [`nixpkgs-unstable` branch](https://github.com/nixos/nixpkgs/tree/ni
+ number of new rebuilds they would cause is too large for the target branch. When
+@@ -270,7 +272,7 @@ To manually create a backport pull request, follow [the standard pull request pr
  
- Nixpkgs in its entirety is tied to the NixOS release process, which is documented in the [NixOS Release Wiki](https://nixos.github.io/release-wiki/).
+ - Instead of making manually making and committing the changes, use [`git cherry-pick -x`](https://git-scm.com/docs/git-cherry-pick) for each commit from the pull request you'd like to backport.
+   Either `git cherry-pick -x <commit>` when the reason for the backport is obvious (such as minor versions, fixes, etc.), otherwise use `git cherry-pickx -xe <commit>` to add a reason for the backport to the commit message.
+-  Here is [an example](5688c39af5a6c5f3d646343443683da880eaefb8) of this.
++  Here is [an example](https://github.com/nixos/nixpkgs/commit/5688c39af5a6c5f3d646343443683da880eaefb8) of this.
  
--Changes should generally always go to the `master` branch.
--Once in `master`, it can be backported to the `release-YY.MM` branches if [acceptable](#acceptable-backport-criteria).
--A change should only go to the `release-YY.MM` branch directly if `master` doesn't need that change.
--
--#### Acceptable backport criteria
--
--Backports are only accepted to supported releases.
--The oldest supported release (`YYMM`) can be found using
--```
--nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
--```
--
--The release branches should generally not receive any breaking changes, both for the Nix expressions and derivations.
--So these changes are acceptable to backport:
--- New packages, modules and functions
--- Security fixes
--- Package version updates
--  - Patch versions with fixes
--  - Minor versions with new functionality, but no breaking changes
--
--In addition, major package version updates with breaking changes are also acceptable for:
--- Services that would fail without up-to-date client software, such as `spotify`, `steam`, and `discord`
--- Security critical applications, such as `firefox` and `chromium`
-+See [this section][branch] to know when to use the release branches.
- 
- #### Backporting changes
- 
-@@ -340,13 +366,6 @@ The staging workflow is used for all main branches, `master` and `release-YY.MM`
- - `staging`/`staging-YY.MM`
- - `staging-next`/`staging-next-YY.MM`
- 
--#### Mass rebuilds
--
--Which changes cause mass rebuilds is not formally defined.
--In order to help the decision, CI automatically assigns [`rebuild` labels](https://github.com/NixOS/nixpkgs/labels?q=rebuild) to pull requests based on the number of packages they cause rebuilds for.
--As a rule of thumb, if the number of rebuilds is **over 500**, it can be considered a mass rebuild.
--To get a sense for what changes are considered mass rebuilds, see [previously merged pull requests to the staging branches](https://github.com/NixOS/nixpkgs/issues?q=base%3Astaging+-base%3Astaging-next+is%3Amerged).
--
- ## Reviewing contributions
- 
- > **Warning**
+   > **Warning**
+   > Ensure the commits exists on the master branch.
