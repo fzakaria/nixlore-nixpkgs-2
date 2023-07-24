@@ -1,40 +1,43 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages: fixes for OCaml 5
-Date: Mon, 24 Jul 2023 06:21:40 +0000
-Message-ID: <245150@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.rfc7748:_fix_for_OCaml_=E2=89=A5_5.0?=
+Date: Mon, 24 Jul 2023 06:21:41 +0000
+Message-ID: <245150.patch.19374c64f27f@nixpkgs.nixlore.dev>
+In-Reply-To: <245150@nixpkgs.nixlore.dev>
+References: <245150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245150/commits/19374c64f27f7fc3df7672ee05907832e09ae37c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Minor patches to fix build with latest OCaml.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245150
-base-commit: b12803b6d90e2e583429bb79b859ca53c348b39a
+ pkgs/development/ocaml-modules/rfc7748/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/rfc7748/default.nix b/pkgs/development/ocaml-modules/rfc7748/default.nix
+index b15ad8684eab..0cc59fa3e7c5 100644
+--- a/pkgs/development/ocaml-modules/rfc7748/default.nix
++++ b/pkgs/development/ocaml-modules/rfc7748/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildDunePackage
+ , fetchFromGitHub
++, fetchpatch
+ , ocaml
+ 
+ , ounit
+@@ -18,6 +19,12 @@ buildDunePackage rec {
+     sha256 = "sha256-mgZooyfxrKBVQFn01B8PULmFUW9Zq5HJfgHCSJSkJo4=";
+   };
+ 
++  # Compatibility with OCaml 5.0
++  patches = fetchpatch {
++    url = "https://github.com/burgerdev/ocaml-rfc7748/commit/f66257bae0317c7b24c4b208ee27ab6eb68460e4.patch";
++    hash = "sha256-780yy8gLOwwf7xIKIIIaoGpDPcY7+dZ0jPS4nrkH2s8=";
++  };
++
+   minimalOCamlVersion = "4.05";
+ 
+   propagatedBuildInputs = [ zarith ];
