@@ -1,28 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.maestral/maestral-qt: 1.7.3 -> 1.8.0; python3Packages.survey 3.4.3 -> 4.5.4
-Date: Mon, 24 Jul 2023 22:32:52 +0000
-Message-ID: <245249.c1648714184@nixpkgs.nixlore.dev>
-In-Reply-To: <245249@nixpkgs.nixlore.dev>
-References: <245249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/image: systemd-repart based GPT image builder
+Date: Mon, 24 Jul 2023 22:32:55 +0000
+Message-ID: <245250.rc1272823782@nixpkgs.nixlore.dev>
+In-Reply-To: <245250@nixpkgs.nixlore.dev>
+References: <245250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245249#issuecomment-1648714184
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250#discussion_r1272823782
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/image/gpt.nix b/nixos/modules/image/gpt.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +          ] ++ fileSystemTools;
+> +        } ''
+> +        amendedRepartDefinitions=$(${amendRepartDefinitions} ${partitions} ${definitionsDirectory})
+> +
+> +        mkdir -p $out
+> +        cd $out
+> +
+> +        fakeroot systemd-repart \
 
-  10 packages built:
-
-- maestral (python310Packages.maestral)
-- maestral-gui
-- maestral-gui.dist
-- maestral.dist (python310Packages.maestral.dist)
-- python310Packages.survey
-- python310Packages.survey.dist
-- python311Packages.maestral
-- python311Packages.maestral.dist
-- python311Packages.survey
-- python311Packages.survey.dist
+nit: Do you need fakeroot or can you achieve this with `unshare --map-root-user` ?
