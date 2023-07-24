@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_vulkan_beta: 525.47.31 -> 525.47.34
-Date: Mon, 24 Jul 2023 23:10:18 +0000
-Message-ID: <245226.merged.1690240218@nixpkgs.nixlore.dev>
-In-Reply-To: <245226@nixpkgs.nixlore.dev>
-References: <245226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/image: systemd-repart based GPT image builder
+Date: Mon, 24 Jul 2023 23:10:21 +0000
+Message-ID: <245250.rc1272843040@nixpkgs.nixlore.dev>
+In-Reply-To: <245250.rc1272825479@nixpkgs.nixlore.dev>
+References: <245250@nixpkgs.nixlore.dev> <245250.rc1272825479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245226
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250#discussion_r1272843040
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 916f31cd84c79b83ded53f491c846ee86c2341e8.
+> diff --git a/nixos/tests/appliance-gpt-image.nix b/nixos/tests/appliance-gpt-image.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +    virtualisation.useEFIBoot = true;
+> +
+> +    # Disable boot loaders because we install one "manually".
+> +    boot.loader.grub.enable = false;
+> +
+> +    virtualisation.fileSystems = lib.mkForce {
+> +      "/" = {
+> +        device = "/dev/disk/by-partlabel/${rootParitionlabel}";
+
+Then, I disagree, I feel like you should do `filesystems."/" = mkImageMediaOverride { ... }` and ensure that this works out of the box in virtualization because `mkImageMediaOverride` should be of higher priority.
+Otherwise, we can consider a higher priority override.
+
+Then, your changes of #238847 can become simpler I believe.
