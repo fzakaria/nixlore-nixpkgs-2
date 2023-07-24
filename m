@@ -1,25 +1,23 @@
-From: "kalebpace" <kalebpace@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-cli: 16.6.2 -> 16.7.5
-Date: Mon, 24 Jul 2023 06:13:39 +0000
-Message-ID: <244768.rc1271792891@nixpkgs.nixlore.dev>
-In-Reply-To: <244768.rc1271561646@nixpkgs.nixlore.dev>
-References: <244768@nixpkgs.nixlore.dev> <244768.rc1271561646@nixpkgs.nixlore.dev>
+Subject: Re: `/run/wrappers` not mounted when `boot.initrd.systemd.enable = true`
+Date: Mon, 24 Jul 2023 06:20:37 +0000
+Message-ID: <244737.c1647284111@nixpkgs.nixlore.dev>
+In-Reply-To: <244737@nixpkgs.nixlore.dev>
+References: <244737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244768#discussion_r1271792891
-X-GitHub-Login: kalebpace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244737#issuecomment-1647284111
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
-> @@ -15,12 +15,12 @@ let
->    }.${system} or throwSystem;
->  
->    sha256 = {
-> -    x86_64-linux = "sha256-yNyQ3cmy0Rc2+8EygMJwB/kmmmOiyq5V+7dyFFHyaVA=";
-> +    x86_64-linux = "sha256-/Die6tpidmt3dTzW7mEnQJG5vlxue4sT44PcAa7lrgk=";
->      x86_64-darwin = "sha256-sODceZObYQned+opKQ4BgRZxlJQ12c2D01+FG8JF2N0=";
->      aarch64-darwin = "sha256-sODceZObYQned+opKQ4BgRZxlJQ12c2D01+FG8JF2N0=";
+Actually, I can confirm that `systemd-fstab-generator` runs and succeeds, along with other generators, before `initrd-fs.target` is reached.
 
-Thanks for catching this. Mucked up my commit by accident.
+However, in this case I think it doesn't matter whether `systemd-fstab-generator` is being invoked, because `/run/wrappers` is not part of `/etc/fstab` so `systemd-fstab-generator` would never add a dependency between the `sysroot-run-wrappers.mount` unit and the `initrd-fs.target` unit.
+
+In fact `/sysroot/run/wrappers` is mounted only **after** the `initrd-fs.target` target is reached, as part of the `initrd-nixos-activation.service`.
+
+So I guess this is why `/sysroot/run/wrappers` is being unmounted?
+
+Or is there any other generator that is supposed to create this dependency? With this amount of obfuscation in systemd's implementation it's hard to tell... :)
