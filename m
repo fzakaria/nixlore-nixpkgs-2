@@ -1,19 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mpv:_0.35.1_=E2=86=92_0.36.0?=
-Date: Mon, 24 Jul 2023 09:21:14 +0000
-Message-ID: <245104.c1647537276@nixpkgs.nixlore.dev>
-In-Reply-To: <245104@nixpkgs.nixlore.dev>
-References: <245104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] emacs29: 29.0.92 -> 29.1-rc1
+Date: Mon, 24 Jul 2023 09:25:00 +0000
+Message-ID: <245153.merged.1690190700@nixpkgs.nixlore.dev>
+In-Reply-To: <245153@nixpkgs.nixlore.dev>
+References: <245153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245104#issuecomment-1647537276
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245153
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Program /private/tmp/nix-build-mpv-0.36.0.drv-0/source/TOOLS/macos-sdk-version.py skipped: feature swift-build disabled
-
-https://github.com/mpv-player/mpv/blob/9e449cc685fd0635ebed906acda0446b43db2f59/meson.build#L1475-L1495
-
-Maybe we need to enable `swiftSupport` on darwin, not just aarch64-darwin?
+Merged into release-23.05 as 584e18d729cf145cb6a2dce7448fae59218a2c43.
