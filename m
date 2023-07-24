@@ -1,15 +1,34 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.tpm2-pytss
-Date: Mon, 24 Jul 2023 04:46:31 +0000
-Message-ID: <244107.c1647200333@nixpkgs.nixlore.dev>
-In-Reply-To: <244107@nixpkgs.nixlore.dev>
-References: <244107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
+Date: Mon, 24 Jul 2023 05:10:46 +0000
+Message-ID: <244326.rc1271753547@nixpkgs.nixlore.dev>
+In-Reply-To: <244326.rc1271554746@nixpkgs.nixlore.dev>
+References: <244326@nixpkgs.nixlore.dev> <244326.rc1271554746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244107#issuecomment-1647200333
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1271753547
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather not (see #245139)
+> diff --git a/pkgs/applications/misc/rtfm/default.nix b/pkgs/applications/misc/rtfm/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +, gobject-introspection
+> +, desktopToDarwinBundle
+> +, webkitgtk_6_0
+> +, sqlite
+> +, gi-crystal
+> +}:
+> +let
+> +  gtk-docs = callPackage ./gtk-docs.nix { };
+
+Like this?
+```nix
+let
+  passthru = {
+    gtk-docs = callPackage ./gtk-docs.nix { };
+  };
+in
+```
