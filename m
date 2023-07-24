@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Syncthing "merge-syncthing-config" fails configuration updater preventing Syncthing service from running
-Date: Mon, 24 Jul 2023 06:44:58 +0000
-Message-ID: <245121.c1647309098@nixpkgs.nixlore.dev>
-In-Reply-To: <245121@nixpkgs.nixlore.dev>
-References: <245121@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.05]_ocamlPackages.dolog:_3?= =?utf-8?q?.0_=E2=86=92_6.0.0?=
+Date: Mon, 24 Jul 2023 06:48:33 +0000
+Message-ID: <245142.merged.1690181313@nixpkgs.nixlore.dev>
+In-Reply-To: <245142@nixpkgs.nixlore.dev>
+References: <245142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245121#issuecomment-1647309098
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245142
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#230196 just got merged, so this should be fixed. I will keep this open in the meantime until #230196 gets into the channels so people will find this issue.
+Merged into release-23.05 as b4f31da7974d82249cd22ff4002419ec46a8f16b.
