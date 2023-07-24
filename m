@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 24 Jul 2023 21:47:19 +0000
-Message-ID: <245243.rc1272791513@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 21:47:42 +0000
+Message-ID: <245243.rc1272791724@nixpkgs.nixlore.dev>
+In-Reply-To: <245243.rc1272791513@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev> <245243.rc1272791513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1272791513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1272791724
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -## Backporting changes
 > +### (optional) Backporting
 
-No, backporting is mandatory for security updates.
+(and it's *expected* from maintainers to do due diligence regarding this.)
