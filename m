@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] slipstream: init at 1.9.1
-Date: Mon, 24 Jul 2023 02:50:33 +0000
-Message-ID: <237651.c1647119598@nixpkgs.nixlore.dev>
-In-Reply-To: <237651@nixpkgs.nixlore.dev>
-References: <237651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310.pkgs.ucsmsdk: init at 0.9.14
+Date: Mon, 24 Jul 2023 03:57:57 +0000
+Message-ID: <237570.r1542609887@nixpkgs.nixlore.dev>
+In-Reply-To: <237570@nixpkgs.nixlore.dev>
+References: <237570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#issuecomment-1647119598
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237570#pullrequestreview-1542609887
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build slipstream
+Approved.
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>
