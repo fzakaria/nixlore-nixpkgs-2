@@ -1,82 +1,95 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/42] Create unified markdown files for contributing docs
-Date: Mon, 24 Jul 2023 21:19:53 +0000
-Message-ID: <245243.patch.d70091c3ad51@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/42] README.md: Rough move to new contribution doc files
+Date: Mon, 24 Jul 2023 21:19:54 +0000
+Message-ID: <245243.patch.b98abe51adcb@nixpkgs.nixlore.dev>
 In-Reply-To: <245243@nixpkgs.nixlore.dev>
 References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/d70091c3ad51b3fa25cd495e0f5e286d1ee5bac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/b98abe51adcbde4a643a10845a2ace3cc57da4aa
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No content was changed, new titles are wrapped with () to signal that
+they will need to be decided on in a future commit.
 ---
- CONTRIBUTING-new.md   | 1 +
- doc/README.md         | 3 +--
- maintainers/README.md | 1 +
- nixos/README          | 5 -----
- nixos/README.md       | 5 +++++
- pkgs/README.md        | 1 +
- 6 files changed, 9 insertions(+), 7 deletions(-)
- create mode 100644 CONTRIBUTING-new.md
- create mode 100644 maintainers/README.md
- delete mode 100644 nixos/README
- create mode 100644 nixos/README.md
- create mode 100644 pkgs/README.md
+ CONTRIBUTING-new.md   | 23 +++++++++++++++++++++++
+ README.md             | 21 +--------------------
+ maintainers/README.md |  6 ++++++
+ 3 files changed, 30 insertions(+), 20 deletions(-)
 
 diff --git a/CONTRIBUTING-new.md b/CONTRIBUTING-new.md
-new file mode 100644
-index 000000000000..cbcab9ee1db7
---- /dev/null
+index cbcab9ee1db7..41b3e73cb1fb 100644
+--- a/CONTRIBUTING-new.md
 +++ b/CONTRIBUTING-new.md
-@@ -0,0 +1 @@
-+# Contributing to Nixpkgs
-diff --git a/doc/README.md b/doc/README.md
-index 5395d7ca8f61..eea797403808 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -1,5 +1,4 @@
--
--# Nixpkgs/doc
-+# Contributing to the Nixpkgs manual
- 
- This directory houses the sources files for the Nixpkgs manual.
- 
-diff --git a/maintainers/README.md b/maintainers/README.md
-new file mode 100644
-index 000000000000..8438533da143
---- /dev/null
-+++ b/maintainers/README.md
-@@ -0,0 +1 @@
-+# Nixpkgs Maintainers
-diff --git a/nixos/README b/nixos/README
-deleted file mode 100644
-index ce4dd1988d2d..000000000000
---- a/nixos/README
-+++ /dev/null
-@@ -1,5 +0,0 @@
--*** NixOS ***
--
--NixOS is a Linux distribution based on the purely functional package
--management system Nix.  More information can be found at
--https://nixos.org/nixos and in the manual in doc/manual.
-diff --git a/nixos/README.md b/nixos/README.md
-new file mode 100644
-index 000000000000..260209e94ee7
---- /dev/null
-+++ b/nixos/README.md
-@@ -0,0 +1,5 @@
-+# NixOS
+@@ -1 +1,24 @@
+ # Contributing to Nixpkgs
 +
-+NixOS is a Linux distribution based on the purely functional package
-+management system Nix.  More information can be found at
-+https://nixos.org/nixos and in the manual in doc/manual.
-diff --git a/pkgs/README.md b/pkgs/README.md
-new file mode 100644
-index 000000000000..88180a953103
---- /dev/null
-+++ b/pkgs/README.md
-@@ -0,0 +1 @@
-+# Contributing to Nixpkgs packages
++## (Proposing a change)
++
++When pull requests are made, our tooling automation bot,
++[OfBorg](https://github.com/NixOS/ofborg) will perform various checks
++to help ensure expression quality.
++
++## (Merging a pull request)
++
++The *Nixpkgs committers* are people who have been given
++permission to merge.
++
++## (Flow of changes)
++
++Most contributions are based on and merged into these branches:
++
++* `master` is the main branch where all small contributions go
++* `staging` is branched from master, changes that have a big impact on
++  Hydra builds go to this branch
++* `staging-next` is branched from staging and only fixes to stabilize
++  and security fixes with a big impact on Hydra builds should be
++  contributed to this branch. This branch is merged into master when
++  deemed of sufficiently high quality
+diff --git a/README.md b/README.md
+index d840e2a8c503..7284d39a4c13 100644
+--- a/README.md
++++ b/README.md
+@@ -70,26 +70,7 @@ Linux distribution. The [GitHub Insights](https://github.com/NixOS/nixpkgs/pulse
+ page gives a sense of the project activity.
+ 
+ Community contributions are always welcome through GitHub Issues and
+-Pull Requests. When pull requests are made, our tooling automation bot,
+-[OfBorg](https://github.com/NixOS/ofborg) will perform various checks
+-to help ensure expression quality.
+-
+-The *Nixpkgs maintainers* are people who have assigned themselves to
+-maintain specific individual packages. We encourage people who care
+-about a package to assign themselves as a maintainer. When a pull
+-request is made against a package, OfBorg will notify the appropriate
+-maintainer(s). The *Nixpkgs committers* are people who have been given
+-permission to merge.
+-
+-Most contributions are based on and merged into these branches:
+-
+-* `master` is the main branch where all small contributions go
+-* `staging` is branched from master, changes that have a big impact on
+-  Hydra builds go to this branch
+-* `staging-next` is branched from staging and only fixes to stabilize
+-  and security fixes with a big impact on Hydra builds should be
+-  contributed to this branch. This branch is merged into master when
+-  deemed of sufficiently high quality
++Pull Requests.
+ 
+ For more information about contributing to the project, please visit
+ the [contributing page](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+diff --git a/maintainers/README.md b/maintainers/README.md
+index 8438533da143..3914586e5b61 100644
+--- a/maintainers/README.md
++++ b/maintainers/README.md
+@@ -1 +1,7 @@
+ # Nixpkgs Maintainers
++
++The *Nixpkgs maintainers* are people who have assigned themselves to
++maintain specific individual packages. We encourage people who care
++about a package to assign themselves as a maintainer. When a pull
++request is made against a package, OfBorg will notify the appropriate
++maintainer(s).
