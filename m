@@ -1,27 +1,18 @@
-From: "michaelCTS" <michaelCTS@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Init unixODBCDrivers.msodbcsql17 darwin
-Date: Mon, 24 Jul 2023 14:44:22 +0000
-Message-ID: <244648.rc1272366879@nixpkgs.nixlore.dev>
-In-Reply-To: <244648.rc1271997077@nixpkgs.nixlore.dev>
-References: <244648@nixpkgs.nixlore.dev> <244648.rc1271997077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Opentelemetry additions
+Date: Mon, 24 Jul 2023 15:00:54 +0000
+Message-ID: <245028.c1648082384@nixpkgs.nixlore.dev>
+In-Reply-To: <245028@nixpkgs.nixlore.dev>
+References: <245028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244648#discussion_r1272366879
-X-GitHub-Login: michaelCTS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245028#issuecomment-1648082384
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix b/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    maintainers = with maintainers; [
-> +      michaelCTS
-> +    ];
-> +    platforms = [
-> +      "aarch64-darwin"
-> +      "x86_64-darwin"
-> +    ];
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+There seems to be a format error.
+https://github.com/NixOS/nixpkgs/actions/runs/5646115949/job/15293319834?pr=245028#step:6:94
 
-No sources indeed
+besides this, it looks fine.
