@@ -1,15 +1,17 @@
-From: "yswtrue" <yswtrue@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Packaging requests] CrossOver
-Date: Mon, 24 Jul 2023 04:59:14 +0000
-Message-ID: <209545.c1647210881@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 14:33:53 +0000
+Message-ID: <209545.c1648036125@nixpkgs.nixlore.dev>
 In-Reply-To: <209545@nixpkgs.nixlore.dev>
 References: <209545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1647210881
-X-GitHub-Login: yswtrue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1648036125
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can build and run the crossover, but I don't know how to add 32bit libs
+@yswtrue Ah. I haven't yet gotten my derivation to build, and I wasn't going to make it into a PR until it did. Would you like to collaborate?
+
+I was also going to add support for Darwin, too - but I think that'll be a separate PR.
