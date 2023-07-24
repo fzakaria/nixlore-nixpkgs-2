@@ -1,15 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flyctl: update to 0.1.62, disable autoupdate
-Date: Mon, 24 Jul 2023 13:56:22 +0000
-Message-ID: <244494.c1647968882@nixpkgs.nixlore.dev>
-In-Reply-To: <244494@nixpkgs.nixlore.dev>
-References: <244494@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs manual: Don't render Contributing section
+Date: Mon, 24 Jul 2023 14:08:28 +0000
+Message-ID: <244056.c1647991935@nixpkgs.nixlore.dev>
+In-Reply-To: <244056@nixpkgs.nixlore.dev>
+References: <244056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244494#issuecomment-1647968882
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244056#issuecomment-1647991935
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTR, I asked upstream for an official way to disable autoupdate. https://github.com/superfly/flyctl/issues/2614
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2023-07-20-documentation-team-meeting-notes-65/30876/1
