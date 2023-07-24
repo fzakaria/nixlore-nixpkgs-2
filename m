@@ -1,17 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "michaelCTS" <michaelCTS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Opentelemetry additions
-Date: Mon, 24 Jul 2023 14:28:27 +0000
-Message-ID: <245028.c1648026793@nixpkgs.nixlore.dev>
-In-Reply-To: <245028@nixpkgs.nixlore.dev>
-References: <245028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Init unixODBCDrivers.msodbcsql17 darwin
+Date: Mon, 24 Jul 2023 14:44:22 +0000
+Message-ID: <244648.rc1272366879@nixpkgs.nixlore.dev>
+In-Reply-To: <244648.rc1271997077@nixpkgs.nixlore.dev>
+References: <244648@nixpkgs.nixlore.dev> <244648.rc1271997077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245028#issuecomment-1648026793
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244648#discussion_r1272366879
+X-GitHub-Login: michaelCTS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since aiohttp is needed as a propagatedBuildInput I didn't add an optional dependency, it wouldn't have made sense.
+> diff --git a/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix b/pkgs/development/libraries/unixODBCDrivers/msodbc/darwin.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    maintainers = with maintainers; [
+> +      michaelCTS
+> +    ];
+> +    platforms = [
+> +      "aarch64-darwin"
+> +      "x86_64-darwin"
+> +    ];
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
 
-let me know if anything else.
+No sources indeed
