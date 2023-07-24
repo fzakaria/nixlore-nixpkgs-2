@@ -1,26 +1,27 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Mon, 24 Jul 2023 20:47:38 +0000
-Message-ID: <244941.rc1272739495@nixpkgs.nixlore.dev>
-In-Reply-To: <244941.rc1272678860@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev> <244941.rc1272678860@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2023 20:47:42 +0000
+Message-ID: <244941.rc1272739576@nixpkgs.nixlore.dev>
+In-Reply-To: <244941.rc1272678047@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev> <244941.rc1272678047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1272739495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1272739576
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -1,1001 +1,254 @@
->  { config, lib, pkgs, ... }:
-> -
-> -with lib;
-> -
->  let
-> +  inherit (lib) versionAtLeast mkEnableOption mkOption types mdDoc mkIf
-> +    optionals mkPackageOption mkRemovedOptionModule mkDefault
-> +    mkRenamedOptionModule literalExpression maintainers;
+> @@ -1018,58 +271,99 @@ in
+> [...]
+> +            defaultNotePath
+> +            dhParamPath
+> +            docsPath
+> +            sslCertPath
+> +            sslKeyPath
+> +            viewPath
+> +          ] ++ sslCAPath);
+> +          ReadWriteDirectories = [ "-${cfg.settings.uploadsPath}" ];
 
-I was trying to avoid using `with lib;`. I'll go ahead and prefix the functions with `lib.`
+Good catch!
