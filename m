@@ -1,40 +1,73 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "Gustavo Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] a4term: init at 0.2.2
-Date: Mon, 24 Jul 2023 21:45:12 +0000
-Message-ID: <245247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] a4term: init at 0.2.2
+Date: Mon, 24 Jul 2023 21:45:13 +0000
+Message-ID: <245247.patch.a32d2b196369@nixpkgs.nixlore.dev>
+In-Reply-To: <245247@nixpkgs.nixlore.dev>
+References: <245247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245247/commits/a32d2b196369bcc948964eeb56d54fadbfc49804
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Package request](https://github.com/NixOS/nixpkgs/issues/218328).
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245247
-base-commit: dda3f45b22d3ebe253feda978cb24b6ff471361b
+ pkgs/tools/misc/a4term/default.nix | 34 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/misc/a4term/default.nix
+
+diff --git a/pkgs/tools/misc/a4term/default.nix b/pkgs/tools/misc/a4term/default.nix
+new file mode 100644
+index 000000000000..6c9ab7aac249
+--- /dev/null
++++ b/pkgs/tools/misc/a4term/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, libtickit
++, libvterm-neovim
++}:
++
++stdenv.mkDerivation rec {
++  pname = "a4term";
++  version = "0.2.2";
++
++  src = fetchFromGitHub {
++    owner = "rpmohn";
++    repo = "a4";
++    rev = "v${version}";
++    hash = "sha256-hsAEiPOZBqjvmSZEmZwfDqHZV/8ym62RZPxl3DG4ntQ=";
++  };
++
++  buildInputs = [
++    libtickit
++    libvterm-neovim
++  ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = {
++    description = "A dynamic terminal window manager";
++    homepage = "https://www.a4term.com/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ onemoresuza ];
++    platforms = lib.platforms.linux;
++    mainProgram = "a4";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb85e11dd6cc..26363abbf1bc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7381,6 +7381,8 @@ with pkgs;
+ 
+   dvtm-unstable = callPackage ../tools/misc/dvtm/unstable.nix { };
+ 
++  a4term = callPackage ../tools/misc/a4term { };
++
+   ecmtools = callPackage ../tools/cd-dvd/ecm-tools { };
+ 
+   erofs-utils = callPackage ../tools/filesystems/erofs-utils { };
