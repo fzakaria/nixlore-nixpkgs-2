@@ -1,38 +1,31 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: remove mikroskeem from maintainers
-Date: Mon, 24 Jul 2023 12:59:14 +0000
-Message-ID: <245180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: remove mikroskeem from maintainers
+Date: Mon, 24 Jul 2023 12:59:15 +0000
+Message-ID: <245180.patch.7d57cbddc613@nixpkgs.nixlore.dev>
+In-Reply-To: <245180@nixpkgs.nixlore.dev>
+References: <245180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245180/commits/7d57cbddc613acd5df610c45a4228b8681af4110
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245180
-base-commit: 6238981884546e68bdd6d07a6cfb2832346bf3df
+ pkgs/applications/virtualization/docker/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 3913031e7bc2..cf5698c5bbdc 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -273,7 +273,7 @@ rec {
+         To enable the docker daemon on NixOS, set the `virtualisation.docker.enable` option to `true`.
+       '';
+       license = licenses.asl20;
+-      maintainers = with maintainers; [ offline vdemeester periklis mikroskeem maxeaubrey ];
++      maintainers = with maintainers; [ offline vdemeester periklis maxeaubrey ];
+     };
+   });
+ 
