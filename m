@@ -1,15 +1,16 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.plymouth.theme available options missing
-Date: Thu, 13 Jul 2023 10:14:07 +0000
-Message-ID: <198380.c1633959808@nixpkgs.nixlore.dev>
-In-Reply-To: <198380@nixpkgs.nixlore.dev>
-References: <198380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protoc-gen-twirp_typescript: updated to latest (last) version
+Date: Mon, 24 Jul 2023 07:37:59 +0000
+Message-ID: <198269.c1647376471@nixpkgs.nixlore.dev>
+In-Reply-To: <198269@nixpkgs.nixlore.dev>
+References: <198269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198380#issuecomment-1633959808
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198269#issuecomment-1647376471
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak  there's not a lot of context to this issue. Would you mind elaborating?
+Hope you had some nice holidays :D 
+Can we get those commits squashed :point_right: :point_left:
