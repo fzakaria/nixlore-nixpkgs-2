@@ -1,40 +1,66 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.hologram: pull patch to fix tests
-Date: Mon, 24 Jul 2023 07:05:19 +0000
-Message-ID: <245152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.hologram: pull patch to fix tests
+Date: Mon, 24 Jul 2023 07:05:20 +0000
+Message-ID: <245152.patch.f2325ea37f2e@nixpkgs.nixlore.dev>
+In-Reply-To: <245152@nixpkgs.nixlore.dev>
+References: <245152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245152/commits/f2325ea37f2e302a821177685ed4d1765e63762b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The tests were failing due to dataclass changes in Python 3.11 (https://github.com/python/cpython/issues/88840). Pulling in https://github.com/dbt-labs/hologram/pull/58.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The tests were failing due to dataclass changes in Python 3.11.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245152
-base-commit: e2a3067c73efc1ee85117e5e4ba156640547530b
+ .../python-modules/hologram/default.nix          | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hologram/default.nix b/pkgs/development/python-modules/hologram/default.nix
+index aeec391e1cb3..005834fc99b8 100644
+--- a/pkgs/development/python-modules/hologram/default.nix
++++ b/pkgs/development/python-modules/hologram/default.nix
+@@ -1,11 +1,12 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pythonAtLeast
++, fetchpatch
+ , jsonschema
+ , pytestCheckHook
+ , python-dateutil
+ , setuptools
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+@@ -13,9 +14,6 @@ buildPythonPackage rec {
+   version = "0.0.16";
+   format = "pyproject";
+ 
+-  # ValueError: mutable default <class 'tests.conftest.Point'> for field a is not allowed: use default_factory
+-  disabled = pythonAtLeast "3.11";
+-
+   src = fetchFromGitHub {
+     owner = "dbt-labs";
+     repo = pname;
+@@ -23,8 +21,18 @@ buildPythonPackage rec {
+     hash = "sha256-DboVCvByI8bTThamGBwSiQADGxIaEnTMmwmVI+4ARgc=";
+   };
+ 
++  patches = [
++    # https://github.com/dbt-labs/hologram/pull/58
++    (fetchpatch {
++      name = "python3.11-test-compatibility.patch";
++      url = "https://github.com/dbt-labs/hologram/commit/84bbe862ef6a2fcc8b8ce85b5c9a006cc7dc1f66.patch";
++      hash = "sha256-t096jJDoKUPED4QHSfVjUMLtUJjWcqjblCtGR8moEJc=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     setuptools
++    wheel
+   ];
+ 
+   propagatedBuildInputs = [
