@@ -1,105 +1,37 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bintools-wrapper: support `lld`'s `-flavor` argument
-Date: Sun, 23 Jul 2023 23:27:25 +0000
-Message-ID: <231960.c1646987700@nixpkgs.nixlore.dev>
-In-Reply-To: <231960@nixpkgs.nixlore.dev>
-References: <231960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
+Date: Mon, 24 Jul 2023 05:03:12 +0000
+Message-ID: <231951.c1647213810@nixpkgs.nixlore.dev>
+In-Reply-To: <231951@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231960#issuecomment-1646987700
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#issuecomment-1647213810
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > You are confusing `rustc` flags with `lld` flags, you meant `-flavor xxx`.
+> So the linkers for:
 > 
-> Thanks, updated:
-> 
-> > > ```shell
-> > > #!${runtimeShell}
-> > > exec lld -flavor=link "$@"
-> > > ```
-> 
-> > > What goes wrong if you simply tell `rustc` that the script above is "the linker"?
-> 
-> > So if we say `-C linker-flavor=lld-link -C linker=themodifiedlinker`, it will do `themodifiedlinker -flavor link $*`, therefore passing `-flavor link` twice.
-> 
-> Simply have the script check for an extra flag and drop it. Since it's guaranteed to be the first flag this is easy to check for. Unlike this PR that would:
-> 
-> 1. impose no extra complexity burden on unflavored linkers or the rest of nixpkgs.
-> 2. not need to parse and scan the entire list of arguments, since it already knows where the argument-in-need of fixing is (see code comment below).
+> build=x86_64-unknown-gnu-linux
+> host=x86_64-unknown-gnu-linux
+> target=x86_64-unknown--uefi
+>
+> will be, e.g. build=gcc cc-wrapped, host=llvm cc-wrapped, target=llvm's cc-wrapped, which all uses ld under the hood, which won't work for my purposes here.
 
-Unfortunately, even if we do this and this works for the ld-wrapper, I am not exactly sure this will work for Rust bootstrap.
+Hrm, I need more information.... there isn't just one "llvm's cc-wrapped" -- it's specific to the `targetPlatform`.  Could you restate this using top-level attrnames?  Is `hostPlatform.stdenv.cc == targetPlatform.stdenv.cc`?  It shouldn't be.
 
-As you suggested me in #231951 I went in the rabbit-hole and my understanding is that bootstrapping Rust for the UEFI target will induce the same issue where we need rustc to understand what is the linker flavor to properly produce the libcompiler_builtins.rlib in COFF format, otherwise, it will produce ELF, making all the bootstrap process fails.
+Note that you can *re-wrap* a compiler (see `wrapCC` in `all-packages.nix`).
 
-We have few knobs here, we usually pass:
+**But first, let's step back a bit:** I suggested earlier that you could do this without adding a UEFI triple to `examples.nix`.  I still think that's possible, but I should have warned you that it's much harder that way.  Also I made that suggestion before #235230 was ready; back then I was much more nervous about adding new triples because we had nothing checking whether we were diverging from upstream or not.
 
-```nix
-  # We need rust to build rust. If we don't provide it, configure will try to download it.
-  # Reference: https://github.com/rust-lang/rust/blob/master/src/bootstrap/configure.py
-  configureFlags = let
-    setBuild  = "--set=target.${rust.toRustTarget stdenv.buildPlatform}";
-    setHost   = "--set=target.${rust.toRustTarget stdenv.hostPlatform}";
-    setTarget = "--set=target.${rust.toRustTarget stdenv.targetPlatform}";
-    ccForBuild  = "${pkgsBuildBuild.targetPackages.stdenv.cc}/bin/${pkgsBuildBuild.targetPackages.stdenv.cc.targetPrefix}cc";
-    cxxForBuild = "${pkgsBuildBuild.targetPackages.stdenv.cc}/bin/${pkgsBuildBuild.targetPackages.stdenv.cc.targetPrefix}c++";
-    ccForHost  = "${pkgsBuildHost.targetPackages.stdenv.cc}/bin/${pkgsBuildHost.targetPackages.stdenv.cc.targetPrefix}cc";
-    cxxForHost = "${pkgsBuildHost.targetPackages.stdenv.cc}/bin/${pkgsBuildHost.targetPackages.stdenv.cc.targetPrefix}c++";
-    ccForTarget  = "${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}cc";
-    cxxForTarget = "${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}c++";
-    lldForTarget = "${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}ld.lld";
-  in [
-    "--release-channel=stable"
-    "--set=build.rustc=${rustc}/bin/rustc"
-    "--set=build.cargo=${cargo}/bin/cargo"
-    "--enable-rpath"
-    "--enable-vendor"
-    "--build=${rust.toRustTargetSpec stdenv.buildPlatform}"
-    "--host=${rust.toRustTargetSpec stdenv.hostPlatform}"
-    # std is built for all platforms in --target.
-    "--target=${concatStringsSep "," ([
-      (rust.toRustTargetSpec stdenv.targetPlatform)
+Let's try this the easy way first:
+1. add an entry for your platform to `examples.nix`
+   - give it a `config` triple; I recommend `x86_64-w64-mingw32abiuefi` (which `gnu-config` accepts!)
+   - you will need to add logic to `rustc.nix`'s Rosetta Stone to explain to it that the Nixpkgs/`gnu-config` triple `x86_64-w64-mingw32abiuefi` maps to the Rust/LLVM triple `x86_64-uefi` (or whatever they are using).  We've had a Rosetta Stone in Rust for a long time; one more entry is not a crisis.
+2. Now you should have `hostPlatform != targetPlatform`, and more importantly, `hostPlatform.ld-wrapper != targetPlatform.ld-wrapper`.  Now you're free to add `uefi`-specific hackery to the `targetPlatform` linker.  Stuff like giving it [a flavored linker](https://github.com/NixOS/nixpkgs/pull/231960#issuecomment-1633216984) is easy now.
+3. Get everything working as `pkgsCross.x86_64-w64-mingw32abiuefi.lanzaboote-stub`
+4. Then, I can show you how to do this without creating a new `targetPlatform` (i.e. by just re-wrapping the linker)
 
-    # (build!=target): When cross-building a compiler we need to add
-    # the build platform as well so rustc can compile build.rs
-    # scripts.
-    ] ++ optionals (stdenv.buildPlatform != stdenv.targetPlatform) [
-      (rust.toRustTargetSpec stdenv.buildPlatform)
-
-    # (host!=target): When building a cross-targeting compiler we
-    # need to add the host platform as well so rustc can compile
-    # build.rs scripts.
-    ] ++ optionals (stdenv.hostPlatform != stdenv.targetPlatform) [
-      (rust.toRustTargetSpec stdenv.hostPlatform)
-    ])}"
-
-    "${setBuild}.cc=${ccForBuild}"
-    "${setHost}.cc=${ccForHost}"
-    "${setTarget}.cc=${ccForTarget}"
-
-    "${setBuild}.linker=${ccForBuild}"
-    "${setHost}.linker=${ccForHost}"
-     ${setTarget}.linker=${ccForTarget}")
-
-    "${setBuild}.cxx=${cxxForBuild}"
-    "${setHost}.cxx=${cxxForHost}"
-    "${setTarget}.cxx=${cxxForTarget}"
-
-...
-```
-
-So the linkers for:
-
-build=x86_64-unknown-gnu-linux
-host=x86_64-unknown-gnu-linux
-target=x86_64-unknown--uefi
-
-will be, e.g. build=gcc cc-wrapped, host=llvm cc-wrapped, target=llvm's cc-wrapped, which all uses `ld` under the hood, which won't work for my purposes here.
-
-I am not knowledgeable enough again about cc-wrappers to understand how I can swap the linker backend under the hood of the cc-wrapper and pass it back, otherwise, I will have to hack platform-specifics inside the rustc.nix derivation to build a modified linker with ld.lld, it seems undesirable because the domain knowledge should not really end there I believe.
-
-The easiest seems again to get a ld-wrapper that knows about -flavor, I just build the right CC from the get-go with a ld.lld linker rather than binutils's ld, and… this should work, I imagine now.
-
-I spent more almost 10 hours non-stop on that issue, reading the source code of Rust, asking Rust developers and so on and so forth, I just don't know what to do anymore. :)
+Does this sound like a plan?
