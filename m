@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs manual: Don't render Contributing section
-Date: Mon, 24 Jul 2023 14:08:28 +0000
-Message-ID: <244056.c1647991935@nixpkgs.nixlore.dev>
-In-Reply-To: <244056@nixpkgs.nixlore.dev>
-References: <244056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix ukify (to cross compile)
+Date: Mon, 24 Jul 2023 14:41:02 +0000
+Message-ID: <244531.c1648048027@nixpkgs.nixlore.dev>
+In-Reply-To: <244531@nixpkgs.nixlore.dev>
+References: <244531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244056#issuecomment-1647991935
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244531#issuecomment-1648048027
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-07-20-documentation-team-meeting-notes-65/30876/1
+@Artturin is there anything else that needs to be done?
