@@ -1,140 +1,160 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/42] CONTRIBUTING.md: Clean up releases section
-Date: Mon, 24 Jul 2023 21:20:18 +0000
-Message-ID: <245243.patch.3639a9e48225@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/42] CONTRIBUTING.md: Minor formatting fixes
+Date: Mon, 24 Jul 2023 21:20:19 +0000
+Message-ID: <245243.patch.4e3064d1b9ef@nixpkgs.nixlore.dev>
 In-Reply-To: <245243@nixpkgs.nixlore.dev>
 References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/3639a9e4822540c3d4ae219e760edea7bab2fc23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243/commits/4e3064d1b9eff6af9b54e15c2597a7a7079d028d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- CONTRIBUTING.md | 94 ++++++++++++++++++++++---------------------------
- 1 file changed, 43 insertions(+), 51 deletions(-)
+ CONTRIBUTING.md | 51 +++++++++++++++++++++++--------------------------
+ 1 file changed, 24 insertions(+), 27 deletions(-)
 
 diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index b6a504104221..82bb0edb63f9 100644
+index 82bb0edb63f9..5f4cb6d07df6 100644
 --- a/CONTRIBUTING.md
 +++ b/CONTRIBUTING.md
-@@ -121,74 +121,66 @@ So e.g. the [`nixpkgs-unstable` branch](https://github.com/nixos/nixpkgs/tree/ni
+@@ -10,11 +10,11 @@ If that's not the case, we recommend learning about it first [here](https://docs
+ ## Overview
  
- ### Releases
+ This file contains general contributing information, but individual parts also have more specific information to them in their respective `README.md` files, linked here:
+-- [`lib`](./lib): Sources and documentation of the [library functions](https://nixos.org/manual/nixpkgs/stable/#chap-functions)
+-- [`maintainers`](./maintainers): Nixpkgs maintainer and team listings, maintainer scripts
+-- [`pkgs`](./pkgs): Package and [builder](https://nixos.org/manual/nixpkgs/stable/#part-builders) definitions
+-- [`doc`](./doc): Sources and infrastructure for the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/)
+-- [`nixos`](./nixos): Implementation of [NixOS](https://nixos.org/manual/nixos/stable/)
++- [`lib`](./lib/README.md): Sources and documentation of the [library functions](https://nixos.org/manual/nixpkgs/stable/#chap-functions)
++- [`maintainers`](./maintainers/README.md): Nixpkgs maintainer and team listings, maintainer scripts
++- [`pkgs`](./pkgs/README.md): Package and [builder](https://nixos.org/manual/nixpkgs/stable/#part-builders) definitions
++- [`doc`](./doc/README.md): Sources and infrastructure for the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/)
++- [`nixos`](./nixos/README.md): Implementation of [NixOS](https://nixos.org/manual/nixos/stable/)
  
--The NixOS release process is documented in the [NixOS Release Wiki](https://nixos.github.io/release-wiki/)
-+Nixpkgs in its entirety is tied to the NixOS release process, which is documented in the [NixOS Release Wiki](https://nixos.github.io/release-wiki/).
+ ## How to propose a change
  
--Most changes added to the stable release branches are cherry-picked (“backported”) from the `master` and staging branches.
-+Changes should generally always go to the `master` branch.
-+Once in `master`, it can be backported to the `release-YY.MM` branches if [acceptable](#acceptable-backport-criteria).
-+A change should only go to the `release-YY.MM` branch directly if `master` doesn't need that change.
+@@ -98,7 +98,7 @@ This section describes in some detail how changes can be made and proposed with
+    git push --force-with-lease
+    ```
  
--#### Backporting changes
+-   In case of merge conflicts you will also have to [rebasing the branch](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) on top of current `master`.
++   In case of merge conflicts you will also have to [rebase the branch](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) on top of current `master`.
+    Sometimes this can be done [on GitHub directly](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch#updating-your-pull-request-branch), but if not you will have to rebase locally using
+    ```
+    git fetch upstream
+@@ -347,18 +347,17 @@ for review, which allows you to sidestep this issue.
+ This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.
+ ```
+ 
+-### Hotfixing pull requests {#submitting-changes-hotfixing-pull-requests}
++### Hotfixing pull requests
+ 
+ - Make the appropriate changes in you branch.
+ - Don’t create additional commits, do
+   - `git rebase -i`
+   - `git push --force` to your branch.
+ 
+-## Reviewing contributions {#chap-reviewing-contributions}
++## Reviewing contributions
+ 
+-::: {.warning}
+-The following section is a draft, and the policy for reviewing is still being discussed in issues such as [#11166](https://github.com/NixOS/nixpkgs/issues/11166) and [#20836](https://github.com/NixOS/nixpkgs/issues/20836).
+-:::
++> **Warning**
++> The following section is a draft, and the policy for reviewing is still being discussed in issues such as [#11166](https://github.com/NixOS/nixpkgs/issues/11166) and [#20836](https://github.com/NixOS/nixpkgs/issues/20836).
+ 
+ The Nixpkgs project receives a fairly high number of contributions via GitHub pull requests. Reviewing and approving these is an important task and a way to contribute to the project.
+ 
+@@ -372,15 +371,13 @@ Pull request reviews should include a list of what has been reviewed in a commen
+ 
+ All the review template samples provided in this section are generic and meant as examples. Their usage is optional and the reviewer is free to adapt them to their liking.
+ 
+-### Other submissions {#reviewing-contributions-other-submissions}
 -
--Follow these steps to backport a change into a release branch in compliance with the [commit policy](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches).
--
--You can add a label such as `backport release-23.05` to a PR, so that merging it will
--automatically create a backport (via [a GitHub Action](.github/workflows/backport.yml)).
--This also works for pull requests that have already been merged, and might take a couple of minutes to trigger.
--
--You can also create the backport manually:
--
--1. Take note of the commits in which the change was introduced into `master` branch.
--2. Check out the target _release branch_, e.g. `release-23.05`. Do not use a _channel branch_ like `nixos-23.05` or `nixpkgs-23.05-darwin`.
--3. Create a branch for your change, e.g. `git checkout -b backport`.
--4. When the reason to backport is not obvious from the original commit message, use `git cherry-pick -xe <original commit>` and add a reason. Otherwise use `git cherry-pick -x <original commit>`. That's fine for minor version updates that only include security and bug fixes, commits that fixes an otherwise broken package or similar. Please also ensure the commits exists on the master branch; in the case of squashed or rebased merges, the commit hash will change and the new commits can be found in the merge message at the bottom of the master pull request.
--5. Push to GitHub and open a backport pull request. Make sure to select the release branch (e.g. `release-23.05`) as the target branch of the pull request, and link to the pull request in which the original change was committed to `master`. The pull request title should be the commit title with the release version as prefix, e.g. `[23.05]`.
--6. When the backport pull request is merged and you have the necessary privileges you can also replace the label `9.needs: port to stable` with `8.has: port to stable` on the original pull request. This way maintainers can keep track of missing backports easier.
--
--#### Automatically backporting a Pull Request {#submitting-changes-stable-release-branches-automatic-backports}
--
--Assign label `backport <branch>` (e.g. `backport release-21.11`) to the PR and a backport PR is automatically created after the PR is merged.
-+#### Acceptable backport criteria
+-Other type of submissions requires different reviewing steps.
++To get more information about how to review specific parts of Nixpkgs, refer to the documents linked to in the [overview section](#overview).
  
--#### Manually backporting changes {#submitting-changes-stable-release-branches-manual-backports}
-+Backports are only accepted to supported releases.
-+The oldest supported release (`YYMM`) can be found using
-+```
-+nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
-+```
+ If you consider having enough knowledge and experience in a topic and would like to be a long-term reviewer for related submissions, please contact the current reviewers for that topic. They will give you information about the reviewing process. The main reviewers for a topic can be hard to find as there is no list, but checking past pull requests to see who reviewed or git-blaming the code to see who committed to that topic can give some hints.
  
--Cherry-pick changes via `git cherry-pick -x <original commit>` so that the original commit id is included in the commit message.
-+The release branches should generally not receive any breaking changes, both for the Nix expressions and derivations.
-+So these changes are acceptable to backport:
-+- New packages, modules and functions
-+- Security fixes
-+- Package version updates
-+  - Patch versions with fixes
-+  - Minor versions with new functionality, but no breaking changes
+ Container system, boot system and library changes are some examples of the pull requests fitting this category.
  
--Add a reason for the backport when it is not obvious from the original commit message. You can do this by cherry picking with `git cherry-pick -xe <original commit>`, which allows editing the commit message. This is not needed for minor version updates that include security and bug fixes but don't add new features or when the commit fixes an otherwise broken package.
-+In addition, major package version updates with breaking changes are also acceptable for:
-+- Services that would fail without up-to-date client software, such as `spotify`, `steam`, and `discord`
-+- Security critical applications, such as `firefox` and `chromium`
+-## (Merging a pull request) | Merging pull requests {#reviewing-contributions--merging-pull-requests}
++## Merging pull requests
  
--Here is an example of a cherry-picked commit message with good reason description:
-+#### Backporting changes
+ The *Nixpkgs committers* are people who have been given
+ permission to merge.
+@@ -408,13 +405,13 @@ In a case a contributor definitively leaves the Nix community, they should creat
  
--```
--zfs: Keep trying root import until it works
-+Once a pull request has been merged into `master`, a backport pull request to the corresponding `release-YY.MM` branch can be created either automatically or manually.
+ ### Release notes
  
--Works around #11003.
-+##### Automatically backporting changes
+-If you removed pkgs or made some major NixOS changes, write about it in the release notes for the next stable release. For example `nixos/doc/manual/release-notes/rl-2003.xml`.
++If you removed pkgs or made some major NixOS changes, write about it in the release notes for the next stable release in [`nixos/doc/manual/release-notes`](./nixos/doc/manual/release-notes).
  
--(cherry picked from commit 98b213a11041af39b39473906b595290e2a4e2f9)
-+> **Note**
-+> You have to be a [Nixpkgs maintainer](./maintainers) to automatically create a backport pull request.
+-### File naming and organisation {#sec-organisation}
++### File naming and organisation
  
--Reason: several people cannot boot with ZFS on NVMe
--```
-+Add the [`backport release-YY.MM` label](https://github.com/NixOS/nixpkgs/labels?q=backport) to the pull request on the `master` branch.
-+This will cause [a GitHub Action](.github/workflows/backport.yml) to open a pull request to the `release-YY.MM` branch a few minutes later.
-+This can be done on both open or already merged pull requests.
+ Names of files and directories should be in lowercase, with dashes between words — not in camel case. For instance, it should be `all-packages.nix`, not `allPackages.nix` or `AllPackages.nix`.
  
--Other examples of reasons are:
-+##### Manually backporting changes
+-### Syntax {#sec-syntax}
++### Syntax
  
--- Previously the build would fail due to, e.g., `getaddrinfo` not being defined
--- The previous download links were all broken
--- Crash when starting on some X11 systems
-+To manually create a backport pull request, follow [the standard pull request process](#how-to-propose-a-change), with these notable differences:
+ - Use 2 spaces of indentation per indentation level in Nix expressions, 4 spaces in shell scripts.
  
--#### Acceptable backport criteria {#acceptable-backport-criteria}
-+- Use `release-YY.MM` for the base branch, both for the local branch and the pull request.
-+  > **Warning**
-+  > Do not use the `nixos-YY.MM` branch, that is a branch pointing to the tested release channel commit
+@@ -654,17 +651,17 @@ Package version upgrades usually allow for simpler commit messages, including at
  
--The stable branch does have some changes which cannot be backported. Most notable are breaking changes. The desire is to have stable users be uninterrupted when updating packages.
-+- Instead of making manually making and committing the changes, use [`git cherry-pick -x`](https://git-scm.com/docs/git-cherry-pick) for each commit from the pull request you'd like to backport.
-+  Either `git cherry-pick -x <commit>` when the reason for the backport is obvious (such as minor versions, fixes, etc.), otherwise use `git cherry-pickx -xe <commit>` to add a reason for the backport to the commit message.
-+  Here is [an example](5688c39af5a6c5f3d646343443683da880eaefb8) of this.
+ Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
  
--However, many changes are able to be backported, including:
--- New Packages / Modules
--- Security / Patch updates
--- Version updates which include new functionality (but no breaking changes)
--- Services which require a client to be up-to-date regardless. (E.g. `spotify`, `steam`, or `discord`)
--- Security critical applications (E.g. `firefox`)
-+  > **Warning**
-+  > Ensure the commits exists on the master branch.
-+  > In the case of squashed or rebased merges, the commit hash will change and the new commits can be found in the merge message at the bottom of the master pull request.
+-## Pull Request Template {#submitting-changes-pull-request-template}
++## Pull Request Template
  
--#### Criteria for Backporting changes
-+- In the pull request description, link to the original pull request to `master`.
-+  The pull request title should include `[YY.MM]` matching the release you're backporting to.
+ The pull request template helps determine what steps have been made for a contribution so far, and will help guide maintainers on the status of a change. The motivation section of the PR should include any extra details the title does not address and link any existing issues related to the pull request.
  
--Anything that does not cause user or downstream dependency regressions can be backported. This includes:
--- New Packages / Modules
--- Security / Patch updates
--- Version updates which include new functionality (but no breaking changes)
--- Services which require a client to be up-to-date regardless. (E.g. `spotify`, `steam`, or `discord`)
--- Security critical applications (E.g. `firefox`)
-+- When the backport pull request is merged and you have the necessary privileges you can also replace the label `9.needs: port to stable` with `8.has: port to stable` on the original pull request.
-+  This way maintainers can keep track of missing backports easier.
+ When a PR is created, it will be pre-populated with some checkboxes detailed below:
  
- ### Staging
+-### Tested using sandboxing {#submitting-changes-tested-with-sandbox}
++### Tested using sandboxing
  
+ When sandbox builds are enabled, Nix will setup an isolated environment for each build process. It is used to remove further hidden dependencies set by the build environment to improve reproducibility. This includes access to the network during the build outside of `fetch*` functions and files outside the Nix store. Depending on the operating system access to other resources are blocked as well (ex. inter process communication is isolated on Linux); see [sandbox](https://nixos.org/nix/manual/#conf-sandbox) in Nix manual for details.
+ 
+-Sandboxing is not enabled by default in Nix due to a small performance hit on each build. In pull requests for [nixpkgs](https://github.com/NixOS/nixpkgs/) people are asked to test builds with sandboxing enabled (see `Tested using sandboxing` in the pull request template) because in<https://nixos.org/hydra/> sandboxing is also used.
++Sandboxing is not enabled by default in Nix due to a small performance hit on each build. In pull requests for [nixpkgs](https://github.com/NixOS/nixpkgs/) people are asked to test builds with sandboxing enabled (see `Tested using sandboxing` in the pull request template) because in [Hydra](https://nixos.org/hydra/) sandboxing is also used.
+ 
+ Depending if you use NixOS or other platforms you can use one of the following methods to enable sandboxing **before** building the package:
+ 
+@@ -680,15 +677,15 @@ Depending if you use NixOS or other platforms you can use one of the following m
+   sandbox = true
+   ```
+ 
+-### Built on platform(s) {#submitting-changes-platform-diversity}
++### Built on platform(s)
+ 
+ Many Nix packages are designed to run on multiple platforms. As such, it’s important to let the maintainer know which platforms your changes have been tested on. It’s not always practical to test a change on all platforms, and is not required for a pull request to be merged. Only check the systems you tested the build on in this section.
+ 
+-### Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests) {#submitting-changes-nixos-tests}
++### Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests)
+ 
+ Packages with automated tests are much more likely to be merged in a timely fashion because it doesn’t require as much manual testing by the maintainer to verify the functionality of the package. If there are existing tests for the package, they should be run to verify your changes do not break the tests. Tests can only be run on Linux. For more details on writing and running tests, see the [section in the NixOS manual](https://nixos.org/nixos/manual/index.html#sec-nixos-tests).
+ 
+-### Tested compilation of all pkgs that depend on this change using `nixpkgs-review` {#submitting-changes-tested-compilation}
++### Tested compilation of all pkgs that depend on this change using `nixpkgs-review`
+ 
+ If you are updating a package’s version, you can use `nixpkgs-review` to make sure all packages that depend on the updated package still compile correctly. The `nixpkgs-review` utility can look for and build all dependencies either based on uncommitted changes with the `wip` option or specifying a GitHub pull request number.
+ 
+@@ -716,10 +713,10 @@ Review changes from last commit:
+ nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
+ ```
+ 
+-### Tested execution of all binary files (usually in `./result/bin/`) {#submitting-changes-tested-execution}
++### Tested execution of all binary files (usually in `./result/bin/`)
+ 
+ It’s important to test any executables generated by a build when you change or create a package in nixpkgs. This can be done by looking in `./result/bin` and running any files in there, or at a minimum, the main executable for the package. For example, if you make a change to texlive, you probably would only check the binaries associated with the change you made rather than testing all of them.
+ 
+-### Meets Nixpkgs contribution standards {#submitting-changes-contribution-standards}
++### Meets Nixpkgs contribution standards
+ 
+-The last checkbox is fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md). The contributing document has detailed information on standards the Nix community has for commit messages, reviews, licensing of contributions you make to the project, etc... Everyone should read and understand the standards the community has for contributing before submitting a pull request.
++The last checkbox is fits the guidelines in this `CONTRIBUTING.md` file. The contributing document has detailed information on standards the Nix community has for commit messages, reviews, licensing of contributions you make to the project, etc... Everyone should read and understand the standards the community has for contributing before submitting a pull request.
