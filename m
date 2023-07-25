@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/paperless: use toShellVars for paperless-manage
-Date: Tue, 25 Jul 2023 10:27:19 +0000
-Message-ID: <242275.c1649556208@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 12:08:33 +0000
+Message-ID: <242275.c1649715384@nixpkgs.nixlore.dev>
 In-Reply-To: <242275@nixpkgs.nixlore.dev>
 References: <242275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242275#issuecomment-1649556208
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242275#issuecomment-1649715384
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #245362
+Thanks!
