@@ -1,13 +1,13 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audiobookshelf: init module
-Date: Tue, 25 Jul 2023 10:11:40 +0000
-Message-ID: <245184.rc1273312658@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 10:13:10 +0000
+Message-ID: <245184.rc1273314248@nixpkgs.nixlore.dev>
 In-Reply-To: <245184.rc1272526191@nixpkgs.nixlore.dev>
 References: <245184@nixpkgs.nixlore.dev> <245184.rc1272526191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245184#discussion_r1273312658
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245184#discussion_r1273314248
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    };
 
-> This isn't necessary, if you just use `StateDirectory=audiobookshelf`.
-
-In my experience if the directory doesn't automatically exist the service fails.
+Which is why [`StateDirectory` creates it before running the service](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#RuntimeDirectory=).
