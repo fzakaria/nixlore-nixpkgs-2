@@ -1,12 +1,12 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/29] sourcehut: use systemd.tmpfiles instead of manually creating logfiles
-Date: Tue, 25 Jul 2023 14:31:33 +0000
-Message-ID: <245394.patch.acd21dad52d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/29] sourcehut: de-duplicate nginx `add_header` directives
+Date: Tue, 25 Jul 2023 14:31:34 +0000
+Message-ID: <245394.patch.66b86f8a2e66@nixpkgs.nixlore.dev>
 In-Reply-To: <245394@nixpkgs.nixlore.dev>
 References: <245394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/acd21dad52d61370abd384b45eb8233ca3b7b4af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/66b86f8a2e665832a431d7a69c6ab806c74eec88
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- .../services/misc/sourcehut/default.nix       | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ nixos/modules/services/misc/sourcehut/service.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index a375b8eafe24..f2b09f4bc4b6 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -793,19 +793,19 @@ in
-           ${pkgs.sourcehut.gitsrht}/bin/gitsrht-dispatch "$@"
-         '';
-       };
-+      systemd.tmpfiles.settings."10-sourcehut-gitsrht" = mkIf cfg.git.enable (
-+        builtins.listToAttrs (map (name: {
-+          name = "/var/log/sourcehut/gitsrht-${name}";
-+          value.f = {
-+            inherit (cfg.git) user group;
-+            mode = "0644";
-+          };
-+        }) [ "keys" "shell" "update-hook" ])
-+      );
-       systemd.services.sshd = {
--        preStart = concatStringsSep "\n" (
--          optionals cfg.git.enable (map (n: ''
--            touch /var/log/sourcehut/gitsrht-${n} # create if it does not exist yet
--            chown --silent ${cfg.git.user}:${cfg.git.group} /var/log/sourcehut/gitsrht-${n} || true
--          '') [
--            "keys"
--            "shell"
--            "update-hook"
--          ]) ++
--          optional cfg.hg.enable [
--            "chown ${cfg.hg.user}:${cfg.hg.group} /var/log/sourcehut/hgsrht-keys"
--          ]);
-+        preStart = mkIf cfg.hg.enable ''
-+          chown ${cfg.hg.user}:${cfg.hg.group} /var/log/sourcehut/hgsrht-keys
-+        '';
-         serviceConfig = {
-           LogsDirectory = "sourcehut";
-           BindReadOnlyPaths =
+diff --git a/nixos/modules/services/misc/sourcehut/service.nix b/nixos/modules/services/misc/sourcehut/service.nix
+index dcd76f898f9f..101389c4d942 100644
+--- a/nixos/modules/services/misc/sourcehut/service.nix
++++ b/nixos/modules/services/misc/sourcehut/service.nix
+@@ -225,19 +225,17 @@ in
+         locations."/query" = mkIf (cfg.settings.${iniKey} ? api-origin) {
+           proxyPass = cfg.settings.${iniKey}.api-origin;
+           extraConfig = ''
++            add_header 'Access-Control-Allow-Origin' '*';
++            add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
++            add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
++
+             if ($request_method = 'OPTIONS') {
+-              add_header 'Access-Control-Allow-Origin' '*';
+-              add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
+-              add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
+               add_header 'Access-Control-Max-Age' 1728000;
+               add_header 'Content-Type' 'text/plain; charset=utf-8';
+               add_header 'Content-Length' 0;
+               return 204;
+             }
+ 
+-            add_header 'Access-Control-Allow-Origin' '*';
+-            add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
+-            add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
+             add_header 'Access-Control-Expose-Headers' 'Content-Length,Content-Range';
+           '';
+         };
