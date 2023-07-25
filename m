@@ -1,48 +1,40 @@
-From: "Michael Livshin" <repo@cmm.kakpryg.net>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeciv: 3.0.4 -> 3.0.8
-Date: Tue, 25 Jul 2023 09:12:44 +0000
-Message-ID: <245350.patch.85c49c09da58@nixpkgs.nixlore.dev>
-In-Reply-To: <245350@nixpkgs.nixlore.dev>
-References: <245350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] winePackages: fix gecko32 and staging hash
+Date: Tue, 25 Jul 2023 09:14:28 +0000
+Message-ID: <245351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245350/commits/85c49c09da5840b7530c48b9da899f771a2a7281
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245351
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/freeciv/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
-index b83b37f66aaa..89d38d941e96 100644
---- a/pkgs/games/freeciv/default.nix
-+++ b/pkgs/games/freeciv/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freeciv";
--  version = "3.0.4";
-+  version = "3.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "freeciv";
-     repo = "freeciv";
-     rev = "R${lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "sha256-hhX+aM/NHdqOM0qSKSJyW2FAWTsyAHrjaNhxtP2vbVA=";
-+    hash = "sha256-6DWVou4d1oAOlhHb2A2vxR4Fy+1q7Xz9w9VK9rEzZxA=";
-   };
- 
-   postPatch = ''
-@@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
-       substituteInPlace $f \
-         --replace '/usr/bin/env python3' ${python3.interpreter}
-     done
-+    for f in bootstrap/*.sh; do
-+      patchShebangs $f
-+    done
-   '';
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ]
+In #245043 I was changed one letter to make sure it didn't fetch the old version, but I changed it to gecko32 instead of staging... Whoops.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245351
+base-commit: d4c90d53452725c4511d01f4276380f00e5fe74b
