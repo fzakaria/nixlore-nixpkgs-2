@@ -1,15 +1,17 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: openFirewall option
-Date: Tue, 25 Jul 2023 20:03:30 +0000
-Message-ID: <245202.c1650473927@nixpkgs.nixlore.dev>
-In-Reply-To: <245202@nixpkgs.nixlore.dev>
-References: <245202@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gexiv2:_0.14.1_=E2=86=92_0.14.2?=
+Date: Tue, 25 Jul 2023 20:04:07 +0000
+Message-ID: <245347.r1546366523@nixpkgs.nixlore.dev>
+In-Reply-To: <245347@nixpkgs.nixlore.dev>
+References: <245347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245202#issuecomment-1650473927
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245347#pullrequestreview-1546366523
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed the conflict
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
