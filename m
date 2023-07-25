@@ -1,40 +1,64 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] python310Packages.django: migrate to django_4
-Date: Tue, 25 Jul 2023 20:16:01 +0000
-Message-ID: <245436@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] python310Packages.django: migrate to django_4
+Date: Tue, 25 Jul 2023 20:16:02 +0000
+Message-ID: <245436.patch.f699824f6e05@nixpkgs.nixlore.dev>
+In-Reply-To: <245436@nixpkgs.nixlore.dev>
+References: <245436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436/commits/f699824f6e0525ec3873fefa557ee49a18478ed4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.2 LTS ran out of mainstream support in 2021/12, and we should probably stay on the latest LTS release, that receives mainstream support.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+3.2 LTS ran out of mainstream support in 2021/12 and we should probably
+stay on the latest LTS release, that receives mainstream support.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245436
-base-commit: 95c1cbdae9211fb92893939bd5824e523223bd5b
+ nixos/doc/manual/release-notes/rl-2311.section.md | 12 ++++++++++++
+ pkgs/top-level/python-packages.nix                |  7 +++----
+ 2 files changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 80b2066582a3..3d82c4a7beb8 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -158,6 +158,18 @@ The module update takes care of the new config syntax and the data itself (user
+ 
+ ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
+ 
++- The `django` alias in the python package set was upgraded to Django 4.x.
++  Applications that consume Django should always pin their python environment
++  to a compatible major version, so they can move at their own pace.
++
++  ```nix
++  python = python3.override {
++    packageOverrides = self: super: {
++      django = super.django_3;
++    };
++  };
++  ```
++
+ - The `qemu-vm.nix` module by default now identifies block devices via
+   persistent names available in `/dev/disk/by-*`. Because the rootDevice is
+   identfied by its filesystem label, it needs to be formatted before the VM is
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 83b45cde21b3..cda5a120314a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2727,12 +2727,11 @@ self: super: with self; {
+ 
+   distutils_extra = callPackage ../development/python-modules/distutils_extra { };
+ 
+-  django = self.django_3;
+-
+-  # Current LTS
++  # LTS in extended support phase
+   django_3 = callPackage ../development/python-modules/django/3.nix { };
+ 
+-  # Current latest
++  # LTS with mainsteam support
++  django = self.django_4;
+   django_4 = callPackage ../development/python-modules/django/4.nix { };
+ 
+   django-admin-datta = callPackage ../development/python-modules/django-admin-datta { };
