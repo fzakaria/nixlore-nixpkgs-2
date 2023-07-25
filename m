@@ -1,34 +1,25 @@
-From: "Valentin Boettcher" <hiro@protagon.space>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mathematica: enable wayland support
-Date: Tue, 25 Jul 2023 23:46:03 +0000
-Message-ID: <245458.patch.ff73ec1d6d67@nixpkgs.nixlore.dev>
-In-Reply-To: <245458@nixpkgs.nixlore.dev>
-References: <245458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ldgallery: drop package
+Date: Tue, 25 Jul 2023 23:49:54 +0000
+Message-ID: <245459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245458/commits/ff73ec1d6d6759cb95d9ccc250a63cd24a36003e
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245459
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/mathematica/generic.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+This removes 'ldgallery' from nixpkgs.
+It remains available through the Nix Flake provided by ldgallery.
 
-diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
-index f8e6555d7632..7cd699e58e3c 100644
---- a/pkgs/applications/science/math/mathematica/generic.nix
-+++ b/pkgs/applications/science/math/mathematica/generic.nix
-@@ -125,8 +125,9 @@ in stdenv.mkDerivation {
-     "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
-     # Fix xkeyboard config path for Qt
-     "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
--    # wayland isn't supported
--    "--set QT_QPA_PLATFORM xcb"
-+    # if wayland isn't supported we fail over to xcb
-+    # see https://github.com/qt/qtbase/blob/35d0f012ee9b95e8cf3563a41d710ff3c023d841/src/gui/kernel/qguiapplication.cpp#L1218
-+    "--set QT_QPA_PLATFORM wayland;xcb"
-   ] ++ lib.optionals cudaSupport [
-     "--set CUDA_PATH ${cudaEnv}"
-     "--set NVIDIA_DRIVER_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib/libnvidia-tls.so"
+The package of its "compiler" part was already marked as broken due to
+dependencies having gone out of sync with the rest of the Haskell
+packages.
+
+The package of its "viewer" part also got out of sync due to changes
+in JS dependency manager.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245459
+base-commit: a9b47d85504bdd199e90846622c76aa0bfeabfac
