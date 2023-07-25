@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] texlive.combine: expose licensing information of combined packages [v2]
-Date: Tue, 25 Jul 2023 01:01:26 +0000
-Message-ID: <238739.r1544473524@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 19:13:40 +0000
+Message-ID: <238739.c1650392768@nixpkgs.nixlore.dev>
 In-Reply-To: <238739@nixpkgs.nixlore.dev>
 References: <238739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238739#pullrequestreview-1544473524
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238739#issuecomment-1650392768
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Rebased to solve conflicts.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+@ofborg build tests.texlive
