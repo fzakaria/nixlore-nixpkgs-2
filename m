@@ -1,15 +1,30 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.table-others: 1.3.15 -> 1.3.16
-Date: Tue, 25 Jul 2023 09:49:56 +0000
-Message-ID: <245328.c1649493854@nixpkgs.nixlore.dev>
-In-Reply-To: <245328@nixpkgs.nixlore.dev>
-References: <245328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planner: init at 0.14.91
+Date: Tue, 25 Jul 2023 09:50:20 +0000
+Message-ID: <245149.rc1273288636@nixpkgs.nixlore.dev>
+In-Reply-To: <245149.patch.36034191ac13@nixpkgs.nixlore.dev>
+References: <245149@nixpkgs.nixlore.dev> <245149.patch.36034191ac13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245328#issuecomment-1649493854
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245149#discussion_r1273288636
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!  I'll add myself to the maintainers list then.  Personally I use Telex for Vietnamese and LaTeX for mathematical symbols.
+> diff --git a/pkgs/applications/office/planner/default.nix b/pkgs/applications/office/planner/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  postPatch = ''patchShebangs \
+> +                  meson_post_install.sh \
+> +                  tools/strip_trailing_white_space.sh \
+> +                  tests/python/task-test.py'';  # grep '^#! */' -R .
+> +
+> +  enableParallelBuilding = true;
+
+Already the default.
+
+```suggestion
+```
