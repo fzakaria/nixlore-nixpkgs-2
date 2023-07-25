@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] ax25-tools: set localstatedir to /var/lib
-Date: Tue, 25 Jul 2023 02:48:52 +0000
-Message-ID: <245290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ax25-tools: set localstatedir to /var/lib
+Date: Tue, 25 Jul 2023 02:48:53 +0000
+Message-ID: <245242.c1648934883@nixpkgs.nixlore.dev>
+In-Reply-To: <245242@nixpkgs.nixlore.dev>
+References: <245242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245242#issuecomment-1648934883
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #245242.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/245290
-base-commit: bb28865018b681cee3cf065ea06323c54a5d0f93
+Successfully created backport PR for `release-23.05`:
+- #245290
