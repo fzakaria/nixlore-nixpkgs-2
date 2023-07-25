@@ -1,15 +1,41 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab-runner docker executor broken since golang 1.20.6
-Date: Tue, 25 Jul 2023 16:40:59 +0000
-Message-ID: <245365.c1650178949@nixpkgs.nixlore.dev>
-In-Reply-To: <245365@nixpkgs.nixlore.dev>
-References: <245365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hostapd: fix regression after refactoring to RFC42.
+Date: Tue, 25 Jul 2023 16:44:13 +0000
+Message-ID: <245413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245365#issuecomment-1650178949
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245413
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only workaround I came up with so far was to rebuild gitlab-runner with Go 1.20.5 (which has security implications and would not recommend).
+###### Description of changes
+
+Switching `attrsOf` submodule notation from `({name, ...}: {})` to `(submod: {})` that was introduced to avoid shadowing
+seems to require a different accessing scheme which wasn't tested before. This fixes the notation and modifies the test to evaluate that part of the configuration to prevent future regressions.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245413
+base-commit: d44a67c4ba1a01614f236213b3f64e17bb107879
