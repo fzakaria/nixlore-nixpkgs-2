@@ -1,29 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
-Date: Tue, 25 Jul 2023 12:39:03 +0000
-Message-ID: <243071.rc1273471429@nixpkgs.nixlore.dev>
-In-Reply-To: <243071.rc1264414960@nixpkgs.nixlore.dev>
-References: <243071@nixpkgs.nixlore.dev> <243071.rc1264414960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bootcommander: init at 1.17.00, libopenblt: init at 1.17.00
+Date: Tue, 25 Jul 2023 12:46:08 +0000
+Message-ID: <243137.rc1273486371@nixpkgs.nixlore.dev>
+In-Reply-To: <243137.rc1271608928@nixpkgs.nixlore.dev>
+References: <243137@nixpkgs.nixlore.dev> <243137.rc1271608928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#discussion_r1273471429
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137#discussion_r1273486371
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-> @@ -28,27 +32,32 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/embedded/bootcommander/default.nix b/pkgs/development/embedded/bootcommander/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
+> +    sha256 = "sha256-cWdc6Imd6IBqYQRNEafp3bDDQLgdpE90fxSkY+vzhAM=";
+> +  };
 > +
->    postPatch = ''
-> -    for f in indi-qsi/CMakeLists.txt \
-> -             indi-dsi/CMakeLists.txt \
-> -             indi-armadillo-platypus/CMakeLists.txt \
-> -             indi-orion-ssg3/CMakeLists.txt
-> -    do
-> +    for f in $(find . -name "CMakeLists.txt"); do
+> +  preConfigure = "cd ./Host/Source/BootCommander/";
+> +
+> +  installPhase = ''
+> +    ls
+> +    cd $NIX_BUILD_TOP/openblt/Host/
 
-Ah we could but it's a quite long list and easy to miss something: https://github.com/search?q=repo%3Aindilib%2Findi-3rdparty+%2Fudev%2F+language%3ACMake&type=code&p=1&l=CMake
-
-I actually prefer the current approach :grimacing:
+Using NIX_BUILD_TOP should be avoided as much as possible as it doesn't need to be /build, eg on darwin it is something else.
