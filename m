@@ -1,70 +1,44 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/37] python3.pkgs.wheel: 0.38.4 -> 0.41.1
-Date: Tue, 25 Jul 2023 05:56:40 +0000
-Message-ID: <245320.patch.6a917d7c1365@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/37] poetry2nix.overrides.wheel: adapt to new wheel version
+Date: Tue, 25 Jul 2023 05:56:41 +0000
+Message-ID: <245320.patch.43d835ae5b09@nixpkgs.nixlore.dev>
 In-Reply-To: <245320@nixpkgs.nixlore.dev>
 References: <245320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/6a917d7c1365807cfc0453aba5d591ed8b2bc7f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/43d835ae5b09eb5f654cf4ffdb46a17e024bfdba
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this new version of wheel, the build backend changed from setuptools
-to flit-core. This is nice because it breaks a cycle between setuptools
-and wheel.
+Co-authored-by: adisbladis <adisbladis@gmail.com>
 ---
- .../python-modules/wheel/default.nix            | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ .../poetry2nix/poetry2nix/overrides/default.nix     | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
-index 3be508a0ec59..16c6c2dc087d 100644
---- a/pkgs/development/python-modules/wheel/default.nix
-+++ b/pkgs/development/python-modules/wheel/default.nix
-@@ -1,21 +1,19 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, bootstrapped-pip
--, setuptools
-+, flit-core
- }:
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
+index 14338423ec39..341d299906be 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
+@@ -2738,15 +2738,12 @@ lib.composeManyExtensions [
+         }
+       );
  
- buildPythonPackage rec {
-   pname = "wheel";
--  version = "0.38.4";
--  format = "other";
-+  version = "0.41.1";
-+  format = "pyproject";
+-      wheel = ((
+-        pkgs.python3.pkgs.override {
+-          python = self.python;
++      wheel = if self.python.isPy2 then
++        super.wheel.override {
++          inherit (self) bootstrapped-pip;
+         }
+-      ).wheel.override {
+-        inherit (self) buildPythonPackage bootstrapped-pip setuptools;
+-      }).overrideAttrs (old: {
+-        inherit (super.wheel) pname name version src;
+-      });
++      else
++        super.wheel;
  
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = pname;
-     rev = version;
--    hash = "sha256-yZLU0t/nz6kfnnoLL15bybOxN4+SJUaTJsCpGffl1QU=";
--    name = "${pname}-${version}-source";
-+    hash = "sha256-/EaDJ2zI/ly2BrrGhiZGwiBYDVPYWTki+87UqtCS3bw=";
-     postFetch = ''
-       cd $out
-       mv tests/testdata/unicode.dist/unicodedist/åäö_日本語.py \
-@@ -25,16 +23,13 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
--    bootstrapped-pip
--    setuptools
-+    flit-core
-   ];
- 
-   # No tests in archive
-   doCheck = false;
--  pythonImportsCheck = [ "wheel" ];
- 
--  # We add this flag to ignore the copy installed by bootstrapped-pip
--  pipInstallFlags = [ "--ignore-installed" ];
-+  pythonImportsCheck = [ "wheel" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/pypa/wheel";
+       zipp = if super.zipp == null then null else
+       super.zipp.overridePythonAttrs (
