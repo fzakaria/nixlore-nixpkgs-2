@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats.toml: fix TOML semantics by upgrading tomlkit
-Date: Tue, 25 Jul 2023 20:52:41 +0000
-Message-ID: <245440.r1546440990@nixpkgs.nixlore.dev>
-In-Reply-To: <245440@nixpkgs.nixlore.dev>
-References: <245440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Rstudio 2023.06.1+524
+Date: Tue, 25 Jul 2023 20:54:51 +0000
+Message-ID: <245269.c1650546779@nixpkgs.nixlore.dev>
+In-Reply-To: <245269@nixpkgs.nixlore.dev>
+References: <245269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440#pullrequestreview-1546440990
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245269#issuecomment-1650546779
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Also, does this need to be backported?
+Hi @MrTarantoga - could you share how you updated the yarndeps.nix and yarn.lock file for this build? I'm trying to update RStudio, but I'm not familiar with the node.js build system.
