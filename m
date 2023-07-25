@@ -1,64 +1,91 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] python310Packages.django: migrate to django_4
-Date: Tue, 25 Jul 2023 20:16:02 +0000
-Message-ID: <245436.patch.f699824f6e05@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] python310Packages.django-scim2: 0.17.3 -> 0.19.0
+Date: Tue, 25 Jul 2023 20:16:03 +0000
+Message-ID: <245436.patch.27b8b7747489@nixpkgs.nixlore.dev>
 In-Reply-To: <245436@nixpkgs.nixlore.dev>
 References: <245436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436/commits/f699824f6e0525ec3873fefa557ee49a18478ed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436/commits/27b8b774748938d727895fb8b3d3a534707b545a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.2 LTS ran out of mainstream support in 2021/12 and we should probably
-stay on the latest LTS release, that receives mainstream support.
+https://github.com/15five/django-scim2/blob/refs/tags/0.19.0/CHANGES.txt
 ---
- nixos/doc/manual/release-notes/rl-2311.section.md | 12 ++++++++++++
- pkgs/top-level/python-packages.nix                |  7 +++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ .../python-modules/django-scim2/default.nix   | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 80b2066582a3..3d82c4a7beb8 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -158,6 +158,18 @@ The module update takes care of the new config syntax and the data itself (user
+diff --git a/pkgs/development/python-modules/django-scim2/default.nix b/pkgs/development/python-modules/django-scim2/default.nix
+index 90db4fe633d3..536d851a4099 100644
+--- a/pkgs/development/python-modules/django-scim2/default.nix
++++ b/pkgs/development/python-modules/django-scim2/default.nix
+@@ -2,37 +2,43 @@
+ , buildPythonPackage
+ , fetchFromGitHub
  
- ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
- 
-+- The `django` alias in the python package set was upgraded to Django 4.x.
-+  Applications that consume Django should always pin their python environment
-+  to a compatible major version, so they can move at their own pace.
++# build-system
++, poetry-core
 +
-+  ```nix
-+  python = python3.override {
-+    packageOverrides = self: super: {
-+      django = super.django_3;
-+    };
-+  };
-+  ```
+ # propagates
+ , django
+-, python-dateutil
+ , scim2-filter-parser
+-, gssapi
+-, python-ldap
+-, sssd
+ 
+ # tests
+ , mock
++, pytest-django
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-scim2";
+-  version = "0.17.3";
+-  format = "setuptools";
++  version = "0.19.0";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "15five";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5zdGPpjooiFoj+2OoglXhhKsPFB/KOHvrZWZd+1nZqU=";
++    hash = "sha256-larDh4f9/xVr11/n/WfkJ2Tx45DMQqyK3ZzkWAvzeig=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "poetry.masonry.api" "poetry.core.masonry.api"
++  '';
 +
- - The `qemu-vm.nix` module by default now identifies block devices via
-   persistent names available in `/dev/disk/by-*`. Because the rootDevice is
-   identfied by its filesystem label, it needs to be formatted before the VM is
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 83b45cde21b3..cda5a120314a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2727,12 +2727,11 @@ self: super: with self; {
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
+   propagatedBuildInputs = [
+     django
+-    python-dateutil
+     scim2-filter-parser
+-    gssapi
+-    python-ldap
+-    sssd
+   ];
  
-   distutils_extra = callPackage ../development/python-modules/distutils_extra { };
+   pythonImportsCheck = [
+@@ -41,9 +47,12 @@ buildPythonPackage rec {
  
--  django = self.django_3;
--
--  # Current LTS
-+  # LTS in extended support phase
-   django_3 = callPackage ../development/python-modules/django/3.nix { };
+   nativeCheckInputs = [
+     mock
++    pytest-django
++    pytestCheckHook
+   ];
  
--  # Current latest
-+  # LTS with mainsteam support
-+  django = self.django_4;
-   django_4 = callPackage ../development/python-modules/django/4.nix { };
- 
-   django-admin-datta = callPackage ../development/python-modules/django-admin-datta { };
+   meta = with lib; {
++    changelog = "https://github.com/15five/django-scim2/blob/${src.rev}/CHANGES.txt";
+     description = "A SCIM 2.0 Service Provider Implementation (for Django)";
+     homepage = "https://github.com/15five/django-scim2";
+     license = licenses.mit;
