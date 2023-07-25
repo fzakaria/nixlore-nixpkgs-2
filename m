@@ -1,150 +1,118 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/37] poetry2nix.overrides: update build systems for bootstrap packages
-Date: Tue, 25 Jul 2023 05:56:42 +0000
-Message-ID: <245320.patch.2f429f8e9e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/37] python3.pkgs.setuptools: build without bootstrapped-pip
+Date: Tue, 25 Jul 2023 05:56:43 +0000
+Message-ID: <245320.patch.69c8ae4fdc40@nixpkgs.nixlore.dev>
 In-Reply-To: <245320@nixpkgs.nixlore.dev>
 References: <245320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/2f429f8e9e50dae4bcd52d75e805c700566e3931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/69c8ae4fdc4083714f11db2cde0828ab5ca415e6
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to clarify these or else the wrong build system gets added and
-we find ourselves with an infinite recursion.
 ---
- .../poetry2nix/overrides/build-systems.json   | 58 ++++++++++++++-----
- .../poetry2nix/overrides/default.nix          | 14 -----
- 2 files changed, 44 insertions(+), 28 deletions(-)
+ .../python-modules/setuptools/default.nix     | 66 ++++---------------
+ 1 file changed, 14 insertions(+), 52 deletions(-)
 
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-index b212fffc1b1c..176881caeed1 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-@@ -2505,8 +2505,14 @@
-     "setuptools"
-   ],
-   "build": [
--    "flit-core",
--    "setuptools"
-+    {
-+      "buildSystem": "setuptools",
-+      "until": "0.10.0"
-+    },
-+    {
-+      "buildSystem": "flit-core",
-+      "from": "0.10.0"
-+    }
-   ],
-   "buildbot": [
-     "setuptools"
-@@ -5812,11 +5818,7 @@
-     "setuptools"
-   ],
-   "flit": [
--    "flit-core",
--    "setuptools"
--  ],
--  "flit-core": [
--    "setuptools"
-+    "flit-core"
-   ],
-   "flit-scm": [
-     "flit-core",
-@@ -7540,8 +7542,7 @@
-     "setuptools"
-   ],
-   "installer": [
--    "flit-core",
--    "setuptools"
-+    "flit-core"
-   ],
-   "insteon-frontend-home-assistant": [
-     "setuptools"
-@@ -10863,8 +10864,24 @@
-     "setuptools"
-   ],
-   "packaging": [
--    "flit-core",
--    "setuptools"
-+    {
-+      "buildSystem": "setuptools",
-+      "until": "20.4"
-+    },
-+    {
-+      "buildSystem": "flit-core",
-+      "from": "20.4",
-+      "until": "20.8"
-+    },
-+    {
-+      "buildSystem": "setuptools",
-+      "from": "20.8",
-+      "until": "22.0"
-+    },
-+    {
-+      "buildSystem": "flit-core",
-+      "from": "22.0"
-+    }
-   ],
-   "packbits": [
-     "setuptools"
-@@ -18088,8 +18105,14 @@
-     "poetry"
-   ],
-   "tomli": [
--    "flit-core",
--    "setuptools"
-+    {
-+      "buildSystem": "poetry-core",
-+      "until": "1.0.2"
-+    },
-+    {
-+      "buildSystem": "flit-core",
-+      "from": "1.0.2"
-+    }
-   ],
-   "tomli-w": [
-     "flit-core",
-@@ -19331,7 +19354,14 @@
-     "setuptools"
-   ],
-   "wheel": [
--    "setuptools"
-+    {
-+      "buildSystem": "setuptools",
-+      "until": "0.40.0"
-+    },
-+    {
-+      "buildSystem": "flit-core",
-+      "from": "0.40.0"
-+    }
-   ],
-   "wheel-filename": [
-     "setuptools"
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-index 341d299906be..d96d920c7094 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-@@ -2754,20 +2754,6 @@ lib.composeManyExtensions [
-         }
-       );
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index c851cef24b30..2204ba74c740 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -1,73 +1,36 @@
+ { stdenv
++, lib
+ , buildPythonPackage
+ , fetchFromGitHub
+ , python
+-, bootstrapped-pip
+-, lib
+-, pipInstallHook
+-, setuptoolsBuildHook
++, wheel
+ }:
  
--      packaging =
--        let
--          old = super.packaging;
--        in
--        # From 20.5 until 20.7, packaging used flit for packaging (heh)
--          # See https://github.com/pypa/packaging/pull/352 and https://github.com/pypa/packaging/pull/367
--        if (lib.versionAtLeast old.version "20.5" && lib.versionOlder old.version "20.8") then
--          addBuildSystem
--            {
--              inherit self;
--              drv = old;
--              attr = "flit-core";
--            } else old;
+-let
++buildPythonPackage rec {
+   pname = "setuptools";
+   version = "67.4.0";
++  format = "pyproject";
+ 
+-  # Create an sdist of setuptools
+-  sdist = stdenv.mkDerivation rec {
+-    name = "${pname}-${version}-sdist.tar.gz";
 -
-       psutil = super.psutil.overridePythonAttrs (
-         old: {
-           buildInputs = (old.buildInputs or [ ]) ++
+-    src = fetchFromGitHub {
+-      owner = "pypa";
+-      repo = pname;
+-      rev = "refs/tags/v${version}";
+-      hash = "sha256-QDHycUFA2VRUE9alan8rF0efZTNV3Jt0CskjkCc+in0=";
+-      name = "${pname}-${version}-source";
+-    };
+-
+-    patches = [
+-      ./tag-date.patch
+-      ./setuptools-distutils-C++.patch
+-    ];
+-
+-    buildPhase = ''
+-      ${python.pythonForBuild.interpreter} setup.py egg_info
+-      ${python.pythonForBuild.interpreter} setup.py sdist --formats=gztar
+-
+-      # Here we untar the sdist and retar it in order to control the timestamps
+-      # of all the files included
+-      tar -xzf dist/${pname}-${version}.post0.tar.gz -C dist/
+-      tar -czf dist/${name} -C dist/ --mtime="@$SOURCE_DATE_EPOCH" --sort=name ${pname}-${version}.post0
+-    '';
+-
+-    installPhase = ''
+-      echo "Moving sdist..."
+-      mv dist/${name} $out
+-    '';
++  src = fetchFromGitHub {
++    owner = "pypa";
++    repo = "setuptools";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-QDHycUFA2VRUE9alan8rF0efZTNV3Jt0CskjkCc+in0=";
+   };
+-in buildPythonPackage {
+-  inherit pname version;
+-  # Because of bootstrapping we don't use the setuptoolsBuildHook that comes with format="setuptools" directly.
+-  # Instead, we override it to remove setuptools to avoid a circular dependency.
+-  # The same is done for pip and the pipInstallHook.
+-  format = "other";
+ 
+-  src = sdist;
++  patches = [
++    ./tag-date.patch
++    ./setuptools-distutils-C++.patch
++  ];
+ 
+   nativeBuildInputs = [
+-    bootstrapped-pip
+-    (pipInstallHook.override{pip=null;})
+-    (setuptoolsBuildHook.override{setuptools=null; wheel=null;})
++    wheel
+   ];
+ 
+   preBuild = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+     export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0
+   '';
+ 
+-  pipInstallFlags = [ "--ignore-installed" ];
+-
+-  # Adds setuptools to nativeBuildInputs causing infinite recursion.
+-  catchConflicts = false;
+-
+   # Requires pytest, causing infinite recursion.
+   doCheck = false;
+ 
+@@ -77,7 +40,6 @@ in buildPythonPackage {
+     changelog = "https://setuptools.pypa.io/en/stable/history.html#v${replaceStrings [ "." ] [ "-" ] version}";
+     license = with licenses; [ mit ];
+     platforms = python.meta.platforms;
+-    priority = 10;
+     maintainers = teams.python.members;
+   };
+ }
