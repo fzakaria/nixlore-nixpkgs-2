@@ -1,34 +1,44 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grub2: unreproducible localization resources
-Date: Tue, 25 Jul 2023 10:15:39 +0000
-Message-ID: <245356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/nextcloud: Fix tests, fix broken webdav url
+Date: Tue, 25 Jul 2023 10:16:24 +0000
+Message-ID: <245357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245356
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245357
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
+###### Description of changes
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+Fixes tests for me by changing webdav url.
 
-### Steps To Reproduce
-```
-nix-build '<nixpkgs>' -A grub2 --check --keep-failed
-```
-You can use `diffoscope` to analyze the differences in the output of the two builds.
+Starting with Rclone v1.63, which is used in the Nextcloud tests for
+synchronization, the client relies on the correct WebDAV endpoint url,
+see https://github.com/rclone/rclone/issues/7103
 
-To view the build log of the build that produced the artifact in the binary cache:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A grub2)
-```
-### Additional context
+###### Things done
 
-https://reproducible.nixos.org/nixos-iso-minimal-runtime/diff/76610f85a7c73b54e1ec6fdee1982929a5391d7122f590d0cc7eeae4fee9f5c9-9ca84891f8328dd999d6e6373b10cb8018ab97814d9c28f00148901d5137577a.html
-
-possibly related: https://savannah.gnu.org/bugs/?59658
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/245356
+GitHub: https://github.com/NixOS/nixpkgs/pull/245357
+base-commit: 714bd4a3e3cc6d97dea0c658942204ef4d66fce5
