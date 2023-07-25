@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubecfg: 0.30.0 -> 0.31.4
-Date: Tue, 25 Jul 2023 02:50:15 +0000
-Message-ID: <245278.r1544547301@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 02:50:21 +0000
+Message-ID: <245278.merged.1690253421@nixpkgs.nixlore.dev>
 In-Reply-To: <245278@nixpkgs.nixlore.dev>
 References: <245278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245278#pullrequestreview-1544547301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245278
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as dd8803ab2735b377f203106f5110d3d1e21cacae.
