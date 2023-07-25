@@ -1,15 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: enable on darwin
-Date: Tue, 25 Jul 2023 20:17:31 +0000
-Message-ID: <245008.merged.1690316251@nixpkgs.nixlore.dev>
-In-Reply-To: <245008@nixpkgs.nixlore.dev>
-References: <245008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Init unixODBCDrivers.msodbcsql17 darwin
+Date: Tue, 25 Jul 2023 20:32:53 +0000
+Message-ID: <244648.rc1274091628@nixpkgs.nixlore.dev>
+In-Reply-To: <244648.rc1271354114@nixpkgs.nixlore.dev>
+References: <244648@nixpkgs.nixlore.dev> <244648.rc1271354114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245008
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244648#discussion_r1274091628
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4076c4f668ca521a09262693a4f9a231a9206a88.
+> diff --git a/pkgs/build-support/setup-hooks/patch-dylib.sh b/pkgs/build-support/setup-hooks/patch-dylib.sh
+> @@ -0,0 +1,55 @@
+> +# The equivalent of patchelf but for .dylib / mach-o / shared libraries on macOS
+> +#
+> +# Patches the paths to shared library dependencies to use libs in the nix store.
+
+I believe it is `/usr/lib/libSystem.dylib` and its target.
