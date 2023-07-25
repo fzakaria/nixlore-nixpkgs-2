@@ -1,40 +1,52 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octave-kernel: fix broken logo path and modernize meta
-Date: Tue, 25 Jul 2023 08:27:25 +0000
-Message-ID: <245339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octave-kernel: fix broken logo path and modernize meta
+Date: Tue, 25 Jul 2023 08:27:26 +0000
+Message-ID: <245339.patch.4f976c2c4b44@nixpkgs.nixlore.dev>
+In-Reply-To: <245339@nixpkgs.nixlore.dev>
+References: <245339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245339/commits/4f976c2c4b448c3747548b34f029d322253b9733
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This kernel is currently broken due to a change in the path to the logo PNG upstream. This PR fixes it and also modernizes the `meta` field slightly.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245339
-base-commit: 795819f91576b7f722480a4011efe0249cc03445
+ .../editors/jupyter-kernels/octave/default.nix            | 2 +-
+ .../editors/jupyter-kernels/octave/kernel.nix             | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/jupyter-kernels/octave/default.nix b/pkgs/applications/editors/jupyter-kernels/octave/default.nix
+index cb814ddbc95a..a9770a5c1bef 100644
+--- a/pkgs/applications/editors/jupyter-kernels/octave/default.nix
++++ b/pkgs/applications/editors/jupyter-kernels/octave/default.nix
+@@ -42,7 +42,7 @@ rec {
+     dontInstall = true;
+ 
+     buildPhase = ''
+-      convert ./libgui/src/icons/logo.png -resize ${size}x${size} $out
++      convert ./libgui/src/icons/octave/128x128/logo.png -resize ${size}x${size} $out
+     '';
+   };
+ 
+diff --git a/pkgs/applications/editors/jupyter-kernels/octave/kernel.nix b/pkgs/applications/editors/jupyter-kernels/octave/kernel.nix
+index c37a9e3bc73b..7223d9e69a89 100644
+--- a/pkgs/applications/editors/jupyter-kernels/octave/kernel.nix
++++ b/pkgs/applications/editors/jupyter-kernels/octave/kernel.nix
+@@ -18,11 +18,11 @@ buildPythonPackage rec {
+   # There appears to be a similar problem with metakernel's tests
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A Jupyter kernel for Octave.";
+     homepage = "https://github.com/Calysto/octave_kernel";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ thomasjm ];
+-    platforms = platforms.all;
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ thomasjm ];
++    platforms = lib.platforms.all;
+   };
+ }
