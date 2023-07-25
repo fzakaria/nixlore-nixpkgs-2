@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pyrotek45" <pyrotek45@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-fresh: strip away BUILDCONFIG, reduce runtime closure size by ~20%
-Date: Tue, 25 Jul 2023 16:33:16 +0000
-Message-ID: <245361.c1650168172@nixpkgs.nixlore.dev>
-In-Reply-To: <245361@nixpkgs.nixlore.dev>
-References: <245361@nixpkgs.nixlore.dev>
+Subject: Re: gitlab-runner docker executor broken since golang 1.20.6
+Date: Tue, 25 Jul 2023 16:33:37 +0000
+Message-ID: <245365.c1650168595@nixpkgs.nixlore.dev>
+In-Reply-To: <245365@nixpkgs.nixlore.dev>
+References: <245365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245361#issuecomment-1650168172
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245365#issuecomment-1650168595
+X-GitHub-Login: pyrotek45
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao done!
+this has ruined the ability to do programming work with dev containers on vscode. hope it gets fixed soon, anyone know a workaround for now?
