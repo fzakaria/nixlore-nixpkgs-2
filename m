@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootcommander: init at 1.17.00, libopenblt: init at 1.17.00
-Date: Tue, 25 Jul 2023 12:47:11 +0000
-Message-ID: <243137.rc1273487783@nixpkgs.nixlore.dev>
-In-Reply-To: <243137.rc1271606705@nixpkgs.nixlore.dev>
-References: <243137@nixpkgs.nixlore.dev> <243137.rc1271606705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kingstvis: init at 3.6.1
+Date: Tue, 25 Jul 2023 12:56:34 +0000
+Message-ID: <243315.rc1273501079@nixpkgs.nixlore.dev>
+In-Reply-To: <243315.rc1271573397@nixpkgs.nixlore.dev>
+References: <243315@nixpkgs.nixlore.dev> <243315.rc1271573397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137#discussion_r1273487783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#discussion_r1273501079
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/bootcommander/default.nix b/pkgs/development/embedded/bootcommander/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib, stdenv, fetchgit, cmake, libopenblt }:
+> diff --git a/pkgs/applications/science/electronics/kingstvis/default.nix b/pkgs/applications/science/electronics/kingstvis/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    url = "http://res.kingst.site/kfs/KingstVIS_v${version}.tar.gz";
+> +    hash = "sha256-eZJ3RZWdmNx/El3Hh5kUf44pIwdvwOEkRysYBgUkS18=";
+> +  };
 > +
-> +stdenv.mkDerivation rec {
+> +in
 > +
-> +  pname = "bootcommander";
-> +  version = "011500";
-> +
-> +  src = fetchgit {
+> +buildFHSEnv {
+> +  inherit name;
 
-it does support sparse checkout
+whatever, we just leave it out
