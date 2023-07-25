@@ -1,44 +1,150 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/37] poetry2nix.overrides.wheel: adapt to new wheel version
-Date: Tue, 25 Jul 2023 05:56:41 +0000
-Message-ID: <245320.patch.43d835ae5b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/37] poetry2nix.overrides: update build systems for bootstrap packages
+Date: Tue, 25 Jul 2023 05:56:42 +0000
+Message-ID: <245320.patch.2f429f8e9e50@nixpkgs.nixlore.dev>
 In-Reply-To: <245320@nixpkgs.nixlore.dev>
 References: <245320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/43d835ae5b09eb5f654cf4ffdb46a17e024bfdba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/2f429f8e9e50dae4bcd52d75e805c700566e3931
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: adisbladis <adisbladis@gmail.com>
+We need to clarify these or else the wrong build system gets added and
+we find ourselves with an infinite recursion.
 ---
- .../poetry2nix/poetry2nix/overrides/default.nix     | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ .../poetry2nix/overrides/build-systems.json   | 58 ++++++++++++++-----
+ .../poetry2nix/overrides/default.nix          | 14 -----
+ 2 files changed, 44 insertions(+), 28 deletions(-)
 
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
+index b212fffc1b1c..176881caeed1 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
+@@ -2505,8 +2505,14 @@
+     "setuptools"
+   ],
+   "build": [
+-    "flit-core",
+-    "setuptools"
++    {
++      "buildSystem": "setuptools",
++      "until": "0.10.0"
++    },
++    {
++      "buildSystem": "flit-core",
++      "from": "0.10.0"
++    }
+   ],
+   "buildbot": [
+     "setuptools"
+@@ -5812,11 +5818,7 @@
+     "setuptools"
+   ],
+   "flit": [
+-    "flit-core",
+-    "setuptools"
+-  ],
+-  "flit-core": [
+-    "setuptools"
++    "flit-core"
+   ],
+   "flit-scm": [
+     "flit-core",
+@@ -7540,8 +7542,7 @@
+     "setuptools"
+   ],
+   "installer": [
+-    "flit-core",
+-    "setuptools"
++    "flit-core"
+   ],
+   "insteon-frontend-home-assistant": [
+     "setuptools"
+@@ -10863,8 +10864,24 @@
+     "setuptools"
+   ],
+   "packaging": [
+-    "flit-core",
+-    "setuptools"
++    {
++      "buildSystem": "setuptools",
++      "until": "20.4"
++    },
++    {
++      "buildSystem": "flit-core",
++      "from": "20.4",
++      "until": "20.8"
++    },
++    {
++      "buildSystem": "setuptools",
++      "from": "20.8",
++      "until": "22.0"
++    },
++    {
++      "buildSystem": "flit-core",
++      "from": "22.0"
++    }
+   ],
+   "packbits": [
+     "setuptools"
+@@ -18088,8 +18105,14 @@
+     "poetry"
+   ],
+   "tomli": [
+-    "flit-core",
+-    "setuptools"
++    {
++      "buildSystem": "poetry-core",
++      "until": "1.0.2"
++    },
++    {
++      "buildSystem": "flit-core",
++      "from": "1.0.2"
++    }
+   ],
+   "tomli-w": [
+     "flit-core",
+@@ -19331,7 +19354,14 @@
+     "setuptools"
+   ],
+   "wheel": [
+-    "setuptools"
++    {
++      "buildSystem": "setuptools",
++      "until": "0.40.0"
++    },
++    {
++      "buildSystem": "flit-core",
++      "from": "0.40.0"
++    }
+   ],
+   "wheel-filename": [
+     "setuptools"
 diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-index 14338423ec39..341d299906be 100644
+index 341d299906be..d96d920c7094 100644
 --- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
 +++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-@@ -2738,15 +2738,12 @@ lib.composeManyExtensions [
+@@ -2754,20 +2754,6 @@ lib.composeManyExtensions [
          }
        );
  
--      wheel = ((
--        pkgs.python3.pkgs.override {
--          python = self.python;
-+      wheel = if self.python.isPy2 then
-+        super.wheel.override {
-+          inherit (self) bootstrapped-pip;
-         }
--      ).wheel.override {
--        inherit (self) buildPythonPackage bootstrapped-pip setuptools;
--      }).overrideAttrs (old: {
--        inherit (super.wheel) pname name version src;
--      });
-+      else
-+        super.wheel;
- 
-       zipp = if super.zipp == null then null else
-       super.zipp.overridePythonAttrs (
+-      packaging =
+-        let
+-          old = super.packaging;
+-        in
+-        # From 20.5 until 20.7, packaging used flit for packaging (heh)
+-          # See https://github.com/pypa/packaging/pull/352 and https://github.com/pypa/packaging/pull/367
+-        if (lib.versionAtLeast old.version "20.5" && lib.versionOlder old.version "20.8") then
+-          addBuildSystem
+-            {
+-              inherit self;
+-              drv = old;
+-              attr = "flit-core";
+-            } else old;
+-
+       psutil = super.psutil.overridePythonAttrs (
+         old: {
+           buildInputs = (old.buildInputs or [ ]) ++
