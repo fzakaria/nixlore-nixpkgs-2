@@ -1,15 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] groff: 1.22.4 -> 1.23.0
-Date: Tue, 25 Jul 2023 04:55:28 +0000
-Message-ID: <241870.c1649123987@nixpkgs.nixlore.dev>
-In-Reply-To: <241870@nixpkgs.nixlore.dev>
-References: <241870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
+Date: Tue, 25 Jul 2023 05:21:25 +0000
+Message-ID: <241558.rc1273010764@nixpkgs.nixlore.dev>
+In-Reply-To: <241558.rc1271538972@nixpkgs.nixlore.dev>
+References: <241558@nixpkgs.nixlore.dev> <241558.rc1271538972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241870#issuecomment-1649123987
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558#discussion_r1273010764
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's good news, thanks @reckenrode. Do you know if any actions need to be taken for this PR in order to address the [ofborg-eval check](https://gist.github.com/GrahamcOfBorg/f8e327513fcd6154fb62773b381970f2) and if yes which actions?
+> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+> @@ -0,0 +1,204 @@
+> [...]
+> +    hash = "sha256-oG97GwehyBWjWXzDqyfj+x2mAfM6OQhYKdA3j0Rv8Vs=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace \
+> +        "mdit-py-plugins<=0.3.3" \
+> +        "mdit-py-plugins"
+
+Then I suggest we switch to this since it's a "cleaner" way :D
