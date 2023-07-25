@@ -1,27 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plots: init at 0.8.5
-Date: Tue, 25 Jul 2023 08:29:57 +0000
-Message-ID: <244647.rc1273188285@nixpkgs.nixlore.dev>
-In-Reply-To: <244647.rc1273184655@nixpkgs.nixlore.dev>
-References: <244647@nixpkgs.nixlore.dev> <244647.rc1273184655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: 3.12.0-beta9 -> 3.12.0-beta10
+Date: Tue, 25 Jul 2023 08:32:29 +0000
+Message-ID: <244641.c1649375768@nixpkgs.nixlore.dev>
+In-Reply-To: <244641@nixpkgs.nixlore.dev>
+References: <244641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244647#discussion_r1273188285
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244641#issuecomment-1649375768
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plots/default.nix b/pkgs/applications/misc/plots/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    repo = "Plots";
-> +    rev = "v${version}";
-> +    hash = "sha256-GjNpaorxkkhZsqrKq4kO5nqF5+4I4tmSc023AZpY8Sw=";
-> +  };
-> +
-> +  propagatedNativeBuildInputs = [
-> +    gobject-introspection
-> +    wrapGAppsHook4
+Result of `nixpkgs-review pr 244641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-gobject-introspection is also not in propagated* in this example: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gnome.section.md#when-using-wrapgappshook-with-special-derivers-you-can-end-up-with-double-wrapped-binaries-ssec-gnome-common-issues-double-wrapped
+  3 packages built:
+
+- bottles
+- bottles-unwrapped
+- gamescope
