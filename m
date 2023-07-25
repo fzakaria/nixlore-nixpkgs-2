@@ -1,23 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localproxy: init at 3.1.0
-Date: Tue, 25 Jul 2023 14:33:04 +0000
-Message-ID: <245073.r1545641778@nixpkgs.nixlore.dev>
-In-Reply-To: <245073@nixpkgs.nixlore.dev>
-References: <245073@nixpkgs.nixlore.dev>
+Subject: Re: Locale problems after recent update
+Date: Tue, 25 Jul 2023 14:33:10 +0000
+Message-ID: <245393.c1649962459@nixpkgs.nixlore.dev>
+In-Reply-To: <245393@nixpkgs.nixlore.dev>
+References: <245393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245073#pullrequestreview-1545641778
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245393#issuecomment-1649962459
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hm, my locales are also broken - I can type only English letters in my terminals.
 
-Hi ! 
-
-Thanks for your contribution.
-
-I made a few comments, let me know if you need some assistance.
-
-Thanks!
+Also it seems zsh has problems only when starship is enabled.
