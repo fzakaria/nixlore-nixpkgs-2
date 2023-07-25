@@ -1,21 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: adapt and update to 3.0.7
-Date: Tue, 25 Jul 2023 13:04:38 +0000
-Message-ID: <243779.rc1273513621@nixpkgs.nixlore.dev>
-In-Reply-To: <243779.rc1273507237@nixpkgs.nixlore.dev>
-References: <243779@nixpkgs.nixlore.dev> <243779.rc1273507237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sqlalchemy-continuum: 1.3.14 -> 1.4.0
+Date: Tue, 25 Jul 2023 16:24:26 +0000
+Message-ID: <243766.c1650155569@nixpkgs.nixlore.dev>
+In-Reply-To: <243766@nixpkgs.nixlore.dev>
+References: <243766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243779#discussion_r1273513621
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243766#issuecomment-1650155569
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/lunar-client/default.nix b/pkgs/games/lunar-client/default.nix
-> @@ -30,7 +30,10 @@ appimageTools.wrapType1 rec {
->    extraInstallCommands = ''
->      mkdir -p $out/share/applications
->      cp ${desktopItem}/share/applications/* $out/share/applications
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-How could this be done with appimageTools wrap?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2464
