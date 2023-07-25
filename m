@@ -1,181 +1,159 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python310Packages.django-treebeard: rename from django_treebeard
-Date: Tue, 25 Jul 2023 14:07:27 +0000
-Message-ID: <245390.patch.0bc95af579dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] python310Packages.django-classy-tags: rename from django_classytags
+Date: Tue, 25 Jul 2023 14:07:28 +0000
+Message-ID: <245390.patch.80391145e9bf@nixpkgs.nixlore.dev>
 In-Reply-To: <245390@nixpkgs.nixlore.dev>
 References: <245390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245390/commits/0bc95af579dc9bd4a9bcd475148bbdf6e22ef5ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245390/commits/80391145e9bf09c541ee8c2b91b49d5d0e1c429b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/tandoor-recipes/default.nix          |  2 +-
- .../django-treebeard/default.nix              | 42 +++++++++++++++++++
- .../django_treebeard/default.nix              | 42 -------------------
- .../python-modules/wagtail/default.nix        |  4 +-
+ .../django-classy-tags/default.nix            | 38 +++++++++++++++++++
+ .../python-modules/django-sekizai/default.nix |  4 +-
+ .../django_classytags/default.nix             | 38 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 +-
- 6 files changed, 47 insertions(+), 46 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-treebeard/default.nix
- delete mode 100644 pkgs/development/python-modules/django_treebeard/default.nix
+ 5 files changed, 42 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django-classy-tags/default.nix
+ delete mode 100644 pkgs/development/python-modules/django_classytags/default.nix
 
-diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
-index 887cdb87608c..829def809d0c 100644
---- a/pkgs/applications/misc/tandoor-recipes/default.nix
-+++ b/pkgs/applications/misc/tandoor-recipes/default.nix
-@@ -66,7 +66,7 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
-     django-storages
-     django-tables2
-     django-webpack-loader
--    django_treebeard
-+    django-treebeard
-     djangorestframework
-     drf-writable-nested
-     gunicorn
-diff --git a/pkgs/development/python-modules/django-treebeard/default.nix b/pkgs/development/python-modules/django-treebeard/default.nix
+diff --git a/pkgs/development/python-modules/django-classy-tags/default.nix b/pkgs/development/python-modules/django-classy-tags/default.nix
 new file mode 100644
-index 000000000000..dd6e054b55c3
+index 000000000000..06a336be0814
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-treebeard/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/django-classy-tags/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
-+, django
 +, fetchPypi
-+, pytest-django
-+, pytestCheckHook
++, django
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-treebeard";
-+  version = "4.6.1";
++  pname = "django-classy-tags";
++  version = "4.0.0";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-hKs1BAJ31STrd5OeI1VoychWy1I8yWVXk7Zv6aPvRos=";
++    hash = "sha256-25/Hxe0I3CYZzEwZsZUUzawT3bYYJ4qwcJTGJtKO7w0=";
 +  };
 +
 +  propagatedBuildInputs = [
 +    django
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytest-django
-+    pytestCheckHook
-+  ];
++  # pypi version doesn't include runtest.py, needed to run tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "treebeard"
++    "classytags"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Efficient tree implementations for Django";
-+    homepage = "https://tabo.pe/projects/django-treebeard/";
-+    changelog = "https://github.com/django-treebeard/django-treebeard/blob/${version}/CHANGES.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ desiderius ];
++    description = "Class based template tags for Django";
++    homepage = "https://github.com/divio/django-classy-tags";
++    changelog = "https://github.com/django-cms/django-classy-tags/blob/${version}/CHANGELOG.rst";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/django_treebeard/default.nix b/pkgs/development/python-modules/django_treebeard/default.nix
+diff --git a/pkgs/development/python-modules/django-sekizai/default.nix b/pkgs/development/python-modules/django-sekizai/default.nix
+index 3c4e351f25b4..0c28ee283a1d 100644
+--- a/pkgs/development/python-modules/django-sekizai/default.nix
++++ b/pkgs/development/python-modules/django-sekizai/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , fetchPypi
+ , buildPythonPackage
+-, django_classytags
++, django-classy-tags
+ , pytestCheckHook
+ , pytest-django
+ }:
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [
+-    django_classytags
++    django-classy-tags
+   ];
+ 
+   checkInputs = [
+diff --git a/pkgs/development/python-modules/django_classytags/default.nix b/pkgs/development/python-modules/django_classytags/default.nix
 deleted file mode 100644
-index dd6e054b55c3..000000000000
---- a/pkgs/development/python-modules/django_treebeard/default.nix
+index 06a336be0814..000000000000
+--- a/pkgs/development/python-modules/django_classytags/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,38 +0,0 @@
 -{ lib
 -, buildPythonPackage
--, django
 -, fetchPypi
--, pytest-django
--, pytestCheckHook
+-, django
 -, pythonOlder
 -}:
 -
 -buildPythonPackage rec {
--  pname = "django-treebeard";
--  version = "4.6.1";
+-  pname = "django-classy-tags";
+-  version = "4.0.0";
 -  format = "setuptools";
 -
--  disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.7";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-hKs1BAJ31STrd5OeI1VoychWy1I8yWVXk7Zv6aPvRos=";
+-    hash = "sha256-25/Hxe0I3CYZzEwZsZUUzawT3bYYJ4qwcJTGJtKO7w0=";
 -  };
 -
 -  propagatedBuildInputs = [
 -    django
 -  ];
 -
--  nativeCheckInputs = [
--    pytest-django
--    pytestCheckHook
--  ];
+-  # pypi version doesn't include runtest.py, needed to run tests
+-  doCheck = false;
 -
 -  pythonImportsCheck = [
--    "treebeard"
+-    "classytags"
 -  ];
 -
 -  meta = with lib; {
--    description = "Efficient tree implementations for Django";
--    homepage = "https://tabo.pe/projects/django-treebeard/";
--    changelog = "https://github.com/django-treebeard/django-treebeard/blob/${version}/CHANGES.md";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ desiderius ];
+-    description = "Class based template tags for Django";
+-    homepage = "https://github.com/divio/django-classy-tags";
+-    changelog = "https://github.com/django-cms/django-classy-tags/blob/${version}/CHANGELOG.rst";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ ];
 -  };
 -}
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index 2bbff0485b21..c01464f27ceb 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -7,7 +7,7 @@
- , django-filter
- , django-modelcluster
- , django-taggit
--, django_treebeard
-+, django-treebeard
- , djangorestframework
- , draftjs-exporter
- , fetchPypi
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-     anyascii
-     beautifulsoup4
-     django
--    django_treebeard
-+    django-treebeard
-     django-filter
-     django-modelcluster
-     django-taggit
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index fa98b956a466..ffa27249c9a6 100644
+index ffa27249c9a6..f20d8a2d6b5d 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -103,6 +103,7 @@ mapAliases ({
-   django_silk = django-silk; # added 2023-07-25
-   django_tagging = django-tagging; # added 2023-07-25
-   django_taggit = django-taggit; # added 2021-10-11
-+  django_treebeard = django-treebeard; # added 2023-07-25
-   dns = dnspython; # added 2017-12-10
-   dogpile_cache = dogpile-cache; # added 2021-10-28
-   dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
+@@ -85,6 +85,7 @@ mapAliases ({
+   django-sampledatahelper = throw "django-sampledatahelper was removed because it is no longer compatible to latest Django version"; # added 2022-07-18
+   django_2 = throw "Django 2 has reached it's projected EOL in 2022/04 and has therefore been removed."; # added 2022-03-05
+   django_appconf = django-appconf; # added 2022-03-03
++  django_classytags = django-classy-tags; # added 2023-07-25
+   django_colorful = django-colorful; # added 2023-07-25
+   django_compat = django-compat; # added 2023-07-25
+   django_contrib_comments = django-contrib-comments; # added 2023-07-25
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e3594ab6e31..f23211c6c242 100644
+index f23211c6c242..a42d32ae81b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2969,7 +2969,7 @@ self: super: with self; {
+@@ -2771,7 +2771,7 @@ self: super: with self; {
  
-   django-timezone-field = callPackage ../development/python-modules/django-timezone-field { };
+   django-ckeditor = callPackage ../development/python-modules/django-ckeditor { };
  
--  django_treebeard = callPackage ../development/python-modules/django_treebeard { };
-+  django-treebeard = callPackage ../development/python-modules/django-treebeard { };
+-  django_classytags = callPackage ../development/python-modules/django_classytags { };
++  django-classy-tags = callPackage ../development/python-modules/django-classy-tags { };
  
-   django-two-factor-auth = callPackage ../development/python-modules/django-two-factor-auth { };
+   django-cleanup = callPackage ../development/python-modules/django-cleanup { };
  
