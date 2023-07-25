@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godot_4: provide better version information
-Date: Mon, 24 Jul 2023 06:46:57 +0000
-Message-ID: <215829.merged.1690181217@nixpkgs.nixlore.dev>
-In-Reply-To: <215829@nixpkgs.nixlore.dev>
-References: <215829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-vault: init at 2.1.0
+Date: Tue, 25 Jul 2023 01:09:29 +0000
+Message-ID: <215724.r1544478030@nixpkgs.nixlore.dev>
+In-Reply-To: <215724@nixpkgs.nixlore.dev>
+References: <215724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215829
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215724#pullrequestreview-1544478030
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d75ba3d7a2b5c4952f89f498e435cb5648c0f0cb.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
