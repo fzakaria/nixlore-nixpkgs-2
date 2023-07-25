@@ -1,38 +1,40 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lammps: Install vim and neovim files
-Date: Tue, 25 Jul 2023 12:20:18 +0000
-Message-ID: <245375.patch.10e7c631c862@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lammps: always enable cuda opengl runpath support
+Date: Tue, 25 Jul 2023 12:20:19 +0000
+Message-ID: <245375.patch.eae54103cac6@nixpkgs.nixlore.dev>
 In-Reply-To: <245375@nixpkgs.nixlore.dev>
 References: <245375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245375/commits/10e7c631c862270dca61be057525a8193e7f1967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245375/commits/eae54103cac6e381565c70b7ed8310f15b648c8b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/molecular-dynamics/lammps/default.nix          | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../science/molecular-dynamics/lammps/default.nix             | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-index 9e60985a33f1..728062a46865 100644
+index 728062a46865..5842efea44e8 100644
 --- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
 +++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-@@ -84,9 +84,14 @@ stdenv.mkDerivation rec {
-   ] ++ extraBuildInputs
-   ;
+@@ -7,6 +7,7 @@
+ , blas
+ , lapack
+ , cmake
++, cudaPackages
+ , pkg-config
+ # Available list of packages can be found near here:
+ #
+@@ -59,6 +60,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    # Although not always needed, it is needed if cmakeFlags include
++    # GPU_API=cuda, and it doesn't users that don't enable the GPU package.
++    cudaPackages.autoAddOpenGLRunpathHook
+   ];
  
--  # For backwards compatibility
-   postInstall = ''
-+    # For backwards compatibility
-     ln -s $out/bin/lmp $out/bin/lmp_serial
-+    # Install vim and neovim plugin
-+    install -Dm644 ../../tools/vim/lammps.vim $out/share/vim-plugins/lammps/syntax/lammps.vim
-+    install -Dm644 ../../tools/vim/filetype.vim $out/share/vim-plugins/lammps/ftdetect/lammps.vim
-+    mkdir -p $out/share/nvim
-+    ln -s $out/share/vim-plugins/lammps $out/share/nvim/site
-   '';
- 
-   meta = with lib; {
+   passthru = {
