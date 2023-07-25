@@ -1,24 +1,30 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Repackage node2nix generated packages using buildNpmPackage
-Date: Fri, 21 Jul 2023 17:34:21 +0000
-Message-ID: <229475.c1646033356@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 19:33:10 +0000
+Message-ID: <229475.c1650417846@nixpkgs.nixlore.dev>
 In-Reply-To: <229475@nixpkgs.nixlore.dev>
 References: <229475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229475#issuecomment-1646033356
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229475#issuecomment-1650417846
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With `yarn`:
-> 
->     * yaml-language-server
-> 
+The following packages use their own `node-packages.nix` and should also be repackaged if possible:
 
-Formatting doesn't work in current version of `nodePackages.yaml-language-server`. I think this is because prettier was updated to version 3.0.0 recently. It is added to yaml-language-server manually here:
-
-https://github.com/NixOS/nixpkgs/blob/7c70396c1de0d0e588ff226b795d54459b135227/pkgs/development/node-packages/overrides.nix#L609-L615
-
-but upstream uses version 2.6.7. I think the only way to fix it is to repackage it with `buildNpmPackage` so that it doesn't depend on `nodePackages.prettier`, but to a locked version.
+- [ ] base16-builder (@garbas)
+- [ ] elmPackages
+- [ ] ethercalc https://github.com/NixOS/nixpkgs/pull/249605
+- [x] fx_cast_bridge https://github.com/NixOS/nixpkgs/pull/245562
+- [ ] n8n (@freezeboy @K900)
+- [ ] netlify-cli https://github.com/NixOS/nixpkgs/pull/243664
+- [x] karma #245953
+- [ ] ldgallery (@pacien)
+- [ ] mx-puppet-discord (@arcnmx @expipiplus1)
+- [ ] onlykey (@kalbasit)
+- [ ] playwright-test (@teto @kalekseev)
+- [x] polaris-web https://github.com/NixOS/nixpkgs/pull/245489
+- [x] psitransfer https://github.com/NixOS/nixpkgs/pull/245426
+- [ ] whitebophir (@iblech)
