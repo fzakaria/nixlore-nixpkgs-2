@@ -1,37 +1,17 @@
-From: "Laurent CaniBot" <laurent@marigold.dev>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ligo: 0.69.0 -> 0.70.1
-Date: Tue, 25 Jul 2023 15:29:08 +0000
-Message-ID: <245404.patch.9fb60a841ac2@nixpkgs.nixlore.dev>
-In-Reply-To: <245404@nixpkgs.nixlore.dev>
-References: <245404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localproxy: init at 3.1.0
+Date: Tue, 25 Jul 2023 15:32:40 +0000
+Message-ID: <245073.r1545791521@nixpkgs.nixlore.dev>
+In-Reply-To: <245073@nixpkgs.nixlore.dev>
+References: <245073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245404/commits/9fb60a841ac287d3ccc6e9139621ba4326998f8b
-X-GitHub-Login: Marigold-infrabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245073#pullrequestreview-1545791521
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ligo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-index 05fea9caddbb..29e6be667162 100644
---- a/pkgs/development/compilers/ligo/default.nix
-+++ b/pkgs/development/compilers/ligo/default.nix
-@@ -15,12 +15,12 @@
- 
- ocamlPackages.buildDunePackage rec {
-   pname = "ligo";
--  version = "0.69.0";
-+  version = "0.70.1";
-   src = fetchFromGitLab {
-     owner = "ligolang";
-     repo = "ligo";
-     rev = version;
--    sha256 = "sha256-Swt4uihsAtHVMkc0DxATwB8FvgxwtSJTN3E5cBtyXf8=";
-+    sha256 = "sha256-jUSUrn5ySGf0pz1i2JIQ3j+Uu6GFMiUbRchO/WDV72c=";
-     fetchSubmodules = true;
-   };
- 
+Reviewed-by: drupol <drupol@users.noreply.github.com>
