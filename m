@@ -1,27 +1,18 @@
-From: "amiloradovsky" <amiloradovsky@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planner: init at 0.14.91
-Date: Tue, 25 Jul 2023 11:52:54 +0000
-Message-ID: <245149.rc1273418412@nixpkgs.nixlore.dev>
-In-Reply-To: <245149.rc1273287690@nixpkgs.nixlore.dev>
-References: <245149@nixpkgs.nixlore.dev> <245149.rc1273287690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: 1.9.7 -> 1.9.8 and redo package
+Date: Tue, 25 Jul 2023 11:54:22 +0000
+Message-ID: <245170.c1649688777@nixpkgs.nixlore.dev>
+In-Reply-To: <245170@nixpkgs.nixlore.dev>
+References: <245170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245149#discussion_r1273418412
-X-GitHub-Login: amiloradovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245170#issuecomment-1649688777
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/planner/default.nix b/pkgs/applications/office/planner/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  desktop-file-utils, shared-mime-info, makeWrapper,
-> +  glib, gtk3, libxml2, libxslt, libgda, gsettings-desktop-schemas }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "planner";
-> +  version = "0.14.91";
-> +
-> +  src = fetchurl {
+Ah, this is a yarn 2 / berry lockfile. we don't have a solution for those yet. please add a comment that this is why fetchYarnDeps is not used.
 
-done
+According to this documentation here it can be told to download dependencies for a list of supported platforms: https://yarnpkg.com/configuration/yarnrc#supportedArchitectures
+Which should fix the hash mismatch
