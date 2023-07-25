@@ -1,131 +1,116 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python310Packages.django-contrib-comments: rename from django_contrib_comments
-Date: Tue, 25 Jul 2023 14:07:23 +0000
-Message-ID: <245390.patch.dff9f186603f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python310Packages.django-nose: rename from django_nose
+Date: Tue, 25 Jul 2023 14:07:24 +0000
+Message-ID: <245390.patch.a3d2300ccb5e@nixpkgs.nixlore.dev>
 In-Reply-To: <245390@nixpkgs.nixlore.dev>
 References: <245390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245390/commits/dff9f186603f762422e94e83796eef2c3bf72bcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245390/commits/a3d2300ccb5e5ad35b66ec24a504716412753028
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-contrib-comments/default.nix       | 24 +++++++++++++++++++
- .../django_contrib_comments/default.nix       | 24 -------------------
- .../python-modules/mezzanine/default.nix      |  4 ++--
+ .../python-modules/django-nose/default.nix    | 28 +++++++++++++++++++
+ .../python-modules/django_nose/default.nix    | 28 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 28 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-contrib-comments/default.nix
- delete mode 100644 pkgs/development/python-modules/django_contrib_comments/default.nix
+ 4 files changed, 30 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django-nose/default.nix
+ delete mode 100644 pkgs/development/python-modules/django_nose/default.nix
 
-diff --git a/pkgs/development/python-modules/django-contrib-comments/default.nix b/pkgs/development/python-modules/django-contrib-comments/default.nix
+diff --git a/pkgs/development/python-modules/django-nose/default.nix b/pkgs/development/python-modules/django-nose/default.nix
 new file mode 100644
-index 000000000000..66189a88d0d6
+index 000000000000..2506f6aba44a
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-contrib-comments/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/django-nose/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, nose
 +, django
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-contrib-comments";
-+  version = "2.2.0";
++  pname = "django-nose";
++  version = "1.4.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-SN4A8VZ34BaiFq7/IF1uAOQ5HJpXAhNsZBGcRytzVto=";
++    sha256 = "a4885cd002d65fd2de96e2bb2563ef477c3fbe207009360c015fca5c3b5561b7";
 +  };
 +
-+  propagatedBuildInputs = [ django ];
++  # vast dependency list
++  doCheck = false;
++
++  propagatedBuildInputs = [ django nose ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/django/django-contrib-comments";
-+    description = "The code formerly known as django.contrib.comments";
-+    license = licenses.bsd0;
++    description = "Provides all the goodness of nose in your Django tests";
++    homepage = "https://github.com/django-nose/django-nose";
++    license = licenses.bsd3;
 +  };
 +
 +}
-diff --git a/pkgs/development/python-modules/django_contrib_comments/default.nix b/pkgs/development/python-modules/django_contrib_comments/default.nix
+diff --git a/pkgs/development/python-modules/django_nose/default.nix b/pkgs/development/python-modules/django_nose/default.nix
 deleted file mode 100644
-index 66189a88d0d6..000000000000
---- a/pkgs/development/python-modules/django_contrib_comments/default.nix
+index 2506f6aba44a..000000000000
+--- a/pkgs/development/python-modules/django_nose/default.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
+@@ -1,28 +0,0 @@
 -{ lib
 -, buildPythonPackage
 -, fetchPypi
+-, nose
 -, django
 -}:
 -
 -buildPythonPackage rec {
--  pname = "django-contrib-comments";
--  version = "2.2.0";
+-  pname = "django-nose";
+-  version = "1.4.7";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-SN4A8VZ34BaiFq7/IF1uAOQ5HJpXAhNsZBGcRytzVto=";
+-    sha256 = "a4885cd002d65fd2de96e2bb2563ef477c3fbe207009360c015fca5c3b5561b7";
 -  };
 -
--  propagatedBuildInputs = [ django ];
+-  # vast dependency list
+-  doCheck = false;
+-
+-  propagatedBuildInputs = [ django nose ];
 -
 -  meta = with lib; {
--    homepage = "https://github.com/django/django-contrib-comments";
--    description = "The code formerly known as django.contrib.comments";
--    license = licenses.bsd0;
+-    description = "Provides all the goodness of nose in your Django tests";
+-    homepage = "https://github.com/django-nose/django-nose";
+-    license = licenses.bsd3;
 -  };
 -
 -}
-diff --git a/pkgs/development/python-modules/mezzanine/default.nix b/pkgs/development/python-modules/mezzanine/default.nix
-index d9e537b057df..9eda32b4e48a 100644
---- a/pkgs/development/python-modules/mezzanine/default.nix
-+++ b/pkgs/development/python-modules/mezzanine/default.nix
-@@ -4,7 +4,7 @@
- , buildPythonPackage
- , chardet
- , django
--, django_contrib_comments
-+, django-contrib-comments
- , fetchPypi
- , filebrowser_safe
- , future
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     bleach
-     chardet
-     django
--    django_contrib_comments
-+    django-contrib-comments
-     filebrowser_safe
-     future
-     grappelli_safe
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 1b73370fdd45..690ccdda851e 100644
+index 690ccdda851e..1f2ff05094f3 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -87,6 +87,7 @@ mapAliases ({
-   django_appconf = django-appconf; # added 2022-03-03
-   django_colorful = django-colorful; # added 2023-07-25
-   django_compat = django-compat; # added 2023-07-25
-+  django_contrib_comments = django-contrib-comments; # added 2023-07-25
-   django-discover-runner = throw "django-discover-runner was removed because it is no longer maintained."; # added 2022-11-21
-   django_environ = django-environ; # added 2021-12-25
-   django_extensions = django-extensions; # added 2022-01-09
+@@ -96,6 +96,7 @@ mapAliases ({
+   django_hijack_admin = django-hijack-admin; # added 2023-05-16
+   django-hijack-admin = throw "django-hijack-admin has been removed, since it is no longer compatible to django-hijack"; # added 2023-06-21
+   django_modelcluster = django-modelcluster; # added 2022-04-02
++  django_nose = django-nose; # added 2023-07-25
+   django_reversion = django-reversion; # added 2022-06-18
+   django_polymorphic = django-polymorphic; # added 2022-05-24
+   django_redis = django-redis; # added 2021-10-11
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2560d10e476b..418206563242 100644
+index 418206563242..76d8a9388bd8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2787,7 +2787,7 @@ self: super: with self; {
+@@ -2871,7 +2871,7 @@ self: super: with self; {
  
-   django-context-decorator = callPackage ../development/python-modules/django-context-decorator { };
+   django-mysql = callPackage ../development/python-modules/django-mysql { };
  
--  django_contrib_comments = callPackage ../development/python-modules/django_contrib_comments { };
-+  django-contrib-comments = callPackage ../development/python-modules/django-contrib-comments { };
+-  django_nose = callPackage ../development/python-modules/django_nose { };
++  django-nose = callPackage ../development/python-modules/django-nose { };
  
-   django-cors-headers = callPackage ../development/python-modules/django-cors-headers { };
+   django-oauth-toolkit = callPackage ../development/python-modules/django-oauth-toolkit { };
  
