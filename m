@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vim: add a utility plugin, a few themes and bump the rest
-Date: Tue, 25 Jul 2023 12:17:22 +0000
-Message-ID: <245275.rc1273444235@nixpkgs.nixlore.dev>
-In-Reply-To: <245275.patch.64bb20559cf4@nixpkgs.nixlore.dev>
-References: <245275@nixpkgs.nixlore.dev> <245275.patch.64bb20559cf4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ubootOdroidN2: init
+Date: Tue, 25 Jul 2023 12:17:23 +0000
+Message-ID: <245100.c1649728986@nixpkgs.nixlore.dev>
+In-Reply-To: <245100@nixpkgs.nixlore.dev>
+References: <245100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245275#discussion_r1273444235
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245100#issuecomment-1649728986
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -1307,8 +1307,8 @@ final: prev:
->      src = fetchFromGitHub {
->        owner = "p00f";
->        repo = "clangd_extensions.nvim";
-> -      rev = "b41da6b0838bd07d1d241f6bc09d054dc5f551fd";
-> -      sha256 = "04q642hjifrnhffb6vzg2km2vvw3fvghr9rh7l9s37ja4m3g2n3v";
-> +      rev = "4a822fca87c40099a4e8b27f396e7b24114b60d0";
-> +      sha256 = "1jw9hrb4577vn6yx037bd7diklcpkajasw7mv70mdwlxckdvvn02";
-
-Can the scripts be updated to use SRI hashes?
-
-Not for now, but in a future PR.
+Added meson64-tools package and updated the uboot builder to utilize it.
