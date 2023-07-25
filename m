@@ -1,15 +1,29 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: add `stdenv.isAvailable pkg`
-Date: Tue, 25 Jul 2023 10:11:07 +0000
-Message-ID: <245322.r1545068061@nixpkgs.nixlore.dev>
-In-Reply-To: <245322@nixpkgs.nixlore.dev>
-References: <245322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: init module
+Date: Tue, 25 Jul 2023 10:11:40 +0000
+Message-ID: <245184.rc1273312658@nixpkgs.nixlore.dev>
+In-Reply-To: <245184.rc1272526191@nixpkgs.nixlore.dev>
+References: <245184@nixpkgs.nixlore.dev> <245184.rc1272526191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#pullrequestreview-1545068061
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245184#discussion_r1273312658
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it looks like you touched that code so you might know, why is `assertValidity` having both `attrs` and `meta` parameters? What's the difference between `attrs.meta` and `meta`?
+> diff --git a/nixos/modules/services/web-apps/audiobookshelf.nix b/nixos/modules/services/web-apps/audiobookshelf.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +
+> +    users.users = mkIf (cfg.user == "audiobookshelf") {
+> +      audiobookshelf = {
+> +        group = cfg.group;
+> +        description = "Audiobookshelf Daemon user";
+> +        isSystemUser = true;
+> +      };
+> +    };
+
+> This isn't necessary, if you just use `StateDirectory=audiobookshelf`.
+
+In my experience if the directory doesn't automatically exist the service fails.
