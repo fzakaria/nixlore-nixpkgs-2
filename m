@@ -1,40 +1,49 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: 3.9.0 -> 3.9.1
-Date: Tue, 25 Jul 2023 19:16:45 +0000
-Message-ID: <245428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: 3.9.0 -> 3.9.1
+Date: Tue, 25 Jul 2023 19:16:46 +0000
+Message-ID: <245428.patch.cadfb8ace68a@nixpkgs.nixlore.dev>
+In-Reply-To: <245428@nixpkgs.nixlore.dev>
+References: <245428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245428/commits/cadfb8ace68ae9395c5b597e8c85e7cb57e6f5b0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/nextcloud/desktop/compare/v3.9.0...v3.9.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245428
-base-commit: c516ad1ee1c9d64d420a14439f50af51aead01bb
+ pkgs/applications/networking/nextcloud-client/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 820bfa8b4efe..11831c24b4d3 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -4,7 +4,6 @@
+ , cmake
+ , extra-cmake-modules
+ , inotify-tools
+-, installShellFiles
+ , libcloudproviders
+ , librsvg
+ , libsecret
+@@ -26,7 +25,7 @@
+ 
+ mkDerivation rec {
+   pname = "nextcloud-client";
+-  version = "3.9.0";
++  version = "3.9.1";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -34,7 +33,7 @@ mkDerivation rec {
+     owner = "nextcloud";
+     repo = "desktop";
+     rev = "v${version}";
+-    sha256 = "sha256-XcQYttd5dl2TCbBxOlRBg8/mEiHekoxayPi81ot7N7o=";
++    sha256 = "sha256-DQM7n7rTk1q+F8H8OpiEgg1pvIzQw2UwBObbj20O5MQ=";
+   };
+ 
+   patches = [
