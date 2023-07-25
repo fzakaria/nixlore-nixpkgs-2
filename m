@@ -1,31 +1,40 @@
-From: "Gowtham-NJ" <Gowtham-NJ@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: VMD
-Date: Tue, 25 Jul 2023 16:17:57 +0000
-Message-ID: <245223.c1650144102@nixpkgs.nixlore.dev>
-In-Reply-To: <245223@nixpkgs.nixlore.dev>
-References: <245223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/modules/busylight: init
+Date: Tue, 25 Jul 2023 16:18:25 +0000
+Message-ID: <245412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245223#issuecomment-1650144102
-X-GitHub-Login: Gowtham-NJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245412
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+###### Description of changes
 
-Thank you very much for the reply. I almost got whatever I need in the above overlay. But, the VMD available is 1.9.3, whereas I wanted to install 1.9.4. Right now I am in Gentoo, and I was able to compile it successfully, But I am facing many problems with while trying to compile it in NixOs. I am still new to NixOs and trying to learn it in a QEMU.
+This packages Busylight and includes an option for installing its udev rules.
 
-Thanking You
-________________________________
-From: FurstPlattner ***@***.***>
-Sent: Tuesday, July 25, 2023 8:13 PM
-To: NixOS/nixpkgs ***@***.***>
-Cc: Gowtham Nirmal ***@***.***>; Author ***@***.***>
-Subject: Re: [NixOS/nixpkgs] Package request: VMD (Issue #245223)
+###### Things done
 
-Have a look at NixOS-QChem<https://github.com/Nix-QChem/NixOS-QChem>.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-—
-Reply to this email directly, view it on GitHub<https://github.com/NixOS/nixpkgs/issues/245223#issuecomment-1649980226>, or unsubscribe<https://github.com/notifications/unsubscribe-auth/A2OGKD7EE3DSKY5ZRD4GMQLXR7LSTANCNFSM6AAAAAA2V647S4>.
-You are receiving this because you authored the thread.Message ID: ***@***.***>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245412
+base-commit: 96850c1aaff8e4995bf3acae074e447c52e26f1e
