@@ -1,19 +1,15 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs.formats: wrap lib.generators.toINIWithGlobalSection in pkgs.formats.ini
-Date: Fri, 21 Jul 2023 15:12:35 +0000
-Message-ID: <228051.r1541344777@nixpkgs.nixlore.dev>
-In-Reply-To: <228051@nixpkgs.nixlore.dev>
-References: <228051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorboard: 2.11.0 -> 2.13.0
+Date: Tue, 25 Jul 2023 11:23:35 +0000
+Message-ID: <227957.c1649645783@nixpkgs.nixlore.dev>
+In-Reply-To: <227957@nixpkgs.nixlore.dev>
+References: <227957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228051#pullrequestreview-1541344777
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227957#issuecomment-1649645783
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm except for my typing nit-pick, though I neither know how to code that nit-pick nor do I think it's strictly necessary.
-
-Reviewed-by: benaryorg <benaryorg@users.noreply.github.com>
+@GaetanLepage what's the status of this? In #243066 @dav-dap also tried to update `tensorflow` and encountered issues related to bazel dependencies of it. Any ideas?
