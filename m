@@ -1,15 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.dependent-sum-template: fix
-Date: Tue, 25 Jul 2023 10:32:42 +0000
-Message-ID: <245359.c1649574165@nixpkgs.nixlore.dev>
-In-Reply-To: <245359@nixpkgs.nixlore.dev>
-References: <245359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssw: 0.6 -> 0.8
+Date: Tue, 25 Jul 2023 10:37:17 +0000
+Message-ID: <245214.c1649585849@nixpkgs.nixlore.dev>
+In-Reply-To: <245214@nixpkgs.nixlore.dev>
+References: <245214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245359#issuecomment-1649574165
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245214#issuecomment-1649585849
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems better than having lambdabot broken, what does @Ericson2314 say?
+Looks good to me.
+
+Result of `nixpkgs-review pr 245214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- pspp
+- ssw
