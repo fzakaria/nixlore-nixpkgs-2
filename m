@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "FurstPlattner" <FurstPlattner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spdlog fails to build on nixos with latest unstable and master
-Date: Tue, 25 Jul 2023 14:43:01 +0000
-Message-ID: <245336.closed.1690296181@nixpkgs.nixlore.dev>
-In-Reply-To: <245336@nixpkgs.nixlore.dev>
-References: <245336@nixpkgs.nixlore.dev>
+Subject: Re: Package request: VMD
+Date: Tue, 25 Jul 2023 14:43:43 +0000
+Message-ID: <245223.c1649980226@nixpkgs.nixlore.dev>
+In-Reply-To: <245223@nixpkgs.nixlore.dev>
+References: <245223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245336
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245223#issuecomment-1649980226
+X-GitHub-Login: FurstPlattner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Have a look at [NixOS-QChem](https://github.com/Nix-QChem/NixOS-QChem).
