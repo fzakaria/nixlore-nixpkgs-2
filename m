@@ -1,12 +1,12 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/29] sourcehut: make /query endpoint config common to all services
-Date: Tue, 25 Jul 2023 14:31:08 +0000
-Message-ID: <245394.patch.d70317352043@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/29] sourcehut.srht: 0.69.0 -> 0.69.15
+Date: Tue, 25 Jul 2023 14:31:09 +0000
+Message-ID: <245394.patch.8d5695930e20@nixpkgs.nixlore.dev>
 In-Reply-To: <245394@nixpkgs.nixlore.dev>
 References: <245394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/d70317352043d4db2264285a18b1fce40446ab22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/8d5695930e20260a7b778a013ba32e5bf1441403
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,148 +14,208 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- .../services/misc/sourcehut/default.nix       | 85 +++++++------------
- .../services/misc/sourcehut/service.nix       | 19 +++++
- 2 files changed, 50 insertions(+), 54 deletions(-)
+ .../version-management/sourcehut/core.nix     | 74 ++++++++-----------
+ .../version-management/sourcehut/default.nix  |  4 +-
+ .../sourcehut/disable-npm-install.patch       | 14 ----
+ .../sourcehut/fetchNodeModules.nix            | 26 -------
+ 4 files changed, 30 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/sourcehut/disable-npm-install.patch
+ delete mode 100644 pkgs/applications/version-management/sourcehut/fetchNodeModules.nix
 
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index bee971662972..5506e262107f 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -77,6 +77,14 @@ let
-       type = types.path;
-       apply = s: "<" + toString s;
-     };
-+    api-origin = mkOption {
-+      description = lib.mdDoc "Origin URL for API, 100 more than web.";
-+      type = types.str;
-+      default = "http://${cfg.listenAddress}:${toString (cfg.${srv}.port + 100)}";
-+      defaultText = lib.literalMD ''
-+        `"http://''${`[](#opt-services.sourcehut.listenAddress)`}:''${toString (`[](#opt-services.sourcehut.${srv}.port)` + 100)}"`
-+      '';
-+    };
+diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
+index e31bc13c82ae..b413aa2c001d 100644
+--- a/pkgs/applications/version-management/sourcehut/core.nix
++++ b/pkgs/applications/version-management/sourcehut/core.nix
+@@ -1,94 +1,78 @@
+ { lib
+ , fetchFromSourcehut
+-, fetchNodeModules
+ , buildPythonPackage
+-, pgpy
+ , flask
+-, bleach
+-, misaka
+ , humanize
+-, html5lib
+-, markdown
++, sqlalchemy
++, sqlalchemy-utils
+ , psycopg2
+-, pygments
++, markdown
++, mistletoe
++, bleach
+ , requests
+-, sqlalchemy
+-, cryptography
+ , beautifulsoup4
+-, sqlalchemy-utils
++, pygments
++, cryptography
+ , prometheus-client
+-, celery
+ , alembic
++, redis
++, celery
++, html5lib
+ , importlib-metadata
+-, mistletoe
+-, minio
++, tinycss2
+ , sassc
+-, nodejs
+-, redis
++, minify
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "srht";
+-  version = "0.69.0";
++  version = "0.69.15";
+ 
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+     repo = "core.sr.ht";
+     rev = version;
+-    sha256 = "sha256-s/I0wxtPggjTkkTZnhm77PxdQjiT0Vq2MIk7JMvdupc=";
++    sha256 = "sha256-T9yewweqnWL3IW5PHGyAcsIWCGn1ayK2rwrHVukYpgE=";
+     fetchSubmodules = true;
    };
  
-   # Specialized python containing all the modules
-@@ -501,12 +509,6 @@ in
-         options."meta.sr.ht" =
-           removeAttrs (commonServiceSettings "meta")
-             ["oauth-client-id" "oauth-client-secret"] // {
--          api-origin = mkOption {
--            description = lib.mdDoc "Origin URL for API, 100 more than web.";
--            type = types.str;
--            default = "http://${cfg.listenAddress}:${toString (cfg.meta.port + 100)}";
--            defaultText = lib.literalMD ''`"http://''${`[](#opt-services.sourcehut.listenAddress)`}:''${toString (`[](#opt-services.sourcehut.meta.port)` + 100)}"`'';
--          };
-           webhooks = mkOption {
-             description = lib.mdDoc "The Redis connection used for the webhooks worker.";
-             type = types.str;
-@@ -1252,55 +1254,30 @@ in
-           ) cfg.settings));
-         serviceConfig.ExecStart = "${pkgs.sourcehut.metasrht}/bin/metasrht-api -b ${cfg.listenAddress}:${toString (cfg.meta.port + 100)}";
-       };
--      extraConfig = mkMerge [
--        {
--          assertions = [
--            { assertion = let s = cfg.settings."meta.sr.ht::billing"; in
--                          s.enabled == "yes" -> (s.stripe-public-key != null && s.stripe-secret-key != null);
--              message = "If meta.sr.ht::billing is enabled, the keys must be defined.";
--            }
--          ];
--          environment.systemPackages = optional cfg.meta.enable
--            (pkgs.writeShellScriptBin "metasrht-manageuser" ''
--              set -eux
--              if test "$(${pkgs.coreutils}/bin/id -n -u)" != '${cfg.meta.user}'
--              then exec sudo -u '${cfg.meta.user}' "$0" "$@"
--              else
--                # In order to load config.ini
--                if cd /run/sourcehut/metasrht
--                then exec ${cfg.python}/bin/metasrht-manageuser "$@"
--                else cat <<EOF
--                  Please run: sudo systemctl start metasrht
--              EOF
--                  exit 1
--                fi
-+      extraConfig = {
-+        assertions = [
-+          { assertion = let s = cfg.settings."meta.sr.ht::billing"; in
-+                        s.enabled == "yes" -> (s.stripe-public-key != null && s.stripe-secret-key != null);
-+            message = "If meta.sr.ht::billing is enabled, the keys must be defined.";
-+          }
-+        ];
-+        environment.systemPackages = optional cfg.meta.enable
-+          (pkgs.writeShellScriptBin "metasrht-manageuser" ''
-+            set -eux
-+            if test "$(${pkgs.coreutils}/bin/id -n -u)" != '${cfg.meta.user}'
-+            then exec sudo -u '${cfg.meta.user}' "$0" "$@"
-+            else
-+              # In order to load config.ini
-+              if cd /run/sourcehut/metasrht
-+              then exec ${cfg.python}/bin/metasrht-manageuser "$@"
-+              else cat <<EOF
-+                Please run: sudo systemctl start metasrht
-+            EOF
-+                exit 1
-               fi
--            '');
--        }
--        (mkIf cfg.nginx.enable {
--          services.nginx.virtualHosts."meta.${domain}" = {
--            locations."/query" = {
--              proxyPass = cfg.settings."meta.sr.ht".api-origin;
--              extraConfig = ''
--                if ($request_method = 'OPTIONS') {
--                  add_header 'Access-Control-Allow-Origin' '*';
--                  add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
--                  add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
--                  add_header 'Access-Control-Max-Age' 1728000;
--                  add_header 'Content-Type' 'text/plain; charset=utf-8';
--                  add_header 'Content-Length' 0;
--                  return 204;
--                }
+-  node_modules = fetchNodeModules {
+-    src = "${src}/srht";
+-    nodejs = nodejs;
+-    sha256 = "sha256-IWKahdWv3qJ5DNyb1GB9JWYkZxghn6wzZe68clYXij8=";
+-  };
 -
--                add_header 'Access-Control-Allow-Origin' '*';
--                add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
--                add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
--                add_header 'Access-Control-Expose-Headers' 'Content-Length,Content-Range';
--              '';
--            };
--          };
--        })
--      ];
-+            fi
-+          '');
-+      };
-     })
+   patches = [
+-    # Disable check for npm
+-    ./disable-npm-install.patch
+     # Fix Unix socket support in RedisQueueCollector
+     patches/redis-socket/core/0001-Fix-Unix-socket-support-in-RedisQueueCollector.patch
+   ];
  
-     (import ./service.nix "pages" {
-diff --git a/nixos/modules/services/misc/sourcehut/service.nix b/nixos/modules/services/misc/sourcehut/service.nix
-index aae13e0cc2c9..72c273d3452b 100644
---- a/nixos/modules/services/misc/sourcehut/service.nix
-+++ b/nixos/modules/services/misc/sourcehut/service.nix
-@@ -222,6 +222,25 @@ in
-             expires 30d;
-           '';
-         };
-+        locations."/query" = mkIf (cfg.settings.${iniKey} ? api-origin) {
-+          proxyPass = cfg.settings.${iniKey}.api-origin;
-+          extraConfig = ''
-+            if ($request_method = 'OPTIONS') {
-+              add_header 'Access-Control-Allow-Origin' '*';
-+              add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
-+              add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
-+              add_header 'Access-Control-Max-Age' 1728000;
-+              add_header 'Content-Type' 'text/plain; charset=utf-8';
-+              add_header 'Content-Length' 0;
-+              return 204;
-+            }
-+
-+            add_header 'Access-Control-Allow-Origin' '*';
-+            add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
-+            add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
-+            add_header 'Access-Control-Expose-Headers' 'Content-Length,Content-Range';
-+          '';
-+        };
-       } cfg.nginx.virtualHost ];
-     };
+   propagatedNativeBuildInputs = [
+     sassc
+-    nodejs
++    minify
+   ];
  
+   propagatedBuildInputs = [
+-    pgpy
+     flask
+-    bleach
+-    misaka
+     humanize
+-    html5lib
+-    markdown
++    sqlalchemy
++    sqlalchemy-utils
+     psycopg2
+-    pygments
+-    requests
++    markdown
+     mistletoe
+-    sqlalchemy
+-    cryptography
++    bleach
++    requests
+     beautifulsoup4
+-    sqlalchemy-utils
++    pygments
++    cryptography
+     prometheus-client
+-
+-    # Unofficial runtime dependencies?
+-    celery
+     alembic
+-    importlib-metadata
+-    minio
+     redis
++    celery
++    # Used transitively through beautifulsoup4
++    html5lib
++    # Used transitively trough bleach.css_sanitizer
++    tinycss2
++    # Used by srht.debug
++    importlib-metadata
+   ];
+ 
+   PKGVER = version;
+ 
+-  preBuild = ''
+-    cp -r ${node_modules} srht/node_modules
+-  '';
+-
+   dontUseSetuptoolsCheck = true;
+   pythonImportsCheck = [ "srht" ];
+ 
+diff --git a/pkgs/applications/version-management/sourcehut/default.nix b/pkgs/applications/version-management/sourcehut/default.nix
+index 9c9f6f403330..2878332f3273 100644
+--- a/pkgs/applications/version-management/sourcehut/default.nix
++++ b/pkgs/applications/version-management/sourcehut/default.nix
+@@ -9,11 +9,9 @@
+ # Then we expose them through all-packages.nix as an application through `toPythonApplication`
+ # https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250688781
+ let
+-  fetchNodeModules = callPackage ./fetchNodeModules.nix { };
+-
+   python = python3.override {
+     packageOverrides = self: super: {
+-      srht = self.callPackage ./core.nix { inherit fetchNodeModules; };
++      srht = self.callPackage ./core.nix { };
+ 
+       buildsrht = self.callPackage ./builds.nix { };
+       gitsrht = self.callPackage ./git.nix { };
+diff --git a/pkgs/applications/version-management/sourcehut/disable-npm-install.patch b/pkgs/applications/version-management/sourcehut/disable-npm-install.patch
+deleted file mode 100644
+index 3a8d1c82b341..000000000000
+--- a/pkgs/applications/version-management/sourcehut/disable-npm-install.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/setup.py b/setup.py
+-index d63bac8..e1d0c35 100755
+---- a/setup.py
+-+++ b/setup.py
+-@@ -5,9 +5,6 @@ import glob
+- import os
+- import sys
+- 
+--if subprocess.call(["npm", "i"], cwd="srht") != 0:
+--    sys.exit(1)
+--
+- ver = os.environ.get("PKGVER") or subprocess.run(['git', 'describe', '--tags'],
+-       stdout=subprocess.PIPE).stdout.decode().strip()
+- 
+diff --git a/pkgs/applications/version-management/sourcehut/fetchNodeModules.nix b/pkgs/applications/version-management/sourcehut/fetchNodeModules.nix
+deleted file mode 100644
+index bbc18d0442d6..000000000000
+--- a/pkgs/applications/version-management/sourcehut/fetchNodeModules.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib, stdenv, jq }: { src, nodejs, sha256 }:
+-
+-# Only npm >= 5.4.2 is deterministic, see:
+-# https://github.com/npm/npm/issues/17979#issuecomment-332701215
+-assert lib.versionAtLeast nodejs.version "8.9.0";
+-
+-stdenv.mkDerivation {
+-  name = "node_modules";
+-
+-  outputHashAlgo = "sha256";
+-  outputHash = sha256;
+-  outputHashMode = "recursive";
+-
+-  nativeBuildInputs = [ jq nodejs ];
+-
+-  buildCommand = ''
+-    cp -r ${src}/* .
+-    HOME=. npm install --force --ignore-scripts --only=production
+-    for f in $(find node_modules -name package.json); do
+-      # https://github.com/npm/npm/issues/10393
+-      jq -S 'delpaths(keys | map(select(startswith("_")) | [.]))' $f > $f.tmp
+-      mv $f.tmp $f
+-    done
+-    mv node_modules $out
+-  '';
+-}
