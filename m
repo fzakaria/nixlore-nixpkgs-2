@@ -1,12 +1,12 @@
 From: "simoneruffini" <simoneruffini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bootcommander: init at 1.17.00, libopenblt: init at 1.17.00
-Date: Tue, 25 Jul 2023 10:53:15 +0000
-Message-ID: <243137.rc1273358504@nixpkgs.nixlore.dev>
-In-Reply-To: <243137.rc1271606705@nixpkgs.nixlore.dev>
-References: <243137@nixpkgs.nixlore.dev> <243137.rc1271606705@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 10:57:11 +0000
+Message-ID: <243137.rc1273362378@nixpkgs.nixlore.dev>
+In-Reply-To: <243137.rc1271607655@nixpkgs.nixlore.dev>
+References: <243137@nixpkgs.nixlore.dev> <243137.rc1271607655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137#discussion_r1273358504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137#discussion_r1273362378
 X-GitHub-Login: simoneruffini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pname = "bootcommander";
 > +  version = "011500";
-> +
-> +  src = fetchgit {
 
-does fetchFromGithub support partial clone? because the repo is too big ad full of useless examples
+the relase page states no version number but a tag called `libopenblt_011500`
+the problem is that this is not the actual version of the application but the version of the repo that contains both the library and the bootcommander application. Therefore I don't know how to set the correct version of the application and library and use that variable to fetch the repo since it differs to the github tag
