@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: LibreTranslate
-Date: Tue, 25 Jul 2023 16:14:16 +0000
-Message-ID: <245376.closed.1690301656@nixpkgs.nixlore.dev>
-In-Reply-To: <245376@nixpkgs.nixlore.dev>
-References: <245376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psitop: init at 1.0.0
+Date: Tue, 25 Jul 2023 16:14:48 +0000
+Message-ID: <245231.merged.1690301688@nixpkgs.nixlore.dev>
+In-Reply-To: <245231@nixpkgs.nixlore.dev>
+References: <245231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245376
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245231
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7250b5ac791b9ae992db9f82dfe6ef400c838b21.
