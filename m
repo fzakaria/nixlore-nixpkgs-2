@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.ebooklib: init at 0.18
-Date: Tue, 25 Jul 2023 09:39:06 +0000
-Message-ID: <245353.patch.cea0b7b83773@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.comicon: init at 1.0.0
+Date: Tue, 25 Jul 2023 09:39:07 +0000
+Message-ID: <245353.patch.5efab0a0bf43@nixpkgs.nixlore.dev>
 In-Reply-To: <245353@nixpkgs.nixlore.dev>
 References: <245353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245353/commits/cea0b7b837734adc1400ac00d8ac96443f91b8f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245353/commits/5efab0a0bf435776b7eb11463e641b98a28ad399
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- .../python-modules/ebooklib/default.nix       | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/ebooklib/default.nix
+ .../python-modules/comicon/default.nix        | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/comicon/default.nix
 
-diff --git a/pkgs/development/python-modules/ebooklib/default.nix b/pkgs/development/python-modules/ebooklib/default.nix
+diff --git a/pkgs/development/python-modules/comicon/default.nix b/pkgs/development/python-modules/comicon/default.nix
 new file mode 100644
-index 000000000000..63ea0b4d06d2
+index 000000000000..8d69ae0fc744
 --- /dev/null
-+++ b/pkgs/development/python-modules/ebooklib/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/comicon/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, poetry-core
++, ebooklib
 +, lxml
-+, six
++, pillow
++, pypdf
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ebooklib";
-+  version = "0.18";
-+  format = "setuptools";
++  pname = "comicon";
++  version = "1.0.0";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "aerkalov";
-+    repo = "ebooklib";
++    owner = "potatoeggy";
++    repo = "comicon";
 +    rev = "v${version}";
-+    hash = "sha256-Ciks/eeRpkqkWnyLgyHC+x/dSOcj/ZT45KUElKqv1F8=";
++    hash = "sha256-D6nK+GlcG/XqMTH7h7mJcbZCRG2xDHRsnooSTtphDNs=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    lxml
-+    six
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
-+  pythonImportsCheck = [ "ebooklib" ];
++  propagatedBuildInputs = [
++    ebooklib
++    lxml
++    pillow
++    pypdf
++  ];
++
++  pythonImportsCheck = [ "comicon" ];
 +
 +  meta = with lib; {
-+    description = "Python E-book library for handling books in EPUB2/EPUB3  format";
-+    homepage = "https://github.com/aerkalov/ebooklib";
-+    changelog = "https://github.com/aerkalov/ebooklib/blob/${src.rev}/CHANGES.txt";
++    description = "Lightweight comic converter library between CBZ, PDF, and EPUB";
++    homepage = "https://github.com/potatoeggy/comicon";
 +    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ Scrumplex ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4503e9635765..bf81e68fd658 100644
+index bf81e68fd658..0be42910c6e8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3352,6 +3352,8 @@ self: super: with self; {
+@@ -1825,6 +1825,8 @@ self: super: with self; {
+     inherit (pkgs) secp256k1;
+   };
  
-   ebaysdk = callPackage ../development/python-modules/ebaysdk { };
- 
-+  ebooklib = callPackage ../development/python-modules/ebooklib { };
++  comicon = callPackage ../development/python-modules/comicon { };
 +
-   ec2instanceconnectcli = callPackage ../tools/virtualization/ec2instanceconnectcli { };
+   connect-box = callPackage ../development/python-modules/connect_box { };
  
-   eccodes = toPythonModule (pkgs.eccodes.override {
+   connection-pool = callPackage ../development/python-modules/connection-pool { };
