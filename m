@@ -1,15 +1,19 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blackbox-terminal: confirmation dialog for closing a tab or window when there are running commands doesn't work
-Date: Tue, 25 Jul 2023 08:09:21 +0000
-Message-ID: <245310.c1649335736@nixpkgs.nixlore.dev>
-In-Reply-To: <245310@nixpkgs.nixlore.dev>
-References: <245310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-md-report: 0.3.1 -> 0.4.0
+Date: Tue, 25 Jul 2023 08:12:20 +0000
+Message-ID: <245136.r1544888000@nixpkgs.nixlore.dev>
+In-Reply-To: <245136@nixpkgs.nixlore.dev>
+References: <245136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245310#issuecomment-1649335736
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245136#pullrequestreview-1544888000
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, the arrow function defined in https://gitlab.gnome.org/raggesilver/blackbox/-/blob/v0.14.0/src/widgets/Terminal.vala#L467-475 is never called. I don't know why but changing it back to a named function solves this problem. I'll open a MR to the upstream shortly.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
