@@ -1,38 +1,31 @@
-From: "Darwin Corn" <me@ndarwincorn.me>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.nvim-treesitter: update grammars
-Date: Tue, 25 Jul 2023 17:51:54 +0000
-Message-ID: <245419.patch.b77627bb6475@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.sg-nvim: fix cargoHash
+Date: Tue, 25 Jul 2023 17:51:55 +0000
+Message-ID: <245419.patch.781b5dfaf37d@nixpkgs.nixlore.dev>
 In-Reply-To: <245419@nixpkgs.nixlore.dev>
 References: <245419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245419/commits/b77627bb64753596282cf872af8479e674dc2bc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245419/commits/781b5dfaf37da6ff955c2bcec724426a7f4d2fa2
 X-GitHub-Login: ndarwincorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/nvim-treesitter/generated.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-index 0e582bfffbb1..fe10e57a8433 100644
---- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-@@ -1509,12 +1509,12 @@
-   };
-   puppet = buildGrammar {
-     language = "puppet";
--    version = "0.0.0+rev=8e13a37";
-+    version = "0.0.0+rev=9ce9a5f";
-     src = fetchFromGitHub {
-       owner = "amaanq";
-       repo = "tree-sitter-puppet";
--      rev = "8e13a3768091703ac27ef1e5763e542af7f6dead";
--      hash = "sha256-vBxCqFsSF2kwUK5uNWDPvl7F+mcD8rdTzsckcab4vUU=";
-+      rev = "9ce9a5f7d64528572aaa8d59459ba869e634086b";
-+      hash = "sha256-YEjjy9WLwITERYqoeSVrRYnwVBIAwdc4o0lvAK9wizw=";
-     };
-     meta.homepage = "https://github.com/amaanq/tree-sitter-puppet";
-   };
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 2247f03aba51..2db6a83baa25 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -932,7 +932,7 @@ self: super: {
+         pname = "sg-nvim-rust";
+         inherit (old) version src;
+ 
+-        cargoHash = "sha256-wR1QIB4Qqw/b2f7XFbPytDSz/8BtaFep3BZuT0RJ3hg=";
++        cargoHash = "sha256-KhUCIAGSgf7TxabEzcjo582VgbSU79QSGlaEP7BbJCE=";
+ 
+         nativeBuildInputs = [ pkg-config ];
+ 
