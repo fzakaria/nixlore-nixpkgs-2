@@ -1,15 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.hover-nvim: init at 2023-07-10
-Date: Tue, 25 Jul 2023 00:59:32 +0000
-Message-ID: <245187.merged.1690246772@nixpkgs.nixlore.dev>
-In-Reply-To: <245187@nixpkgs.nixlore.dev>
-References: <245187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vim: add a utility plugin, a few themes and bump the rest
+Date: Tue, 25 Jul 2023 01:00:15 +0000
+Message-ID: <245275.c1648814974@nixpkgs.nixlore.dev>
+In-Reply-To: <245275@nixpkgs.nixlore.dev>
+References: <245275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245275#issuecomment-1648814974
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 098ee3e633eeecef4eeda96c78db67a4d6c3f667.
+I merged #245187 since this would run into merge conflicts, you can rebase now without worrying about more conflicts
