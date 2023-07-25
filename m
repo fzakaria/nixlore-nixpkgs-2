@@ -1,44 +1,77 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinygo: fix reproducible vendor
-Date: Tue, 25 Jul 2023 21:32:37 +0000
-Message-ID: <245445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinygo: fix reproducible vendor
+Date: Tue, 25 Jul 2023 21:32:38 +0000
+Message-ID: <245445.patch.ef17252dbc75@nixpkgs.nixlore.dev>
+In-Reply-To: <245445@nixpkgs.nixlore.dev>
+References: <245445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245445/commits/ef17252dbc758688974feffeb47098108385aaf5
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-this is in relation to https://github.com/NixOS/nixpkgs/pull/245159
-
-it looks like modifying (writing to ) `$out` in `postPatch` causes vendor hash to change
-
-I've only tested using building wasm binaries
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245445
-base-commit: 246b5c28a200f80f2599151b4edfe33a03069cbb
+ pkgs/development/compilers/tinygo/default.nix | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
+index 0d2541a5a1ab..24fa6a984738 100644
+--- a/pkgs/development/compilers/tinygo/default.nix
++++ b/pkgs/development/compilers/tinygo/default.nix
+@@ -18,12 +18,23 @@
+ , avrdude
+ , gdb
+ , openocd
++, runCommand
+ , tinygoTests ? [ "smoketest" ]
+ }:
+ 
+ let
+   llvmMajor = lib.versions.major llvm.version;
+   inherit (llvmPackages) llvm clang compiler-rt lld;
++
++  # only doing this because only on darwin placing clang.cc in nativeBuildInputs
++  # doesn't build
++  bootstrapTools = runCommand "tinygo-bootstap-tools" { } ''
++    mkdir -p $out
++    ln -s ${lib.getBin clang.cc}/bin/clang $out/clang-${llvmMajor}
++    ln -s ${lib.getBin lld}/bin/ld.lld $out/ld.lld-${llvmMajor}
++    ln -s ${lib.getBin lld}/bin/wasm-ld $out/wasm-ld-${llvmMajor}
++    ln -s ${gdb}/bin/gdb $out/gdb-multiarch
++  '';
+ in
+ 
+ buildGoModule rec {
+@@ -100,20 +111,13 @@ buildGoModule rec {
+     # Disable windows and darwin cross-compile tests
+     sed -i "/GOOS=windows/d" Makefile
+     sed -i "/GOOS=darwin/d" Makefile
+-
+-    # tinygo needs versioned binaries
+-    mkdir -p $out/libexec/tinygo
+-    ln -s ${lib.getBin clang.cc}/bin/clang $out/libexec/tinygo/clang-${llvmMajor}
+-    ln -s ${lib.getBin lld}/bin/ld.lld $out/libexec/tinygo/ld.lld-${llvmMajor}
+-    ln -s ${lib.getBin lld}/bin/wasm-ld $out/libexec/tinygo/wasm-ld-${llvmMajor}
+-    ln -s ${gdb}/bin/gdb $out/libexec/tinygo/gdb-multiarch
+   '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+     substituteInPlace Makefile \
+       --replace "./build/tinygo" "${buildPackages.tinygo}/bin/tinygo"
+   '';
+ 
+   preBuild = ''
+-    export PATH=$out/libexec/tinygo:$PATH
++    export PATH=${bootstrapTools}:$PATH
+     export HOME=$TMPDIR
+   '';
+ 
+@@ -149,7 +153,7 @@ buildGoModule rec {
+     make build/release
+ 
+     wrapProgram $out/bin/tinygo \
+-      --prefix PATH : ${lib.makeBinPath [ go avrdude openocd avrgcc binaryen ]}:$out/libexec/tinygo
++      --prefix PATH : ${lib.makeBinPath [ go avrdude openocd avrgcc binaryen ]}:${bootstrapTools}
+ 
+     runHook postInstall
+   '';
