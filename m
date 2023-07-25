@@ -1,15 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meteo: 0.9.9.1 -> 0.9.9.2
-Date: Tue, 25 Jul 2023 01:43:26 +0000
-Message-ID: <245198.merged.1690249406@nixpkgs.nixlore.dev>
-In-Reply-To: <245198@nixpkgs.nixlore.dev>
-References: <245198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vim: add a utility plugin, a few themes and bump the rest
+Date: Tue, 25 Jul 2023 01:45:55 +0000
+Message-ID: <245275.c1648841950@nixpkgs.nixlore.dev>
+In-Reply-To: <245275@nixpkgs.nixlore.dev>
+References: <245275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245198
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245275#issuecomment-1648841950
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc70d2f61a836221631777fad9d5269e64ccb0a3.
+Result of `nixpkgs-review pr 245275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages built:
+
+- vimPlugins.clangd_extensions-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.leap-ast-nvim
+- vimPlugins.minimap-vim
+- vimPlugins.neorg
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-pqf
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.fortran
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.preto
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.sg-nvim
+- vimPlugins.ssr
+- vimPlugins.starrynight
+- vimPlugins.unison
+- vimPlugins.vim-paper
+- vimPlugins.vim-test
+- vimPlugins.vimtex
+- vimPlugins.yescapsquit-vim
