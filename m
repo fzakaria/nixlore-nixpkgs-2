@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: 0.7.103 -> 0.7.104
-Date: Tue, 25 Jul 2023 00:38:40 +0000
-Message-ID: <245273.merged.1690245520@nixpkgs.nixlore.dev>
-In-Reply-To: <245273@nixpkgs.nixlore.dev>
-References: <245273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: handle typeless options in mergeModules
+Date: Tue, 25 Jul 2023 00:39:59 +0000
+Message-ID: <245271.r1544461569@nixpkgs.nixlore.dev>
+In-Reply-To: <245271@nixpkgs.nixlore.dev>
+References: <245271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245273
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245271#pullrequestreview-1544461569
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a476c8ea4729dd8d1a8b3d7d152183dca5af686.
+Changes requested.
+
+If this is something that caused a failure before, it needs a test case to prevent against breaking it in the future.
