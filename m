@@ -1,15 +1,24 @@
-From: "dnkmmr69420" <dnkmmr69420@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Bug] Steam Proton games default back to the old xcursor
-Date: Tue, 25 Jul 2023 15:11:29 +0000
-Message-ID: <245234.c1650031005@nixpkgs.nixlore.dev>
-In-Reply-To: <245234@nixpkgs.nixlore.dev>
-References: <245234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localproxy: init at 3.1.0
+Date: Tue, 25 Jul 2023 15:15:04 +0000
+Message-ID: <245073.rc1273709632@nixpkgs.nixlore.dev>
+In-Reply-To: <245073.patch.647560fa692c@nixpkgs.nixlore.dev>
+References: <245073@nixpkgs.nixlore.dev> <245073.patch.647560fa692c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245234#issuecomment-1650031005
-X-GitHub-Login: dnkmmr69420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245073#discussion_r1273709632
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found out that steam isn't mounting the icons but I have no idea how to mount the icons and google isn't helping me either
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -15560,6 +15560,10 @@
+>      githubId = 7669898;
+>      name = "Katharina Fey";
+>    };
+> +  spalf = {
+> +    email = "tom@tombarrett.xyz";
+> +    name = "tom barrett";
+
+How about adding the `github` and `githubId` attributes ?
