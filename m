@@ -1,23 +1,21 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-ea: 3702 -> 3783, yuzu-mainline: 1475 -> 1513
-Date: Tue, 25 Jul 2023 12:47:45 +0000
-Message-ID: <243777.r1545390256@nixpkgs.nixlore.dev>
-In-Reply-To: <243777@nixpkgs.nixlore.dev>
-References: <243777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: adapt and update to 3.0.7
+Date: Tue, 25 Jul 2023 12:59:25 +0000
+Message-ID: <243779.rc1273507237@nixpkgs.nixlore.dev>
+In-Reply-To: <243779.patch.75ce7214f11b@nixpkgs.nixlore.dev>
+References: <243779@nixpkgs.nixlore.dev> <243779.patch.75ce7214f11b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243777#pullrequestreview-1545390256
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243779#discussion_r1273507237
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/lunar-client/default.nix b/pkgs/games/lunar-client/default.nix
+> @@ -30,7 +30,10 @@ appimageTools.wrapType1 rec {
+>    extraInstallCommands = ''
+>      mkdir -p $out/share/applications
+>      cp ${desktopItem}/share/applications/* $out/share/applications
 
-> I tested the EA locally before pushing the pr
-
-And someone should always do on future bumps, so I have to agree with the changes, and diff LGTM.
-
-(But the mainline one could have been updated earlier on if we did a separated PR.)
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+This should be copied with copyDesktopItems instead
