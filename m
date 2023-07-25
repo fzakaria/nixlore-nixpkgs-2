@@ -1,34 +1,20 @@
-From: "exyi" <exyi@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `services.prometheus.exporters.collectd.collectdBinary.authFile` doesn't work
-Date: Tue, 25 Jul 2023 10:43:03 +0000
-Message-ID: <245364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssw: 0.6 -> 0.8
+Date: Tue, 25 Jul 2023 10:51:54 +0000
+Message-ID: <245214.c1649605186@nixpkgs.nixlore.dev>
+In-Reply-To: <245214@nixpkgs.nixlore.dev>
+References: <245214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245364
-X-GitHub-Login: exyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245214#issuecomment-1649605186
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 245214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`services.prometheus.exporters.collectd.collectdBinary.authFile` option does not affect anything. The config option is unused by the code.
+  2 packages built:
 
-### Steps To Reproduce
-
-Use `services.prometheus.exporters.collectd.collectdBinary.authFile = "some-file"`. It does not use the file.
-
-### Expected behavior
-
-It should add `-collectd.auth-file` to the collectd executable. Alternatively, the option should be removed
-
-### Additional context
-
-#75884 was an unsuccessful  attempt to fix it
-
-### Notify maintainers
-
-@WilliButz
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245364
+- pspp
+- ssw
