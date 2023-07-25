@@ -1,41 +1,95 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libsForQt5.qttools: Add option for building qdoc
-Date: Tue, 25 Jul 2023 12:39:19 +0000
-Message-ID: <245379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libsForQt5.qttools: Move QT_HOST_DATA from sed calls to a patch
+Date: Tue, 25 Jul 2023 12:39:20 +0000
+Message-ID: <245379.patch.27e56c9b6f46@nixpkgs.nixlore.dev>
+In-Reply-To: <245379@nixpkgs.nixlore.dev>
+References: <245379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379/commits/27e56c9b6f46561d9bdda49a8771da8c2bbb6002
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mirroring what's been done on qt6Packages.qttools, hide this behind a `withClang` option.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  Tested new `qdoc` binary.
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245379
-base-commit: 727c84916ea48c657e4b60b55312c94ccc6cd731
+ .../modules/qttools-QT_HOST_DATA-refs.patch   | 39 +++++++++++++++++++
+ .../libraries/qt-5/modules/qttools.nix        | 16 ++++----
+ 2 files changed, 47 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qttools-QT_HOST_DATA-refs.patch
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qttools-QT_HOST_DATA-refs.patch b/pkgs/development/libraries/qt-5/modules/qttools-QT_HOST_DATA-refs.patch
+new file mode 100644
+index 000000000000..dba4c5533fb7
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/modules/qttools-QT_HOST_DATA-refs.patch
+@@ -0,0 +1,39 @@
++From 985a5b530e27372a0766ce897c621026928abfbb Mon Sep 17 00:00:00 2001
++From: OPNA2608 <opna2608@protonmail.com>
++Date: Wed, 7 Aug 2024 22:16:42 +0200
++Subject: [PATCH] Patch QT_HOST_DATA references
++
++---
++ src/linguist/linguist.pro                           | 2 +-
++ src/qtattributionsscanner/qtattributionsscanner.pro | 2 +-
++ 2 files changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/src/linguist/linguist.pro b/src/linguist/linguist.pro
++index 7638c7710..bd8798818 100644
++--- a/src/linguist/linguist.pro
+++++ b/src/linguist/linguist.pro
++@@ -47,7 +47,7 @@ contains(CMAKE_BIN_DIR, "^\\.\\./.*") {
++ load(qt_build_paths)
++ 
++ cmake_linguist_config_file.input = $$PWD/Qt5LinguistToolsConfig.cmake.in
++-cmake_linguist_config_version_file.input = $$[QT_HOST_DATA/src]/mkspecs/features/data/cmake/Qt5ConfigVersion.cmake.in
+++cmake_linguist_config_version_file.input = @qtbaseDev@/mkspecs/features/data/cmake/Qt5ConfigVersion.cmake.in
++ cmake_linguist_macros_file.input = $$PWD/Qt5LinguistToolsMacros.cmake
++ CMAKE_PACKAGE_VERSION = $$MODULE_VERSION
++ cmake_linguist_config_file.output = $$MODULE_BASE_OUTDIR/lib/cmake/Qt5LinguistTools/Qt5LinguistToolsConfig.cmake
++diff --git a/src/qtattributionsscanner/qtattributionsscanner.pro b/src/qtattributionsscanner/qtattributionsscanner.pro
++index d645a22a9..5d4239f83 100644
++--- a/src/qtattributionsscanner/qtattributionsscanner.pro
+++++ b/src/qtattributionsscanner/qtattributionsscanner.pro
++@@ -51,7 +51,7 @@ load(qt_build_paths)
++ equals(QMAKE_HOST.os, Windows): CMAKE_BIN_SUFFIX = ".exe"
++ 
++ cmake_qattributionsscanner_config_file.input = $$PWD/Qt5AttributionsScannerTools.cmake.in
++-cmake_qattributionsscanner_config_version_file.input = $$[QT_HOST_DATA/src]/mkspecs/features/data/cmake/Qt5ConfigVersion.cmake.in
+++cmake_qattributionsscanner_config_version_file.input = @qtbaseDev@/mkspecs/features/data/cmake/Qt5ConfigVersion.cmake.in
++ CMAKE_PACKAGE_VERSION = $$MODULE_VERSION
++ cmake_qattributionsscanner_config_file.output = $$MODULE_BASE_OUTDIR/lib/cmake/Qt5AttributionsScannerTools/Qt5AttributionsScannerToolsConfig.cmake
++ cmake_qattributionsscanner_config_version_file.output = $$MODULE_BASE_OUTDIR/lib/cmake/Qt5AttributionsScannerTools/Qt5AttributionsScannerToolsConfigVersion.cmake
++-- 
++2.44.1
++
+diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
+index 37e4348ed2c2..632fd09e49be 100644
+--- a/pkgs/development/libraries/qt-5/modules/qttools.nix
++++ b/pkgs/development/libraries/qt-5/modules/qttools.nix
+@@ -1,17 +1,17 @@
+-{ qtModule, stdenv, lib, qtbase, qtdeclarative }:
++{ qtModule, stdenv, lib, qtbase, qtdeclarative, substituteAll }:
+ 
+ qtModule {
+   pname = "qttools";
+   propagatedBuildInputs = [ qtbase qtdeclarative ];
+   outputs = [ "out" "dev" "bin" ];
+ 
+-  # fixQtBuiltinPaths overwrites a builtin path we should keep
+-  postPatch = ''
+-    sed -i "src/linguist/linguist.pro" \
+-        -e '/^cmake_linguist_config_version_file.input =/ s|$$\[QT_HOST_DATA.*\]|${lib.getDev qtbase}|'
+-    sed -i "src/qtattributionsscanner/qtattributionsscanner.pro" \
+-        -e '/^cmake_qattributionsscanner_config_version_file.input =/ s|$$\[QT_HOST_DATA.*\]|${lib.getDev qtbase}|'
+-  '';
++  patches = [
++    # fixQtBuiltinPaths overwrites builtin paths we should keep
++    (substituteAll {
++      src = ./qttools-QT_HOST_DATA-refs.patch;
++      qtbaseDev = lib.getDev qtbase;
++    })
++  ];
+ 
+   devTools = [
+     "bin/qcollectiongenerator"
