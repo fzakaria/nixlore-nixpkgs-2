@@ -1,27 +1,24 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] sphinx: 5.3.0 -> 7.0.1
-Date: Tue, 25 Jul 2023 16:47:22 +0000
-Message-ID: <244625.rc1273831820@nixpkgs.nixlore.dev>
-In-Reply-To: <244625.rc1273734931@nixpkgs.nixlore.dev>
-References: <244625@nixpkgs.nixlore.dev> <244625.rc1273734931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: build gdk-pixbuf loader and thumbnailer
+Date: Tue, 25 Jul 2023 16:55:03 +0000
+Message-ID: <244723.rc1273840156@nixpkgs.nixlore.dev>
+In-Reply-To: <244723.rc1271280415@nixpkgs.nixlore.dev>
+References: <244723@nixpkgs.nixlore.dev> <244723.rc1271280415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244625#discussion_r1273831820
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244723#discussion_r1273840156
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/setuptools-legacy-namespace-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-legacy-namespace-hook.sh
-> @@ -0,0 +1,28 @@
-> [...]
-> +    # These files can cause subtle problems when used alongside packages that
-> +    # use a more modern code path that no longer generates those files. See:
-> +    #
-> +    #   https://github.com/pypa/setuptools/discussions/3991
-> +    #
-> +    SETUPTOOLS_NSPKG_PTH_FILES="$(find "$out/lib" -type f -name '*-nspkg.pth')"
-> +    if [[ -n "$SETUPTOOLS_NSPKG_PTH_FILES" ]]; then
-> +      find "$out/lib" -type f -name '*-nspkg.pth' -delete
+> diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
+> @@ -45,6 +55,23 @@ stdenv.mkDerivation rec {
+>      libyuv
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace contrib/gdk-pixbuf/avif.thumbnailer.in \
+> +      --replace '@CMAKE_INSTALL_FULL_BINDIR@/gdk-pixbuf-thumbnailer' "$out/bin/avif-thumbnailer"
 
-Calling `find` twice is less efficient, but I did it on purpose just in case the hook finds more than one `-nspkg.pth` file. The second `find` call handles deletion properly even if there are spaces in the file name. I can also limit the code to only deleting the first file found, or leave a better comment. What do you think?
+I guess that would be a breaking change
