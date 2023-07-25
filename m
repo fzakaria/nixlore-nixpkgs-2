@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darktile: 0.0.10 -> 0.0.11
-Date: Mon, 24 Jul 2023 07:09:25 +0000
-Message-ID: <221013.closed.1690182565@nixpkgs.nixlore.dev>
-In-Reply-To: <221013@nixpkgs.nixlore.dev>
-References: <221013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hop-cli: init at 0.2.35
+Date: Tue, 25 Jul 2023 01:08:00 +0000
+Message-ID: <220600.r1544477191@nixpkgs.nixlore.dev>
+In-Reply-To: <220600@nixpkgs.nixlore.dev>
+References: <220600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221013
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220600#pullrequestreview-1544477191
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
