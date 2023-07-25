@@ -1,40 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tts: 0.15.6 -> 0.16.0
-Date: Tue, 25 Jul 2023 11:51:34 +0000
-Message-ID: <245370.patch.815e8b14fbe2@nixpkgs.nixlore.dev>
-In-Reply-To: <245370@nixpkgs.nixlore.dev>
-References: <245370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: use a temporary file for reponse file
+Date: Tue, 25 Jul 2023 11:52:44 +0000
+Message-ID: <245282.c1649684514@nixpkgs.nixlore.dev>
+In-Reply-To: <245282@nixpkgs.nixlore.dev>
+References: <245282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245370/commits/815e8b14fbe2828373d97f46460ae5ff9f180ef5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245282#issuecomment-1649684514
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/coqui-ai/TTS/releases/tag/v0.16.0
----
- pkgs/tools/audio/tts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Do we need to remove it?
 
-diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
-index 5410dced90a8..6b2863213829 100644
---- a/pkgs/tools/audio/tts/default.nix
-+++ b/pkgs/tools/audio/tts/default.nix
-@@ -15,14 +15,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "tts";
--  version = "0.15.6";
-+  version = "0.16.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "coqui-ai";
-     repo = "TTS";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZEmj0D+q2/UpDTEZDPb13BKiNRUcZsJmJRWOCq+8CUk=";
-+    hash = "sha256-2JZyINyzy4X1DTp4ZsMLY/rCsH4JdQ8bF/3hoqtvNTU=";
-   };
- 
-   postPatch = let
+When I was exploring solutions to the clang 16 issue, I tried leaving the temporary files around (with the idea they would be cleaned up when the whole build is cleaned up). Unfortunately, not every build is well-behaved. I found temporary response files in `/tmp` (e.g., while building GHC). I also expect it would be an issue for users with dev shells. `/tmp` is cleaned automatically on Darwin, but user-private temporary directories are not.
+
+> Debugging failed sandboxed builds in Nix is notoriously difficult. Really the only reliable tool is `--keep-failed`, and we'd like to leave behind as much useful data as possible for diagnosis (since there's really no reliable way to get a shell inside the sandbox at the point of failure -- I've tried a lot of tools that claim to offer this and none of them really works robustly).
+
+Given my work recently on the Darwin stdenv and having to fix the fallout of updating clang, I’m sympathetic to that. However, I don’t think the trade-offs are worth it. It’s usually been possible to debug interactively (e.g., source `env-vars` with `--keep-failed` or use `nix develop`), so I wouldn’t want to fill up users’ temporary directories with junk (especially since this is only going to be used on older systems, who may not have a lot of storage to start).
