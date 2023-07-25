@@ -1,15 +1,22 @@
-From: "sbellem" <sbellem@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgx-sdk, sgx-psw: 2.16 -> 2.19
-Date: Wed, 19 Jul 2023 00:09:02 +0000
-Message-ID: <236815.c1641154952@nixpkgs.nixlore.dev>
-In-Reply-To: <236815@nixpkgs.nixlore.dev>
-References: <236815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngtcp2: 0.15.0 -> 0.17.0
+Date: Tue, 25 Jul 2023 14:24:45 +0000
+Message-ID: <236613.rc1273630921@nixpkgs.nixlore.dev>
+In-Reply-To: <236613.patch.01234fa16fdb@nixpkgs.nixlore.dev>
+References: <236613@nixpkgs.nixlore.dev> <236613.patch.01234fa16fdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236815#issuecomment-1641154952
-X-GitHub-Login: sbellem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236613#discussion_r1273630921
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @veehaitch @arcz @VertexA115 :smile:
+> diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
+> @@ -27,6 +27,11 @@ stdenv.mkDerivation rec {
+>      "-DENABLE_STATIC_LIB=OFF"
+>    ];
+>  
+> +  preConfigure = lib.optionalString (!stdenv.isDarwin) ''
+
+can you add a comment explaining why this is necessary?
