@@ -1,63 +1,70 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/37] python3.pkgs.pythonRelaxDepsHook: don't propagate wheel
-Date: Tue, 25 Jul 2023 05:56:39 +0000
-Message-ID: <245320.patch.dafe5f9f1d7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/37] python3.pkgs.wheel: 0.38.4 -> 0.41.1
+Date: Tue, 25 Jul 2023 05:56:40 +0000
+Message-ID: <245320.patch.6a917d7c1365@nixpkgs.nixlore.dev>
 In-Reply-To: <245320@nixpkgs.nixlore.dev>
 References: <245320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/dafe5f9f1d7a18a1bcc7c294b3573adf68cd7463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/6a917d7c1365807cfc0453aba5d591ed8b2bc7f7
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The usage of wheel should be restricted to the hook. I discovered this
-when trying to remove wheel from the Python bootstrap. Some packages
-that needed wheel did not need it added explicitly because they use this
-hook. This implicit change to the dependency tree shouldn't happen (even
-though it is mostly harmless).
+In this new version of wheel, the build backend changed from setuptools
+to flit-core. This is nice because it breaks a cycle between setuptools
+and wheel.
 ---
- pkgs/development/interpreters/python/hooks/default.nix      | 3 +--
- .../interpreters/python/hooks/python-relax-deps-hook.sh     | 6 ++++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/wheel/default.nix            | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index 611e309f89b4..391ccb463e70 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -143,9 +143,8 @@ in {
-   pythonRelaxDepsHook = callPackage ({ makePythonHook, wheel }:
-     makePythonHook {
-       name = "python-relax-deps-hook";
--      propagatedBuildInputs = [ wheel ];
-       substitutions = {
--        inherit pythonInterpreter;
-+        inherit pythonInterpreter pythonSitePackages wheel;
-       };
-     } ./python-relax-deps-hook.sh) {};
+diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
+index 3be508a0ec59..16c6c2dc087d 100644
+--- a/pkgs/development/python-modules/wheel/default.nix
++++ b/pkgs/development/python-modules/wheel/default.nix
+@@ -1,21 +1,19 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, bootstrapped-pip
+-, setuptools
++, flit-core
+ }:
  
-diff --git a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-index 31bdec914f69..e8d9f52f1000 100644
---- a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
-@@ -84,7 +84,8 @@ pythonRelaxDepsHook() {
+ buildPythonPackage rec {
+   pname = "wheel";
+-  version = "0.38.4";
+-  format = "other";
++  version = "0.41.1";
++  format = "pyproject";
  
-     # We generally shouldn't have multiple wheel files, but let's be safer here
-     for wheel in "$pkg_name"*".whl"; do
--        @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
-+        PYTHONPATH="@wheel@/@pythonSitePackages@:$PYTHONPATH" \
-+            @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
-         rm -rf "$wheel"
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-yZLU0t/nz6kfnnoLL15bybOxN4+SJUaTJsCpGffl1QU=";
+-    name = "${pname}-${version}-source";
++    hash = "sha256-/EaDJ2zI/ly2BrrGhiZGwiBYDVPYWTki+87UqtCS3bw=";
+     postFetch = ''
+       cd $out
+       mv tests/testdata/unicode.dist/unicodedist/åäö_日本語.py \
+@@ -25,16 +23,13 @@ buildPythonPackage rec {
+   };
  
-         _pythonRelaxDeps "$metadata_file"
-@@ -95,7 +96,8 @@ pythonRelaxDepsHook() {
-             cat "$unpack_dir/$pkg_name/$pkg_name.dist-info/METADATA"
-         fi
+   nativeBuildInputs = [
+-    bootstrapped-pip
+-    setuptools
++    flit-core
+   ];
  
--        @pythonInterpreter@ -m wheel pack "$unpack_dir/$pkg_name"
-+        PYTHONPATH="@wheel@/@pythonSitePackages@:$PYTHONPATH" \
-+            @pythonInterpreter@ -m wheel pack "$unpack_dir/$pkg_name"*
-     done
+   # No tests in archive
+   doCheck = false;
+-  pythonImportsCheck = [ "wheel" ];
  
-     # Remove the folder since it will otherwise be in the dist output.
+-  # We add this flag to ignore the copy installed by bootstrapped-pip
+-  pipInstallFlags = [ "--ignore-installed" ];
++  pythonImportsCheck = [ "wheel" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/pypa/wheel";
