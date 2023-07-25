@@ -1,255 +1,30 @@
 From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qtcreator-qt6: rename to qtcreator
-Date: Tue, 25 Jul 2023 12:32:47 +0000
-Message-ID: <245378.patch.dc061bb01c6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] aliases: add qtcreator-qt6
+Date: Tue, 25 Jul 2023 12:32:48 +0000
+Message-ID: <245378.patch.5153d9c6aea6@nixpkgs.nixlore.dev>
 In-Reply-To: <245378@nixpkgs.nixlore.dev>
 References: <245378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245378/commits/dc061bb01c6e342ba4b1e477e2ef4b3668cd6933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245378/commits/5153d9c6aea6efe1b1ed33ed75a25237dda627b4
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/qtcreator/default.nix | 104 +++++++++++++++++++
- pkgs/development/tools/qtcreator/qt6.nix     | 104 -------------------
- pkgs/top-level/all-packages.nix              |   2 +-
- 3 files changed, 105 insertions(+), 105 deletions(-)
- create mode 100644 pkgs/development/tools/qtcreator/default.nix
- delete mode 100644 pkgs/development/tools/qtcreator/qt6.nix
+ pkgs/top-level/aliases.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-new file mode 100644
-index 000000000000..61413e554397
---- /dev/null
-+++ b/pkgs/development/tools/qtcreator/default.nix
-@@ -0,0 +1,104 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, cmake
-+, pkg-config
-+, ninja
-+, python3
-+, qtbase
-+, qt5compat
-+, qtdeclarative
-+, qtdoc
-+, qtquick3d
-+, qtquicktimeline
-+, qtserialport
-+, qtsvg
-+, qttools
-+, qtwebengine
-+, qtwayland
-+, qtshadertools
-+, wrapQtAppsHook
-+, yaml-cpp
-+, litehtml
-+, gumbo
-+, llvmPackages
-+, rustc-demangle
-+, elfutils
-+, perf
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "qtcreator";
-+  version = "11.0.0";
-+
-+  src = fetchurl {
-+    url = "https://download.qt.io/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
-+    hash = "sha256-2/RPVfsDg00nC+3v9pWsT8Aq862oRfW575graxWaFDA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    (qttools.override { withClang = true; })
-+    wrapQtAppsHook
-+    python3
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    qtdoc
-+    qtsvg
-+    qtquick3d
-+    qtwebengine
-+    qtwayland
-+    qtserialport
-+    qtshadertools
-+    qt5compat
-+    qtdeclarative
-+    qtquicktimeline
-+    yaml-cpp
-+    litehtml
-+    gumbo
-+    llvmPackages.libclang
-+    llvmPackages.llvm
-+    rustc-demangle
-+    elfutils
-+  ];
-+
-+  cmakeFlags = [
-+    # workaround for missing CMAKE_INSTALL_DATAROOTDIR
-+    # in pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+    "-DCMAKE_INSTALL_DATAROOTDIR=${placeholder "out"}/share"
-+    # qtdeclarative in nixpkgs does not provide qmlsc
-+    # fix can't find Qt6QmlCompilerPlusPrivate
-+    "-DQT_NO_FIND_QMLSC=TRUE"
-+    "-DWITH_DOCS=ON"
-+    "-DBUILD_DEVELOPER_DOCS=ON"
-+    "-DBUILD_QBS=OFF"
-+    "-DQTC_CLANG_BUILDMODE_MATCH=ON"
-+    "-DCLANGTOOLING_LINK_CLANG_DYLIB=ON"
-+  ];
-+
-+  qtWrapperArgs = [
-+    "--set-default PERFPROFILER_PARSER_FILEPATH ${lib.getBin perf}/bin"
-+  ];
-+
-+  postInstall = ''
-+    substituteInPlace $out/share/applications/org.qt-project.qtcreator.desktop \
-+      --replace "Exec=qtcreator" "Exec=$out/bin/qtcreator"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Cross-platform IDE tailored to the needs of Qt developers";
-+    longDescription = ''
-+      Qt Creator is a cross-platform IDE (integrated development environment)
-+      tailored to the needs of Qt developers. It includes features such as an
-+      advanced code editor, a visual debugger and a GUI designer.
-+    '';
-+    homepage = "https://wiki.qt.io/Qt_Creator";
-+    license = licenses.lgpl3Plus;
-+    maintainers = [ maintainers.rewine ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/development/tools/qtcreator/qt6.nix b/pkgs/development/tools/qtcreator/qt6.nix
-deleted file mode 100644
-index 61413e554397..000000000000
---- a/pkgs/development/tools/qtcreator/qt6.nix
-+++ /dev/null
-@@ -1,104 +0,0 @@
--{ stdenv
--, lib
--, fetchurl
--, cmake
--, pkg-config
--, ninja
--, python3
--, qtbase
--, qt5compat
--, qtdeclarative
--, qtdoc
--, qtquick3d
--, qtquicktimeline
--, qtserialport
--, qtsvg
--, qttools
--, qtwebengine
--, qtwayland
--, qtshadertools
--, wrapQtAppsHook
--, yaml-cpp
--, litehtml
--, gumbo
--, llvmPackages
--, rustc-demangle
--, elfutils
--, perf
--}:
--
--stdenv.mkDerivation rec {
--  pname = "qtcreator";
--  version = "11.0.0";
--
--  src = fetchurl {
--    url = "https://download.qt.io/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
--    hash = "sha256-2/RPVfsDg00nC+3v9pWsT8Aq862oRfW575graxWaFDA=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    (qttools.override { withClang = true; })
--    wrapQtAppsHook
--    python3
--    ninja
--  ];
--
--  buildInputs = [
--    qtbase
--    qtdoc
--    qtsvg
--    qtquick3d
--    qtwebengine
--    qtwayland
--    qtserialport
--    qtshadertools
--    qt5compat
--    qtdeclarative
--    qtquicktimeline
--    yaml-cpp
--    litehtml
--    gumbo
--    llvmPackages.libclang
--    llvmPackages.llvm
--    rustc-demangle
--    elfutils
--  ];
--
--  cmakeFlags = [
--    # workaround for missing CMAKE_INSTALL_DATAROOTDIR
--    # in pkgs/development/tools/build-managers/cmake/setup-hook.sh
--    "-DCMAKE_INSTALL_DATAROOTDIR=${placeholder "out"}/share"
--    # qtdeclarative in nixpkgs does not provide qmlsc
--    # fix can't find Qt6QmlCompilerPlusPrivate
--    "-DQT_NO_FIND_QMLSC=TRUE"
--    "-DWITH_DOCS=ON"
--    "-DBUILD_DEVELOPER_DOCS=ON"
--    "-DBUILD_QBS=OFF"
--    "-DQTC_CLANG_BUILDMODE_MATCH=ON"
--    "-DCLANGTOOLING_LINK_CLANG_DYLIB=ON"
--  ];
--
--  qtWrapperArgs = [
--    "--set-default PERFPROFILER_PARSER_FILEPATH ${lib.getBin perf}/bin"
--  ];
--
--  postInstall = ''
--    substituteInPlace $out/share/applications/org.qt-project.qtcreator.desktop \
--      --replace "Exec=qtcreator" "Exec=$out/bin/qtcreator"
--  '';
--
--  meta = with lib; {
--    description = "Cross-platform IDE tailored to the needs of Qt developers";
--    longDescription = ''
--      Qt Creator is a cross-platform IDE (integrated development environment)
--      tailored to the needs of Qt developers. It includes features such as an
--      advanced code editor, a visual debugger and a GUI designer.
--    '';
--    homepage = "https://wiki.qt.io/Qt_Creator";
--    license = licenses.lgpl3Plus;
--    maintainers = [ maintainers.rewine ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7339fc2eca66..41d9c57691e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19607,7 +19607,7 @@ with pkgs;
- 
-   qc = callPackage ../development/tools/qc { };
- 
--  qtcreator-qt6 = qt6Packages.callPackage ../development/tools/qtcreator/qt6.nix {
-+  qtcreator = qt6Packages.callPackage ../development/tools/qtcreator {
-     inherit (linuxPackages) perf;
-     stdenv = llvmPackages_14.stdenv;
-     llvmPackages = llvmPackages_14;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a72d0ef65366..960ad593ca8a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1449,6 +1449,7 @@ mapAliases ({
+   qca-qt5 = throw "'qca-qt5' has been renamed to/replaced by 'libsForQt5.qca-qt5'"; # Converted to throw 2022-02-22
+   qca2 = throw "qca2 has been removed, because it depended on qt4"; # Added 2022-05-26
+   qcsxcad = libsForQt5.qcsxcad; # Added 2020-11-05
++  qtcreator-qt6 = throw "'qtcreator-qt6' has been renamed to/replaced by 'qtcreator', since qt5 version has been removed"; # Added 2023-07-25
+   qflipper = qFlipper; # Added 2022-02-11
+   qmk_firmware = throw "qmk_firmware has been removed because it was broken"; # Added 2021-04-02
+   qlandkartegt = throw "'qlandkartegt' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-04-17
