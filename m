@@ -1,81 +1,95 @@
-From: "leiserfg" <leiserfg@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/5]_lib2geom:_1.2.2_=E2=86=92_1.3?=
-Date: Tue, 25 Jul 2023 19:32:59 +0000
-Message-ID: <245431.patch.aae20a0f4329@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3.pkgs.inkex: inherit source from Inkscape
+Date: Tue, 25 Jul 2023 19:33:00 +0000
+Message-ID: <245431.patch.e7eb9f5e0ffb@nixpkgs.nixlore.dev>
 In-Reply-To: <245431@nixpkgs.nixlore.dev>
 References: <245431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245431/commits/aae20a0f4329a2270a0da18e956ab4eadb7763ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245431/commits/e7eb9f5e0ffbfaab6a998093a446404de39f5497
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/inkscape/lib2geom/-/releases/1.3
-
-Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
+This partly reverts 5d12e405f6ed8f061673f5ce609b5e74fb135f34 to avoid potential conflicts.
+Also move dependencies only introduced because of tests to checkInputs.
 ---
- .../libraries/lib2geom/default.nix            | 31 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 7 deletions(-)
+ .../python-modules/inkex/default.nix          | 31 +++++++++----------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/lib2geom/default.nix b/pkgs/development/libraries/lib2geom/default.nix
-index 2b99c7bdaf12..0c97f116a0bf 100644
---- a/pkgs/development/libraries/lib2geom/default.nix
-+++ b/pkgs/development/libraries/lib2geom/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/inkex/default.nix b/pkgs/development/python-modules/inkex/default.nix
+index 4cc96646bc0b..a0393162dc8c 100644
+--- a/pkgs/development/python-modules/inkex/default.nix
++++ b/pkgs/development/python-modules/inkex/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
++, inkscape
+ , fetchFromGitLab
+ , poetry-core
+ , cssselect
+@@ -15,24 +16,13 @@
+ , gtk3
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "lib2geom";
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "inkex";
 -  version = "1.2.2";
-+  version = "1.3";
++  inherit (inkscape) version;
  
-   outputs = [ "out" "dev" ];
+   format = "pyproject";
  
-@@ -23,16 +23,19 @@ stdenv.mkDerivation rec {
-     owner = "inkscape";
-     repo = "lib2geom";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-xkUxcAk8KJkL482R7pvgmCT+5I8aUMm/q25pvK3ZPuY=";
-+    hash = "sha256-llUpW8VRBD8RKaGfyedzsMbLRb8DIo0ePt6m2T2w7Po=";
-   };
+-  src = fetchFromGitLab {
+-    owner = "inkscape";
+-    repo = "extensions";
+-    rev = "EXTENSIONS_AT_INKSCAPE_${version}";
+-    hash = "sha256-jw7daZQTBxLHWOpjZkMYtP1vIQvd/eLgiktWqVSjEgU=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace '"1.2.0"' '"${version}"' \
+-      --replace 'scour = "^0.37"' 'scour = ">=0.37"'
+-  '';
++  inherit (inkscape) src;
  
-   patches = [
--    # Fixed upstream, remove when the new version releases:
--    # https://gitlab.com/inkscape/lib2geom/-/issues/49
-+    # Fix compilation with Clang.
-+    # https://gitlab.com/inkscape/lib2geom/-/merge_requests/102
-     (fetchpatch {
--      name = "expect-double-eq-in-choose-test.patch";
--      url = "https://gitlab.com/inkscape/lib2geom/-/commit/5b7c75dd3841cb415f163f0a81f556c57d3e0a83.patch";
--      sha256 = "RMgwJkylrGFTTrqBzqs5j2LMSLsHhcE/UT1pKBZnU50=";
-+      url = "https://gitlab.com/inkscape/lib2geom/-/commit/a5b5ac7d992023f8a80535ede60421e73ecd8e20.patch";
-+      hash = "sha256-WJYkk3WRYVyPSvyTbKDUrYvUwFgKA9mmTiEWtYQqM4Q=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.com/inkscape/lib2geom/-/commit/23d9393af4bee17aeb66a3c13bdad5dbed982d08.patch";
-+      hash = "sha256-LAaGMIXpDI/Wzv5E2LasW1Y2/G4ukhuEzDmFu3AzZOA=";
-     })
+   nativeBuildInputs = [
+     poetry-core
+@@ -42,11 +32,8 @@ buildPythonPackage rec {
+     cssselect
+     lxml
+     numpy
+-    packaging
+-    pillow
+     pygobject3
+     pyserial
+-    scour
    ];
  
-@@ -60,6 +63,20 @@ stdenv.mkDerivation rec {
+   pythonImportsCheck = [ "inkex" ];
+@@ -58,6 +45,9 @@ buildPythonPackage rec {
  
-   doCheck = true;
+   checkInputs = [
+     gtk3
++    packaging
++    pillow
++    scour
+   ];
  
-+  # TODO: Update cmake hook to make it simpler to selectively disable cmake tests: #113829
-+  checkPhase = let
-+    disabledTests =
-+      lib.optionals stdenv.isAarch64 [
-+        # Broken on all platforms, test just accidentally passes on some.
-+        # https://gitlab.com/inkscape/lib2geom/-/issues/63
-+        "elliptical-arc-test"
-+      ];
-+  in ''
-+    runHook preCheck
-+    ctest --output-on-failure -E '^${lib.concatStringsSep "|" disabledTests}$'
-+    runHook postCheck
+   disabledTests = [
+@@ -74,6 +64,13 @@ buildPythonPackage rec {
+     "tests/test_inkex_gui_pixmaps.py"
+   ];
+ 
++  postPatch = ''
++    cd share/extensions
++
++    substituteInPlace pyproject.toml \
++      --replace 'scour = "^0.37"' 'scour = ">=0.37"'
 +  '';
 +
-   meta = with lib; {
-     description = "Easy to use 2D geometry library in C++";
-     homepage = "https://gitlab.com/inkscape/lib2geom";
+   meta = {
+     description = "Library for manipulating SVG documents which is the basis for Inkscape extensions";
+     homepage = "https://gitlab.com/inkscape/extensions";
