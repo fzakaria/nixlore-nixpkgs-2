@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackbox-terminal: fix closing confirm dialog
-Date: Tue, 25 Jul 2023 10:30:56 +0000
-Message-ID: <245349.merged.1690281056@nixpkgs.nixlore.dev>
-In-Reply-To: <245349@nixpkgs.nixlore.dev>
-References: <245349@nixpkgs.nixlore.dev>
+Subject: Re: blackbox-terminal: confirmation dialog for closing a tab or window when there are running commands doesn't work
+Date: Tue, 25 Jul 2023 10:30:57 +0000
+Message-ID: <245310.closed.1690281057@nixpkgs.nixlore.dev>
+In-Reply-To: <245310@nixpkgs.nixlore.dev>
+References: <245310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245310
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dda3f45b22d3ebe253feda978cb24b6ff471361b.
+Closed.
