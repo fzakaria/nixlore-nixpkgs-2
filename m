@@ -1,19 +1,18 @@
 From: "yswtrue" <yswtrue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Packaging requests] CrossOver
-Date: Mon, 24 Jul 2023 15:04:39 +0000
-Message-ID: <209545.c1648088304@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 16:32:23 +0000
+Message-ID: <209545.c1650166979@nixpkgs.nixlore.dev>
 In-Reply-To: <209545@nixpkgs.nixlore.dev>
 References: <209545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1648088304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1650166979
 X-GitHub-Login: yswtrue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the derivation, I think maybe I need to add the 32-bit library manually, `lib.makeLibraryPath` seems only get the 64-bit path.
-
+This one can use normally now, but I can't register software license, because steam-run can't use sudo
 ```nix
 { lib
 , stdenv
@@ -22,93 +21,39 @@ This is the derivation, I think maybe I need to add the 32-bit library manually,
 , autoPatchelfHook
 , makeWrapper
 , pkgs
-, steam-run
+, steam
 , wrapGAppsHook
 , gobject-introspection
 , glibc_multi
-, pkgsi686Linux
+, gsettings-desktop-schemas
 }:
 let
-  libraries = with pkgs; [
-    gst_all_1.gstreamer
-    alsa-lib
-    glibc
-    freetype
-    libpng
-    zlib
-    lcms
-    libGL
-    glui
-    libpcap
-    openssl
-    gtkdialog
-    gtk3
-    perl
-    xorg.libICE
-    xorg.libSM
-    xorg.libX11
-    xorg.libXext
-    xorg.libXi
-    xorg.libXcursor
-    xorg.libXrandr
-    gdk-pixbuf-xlib
-    cups
-    dbus
+  gds = gsettings-desktop-schemas;
+  steam-run = (steam.override {
+    extraPkgs = p: with p; [
+    ];
+    extraLibraries = p: with p; [
+      gnutls
+      openldap
+      gmp
+      openssl
+      gst_all_1.gstreamer
+      gst_all_1.gst-plugins-good
+      gst_all_1.gst-plugins-ugly
+      gst_all_1.gst-plugins-base
+      libunwind
+      sane-backends
+      libgphoto2
+      openal
+      apulse
 
+      libpcap
+      sane-backends
+      ocl-icd
+      libxcrypt-legacy
+    ];
+  }).run;
 
-
-
-    pkgsi686Linux.gst_all_1.gstreamer
-    pkgsi686Linux.openssl
-    pkgsi686Linux.alsa-lib
-    pkgsi686Linux.glibc
-    pkgsi686Linux.glib
-    pkgsi686Linux.freetype
-    pkgsi686Linux.libpng
-    pkgsi686Linux.zlib
-    pkgsi686Linux.lcms
-    pkgsi686Linux.libGL
-    pkgsi686Linux.glui
-    pkgsi686Linux.libxml2
-    pkgsi686Linux.mpg123
-
-    (python3.withPackages (p: with p; [
-      pygobject3 gst-python dbus-python pycairo
-    ]))
-
-    pango
-    glib
-    vte
-
-    desktop-file-utils
-    sane-backends
-    ocl-icd
-    libunwind
-    libxcrypt-legacy
-    libgphoto2
-    gst_all_1.gstreamer
-    gst_all_1.gst-plugins-base
-    openal
-    apulse
-    fontconfig
-    gnutls
-    gsm
-    libexif
-    openldap
-    pulseaudio
-    xorg.libXcomposite
-    xorg.libXinerama
-    libxml2
-    libxslt
-    xorg.libXxf86vm
-    xorg.libXxf86dga
-    mpg123
-    nss_latest
-    sane-frontends
-    sane-backends
-    v4l-utils
-
-  ] ;
   version = "22.1.1-1";
 
 in
@@ -117,6 +62,19 @@ stdenv.mkDerivation rec {
   pname = "crossover";
   inherit version;
 
+  buildInputs = [
+    steam-run
+    pkgs.gtkdialog
+    pkgs.gtk3
+    pkgs.vte
+    (pkgs.python3.withPackages (p: with p; [
+      pygobject3
+      gst-python
+      dbus-python
+      pycairo
+    ]))
+  ];
+
   src = fetchurl {
     url = "https://media.codeweavers.com/pub/crossover/cxlinux/demo/crossover_${version}.deb";
     sha256 = "sha256-0HRqCVJcqgbp3gXkuAEwl7EKS8lGv2+Gc5FhixRARxs=";
@@ -124,7 +82,7 @@ stdenv.mkDerivation rec {
 
   nativeBuildInputs = [
     glibc_multi
-    autoPatchelfHook
+    # autoPatchelfHook
     wrapGAppsHook
     gobject-introspection
     makeWrapper
@@ -134,7 +92,6 @@ stdenv.mkDerivation rec {
     "libpcap.so.0.8"
     "libcapi20.so.3"
   ];
-  buildInputs = libraries;
 
   unpackCmd = "dpkg -x $src source";
 
@@ -147,12 +104,10 @@ stdenv.mkDerivation rec {
     mv opt/* $out/opt/
 
     mv usr $out/usr
-    makeWrapper $out/opt/cxoffice/bin/crossover $out/bin/crossover \
-      --prefix PATH : "${lib.makeBinPath libraries}" \
-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath libraries}" \
-      --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/${pname}" \
-      --prefix XDG_DATA_DIRS : "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}" \
-      --prefix XDG_DATA_DIRS : "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+
+    makeWrapper ${steam-run}/bin/steam-run $out/bin/crossover \
+      --add-flags $out/opt/cxoffice/bin/crossover \
+      --set-default GSETTINGS_SCHEMA_DIR "${gds}/share/gsettings-schemas/${gds.pname}-${gds.version}/glib-2.0/schemas"
 
     runHook preFixup
     runHook postInstall
@@ -166,4 +121,5 @@ stdenv.mkDerivation rec {
     platforms = [ "x86_64-linux" ];
   };
 }
+
 ```
