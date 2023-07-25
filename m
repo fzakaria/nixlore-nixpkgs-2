@@ -1,27 +1,15 @@
-From: "amiloradovsky" <amiloradovsky@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planner: init at 0.14.91
-Date: Tue, 25 Jul 2023 11:26:31 +0000
-Message-ID: <245149.rc1273392226@nixpkgs.nixlore.dev>
-In-Reply-To: <245149.rc1273291916@nixpkgs.nixlore.dev>
-References: <245149@nixpkgs.nixlore.dev> <245149.rc1273291916@nixpkgs.nixlore.dev>
+Subject: Re: gitlab-runner docker executor broken since golang 1.20.6
+Date: Tue, 25 Jul 2023 11:35:40 +0000
+Message-ID: <245365.c1649661297@nixpkgs.nixlore.dev>
+In-Reply-To: <245365@nixpkgs.nixlore.dev>
+References: <245365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245149#discussion_r1273392226
-X-GitHub-Login: amiloradovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245365#issuecomment-1649661297
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/planner/default.nix b/pkgs/applications/office/planner/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  enableParallelBuilding = true;
-> +  nativeBuildInputs = [ meson ninja cmake pkg-config
-> +                        desktop-file-utils shared-mime-info
-> +                        makeWrapper ];
-> +  buildInputs = [ glib gtk3 libxml2 libxslt libgda
-> +                  gsettings-desktop-schemas ];
-> +
-
-I don't remember: but yes it's not needed.
+Yes, it is.
