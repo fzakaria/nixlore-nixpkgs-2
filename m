@@ -1,27 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plots: init at 0.8.5
-Date: Tue, 25 Jul 2023 12:17:54 +0000
-Message-ID: <244647.rc1273444765@nixpkgs.nixlore.dev>
-In-Reply-To: <244647.patch.5ede8feb5c7d@nixpkgs.nixlore.dev>
-References: <244647@nixpkgs.nixlore.dev> <244647.patch.5ede8feb5c7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apktool: 2.8.0 -> 2.8.1 and use free aapt
+Date: Tue, 25 Jul 2023 12:20:34 +0000
+Message-ID: <245029.r1545323315@nixpkgs.nixlore.dev>
+In-Reply-To: <245029@nixpkgs.nixlore.dev>
+References: <245029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244647#discussion_r1273444765
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245029#pullrequestreview-1545323315
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plots/default.nix b/pkgs/applications/misc/plots/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-GjNpaorxkkhZsqrKq4kO5nqF5+4I4tmSc023AZpY8Sw=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    gobject-introspection
-> +    wrapGAppsHook
-> +  ];
+Approved.
 
-A blank line between nativeBuildInputs and the next "block" to align with the rest of the file?
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
