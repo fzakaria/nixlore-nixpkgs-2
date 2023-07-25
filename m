@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: fix build, add explicit revision
-Date: Tue, 25 Jul 2023 08:01:48 +0000
-Message-ID: <245334.c1649324422@nixpkgs.nixlore.dev>
-In-Reply-To: <245334@nixpkgs.nixlore.dev>
-References: <245334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ubootOdroidN2: init
+Date: Tue, 25 Jul 2023 08:04:53 +0000
+Message-ID: <245100.rc1273158147@nixpkgs.nixlore.dev>
+In-Reply-To: <245100.rc1272792524@nixpkgs.nixlore.dev>
+References: <245100@nixpkgs.nixlore.dev> <245100.rc1272792524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245334#issuecomment-1649324422
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245100#discussion_r1273158147
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -126,6 +126,48 @@ let
+> [...]
+> +      owner = "LibreELEC";
+> +      repo = "amlogic-boot-fip";
+> +      rev = "4369a138ca24c5ab932b8cbd1af4504570b709df";
+> +      sha256 = "sha256-mGRUwdh3nW4gBwWIYHJGjzkezHxABwcwk/1gVRis7Tc=";
+> +      meta.license = lib.licenses.unfreeRedistributableFirmware;
+> +    };
+> +  in
+> +  assert stdenv.buildPlatform.system == "x86_64-linux"; # aml_encrypt_g12b is a x86_64 binary
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-245334-to-release-23.05 origin/release-23.05
-cd .worktree/backport-245334-to-release-23.05
-git checkout -b backport-245334-to-release-23.05
-ancref=$(git merge-base 9516089caec5389f2f7e03acf50e4ef2912bb3e9 5a5ddf79cc75e2f10a8d5b5dbaa31587ad8b6883)
-git cherry-pick -x $ancref..5a5ddf79cc75e2f10a8d5b5dbaa31587ad8b6883
-```
+Fixed
