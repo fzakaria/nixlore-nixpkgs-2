@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 16.1.0 -> 16.2.0
-Date: Tue, 25 Jul 2023 12:14:17 +0000
-Message-ID: <245366.merged.1690287257@nixpkgs.nixlore.dev>
-In-Reply-To: <245366@nixpkgs.nixlore.dev>
-References: <245366@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python3Packages.cryptography_40.0.1_?= =?utf-8?q?=E2=86=92_41.0.2?=
+Date: Tue, 25 Jul 2023 12:15:13 +0000
+Message-ID: <245285.c1649726030@nixpkgs.nixlore.dev>
+In-Reply-To: <245285@nixpkgs.nixlore.dev>
+References: <245285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245366
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245285#issuecomment-1649726030
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d1576b36a7a51af9b23f23d83ccc4436fbaaa9e.
+You don't need to create an issue if you immediately create a PR, that just fills my to the brim filled notification inbox.
