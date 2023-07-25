@@ -1,42 +1,32 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.dependent-sum-template: fix
-Date: Tue, 25 Jul 2023 10:21:27 +0000
-Message-ID: <245359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: add `stdenv.isAvailable pkg`
+Date: Tue, 25 Jul 2023 10:21:28 +0000
+Message-ID: <245322.rc1273322422@nixpkgs.nixlore.dev>
+In-Reply-To: <245322.rc1273308473@nixpkgs.nixlore.dev>
+References: <245322@nixpkgs.nixlore.dev> <245322.rc1273308473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245359
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#discussion_r1273322422
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix `dependent-sum-template` and `lambdabot` with GHC 9.0, 9.2 and 9.4.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -304,6 +304,11 @@ let
+>      outputsToInstall = listOf str;
+>      position = str;
+>      available = unspecified;
+> +    availability = unspecified;
 
-The test failure in the applied PR (https://github.com/obsidiansystems/dependent-sum-template/pull/2#issuecomment-1649439589) only affects constructors with applied type variables as arguments, and is a build-time failure anyway.
+> Because then I don't think we really need to add this to this list
 
-Also remove no longer needed jailbreak on dependent-sum.
+I tried removing this and the meta check failed.
 
-###### Things done
+Ideally I'd like to give types for the subcomponents of `availability` (see the following four lines which are commented out) -- but apparently `lib.types` doesn't have "struct types" like yants does?  Or maybe I just can't figure out how to express them.
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+> At the very least, this should not be located in the "Weirder stuff that doesn't appear in the documentation?" section
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/245359
-base-commit: 277bf961c323b6cde46932cc9308135d0687af95
+If this PR is merged **I will absolutely update the documentation.**
+
+I'd like to do that in a separate PR because our documentation standards are much higher now (hooray!) and mixing together feedback on the code vs feedback on the documentation tends to make both discussions harder to follow.
