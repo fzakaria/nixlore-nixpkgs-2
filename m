@@ -1,52 +1,52 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/37] python3.pkgs.pip: install shell completions
-Date: Tue, 25 Jul 2023 05:56:57 +0000
-Message-ID: <245320.patch.a61ea0f775d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/37] python3.pkgs.matplotlib: add missing build dependencies
+Date: Tue, 25 Jul 2023 05:56:58 +0000
+Message-ID: <245320.patch.73e81f32e1c4@nixpkgs.nixlore.dev>
 In-Reply-To: <245320@nixpkgs.nixlore.dev>
 References: <245320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/a61ea0f775d640ce7a871a99358668e2b4a54500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/73e81f32e1c4df37fe115e8b8ce10bb01c21d2a3
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pip/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/matplotlib/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-index 1c308697797f..bc06cb39e247 100644
---- a/pkgs/development/python-modules/pip/default.nix
-+++ b/pkgs/development/python-modules/pip/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, installShellFiles
- , mock
- , scripttest
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 2cfd5d21db19..04b43cdf06a8 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -8,10 +8,13 @@
+ 
+ # https://github.com/matplotlib/matplotlib/blob/main/doc/devel/dependencies.rst
+ # build-system
++, certifi
++, oldest-supported-numpy
+ , pkg-config
+ , pybind11
  , setuptools
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
-   '';
+ , setuptools-scm
++, wheel
+ 
+ # native libraries
+ , ffmpeg-headless
+@@ -116,11 +119,14 @@ buildPythonPackage rec {
+     '';
  
    nativeBuildInputs = [
-+    installShellFiles
++    certifi
++    numpy
++    oldest-supported-numpy
+     pkg-config
+     pybind11
      setuptools
-     wheel
+     setuptools-scm
+-    numpy
++    wheel
+   ] ++ lib.optionals enableGtk3 [
+     gobject-introspection
    ];
-@@ -41,6 +43,13 @@ buildPythonPackage rec {
-   # Pip wants pytest, but tests are not distributed
-   doCheck = false;
- 
-+  postInstall = ''
-+    installShellCompletion --cmd pip \
-+      --bash <($out/bin/pip completion --bash) \
-+      --fish <($out/bin/pip completion --fish) \
-+      --zsh <($out/bin/pip completion --zsh)
-+  '';
-+
-   passthru.tests = { inherit pip-tools; };
- 
-   meta = {
