@@ -1,25 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Mon, 24 Jul 2023 22:47:37 +0000
-Message-ID: <239722.c1648725661@nixpkgs.nixlore.dev>
-In-Reply-To: <239722@nixpkgs.nixlore.dev>
-References: <239722@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 21:44:00 +0000
+Message-ID: <239722.rc1274150884@nixpkgs.nixlore.dev>
+In-Reply-To: <239722.patch.66261e996125@nixpkgs.nixlore.dev>
+References: <239722@nixpkgs.nixlore.dev> <239722.patch.66261e996125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#issuecomment-1648725661
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#discussion_r1274150884
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea, how about:
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -687,6 +687,47 @@ rec {
+> [...]
+> +       sortUnique [ 3 2 4 1 ]
+> +       => false
+> +       sortUnique [ 3 2 3 4 ]
+> +       => true
+> +   */
+> +  sortUnique = lst:
+> +    let sortedList = lib.sort builtins.lessThan lst; in
+> +      (lib.foldl' (acc: e: {r = if e != acc.last then acc.r ++ [ e ] else acc.r; last = e;}) {r = []; last = (dummy: 0);} sortedList).r;
 
-* `lib.lists.sortUnique :: [ a ] -> [ a ]`: fast but doesn't work on items that aren't comparable
-
-* `lib.lists.sortAllUnique :: [ a ] -> bool`: fast but doesn't work on items that aren't comparable
-
-This indicates that "It first sorts it, then does makes elements unique".
-
-Although then we run into another inconsistency: `lib.sort :: (a -> a -> Bool) -> [ a ] -> [ a ]`. I think it would make sense to rename `lib.sort` to `lib.sortBy` though, so that `lib.sort` could be used for the version using `lessThan` by default. This could be a future change.
-
-So, I think `sort[All]Unique` would still be fine.
+@infinisil not sure if this is the perfect way... This is the first idea that came to my mind.
