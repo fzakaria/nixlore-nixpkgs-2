@@ -1,27 +1,16 @@
-From: "simoneruffini" <simoneruffini@users.noreply.github.com>
+From: "propet" <propet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootcommander: init at 1.17.00, libopenblt: init at 1.17.00
-Date: Tue, 25 Jul 2023 11:04:56 +0000
-Message-ID: <243137.rc1273369794@nixpkgs.nixlore.dev>
-In-Reply-To: <243137.rc1271609376@nixpkgs.nixlore.dev>
-References: <243137@nixpkgs.nixlore.dev> <243137.rc1271609376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kingstvis: init at 3.6.1
+Date: Tue, 25 Jul 2023 11:07:12 +0000
+Message-ID: <243315.c1649624365@nixpkgs.nixlore.dev>
+In-Reply-To: <243315@nixpkgs.nixlore.dev>
+References: <243315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137#discussion_r1273369794
-X-GitHub-Login: simoneruffini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#issuecomment-1649624365
+X-GitHub-Login: propet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/bootcommander/default.nix b/pkgs/development/embedded/bootcommander/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    ls
-> +    cd $NIX_BUILD_TOP/openblt/Host/
-> +    install -D BootCommander $out/bin/BootCommander
-> +  '';
-> +
-> +  nativeBuildInputs = [ cmake libopenblt ];
-
-true!
+Removed punctuation from meta.description.
+And squashed the commits into a single one.
