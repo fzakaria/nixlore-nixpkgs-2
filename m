@@ -1,37 +1,47 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] briar-desktop: 0.4.0-beta -> 0.5.0-beta
-Date: Tue, 25 Jul 2023 14:11:45 +0000
-Message-ID: <245392.patch.0877f0e70478@nixpkgs.nixlore.dev>
-In-Reply-To: <245392@nixpkgs.nixlore.dev>
-References: <245392@nixpkgs.nixlore.dev>
+Subject: Locale problems after recent update
+Date: Tue, 25 Jul 2023 14:14:22 +0000
+Message-ID: <245393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245392/commits/0877f0e704789fb40e1b7daa5e4da64d69bd6152
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245393
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9792ad4258cbefadc6411b0ce199d17b9b95a3a3)
----
- .../networking/instant-messengers/briar-desktop/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-index 8613a2585e2c..4bdc8f7f6deb 100644
---- a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
-@@ -19,11 +19,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "briar-desktop";
--  version = "0.4.0-beta";
-+  version = "0.5.0-beta";
- 
-   src = fetchurl {
-     url = "https://desktop.briarproject.org/jars/linux/${version}/briar-desktop-linux-${version}.jar";
--    hash = "sha256-7zeIWsdPvROHGaf5igodlZss6Gow3kp6PX+QAzmxMnw=";
-+    hash = "sha256-J93ODYAiRbQxG2BF7P3H792ymAcJ3f07l7zRSw8kM+E=";
-   };
- 
-   dontUnpack = true;
+I [updated](https://github.com/kurnevsky/nixfiles/commit/267d4b9304710f1a4ef327dfe4d1b8b913df487e) nixpkgs recently and got some strange zsh behavior. I have [quite complex zsh config](https://github.com/kurnevsky/nixfiles/blob/5dc0e0a24d1d0ce537d76e8cafccf862879613b8/modules/common.nix#L69-L89), so I'm not sure how to reproduce it properly yet. But there are some observations:
+
+- it doesn't work properly with starship `right_format` which is RPROMPT:
+![Screenshot_20230725_170311](https://github.com/NixOS/nixpkgs/assets/2943605/c5cac9a3-b254-489c-be63-91fa19434878)
+Note where is the cursor - it's behind the arrow and once it type anything it overwrites the arrow. Also RPROMPT is not aligned properly - it has too much space at the right border which wasn't the case before.
+
+- tab completion also suffers:
+ ![Screenshot_20230725_170747](https://github.com/NixOS/nixpkgs/assets/2943605/1bf8e207-f577-4c60-9ced-a9373eb1b704)
+Here I just typed `echo ` and then pressed TAB for completion, and it printed echo at wrong position, making it printed twice (if I press backspaces it just deletes second printed echo and stops).
+
+- And finally remote building doesn't work for me anymore - it just hangs at ssh attempt (I see the established connection on the builder but it does nothing). It might be related to shell, but might be a completely different problem.
+
+### Steps To Reproduce
+Steps to reproduce the behavior: not sure yet
+
+### Additional context
+
+I'm filling this issue in a hope that someone might know what has recently changed. Will try to investigate it further and add an additional info here.
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.4, NixOS, 23.11 (Tapir)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos-21.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245393
