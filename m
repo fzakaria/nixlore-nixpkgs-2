@@ -1,47 +1,95 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Locale problems after recent update
-Date: Tue, 25 Jul 2023 14:14:22 +0000
-Message-ID: <245393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet-sdk: 6.0.411 -> 6.0.412, dotnet-sdk_7: 7.0.305 -> 7.0.306
+Date: Tue, 25 Jul 2023 14:23:37 +0000
+Message-ID: <245099.c1649944397@nixpkgs.nixlore.dev>
+In-Reply-To: <245099@nixpkgs.nixlore.dev>
+References: <245099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245393
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245099#issuecomment-1649944397
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 245099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I [updated](https://github.com/kurnevsky/nixfiles/commit/267d4b9304710f1a4ef327dfe4d1b8b913df487e) nixpkgs recently and got some strange zsh behavior. I have [quite complex zsh config](https://github.com/kurnevsky/nixfiles/blob/5dc0e0a24d1d0ce537d76e8cafccf862879613b8/modules/common.nix#L69-L89), so I'm not sure how to reproduce it properly yet. But there are some observations:
+  1 package marked as broken and skipped:
 
-- it doesn't work properly with starship `right_format` which is RPROMPT:
-![Screenshot_20230725_170311](https://github.com/NixOS/nixpkgs/assets/2943605/c5cac9a3-b254-489c-be63-91fa19434878)
-Note where is the cursor - it's behind the arrow and once it type anything it overwrites the arrow. Also RPROMPT is not aligned properly - it has too much space at the right border which wasn't the case before.
+- github-runner
 
-- tab completion also suffers:
- ![Screenshot_20230725_170747](https://github.com/NixOS/nixpkgs/assets/2943605/1bf8e207-f577-4c60-9ced-a9373eb1b704)
-Here I just typed `echo ` and then pressed TAB for completion, and it printed echo at wrong position, making it printed twice (if I press backspaces it just deletes second printed echo and stops).
+  1 package blacklisted:
 
-- And finally remote building doesn't work for me anymore - it just hangs at ssh attempt (I see the established connection on the builder but it does nothing). It might be related to shell, but might be a completely different problem.
+- tests.writers
 
-### Steps To Reproduce
-Steps to reproduce the behavior: not sure yet
+  69 packages built:
 
-### Additional context
-
-I'm filling this issue in a hope that someone might know what has recently changed. Will try to investigate it further and add an additional info here.
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.4, NixOS, 23.11 (Tapir)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos-21.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245393
+- ArchiSteamFarm
+- BeatSaberModManager
+- alttpr-opentracker
+- audiobookshelf
+- azure-functions-core-tools
+- boogie (dotnetPackages.Boogie)
+- btcpayserver
+- btcpayserver-altcoins
+- csharp-ls
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore (dotnet-aspnetcore_6 ,dotnetCorePackages.aspnetcore_6_0)
+- dotnet-aspnetcore_7 (dotnetCorePackages.aspnetcore_7_0)
+- dotnet-runtime (dotnet-runtime_6 ,dotnetCorePackages.runtime_6_0)
+- dotnet-runtime_7 (dotnetCorePackages.runtime_7_0)
+- dotnet-sdk (dotnet-sdk_6 ,dotnetCorePackages.sdk_6_0)
+- dotnet-sdk_7 (dotnetCorePackages.sdk_7_0)
+- eventstore
+- fable
+- famistudio
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- git-credential-manager
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.rider
+- kavita
+- lidarr
+- marksman
+- mqttmultimeter
+- msbuild
+- nbxplorer
+- netcoredbg
+- networkminer
+- nuget-to-nix
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- osu-lazer
+- pbm
+- pinta
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- python310Packages.clr-loader
+- python310Packages.clr-loader.dist
+- python310Packages.pythonnet
+- python310Packages.pythonnet.dist
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python311Packages.pythonnet
+- python311Packages.pythonnet.dist
+- radarr
+- readarr
+- roslyn
+- ryujinx
+- scarab
+- slskd
+- space-station-14-launcher
+- tests.dotnet.project-references
+- tone
+- wasabibackend
+- wasabiwallet
+- xivlauncher
