@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planner: init at 0.14.91
-Date: Tue, 25 Jul 2023 09:49:52 +0000
-Message-ID: <245149.rc1273288110@nixpkgs.nixlore.dev>
-In-Reply-To: <245149.patch.36034191ac13@nixpkgs.nixlore.dev>
-References: <245149@nixpkgs.nixlore.dev> <245149.patch.36034191ac13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.table-others: 1.3.15 -> 1.3.16
+Date: Tue, 25 Jul 2023 09:49:56 +0000
+Message-ID: <245328.c1649493854@nixpkgs.nixlore.dev>
+In-Reply-To: <245328@nixpkgs.nixlore.dev>
+References: <245328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245149#discussion_r1273288110
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245328#issuecomment-1649493854
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/planner/default.nix b/pkgs/applications/office/planner/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "planner";
-> +  version = "0.14.91";
-> +
-> +  src = fetchurl {
-> +    url = "https://gitlab.gnome.org/World/${pname}/-/archive/${version}/${pname}-${version}.tar.bz2";
-> +    sha256 = "1hd2adm6sg0dqwv32ykw4xv3q7x4hhjckxcx8p55amvvsy3jacy5";
-
-Use SRI hash.
+Thanks!  I'll add myself to the maintainers list then.  Personally I use Telex for Vietnamese and LaTeX for mathematical symbols.
