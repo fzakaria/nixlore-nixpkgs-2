@@ -1,19 +1,40 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 16.1.0 -> 16.2.0
-Date: Tue, 25 Jul 2023 12:02:52 +0000
-Message-ID: <245366.r1545293785@nixpkgs.nixlore.dev>
-In-Reply-To: <245366@nixpkgs.nixlore.dev>
-References: <245366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.trove-classifiers: 2023.5.24 -> 2023.7.6
+Date: Tue, 25 Jul 2023 12:07:07 +0000
+Message-ID: <245372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245366#pullrequestreview-1545293785
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245372
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-LGTM
+Changelog: https://github.com/pypa/trove-classifiers/releases/tag/2023.7.6
 
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245372
+base-commit: 402a5fb93f43a86138dedd88a91674435fefb7a4
