@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.21.0 -> 2.22.0
-Date: Tue, 25 Jul 2023 02:57:51 +0000
-Message-ID: <245189.merged.1690253871@nixpkgs.nixlore.dev>
-In-Reply-To: <245189@nixpkgs.nixlore.dev>
-References: <245189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyslurm: 23.2.1 -> 23.2.2
+Date: Tue, 25 Jul 2023 02:59:14 +0000
+Message-ID: <245134.r1544558389@nixpkgs.nixlore.dev>
+In-Reply-To: <245134@nixpkgs.nixlore.dev>
+References: <245134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245134#pullrequestreview-1544558389
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e48b8eed8f6dd80062a0728159ebd79ec0beba70.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
