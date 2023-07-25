@@ -1,69 +1,112 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/37] python3Packages.blinker: 1.5 -> 1.6.2
-Date: Tue, 25 Jul 2023 05:57:03 +0000
-Message-ID: <245320.patch.20fe72a45b14@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/37] python3Packages.werkzeug: 2.2.3 -> 2.3.6
+Date: Tue, 25 Jul 2023 05:57:04 +0000
+Message-ID: <245320.patch.5616913bb3a7@nixpkgs.nixlore.dev>
 In-Reply-To: <245320@nixpkgs.nixlore.dev>
 References: <245320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/20fe72a45b1490eadba04a102f97172991fb4f94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/5616913bb3a7c4243f5cc56e88852ed944f33508
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blinker/default.nix        | 32 +++++++++++++++----
- 1 file changed, 25 insertions(+), 7 deletions(-)
+ .../python-modules/werkzeug/default.nix       | 51 +++++++++----------
+ 1 file changed, 25 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blinker/default.nix b/pkgs/development/python-modules/blinker/default.nix
-index 88bd08c92554..06c5ad9e4da6 100644
---- a/pkgs/development/python-modules/blinker/default.nix
-+++ b/pkgs/development/python-modules/blinker/default.nix
-@@ -1,21 +1,39 @@
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+index e5b6a93eae6d..d10360939dca 100644
+--- a/pkgs/development/python-modules/werkzeug/default.nix
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -1,64 +1,63 @@
  { lib
+-, stdenv
  , buildPythonPackage
+ , pythonOlder
 -, fetchPypi
-+, pythonOlder
 +, fetchFromGitHub
 +, setuptools
+ , watchdog
+ , ephemeral-port-reserve
+ , pytest-timeout
+ , pytest-xprocess
  , pytestCheckHook
-+, pytest-asyncio
+ , markupsafe
+-# for passthru.tests
+-, moto, sentry-sdk
++  # for passthru.tests
++, moto
++, sentry-sdk
  }:
  
  buildPythonPackage rec {
-   pname = "blinker";
--  version = "1.5";
-+  version = "1.6.2";
+   pname = "werkzeug";
+-  version = "2.2.3";
+-  format = "setuptools";
++  version = "2.3.6";
++  format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
 -  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-kj5eL2nBVfLMQtr7vXDhbj/eJNLUqiq3L744YjiJJGI=";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
+-    pname = "Werkzeug";
+-    inherit version;
+-    hash = "sha256-LhzMlBfU2jWLnebxdOOsCUOR6h1PvvLWZ4ZdgZ39Cv4=";
 +  src = fetchFromGitHub {
-+    owner = "pallets-eco";
-+    repo = "blinker";
++    owner = "pallets";
++    repo = "werkzeug";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-s74zYyExttRxHFPanw5Zqeby36Dq6aJj3IeQQGw3aes=";
++    hash = "sha256-+7WJJbeoVSzhbHn4mkoxIMnu6IHyTjfbK/N167Zv1mU=";
    };
  
--  nativeCheckInputs = [ pytestCheckHook ];
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
+   propagatedBuildInputs = [
+     markupsafe
+-  ] ++ lib.optionals (!stdenv.isDarwin) [
+-    # watchdog requires macos-sdk 10.13+
+-    watchdog
+   ];
  
--  pythonImportsCheck = [ "blinker" ];
-+  pythonImportsCheck = [
-+    "blinker"
-+  ];
+   nativeCheckInputs = [
+     ephemeral-port-reserve
+-    pytest-timeout
+     pytest-xprocess
++    pytest-timeout
+     pytestCheckHook
+-  ];
+-
+-  disabledTests = lib.optionals stdenv.isDarwin [
+-    "test_get_machine_id"
+-  ];
++  ] ++ passthru.optional-dependencies.watchdog;
  
+   disabledTestPaths = [
+     # ConnectionRefusedError: [Errno 111] Connection refused
++    "tests/test_debug.py"
+     "tests/test_serving.py"
+-  ];
+-
+-  pytestFlagsArray = [
+-    # don't run tests that are marked with filterwarnings, they fail with
+-    # warnings._OptionError: unknown warning category: 'pytest.PytestUnraisableExceptionWarning'
+-    "-m 'not filterwarnings'"
++    "tests/middleware/test_http_proxy.py"
+   ];
+ 
+   passthru.tests = {
+     inherit moto sentry-sdk;
+   };
+ 
++  passthru.optional-dependencies = {
++    watchdog = [ watchdog ];
++  };
++
    meta = with lib; {
-     homepage = "https://pythonhosted.org/blinker/";
+     homepage = "https://palletsprojects.com/p/werkzeug/";
+     description = "The comprehensive WSGI web application library";
