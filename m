@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim-unwrapped: fix cross
-Date: Tue, 25 Jul 2023 22:03:37 +0000
-Message-ID: <244252.rc1274163637@nixpkgs.nixlore.dev>
-In-Reply-To: <244252.rc1274163122@nixpkgs.nixlore.dev>
-References: <244252@nixpkgs.nixlore.dev> <244252.rc1274163122@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 22:04:45 +0000
+Message-ID: <244252.c1650623858@nixpkgs.nixlore.dev>
+In-Reply-To: <244252@nixpkgs.nixlore.dev>
+References: <244252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244252#discussion_r1274163637
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244252#issuecomment-1650623858
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-> @@ -15,22 +16,32 @@
-> [...]
-> +    busted
-> +    luafilesystem
-> +    penlight
-> +    inspect
-> +  ]
-> +  );
-> +  neovimLuaEnv = lua.withPackages requiredLuaPkgs;
-> +  neovimLuaEnvFB = lua.luaOnBuild.withPackages requiredLuaPkgs;
-
-`for build` maybe?
+I am a bit surprised neovim was not cross compiling before considering the popularity of the package. Is this ready ? if yes, I would try sthg like `nix-build -A pkgsCross.aarch64-android.neovim ` and merge
