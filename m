@@ -1,10 +1,12 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hop-cli: 0.2.35 -> 0.2.52
-Date: Tue, 25 Jul 2023 03:29:16 +0000
-Message-ID: <245296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hop-cli: 0.2.35 -> 0.2.52
+Date: Tue, 25 Jul 2023 03:29:17 +0000
+Message-ID: <245296.patch.827bb4b2a757@nixpkgs.nixlore.dev>
+In-Reply-To: <245296@nixpkgs.nixlore.dev>
+References: <245296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245296/commits/827bb4b2a7578ec7f9c4f09479f6490f77648c36
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,43 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/hopinc/cli/compare/v0.2.35...v0.2.52
 
 Changelog: https://github.com/hopinc/cli/releases/tag/v0.2.52
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245296
-base-commit: 54b701f3f82b3a1ec42dfa9b9b9ba9994d3ca5b8
+ pkgs/tools/admin/hop-cli/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/hop-cli/default.nix b/pkgs/tools/admin/hop-cli/default.nix
+index 3e06006df17c..eea6a9e73661 100644
+--- a/pkgs/tools/admin/hop-cli/default.nix
++++ b/pkgs/tools/admin/hop-cli/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "hop-cli";
+-  version = "0.2.35";
++  version = "0.2.52";
+ 
+   src = fetchFromGitHub {
+     owner = "hopinc";
+     repo = "cli";
+     rev = "v${version}";
+-    hash = "sha256-TgPEcsv7/n+PzZXazozbgmX2tt4WDvyH3j6rY+M0AGE=";
++    hash = "sha256-xuOkW5jetl+8obeFJnbkVZa+wYWfTNiTOmcrzC8+wGE=";
+   };
+ 
+-  cargoHash = "sha256-HEUsyboZQ4j5IEOqiWEBSlJqmaNDHPg1kstnM9AgZBo=";
++  cargoHash = "sha256-ePUlw4UzsQ2lNuJ5g5OAYh6nKTIoHdDMb34Jzuqtas8=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -33,6 +33,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   OPENSSL_NO_VENDOR = 1;
+ 
++  checkFlags = [
++    # This test fails on read-only filesystems
++    "--skip=commands::volumes::utils::test::test_parse_target_from_path_like"
++  ];
++
+   meta = with lib; {
+     mainProgram = "hop";
+     description = "Interact with Hop in your terminal";
