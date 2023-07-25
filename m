@@ -1,46 +1,38 @@
-From: "haizaar" <haizaar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kipi plugins are missing from Gwenview
-Date: Tue, 25 Jul 2023 05:56:17 +0000
-Message-ID: <245319@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/37] python3Packages.flask: 2.2.5 -> 2.3.2
+Date: Tue, 25 Jul 2023 05:56:27 +0000
+Message-ID: <245320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245319
-X-GitHub-Login: haizaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-KDE comes with KIPI plugins that are available through Gwenview.
-I [see](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/applications/kde/gwenview.nix) that gwenview is built with kipi-plugin however the plugins menu entry is missing.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Launch gwenview
-2. Go to 3-bar menu on the right -> "More"
-3. Observe that "Plugins" menu entry is missing
-![Screenshot_20230725_155128](https://github.com/NixOS/nixpkgs/assets/58201/6f1a4084-477c-48d6-af61-e464990603ea)
+###### Things done
 
-
-### Expected behavior
-The "Plugins" menu should be present as described here: https://apps.kde.org/kipi_plugins/
-![image](https://github.com/NixOS/nixpkgs/assets/58201/08c579a9-0f1a-4f89-9046-3a3d7f4a8dcd)
-
-### Notify maintainers
-@ttuegel 
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.37, NixOS, 23.05 (Stoat), 23.05.1622.c99004f75fd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/245319
+GitHub: https://github.com/NixOS/nixpkgs/pull/245320
+base-commit: 82a7af66ba4b6bd39370958dcbacf38ed509e19b
