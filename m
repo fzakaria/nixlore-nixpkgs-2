@@ -1,44 +1,64 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/29] sourcehut: update all component; lots of fixes
-Date: Tue, 25 Jul 2023 14:31:06 +0000
-Message-ID: <245394@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/29] sourcehut: make script work with non-python modules
+Date: Tue, 25 Jul 2023 14:31:07 +0000
+Message-ID: <245394.patch.395cc85b360b@nixpkgs.nixlore.dev>
+In-Reply-To: <245394@nixpkgs.nixlore.dev>
+References: <245394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/395cc85b360bc161bb74d4b4f248de7357a79e05
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This updates all sourcehut components to their latest release; as of 23-07-2023.
-
-Additionally, some things changed and had to be adapted. Further, some bug fixes (notably, should fix #199778, #201424 and #201425 IIRC).
-
-I'm currently only running the metasrht and gitsrht services, thus the other are basically untested (apart from running `nixosTests.sourcehut`). I will do that once I have the spare time, but I thought to open a (draft) PR anyway, such that other people can chime in and maybe even help with testing. It's a rather big thing that definitely needs more than one pair of eyes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245394
-base-commit: c89dda7c89d766937150681f2965c438f04994ad
+ .../version-management/sourcehut/update.sh    | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/sourcehut/update.sh b/pkgs/applications/version-management/sourcehut/update.sh
+index 54727e0317cb..e9efc0816eb1 100755
+--- a/pkgs/applications/version-management/sourcehut/update.sh
++++ b/pkgs/applications/version-management/sourcehut/update.sh
+@@ -7,16 +7,26 @@ root=../../../..
+ tmp=$(mktemp -d)
+ trap 'rm -rf "$tmp"' EXIT
+ 
++attr_path() {
++  case "$1" in
++    pagessrht) printf "sourcehut.$1";;
++    *) printf "sourcehut.python.pkgs.$1";;
++  esac
++}
++
+ default() {
+-  (cd "$root" && nix-instantiate --eval --strict -A "sourcehut.python.pkgs.$1.meta.position" | sed -re 's/^"(.*):[0-9]+"$/\1/')
++  local p="$(attr_path "$1")"
++  (cd "$root" && nix-instantiate --eval --strict -A $p.meta.position | sed -re 's/^"(.*):[0-9]+"$/\1/')
+ }
+ 
+ version() {
+-  (cd "$root" && nix-instantiate --eval --strict -A "sourcehut.python.pkgs.$1.version" | tr -d '"')
++  local p="$(attr_path "$1")"
++  (cd "$root" && nix-instantiate --eval --strict -A $p.version | tr -d '"')
+ }
+ 
+ src_url() {
+-  nix-instantiate --eval --strict --expr " with import $root {}; let src = sourcehut.python.pkgs.$1.drvAttrs.src; in src.meta.homepage" | tr -d '"'
++  local p="$(attr_path "$1")"
++  nix-instantiate --eval --strict --expr " with import $root {}; let src = $p.drvAttrs.src; in src.meta.homepage" | tr -d '"'
+ }
+ 
+ get_latest_version() {
+@@ -35,8 +45,9 @@ update_version() {
+   default_nix="$(default "$1")"
+   oldVersion="$(version "$1")"
+   version="$(get_latest_version "$1")"
++  local p="$(attr_path "$1")"
+ 
+-  (cd "$root" && update-source-version "sourcehut.python.pkgs.$1" "$version")
++  (cd "$root" && update-source-version "$p" "$version")
+ 
+   # Update vendorHash of Go modules
+   retry=true
