@@ -1,15 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "SkyLeite" <SkyLeite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pritunl-client: fix electron client by using electron_24
-Date: Tue, 25 Jul 2023 21:26:08 +0000
-Message-ID: <243942.closed.1690320368@nixpkgs.nixlore.dev>
-In-Reply-To: <243942@nixpkgs.nixlore.dev>
-References: <243942@nixpkgs.nixlore.dev>
+Subject: Re: tcl: can't find tzdata
+Date: Tue, 25 Jul 2023 21:53:26 +0000
+Message-ID: <243831.c1650611986@nixpkgs.nixlore.dev>
+In-Reply-To: <243831@nixpkgs.nixlore.dev>
+References: <243831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243942
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243831#issuecomment-1650611986
+X-GitHub-Login: SkyLeite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ran into a similar issue with Golang. It looks for the `zoneinfo` directory in those same paths, which are not included in NixOS. Looking at [this page](https://www.unix.com/man-page/linux/4/zoneinfo/), it seems like `/etc/zoneinfo` is non-standard. I feel like symlinking `/etc/zoneinfo` to `/usr/share/zoneinfo` by default makes sense
