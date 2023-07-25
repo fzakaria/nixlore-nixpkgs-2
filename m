@@ -1,22 +1,44 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.bitwarden-cli: add alias
-Date: Tue, 25 Jul 2023 21:31:50 +0000
-Message-ID: <245416.rc1274142497@nixpkgs.nixlore.dev>
-In-Reply-To: <245416.rc1274108061@nixpkgs.nixlore.dev>
-References: <245416@nixpkgs.nixlore.dev> <245416.rc1274108061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinygo: fix reproducible vendor
+Date: Tue, 25 Jul 2023 21:32:37 +0000
+Message-ID: <245445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245416#discussion_r1274142497
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245445
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-> @@ -84332,426 +84332,6 @@ in
->      bypassCache = true;
->      reconstructLock = true;
->    };
-> -  "@bitwarden/cli" = nodeEnv.buildNodePackage {
+###### Description of changes
 
-It was already removed from `node-packages.json` in the previous PR at https://github.com/NixOS/nixpkgs/pull/218923/files#diff-9388697b10937594885d71791491e681da1807310617ed9ad03927f9776cb309L6
+this is in relation to https://github.com/NixOS/nixpkgs/pull/245159
+
+it looks like modifying (writing to ) `$out` in `postPatch` causes vendor hash to change
+
+I've only tested using building wasm binaries
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245445
+base-commit: 246b5c28a200f80f2599151b4edfe33a03069cbb
