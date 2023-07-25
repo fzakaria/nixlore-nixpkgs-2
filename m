@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-firmware: fix build, add explicit revision
-Date: Tue, 25 Jul 2023 08:01:47 +0000
-Message-ID: <245334.c1649324409@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 08:01:48 +0000
+Message-ID: <245334.c1649324422@nixpkgs.nixlore.dev>
 In-Reply-To: <245334@nixpkgs.nixlore.dev>
 References: <245334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245334#issuecomment-1649324409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245334#issuecomment-1649324422
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
