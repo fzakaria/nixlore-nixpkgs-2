@@ -1,19 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Anillc" <Anillc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: openFirewall option
-Date: Tue, 25 Jul 2023 17:53:21 +0000
-Message-ID: <245202.r1546040878@nixpkgs.nixlore.dev>
-In-Reply-To: <245202@nixpkgs.nixlore.dev>
-References: <245202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feat: implement redirect for fetch-yarn-deps
+Date: Tue, 25 Jul 2023 17:57:30 +0000
+Message-ID: <245418.r1546047133@nixpkgs.nixlore.dev>
+In-Reply-To: <245418@nixpkgs.nixlore.dev>
+References: <245418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245202#pullrequestreview-1546040878
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245418#pullrequestreview-1546047133
+X-GitHub-Login: Anillc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-> allows the web interface port through the system firewall
-
-Please write commit message bodies as full sentences: capitalize first letter and end with a dot.
+Reviewed-by: Anillc <Anillc@users.noreply.github.com>
