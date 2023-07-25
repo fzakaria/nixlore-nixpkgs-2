@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecfg: 0.30.0 -> 0.31.4
-Date: Tue, 25 Jul 2023 02:50:21 +0000
-Message-ID: <245278.merged.1690253421@nixpkgs.nixlore.dev>
-In-Reply-To: <245278@nixpkgs.nixlore.dev>
-References: <245278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjack2: fix cross compilation
+Date: Tue, 25 Jul 2023 02:54:50 +0000
+Message-ID: <245228.r1544554194@nixpkgs.nixlore.dev>
+In-Reply-To: <245228@nixpkgs.nixlore.dev>
+References: <245228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245228#pullrequestreview-1544554194
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd8803ab2735b377f203106f5110d3d1e21cacae.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
