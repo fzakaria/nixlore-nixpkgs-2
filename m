@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osm2pgsql: fix build
-Date: Tue, 25 Jul 2023 00:43:41 +0000
-Message-ID: <245244.merged.1690245821@nixpkgs.nixlore.dev>
-In-Reply-To: <245244@nixpkgs.nixlore.dev>
-References: <245244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fanout: init fanout oneshot module
+Date: Tue, 25 Jul 2023 00:44:13 +0000
+Message-ID: <245246.rc1272884116@nixpkgs.nixlore.dev>
+In-Reply-To: <245246.patch.1f222c38d442@nixpkgs.nixlore.dev>
+References: <245246@nixpkgs.nixlore.dev> <245246.patch.1f222c38d442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245244
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245246#discussion_r1272884116
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e4ec34fc72c477e077bdee0099d441f1a8198ab.
+> diff --git a/nixos/modules/config/fanout.nix b/nixos/modules/config/fanout.nix
+> @@ -0,0 +1,50 @@
+> +{ config, lib, pkgs, ... }:
+> +with lib;
+
+```suggestion
+
+```
