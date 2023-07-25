@@ -1,24 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libavif: build gdk-pixbuf loader and thumbnailer
-Date: Tue, 25 Jul 2023 16:55:03 +0000
-Message-ID: <244723.rc1273840156@nixpkgs.nixlore.dev>
-In-Reply-To: <244723.rc1271280415@nixpkgs.nixlore.dev>
-References: <244723@nixpkgs.nixlore.dev> <244723.rc1271280415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] sphinx: 5.3.0 -> 7.0.1
+Date: Tue, 25 Jul 2023 16:56:11 +0000
+Message-ID: <244625.rc1273841369@nixpkgs.nixlore.dev>
+In-Reply-To: <244625.rc1273734931@nixpkgs.nixlore.dev>
+References: <244625@nixpkgs.nixlore.dev> <244625.rc1273734931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244723#discussion_r1273840156
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244625#discussion_r1273841369
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
-> @@ -45,6 +55,23 @@ stdenv.mkDerivation rec {
->      libyuv
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace contrib/gdk-pixbuf/avif.thumbnailer.in \
-> +      --replace '@CMAKE_INSTALL_FULL_BINDIR@/gdk-pixbuf-thumbnailer' "$out/bin/avif-thumbnailer"
+> diff --git a/pkgs/development/interpreters/python/hooks/setuptools-legacy-namespace-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-legacy-namespace-hook.sh
+> @@ -0,0 +1,28 @@
+> [...]
+> +    # These files can cause subtle problems when used alongside packages that
+> +    # use a more modern code path that no longer generates those files. See:
+> +    #
+> +    #   https://github.com/pypa/setuptools/discussions/3991
+> +    #
+> +    SETUPTOOLS_NSPKG_PTH_FILES="$(find "$out/lib" -type f -name '*-nspkg.pth')"
+> +    if [[ -n "$SETUPTOOLS_NSPKG_PTH_FILES" ]]; then
+> +      find "$out/lib" -type f -name '*-nspkg.pth' -delete
 
-I guess that would be a breaking change
+Can't we tell find to exit with an error if it can't find files and then delete them right away?
