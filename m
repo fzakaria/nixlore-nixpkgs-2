@@ -1,12 +1,12 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/29] sourcehut.pastesrht: 0.13.8 -> 0.15.1
-Date: Tue, 25 Jul 2023 14:31:18 +0000
-Message-ID: <245394.patch.8d573f2df8aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/29] sourcehut.scmsrht: 0.22.22 -> 0.22.23
+Date: Tue, 25 Jul 2023 14:31:19 +0000
+Message-ID: <245394.patch.f53540afddd6@nixpkgs.nixlore.dev>
 In-Reply-To: <245394@nixpkgs.nixlore.dev>
 References: <245394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/8d573f2df8aa625c198650034fd3980e72368f4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/f53540afddd67ccdb44ba3e8174d7722e5d60940
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- pkgs/applications/version-management/sourcehut/paste.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/sourcehut/scm.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/paste.nix b/pkgs/applications/version-management/sourcehut/paste.nix
-index 253ea8c0b9d6..d62ee38fc233 100644
---- a/pkgs/applications/version-management/sourcehut/paste.nix
-+++ b/pkgs/applications/version-management/sourcehut/paste.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/applications/version-management/sourcehut/scm.nix b/pkgs/applications/version-management/sourcehut/scm.nix
+index 1edc951cbed8..810f3007c253 100644
+--- a/pkgs/applications/version-management/sourcehut/scm.nix
++++ b/pkgs/applications/version-management/sourcehut/scm.nix
+@@ -2,25 +2,23 @@
+ , fetchFromSourcehut
+ , buildPythonPackage
+ , srht
+-, redis
+ , pyyaml
+ , buildsrht
+ }:
  
  buildPythonPackage rec {
-   pname = "pastesrht";
--  version = "0.13.8";
-+  version = "0.15.1";
+   pname = "scmsrht";
+-  version = "0.22.22";
++  version = "0.22.23";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "paste.sr.ht";
+     repo = "scm.sr.ht";
      rev = version;
--    sha256 = "sha256-Zji9FyYUtsklYz4qyLbtduusteC7WujLCMmvZKcqYis=";
-+    sha256 = "sha256-IUFX7/V8AWqN+iuisLAyu7lMNIUCzSMoOfcZiYJTnrM=";
+-    sha256 = "sha256-iSzzyI8HZOpOb4dyt520MV/wds14fNag2+UOF09KS7w=";
++    sha256 = "sha256-058dOEYJDY3jtxH1VkV1CFq5CZTkauSnTWg57DCnNtw=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
+     srht
+-    redis
+     pyyaml
+     buildsrht
+   ];
