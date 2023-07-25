@@ -1,30 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] python310Packages.django-pattern-library: mark broken with django4
-Date: Tue, 25 Jul 2023 20:16:13 +0000
-Message-ID: <245436.patch.a8932746670c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] python310Packages.wagtail: 4.2.2 -> 5.0.2
+Date: Tue, 25 Jul 2023 20:16:14 +0000
+Message-ID: <245436.patch.f1bc601c44eb@nixpkgs.nixlore.dev>
 In-Reply-To: <245436@nixpkgs.nixlore.dev>
 References: <245436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436/commits/a8932746670c00d542e51416bb080b248faecf68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436/commits/f1bc601c44eb23d1f263ef37918418d9918557e5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/wagtail/wagtail/blob/v5.0.2/CHANGELOG.txt
 ---
- .../python-modules/django-pattern-library/default.nix           | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/wagtail/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-pattern-library/default.nix b/pkgs/development/python-modules/django-pattern-library/default.nix
-index 40cc4f64188a..00b6fe9c978f 100644
---- a/pkgs/development/python-modules/django-pattern-library/default.nix
-+++ b/pkgs/development/python-modules/django-pattern-library/default.nix
-@@ -51,5 +51,7 @@ buildPythonPackage rec {
-     changelog = "https://github.com/torchbox/django-pattern-library/blob/v${version}/CHANGELOG.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ sephi ];
-+    # https://github.com/torchbox/django-pattern-library/issues/212
-+    broken = lib.versionAtLeast django.version "4.2";
+diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
+index c01464f27ceb..54c30dabc781 100644
+--- a/pkgs/development/python-modules/wagtail/default.nix
++++ b/pkgs/development/python-modules/wagtail/default.nix
+@@ -24,19 +24,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "wagtail";
+-  version = "4.2.2";
++  version = "5.0.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-s89gs3H//Dc3k6BLZUC4APyDgiWY9LetWAkI+kXQTf8=";
++    hash = "sha256-3r0h34el2zRF1l/94S7xTjBqJPWtSQFQvtVW8Mjq0rs=";
    };
- }
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "beautifulsoup4>=4.8,<4.12" "beautifulsoup4>=4.8"
++      --replace "beautifulsoup4>=4.8,<4.12" "beautifulsoup4>=4.8" \
++      --replace "Pillow>=4.0.0,<10.0.0" "Pillow>=9.1.0,<11.0.0"
+   '';
+ 
+   propagatedBuildInputs = [
