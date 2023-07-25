@@ -1,15 +1,25 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "plant7403" <plant7403@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.trove-classifiers: 2023.5.24 -> 2023.7.6
-Date: Tue, 25 Jul 2023 12:29:28 +0000
-Message-ID: <245372.closed.1690288168@nixpkgs.nixlore.dev>
-In-Reply-To: <245372@nixpkgs.nixlore.dev>
-References: <245372@nixpkgs.nixlore.dev>
+Subject: Package request: LibreTranslate
+Date: Tue, 25 Jul 2023 12:32:00 +0000
+Message-ID: <245376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245372
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245376
+X-GitHub-Login: plant7403
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Project description**
+
+Free and Open Source Machine Translation API, entirely self-hosted. Unlike other APIs, it doesn't rely on proprietary providers such as Google or Azure to perform translations. Instead, its translation engine is powered by the open source Argos Translate library.
+
+**Metadata**
+
+* homepage URL:  https://libretranslate.com
+* source URL: https://github.com/LibreTranslate/LibreTranslate
+* license: GNU Affero General Public License v3
+* platforms: Python
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245376
