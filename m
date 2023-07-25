@@ -1,116 +1,260 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python310Packages.django-nose: rename from django_nose
-Date: Tue, 25 Jul 2023 14:07:24 +0000
-Message-ID: <245390.patch.a3d2300ccb5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python310Packages.django-silk: rename from django_silk
+Date: Tue, 25 Jul 2023 14:07:25 +0000
+Message-ID: <245390.patch.aa11efcfb681@nixpkgs.nixlore.dev>
 In-Reply-To: <245390@nixpkgs.nixlore.dev>
 References: <245390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245390/commits/a3d2300ccb5e5ad35b66ec24a504716412753028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245390/commits/aa11efcfb681a453001ef6242941d2db0e2c4665
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-nose/default.nix    | 28 +++++++++++++++++++
- .../python-modules/django_nose/default.nix    | 28 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 +-
- 4 files changed, 30 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-nose/default.nix
- delete mode 100644 pkgs/development/python-modules/django_nose/default.nix
+ .../python-modules/django-silk/default.nix    | 100 ++++++++++++++++++
+ .../python-modules/django_silk/default.nix    | 100 ------------------
+ pkgs/top-level/python-aliases.nix             |   1 +
+ pkgs/top-level/python-packages.nix            |   2 +-
+ 4 files changed, 102 insertions(+), 101 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django-silk/default.nix
+ delete mode 100644 pkgs/development/python-modules/django_silk/default.nix
 
-diff --git a/pkgs/development/python-modules/django-nose/default.nix b/pkgs/development/python-modules/django-nose/default.nix
+diff --git a/pkgs/development/python-modules/django-silk/default.nix b/pkgs/development/python-modules/django-silk/default.nix
 new file mode 100644
-index 000000000000..2506f6aba44a
+index 000000000000..0b420e9362c9
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-nose/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/django-silk/default.nix
+@@ -0,0 +1,100 @@
 +{ lib
++, autopep8
 +, buildPythonPackage
-+, fetchPypi
-+, nose
 +, django
++, factory_boy
++, fetchFromGitHub
++, fetchpatch
++, freezegun
++, gprof2dot
++, jinja2
++, mock
++, networkx
++, pillow
++, pydot
++, pygments
++, python
++, python-dateutil
++, pythonOlder
++, pytz
++, requests
++, setuptools-scm
++, simplejson
++, sqlparse
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-nose";
-+  version = "1.4.7";
++  pname = "django-silk";
++  version = "5.0.3";
++  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "a4885cd002d65fd2de96e2bb2563ef477c3fbe207009360c015fca5c3b5561b7";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "jazzband";
++    repo = "django-silk";
++    rev = "refs/tags/${version}";
++    hash = "sha256-91FcOqAYZK7/RCKgXjbQEPUQ2cZRFi7NzVLQF+MMDRI=";
 +  };
 +
-+  # vast dependency list
-+  doCheck = false;
++  # "test_time_taken" tests aren't suitable for reproducible execution, but Django's
++  # test runner doesn't have an easy way to ignore tests - so instead prevent it from picking
++  # them up as tests
++  postPatch = ''
++    substituteInPlace project/tests/test_silky_profiler.py \
++      --replace "def test_time_taken" "def _test_time_taken"
++    substituteInPlace setup.py \
++      --replace 'use_scm_version=True' 'version="${version}"'
++  '';
 +
-+  propagatedBuildInputs = [ django nose ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  buildInputs = [
++    mock
++  ];
++
++  propagatedBuildInputs = [
++    autopep8
++    django
++    gprof2dot
++    jinja2
++    pillow
++    pygments
++    python-dateutil
++    pytz
++    requests
++    simplejson
++    sqlparse
++  ];
++
++  nativeCheckInputs = [
++    freezegun
++    networkx
++    pydot
++    factory_boy
++  ];
++
++  pythonImportsCheck = [
++    "silk"
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    pushd project
++    DB_ENGINE=sqlite3 DB_NAME=':memory:' ${python.interpreter} manage.py test
++    popd # project
++
++    runHook postCheck
++  '';
 +
 +  meta = with lib; {
-+    description = "Provides all the goodness of nose in your Django tests";
-+    homepage = "https://github.com/django-nose/django-nose";
-+    license = licenses.bsd3;
++    description = "Silky smooth profiling for the Django Framework";
++    homepage = "https://github.com/jazzband/django-silk";
++    changelog = "https://github.com/jazzband/django-silk/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ris ];
 +  };
-+
 +}
-diff --git a/pkgs/development/python-modules/django_nose/default.nix b/pkgs/development/python-modules/django_nose/default.nix
+diff --git a/pkgs/development/python-modules/django_silk/default.nix b/pkgs/development/python-modules/django_silk/default.nix
 deleted file mode 100644
-index 2506f6aba44a..000000000000
---- a/pkgs/development/python-modules/django_nose/default.nix
+index 0b420e9362c9..000000000000
+--- a/pkgs/development/python-modules/django_silk/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
+@@ -1,100 +0,0 @@
 -{ lib
+-, autopep8
 -, buildPythonPackage
--, fetchPypi
--, nose
 -, django
+-, factory_boy
+-, fetchFromGitHub
+-, fetchpatch
+-, freezegun
+-, gprof2dot
+-, jinja2
+-, mock
+-, networkx
+-, pillow
+-, pydot
+-, pygments
+-, python
+-, python-dateutil
+-, pythonOlder
+-, pytz
+-, requests
+-, setuptools-scm
+-, simplejson
+-, sqlparse
 -}:
 -
 -buildPythonPackage rec {
--  pname = "django-nose";
--  version = "1.4.7";
+-  pname = "django-silk";
+-  version = "5.0.3";
+-  format = "setuptools";
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "a4885cd002d65fd2de96e2bb2563ef477c3fbe207009360c015fca5c3b5561b7";
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "jazzband";
+-    repo = "django-silk";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-91FcOqAYZK7/RCKgXjbQEPUQ2cZRFi7NzVLQF+MMDRI=";
 -  };
 -
--  # vast dependency list
--  doCheck = false;
+-  # "test_time_taken" tests aren't suitable for reproducible execution, but Django's
+-  # test runner doesn't have an easy way to ignore tests - so instead prevent it from picking
+-  # them up as tests
+-  postPatch = ''
+-    substituteInPlace project/tests/test_silky_profiler.py \
+-      --replace "def test_time_taken" "def _test_time_taken"
+-    substituteInPlace setup.py \
+-      --replace 'use_scm_version=True' 'version="${version}"'
+-  '';
 -
--  propagatedBuildInputs = [ django nose ];
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+-
+-  buildInputs = [
+-    mock
+-  ];
+-
+-  propagatedBuildInputs = [
+-    autopep8
+-    django
+-    gprof2dot
+-    jinja2
+-    pillow
+-    pygments
+-    python-dateutil
+-    pytz
+-    requests
+-    simplejson
+-    sqlparse
+-  ];
+-
+-  nativeCheckInputs = [
+-    freezegun
+-    networkx
+-    pydot
+-    factory_boy
+-  ];
+-
+-  pythonImportsCheck = [
+-    "silk"
+-  ];
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    pushd project
+-    DB_ENGINE=sqlite3 DB_NAME=':memory:' ${python.interpreter} manage.py test
+-    popd # project
+-
+-    runHook postCheck
+-  '';
 -
 -  meta = with lib; {
--    description = "Provides all the goodness of nose in your Django tests";
--    homepage = "https://github.com/django-nose/django-nose";
--    license = licenses.bsd3;
+-    description = "Silky smooth profiling for the Django Framework";
+-    homepage = "https://github.com/jazzband/django-silk";
+-    changelog = "https://github.com/jazzband/django-silk/blob/${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ris ];
 -  };
--
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 690ccdda851e..1f2ff05094f3 100644
+index 1f2ff05094f3..81a910be228f 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -96,6 +96,7 @@ mapAliases ({
-   django_hijack_admin = django-hijack-admin; # added 2023-05-16
-   django-hijack-admin = throw "django-hijack-admin has been removed, since it is no longer compatible to django-hijack"; # added 2023-06-21
-   django_modelcluster = django-modelcluster; # added 2022-04-02
-+  django_nose = django-nose; # added 2023-07-25
+@@ -100,6 +100,7 @@ mapAliases ({
    django_reversion = django-reversion; # added 2022-06-18
    django_polymorphic = django-polymorphic; # added 2022-05-24
    django_redis = django-redis; # added 2021-10-11
++  django_silk = django-silk; # added 2023-07-25
+   django_taggit = django-taggit; # added 2021-10-11
+   dns = dnspython; # added 2017-12-10
+   dogpile_cache = dogpile-cache; # added 2021-10-28
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 418206563242..76d8a9388bd8 100644
+index 76d8a9388bd8..7f0d4bd76be6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2871,7 +2871,7 @@ self: super: with self; {
+@@ -2943,7 +2943,7 @@ self: super: with self; {
  
-   django-mysql = callPackage ../development/python-modules/django-mysql { };
+   django-sesame = callPackage ../development/python-modules/django-sesame { };
  
--  django_nose = callPackage ../development/python-modules/django_nose { };
-+  django-nose = callPackage ../development/python-modules/django-nose { };
+-  django_silk = callPackage ../development/python-modules/django_silk { };
++  django-silk = callPackage ../development/python-modules/django-silk { };
  
-   django-oauth-toolkit = callPackage ../development/python-modules/django-oauth-toolkit { };
+   django-simple-captcha = callPackage ../development/python-modules/django-simple-captcha { };
  
