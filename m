@@ -1,27 +1,33 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
-Date: Tue, 25 Jul 2023 08:01:26 +0000
-Message-ID: <238378.rc1273154350@nixpkgs.nixlore.dev>
-In-Reply-To: <238378.rc1272414936@nixpkgs.nixlore.dev>
-References: <238378@nixpkgs.nixlore.dev> <238378.rc1272414936@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 15:08:30 +0000
+Message-ID: <238378.rc1273700445@nixpkgs.nixlore.dev>
+In-Reply-To: <238378.patch.67424e70c8a9@nixpkgs.nixlore.dev>
+References: <238378@nixpkgs.nixlore.dev> <238378.patch.67424e70c8a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1273154350
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1273700445
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/omorfi/default.nix b/pkgs/development/python-modules/omorfi/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/libraries/hfst-ospell/default.nix b/pkgs/development/libraries/hfst-ospell/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
+> +, autoreconfHook
+> +, fetchFromGitHub
+> +, icu
+> +, libarchive
+> +, pkg-config
+> +}:
 > +
-> +  sourceRoot = "source/src/python";
-> +
-> +  propagatedBuildInputs = [
-> +    hfst
-> +  ];
-> +
-> +  # Fixes some improper import paths
+> +stdenv.mkDerivation rec {
 
-Those tests are already runnable in the `checkPhase` of `omorfi`
+I think we should use the `finalAttrs` pattern here.
+
+Since this is your first PR, let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
