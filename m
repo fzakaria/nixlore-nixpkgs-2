@@ -1,19 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpx: 1.3.3 -> 1.3.4
-Date: Tue, 25 Jul 2023 09:54:05 +0000
-Message-ID: <245346.c1649501041@nixpkgs.nixlore.dev>
-In-Reply-To: <245346@nixpkgs.nixlore.dev>
-References: <245346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] stdenv: add `stdenv.isAvailable pkg`
+Date: Tue, 25 Jul 2023 09:54:37 +0000
+Message-ID: <245322.rc1273293738@nixpkgs.nixlore.dev>
+In-Reply-To: <245322.patch.4141be04fe0f@nixpkgs.nixlore.dev>
+References: <245322@nixpkgs.nixlore.dev> <245322.patch.4141be04fe0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245346#issuecomment-1649501041
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#discussion_r1273293738
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -398,7 +403,10 @@ let
+>    # Example:
+>    #   meta = checkMeta.commonMeta { inherit validity attrs pos references; };
+>    #   validity = checkMeta.assertValidity { inherit meta attrs; };
+> -  commonMeta = { validity, attrs, pos ? null, references ? [ ] }:
+> +  commonMeta = { validity, attrs, pos ? null, references ? [ ]
+> +               , referencesOnBuild ? [ ]
+> +               , referencesOnHost ? [ ]
+> +               }:
 
-  1 package built:
+```suggestion
+  commonMeta =
+    { validity
+    , attrs
+    , pos ? null
+    , references ? [ ]
+    , referencesOnBuild ? [ ]
+    , referencesOnHost ? [ ]
+    }:
+```
 
-- httpx
+I usually try not to nit too much on code style until RFC 101 solves this once and for all, but vertical alignment like that is a tough sell
