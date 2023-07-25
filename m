@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-plugin-git: init at 2.1.0
-Date: Tue, 25 Jul 2023 13:38:49 +0000
-Message-ID: <245200.c1649866329@nixpkgs.nixlore.dev>
-In-Reply-To: <245200@nixpkgs.nixlore.dev>
-References: <245200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alsa-scarlett-gui: fixed desktop entry
+Date: Tue, 25 Jul 2023 13:40:52 +0000
+Message-ID: <245260.rc1273565089@nixpkgs.nixlore.dev>
+In-Reply-To: <245260.patch.6966289136de@nixpkgs.nixlore.dev>
+References: <245260@nixpkgs.nixlore.dev> <245260.patch.6966289136de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245200#issuecomment-1649866329
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245260#discussion_r1273565089
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/alsa-scarlett-gui/default.nix b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
+> @@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
+>    sourceRoot = "source/src";
+>    nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
+>    buildInputs = [ gtk4 alsa-lib ];
+> +  postInstall = ''
+> +      sed -Ei "s/(Exec\s?=\s?).*/\1alsa-scarlett-gui\nTryExec=alsa-scarlett-gui/" $out/share/applications/vu.b4.${pname}.desktop
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1031
+From what I remember, can't find the exact comment in one of my MR/or where I participated substituteInPlace is preferred over sed, but will leave it to the merger if it's needed as I don't have merge permissions ✌🏻
