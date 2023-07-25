@@ -1,35 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zerotierone: only include iproute2 on linux
-Date: Tue, 25 Jul 2023 12:16:17 +0000
-Message-ID: <245374.patch.e99e032c2ea3@nixpkgs.nixlore.dev>
-In-Reply-To: <245374@nixpkgs.nixlore.dev>
-References: <245374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vim: add a utility plugin, a few themes and bump the rest
+Date: Tue, 25 Jul 2023 12:17:22 +0000
+Message-ID: <245275.rc1273444235@nixpkgs.nixlore.dev>
+In-Reply-To: <245275.patch.64bb20559cf4@nixpkgs.nixlore.dev>
+References: <245275@nixpkgs.nixlore.dev> <245275.patch.64bb20559cf4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245374/commits/e99e032c2ea3833531a01951efa0068364182b1a
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245275#discussion_r1273444235
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/zerotierone/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -1307,8 +1307,8 @@ final: prev:
+>      src = fetchFromGitHub {
+>        owner = "p00f";
+>        repo = "clangd_extensions.nvim";
+> -      rev = "b41da6b0838bd07d1d241f6bc09d054dc5f551fd";
+> -      sha256 = "04q642hjifrnhffb6vzg2km2vvw3fvghr9rh7l9s37ja4m3g2n3v";
+> +      rev = "4a822fca87c40099a4e8b27f396e7b24114b60d0";
+> +      sha256 = "1jw9hrb4577vn6yx037bd7diklcpkajasw7mv70mdwlxckdvvn02";
 
-diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-index 40901804e972..fdf35471013e 100644
---- a/pkgs/tools/networking/zerotierone/default.nix
-+++ b/pkgs/tools/networking/zerotierone/default.nix
-@@ -59,10 +59,11 @@ in stdenv.mkDerivation {
-     rustc
-   ];
-   buildInputs = [
--    iproute2
-     lzo
-     openssl
-     zlib
-+  ] ++ lib.optional stdenv.isLinux [
-+    iproute2
-   ];
- 
-   enableParallelBuilding = true;
+Can the scripts be updated to use SRI hashes?
+
+Not for now, but in a future PR.
