@@ -1,15 +1,34 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "exyi" <exyi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] nixos/paperless: use toShellVars for paperless-manage
-Date: Tue, 25 Jul 2023 10:42:37 +0000
-Message-ID: <245362.merged.1690281757@nixpkgs.nixlore.dev>
-In-Reply-To: <245362@nixpkgs.nixlore.dev>
-References: <245362@nixpkgs.nixlore.dev>
+Subject: `services.prometheus.exporters.collectd.collectdBinary.authFile` doesn't work
+Date: Tue, 25 Jul 2023 10:43:03 +0000
+Message-ID: <245364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245362
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245364
+X-GitHub-Login: exyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 3e0779ce103122aa446f480047dbe6fa43838bf8.
+### Describe the bug
+
+`services.prometheus.exporters.collectd.collectdBinary.authFile` option does not affect anything. The config option is unused by the code.
+
+### Steps To Reproduce
+
+Use `services.prometheus.exporters.collectd.collectdBinary.authFile = "some-file"`. It does not use the file.
+
+### Expected behavior
+
+It should add `-collectd.auth-file` to the collectd executable. Alternatively, the option should be removed
+
+### Additional context
+
+#75884 was an unsuccessful  attempt to fix it
+
+### Notify maintainers
+
+@WilliButz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245364
