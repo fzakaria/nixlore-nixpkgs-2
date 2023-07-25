@@ -1,41 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bitwarden-cli: 2023.5.0 -> 2023.7.0
-Date: Tue, 25 Jul 2023 18:25:27 +0000
-Message-ID: <245423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bitwarden-cli: 2023.5.0 -> 2023.7.0
+Date: Tue, 25 Jul 2023 18:25:28 +0000
+Message-ID: <245423.patch.8c8d1164de84@nixpkgs.nixlore.dev>
+In-Reply-To: <245423@nixpkgs.nixlore.dev>
+References: <245423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245423/commits/8c8d1164de84808c61a233ead50e1ee27f78a0a5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://github.com/bitwarden/clients/compare/cli-v2023.5.0...cli-v2023.7.0
 
 Changelog: https://github.com/bitwarden/clients/releases/tag/cli-v2023.7.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245423
-base-commit: 5825210d3f9b86d377d1407577df04f669cc0528
+ pkgs/tools/security/bitwarden/cli.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/bitwarden/cli.nix b/pkgs/tools/security/bitwarden/cli.nix
+index 715811046d7a..b2953bc4c358 100644
+--- a/pkgs/tools/security/bitwarden/cli.nix
++++ b/pkgs/tools/security/bitwarden/cli.nix
+@@ -11,16 +11,16 @@ let
+   buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_18; };
+ in buildNpmPackage' rec {
+   pname = "bitwarden-cli";
+-  version = "2023.5.0";
++  version = "2023.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "cli-v${version}";
+-    hash = "sha256-ELKpGSY4ZbgSk4vJnTiB+IOa8RQU8Ahy3A1mYsKtthU=";
++    hash = "sha256-Xnfjp+qRJWvxvgSODbajLxYsP2DtOYK9CXBMfIn+qwA=";
+   };
+ 
+-  npmDepsHash = "sha256-G8DEYPjEP3L4s0pr5n2ZTj8kkT0E7Po1BKhZ2hUdJuY=";
++  npmDepsHash = "sha256-vz7erDhh3BpHNadPwIXkD2PRCnbxM7e7lE0rvBEXGyc=";
+ 
+   nativeBuildInputs = [
+     python3
