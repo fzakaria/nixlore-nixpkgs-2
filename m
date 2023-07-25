@@ -1,27 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init: chromium darwin
-Date: Tue, 25 Jul 2023 21:18:47 +0000
-Message-ID: <244152.rc1274130982@nixpkgs.nixlore.dev>
-In-Reply-To: <244152.rc1271353788@nixpkgs.nixlore.dev>
-References: <244152@nixpkgs.nixlore.dev> <244152.rc1271353788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: revert #221707 if stdenv.hostPlatform.isPower
+Date: Tue, 25 Jul 2023 21:56:34 +0000
+Message-ID: <244436.c1650615427@nixpkgs.nixlore.dev>
+In-Reply-To: <244436@nixpkgs.nixlore.dev>
+References: <244436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1274130982
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244436#issuecomment-1650615427
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/extract-darwin-app/default.nix b/pkgs/build-support/extract-darwin-app/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +
-> +    installPhase = ''
-> +    appDir="$out/Applications/${appName}.app"
-> +    binDir="$appDir"/Contents/MacOS
-> +
-> +    mkdir -p $out/bin
-> +    if [[ "${toString isDmg}" = "1" ]] ; then
-> +      # .dmg uses sourceRoot, which means PWD is already in the sourceRoot
+This PR still doesnt fix `pkgsCross.powernv.linux`.
 
-Just setting `sourceRoot = "."` should work. It only makes passing an app as the source slightly harder but I don't think that'd be a common case?
+Current best hope is https://github.com/NixOS/nixpkgs/pull/245449
