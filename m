@@ -1,40 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] linux: 6.1.40 -> 6.1.41
-Date: Tue, 25 Jul 2023 06:17:36 +0000
-Message-ID: <245324.patch.db0f37a15c06@nixpkgs.nixlore.dev>
-In-Reply-To: <245324@nixpkgs.nixlore.dev>
-References: <245324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubergrunt: 0.11.3 -> 0.12.0
+Date: Tue, 25 Jul 2023 06:17:37 +0000
+Message-ID: <245315.merged.1690265857@nixpkgs.nixlore.dev>
+In-Reply-To: <245315@nixpkgs.nixlore.dev>
+References: <245315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245324/commits/db0f37a15c062a01befa06a74cae17bf54f47282
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245315
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04141e9828f4ad2db272f1aaca5a5ec5bc4f9247)
----
- pkgs/os-specific/linux/kernel/linux-6.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
-index c8ecfc95f355..7fade741a748 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.1.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.1.40";
-+  version = "6.1.41";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "1w474pia4pxz4qbfai27ary1y1h2fnn7kvx7yz7wszd0jwhzrsj3";
-+    sha256 = "1dqbawgcpwxszqqnf7a66db8xlldxnr4f3sqlq42l1gaiskhja1i";
-   };
- } // (args.argsOverride or { }))
+Merged into master as d74d69fce4cf7313159c7b89a46db6dd01431fc6.
