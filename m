@@ -1,15 +1,33 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: 20230625 -> unstable-2023-07-24, sync with master
-Date: Tue, 25 Jul 2023 06:22:51 +0000
-Message-ID: <245325.merged.1690266171@nixpkgs.nixlore.dev>
-In-Reply-To: <245325@nixpkgs.nixlore.dev>
-References: <245325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] haskell.packages.ghc96: Build fixes
+Date: Tue, 25 Jul 2023 06:28:00 +0000
+Message-ID: <245326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245325
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245326
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as ccca29bdb4e253d08b96ec0ab5d2255bfdbd63dd.
+These are Haskell package overrides to make various things build under ghc962.
+
+This branch is based on `haskell-updates` (#240387), cc: @maralorn @cdepillabout.
+
+I am testing the build on `x86_64-linux` with this expression:
+
+```nix
+(import ./default.nix {}).haskell.packages.ghc96.ghcWithHoogle (hp: with hp; [
+  turtle
+  shake
+  taffybar
+  xmonad
+  servant
+  servant-lucid
+  servant-swagger
+])
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245326
+base-commit: 277bf961c323b6cde46932cc9308135d0687af95
