@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] maintainers/scripts/instantiate-constitutents.sh: init
-Date: Tue, 25 Jul 2023 22:29:54 +0000
-Message-ID: <221540.rc1274180166@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 22:31:19 +0000
+Message-ID: <221540.rc1274180886@nixpkgs.nixlore.dev>
 In-Reply-To: <221540.rc1274156348@nixpkgs.nixlore.dev>
 References: <221540@nixpkgs.nixlore.dev> <221540.rc1274156348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221540#discussion_r1274180166
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221540#discussion_r1274180886
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +if [ ! "$#" -eq 3 ]; then
 > +    cat << EOF
 
-Not sure why this matters but my `bash`-fu is probably not as strong as yours :)
+Makes the heredoc be treated literally. Otherwise the backticks would be interpreted as command substitutions
