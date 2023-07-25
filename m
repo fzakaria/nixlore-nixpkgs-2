@@ -1,25 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlboiler-crbd: init at unstable-2022-06-12
-Date: Tue, 25 Jul 2023 11:10:44 +0000
-Message-ID: <198261.rc1273375424@nixpkgs.nixlore.dev>
-In-Reply-To: <198261.rc1273306054@nixpkgs.nixlore.dev>
-References: <198261@nixpkgs.nixlore.dev> <198261.rc1273306054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protoc-gen-twirp_typescript: updated to latest (last) version
+Date: Tue, 25 Jul 2023 11:12:43 +0000
+Message-ID: <198269.r1545216305@nixpkgs.nixlore.dev>
+In-Reply-To: <198269@nixpkgs.nixlore.dev>
+References: <198269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198261#discussion_r1273375424
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198269#pullrequestreview-1545216305
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/sqlboiler-crdb/default.nix b/pkgs/development/tools/database/sqlboiler-crdb/default.nix
-> @@ -0,0 +1,25 @@
-> +{ buildGoModule, fetchFromGitHub, lib }:
-> +
-> +buildGoModule rec {
-> +  pname = "sqlboiler-crbd";
-> +  version = "7b35c4d19c05fdc53d1efdcc074f20ee6b56f340";
+Nice to hear that :D 
 
-> I don't see this version tagged in the repo, is this shorthand for 'latest commit as of date x'? (a quick online search was not helpful :))
+You are almost done, https://github.com/NixOS/nixpkgs/pull/198269/commits/9218d1700a7b2fbe1b50e711495b2a3bd8d0806f also includes the actual package update please make it only include the changes to `maintainers/maintainer-list.nix`
 
-You are correct, I gave you bad review, because I read the expression from end to start.
+The easiest way to fix this is probably to do a `git reset --mixed 9fadaa2576d10be07f48c9a5eaa02579f2339354` and then `git add maintainers/maintainer-list.nix` and git commit -m "maintainers: add dgollings" and then add the other changes and also do a new commit for them.
