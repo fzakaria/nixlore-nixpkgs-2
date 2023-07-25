@@ -1,15 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/fonts: rename fonts.fonts option to fonts.packages, other cleanups
-Date: Tue, 25 Jul 2023 07:49:25 +0000
-Message-ID: <244332.merged.1690271365@nixpkgs.nixlore.dev>
-In-Reply-To: <244332@nixpkgs.nixlore.dev>
-References: <244332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
+Date: Tue, 25 Jul 2023 08:01:33 +0000
+Message-ID: <244326.r1544869515@nixpkgs.nixlore.dev>
+In-Reply-To: <244326@nixpkgs.nixlore.dev>
+References: <244326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244332
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#pullrequestreview-1544869515
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46df012d2a0a49d6c9ad8852f9a376622e3376ab.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
