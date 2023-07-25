@@ -1,44 +1,24 @@
-From: "propet" <propet@users.noreply.github.com>
+From: "davidedapelo" <davidedapelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kingstvis: init at 3.6.1
-Date: Tue, 25 Jul 2023 10:02:43 +0000
-Message-ID: <243315.rc1273303139@nixpkgs.nixlore.dev>
-In-Reply-To: <243315.rc1271573397@nixpkgs.nixlore.dev>
-References: <243315@nixpkgs.nixlore.dev> <243315.rc1271573397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Tensorflow, tensorboard, tensorboard-data-server
+Date: Tue, 25 Jul 2023 10:20:47 +0000
+Message-ID: <243066.rc1273321780@nixpkgs.nixlore.dev>
+In-Reply-To: <243066.rc1261103754@nixpkgs.nixlore.dev>
+References: <243066@nixpkgs.nixlore.dev> <243066.rc1261103754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243315#discussion_r1273303139
-X-GitHub-Login: propet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243066#discussion_r1273321780
+X-GitHub-Login: davidedapelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kingstvis/default.nix b/pkgs/applications/science/electronics/kingstvis/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    url = "http://res.kingst.site/kfs/KingstVIS_v${version}.tar.gz";
-> +    hash = "sha256-eZJ3RZWdmNx/El3Hh5kUf44pIwdvwOEkRysYBgUkS18=";
-> +  };
-> +
-> +in
-> +
-> +buildFHSEnv {
-> +  inherit name;
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -98,7 +98,7 @@ let
+>  
+>    tfFeature = x: if x then "1" else "0";
+>  
+> -  version = "2.11.1";
 
-Can't add both "name" and pname+version
-```sh
-error: assertion '(((pname != null) || (version != null)) -> ((name == null) && (pname != null)))' failed
-
-       at /nix/store/ikxgkyxy4zqzlazj03jshl5rjfd7kxcx-source/pkgs/build-support/build-fhsenv-bubblewrap/default.nix:30:1:
-
-           29|
-           30| assert (pname != null || version != null) -> (name == null && pname != null); # You must declare either a name or pname + version (preferred).
-             | ^
-           31|
-```
-
-Doing 
-```nix
-name = "${pname}-${version}";
-```
-will produce an executable named "kingstvis-3.6.1".
-Is that ok?
+I do not have much choice, that's the package I need.
+I rewrote the history.
+Now, on the issue above - it seems it is trying to downlod from a couple of links that do not exist. Does anyone know how to get to the lines generating that instruction? A simple `grep -r` with the commit code across the whole `nixpkgs` does not return anything
