@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonfire-nvr: init at 0.7.6
-Date: Mon, 24 Jul 2023 22:52:47 +0000
-Message-ID: <243261.merged.1690239167@nixpkgs.nixlore.dev>
-In-Reply-To: <243261@nixpkgs.nixlore.dev>
-References: <243261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightgbm: 3.3.5 -> 4.1.0
+Date: Tue, 25 Jul 2023 00:35:58 +0000
+Message-ID: <243385.c1648800031@nixpkgs.nixlore.dev>
+In-Reply-To: <243385@nixpkgs.nixlore.dev>
+References: <243385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243385#issuecomment-1648800031
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0a7ba022ef00e015aaf87ae14432d8f6662f0c4.
+Sorry for the late response.
+I think it is good to use the same source to be able to update at the same time.
+Can we add `-D__BUILD_FOR_PYTHON=ON` to cmakeFlags to build?
