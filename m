@@ -1,12 +1,12 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/29] sourcehut.listssrht: 0.51.11 -> 0.57.8
-Date: Tue, 25 Jul 2023 14:31:14 +0000
-Message-ID: <245394.patch.b0fb4dc3a9bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/29] sourcehut.mansrht: 0.15.26 -> 0.16.1
+Date: Tue, 25 Jul 2023 14:31:15 +0000
+Message-ID: <245394.patch.30054093c9f0@nixpkgs.nixlore.dev>
 In-Reply-To: <245394@nixpkgs.nixlore.dev>
 References: <245394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/b0fb4dc3a9bd487e0543e77fdc595472e1137ef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/30054093c9f080b8dcb6022b384824ff1dbebc61
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,63 +14,59 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- .../version-management/sourcehut/lists.nix      | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ .../version-management/sourcehut/man.nix      | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/lists.nix b/pkgs/applications/version-management/sourcehut/lists.nix
-index b875a46fcafa..0f4530d24e88 100644
---- a/pkgs/applications/version-management/sourcehut/lists.nix
-+++ b/pkgs/applications/version-management/sourcehut/lists.nix
-@@ -3,32 +3,31 @@
- , buildGoModule
+diff --git a/pkgs/applications/version-management/sourcehut/man.nix b/pkgs/applications/version-management/sourcehut/man.nix
+index dadc508edd86..e88f7338ee3c 100644
+--- a/pkgs/applications/version-management/sourcehut/man.nix
++++ b/pkgs/applications/version-management/sourcehut/man.nix
+@@ -1,22 +1,35 @@
+ { lib
+ , fetchFromSourcehut
++, buildGoModule
  , buildPythonPackage
  , srht
--, asyncpg
- , aiosmtpd
-+, asyncpg
  , pygit2
- , emailthreads
--, redis
  , python
- , unzip
++, unzip
  }:
  
  buildPythonPackage rec {
-   pname = "listssrht";
--  version = "0.51.11";
-+  version = "0.57.8";
+   pname = "mansrht";
+-  version = "0.15.26";
++  version = "0.16.1";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "lists.sr.ht";
+     repo = "man.sr.ht";
      rev = version;
--    sha256 = "sha256-Qb70oOazZfmHpC5r0oMYCFdvfAeKbq3mQA8+M56YYnY=";
-+    sha256 = "sha256-nQZRSTAyTWxcPHrRVCZ5TgcrNgrlxBFc1vRds0cQwA0=";
+-    sha256 = "sha256-5xZH6DrTXMdWd26OGICp7lZ/QDjACIa7zNUJHB7jzGo=";
++    sha256 = "sha256-94G9/Kzt1gaQ2CaXtsJYCB6W5OTdn27XhVdpNJ9a5cE=";
    };
  
-   listssrht-api = buildGoModule ({
-     inherit src version;
-     pname = "listssrht-api";
-     modRoot = "api";
--    vendorHash = "sha256-xnmMkRSokbhWD+kz0XQ9AinYdm6/50FRBISURPvlzD0=";
--  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
-+    vendorHash = "sha256-E5Zzft9ANJT/nhhCuenZpdo3t9QYLmA+AyDyrbGectE=";
++  postPatch = ''
++    substituteInPlace Makefile --replace "all: api" ""
++  '';
++
++  mansrht-api = buildGoModule ({
++    inherit src version;
++    pname = "mansrht-api";
++    modRoot = "api";
++    vendorHash = "sha256-K5EmZ4U+xItTR85+SCwhwg5KUGLkKHo9Nr2pkvmJpfo=";
 +  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.20"; });
- 
-   postPatch = ''
-     substituteInPlace Makefile \
-@@ -37,11 +36,11 @@ buildPythonPackage rec {
- 
++
    propagatedBuildInputs = [
      srht
--    pygit2
--    asyncpg
-     aiosmtpd
-+    asyncpg
-+    pygit2
-+    # Unofficial dependency
-     emailthreads
--    redis
-   ];
+     pygit2
+@@ -27,6 +40,10 @@ buildPythonPackage rec {
+     export SRHT_PATH=${srht}/${python.sitePackages}/srht
+   '';
  
-   preBuild = ''
++  postInstall = ''
++    ln -s ${mansrht-api}/bin/api $out/bin/mansrht-api
++  '';
++
+   pythonImportsCheck = [ "mansrht" ];
+ 
+   meta = with lib; {
