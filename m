@@ -1,22 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fanout: init fanout oneshot module
-Date: Tue, 25 Jul 2023 00:44:13 +0000
-Message-ID: <245246.rc1272884116@nixpkgs.nixlore.dev>
-In-Reply-To: <245246.patch.1f222c38d442@nixpkgs.nixlore.dev>
-References: <245246@nixpkgs.nixlore.dev> <245246.patch.1f222c38d442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules/mk*Module: give resulting modules meaningful keys
+Date: Tue, 25 Jul 2023 00:44:33 +0000
+Message-ID: <245274.r1544464022@nixpkgs.nixlore.dev>
+In-Reply-To: <245274@nixpkgs.nixlore.dev>
+References: <245274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245246#discussion_r1272884116
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245274#pullrequestreview-1544464022
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/fanout.nix b/nixos/modules/config/fanout.nix
-> @@ -0,0 +1,50 @@
-> +{ config, lib, pkgs, ... }:
-> +with lib;
+Changes requested.
 
-```suggestion
-
-```
+Needs some tests
