@@ -1,24 +1,19 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-ea: 3702 -> 3783, yuzu-mainline: 1475 -> 1513
-Date: Tue, 25 Jul 2023 06:56:51 +0000
-Message-ID: <243777.rc1273085064@nixpkgs.nixlore.dev>
-In-Reply-To: <243777.rc1272838863@nixpkgs.nixlore.dev>
-References: <243777@nixpkgs.nixlore.dev> <243777.rc1272838863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.tp_smapi: fix build for 6.4+
+Date: Tue, 25 Jul 2023 07:02:27 +0000
+Message-ID: <243933.c1649240747@nixpkgs.nixlore.dev>
+In-Reply-To: <243933@nixpkgs.nixlore.dev>
+References: <243933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243777#discussion_r1273085064
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243933#issuecomment-1649240747
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/yuzu/generic.nix b/pkgs/applications/emulators/yuzu/generic.nix
-> @@ -111,6 +111,11 @@ in stdenv.mkDerivation {
->    # making the build fail, as that path does not exist
->    dontFixCmake = true;
->  
-> +  postPatch =  ''
-> +    substituteInPlace     externals/Vulkan-Headers/CMakeLists.txt \
-> +      --replace "add_library(Vulkan::Headers ALIAS Vulkan-Headers)" ""
+@cmm Greetings,  I do appogise and appreciate how unrewarding it must feel.
 
-Originally I tried only setting the cmake flag, but it was not enough. Another option could be overriding the checked version, but that will require some regex mumbo-jumbo.
+I do usually search existing PRs. In this instance the issue was created after your PR and therefore I didn't think it's likely for PR to already exist.
+
+I will try to do better next time.
