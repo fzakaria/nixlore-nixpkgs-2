@@ -1,15 +1,25 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker fails to run containers
-Date: Tue, 25 Jul 2023 20:18:20 +0000
-Message-ID: <244159.closed.1690316300@nixpkgs.nixlore.dev>
-In-Reply-To: <244159@nixpkgs.nixlore.dev>
-References: <244159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init: chromium darwin
+Date: Tue, 25 Jul 2023 20:38:07 +0000
+Message-ID: <244152.rc1274097015@nixpkgs.nixlore.dev>
+In-Reply-To: <244152.rc1271353451@nixpkgs.nixlore.dev>
+References: <244152@nixpkgs.nixlore.dev> <244152.rc1271353451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244159
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1274097015
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/networking/browsers/chromium-bin/default.nix b/pkgs/applications/networking/browsers/chromium-bin/default.nix
+> @@ -0,0 +1,8 @@
+> +{
+> +  callPackage,
+> +  stdenv,
+> +}:
+> +if stdenv.isDarwin
+> +then callPackage ./darwin.nix {}
+> +else throw "chromium-bin has not been packaged for linux. use chromium instead"
+
+Most any package expression will do as an example. It's just either not including a platform in `meta.platforms` or including it but adding it to `meta.broken` too.
