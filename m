@@ -1,27 +1,29 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] stdenv: add `stdenv.isAvailable pkg`
-Date: Tue, 25 Jul 2023 10:25:58 +0000
-Message-ID: <245322.rc1273327218@nixpkgs.nixlore.dev>
-In-Reply-To: <245322.rc1273286819@nixpkgs.nixlore.dev>
-References: <245322@nixpkgs.nixlore.dev> <245322.rc1273286819@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 10:26:29 +0000
+Message-ID: <245322.c1649555042@nixpkgs.nixlore.dev>
+In-Reply-To: <245322@nixpkgs.nixlore.dev>
+References: <245322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#discussion_r1273327218
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#issuecomment-1649555042
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -453,4 +507,16 @@ let
-> [...]
->    };
->  
-> +  # Given a list of values which do not contain functions, return
-> +  # another list with duplicates removed, in undefined but
-> +  # deterministic order.
-> +  #
-> +  # TODO: possibly move into /lib/
-> +  internStringifiable = list:
+> Since it looks like you touched that code so you might know, why is `assertValidity` having both `attrs` and `meta` parameters? What's the difference between `attrs.meta` and `meta`?
 
-If this function can easily be expressed using existing `lib` functions then this should be done, and any optimizations done here should be put into lib instead. Maybe see also #239722 and #244187
+Oh man was this frustrating.
+
+`attrs` is whatever was passed to `mkDerivation`.  It contains only what was passed in to `mkDerivation`, not anything that gets added to it.
+
+`meta` is the final `meta` of the resulting derivation; it contains everything.
+
+So for example, `attrs.meta.validity` doesn't (or shouldn't!) exist.  `meta.validity` does exist.
+
+The reason why `attrs` has to be passed in is to prevent infinite recursion (which I was bitten by several times while writing this PR).  While you're creating the final `meta` attrset sometimes you need to reference "the `meta` that was passed to `mkDerivation`, prior to anything being added to it" because if you use the final `meta` you'll end up depending on your own results.
+
+This is mainly because `check-meta.nix` uses a lot of `} // if x then {` constructions, and Nix attrsets are lazy in their attrvalues *but are strict in their attrnames*.
+
+We could probably make this into a lot less of a footgun by arranging things so that the attrnames of `meta` (and its sub-attrsets) are fixed and don't depend in any way on the attrset passed to `mkDerivation`.
