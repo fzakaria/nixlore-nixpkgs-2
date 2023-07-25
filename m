@@ -1,18 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxKernel.packages.tp_smapi: fix build for 6.4+
-Date: Tue, 25 Jul 2023 07:29:59 +0000
-Message-ID: <243933.c1649278237@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 07:36:46 +0000
+Message-ID: <243933.c1649291827@nixpkgs.nixlore.dev>
 In-Reply-To: <243933@nixpkgs.nixlore.dev>
 References: <243933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243933#issuecomment-1649278237
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243933#issuecomment-1649291827
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cmm actually I do remember looking for past PRs, not to check if there was one already oppend, but to check who merged those in the past, to see who I can ask for review
-
-and because your PR doesnt match attrbute name it doesnt show up 
-https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+tp_smapi
+Huh.  Indeed, Github mangled the PR subject (which I missed) and apparently does not take branch names and commit messages into account when searching.  Lesson learned!
