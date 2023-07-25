@@ -1,40 +1,35 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpv: fix build with clang 16 and on x86_64-darwin
-Date: Tue, 25 Jul 2023 22:04:44 +0000
-Message-ID: <245452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpv: use the Swift stdenv on Darwin
+Date: Tue, 25 Jul 2023 22:04:45 +0000
+Message-ID: <245452.patch.4d002bf124e8@nixpkgs.nixlore.dev>
+In-Reply-To: <245452@nixpkgs.nixlore.dev>
+References: <245452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245452/commits/4d002bf124e87b7e6cee9e064627256f176e40e5
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-mpv was failing to build with the clang 16 stdenv because clang 16 changes `arm_neon.h` in a way that’s not compatible with the clang 15 used by Swift. Switching to Swift’s stdenv fixes that problem and also allows mpv to build on x86_64-darwin. The deployment target is set to 10.15 to ensure that x86_64-darwin also uses the system Swift libraries.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes an issue where headers from the stdenv’s clang are being used
+by Swift’s clang. That does not cause issues when the stdenv on Darwin
+uses clang 11, but the build will fail on aarch64-darwin with a stdenv
+that uses clang 16 (due to changes in `arm_neon.h` that are not
+compatible with clang 15).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245452
-base-commit: 27aa2418a5cd0419e0c8327aea58ac6a4b77ee34
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 078253a87721..11fea5bad900 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33515,6 +33515,7 @@ with pkgs;
+   } // (config.mplayer or {}));
+ 
+   mpv-unwrapped = darwin.apple_sdk_11_0.callPackage ../applications/video/mpv {
++    stdenv = if stdenv.isDarwin then swiftPackages.stdenv else stdenv;
+     inherit lua;
+   };
+ 
