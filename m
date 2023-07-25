@@ -1,26 +1,26 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pantheon.elementary-tasks: 6.3.1 -> 6.3.2
-Date: Tue, 25 Jul 2023 02:46:09 +0000
-Message-ID: <245289.patch.1ad62e1b314b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pantheon.elementary-calendar: 6.1.2 -> 7.0.0
+Date: Tue, 25 Jul 2023 02:46:10 +0000
+Message-ID: <245289.patch.eda2ca13b38b@nixpkgs.nixlore.dev>
 In-Reply-To: <245289@nixpkgs.nixlore.dev>
 References: <245289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245289/commits/1ad62e1b314be2399059f8313ab5a2ed6e47bb71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245289/commits/eda2ca13b38b23f58f64576aaeed4ceec62deb0c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/tasks/releases/tag/6.3.2
+https://github.com/elementary/calendar/releases/tag/7.0.0
 ---
- .../pantheon/apps/elementary-tasks/default.nix   | 16 ++++------------
+ .../apps/elementary-calendar/default.nix         | 16 ++++------------
  1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
-index bba8fb4a7237..d33242b77df2 100644
---- a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+index 8f38558e93f2..4f50def6cbd6 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
 @@ -1,7 +1,6 @@
  { lib
  , stdenv
@@ -29,7 +29,7 @@ index bba8fb4a7237..d33242b77df2 100644
  , nix-update-script
  , meson
  , ninja
-@@ -19,28 +18,20 @@
+@@ -20,28 +19,20 @@
  , libgee
  , libhandy
  , libical
@@ -37,31 +37,31 @@ index bba8fb4a7237..d33242b77df2 100644
  }:
  
  stdenv.mkDerivation rec {
-   pname = "elementary-tasks";
--  version = "6.3.1";
-+  version = "6.3.2";
+   pname = "elementary-calendar";
+-  version = "6.1.2";
++  version = "7.0.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "tasks";
+     repo = "calendar";
      rev = version;
--    sha256 = "sha256-b8KUlfpZxRFDiBjgrV/4XicCcEw2fWaN78NaOq6jQBk=";
-+    sha256 = "sha256-6Vwx+NRVGDqZzN5IVk4cQxGjSkYwrrNhUVoB8TRo28U=";
+-    sha256 = "sha256-psUVgl/7pmmf+8dP8ghBx5C1u4UT9ncXuVYvDJOYeOI=";
++    sha256 = "sha256-qZvSzhLGr4Gg9DSJ638IQRLlPiZkbJUCJ7tZ8ZFZZ1E=";
    };
  
 -  patches = [
--    # Port to libsoup 3
--    # https://github.com/elementary/tasks/pull/345
+-    # build: support evolution-data-server 3.46
+-    # https://github.com/elementary/calendar/pull/758
 -    (fetchpatch {
--      url = "https://github.com/elementary/tasks/commit/22e0d18693932e9eea3d2a22329f845575ce26e6.patch";
--      sha256 = "sha256-nLJlKf4L7G12ZnCo4wezyMRyeAf+Tf0OGHyT8I1ZuDA=";
+-      url = "https://github.com/elementary/calendar/commit/62c20e5786accd68b96c423b04e32c043e726cac.patch";
+-      sha256 = "sha256-xatxoSwAIHiUA03vvBdM8HSW27vhPLvAxEuGK0gLiio=";
 -    })
 -  ];
 -
    nativeBuildInputs = [
      meson
      ninja
-@@ -61,6 +52,7 @@ stdenv.mkDerivation rec {
+@@ -63,6 +54,7 @@ stdenv.mkDerivation rec {
      libgee
      libhandy
      libical
