@@ -1,17 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] ax25-tools: set localstatedir to /var/lib
-Date: Tue, 25 Jul 2023 04:00:47 +0000
-Message-ID: <245290.r1544596878@nixpkgs.nixlore.dev>
-In-Reply-To: <245290@nixpkgs.nixlore.dev>
-References: <245290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.sym: disable tests
+Date: Tue, 25 Jul 2023 04:05:20 +0000
+Message-ID: <245174.c1649068791@nixpkgs.nixlore.dev>
+In-Reply-To: <245174@nixpkgs.nixlore.dev>
+References: <245174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245290#pullrequestreview-1544596878
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245174#issuecomment-1649068791
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+Seems reasonable, thanks!
