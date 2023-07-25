@@ -1,119 +1,61 @@
-From: "figsoda" <figsoda@pm.me>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pkgs/tools/inputmethods: remove dead code
-Date: Tue, 25 Jul 2023 15:05:21 +0000
-Message-ID: <245401.patch.2a92a5f4fb4b@nixpkgs.nixlore.dev>
-In-Reply-To: <245401@nixpkgs.nixlore.dev>
-References: <245401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: disable native compilation when cross-compiling
+Date: Tue, 25 Jul 2023 15:07:30 +0000
+Message-ID: <245402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245401/commits/2a92a5f4fb4b338183b2fadf05a062ae59e98adb
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245402
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix                | 4 ++--
- pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix  | 1 -
- pkgs/tools/inputmethods/ibus-engines/ibus-libthai/default.nix | 2 +-
- pkgs/tools/inputmethods/input-remapper/default.nix            | 1 -
- pkgs/tools/inputmethods/keyd/default.nix                      | 4 +---
- pkgs/tools/inputmethods/m17n-lib/default.nix                  | 1 -
- pkgs/tools/inputmethods/skk/skk-dicts/default.nix             | 2 +-
- 7 files changed, 5 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-index dce5bd48592c..e58db09f706c 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-@@ -1,4 +1,4 @@
--{ lib, clangStdenv, fetchFromGitHub, fetchurl, fetchpatch, fetchgit
-+{ lib, clangStdenv, fetchFromGitHub, fetchurl, fetchpatch
- , python3Packages, ninja, pkg-config, protobuf, zinnia, qt5, fcitx5
- , jsoncpp, gtest, which, gtk2, unzip, abseil-cpp, breakpad, nixosTests }:
- let
-@@ -24,7 +24,7 @@ let
-     sha256 = "ExS0Cg3rs0I9IOVbZHLt8UEfk8/LmY9oAHPVVlYuTPw=";
-   };
- 
--in clangStdenv.mkDerivation rec {
-+in clangStdenv.mkDerivation {
-   pname = "fcitx5-mozc";
-   version = "2.26.4220.102";
- 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-index 26a50951c016..0cb7d845ed45 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-@@ -5,7 +5,6 @@
- , xorg
- , pkg-config
- , wrapGAppsHook
--, ibus
- , gtk3
- , go
- }:
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-libthai/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-libthai/default.nix
-index afce1acb6d6e..2e322d24a7ad 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-libthai/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-libthai/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, makeWrapper, pkg-config, ibus, gtk3, libthai }:
-+{ lib, stdenv, fetchurl, pkg-config, ibus, gtk3, libthai }:
- 
- stdenv.mkDerivation rec {
-   pname = "ibus-libthai";
-diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
-index 092901e08c30..ff2a7363d90e 100644
---- a/pkgs/tools/inputmethods/input-remapper/default.nix
-+++ b/pkgs/tools/inputmethods/input-remapper/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, python3
- , pkgconfig
- , wrapGAppsHook
- , gettext
-diff --git a/pkgs/tools/inputmethods/keyd/default.nix b/pkgs/tools/inputmethods/keyd/default.nix
-index ba0c05164435..810ade71bb32 100644
---- a/pkgs/tools/inputmethods/keyd/default.nix
-+++ b/pkgs/tools/inputmethods/keyd/default.nix
-@@ -1,8 +1,6 @@
- { stdenv
- , lib
- , fetchFromGitHub
--, cmake
--, pkg-config
- , systemd
- , runtimeShell
- , python3
-@@ -43,7 +41,7 @@ let
-   };
- 
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "keyd";
-   inherit version src;
- 
-diff --git a/pkgs/tools/inputmethods/m17n-lib/default.nix b/pkgs/tools/inputmethods/m17n-lib/default.nix
-index 73d7353894fe..c526f6a844d7 100644
---- a/pkgs/tools/inputmethods/m17n-lib/default.nix
-+++ b/pkgs/tools/inputmethods/m17n-lib/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- , m17n_db
- , autoreconfHook
- , pkg-config
-diff --git a/pkgs/tools/inputmethods/skk/skk-dicts/default.nix b/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
-index bb974fbc8b58..da6074a96a30 100644
---- a/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
-+++ b/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, buildPackages, iconv, skktools }:
-+{ lib, stdenv, fetchurl, iconv, skktools }:
- 
- let
-   # kana to kanji
+Also unmarks Emacs as broken in this build configuration.
+
+Emacs cross compilation is specifically broken with native compilation since it tries to run binaries compiled for the host platform.
+
+Tested these, on build system x86_64-linux, on top of commit 1cfa64e7bd6f4f6d5dc3b28ec3e88139c45b36f8 (current master fails at least armv7l builds because p11-kit fails to compile):
+
+|             | armv7l-linux | aarch64-linux |
+|-------------|--------------|---------------|
+| emacs       | works        | works         |
+| emacs-nox   | works        | works         |
+| emacs29     | OOM          | works         |
+| emacs29-nox | OOM          | works         |
+
+Note that cross-compiling emacs29(-nox) to armv7l fails due to an out of memory error while processing a Lisp file:
+
+> Memory exhausted--use C-x s then exit and restart Emacs
+> Error (auto-save): Auto-saving ja-dic.el: Memory exhausted--use C-x s then exit and restart Emacs
+> make[3]: *** [Makefile:140: ../lisp/leim/ja-dic/ja-dic.el] Error 255
+> make[3]: Leaving directory '/build/source/leim'
+> make[2]: *** [Makefile:170: generate-ja-dic] Error 2
+
+Not sure if cross-compilation is broken specifically here or this is due to running out of address space on a 32-bit arch due to that file being too large in Emacs 29. My guess is the latter, but I don't have a powerful enough armv7l box to test native compilation.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245402
+base-commit: 7ce0abe77d2ace6d6fc43ff7077019e62a77e741
