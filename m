@@ -1,34 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] python310Packages.qcodes: disable timing-sensitive test
-Date: Tue, 25 Jul 2023 20:16:16 +0000
-Message-ID: <245436.patch.7cb5d0503cdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] mailmanPackages: pin to django_3
+Date: Tue, 25 Jul 2023 20:16:17 +0000
+Message-ID: <245436.patch.84f6a6755a08@nixpkgs.nixlore.dev>
 In-Reply-To: <245436@nixpkgs.nixlore.dev>
 References: <245436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436/commits/7cb5d0503cdcf616f2c0ab09827cf31f82f52837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436/commits/84f6a6755a0832ca0e9b22c158a13869f3805132
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qcodes/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/mail/mailman/python.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/qcodes/default.nix b/pkgs/development/python-modules/qcodes/default.nix
-index db565e11d02d..3dd8342ec1cd 100644
---- a/pkgs/development/python-modules/qcodes/default.nix
-+++ b/pkgs/development/python-modules/qcodes/default.nix
-@@ -124,6 +124,11 @@ buildPythonPackage rec {
-     "--durations=20"
-   ];
+diff --git a/pkgs/servers/mail/mailman/python.nix b/pkgs/servers/mail/mailman/python.nix
+index 288e48d814e4..dfd8790302fd 100644
+--- a/pkgs/servers/mail/mailman/python.nix
++++ b/pkgs/servers/mail/mailman/python.nix
+@@ -2,6 +2,8 @@
  
-+  disabledTests = [
-+    # timing sensitive
-+    "test_access_channels_by_slice"
-+  ];
+ python3.override {
+   packageOverrides = self: super: {
++    django = super.django_3;
 +
-   disabledTestPaths = [
-     # depends on qcodes-loop, causing a cyclic dependency
-     "qcodes/tests/dataset/measurement/test_load_legacy_data.py"
+     # does not find tests
+     alembic = super.alembic.overridePythonAttrs (oldAttrs: {
+       doCheck = false;
