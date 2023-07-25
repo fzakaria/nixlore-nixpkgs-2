@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrok: 0.4.0 -> 0.4.2
-Date: Tue, 25 Jul 2023 06:16:13 +0000
-Message-ID: <245311.merged.1690265773@nixpkgs.nixlore.dev>
-In-Reply-To: <245311@nixpkgs.nixlore.dev>
-References: <245311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plugwise: 0.31.7 -> 0.31.8
+Date: Tue, 25 Jul 2023 06:16:44 +0000
+Message-ID: <245313.r1544708806@nixpkgs.nixlore.dev>
+In-Reply-To: <245313@nixpkgs.nixlore.dev>
+References: <245313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245313#pullrequestreview-1544708806
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba86d5a5f8cbf422648f939d8ac891afb962fa4f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
