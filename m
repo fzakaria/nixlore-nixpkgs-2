@@ -1,41 +1,79 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "Sergey Kazenyuk" <kazenyuk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPackages.libretro-nestopia: init at 1.52.0.41
-Date: Tue, 25 Jul 2023 11:21:47 +0000
-Message-ID: <245367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodiPackages.libretro-nestopia: init at 1.52.0.41
+Date: Tue, 25 Jul 2023 11:21:48 +0000
+Message-ID: <245367.patch.40f2137a73bb@nixpkgs.nixlore.dev>
+In-Reply-To: <245367@nixpkgs.nixlore.dev>
+References: <245367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245367/commits/40f2137a73bb4e24fee895a30d7ac4ca3b1e0889
 X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Nintendo - NES / Famicom (Nestopia UE) GameClient for Kodi
-https://github.com/kodi-game/game.libretro.nestopia
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245367
-base-commit: b42359cd74658bdd60cef1081a2ba5ce563f310c
+ .../kodi/addons/libretro-nestopia/default.nix | 31 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  4 ++-
+ 2 files changed, 34 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/video/kodi/addons/libretro-nestopia/default.nix
+
+diff --git a/pkgs/applications/video/kodi/addons/libretro-nestopia/default.nix b/pkgs/applications/video/kodi/addons/libretro-nestopia/default.nix
+new file mode 100644
+index 000000000000..7c6eda2b0043
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/libretro-nestopia/default.nix
+@@ -0,0 +1,31 @@
++{ lib, rel, buildKodiBinaryAddon, fetchFromGitHub, libretro, nestopia }:
++
++buildKodiBinaryAddon rec {
++  pname = "libretro-nestopia";
++  namespace = "game.libretro.nestopia";
++  version = "1.52.0.41";
++
++  src = fetchFromGitHub {
++    owner = "kodi-game";
++    repo = "game.libretro.nestopia";
++    rev = "${version}-${rel}";
++    sha256 = "sha256-DmBO+HcfIBcz7p16dND09iwXWeObtU/doo/mJ0IZGGg=";
++  };
++
++  extraCMakeFlags = [
++    "-DNESTOPIA_LIB=${nestopia}/lib/retroarch/cores/nestopia_libretro.so"
++  ];
++
++  extraBuildInputs = [ nestopia ];
++  propagatedBuildInputs = [
++    libretro
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/kodi-game/game.libretro.nestopia";
++    description = "Nintendo - NES / Famicom (Nestopia UE) GameClient for Kodi";
++    platforms = platforms.all;
++    license = licenses.gpl2Only;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index c975cf135e5b..edf5349f8281 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ let
+-  inherit (libretro) fuse genesis-plus-gx mgba snes9x twenty-fortyeight;
++  inherit (libretro) fuse genesis-plus-gx mgba nestopia snes9x twenty-fortyeight;
+ in
+ 
+ let self = rec {
+@@ -70,6 +70,8 @@ let self = rec {
+ 
+   libretro-mgba = callPackage ../applications/video/kodi/addons/libretro-mgba { inherit mgba; };
+ 
++  libretro-nestopia = callPackage ../applications/video/kodi/addons/libretro-nestopia { inherit nestopia; };
++
+   libretro-snes9x = callPackage ../applications/video/kodi/addons/libretro-snes9x { inherit snes9x; };
+ 
+   jellyfin = callPackage ../applications/video/kodi/addons/jellyfin { };
