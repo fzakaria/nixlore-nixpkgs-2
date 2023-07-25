@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-23.05] Kernels for 2023-07-25
-Date: Tue, 25 Jul 2023 06:17:31 +0000
-Message-ID: <245324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] linux: 4.19.288 -> 4.19.289
+Date: Tue, 25 Jul 2023 06:17:32 +0000
+Message-ID: <245324.patch.68ff3000eae2@nixpkgs.nixlore.dev>
+In-Reply-To: <245324@nixpkgs.nixlore.dev>
+References: <245324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245324/commits/68ff3000eae2a6291b9ba284e756c62adb058f38
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #245303.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 16c27410de37364f08f2997231727089b29f23cb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245324
-base-commit: 2ae09aa655e54cfe76ced24cc036aa368a47d5d7
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index 47c8cc9cbe05..e71cdee98da8 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.19.288";
++  version = "4.19.289";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = versions.pad 3 version;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1sz3jp6kx0axdwp0wsq903q1090rbav9d12m5128335m8p2d1srk";
++    sha256 = "1cx33aa9v2071gixvp68pqpp4vxcx61dqg04rf6xns1qg48p93qi";
+   };
+ } // (args.argsOverride or {}))
