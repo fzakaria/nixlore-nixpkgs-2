@@ -1,44 +1,34 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "Valentin Boettcher" <hiro@protagon.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mathematica: enable wayland support
-Date: Tue, 25 Jul 2023 23:46:02 +0000
-Message-ID: <245458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mathematica: enable wayland support
+Date: Tue, 25 Jul 2023 23:46:03 +0000
+Message-ID: <245458.patch.ff73ec1d6d67@nixpkgs.nixlore.dev>
+In-Reply-To: <245458@nixpkgs.nixlore.dev>
+References: <245458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245458/commits/ff73ec1d6d6759cb95d9ccc250a63cd24a36003e
 X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tells QT to try and use the `wayland` platform plugin and fall back on `xcb` if it isn't available. An error message will be printed, but can be disregarded.
-
-Wayland scaling now works perfectly :)
-![image](https://github.com/NixOS/nixpkgs/assets/4025991/89039e42-4f5f-40eb-a935-e4a3a8c8918d)
-
-###### Description of changes
-This adds wayland as an option to `QT_QPA_PLATFORM`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245458
-base-commit: fb4debd73182c203a69060cb84e63c9e779c3a49
+ pkgs/applications/science/math/mathematica/generic.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
+index f8e6555d7632..7cd699e58e3c 100644
+--- a/pkgs/applications/science/math/mathematica/generic.nix
++++ b/pkgs/applications/science/math/mathematica/generic.nix
+@@ -125,8 +125,9 @@ in stdenv.mkDerivation {
+     "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
+     # Fix xkeyboard config path for Qt
+     "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
+-    # wayland isn't supported
+-    "--set QT_QPA_PLATFORM xcb"
++    # if wayland isn't supported we fail over to xcb
++    # see https://github.com/qt/qtbase/blob/35d0f012ee9b95e8cf3563a41d710ff3c023d841/src/gui/kernel/qguiapplication.cpp#L1218
++    "--set QT_QPA_PLATFORM wayland;xcb"
+   ] ++ lib.optionals cudaSupport [
+     "--set CUDA_PATH ${cudaEnv}"
+     "--set NVIDIA_DRIVER_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib/libnvidia-tls.so"
