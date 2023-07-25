@@ -1,19 +1,29 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph.{cli,gui}: 4.7.8 -> 4.10.1
-Date: Sat, 22 Jul 2023 12:47:46 +0000
-Message-ID: <221156.r1542092456@nixpkgs.nixlore.dev>
-In-Reply-To: <221156@nixpkgs.nixlore.dev>
-References: <221156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers/scripts/instantiate-constitutents.sh: init
+Date: Tue, 25 Jul 2023 21:52:27 +0000
+Message-ID: <221540.rc1274156348@nixpkgs.nixlore.dev>
+In-Reply-To: <221540.patch.20d0901eae17@nixpkgs.nixlore.dev>
+References: <221540@nixpkgs.nixlore.dev> <221540.patch.20d0901eae17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221156#pullrequestreview-1542092456
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221540#discussion_r1274156348
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you update this to 4.8.9, and also can you just vendor only the Cargo.lock for the GUI rather than both?
+> diff --git a/maintainers/scripts/instantiate-constitutents.sh b/maintainers/scripts/instantiate-constitutents.sh
+> @@ -0,0 +1,44 @@
+> [...]
+> +#  $2   = attribute within $1, which should be a Hydra job attrset (i.e. has a .constituents attribute)
+> +#  $3   = additional arguments for nix-instantiate, such as 'system = "aarch64-linux";'
+> +
+> +# Example:
+> +#   make -j32 -f <(instantiate-constitutents.sh '<nixpkgs/nixos/release-small.nix>' tested 'supportedSystems = ["x86_64-linux"];')
+> +
+> +if [ ! "$#" -eq 3 ]; then
+> +    cat << EOF
 
-It seems unnecessary for the CLI and we really want to avoid copying in large files to nixpkgs when not necessary :)
-
-Thank you!
+```suggestion
+    cat << 'EOF'
+```
