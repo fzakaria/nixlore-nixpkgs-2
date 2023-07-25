@@ -1,27 +1,17 @@
-From: "michaelCTS" <michaelCTS@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init: chromium darwin
-Date: Tue, 25 Jul 2023 15:38:03 +0000
-Message-ID: <244152.rc1273741934@nixpkgs.nixlore.dev>
-In-Reply-To: <244152.rc1271353690@nixpkgs.nixlore.dev>
-References: <244152@nixpkgs.nixlore.dev> <244152.rc1271353690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.1.0 -> 1.2.1
+Date: Tue, 25 Jul 2023 16:49:29 +0000
+Message-ID: <244101.r1545943743@nixpkgs.nixlore.dev>
+In-Reply-To: <244101@nixpkgs.nixlore.dev>
+References: <244101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1273741934
-X-GitHub-Login: michaelCTS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244101#pullrequestreview-1545943743
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/extract-darwin-app/default.nix b/pkgs/build-support/extract-darwin-app/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  stdenv,
-> +  makeWrapper,
-> +  undmg,
-> +}:
-> +
-> +/** A function to make a derivation from a darwin binary
-> +  *
-> +  * It makes the assumption that the binary comes in a ".app" or ".dmg".
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/244152/commits/2f85c6eed236dd0c1e523414630a6f6c481e46c7 updates the doc
+Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>
