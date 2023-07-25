@@ -1,15 +1,21 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add `lib.trivial.orElse`, and tests for `lib.trivial.mapNullable`
-Date: Mon, 24 Jul 2023 23:26:56 +0000
-Message-ID: <244222.closed.1690241216@nixpkgs.nixlore.dev>
-In-Reply-To: <244222@nixpkgs.nixlore.dev>
-References: <244222@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages_10_1.cudatoolkit: postFixup broken
+Date: Tue, 25 Jul 2023 00:03:36 +0000
+Message-ID: <244429.c1648779670@nixpkgs.nixlore.dev>
+In-Reply-To: <244429@nixpkgs.nixlore.dev>
+References: <244429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244222
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244429#issuecomment-1648779670
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Possible solution
+>
+>while IFS= read ... ; do
+>  patchelf ...
+>done < <(find ...)
+
+is there a reason to prefer this over an `optionalString` based on the major cuda version?
