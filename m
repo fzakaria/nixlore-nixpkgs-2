@@ -1,39 +1,46 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pantheon.switchboard-plug-keyboard: 3.1.1 -> 3.2.0
-Date: Tue, 25 Jul 2023 02:46:13 +0000
-Message-ID: <245289.patch.bdb0a58369b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] pantheon.elementary-notifications: Backport fix for broken notification filter
+Date: Tue, 25 Jul 2023 02:46:14 +0000
+Message-ID: <245289.patch.31f992d38616@nixpkgs.nixlore.dev>
 In-Reply-To: <245289@nixpkgs.nixlore.dev>
 References: <245289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245289/commits/bdb0a58369b22a8288474705928cf29cdbaa5abc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245289/commits/31f992d386162638634280bdccaa3a8243dca23b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-keyboard/releases/tag/3.2.0
 ---
- .../pantheon/apps/switchboard-plugs/keyboard/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../services/elementary-notifications/default.nix      | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-index 0b9c3213b3d2..154a8b65a5cc 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "switchboard-plug-keyboard";
--  version = "3.1.1";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-DofAOv7sCe7RAJpgz9PEYm+C8RAl0a1KgFm9jToMsEY=";
-+    sha256 = "sha256-X5EGDS8/EazIHiDBHCisd+XPE9dMx/0lQ8hrz9imUno=";
+diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+index 298b89d7e97f..4f44b337fd18 100644
+--- a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , nix-update-script
+ , meson
+ , ninja
+@@ -27,6 +28,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-i7fSKnP4W12cfax5IXm/Zgy5vP5z7S43S80gvzWpFCE=";
    };
  
-   patches = [
++  patches = [
++    # Fix broken notification filter
++    # https://github.com/elementary/notifications/pull/207
++    (fetchpatch {
++      url = "https://github.com/elementary/notifications/commit/4691ec869316be94598d8e55e1cd3bd525e8e149.patch";
++      sha256 = "sha256-4x/Us92Mgws5v+ZQiKvjQ4ixfBnU8oTQ92rc+nf8Zdg=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     glib # for glib-compile-schemas
+     meson
