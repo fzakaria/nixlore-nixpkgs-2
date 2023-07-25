@@ -1,37 +1,58 @@
 From: "Luiz Ribeiro" <luizribeiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tomlkit: 0.11.6 -> 0.11.8
-Date: Tue, 25 Jul 2023 20:38:05 +0000
-Message-ID: <245440.patch.f68995642f6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pkgs.format.toml: introduce test for checking semantics
+Date: Tue, 25 Jul 2023 20:38:06 +0000
+Message-ID: <245440.patch.ffb9b68bd362@nixpkgs.nixlore.dev>
 In-Reply-To: <245440@nixpkgs.nixlore.dev>
 References: <245440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440/commits/f68995642f6efc4fb0d4b208a5e90864237407ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440/commits/ffb9b68bd3629d81d082193db000959039347518
 X-GitHub-Login: luizribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tomlkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/pkgs-lib/tests/formats.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
-index 1d1fb1e4b684..87ef2205008e 100644
---- a/pkgs/development/python-modules/tomlkit/default.nix
-+++ b/pkgs/development/python-modules/tomlkit/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "tomlkit";
--  version = "0.11.6";
-+  version = "0.11.8";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cblS5XIWiJN/sCz501TbzweFBmFJ0oVeRFMevdK2XXM=";
-+    hash = "sha256-kzD8f6odtntUGyjmIBjBfSC+czF30pChOyTGLRYU4MM=";
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index 80df247f7b6a..b7e958565ca6 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -219,6 +219,35 @@ in runBuildTests {
+     '';
    };
  
-   nativeBuildInputs = [ poetry-core ];
++  # see https://github.com/NixOS/nixpkgs/issues/237521 for this particular test
++  testTomlSemantics = {
++    drv = evalFormat formats.toml {} {
++      processors = {
++        override = [
++          { tags = { cluster = "staging"; }; }
++        ];
++        rename = [
++          {
++            replace = [
++              { dest = "ceph_telegraf_check"; measurement = "exec"; }
++            ];
++          }
++        ];
++      };
++    };
++    expected = ''
++      [processors]
++      [[processors.override]]
++      [processors.override.tags]
++      cluster = "staging"
++
++      [[processors.rename]]
++      [[processors.rename.replace]]
++      dest = "ceph_telegraf_check"
++      measurement = "exec"
++    '';
++  };
++
+   # This test is responsible for
+   #   1. testing type coercions
+   #   2. providing a more readable example test
