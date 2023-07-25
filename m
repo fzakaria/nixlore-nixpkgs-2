@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
-Date: Tue, 25 Jul 2023 17:15:03 +0000
-Message-ID: <241537.rc1273860011@nixpkgs.nixlore.dev>
-In-Reply-To: <241537.patch.67effe018b80@nixpkgs.nixlore.dev>
-References: <241537@nixpkgs.nixlore.dev> <241537.patch.67effe018b80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millipixels: init at 0.22.0
+Date: Tue, 25 Jul 2023 19:43:12 +0000
+Message-ID: <241324.c1650430821@nixpkgs.nixlore.dev>
+In-Reply-To: <241324@nixpkgs.nixlore.dev>
+References: <241324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1273860011
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241324#issuecomment-1650430821
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opentsne/default.nix b/pkgs/development/python-modules/opentsne/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +        postPatch = "rm openTSNE -rf";
-> +
-> +        dontBuild = true;
-> +        dontInstall = true;
-> +
-> +        doCheck = true;
-> +        nativeCheckInputs = [ pytestCheckHook self ];
-> +      });
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-same here as bellow
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2465
