@@ -1,25 +1,27 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init: chromium darwin
-Date: Tue, 25 Jul 2023 20:38:07 +0000
-Message-ID: <244152.rc1274097015@nixpkgs.nixlore.dev>
-In-Reply-To: <244152.rc1271353451@nixpkgs.nixlore.dev>
-References: <244152@nixpkgs.nixlore.dev> <244152.rc1271353451@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2023 21:18:47 +0000
+Message-ID: <244152.rc1274130982@nixpkgs.nixlore.dev>
+In-Reply-To: <244152.rc1271353788@nixpkgs.nixlore.dev>
+References: <244152@nixpkgs.nixlore.dev> <244152.rc1271353788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1274097015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1274130982
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium-bin/default.nix b/pkgs/applications/networking/browsers/chromium-bin/default.nix
-> @@ -0,0 +1,8 @@
-> +{
-> +  callPackage,
-> +  stdenv,
-> +}:
-> +if stdenv.isDarwin
-> +then callPackage ./darwin.nix {}
-> +else throw "chromium-bin has not been packaged for linux. use chromium instead"
+> diff --git a/pkgs/build-support/extract-darwin-app/default.nix b/pkgs/build-support/extract-darwin-app/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +
+> +    installPhase = ''
+> +    appDir="$out/Applications/${appName}.app"
+> +    binDir="$appDir"/Contents/MacOS
+> +
+> +    mkdir -p $out/bin
+> +    if [[ "${toString isDmg}" = "1" ]] ; then
+> +      # .dmg uses sourceRoot, which means PWD is already in the sourceRoot
 
-Most any package expression will do as an example. It's just either not including a platform in `meta.platforms` or including it but adding it to `meta.broken` too.
+Just setting `sourceRoot = "."` should work. It only makes passing an app as the source slightly harder but I don't think that'd be a common case?
