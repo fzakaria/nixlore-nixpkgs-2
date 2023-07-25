@@ -1,47 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] python310Packages.wagtail: 4.2.2 -> 5.0.2
-Date: Tue, 25 Jul 2023 20:16:14 +0000
-Message-ID: <245436.patch.f1bc601c44eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] python310Packages.willow: 1.4.1 -> 1.5.1
+Date: Tue, 25 Jul 2023 20:16:15 +0000
+Message-ID: <245436.patch.87f04f12a469@nixpkgs.nixlore.dev>
 In-Reply-To: <245436@nixpkgs.nixlore.dev>
 References: <245436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436/commits/f1bc601c44eb23d1f263ef37918418d9918557e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436/commits/87f04f12a469f9da4f34f161314a076a1a2df144
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wagtail/wagtail/blob/v5.0.2/CHANGELOG.txt
 ---
- pkgs/development/python-modules/wagtail/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/willow/default.nix           | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index c01464f27ceb..54c30dabc781 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -24,19 +24,20 @@
+diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
+index d4d297d68d4d..f7030f7c874e 100644
+--- a/pkgs/development/python-modules/willow/default.nix
++++ b/pkgs/development/python-modules/willow/default.nix
+@@ -2,22 +2,29 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-, six
+-, pillow
++
++# dependencies
++, filetype
++, defusedxml,
+ }:
  
  buildPythonPackage rec {
-   pname = "wagtail";
--  version = "4.2.2";
-+  version = "5.0.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
+   pname = "willow";
+-  version = "1.4.1";
++  version = "1.5.1";
++  format = "setuptools";
++
+   disabled = pythonOlder "2.7";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-s89gs3H//Dc3k6BLZUC4APyDgiWY9LetWAkI+kXQTf8=";
-+    hash = "sha256-3r0h34el2zRF1l/94S7xTjBqJPWtSQFQvtVW8Mjq0rs=";
+     pname = "Willow";
+     inherit version;
+-    hash = "sha256-Dfj/UoUx4AtI1Av3Ltgb6sHcgvLULlu+1K/wIYvvjA0=";
++    hash = "sha256-t6SQkRATP9seIodZLgZzzCVeAobhzVNCfuaN8ckiDEw=";
    };
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "beautifulsoup4>=4.8,<4.12" "beautifulsoup4>=4.8"
-+      --replace "beautifulsoup4>=4.8,<4.12" "beautifulsoup4>=4.8" \
-+      --replace "Pillow>=4.0.0,<10.0.0" "Pillow>=9.1.0,<11.0.0"
-   '';
+-  propagatedBuildInputs = [ six pillow ];
++  propagatedBuildInputs = [
++    filetype
++    defusedxml
++  ];
  
-   propagatedBuildInputs = [
+   # Test data is not included
+   # https://github.com/torchbox/Willow/issues/34
