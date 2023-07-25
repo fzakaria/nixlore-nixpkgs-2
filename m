@@ -1,61 +1,40 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldgallery: drop package
-Date: Tue, 25 Jul 2023 23:49:55 +0000
-Message-ID: <245459.patch.f747a635d6f0@nixpkgs.nixlore.dev>
-In-Reply-To: <245459@nixpkgs.nixlore.dev>
-References: <245459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cartridges: 2.0.5 -> 2.1
+Date: Tue, 25 Jul 2023 23:51:28 +0000
+Message-ID: <245460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245459/commits/f747a635d6f0bd5c588382cddf0ed923c8d7abe0
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245460
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes 'ldgallery' from nixpkgs.
-It remains available through the Nix Flake provided by ldgallery.
+###### Description of changes
 
-The package of its "compiler" part was already marked as broken due to
-dependencies having gone out of sync with the rest of the Haskell
-packages.
+https://github.com/kra-mo/cartridges/releases/tag/v2.1
 
-The package of its "viewer" part also got out of sync due to changes
-in JS dependency manager.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../configuration-hackage2nix/broken.yaml     |    1 -
- .../configuration-hackage2nix/main.yaml       |    2 -
- .../haskell-modules/non-hackage-packages.nix  |    2 -
- .../graphics/ldgallery/compiler/default.nix   |   42 -
- .../graphics/ldgallery/compiler/generate.sh   |   19 -
- pkgs/tools/graphics/ldgallery/default.nix     |   53 -
- .../graphics/ldgallery/viewer/default.nix     |   49 -
- .../graphics/ldgallery/viewer/generate.sh     |   29 -
- .../ldgallery/viewer/node-composition.nix     |   17 -
- .../ldgallery/viewer/node-packages.nix        | 9570 -----------------
- pkgs/top-level/aliases.nix                    |    1 +
- pkgs/top-level/all-packages.nix               |    4 -
- 12 files changed, 1 insertion(+), 9788 deletions(-)
- delete mode 100644 pkgs/tools/graphics/ldgallery/compiler/default.nix
- delete mode 100755 pkgs/tools/graphics/ldgallery/compiler/generate.sh
- delete mode 100644 pkgs/tools/graphics/ldgallery/default.nix
- delete mode 100644 pkgs/tools/graphics/ldgallery/viewer/default.nix
- delete mode 100755 pkgs/tools/graphics/ldgallery/viewer/generate.sh
- delete mode 100644 pkgs/tools/graphics/ldgallery/viewer/node-composition.nix
- delete mode 100644 pkgs/tools/graphics/ldgallery/viewer/node-packages.nix
-
-[nixlore: this patch is 409207 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
-diff --git a/pkgs/tools/graphics/ldgallery/compiler/default.nix b/pkgs/tools/graphics/ldgallery/compiler/default.nix
-diff --git a/pkgs/tools/graphics/ldgallery/compiler/generate.sh b/pkgs/tools/graphics/ldgallery/compiler/generate.sh
-diff --git a/pkgs/tools/graphics/ldgallery/default.nix b/pkgs/tools/graphics/ldgallery/default.nix
-diff --git a/pkgs/tools/graphics/ldgallery/viewer/default.nix b/pkgs/tools/graphics/ldgallery/viewer/default.nix
-diff --git a/pkgs/tools/graphics/ldgallery/viewer/generate.sh b/pkgs/tools/graphics/ldgallery/viewer/generate.sh
-diff --git a/pkgs/tools/graphics/ldgallery/viewer/node-composition.nix b/pkgs/tools/graphics/ldgallery/viewer/node-composition.nix
-diff --git a/pkgs/tools/graphics/ldgallery/viewer/node-packages.nix b/pkgs/tools/graphics/ldgallery/viewer/node-packages.nix
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f747a635d6f0bd5c588382cddf0ed923c8d7abe0.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/245460
+base-commit: a9b47d85504bdd199e90846622c76aa0bfeabfac
