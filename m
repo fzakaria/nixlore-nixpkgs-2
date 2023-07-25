@@ -1,12 +1,12 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/29] sourcehut.mansrht: 0.15.26 -> 0.16.1
-Date: Tue, 25 Jul 2023 14:31:15 +0000
-Message-ID: <245394.patch.30054093c9f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/29] sourcehut.metasrht: 0.61.3 -> 0.64.8
+Date: Tue, 25 Jul 2023 14:31:16 +0000
+Message-ID: <245394.patch.558767f939ac@nixpkgs.nixlore.dev>
 In-Reply-To: <245394@nixpkgs.nixlore.dev>
 References: <245394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/30054093c9f080b8dcb6022b384824ff1dbebc61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/558767f939ac61c04457e4429711bc4f3215a855
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,81 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- .../version-management/sourcehut/man.nix      | 21 +++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ .../version-management/sourcehut/meta.nix     | 34 +++++++------------
+ 1 file changed, 13 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/man.nix b/pkgs/applications/version-management/sourcehut/man.nix
-index dadc508edd86..e88f7338ee3c 100644
---- a/pkgs/applications/version-management/sourcehut/man.nix
-+++ b/pkgs/applications/version-management/sourcehut/man.nix
-@@ -1,22 +1,35 @@
- { lib
+diff --git a/pkgs/applications/version-management/sourcehut/meta.nix b/pkgs/applications/version-management/sourcehut/meta.nix
+index 205409bb4d94..b1acd0c5a47c 100644
+--- a/pkgs/applications/version-management/sourcehut/meta.nix
++++ b/pkgs/applications/version-management/sourcehut/meta.nix
+@@ -2,37 +2,33 @@
  , fetchFromSourcehut
-+, buildGoModule
  , buildPythonPackage
- , srht
- , pygit2
+ , buildGoModule
+-, pgpy
+-, srht
+-, redis
++, alembic
+ , bcrypt
++, dnspython
+ , qrcode
++, redis
++, srht
+ , stripe
+-, zxcvbn
+-, alembic
+-, pystache
+-, dnspython
+-, sshpubkeys
+-, weasyprint
+ , prometheus-client
++, zxcvbn
  , python
-+, unzip
+ , unzip
  }:
- 
- buildPythonPackage rec {
-   pname = "mansrht";
--  version = "0.15.26";
-+  version = "0.16.1";
+ let
+-  version = "0.61.3";
++  version = "0.64.8";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "man.sr.ht";
+     repo = "meta.sr.ht";
      rev = version;
--    sha256 = "sha256-5xZH6DrTXMdWd26OGICp7lZ/QDjACIa7zNUJHB7jzGo=";
-+    sha256 = "sha256-94G9/Kzt1gaQ2CaXtsJYCB6W5OTdn27XhVdpNJ9a5cE=";
+-    hash = "sha256-wMcpdRSRvxYEV163mdTGOemk62gljua89SOtwe6qGXU=";
++    hash = "sha256-eiNvoy68PvjZ3iwdeNPjsXJjxAXb2PMF1/HvJquWa/U=";
    };
  
-+  postPatch = ''
-+    substituteInPlace Makefile --replace "all: api" ""
-+  '';
-+
-+  mansrht-api = buildGoModule ({
-+    inherit src version;
-+    pname = "mansrht-api";
-+    modRoot = "api";
-+    vendorHash = "sha256-K5EmZ4U+xItTR85+SCwhwg5KUGLkKHo9Nr2pkvmJpfo=";
-+  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.20"; });
-+
-   propagatedBuildInputs = [
-     srht
-     pygit2
-@@ -27,6 +40,10 @@ buildPythonPackage rec {
-     export SRHT_PATH=${srht}/${python.sitePackages}/srht
+   metasrht-api = buildGoModule ({
+     inherit src version;
+     pname = "metasrht-api";
+     modRoot = "api";
+-    vendorHash = "sha256-ZoDRGmGe9o5pn89gJ60wjSp5Cc0yxRfvdhNnbwAhmSI=";
++    vendorHash = "sha256-D3stDSb99uXze49kKZgGrAq5Zmg6hkIzIpsQKlnKVtE=";
+   } // import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.20"; });
+ 
+ in
+@@ -46,19 +42,15 @@ buildPythonPackage rec {
    '';
  
-+  postInstall = ''
-+    ln -s ${mansrht-api}/bin/api $out/bin/mansrht-api
-+  '';
-+
-   pythonImportsCheck = [ "mansrht" ];
+   propagatedBuildInputs = [
+-    pgpy
+-    srht
+-    redis
++    alembic
+     bcrypt
++    dnspython
+     qrcode
++    redis
++    srht
+     stripe
+-    zxcvbn
+-    alembic
+-    pystache
+-    sshpubkeys
+-    weasyprint
+     prometheus-client
+-    dnspython
++    zxcvbn
+   ];
  
-   meta = with lib; {
+   preBuild = ''
