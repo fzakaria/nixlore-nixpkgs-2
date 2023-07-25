@@ -1,27 +1,15 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixci: init at 0.1.3
-Date: Tue, 25 Jul 2023 01:28:50 +0000
-Message-ID: <244487.rc1272902813@nixpkgs.nixlore.dev>
-In-Reply-To: <244487.rc1272676625@nixpkgs.nixlore.dev>
-References: <244487@nixpkgs.nixlore.dev> <244487.rc1272676625@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dypgen:_init_at_0.2_for_OCaml_?= =?utf-8?q?=E2=89=A5_4.07?=
+Date: Tue, 25 Jul 2023 02:48:37 +0000
+Message-ID: <244113.merged.1690253317@nixpkgs.nixlore.dev>
+In-Reply-To: <244113@nixpkgs.nixlore.dev>
+References: <244113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244487#discussion_r1272902813
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244113
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixci/default.nix b/pkgs/tools/nix/nixci/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    hash = "sha256-sM/1G1mf+msWbG4CX/pZNt4FmSKR2hWXdcq5h7W1AM0=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-PKBNQKuWV4PE7iSKr+LugayroFjDBT4/vyyjJiw/E+I=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ libiconv openssl ]
-> +    ++ lib.optional stdenv.isDarwin Security;
-
-Will do. Just waiting for @ofborg to start and finish [the queued up task](https://github.com/NixOS/nixpkgs/pull/244487/checks?check_run_id=15269845221) (if I push a new commit right now, I believe it will cancel and re-queue it, causing further delays).
+Merged into master as 1b3feb10442e3685ea60db844437cb596a0eb601.
