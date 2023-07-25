@@ -1,40 +1,40 @@
-From: "Marco Rebhan" <me@dblsaiko.net>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: disable native compilation when cross-compiling
-Date: Tue, 25 Jul 2023 15:07:31 +0000
-Message-ID: <245402.patch.73feb03a7b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <245402@nixpkgs.nixlore.dev>
-References: <245402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.macaddress: init at 2.0.2
+Date: Tue, 25 Jul 2023 15:11:03 +0000
+Message-ID: <245403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245402/commits/73feb03a7b5da67d94efb8184326967e64d19db9
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245403
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also unmarks Emacs as broken in this build configuration.
----
- pkgs/applications/editors/emacs/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-index 1ae3d5c79252..ee4fade76dbb 100644
---- a/pkgs/applications/editors/emacs/generic.nix
-+++ b/pkgs/applications/editors/emacs/generic.nix
-@@ -77,7 +77,7 @@
- , withNativeCompilation ?
-   if nativeComp != null
-   then lib.warn "nativeComp option is deprecated and will be removed; use withNativeCompilation instead" nativeComp
--  else true
-+  else stdenv.buildPlatform.canExecute stdenv.hostPlatform
- , noGui ? false
- , srcRepo ? true
- , withAcl ? false
-@@ -393,6 +393,6 @@ mkDerivation (finalAttrs: (lib.optionalAttrs withNativeCompilation {
-   };
- 
-   meta = meta // {
--    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-+    broken = withNativeCompilation && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-   };
- }))
+Adds the python `macaddress` module and `reprshed`, which is a testing dependency of the `macaddress` module.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245403
+base-commit: 7ce0abe77d2ace6d6fc43ff7077019e62a77e741
