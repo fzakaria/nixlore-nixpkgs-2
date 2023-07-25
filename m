@@ -1,27 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: 1.9.7 -> 1.9.8 and redo package
-Date: Tue, 25 Jul 2023 11:43:24 +0000
-Message-ID: <245170.rc1273408848@nixpkgs.nixlore.dev>
-In-Reply-To: <245170.patch.d6cb7c46b2f9@nixpkgs.nixlore.dev>
-References: <245170@nixpkgs.nixlore.dev> <245170.patch.d6cb7c46b2f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: Document Platform Support Tiers
+Date: Tue, 25 Jul 2023 11:44:01 +0000
+Message-ID: <245368.rc1273409416@nixpkgs.nixlore.dev>
+In-Reply-To: <245368.patch.83db0cfcc114@nixpkgs.nixlore.dev>
+References: <245368@nixpkgs.nixlore.dev> <245368.patch.83db0cfcc114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245170#discussion_r1273408848
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245368#discussion_r1273409416
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-> @@ -1,73 +1,94 @@
+> diff --git a/doc/stdenv/platform-support-tiers.chapter.md b/doc/stdenv/platform-support-tiers.chapter.md
+> @@ -0,0 +1,87 @@
 > [...]
-> +    repo = "hedgedoc";
-> +    rev = version;
-> +    hash = "sha256-gp1TeYHwH7ffaSMifdURb2p+U8u6Xs4JU4b4qACEIDw=";
->    };
->  
-> -  nativeBuildInputs = [ which makeWrapper ];
-> -  extraBuildInputs = [ python3 ];
-> +  offlineCache = stdenv.mkDerivation {
+> +
+> +## Tier 1 {#platform-support-tier-1}
+> +
+> +These platforms receive the highest level of support, meaning that every
+> +platform-compatible package in Nixpkgs must successfully build in the Hydra and OfBorg CIs.
+> +**TODO**: this seems to not be entirely true for Hydra, but true for OfBorg.
+> +
+> +- `x86_64-linux`, `gcc` + `glibc`
 
-Please don't roll your own yarn cache generation, we have fetchYarnDeps for this which is safe against impure things and changes to yarn
+Should these be tables?
