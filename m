@@ -1,44 +1,28 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/29] sourcehut: fix postgresql database permission for postgresql >= 15
-Date: Tue, 25 Jul 2023 14:31:35 +0000
-Message-ID: <245394.patch.88a3d2a0b43e@nixpkgs.nixlore.dev>
-In-Reply-To: <245394@nixpkgs.nixlore.dev>
-References: <245394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localproxy: init at 3.1.0
+Date: Tue, 25 Jul 2023 14:31:49 +0000
+Message-ID: <245073.rc1273641682@nixpkgs.nixlore.dev>
+In-Reply-To: <245073.patch.dc14a2a5129c@nixpkgs.nixlore.dev>
+References: <245073@nixpkgs.nixlore.dev> <245073.patch.dc14a2a5129c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245394/commits/88a3d2a0b43e80f9275af1952a9b94b6ddcd88af
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245073#discussion_r1273641682
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
----
- nixos/modules/services/misc/sourcehut/service.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+> diff --git a/pkgs/applications/networking/localproxy/default.nix b/pkgs/applications/networking/localproxy/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, pkgs, stdenv, fetchFromGitHub, cmake, openssl, protobuf3_19, catch2
+> +, boost181, icu }:
+> +let boost = pkgs.boost181.override { enableStatic = true; };
+> +in stdenv.mkDerivation rec {
 
-diff --git a/nixos/modules/services/misc/sourcehut/service.nix b/nixos/modules/services/misc/sourcehut/service.nix
-index 101389c4d942..18c2f5effc5a 100644
---- a/nixos/modules/services/misc/sourcehut/service.nix
-+++ b/nixos/modules/services/misc/sourcehut/service.nix
-@@ -377,6 +377,20 @@ in
-         }
-         extraService
-       ])) extraServices)
-+
-+      # Work around 'pq: permission denied for schema public' with postgres v15, until a
-+      # solution for `services.postgresql.ensureUsers` is found.
-+      # See https://github.com/NixOS/nixpkgs/issues/216989
-+      # Workaround taken from nixos/forgejo: https://github.com/NixOS/nixpkgs/pull/262741
-+      (lib.mkIf (
-+          cfg.postgresql.enable
-+          && lib.strings.versionAtLeast config.services.postgresql.package.version "15.0"
-+        ) {
-+          postgresql.postStart = (lib.mkAfter ''
-+            $PSQL -tAc 'ALTER DATABASE "${srvCfg.postgresql.database}" OWNER TO "${srvCfg.user}";'
-+          '');
-+        }
-+      )
-     ];
- 
-     systemd.timers = mapAttrs (timerName: timer:
+I think we should use the `finalAttrs` pattern here.
+
+Since this is your first PR, let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
