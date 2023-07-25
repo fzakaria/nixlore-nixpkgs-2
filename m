@@ -1,15 +1,17 @@
-From: "dnkmmr69420" <dnkmmr69420@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Bug] Steam Proton games default back to the old xcursor
-Date: Tue, 25 Jul 2023 03:50:18 +0000
-Message-ID: <245234.c1649043013@nixpkgs.nixlore.dev>
-In-Reply-To: <245234@nixpkgs.nixlore.dev>
-References: <245234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] ax25-tools: set localstatedir to /var/lib
+Date: Tue, 25 Jul 2023 04:00:47 +0000
+Message-ID: <245290.r1544596878@nixpkgs.nixlore.dev>
+In-Reply-To: <245290@nixpkgs.nixlore.dev>
+References: <245290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245234#issuecomment-1649043013
-X-GitHub-Login: dnkmmr69420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245290#pullrequestreview-1544596878
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I got to figure out how to access them
+Approved.
+
+Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
