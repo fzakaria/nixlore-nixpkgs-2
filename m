@@ -1,46 +1,55 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/37] python3.pkgs.gevent: use cython3 and update build dependencies (#248606)
-Date: Tue, 25 Jul 2023 05:56:53 +0000
-Message-ID: <245320.patch.594ea19e9933@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/37] python3.pkgs.scipy: relax build dependency constraints (#248612)
+Date: Tue, 25 Jul 2023 05:56:54 +0000
+Message-ID: <245320.patch.1ab40869c7b4@nixpkgs.nixlore.dev>
 In-Reply-To: <245320@nixpkgs.nixlore.dev>
 References: <245320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/594ea19e993398e1db444ec0f403b3e50c8a9583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245320/commits/1ab40869c7b4620a2671201be97d59f959e51282
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gevent/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/scipy/default.nix            | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
-index 690c0b73e6ea..b21e40c7a600 100644
---- a/pkgs/development/python-modules/gevent/default.nix
-+++ b/pkgs/development/python-modules/gevent/default.nix
-@@ -4,8 +4,11 @@
- , isPyPy
- , python
- , libev
-+, cffi
-+, cython_3
- , greenlet
- , setuptools
-+, wheel
- , zope_event
- , zope_interface
- , pythonOlder
-@@ -24,7 +27,11 @@ buildPythonPackage rec {
-   };
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index d51c049589ee..6695910ba7a7 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -82,10 +82,21 @@ in buildPythonPackage {
  
-   nativeBuildInputs = [
-+    cython_3
-     setuptools
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "pybind11>=2.10.4,<2.11.0" "pybind11>=2.10.4,<2.12.0"
++      --replace 'numpy==' 'numpy>=' \
++      --replace "pybind11>=2.10.4,<2.11.0" "pybind11>=2.10.4,<2.12.0" \
++      --replace 'wheel<0.41.0' 'wheel'
+   '';
+ 
+-  nativeBuildInputs = [ pypaBuildHook pipInstallHook cython gfortran meson-python pythran pkg-config wheel ];
++  nativeBuildInputs = [
++    pypaBuildHook
++    pipInstallHook
++    cython
++    gfortran
++    meson-python
++    pythran
++    pkg-config
 +    wheel
-+  ] ++ lib.optionals (!isPyPy) [
-+    cffi
-   ];
++  ];
  
    buildInputs = [
+     blas
+@@ -99,6 +110,8 @@ in buildPythonPackage {
+ 
+   propagatedBuildInputs = [ numpy ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [ nose pytest pytest-xdist ];
+ 
+   doCheck = !(stdenv.isx86_64 && stdenv.isDarwin);
