@@ -1,26 +1,19 @@
 From: "luizribeiro" <luizribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgs.formats.toml: fix TOML semantics by upgrading tomlkit
-Date: Wed, 26 Jul 2023 22:25:38 +0000
-Message-ID: <245440.rc1275541486@nixpkgs.nixlore.dev>
-In-Reply-To: <245440.rc1275538739@nixpkgs.nixlore.dev>
-References: <245440@nixpkgs.nixlore.dev> <245440.rc1275538739@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 22:28:22 +0000
+Message-ID: <245440.c1652623038@nixpkgs.nixlore.dev>
+In-Reply-To: <245440@nixpkgs.nixlore.dev>
+References: <245440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440#discussion_r1275541486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440#issuecomment-1652623038
 X-GitHub-Login: luizribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
-> @@ -10,11 +10,14 @@
->  
->  buildPythonPackage rec {
->    pname = "tomlkit";
-> -  version = "0.11.6";
-> +  # we have pinned tomlkit to 0.11.4 as newer versions are no longer including
-> +  # setup.py (which is required to build tomlkit without poetry).
-> +  # see upstream issue: https://github.com/sdispater/tomlkit/issues/305
-> +  version = "0.11.4";
+Alright I'm calling it a day on this for now. Thanks for the help and sorry for all the churn :)
 
-I feel like upgrading to 0.11.8 with a patch would be best. Are you opposed to that?
+I've added a commit to my branch which has option 3 implemented that I mentioned above (a patch which makes `tomlkit` be built with `setuptools` instead of `poetry`).
+
+I'll squash / drop those commits depending on the solution we go with before we merge this in.
