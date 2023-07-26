@@ -1,15 +1,17 @@
-From: "SkyLeite" <SkyLeite@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tcl: can't find tzdata
-Date: Tue, 25 Jul 2023 21:53:26 +0000
-Message-ID: <243831.c1650611986@nixpkgs.nixlore.dev>
-In-Reply-To: <243831@nixpkgs.nixlore.dev>
-References: <243831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: use -fwrapv instead of -fno-strict-overflow in clang
+Date: Wed, 26 Jul 2023 02:51:15 +0000
+Message-ID: <243595.c1650894580@nixpkgs.nixlore.dev>
+In-Reply-To: <243595@nixpkgs.nixlore.dev>
+References: <243595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243831#issuecomment-1650611986
-X-GitHub-Login: SkyLeite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243595#issuecomment-1650894580
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into a similar issue with Golang. It looks for the `zoneinfo` directory in those same paths, which are not included in NixOS. Looking at [this page](https://www.unix.com/man-page/linux/4/zoneinfo/), it seems like `/etc/zoneinfo` is non-standard. I feel like symlinking `/etc/zoneinfo` to `/usr/share/zoneinfo` by default makes sense
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2466
