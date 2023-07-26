@@ -1,27 +1,21 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blisp: init at unstable-2023-06-03
-Date: Wed, 26 Jul 2023 01:15:05 +0000
-Message-ID: <244979.rc1274264526@nixpkgs.nixlore.dev>
-In-Reply-To: <244979.rc1274263346@nixpkgs.nixlore.dev>
-References: <244979@nixpkgs.nixlore.dev> <244979.rc1274263346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/usb-modeswitch: Rename module from usbWwan
+Date: Wed, 26 Jul 2023 01:22:47 +0000
+Message-ID: <244572.c1650824035@nixpkgs.nixlore.dev>
+In-Reply-To: <244572@nixpkgs.nixlore.dev>
+References: <244572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244979#discussion_r1274264526
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244572#issuecomment-1650824035
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/blisp/default.nix b/pkgs/development/embedded/blisp/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin $out/lib
-> +    mv tools/blisp/blisp $out/bin
-> +    mv shared/libblisp* $out/lib
-> +    mv static/libblisp* $out/lib
+> I tried my take on an updated Option Description.
 
-Ah yeah, you're right, the stable version didn't for some reason.
+Very nice!
+
+> Also, I am of the Opinion that this Option should be enabled by default (at minimum for the install iso).
+
+Separate PR please. This PR is good to go as-is, but we need to open up for discussion when changing defaults. FWIW, I also think we should make this default to on.
