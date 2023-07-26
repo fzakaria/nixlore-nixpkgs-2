@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polaris-web: use buildNpmPackage
-Date: Wed, 26 Jul 2023 06:04:24 +0000
-Message-ID: <245489.r1546887486@nixpkgs.nixlore.dev>
-In-Reply-To: <245489@nixpkgs.nixlore.dev>
-References: <245489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: fix reproducible vendor
+Date: Wed, 26 Jul 2023 06:04:49 +0000
+Message-ID: <245445.c1651033228@nixpkgs.nixlore.dev>
+In-Reply-To: <245445@nixpkgs.nixlore.dev>
+References: <245445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245489#pullrequestreview-1546887486
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245445#issuecomment-1651033228
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can drop `meta.platforms` now that we use buildNpmPackages.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tinygo-help-fixing-build-on-darwin/30945/1
