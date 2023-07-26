@@ -1,15 +1,21 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coq-ext-lib:_0.11.7_=E2=86=92_0.11.?= =?utf-8?q?8?=
-Date: Wed, 26 Jul 2023 17:36:16 +0000
-Message-ID: <245493.c1652235678@nixpkgs.nixlore.dev>
-In-Reply-To: <245493@nixpkgs.nixlore.dev>
-References: <245493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Rstudio 2023.06.1+524
+Date: Wed, 26 Jul 2023 17:45:53 +0000
+Message-ID: <245269.c1652247434@nixpkgs.nixlore.dev>
+In-Reply-To: <245269@nixpkgs.nixlore.dev>
+References: <245269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245493#issuecomment-1652235678
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245269#issuecomment-1652247434
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks reasonable to me. Are we intentionally keeping the overlapping version ranges as historical evidence for known compatibility?
+
+###### Failed derivations
+
+- [ ] RStudio-2023.06.1+524.drv (derivation hash: wb1gpjsr9k934s0xnl1wna3vcpkik1v4)
+  - https://gist.github.com/nviets/d70572d4322ebea6cd7a58ffccabd024
+- [ ] RStudio-2023.06.1+524.drv (derivation hash: 4jkq58hq0pr6hrlm11wbdna6mr6q955c)
+  - https://gist.github.com/nviets/9e901965afa251eae3df199720776237
