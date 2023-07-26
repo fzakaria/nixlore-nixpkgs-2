@@ -1,29 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlify-cli: use buildNpmPackage
-Date: Wed, 26 Jul 2023 11:08:05 +0000
-Message-ID: <243664.rc1274799492@nixpkgs.nixlore.dev>
-In-Reply-To: <243664.rc1274690570@nixpkgs.nixlore.dev>
-References: <243664@nixpkgs.nixlore.dev> <243664.rc1274690570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhash: 1.4.3 -> 1.4.4
+Date: Wed, 26 Jul 2023 11:23:28 +0000
+Message-ID: <244016.merged.1690370608@nixpkgs.nixlore.dev>
+In-Reply-To: <244016@nixpkgs.nixlore.dev>
+References: <244016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243664#discussion_r1274799492
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244016
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
-> @@ -1,17 +1,41 @@
-> [...]
-> -    '';
-> -    src = fetchFromGitHub {
-> -      inherit (sourceInfo) owner repo rev sha256;
-> -    };
-> -    bypassCache = true;
-> -    reconstructLock = true;
-> -    passthru.tests.test = callPackage ./test.nix { };
-> -    meta.maintainers = with lib.maintainers; [ roberth ];
-
-I won't be an _active_ maintainer of this package, as I don't really do much js packaging.
-I'm not a fan of complex fixed output derivations, but I can see that it may solve a problem as a stop gap until RFC 92 is implemented and adopted, which will take a while.
-So I won't spend much time on this package, but I can answer questions, ask contributors for tests and hit merge.
+Merged into staging as 90e04385761295cb8ec4518eb6a5f88fb3a2fd7e.
