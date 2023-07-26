@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazydocker: 0.20.0 -> 0.21.0
-Date: Wed, 26 Jul 2023 00:42:27 +0000
-Message-ID: <245329.merged.1690332147@nixpkgs.nixlore.dev>
-In-Reply-To: <245329@nixpkgs.nixlore.dev>
-References: <245329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.table-others: 1.3.15 -> 1.3.16
+Date: Wed, 26 Jul 2023 00:43:00 +0000
+Message-ID: <245328.r1546647523@nixpkgs.nixlore.dev>
+In-Reply-To: <245328@nixpkgs.nixlore.dev>
+References: <245328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245328#pullrequestreview-1546647523
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 215b7462e78c7592f1517398504c44b9b7589228.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
