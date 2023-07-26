@@ -1,42 +1,40 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qaic: init at 01.00.51
-Date: Sat, 12 Dec 2026 21:56:32 +0000
-Message-ID: <601539.c7660681390@nixpkgs.nixlore.dev>
-In-Reply-To: <601539@nixpkgs.nixlore.dev>
-References: <601539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] egglog: unstable-2023-07-11 -> unstable-2023-07-19
+Date: Wed, 26 Jul 2023 16:13:17 +0000
+Message-ID: <245556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601539#issuecomment-7660681390
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245556
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/egraphs-good/egglog/compare/14a6fc6060c09541728ae460e0a92909fabf508f...9fe03ad35a2a975a2c9140a641ba91266b7a72ce
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+###### Description of changes
 
-Command: `nixpkgs-review pr 601539`
-Commit: [`461a17adcc47cd65db41e0b0c0873a92a0555fbb`](https://github.com/NixOS/nixpkgs/commit/461a17adcc47cd65db41e0b0c0873a92a0555fbb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/461a17adcc47cd65db41e0b0c0873a92a0555fbb..pull/601539/head))
-Merge: [`8cde587e330bac9d540f6a88085bc1c6333a3379`](https://github.com/NixOS/nixpkgs/commit/8cde587e330bac9d540f6a88085bc1c6333a3379)
+###### Things done
 
-Triggered by @dmfrpro (45668671)
-Logs: https://github.com/dmfrpro/nixpkgs-review-gha/actions/runs/49030748192/attempts/1
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- qaic
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- qaic
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- qaic
+GitHub: https://github.com/NixOS/nixpkgs/pull/245556
+base-commit: f323c3770063a6c6e30817d18287810b0804d3fb
