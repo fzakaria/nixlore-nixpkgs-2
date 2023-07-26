@@ -1,39 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nu_scripts: 2023-04-26 -> 2023-07-24
-Date: Wed, 26 Jul 2023 06:18:02 +0000
-Message-ID: <245494.patch.472de7a9bcf9@nixpkgs.nixlore.dev>
-In-Reply-To: <245494@nixpkgs.nixlore.dev>
-References: <245494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polaris-web: use buildNpmPackage
+Date: Wed, 26 Jul 2023 06:19:16 +0000
+Message-ID: <245489.rc1274425926@nixpkgs.nixlore.dev>
+In-Reply-To: <245489.patch.c5f924dcc2e2@nixpkgs.nixlore.dev>
+References: <245489@nixpkgs.nixlore.dev> <245489.patch.c5f924dcc2e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245494/commits/472de7a9bcf9a5fd18fc4981a2fbcd2d43ba64c4
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245489#discussion_r1274425926
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/nu_scripts/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/polaris/web.nix b/pkgs/servers/polaris/web.nix
+> @@ -1,65 +1,31 @@
+> [...]
+> +    hash = "sha256-mhrgHNbqxLhhLWP4eu1A3ytrx9Q3X0EESL2LuTfgsBE=";
+>    };
+>  
+> +  npmDepsHash = "sha256-lScXbxkJiRq5LLFkoz5oZsmKz8I/t1rZJVonfct9r+0=";
+> +
+>    nativeBuildInputs = [
+> -    nodejs
+> +    nodePackages.node-gyp-build
 
-diff --git a/pkgs/shells/nushell/nu_scripts/default.nix b/pkgs/shells/nushell/nu_scripts/default.nix
-index 7693138a20b9..3c6718d1da80 100644
---- a/pkgs/shells/nushell/nu_scripts/default.nix
-+++ b/pkgs/shells/nushell/nu_scripts/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "nu_scripts";
--  version = "unstable-2023-04-26";
-+  version = "unstable-2023-07-24";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = pname;
--    rev = "724f89c330dc5b93a2fde29f732cbd5b8d73785c";
--    hash = "sha256-aCLFbxVE8/hWsPNPLt2Qn8CaBkYJJLSDgpl6LYvFVYc=";
-+    rev = "e6adf4e0ae04f946fcc93a77e0992e2e00467e26";
-+    hash = "sha256-6hQEBotZyNuBL0vAzqS1C9LLMk2RMv5ZwFCcSI3aSU8=";
-   };
- 
-   installPhase = ''
+@lilyinstarlight Is this the way to go despite using `buildNpmPackage`?
