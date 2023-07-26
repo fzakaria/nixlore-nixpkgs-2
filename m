@@ -1,26 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 7.1 -> 7.2
-Date: Wed, 26 Jul 2023 14:25:03 +0000
-Message-ID: <245529.rc1275040784@nixpkgs.nixlore.dev>
-In-Reply-To: <245529.rc1275038252@nixpkgs.nixlore.dev>
-References: <245529@nixpkgs.nixlore.dev> <245529.rc1275038252@nixpkgs.nixlore.dev>
+Subject: Re: Missing `libnvJitLink.so.12` for `libcusparse`
+Date: Wed, 26 Jul 2023 14:27:22 +0000
+Message-ID: <245519.c1651918775@nixpkgs.nixlore.dev>
+In-Reply-To: <245519@nixpkgs.nixlore.dev>
+References: <245519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245529#discussion_r1275040784
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245519#issuecomment-1651918775
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-> @@ -46,7 +46,10 @@ stdenv.mkDerivation rec {
->  
->    hardeningEnable = [ "pie" ];
->  
-> -  cmakeFlags = lib.optionals (msaClientID != null) [ "-DLauncher_MSA_CLIENT_ID=${msaClientID}" ]
-> +  cmakeFlags = [
-> +    # downstream branding
-> +    "-DLauncher_BUILD_PLATFORM=nixpkgs"
-> +  ] ++ lib.optionals (msaClientID != null) [ "-DLauncher_MSA_CLIENT_ID=${msaClientID}" ]
+> builder for '/nix/store/...-libcusparse-12.0.1.140.drv
 
-Relevant pull request: https://github.com/PrismLauncher/PrismLauncher/pull/1276
+Seems like you need to add libnvjitlink to libcusparse's inputs, conditioned on cudaVersion. Have a look at cudatoolkit/redist/overrides.nix, in particular at the example handling libnvrtc-builtins.so
