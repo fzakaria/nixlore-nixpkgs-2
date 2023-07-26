@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blisp: init at unstable-2023-06-03
-Date: Wed, 26 Jul 2023 01:12:18 +0000
-Message-ID: <244979.rc1274263346@nixpkgs.nixlore.dev>
-In-Reply-To: <244979.patch.87b9b9f5729d@nixpkgs.nixlore.dev>
-References: <244979@nixpkgs.nixlore.dev> <244979.patch.87b9b9f5729d@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 01:15:05 +0000
+Message-ID: <244979.rc1274264526@nixpkgs.nixlore.dev>
+In-Reply-To: <244979.rc1274263346@nixpkgs.nixlore.dev>
+References: <244979@nixpkgs.nixlore.dev> <244979.rc1274263346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244979#discussion_r1274263346
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244979#discussion_r1274264526
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mv shared/libblisp* $out/lib
 > +    mv static/libblisp* $out/lib
 
-Aren't these handled by cmake?
+Ah yeah, you're right, the stable version didn't for some reason.
