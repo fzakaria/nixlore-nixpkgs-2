@@ -1,15 +1,21 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.7.10 -> 3.7.11
-Date: Wed, 26 Jul 2023 16:21:30 +0000
-Message-ID: <245488.merged.1690388490@nixpkgs.nixlore.dev>
-In-Reply-To: <245488@nixpkgs.nixlore.dev>
-References: <245488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: revert "do not install sys-include headers for cross-compilers."
+Date: Wed, 26 Jul 2023 16:28:59 +0000
+Message-ID: <245550.c1652144511@nixpkgs.nixlore.dev>
+In-Reply-To: <245550@nixpkgs.nixlore.dev>
+References: <245550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245488
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245550#issuecomment-1652144511
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8e5fdc6472abab83356f0027405365ce22aec9d.
+Validated the fix helped for a smaller test:
+```
+$ nix shell -f. pkgsCross.aarch64-multiplatform.stdenv.cc
+$$ touch stdio.h
+$$ printf "#include <stdio.h>" | aarch64-unknown-linux-gnu-gcc -E - -o - -idirafter . >/dev/null; echo $?
+0
+```
