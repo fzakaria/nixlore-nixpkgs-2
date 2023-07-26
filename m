@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localproxy: init at 3.1.0
-Date: Wed, 26 Jul 2023 16:17:20 +0000
-Message-ID: <245073.c1652128421@nixpkgs.nixlore.dev>
-In-Reply-To: <245073@nixpkgs.nixlore.dev>
-References: <245073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] murex: 4.4.6110 -> 4.4.9100
+Date: Wed, 26 Jul 2023 16:20:20 +0000
+Message-ID: <245528.r1548141415@nixpkgs.nixlore.dev>
+In-Reply-To: <245528@nixpkgs.nixlore.dev>
+References: <245528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245073#issuecomment-1652128421
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245528#pullrequestreview-1548141415
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build localproxy
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
