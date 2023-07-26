@@ -1,45 +1,39 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nushell: 0.82.0 -> 0.83.0
-Date: Wed, 26 Jul 2023 06:18:00 +0000
-Message-ID: <245494.patch.b4a1ffb17c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nu_scripts: add updateScript
+Date: Wed, 26 Jul 2023 06:18:01 +0000
+Message-ID: <245494.patch.a44e9d1ac500@nixpkgs.nixlore.dev>
 In-Reply-To: <245494@nixpkgs.nixlore.dev>
 References: <245494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245494/commits/b4a1ffb17c9e2a79b53d6e2628edd7a9b098ed4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245494/commits/a44e9d1ac50057dda8379474e5faf57e160e8cc2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nushell/nushell/compare/0.82.0...0.83.0
 ---
- pkgs/shells/nushell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/shells/nushell/nu_scripts/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index a992a2ea038d..291dfa2a7a19 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/shells/nushell/nu_scripts/default.nix b/pkgs/shells/nushell/nu_scripts/default.nix
+index ce01f25743c4..7693138a20b9 100644
+--- a/pkgs/shells/nushell/nu_scripts/default.nix
++++ b/pkgs/shells/nushell/nu_scripts/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenvNoCC
+ , fetchFromGitHub
++, unstableGitUpdater
  }:
  
- let
--  version = "0.82.0";
-+  version = "0.83.0";
- in
+ stdenvNoCC.mkDerivation rec {
+@@ -23,6 +24,8 @@ stdenvNoCC.mkDerivation rec {
+     runHook postInstall
+   '';
  
- rustPlatform.buildRustPackage {
-@@ -33,10 +33,10 @@ rustPlatform.buildRustPackage {
-     owner = "nushell";
-     repo = "nushell";
-     rev = version;
--    hash = "sha256-D/R+/60Lo2rLUA/313CTJQookqSNtbD7LnVf0vBC9Qc=";
-+    hash = "sha256-+/y4gtcrn6pM+LrzRQuHPACszZpYHCXMLbPlaIi4SAY=";
-   };
- 
--  cargoHash = "sha256-LTnBJDA2RkAP3ZCpl5enUc0PLS63EVXQyIopUwBd8OQ=";
-+  cargoHash = "sha256-amDSzsDeG4ABlFLlytcfJV0xA9Rl7Udb/nWEz64pWi0=";
- 
-   nativeBuildInputs = [ pkg-config ]
-     ++ lib.optionals (withDefaultFeatures && stdenv.isLinux) [ python3 ]
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = {
+     description = "A place to share Nushell scripts with each other";
+     homepage = "https://github.com/nushell/nu_scripts";
