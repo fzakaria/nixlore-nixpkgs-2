@@ -1,30 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: revert "do not install sys-include headers for cross-compilers."
-Date: Wed, 26 Jul 2023 19:25:07 +0000
-Message-ID: <245550.r1548445989@nixpkgs.nixlore.dev>
-In-Reply-To: <245550@nixpkgs.nixlore.dev>
-References: <245550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add U-Boot firmware environment tool package and tool configuration module
+Date: Wed, 26 Jul 2023 19:40:40 +0000
+Message-ID: <245511.rc1275410714@nixpkgs.nixlore.dev>
+In-Reply-To: <245511.rc1275359211@nixpkgs.nixlore.dev>
+References: <245511@nixpkgs.nixlore.dev> <245511.rc1275359211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245550#pullrequestreview-1548445989
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#discussion_r1275410714
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/hardware/fwenv.nix b/nixos/modules/hardware/fwenv.nix
+> @@ -0,0 +1,65 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +let
+> +  cfg = config.hardware.fwenv;
+> +in
+> +
+> +{
+> +  options.hardware.fwenv = {
 
-This is a very good idea.  Especially because the conditional can't be known at eval-time, so this `if-then-fi` can't be lifted into Nix code.
+`hardware` contains support for access to some hardware specific peripheries, as far as I can see. This is access to the some MTD device (commonly NOR) for U-Boot. The second place I was thinking about placing this was `boot` but honestly this is up to discussion.
 
-I will merge this as soon as my rebuilds complete.
-
-Building on:
-- [x] `x86_64-linux`
-- [x] `powerpc64le-linux`
-- [x] `aarch64-linux` (cross from `x86_64-linux`)
-- [x] `mips64el-linux` mixed `n32`/`64` (cross from `x86_64-linux`)
-
-Also built:
-- [ ] `pkgs.tests.cross.sanity` (almost finished)
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+`fwenv` comes from the file name, nothing more, nothing less. It might be more beneficial to name it `uboot.fwenv` or something like that if you want to explicitly relate that to U-Boot. In such case the `boot.uboot.env` path looks pretty nice.
