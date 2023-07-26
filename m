@@ -1,53 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ikos:_3.0_=E2=86=92_3.1?=
-Date: Wed, 26 Jul 2023 18:52:41 +0000
-Message-ID: <245577.patch.c9431a279533@nixpkgs.nixlore.dev>
-In-Reply-To: <245577@nixpkgs.nixlore.dev>
-References: <245577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprdim: init at 2.0.1
+Date: Wed, 26 Jul 2023 18:56:52 +0000
+Message-ID: <245578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245577/commits/c9431a2795336d59ad9a49033af8f5b6a9e545db
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245578
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/ikos/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                  | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/analysis/ikos/default.nix b/pkgs/development/tools/analysis/ikos/default.nix
-index 83fae91c4ec0..65d5f0e91bd8 100644
---- a/pkgs/development/tools/analysis/ikos/default.nix
-+++ b/pkgs/development/tools/analysis/ikos/default.nix
-@@ -11,13 +11,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "ikos";
--  version = "3.0";
-+  version = "3.1";
- 
-   src = fetchFromGitHub {
-     owner = "NASA-SW-VnV";
-     repo = "ikos";
-     rev = "v${version}";
--    sha256 = "0k3kp1af0qx3l1x6a4sl4fm8qlwchjvwkvs2ck0fhfnc62q2im5f";
-+    hash = "sha256-scaFkUhCkIi41iR6CGPbEndzXkgqTKMb3PDNvhgVbCE=";
-   };
- 
-   patches = fetchpatch {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76b08a4c430c..a252fa19a793 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19249,7 +19249,8 @@ with pkgs;
-   iconnamingutils = callPackage ../development/tools/misc/icon-naming-utils { };
- 
-   ikos = callPackage ../development/tools/analysis/ikos {
--    inherit (llvmPackages_9) stdenv clang llvm;
-+    inherit (llvmPackages_14) stdenv clang llvm;
-+    tbb = tbb_2021_8;
-   };
- 
-   img = callPackage ../development/tools/img { };
+Adds [hyprdim](https://github.com/donovanglover/hyprdim)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245578
+base-commit: c039ee5a06c69fb9457b7a3a1d60f964fbdf3835
