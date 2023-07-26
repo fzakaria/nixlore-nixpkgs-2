@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
-Date: Wed, 26 Jul 2023 17:33:11 +0000
-Message-ID: <244694.c1652231623@nixpkgs.nixlore.dev>
-In-Reply-To: <244694@nixpkgs.nixlore.dev>
-References: <244694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
+Date: Wed, 26 Jul 2023 17:33:32 +0000
+Message-ID: <244941.rc1275287236@nixpkgs.nixlore.dev>
+In-Reply-To: <244941.rc1272675209@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev> <244941.rc1272675209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694#issuecomment-1652231623
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1275287236
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+> @@ -1018,58 +271,99 @@ in
+> [...]
+> +        documentation = [ "https://docs.hedgedoc.org/" ];
+> +        wantedBy = [ "multi-user.target" ];
+> +        after = [ "networking.target" ];
+> +        preStart = ''
+> +          ${pkgs.envsubst}/bin/envsubst \
+> +            -o /var/lib/${name}/config.json \
+> +            -i ${cleanConfig}
+> +          ${pkgs.coreutils}/bin/mkdir -p ${cfg.settings.uploadsPath}
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2469
+I ended up putting the config in `/run/hedgedoc`, since it isn't really permanent state.
