@@ -1,24 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fx_cast_bridge: adopt buildNpmPackage; rename to fx-cast-bridge
-Date: Wed, 26 Jul 2023 17:09:27 +0000
-Message-ID: <245562.rc1275262151@nixpkgs.nixlore.dev>
-In-Reply-To: <245562.patch.ad5505f0b24a@nixpkgs.nixlore.dev>
-References: <245562@nixpkgs.nixlore.dev> <245562.patch.ad5505f0b24a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains: 2023.1.2 -> 2023.2
+Date: Wed, 26 Jul 2023 17:09:56 +0000
+Message-ID: <245566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245562#discussion_r1275262151
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245566
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -556,6 +556,7 @@ mapAliases ({
->    fuse_exfat = throw "'fuse_exfat' has been renamed to/replaced by 'exfat'"; # Converted to throw 2022-02-22
->    fuseki = throw "'fuseki' has been renamed to/replaced by 'apache-jena-fuseki'"; # Converted to throw 2022-02-22
->    fuse2fs = if stdenv.isLinux then e2fsprogs.fuse2fs else null; # Added 2022-03-27 preserve, reason: convenience, arch has a package named fuse2fs too.
-> +  fx_cast_bridge = throw "'fx_cast_bridge' has been renamed to 'fx-cast-bridge'"; # added 2023-07-26
+###### Description of changes
 
-```suggestion
-  fx_cast_bridge = fx-cast-bridge; # added 2023-07-26
-```
+jetbrains.clion: 2023.1.5 -> 2023.2
+jetbrains.datagrip: 2023.1.2 -> 2023.2
+jetbrains.dataspell: 2023.1.4 -> 2023.2
+jetbrains.gateway: 2023.1.3 -> 2023.2
+jetbrains.goland: 2023.1.4 -> 2023.2
+jetbrains.idea-community: 2023.1.4 -> 2023.2
+jetbrains.idea-ultimate: 2023.1.4 -> 2023.2
+jetbrains.pycharm-community: 2023.1.4 -> 2023.2
+jetbrains.pycharm-professional: 2023.1.4 -> 2023.2
+jetbrains.ruby-mine: 2023.1.4 -> 2023.2
+jetbrains.webstorm: 2023.1.4 -> 2023.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245566
+base-commit: 491480224bea92b171f927a8b37790b3000b26cd
