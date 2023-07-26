@@ -1,39 +1,46 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] haskell.packages.ghc96.monad-par: tweak override
-Date: Wed, 26 Jul 2023 05:54:36 +0000
-Message-ID: <245491.patch.2b014fd05a1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] haskell.packages.ghc96.xmonad-contrib: patch for mtl-2.3
+Date: Wed, 26 Jul 2023 05:54:37 +0000
+Message-ID: <245491.patch.98809f5337b7@nixpkgs.nixlore.dev>
 In-Reply-To: <245491@nixpkgs.nixlore.dev>
 References: <245491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245491/commits/2b014fd05a1d1f5df63c7a928a2d889303332de0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245491/commits/98809f5337b7cccf777a794d062dd6b056d0f67e
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-ghc-9.6.x.nix        | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index d07eabcb8d24..e816ae1e7a27 100644
+index e816ae1e7a27..70fd5522dded 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -135,14 +135,14 @@ self: super: {
-   }) (doJailbreak super.language-haskell-extract);
- 
-   # Patch for support of mtl-2.3
--  monad-par = appendPatches [
-+  monad-par = appendPatch
-     (pkgs.fetchpatch {
-       name = "monad-par-mtl-2.3.patch";
-       url = "https://github.com/simonmar/monad-par/pull/75/commits/ce53f6c1f8246224bfe0223f4aa3d077b7b6cc6c.patch";
-       sha256 = "1jxkl3b3lkjhk83f5q220nmjxbkmni0jswivdw4wfbzp571djrlx";
-       stripLen = 1;
+@@ -144,6 +144,15 @@ self: super: {
      })
--  ] (doJailbreak super.monad-par);
-+    (doJailbreak super.monad-par);
+     (doJailbreak super.monad-par);
  
++  # Patch 0.17.1 for support of mtl-2.3
++  xmonad-contrib = appendPatch
++    (pkgs.fetchpatch {
++      name = "xmonad-contrib-mtl-2.3.patch";
++      url = "https://github.com/xmonad/xmonad-contrib/commit/8cb789af39e93edb07f1eee39c87908e0d7c5ee5.patch";
++      sha256 = "sha256-ehCvVy0N2Udii/0K79dsRSBP7/i84yMoeyupvO8WQz4=";
++    })
++    (doJailbreak super.xmonad-contrib);
++
    # 2023-04-03: plugins disabled for hls 1.10.0.0 based on
    #
+   haskell-language-server =
+@@ -212,7 +221,6 @@ self: super: {
+     implicit-hie-cradle
+     focus
+     hie-compat
+-    xmonad-contrib              # mtl >=1 && <2.3
+     dbus       # template-haskell >=2.18 && <2.20, transformers <0.6, unix <2.8
+     gi-cairo-connector          # mtl <2.3
+     haskintex                   # text <2
