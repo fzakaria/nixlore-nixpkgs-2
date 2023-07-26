@@ -1,21 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim.rubyEnv: fix cross
-Date: Wed, 26 Jul 2023 04:36:57 +0000
-Message-ID: <245477.c1650967664@nixpkgs.nixlore.dev>
-In-Reply-To: <245477@nixpkgs.nixlore.dev>
-References: <245477@nixpkgs.nixlore.dev>
+Subject: Re: hugo on darwin can't download modules with openssl error, STORE routines::unregistered scheme
+Date: Wed, 26 Jul 2023 04:50:28 +0000
+Message-ID: <245185.c1650976283@nixpkgs.nixlore.dev>
+In-Reply-To: <245185@nixpkgs.nixlore.dev>
+References: <245185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245477#issuecomment-1650967664
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245185#issuecomment-1650976283
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsCross.aarch64-multiplatform.neovim`
-```
-neovim> Generating remote plugin manifest
-neovim> /nix/store/wz9ybagvr1pwya5cwv9wr9pg9aillc4f-neovim-0.9.1/bin/nvim-wrapper: line 28: /nix/store/pvyd9bycb738n5wvm25yr0a3p67w2q4w-neovim-unwrapped-aarch64-unknown-linux-gnu-0.9.1/bin/nvim: cannot execute binary file: Exec format error
-neovim> /nix/store/wz9ybagvr1pwya5cwv9wr9pg9aillc4f-neovim-0.9.1/bin/nvim-wrapper: line 28: /nix/store/pvyd9bycb738n5wvm25yr0a3p67w2q4w-neovim-unwrapped-aarch64-unknown-linux-gnu-0.9.1/bin/nvim: Success
-neovim> Generating rplugin.vim failed!
-```
+I'm not really sure what's ~right, here, but depending on a nix-darwin implementation detail doesn't feel like a step in the right direction.
+
+I _think_ a stock Nix install will still come with a default profile that includes the cert bundle.
