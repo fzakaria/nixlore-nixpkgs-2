@@ -1,40 +1,75 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "Ryan Cao" <70191398+ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catppuccin-catwalk: init at 0.4.0
-Date: Wed, 26 Jul 2023 03:29:58 +0000
-Message-ID: <245476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catppuccin-catwalk: init at 0.4.0
+Date: Wed, 26 Jul 2023 03:29:59 +0000
+Message-ID: <245476.patch.1a5e7012a09b@nixpkgs.nixlore.dev>
+In-Reply-To: <245476@nixpkgs.nixlore.dev>
+References: <245476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245476/commits/1a5e7012a09b532ca2fdd73b3f38be8a4a738a50
 X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/catppuccin/toolbox
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245476
-base-commit: cea0b673686e0d0cdceee9b15b4f424ba9008843
+ .../tools/misc/catppuccin-catwalk/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/catppuccin-catwalk/default.nix
+
+diff --git a/pkgs/development/tools/misc/catppuccin-catwalk/default.nix b/pkgs/development/tools/misc/catppuccin-catwalk/default.nix
+new file mode 100644
+index 000000000000..f0ba4aae74d5
+--- /dev/null
++++ b/pkgs/development/tools/misc/catppuccin-catwalk/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, fetchPypi
++, python3
++,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "catppuccin-catwalk";
++  version = "0.4.0";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "catppuccin_catwalk";
++    hash = "sha256-5TAw5H3soxe9vLhfj1qs8uMr4ybrHlCj4zdsMzvPo6s=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pillow
++  ];
++
++  pythonImports = [
++    "catwalk"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/catppuccin/toolbox";
++    description = "A CLI for Catppuccin that takes in four showcase images and displays them all at once";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ryanccn ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 35a8af6f5497..33b508647946 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -411,6 +411,8 @@ with pkgs;
+ 
+   catatonit = callPackage ../applications/virtualization/catatonit { };
+ 
++  catppuccin-catwalk = callPackage ../development/tools/misc/catppuccin-catwalk { };
++
+   catppuccin-gtk = callPackage ../data/themes/catppuccin-gtk { };
+ 
+   catppuccin-kde = callPackage ../data/themes/catppuccin-kde { };
