@@ -1,35 +1,71 @@
-From: "Krzysztof Nazarewski" <gpg@kdn.im>
+From: "marmolak" <marmolak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kibana: fix undefined variable
-Date: Wed, 26 Jul 2023 11:06:41 +0000
-Message-ID: <245521.patch.620870e9076c@nixpkgs.nixlore.dev>
-In-Reply-To: <245521@nixpkgs.nixlore.dev>
-References: <245521@nixpkgs.nixlore.dev>
+Subject: nixos-upgrade service doesn't start
+Date: Wed, 26 Jul 2023 11:11:22 +0000
+Message-ID: <245522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245521/commits/620870e9076c66f05b719c710ae730b11bc7edea
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245522
+X-GitHub-Login: marmolak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure why it ever passed
----
- nixos/modules/services/search/kibana.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+I have this config:
+```
+  system.autoUpgrade.enable = true;
+  nix = {
+    settings = {
+      auto-optimise-store = true;
+      experimental-features = lib.mkDefault [ "nix-command" "flakes" ];
+    };
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
+    };
+    # Free up to 1GiB whenever there is less than 100MiB left.
+    extraOptions = ''
+      min-free = ${toString (100 * 1024 * 1024)}
+      max-free = ${toString (1024 * 1024 * 1024)}
+    '';
+  };
+```
+But update service won't start.
+```
+Jul 26 12:12:26 hawat systemd[1]: Starting NixOS Upgrade...
+Jul 26 12:12:26 hawat nixos-upgrade-start[1600199]: unpacking channels...
+Jul 26 12:12:26 hawat nixos-upgrade-start[1600206]: error: unrecognised flag '--no-build-output'
+Jul 26 12:12:26 hawat nixos-upgrade-start[1600206]: Try 'nix --help' for more information.
+Jul 26 12:12:26 hawat systemd[1]: nixos-upgrade.service: Main process exited, code=exited, status=1/FAILURE
+Jul 26 12:12:26 hawat systemd[1]: nixos-upgrade.service: Failed with result 'exit-code'.
+Jul 26 12:12:26 hawat systemd[1]: Failed to start NixOS Upgrade.
+```
+Which removes one cool feature.
+ZFS is enabled and used as a fs for /.
 
-diff --git a/nixos/modules/services/search/kibana.nix b/nixos/modules/services/search/kibana.nix
-index a5e132d5c38d..26c8d1c4f67e 100644
---- a/nixos/modules/services/search/kibana.nix
-+++ b/nixos/modules/services/search/kibana.nix
-@@ -130,9 +130,9 @@ in {
- 
-           This defaults to the singleton list [ca] when the {option}`ca` option is defined.
-         '';
--        default = lib.optional (cfg.elasticsearch.ca != null) ca;
-+        default = lib.optional (cfg.elasticsearch.ca != null) cfg.elasticsearch.ca;
-         defaultText = literalExpression ''
--          lib.optional (config.${opt.elasticsearch.ca} != null) ca
-+          lib.optional (config.${opt.elasticsearch.ca} != null) cfg.elasticsearch.ca
-         '';
-         type = types.listOf types.path;
-       };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. configure nixos with system.autoUpgrade.enable = true;
+2. try to start: systemctl restart nixos-upgrade
+3. No profit.
+
+### Expected behavior
+Updates which works
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+``` 
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.1.36, NixOS, 23.05 (Stoat), 23.05.20230701.0de8605`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245522
