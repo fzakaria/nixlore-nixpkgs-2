@@ -1,12 +1,12 @@
 From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mathematica: enable wayland support
-Date: Wed, 26 Jul 2023 13:55:53 +0000
-Message-ID: <245458.rc1274997487@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 13:58:11 +0000
+Message-ID: <245458.rc1275000768@nixpkgs.nixlore.dev>
 In-Reply-To: <245458.rc1274417418@nixpkgs.nixlore.dev>
 References: <245458@nixpkgs.nixlore.dev> <245458.rc1274417418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245458#discussion_r1274997487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245458#discussion_r1275000768
 X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -    "--set QT_QPA_PLATFORM xcb"
 > +    "--set QT_QPA_PLATFORM wayland;xcb"
 
-I think the value /after/ the semicolon is a failover. So I guess this is fine. I'll change the comment.
+https://wiki.hyprland.org/Configuring/Environment-variables/#toolkit-backend-variables
+yay, that's what's happening... although the QT docs don't talk about it -.-
