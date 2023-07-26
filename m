@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blisp: init at unstable-2023-06-03
-Date: Wed, 26 Jul 2023 03:11:07 +0000
-Message-ID: <244979.merged.1690341067@nixpkgs.nixlore.dev>
-In-Reply-To: <244979@nixpkgs.nixlore.dev>
-References: <244979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_3: drop as EOL
+Date: Wed, 26 Jul 2023 03:19:51 +0000
+Message-ID: <244883.rc1274329950@nixpkgs.nixlore.dev>
+In-Reply-To: <244883.rc1271339307@nixpkgs.nixlore.dev>
+References: <244883@nixpkgs.nixlore.dev> <244883.rc1271339307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244979
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244883#discussion_r1274329950
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 094f4083b41035b9e00680da6a3fd2b0ffcc8150.
+> diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+> @@ -11,17 +11,11 @@ let
+> [...]
+>    kernelCompatible = if stdenv'.isx86_64 || removeLinuxDRM
+>      then kernel.kernelOlder "6.4"
+>      else kernel.kernelOlder "6.2";
+> 
+> -  latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM then
+> -    linuxKernel.packages.linux_6_3
+> -  else
+> -    linuxKernel.packages.linux_6_1;
+
+will wait for 2.2.0 release
