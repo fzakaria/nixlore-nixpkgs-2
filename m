@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Repackage node2nix generated packages using buildNpmPackage
-Date: Wed, 26 Jul 2023 06:22:28 +0000
-Message-ID: <229475.c1651051710@nixpkgs.nixlore.dev>
-In-Reply-To: <229475@nixpkgs.nixlore.dev>
-References: <229475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sogo: fix nginx proxy_buffer config
+Date: Wed, 26 Jul 2023 10:39:51 +0000
+Message-ID: <229271.merged.1690367991@nixpkgs.nixlore.dev>
+In-Reply-To: <229271@nixpkgs.nixlore.dev>
+References: <229271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229475#issuecomment-1651051710
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229271
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've had some issues with n8n, a look from someone better versed in the JS abyss would be appreciated.
-
-Looks like n8n uses pnpm, so we can't use `buildNpmPackage` for now.
+Merged into master as c9cf0708f00fbe553319258e48ca89ff9a413703.
