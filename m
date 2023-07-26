@@ -1,27 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Wed, 26 Jul 2023 14:22:34 +0000
-Message-ID: <234615.rc1275037197@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.rc1233339335@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.rc1233339335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nghttp2: 1.51.0 -> 1.54.0
+Date: Wed, 26 Jul 2023 18:53:44 +0000
+Message-ID: <234676.merged.1690397624@nixpkgs.nixlore.dev>
+In-Reply-To: <234676@nixpkgs.nixlore.dev>
+References: <234676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1275037197
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234676
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-> @@ -3,12 +3,94 @@
-> [...]
-> +      databases = lib.mkOption {
-> +        type = with lib.types; listOf (oneOf [
-> +          path
-> +          package
-> +          (submodule {
-> +            options = {
-> +              keyfiles = lib.mkOption {
-> +                type = with lib.types; listOf (oneOf [ path package ]);
-
-The keyfiles are checked that they can be compiled.
+Merged into staging as e8f8e5829f9a25c2caee147cd74fb47222897314.
