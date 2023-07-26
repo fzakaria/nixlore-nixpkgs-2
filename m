@@ -1,38 +1,43 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] capstone: 4.0.2 -> 5.0.1
-Date: Wed, 26 Jul 2023 12:11:50 +0000
-Message-ID: <245527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] capstone: 4.0.2 -> 5.0.1
+Date: Wed, 26 Jul 2023 12:11:51 +0000
+Message-ID: <245527.patch.4b35e53ffda3@nixpkgs.nixlore.dev>
+In-Reply-To: <245527@nixpkgs.nixlore.dev>
+References: <245527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245527/commits/4b35e53ffda3a94bd30d63829e9e18de86ff4ec8
 X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245527
-base-commit: c6f2b53e780aacdbc5ef5c95d226b0c51900de83
+ pkgs/development/libraries/capstone/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/capstone/default.nix b/pkgs/development/libraries/capstone/default.nix
+index ff33c7bd0979..b78b007bc597 100644
+--- a/pkgs/development/libraries/capstone/default.nix
++++ b/pkgs/development/libraries/capstone/default.nix
+@@ -7,15 +7,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "capstone";
+-  version = "4.0.2";
++  version = "5.0.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "aquynh";
++    owner = "capstone-engine";
+     repo = "capstone";
+     rev = version;
+-    sha256 = "sha256-XMwQ7UaPC8YYu4yxsE4bbR3leYPfBHu5iixSLz05r3g=";
++    sha256 = "sha256-kKmL5sae9ruWGu1gas1mel9qM52qQOD+zLj8cRE3isg=";
+   };
+ 
++  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
++
+   nativeBuildInputs = [
+     cmake
+   ] ++ lib.optionals stdenv.isDarwin [
