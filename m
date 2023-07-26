@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 8.1.2 -> 8.2.0
-Date: Wed, 26 Jul 2023 16:59:12 +0000
-Message-ID: <244468.merged.1690390752@nixpkgs.nixlore.dev>
-In-Reply-To: <244468@nixpkgs.nixlore.dev>
-References: <244468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] banana-cursor: init at 1.0.0
+Date: Wed, 26 Jul 2023 17:00:50 +0000
+Message-ID: <244304.r1548211074@nixpkgs.nixlore.dev>
+In-Reply-To: <244304@nixpkgs.nixlore.dev>
+References: <244304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244468
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244304#pullrequestreview-1548211074
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1e243bd1bbf5c81a76c0261daecfae014af7a6a3.
+Approved.
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
