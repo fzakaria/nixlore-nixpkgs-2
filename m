@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DDoSolitary" <DDoSolitary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kics: 1.7.3 -> 1.7.4
-Date: Wed, 26 Jul 2023 15:18:14 +0000
-Message-ID: <245544.patch.e55d9c2f8380@nixpkgs.nixlore.dev>
-In-Reply-To: <245544@nixpkgs.nixlore.dev>
-References: <245544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: remove PrivateTmp for netdata-ipc
+Date: Wed, 26 Jul 2023 15:21:23 +0000
+Message-ID: <245538.c1652024531@nixpkgs.nixlore.dev>
+In-Reply-To: <245538@nixpkgs.nixlore.dev>
+References: <245538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245544/commits/e55d9c2f83804b8fda7212014fcf61a050c9a394
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245538#issuecomment-1652024531
+X-GitHub-Login: DDoSolitary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/kics/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@RaitoBezarius netdatacli is part of the netdata package and uses /tmp/netdata-ipc socket file to communicate with netdata service running in background. When PrivateTmp is enabled, systemd creates a new filesystem namespace for the service and mounts a new /tmp in it, so other processes will not be able to see it. As a result, netdatacli will not be able to locate and connect to the socket, making this tool unusable.
 
-diff --git a/pkgs/tools/admin/kics/default.nix b/pkgs/tools/admin/kics/default.nix
-index b06c2fde645a..f0debbc6ef1a 100644
---- a/pkgs/tools/admin/kics/default.nix
-+++ b/pkgs/tools/admin/kics/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "kics";
--  version = "1.7.3";
-+  version = "1.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "Checkmarx";
-     repo = "kics";
-     rev = "v${version}";
--    sha256 = "sha256-IYyGZ0eJcGLQoQyfgbwxzzoEZ2dUKLlEaZ4NhuP5Q30=";
-+    sha256 = "sha256-h6ZnaknqMcW+Zp2t5RHPK/e/Ilw5yWY2fcSTJe2mVR4=";
-   };
- 
--  vendorHash = "sha256-cMKEUH/teEfyhHgBz3pMD8sotZ51t6O+4EiQ9BJt2Qg=";
-+  vendorHash = "sha256-ipXfxqHdushJ2P//oyGGjZsq5EypDEpHKlW32VHaMXw=";
- 
-   subPackages = [ "cmd/console" ];
- 
+```
+$ nix-shell -p netdata
+$ sudo netdatacli ping
+uv_pipe_connect(): no such file or directory
+Make sure the netdata service is running.
+```
