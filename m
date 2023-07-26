@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: fix reproducible vendor
-Date: Wed, 26 Jul 2023 09:52:59 +0000
-Message-ID: <245445.rc1274696117@nixpkgs.nixlore.dev>
-In-Reply-To: <245445.rc1274686150@nixpkgs.nixlore.dev>
-References: <245445@nixpkgs.nixlore.dev> <245445.rc1274686150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-manager: 2.1.2 -> 2.2.2
+Date: Wed, 26 Jul 2023 09:54:10 +0000
+Message-ID: <245442.rc1274698472@nixpkgs.nixlore.dev>
+In-Reply-To: <245442.rc1274408104@nixpkgs.nixlore.dev>
+References: <245442@nixpkgs.nixlore.dev> <245442.rc1274408104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245445#discussion_r1274696117
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245442#discussion_r1274698472
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
-> @@ -101,12 +101,7 @@ buildGoModule rec {
+> diff --git a/pkgs/applications/version-management/git-credential-manager/default.nix b/pkgs/applications/version-management/git-credential-manager/default.nix
+> @@ -7,38 +7,49 @@
 > [...]
+> +, testers
+>  , withGuiSupport ? true
+>  , withLibsecretSupport ? true
+>  , withGpgSupport ? true
+>  }:
 >  
-> -    # tinygo needs versioned binaries
-> -    mkdir -p $out/libexec/tinygo
-> -    ln -s ${lib.getBin clang.cc}/bin/clang $out/libexec/tinygo/clang-${llvmMajor}
-> -    ln -s ${lib.getBin lld}/bin/ld.lld $out/libexec/tinygo/ld.lld-${llvmMajor}
-> -    ln -s ${lib.getBin lld}/bin/wasm-ld $out/libexec/tinygo/wasm-ld-${llvmMajor}
-> -    ln -s ${gdb}/bin/gdb $out/libexec/tinygo/gdb-multiarch
-> +
+> +# note: requires sandbox to be disabled on MacOS, so that
+> +# .NET can find `/usr/bin/codesign` to sign the compiled binary
 
-Try including the package including the `stddef.h` header file. Not sure which one that is, you can try finding it via nix-locate.
+This sounds like it's a general issue on macOS affecting many packages but I'm personally not using macOS, so I can't check. Should we really add this comment to specifically this package?
