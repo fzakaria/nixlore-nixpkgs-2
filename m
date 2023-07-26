@@ -1,17 +1,42 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "DDoSolitary" <DDoSolitary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: Build with Draco support
-Date: Wed, 26 Jul 2023 13:36:43 +0000
-Message-ID: <245535.c1651826083@nixpkgs.nixlore.dev>
-In-Reply-To: <245535@nixpkgs.nixlore.dev>
-References: <245535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netdata: remove PrivateTmp for netdata-ipc
+Date: Wed, 26 Jul 2023 13:38:53 +0000
+Message-ID: <245538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245535#issuecomment-1651826083
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245538
+X-GitHub-Login: DDoSolitary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jansol It can’t be left out because (as far as I can tell) libextern_draco isn’t Draco itself, but the [Draco-Blender bridge](https://projects.blender.org/blender/blender/src/commit/5846b9164aa703916bf2608b299c0cb0608cbd2a/extern/draco/CMakeLists.txt) that is statically built against Draco. We could modify the build process to dynamically link against an external Draco, but as you say API+ABI compat is a concern as nixpkgs version is slightly different than Blender vendored version (1.5.6 vs 1.5.2). Blender also [patches Draco](https://projects.blender.org/blender/blender/src/commit/5846b9164aa703916bf2608b299c0cb0608cbd2a/extern/draco/patches/blender.patch), though the current patches appear to just resolve compiler warnings.
+###### Description of changes
 
-So it’d be somewhat non-trivial to use an externally-built Draco, and I’m not sure if the effort is worth it.
+Netdata's control interface is at /tmp/netdata-ipc, which is currently hidden from other processes due to this PrivateTmp setting.
+
+Locally tested by adding `systemd.services.netdata.serviceConfig.PrivateTmp = lib.mkForce false;` to my system configuration.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245538
+base-commit: fb4debd73182c203a69060cb84e63c9e779c3a49
