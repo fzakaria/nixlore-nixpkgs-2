@@ -1,27 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: add `stdenv.isAvailable pkg`
-Date: Wed, 26 Jul 2023 08:21:16 +0000
-Message-ID: <245322.rc1274553033@nixpkgs.nixlore.dev>
-In-Reply-To: <245322.rc1273286819@nixpkgs.nixlore.dev>
-References: <245322@nixpkgs.nixlore.dev> <245322.rc1273286819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: add a patch to fix emacs easypg
+Date: Wed, 26 Jul 2023 08:23:07 +0000
+Message-ID: <245479.c1651212688@nixpkgs.nixlore.dev>
+In-Reply-To: <245479@nixpkgs.nixlore.dev>
+References: <245479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#discussion_r1274553033
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245479#issuecomment-1651212688
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -453,4 +507,16 @@ let
-> [...]
->    };
->  
-> +  # Given a list of values which do not contain functions, return
-> +  # another list with duplicates removed, in undefined but
-> +  # deterministic order.
-> +  #
-> +  # TODO: possibly move into /lib/
-> +  internStringifiable = list:
+This patch is already merged to the gnupg master, it's just not backported to the STABLE-BRANCH-2-4 branch for some reason. They also suggest to apply it for distributions in one of the latest comments in that thread.
 
-@pennae I think you told me this, did I misunderstand something?
+Have you tested this emacs-only wokaround? Could it break something if we completely remove waiting for gpg statuses?
