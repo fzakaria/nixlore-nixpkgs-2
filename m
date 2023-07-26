@@ -1,27 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv: fix build with clang 16 and on x86_64-darwin
-Date: Wed, 26 Jul 2023 01:13:58 +0000
-Message-ID: <245452.rc1274264015@nixpkgs.nixlore.dev>
-In-Reply-To: <245452.rc1274182288@nixpkgs.nixlore.dev>
-References: <245452@nixpkgs.nixlore.dev> <245452.rc1274182288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtz: 0.3.2 -> 0.4.2
+Date: Wed, 26 Jul 2023 01:14:50 +0000
+Message-ID: <245451.r1546669099@nixpkgs.nixlore.dev>
+In-Reply-To: <245451@nixpkgs.nixlore.dev>
+References: <245451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245452#discussion_r1274264015
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245451#pullrequestreview-1546669099
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -82,7 +82,20 @@ let
-> [...]
-> -in stdenv.mkDerivation (finalAttrs: {
-> +
-> +  overrideSDK = platform: version:
-> +    platform // lib.optionalAttrs (platform ? darwinMinVersion) {
-> +      darwinMinVersion = version;
-> +    };
-> +
-> +  stdenv' = if !(swiftSupport && stdenv.isDarwin && stdenv.isx86_64)
+Approved.
 
-I pushed an updated PR with the logic corrected.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
