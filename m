@@ -1,46 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python: don't use keep for hooks, so they will be spliced
-Date: Mon, 24 Jul 2023 22:59:31 +0000
-Message-ID: <228139.c1648734800@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 07:22:18 +0000
+Message-ID: <228139.c1651123782@nixpkgs.nixlore.dev>
 In-Reply-To: <228139@nixpkgs.nixlore.dev>
 References: <228139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228139#issuecomment-1648734800
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228139#issuecomment-1651123782
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 maybe made them not splice to work around https://github.com/NixOS/nixpkgs/issues/211340
-![image](https://github.com/NixOS/nixpkgs/assets/56650223/d46a80a1-be6d-4007-ba22-235750965b91)
+Let me be totally honest here, I'm trying to remove setup hooks from nixpkgs -- starting from the `cc-wrapper` and `binutils-wrapper` which is where this whole mess begins.  #238069 is the first steps towards that.
 
-https://github.com/NixOS/nixpkgs/blob/7482a0e6ef6c53539467df143d825a9545eacf67/pkgs/development/tools/misc/itstool/default.nix#L20
-```
-$ nix build ".#pkgsCross.aarch64-multiplatform.itstool"
-error:
-       … while calling the 'derivationStrict' builtin
+The main reason why setup hooks exist is that there are pieces of data that get stuffed into `$out/nix-support` instead of in Nix attrsets.  Once that happens, you can't branch/select/switch on those values at eval time (without IFD of course).  When these values are used to compute other values, you get an "avalanche" of logic that gets forced out of the Nix eval language and into hideous gross piles of `bash`.
 
-         at <nix/derivation-internal.nix>:9:12:
+It turns out that 99% of this stuff is actually knowable at Eval time.  But you have to stop the avalanche before it starts.
 
-            8|
-            9|   strict = derivationStrict drvAttrs;
-             |            ^
-           10|
+That is my mission.
 
-       … while evaluating derivation 'itstool-aarch64-unknown-linux-gnu-2.0.6'
-         whose name attribute is located at /home/artturin/nixgits/my-nixpkgs/pkgs/stdenv/generic/make-derivation.nix:300:7
+With all that said, @Artturin I appreciate your heroic efforts to tame the bash-monster, and we need these efforts.  I just wanted to explain why it's really hard for me to motivate myself to get a deep enough understanding of problems with this stuff on one hand when I'm putting a lot of effort into being able to get rid of it on the other.
 
-       … while evaluating attribute 'nativeBuildInputs' of derivation 'itstool-aarch64-unknown-linux-gnu-2.0.6'
+It's also starting to look like I'm probably the only even-semi-qualified reviewer for a lot of this stuff.  I will give it a try.  Please keep pestering me.
 
-         at /home/artturin/nixgits/my-nixpkgs/pkgs/stdenv/generic/make-derivation.nix:344:7:
-
-          343|       depsBuildBuild              = lib.elemAt (lib.elemAt dependencies 0) 0;
-          344|       nativeBuildInputs           = lib.elemAt (lib.elemAt dependencies 0) 1;
-             |       ^
-          345|       depsBuildTarget             = lib.elemAt (lib.elemAt dependencies 0) 2;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: makeWrapper/makeShellWrapper must be in nativeBuildInputs
-```
+I'm going to cherry-pick this into my local tree and rebuild my 100%-cross platforms (aarch64 and mips) overnight to see what breaks.
