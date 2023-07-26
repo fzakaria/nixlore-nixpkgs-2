@@ -1,21 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitea-actions-runner: settings option to configure daemon
-Date: Wed, 26 Jul 2023 06:03:21 +0000
-Message-ID: <243252.c1651031984@nixpkgs.nixlore.dev>
-In-Reply-To: <243252@nixpkgs.nixlore.dev>
-References: <243252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
+Date: Wed, 26 Jul 2023 06:59:34 +0000
+Message-ID: <243288.rc1274460470@nixpkgs.nixlore.dev>
+In-Reply-To: <243288.rc1271563731@nixpkgs.nixlore.dev>
+References: <243288@nixpkgs.nixlore.dev> <243288.rc1271563731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243252#issuecomment-1651031984
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#discussion_r1274460470
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like the config file can be used for label registration as well. Meaning, it could and probably should replace the current registration logic.
-> 
-> I'll try to look more into this. Feel free to ping me if you haven't heard back from me in a week eyes Thanks!
-> 
-> PS: Do you use actually use Gitea/Forgejo Actions? Because I decided against it, for now, until it's more polished.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -88,6 +88,8 @@
+>  
+>  - The `go-ethereum` package has been updated to v1.12.0. This drops support for proof-of-work. Its GraphQL API now encodes all numeric values as hex strings and the GraphQL UI is updated to version 2.0. The default database has changed from `leveldb` to `pebble` but `leveldb` can be forced with the --db.engine=leveldb flag. The `checkpoint-admin` command was [removed along with trusted checkpoints](https://github.com/ethereum/go-ethereum/pull/27147).
+>  
+> +- `libpulsar` Python wrapper support has been removed and is now a standalone Python package `pythonPackages.pulsar`. See new standalone [repository](https://github.com/apache/pulsar-client-python) for more details.
 
-Service reminder. It has been two weeks.
+Hmm I am not sure of what you mean by an alias, could you give me an example?
