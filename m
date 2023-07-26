@@ -1,39 +1,59 @@
 From: "Varun Madiath" <git@madiathv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unison: Add updateScript
-Date: Wed, 26 Jul 2023 16:07:00 +0000
-Message-ID: <245554.patch.9686c18f5f0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] unison: 2.53.2 -> 2.53.3
+Date: Wed, 26 Jul 2023 16:07:01 +0000
+Message-ID: <245554.patch.9d215505932c@nixpkgs.nixlore.dev>
 In-Reply-To: <245554@nixpkgs.nixlore.dev>
 References: <245554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245554/commits/9686c18f5f0e264c5c9f571c64ca77330eb236bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245554/commits/9d215505932cf4eb43020e0290fa9aed9cb11779
 X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/sync/unison/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../networking/sync/unison/default.nix         | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
-index 3612892548fc..bd8a98a21a4a 100644
+index bd8a98a21a4a..ec1e2cd49990 100644
 --- a/pkgs/applications/networking/sync/unison/default.nix
 +++ b/pkgs/applications/networking/sync/unison/default.nix
-@@ -11,6 +11,7 @@
- , zlib
- , enableX11 ? true
- , Cocoa
-+, nix-update-script
- }:
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -65,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-     startupWMClass = "Unison";
-   });
+   pname = "unison";
+-  version = "2.53.2";
++  version = "2.53.3";
  
-+  passthru.updateScript = nix-update-script { };
+   src = fetchFromGitHub {
+     owner = "bcpierce00";
+     repo = "unison";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-H+70NZZP0cUsxetFcsjWEx2kENsgMdo/41wBwwaX6zg=";
++    sha256 = "sha256-XKQKNc0YpYrtXGmbDBMkIqelegrcgGhQQYBb78PsMBY=";
+   };
+ 
+   strictDeps = true;
+@@ -48,6 +48,20 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p $out/bin
+   '';
+ 
++  installPhase = ''
++    install -D src/unison $out/bin/unison
 +
-   meta = with lib; {
-     homepage = "https://www.cis.upenn.edu/~bcpierce/unison/";
-     description = "Bidirectional file synchronizer";
++    if [ -f "src/unison-gui" ]; then
++       install -D src/unison-gui $out/bin/unison-gui
++    fi
++
++    if [ -f "src/unison-fsmonitor" ]; then
++       install -D src/unison-fsmonitor $out/bin/unison-fsmonitor
++    else
++      install -D src/fsmonitor.py $out/bin/fsmonitor.py
++    fi
++  '';
++
+   postInstall = lib.optionalString enableX11 ''
+     install -D $src/icons/U.svg $out/share/icons/hicolor/scalable/apps/unison.svg
+   '';
