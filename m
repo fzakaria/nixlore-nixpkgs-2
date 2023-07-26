@@ -1,16 +1,39 @@
-From: "svniemeijer" <svniemeijer@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: invalid opcode in libtiledb.so.2.8
-Date: Wed, 26 Jul 2023 11:37:00 +0000
-Message-ID: <245400.c1651628245@nixpkgs.nixlore.dev>
-In-Reply-To: <245400@nixpkgs.nixlore.dev>
-References: <245400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qscintilla: 2.13.2 -> 2.14.0 (+ add qscintilla-qt6)
+Date: Wed, 26 Jul 2023 11:50:51 +0000
+Message-ID: <245408.c1651655056@nixpkgs.nixlore.dev>
+In-Reply-To: <245408@nixpkgs.nixlore.dev>
+References: <245408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245400#issuecomment-1651628245
-X-GitHub-Login: svniemeijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245408#issuecomment-1651655056
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As additional info, this issue does not happen on all machines. We encountered this mainly on VMs. One deployment was in a VMWare cluster and the other in an OpenStack environment of a public cloud.
-Furthermore, we did not have this issue with NixOS 22.11. We hit this issue while trying to upgrade to 23.05.
+Result of `nixpkgs-review pr 245408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- sonic-pi
+- tora
+- tortoisehg
+- tortoisehg.dist
+
+  14 packages built:
+
+- glaxnimate
+- octaveFull
+- openscad
+- ovito
+- python310Packages.qscintilla (python310Packages.qscintilla-qt5)
+- python310Packages.qscintilla.dist (python310Packages.qscintilla-qt5.dist)
+- python311Packages.qscintilla (python311Packages.qscintilla-qt5)
+- python311Packages.qscintilla.dist (python311Packages.qscintilla-qt5.dist)
+- qgis
+- qgis-ltr
+- qscintilla
+- qscintilla-qt6
+- snis
+- vimPlugins.openscad-nvim
