@@ -1,17 +1,24 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add meta.mainProgram to writeCBin, add tests
-Date: Wed, 26 Jul 2023 12:48:07 +0000
-Message-ID: <245524.r1547653355@nixpkgs.nixlore.dev>
-In-Reply-To: <245524@nixpkgs.nixlore.dev>
-References: <245524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localproxy: init at 3.1.0
+Date: Wed, 26 Jul 2023 12:48:46 +0000
+Message-ID: <245073.rc1274908901@nixpkgs.nixlore.dev>
+In-Reply-To: <245073.rc1273709632@nixpkgs.nixlore.dev>
+References: <245073@nixpkgs.nixlore.dev> <245073.rc1273709632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524#pullrequestreview-1547653355
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245073#discussion_r1274908901
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -15560,6 +15560,10 @@
+>      githubId = 7669898;
+>      name = "Katharina Fey";
+>    };
+> +  spalf = {
+> +    email = "tom@tombarrett.xyz";
+> +    name = "tom barrett";
 
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+`githubId` and `github` is helpful as then you'll be automatically requested as a reviewer in github, when someone does a PR on one of your packages
