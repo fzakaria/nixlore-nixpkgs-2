@@ -1,27 +1,21 @@
 From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add U-Boot firmware environment tool package and tool configuration module
-Date: Wed, 26 Jul 2023 19:42:02 +0000
-Message-ID: <245511.rc1275412054@nixpkgs.nixlore.dev>
-In-Reply-To: <245511.rc1275360239@nixpkgs.nixlore.dev>
-References: <245511@nixpkgs.nixlore.dev> <245511.rc1275360239@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 19:43:17 +0000
+Message-ID: <245511.c1652391984@nixpkgs.nixlore.dev>
+In-Reply-To: <245511@nixpkgs.nixlore.dev>
+References: <245511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#discussion_r1275412054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#issuecomment-1652391984
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/fwenv.nix b/nixos/modules/hardware/fwenv.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      ${cfg.device} 0x${lib.toHexString cfg.offset} 0x${lib.toHexString cfg.size}${
-> +        lib.optionalString (cfg.secsize != null) " 0x${lib.toHexString cfg.secsize}${
-> +          lib.optionalString (cfg.numsec != null) " ${cfg.numsec}"
-> +        }"
-> +      }
-> +    '';
-> +
-> +    environment.systemPackages = [cfg.package];
+> Why introduce a new package rather than just adding these tools to ubootTools?
 
-Ok
+Because they are separate in terms of U-Boot as well. They just target a different side of the deployment. On platform where you prepare images you need `ubootTools` while on target you need `ubootEnvTools`. `ubootTools` are pretty much useless on target and you do not need `ubootEnvTools` outside of the target. We already build multiple packages from the same source with a different configuration. It is true that in this case I am using default configuration (`tools-only_defconfig`) and thus it could be merged and just output env tools to the `env` output. What do you think?
+
+> I'm not convinced by the namespace choices, neither for the fwenv name.
+
+That is up to the discussion. Take it as an initial suggestion. I also kind of like `boot.uboot.env` 😉
