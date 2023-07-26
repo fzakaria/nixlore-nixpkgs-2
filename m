@@ -1,42 +1,209 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add meta.mainProgram to writeCBin, add tests
-Date: Wed, 26 Jul 2023 11:54:26 +0000
-Message-ID: <245524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] writeCBin: Add meta.mainProgram
+Date: Wed, 26 Jul 2023 11:54:27 +0000
+Message-ID: <245524.patch.d1dc8384cab7@nixpkgs.nixlore.dev>
+In-Reply-To: <245524@nixpkgs.nixlore.dev>
+References: <245524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524/commits/d1dc8384cab7ef1bf0a79510295c1e91da0556ff
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Make explicit that the generated packages have a main program.
-- Add tests
-- Put the test list in a better location
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+... and add tests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245524
-base-commit: e2a43fbfb3f0535d866d3e6a516dae30821d7d9d
+ .../trivial-builders/default.nix              |  9 +++-
+ .../trivial-builders/test/writeCBin.nix       | 43 +++++++++++++++++++
+ .../trivial-builders/test/writeScriptBin.nix  | 39 +++++++++++++++++
+ .../test/writeShellScriptBin.nix              | 39 +++++++++++++++++
+ pkgs/test/default.nix                         |  3 ++
+ 5 files changed, 132 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/build-support/trivial-builders/test/writeCBin.nix
+ create mode 100644 pkgs/build-support/trivial-builders/test/writeScriptBin.nix
+ create mode 100644 pkgs/build-support/trivial-builders/test/writeShellScriptBin.nix
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 9099a38b75b3..d095974513cb 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -242,7 +242,11 @@ rec {
+ 
+ 
+   */
+-  writeScriptBin = name: text: writeTextFile {inherit name text; executable = true; destination = "/bin/${name}";};
++  writeScriptBin = name: text: writeTextFile {
++    inherit name text;
++    executable = true;
++    destination = "/bin/${name}";
++  };
+ 
+   /*
+     Similar to writeScript. Writes a Shell script and checks its syntax.
+@@ -374,6 +378,9 @@ rec {
+       # Pointless to do this on a remote machine.
+       preferLocalBuild = true;
+       allowSubstitutes = false;
++      meta = {
++        mainProgram = name;
++      };
+     }
+     ''
+       n=$out/bin/$name
+diff --git a/pkgs/build-support/trivial-builders/test/writeCBin.nix b/pkgs/build-support/trivial-builders/test/writeCBin.nix
+new file mode 100644
+index 000000000000..56cab45b3801
+--- /dev/null
++++ b/pkgs/build-support/trivial-builders/test/writeCBin.nix
+@@ -0,0 +1,43 @@
++/*
++  Run with:
++
++      cd nixpkgs
++      nix-build -A tests.trivial-builders.writeCBin
++*/
++
++{ lib, writeCBin, runCommand }:
++let
++  output = "hello";
++  pkg = writeCBin "test-script" ''
++    #include <stdio.h>
++    int main () {
++      printf("hello\n");
++      return 0;
++    }
++  '';
++in
++  assert pkg.meta.mainProgram == "test-script";
++  runCommand "test-writeCBin" { } ''
++
++    echo Testing with getExe...
++
++    target=${lib.getExe pkg}
++    expected=${lib.escapeShellArg output}
++    got=$("$target")
++    if [[ "$got" != "$expected" ]]; then
++      echo "wrong output: expected $expected, got $got"
++      exit 1
++    fi
++
++    echo Testing with makeBinPath...
++
++    PATH="${lib.makeBinPath [ pkg ]}:$PATH"
++    got=$(test-script)
++    if [[ "$got" != "$expected" ]]; then
++      echo "wrong output: expected $expected, got $got"
++      exit 1
++    fi
++
++    touch $out
++  ''
++
+diff --git a/pkgs/build-support/trivial-builders/test/writeScriptBin.nix b/pkgs/build-support/trivial-builders/test/writeScriptBin.nix
+new file mode 100644
+index 000000000000..1487443130da
+--- /dev/null
++++ b/pkgs/build-support/trivial-builders/test/writeScriptBin.nix
+@@ -0,0 +1,39 @@
++/*
++  Run with:
++
++      cd nixpkgs
++      nix-build -A tests.trivial-builders.writeShellScriptBin
++*/
++
++{ lib, writeScriptBin, runCommand }:
++let
++  output = "hello";
++  pkg = writeScriptBin "test-script" ''
++    echo ${lib.escapeShellArg output}
++  '';
++in
++  assert pkg.meta.mainProgram == "test-script";
++  runCommand "test-writeScriptBin" { } ''
++
++    echo Testing with getExe...
++
++    target=${lib.getExe pkg}
++    expected=${lib.escapeShellArg output}
++    got=$("$target")
++    if [[ "$got" != "$expected" ]]; then
++      echo "wrong output: expected $expected, got $got"
++      exit 1
++    fi
++
++    echo Testing with makeBinPath...
++
++    PATH="${lib.makeBinPath [ pkg ]}:$PATH"
++    got=$(test-script)
++    if [[ "$got" != "$expected" ]]; then
++      echo "wrong output: expected $expected, got $got"
++      exit 1
++    fi
++
++    touch $out
++  ''
++
+diff --git a/pkgs/build-support/trivial-builders/test/writeShellScriptBin.nix b/pkgs/build-support/trivial-builders/test/writeShellScriptBin.nix
+new file mode 100644
+index 000000000000..e93410e25bcb
+--- /dev/null
++++ b/pkgs/build-support/trivial-builders/test/writeShellScriptBin.nix
+@@ -0,0 +1,39 @@
++/*
++  Run with:
++
++      cd nixpkgs
++      nix-build -A tests.trivial-builders.writeShellScriptBin
++*/
++
++{ lib, writeShellScriptBin, runCommand }:
++let
++  output = "hello";
++  pkg = writeShellScriptBin "test-script" ''
++    echo ${lib.escapeShellArg output}
++  '';
++in
++  assert pkg.meta.mainProgram == "test-script";
++  runCommand "test-writeShellScriptBin" { } ''
++
++    echo Testing with getExe...
++
++    target=${lib.getExe pkg}
++    expected=${lib.escapeShellArg output}
++    got=$("$target")
++    if [[ "$got" != "$expected" ]]; then
++      echo "wrong output: expected $expected, got $got"
++      exit 1
++    fi
++
++    echo Testing with makeBinPath...
++
++    PATH="${lib.makeBinPath [ pkg ]}:$PATH"
++    got=$(test-script)
++    if [[ "$got" != "$expected" ]]; then
++      echo "wrong output: expected $expected, got $got"
++      exit 1
++    fi
++
++    touch $out
++  ''
++
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index b6793d25b6e2..141b4c67fbeb 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -67,9 +67,12 @@ with pkgs;
+   cuda = callPackage ./cuda { };
+ 
+   trivial-builders = recurseIntoAttrs {
++    writeCBin = callPackage ../build-support/trivial-builders/test/writeCBin.nix {};
++    writeScriptBin = callPackage ../build-support/trivial-builders/test/writeScriptBin.nix {};
+     writeStringReferencesToFile = callPackage ../build-support/trivial-builders/test/writeStringReferencesToFile.nix {};
+     writeTextFile = callPackage ../build-support/trivial-builders/test/write-text-file.nix {};
+     writeShellScript = callPackage ../build-support/trivial-builders/test/write-shell-script.nix {};
++    writeShellScriptBin = callPackage ../build-support/trivial-builders/test/writeShellScriptBin.nix {};
+     references = callPackage ../build-support/trivial-builders/test/references.nix {};
+     overriding = callPackage ../build-support/trivial-builders/test-overriding.nix {};
+     concat = callPackage ../build-support/trivial-builders/test/concat-test.nix {};
