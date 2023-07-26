@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "akho" <akho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages.cudnn: fixes libcublas not found error #236070
-Date: Wed, 26 Jul 2023 18:42:05 +0000
-Message-ID: <243729.merged.1690396925@nixpkgs.nixlore.dev>
-In-Reply-To: <243729@nixpkgs.nixlore.dev>
-References: <243729@nixpkgs.nixlore.dev>
+Subject: Re: tcl: can't find tzdata
+Date: Wed, 26 Jul 2023 18:45:23 +0000
+Message-ID: <243831.c1652318278@nixpkgs.nixlore.dev>
+In-Reply-To: <243831@nixpkgs.nixlore.dev>
+References: <243831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243729
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243831#issuecomment-1652318278
+X-GitHub-Login: akho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cfc4cff26375af2f8f5db73a6699d1da5dc6dfe.
+> Right. I think we're talking about different issues here. For a package built with Nix this makes absolute sense, but in a NixOS system software that _isn't_ built by Nix should be able to rely on `zoneinfo` existing in a standard location.
+
+Yes, that's a different issue (and probably beyond the scope of this thread?). 
+
+I think that this is a minor obstacle to running binaries on NixOS, all things considered. `buildFHSUserEnv` puts zoneinfo in the FHS-defined location (`/usr/share/zoneinfo/`) if you include `tzdata` in `targetPkgs`, but doing this by default in NixOS rather masks the kind of issue I was talking about earlier. Same as the other FHS dirs.
