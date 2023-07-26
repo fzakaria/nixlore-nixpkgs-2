@@ -1,26 +1,23 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] check-meta.nix: Add package warnings
-Date: Wed, 26 Jul 2023 19:34:10 +0000
-Message-ID: <177272.rc1275403624@nixpkgs.nixlore.dev>
-In-Reply-To: <177272@nixpkgs.nixlore.dev>
-References: <177272@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 19:36:20 +0000
+Message-ID: <177272.rc1275405917@nixpkgs.nixlore.dev>
+In-Reply-To: <177272.patch.08d0536146a9@nixpkgs.nixlore.dev>
+References: <177272@nixpkgs.nixlore.dev> <177272.patch.08d0536146a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r1275403624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r1275405917
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/substitute/substitute.nix b/pkgs/build-support/substitute/substitute.nix
-> @@ -6,7 +6,10 @@ args:
->  # The `replacements` attribute should be a list of list of arguments
->  # to `substitute`, such as `[ "--replace" "sourcetext" "replacementtext" ]`
->  stdenvNoCC.mkDerivation ({
-> -  name = if args ? name then args.name else baseNameOf (toString args.src);
-> +  # unsafeDiscardStringContext is required here, because calling `lib.getName`
-> +  # on the resulting derivation gives the following error:
-> +  # "the string '50-coredump.conf' is not allowed to refer to a store path (such as '!out!/nix/store/zgf4bx2jrw6ysjlr3qf4i942z64d6559-systemd-253.5.drv')"
-> +  name = if args ? name then args.name else (builtins.unsafeDiscardStringContext (builtins.baseNameOf (toString args.src)));
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -278,6 +421,8 @@ let
+>      unfree = bool;
+>      unsupported = bool;
+>      insecure = bool;
+> +    # This is checked in more detail further down
+> +    problems = attrsOf attrs;
 
-Why is this suddenly required? Why is that error thrown? The comment doesn't really explain that
+Don't use `types.attrs`, it has poor merge semantics. You can use `types.attrsOf types.raw` or `types.attrsOf types.anything` (see the type docs for the difference), or even better, specify the full type using submodules.
