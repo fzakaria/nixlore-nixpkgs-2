@@ -1,15 +1,23 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hugo on darwin can't download modules with openssl error, STORE routines::unregistered scheme
-Date: Wed, 26 Jul 2023 14:00:03 +0000
-Message-ID: <245185.c1651868523@nixpkgs.nixlore.dev>
-In-Reply-To: <245185@nixpkgs.nixlore.dev>
-References: <245185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: enable wayland support
+Date: Wed, 26 Jul 2023 14:01:09 +0000
+Message-ID: <245458.rc1275004983@nixpkgs.nixlore.dev>
+In-Reply-To: <245458.rc1274417418@nixpkgs.nixlore.dev>
+References: <245458@nixpkgs.nixlore.dev> <245458.rc1274417418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245185#issuecomment-1651868523
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245458#discussion_r1275004983
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's not too complex of a change, what if we check the existence of both paths? Alternatively, I've noticed there's a `/etc/ssl/cert.pem` on Macs, which we could use as a default path and change nix-darwin to overwrite that file.
+> diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
+> @@ -126,7 +126,7 @@ in stdenv.mkDerivation {
+>      # Fix xkeyboard config path for Qt
+>      "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
+>      # wayland isn't supported
+> -    "--set QT_QPA_PLATFORM xcb"
+> +    "--set QT_QPA_PLATFORM wayland;xcb"
+
+ok, here it is:https://github.com/qt/qtbase/blob/35d0f012ee9b95e8cf3563a41d710ff3c023d841/src/gui/kernel/qguiapplication.cpp#L1218
