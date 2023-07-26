@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recursive overlays
-Date: Wed, 26 Jul 2023 06:26:46 +0000
-Message-ID: <245417.closed.1690352806@nixpkgs.nixlore.dev>
-In-Reply-To: <245417@nixpkgs.nixlore.dev>
-References: <245417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.17.0 -> 2.18.0
+Date: Wed, 26 Jul 2023 06:27:51 +0000
+Message-ID: <245465.r1546917124@nixpkgs.nixlore.dev>
+In-Reply-To: <245465@nixpkgs.nixlore.dev>
+References: <245465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245417
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245465#pullrequestreview-1546917124
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>
