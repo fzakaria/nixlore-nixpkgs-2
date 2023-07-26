@@ -1,42 +1,113 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/atuin: fix `database.createLocally`, harden systemd unit
-Date: Wed, 26 Jul 2023 21:05:47 +0000
-Message-ID: <245605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/atuin: fix `database.createLocally` behaviour
+Date: Wed, 26 Jul 2023 21:05:48 +0000
+Message-ID: <245605.patch.bb824ac1e011@nixpkgs.nixlore.dev>
+In-Reply-To: <245605@nixpkgs.nixlore.dev>
+References: <245605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245605/commits/bb824ac1e011f4f2441e0b8a5699a9a4d7a0cd1a
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The earlier module would start up a local postgres server, even if you specified `database.createLocally = false`. This PR cleans up this functionality a bit, doesn't implicitly create a new postgres server, and uses the socket as default. In addition, the systemd unit has been hardened.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I've run `nix-build -A nixosTests.atuin` as well.
-
+Co-authored-by: Andrew Marshall <andrew@johnandrewmarshall.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245605
-base-commit: 07c3d83ada1e899f0786ed0928031dd8a29c0a66
+ nixos/modules/services/misc/atuin.nix | 33 +++++++++++++++++----------
+ nixos/tests/atuin.nix                 |  2 ++
+ 2 files changed, 23 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+index 202bd4dfca11..8b6821ab8927 100644
+--- a/nixos/modules/services/misc/atuin.nix
++++ b/nixos/modules/services/misc/atuin.nix
+@@ -1,14 +1,12 @@
+ { config, pkgs, lib, ... }:
+-
+-with lib;
+-
+ let
++  inherit (lib) mkOption types mdDoc mkIf;
+   cfg = config.services.atuin;
+ in
+ {
+   options = {
+     services.atuin = {
+-      enable = mkEnableOption (mdDoc "Enable server for shell history sync with atuin");
++      enable = lib.mkEnableOption (mdDoc "Enable server for shell history sync with atuin");
+ 
+       openRegistration = mkOption {
+         type = types.bool;
+@@ -50,16 +48,28 @@ in
+         createLocally = mkOption {
+           type = types.bool;
+           default = true;
+-          description = lib.mdDoc "Create the database and database user locally.";
++          description = mdDoc "Create the database and database user locally.";
++        };
++
++        uri = mkOption {
++          type = types.str;
++          default = "postgresql:///atuin?host=/run/postgresql";
++          example = "postgresql://atuin@localhost:5432/atuin";
++          description = mdDoc "URI to the database";
+         };
+       };
+     };
+   };
+ 
+   config = mkIf cfg.enable {
+-
+-    # enable postgres to host atuin db
+-    services.postgresql = {
++    assertions = [
++      {
++        assertion = cfg.database.createLocally -> config.services.postgresql.enable;
++        message = "Postgresql must be enabled to create a local database";
++      }
++    ];
++
++    services.postgresql = mkIf cfg.database.createLocally {
+       enable = true;
+       ensureUsers = [{
+         name = "atuin";
+@@ -73,7 +83,7 @@ in
+     systemd.services.atuin = {
+       description = "atuin server";
+       requires = lib.optionals cfg.database.createLocally [ "postgresql.service" ];
+-      after = [ "network.target" ] ++ lib.optionals cfg.database.createLocally [ "postgresql.service" ] ;
++      after = [ "network.target" ] ++ lib.optionals cfg.database.createLocally [ "postgresql.service" ];
+       wantedBy = [ "multi-user.target" ];
+ 
+       serviceConfig = {
+@@ -87,14 +97,13 @@ in
+         ATUIN_HOST = cfg.host;
+         ATUIN_PORT = toString cfg.port;
+         ATUIN_MAX_HISTORY_LENGTH = toString cfg.maxHistoryLength;
+-        ATUIN_OPEN_REGISTRATION = boolToString cfg.openRegistration;
+-        ATUIN_DB_URI =  mkIf cfg.database.createLocally "postgresql:///atuin";
++        ATUIN_OPEN_REGISTRATION = lib.boolToString cfg.openRegistration;
++        ATUIN_DB_URI = cfg.database.uri;
+         ATUIN_PATH = cfg.path;
+         ATUIN_CONFIG_DIR = "/run/atuin"; # required to start, but not used as configuration is via environment variables
+       };
+     };
+ 
+     networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
+-
+   };
+ }
+diff --git a/nixos/tests/atuin.nix b/nixos/tests/atuin.nix
+index 9f23a3cf6713..3164c83c683d 100644
+--- a/nixos/tests/atuin.nix
++++ b/nixos/tests/atuin.nix
+@@ -14,6 +14,8 @@ in
+     server =
+       { ... }:
+       {
++        services.postgresql.enable = true;
++
+         services.atuin = {
+           enable = true;
+           port = testPort;
