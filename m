@@ -1,15 +1,28 @@
-From: "Q-Mart" <Q-Mart@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cinc-workstation
-Date: Fri, 21 Jul 2023 15:02:09 +0000
-Message-ID: <226775.c1645729619@nixpkgs.nixlore.dev>
-In-Reply-To: <226775@nixpkgs.nixlore.dev>
-References: <226775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owmods-cli: init at 0.10.0
+Date: Wed, 26 Jul 2023 13:11:40 +0000
+Message-ID: <226771.r1547701207@nixpkgs.nixlore.dev>
+In-Reply-To: <226771@nixpkgs.nixlore.dev>
+References: <226771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226775#issuecomment-1645729619
-X-GitHub-Login: Q-Mart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771#pullrequestreview-1547701207
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 on this, would also like support for macOS platforms
+Changes requested.
+
+Hi !
+
+Thanks for your contribution.
+
+It's almost ready to merge but you need to split your single commit into 2 separate commits.
+
+- 1 commit for adding yourself to the maintainers-list
+- 1 commit for the rest
+
+Setting the PR in draft, please remove it from draft when it's done and ping me so I can give a last review.
+
+Thanks!
