@@ -1,38 +1,79 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim.rubyEnv: fix cross
-Date: Wed, 26 Jul 2023 03:58:07 +0000
-Message-ID: <245477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim.rubyEnv: fix cross
+Date: Wed, 26 Jul 2023 03:58:08 +0000
+Message-ID: <245477.patch.395e173afb5b@nixpkgs.nixlore.dev>
+In-Reply-To: <245477@nixpkgs.nixlore.dev>
+References: <245477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245477/commits/395e173afb5bf859a2b5b680acac07e672dbf9b4
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+pkgsCross.aarch64-multiplatform.neovim.rubyEnv
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245477
-base-commit: e00c88f9d482385b3ad4ba09847dc885728b0209
+ pkgs/applications/editors/neovim/wrapper.nix               | 2 +-
+ pkgs/development/ruby-modules/bundled-common/default.nix   | 2 +-
+ pkgs/development/ruby-modules/bundled-common/functions.nix | 4 ++--
+ pkgs/development/ruby-modules/bundler-env/default.nix      | 4 ++--
+ 4 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 2352cdb82a44..0ab43a447ce0 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -147,7 +147,7 @@ let
+ 
+     nativeBuildInputs = [ makeWrapper ];
+     passthru = {
+-      inherit providerLuaRc packpathDirs;
++      inherit providerLuaRc packpathDirs rubyEnv;
+       unwrapped = neovim;
+       initRc = neovimRcContent;
+ 
+diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+index 86c885b52dcb..0defc527b24e 100644
+--- a/pkgs/development/ruby-modules/bundled-common/default.nix
++++ b/pkgs/development/ruby-modules/bundled-common/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, runCommand, ruby, lib, rsync
++{ stdenv, buildPackages, runCommand, ruby, lib, rsync
+ , defaultGemConfig, buildRubyGem, buildEnv
+ , makeBinaryWrapper
+ , bundler
+diff --git a/pkgs/development/ruby-modules/bundled-common/functions.nix b/pkgs/development/ruby-modules/bundled-common/functions.nix
+index 746eb2bb112a..f1f8ca761b9c 100644
+--- a/pkgs/development/ruby-modules/bundled-common/functions.nix
++++ b/pkgs/development/ruby-modules/bundled-common/functions.nix
+@@ -59,8 +59,8 @@ in rec {
+     then attrs // gemConfig.${attrs.gemName} attrs
+     else attrs);
+ 
+-  genStubsScript = { lib, ruby, confFiles, bundler, groups, binPaths, ... }: ''
+-      ${ruby}/bin/ruby ${./gen-bin-stubs.rb} \
++  genStubsScript = { lib, stdenv, buildPackages, ruby, confFiles, bundler, groups, binPaths, ... }: ''
++      ${stdenv.hostPlatform.emulator buildPackages} ${ruby}/bin/ruby ${./gen-bin-stubs.rb} \
+         "${ruby}/bin/ruby" \
+         "${confFiles}/Gemfile" \
+         "$out/${ruby.gemPath}" \
+diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
+index faef3be4d911..7e4fc6579720 100644
+--- a/pkgs/development/ruby-modules/bundler-env/default.nix
++++ b/pkgs/development/ruby-modules/bundler-env/default.nix
+@@ -1,4 +1,4 @@
+-{ ruby, lib, callPackage, defaultGemConfig, buildEnv, runCommand
++{ stdenv, buildPackages, ruby, lib, callPackage, defaultGemConfig, buildEnv, runCommand
+ , bundler, rsync
+ }@defs:
+ 
+@@ -51,7 +51,7 @@ in
+         pathsToLink = [ "/lib" ];
+ 
+         postBuild = genStubsScript {
+-          inherit lib ruby bundler groups;
++          inherit stdenv buildPackages lib ruby bundler groups;
+           confFiles = basicEnv.confFiles;
+           binPaths = [ basicEnv.gems.${pname} ];
+         } + lib.optionalString (postBuild != null) postBuild;
