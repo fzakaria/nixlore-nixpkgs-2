@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grex: 1.4.1 -> 1.4.2
-Date: Wed, 26 Jul 2023 15:50:12 +0000
-Message-ID: <245532.merged.1690386612@nixpkgs.nixlore.dev>
-In-Reply-To: <245532@nixpkgs.nixlore.dev>
-References: <245532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localproxy: init at 3.1.0
+Date: Wed, 26 Jul 2023 15:50:20 +0000
+Message-ID: <245073.rc1275175479@nixpkgs.nixlore.dev>
+In-Reply-To: <245073.rc1274979768@nixpkgs.nixlore.dev>
+References: <245073@nixpkgs.nixlore.dev> <245073.rc1274979768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245532
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245073#discussion_r1275175479
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71aa741714e729078117eaa2860ad6757329a4dc.
+> diff --git a/pkgs/applications/networking/localproxy/default.nix b/pkgs/applications/networking/localproxy/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  boost = pkgs.boost181.override {enableStatic = true;};
+> +in
+> +  stdenv.mkDerivation (finalAttrs: {
+> +    pname = "localproxy";
+> +    version = "3.1.0";
+> +
+> +    # causes redefinition of _FORTIFY_SOURCE
+> +    hardeningDisable = ["fortify3"];
+
+Thanks.
