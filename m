@@ -1,15 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: `patchShebangs tests` for bootstrapping from older versions
-Date: Wed, 26 Jul 2023 17:26:01 +0000
-Message-ID: <244478.c1652221173@nixpkgs.nixlore.dev>
-In-Reply-To: <244478@nixpkgs.nixlore.dev>
-References: <244478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys: 0.30 -> 0.31
+Date: Wed, 26 Jul 2023 17:33:46 +0000
+Message-ID: <244292.c1652232351@nixpkgs.nixlore.dev>
+In-Reply-To: <244292@nixpkgs.nixlore.dev>
+References: <244292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244478#issuecomment-1652221173
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244292#issuecomment-1652232351
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay, thanks!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2470
