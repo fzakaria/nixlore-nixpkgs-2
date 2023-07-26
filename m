@@ -1,30 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: fix reproducible vendor
-Date: Wed, 26 Jul 2023 09:48:21 +0000
-Message-ID: <245445.rc1274689177@nixpkgs.nixlore.dev>
-In-Reply-To: <245445.rc1274686150@nixpkgs.nixlore.dev>
-References: <245445@nixpkgs.nixlore.dev> <245445.rc1274686150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polaris-web: use buildNpmPackage
+Date: Wed, 26 Jul 2023 09:48:38 +0000
+Message-ID: <245489.rc1274689588@nixpkgs.nixlore.dev>
+In-Reply-To: <245489.rc1274425926@nixpkgs.nixlore.dev>
+References: <245489@nixpkgs.nixlore.dev> <245489.rc1274425926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245445#discussion_r1274689177
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245489#discussion_r1274689588
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
-> @@ -101,12 +101,7 @@ buildGoModule rec {
+> diff --git a/pkgs/servers/polaris/web.nix b/pkgs/servers/polaris/web.nix
+> @@ -1,65 +1,31 @@
 > [...]
+> +    hash = "sha256-mhrgHNbqxLhhLWP4eu1A3ytrx9Q3X0EESL2LuTfgsBE=";
+>    };
 >  
-> -    # tinygo needs versioned binaries
-> -    mkdir -p $out/libexec/tinygo
-> -    ln -s ${lib.getBin clang.cc}/bin/clang $out/libexec/tinygo/clang-${llvmMajor}
-> -    ln -s ${lib.getBin lld}/bin/ld.lld $out/libexec/tinygo/ld.lld-${llvmMajor}
-> -    ln -s ${lib.getBin lld}/bin/wasm-ld $out/libexec/tinygo/wasm-ld-${llvmMajor}
-> -    ln -s ${gdb}/bin/gdb $out/libexec/tinygo/gdb-multiarch
+> +  npmDepsHash = "sha256-lScXbxkJiRq5LLFkoz5oZsmKz8I/t1rZJVonfct9r+0=";
 > +
+>    nativeBuildInputs = [
+> -    nodejs
+> +    nodePackages.node-gyp-build
 
-@SuperSandro2000 will do
-can you fix Darwin build :smile: 
-
-edit: joking, but please any help welcome
+I think we should probably package node-gyp-build separately so that we do not rely on nodePackages anymore
