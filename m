@@ -1,31 +1,21 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/pantheon: Install orca
-Date: Wed, 26 Jul 2023 04:31:40 +0000
-Message-ID: <245481.patch.497229d3c2e5@nixpkgs.nixlore.dev>
-In-Reply-To: <245481@nixpkgs.nixlore.dev>
-References: <245481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim.rubyEnv: fix cross
+Date: Wed, 26 Jul 2023 04:36:57 +0000
+Message-ID: <245477.c1650967664@nixpkgs.nixlore.dev>
+In-Reply-To: <245477@nixpkgs.nixlore.dev>
+References: <245477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245481/commits/497229d3c2e56c72ef582c0575d0dcf5a2320731
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245477#issuecomment-1650967664
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: https://github.com/elementary/greeter/commit/ec0eb376891c59ced4e486fe94e8f28f4e7b93bc
----
- nixos/modules/services/x11/desktop-managers/pantheon.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index e87ae5ae8124..a8a291a203c8 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -199,6 +199,7 @@ in
-         gnome.adwaita-icon-theme
-         gtk3.out # for gtk-launch program
-         onboard
-+        orca # elementary/greeter#668
-         qgnomeplatform
-         sound-theme-freedesktop
-         xdg-user-dirs # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
+`pkgsCross.aarch64-multiplatform.neovim`
+```
+neovim> Generating remote plugin manifest
+neovim> /nix/store/wz9ybagvr1pwya5cwv9wr9pg9aillc4f-neovim-0.9.1/bin/nvim-wrapper: line 28: /nix/store/pvyd9bycb738n5wvm25yr0a3p67w2q4w-neovim-unwrapped-aarch64-unknown-linux-gnu-0.9.1/bin/nvim: cannot execute binary file: Exec format error
+neovim> /nix/store/wz9ybagvr1pwya5cwv9wr9pg9aillc4f-neovim-0.9.1/bin/nvim-wrapper: line 28: /nix/store/pvyd9bycb738n5wvm25yr0a3p67w2q4w-neovim-unwrapped-aarch64-unknown-linux-gnu-0.9.1/bin/nvim: Success
+neovim> Generating rplugin.vim failed!
+```
