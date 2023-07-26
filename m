@@ -1,40 +1,41 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetype: makeWrapper doesn't cross compile to windows
-Date: Wed, 26 Jul 2023 22:32:59 +0000
-Message-ID: <245615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetype: makeWrapper doesn't cross compile to windows
+Date: Wed, 26 Jul 2023 22:33:00 +0000
+Message-ID: <245615.patch.93f79d3d95fc@nixpkgs.nixlore.dev>
+In-Reply-To: <245615@nixpkgs.nixlore.dev>
+References: <245615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245615/commits/93f79d3d95fcc3aeb4a03fbb8f3d38fb4372b6fa
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Issue #120726
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245615
-base-commit: b09895065245789e1b330b9e133dbb6f73ccf8e0
+ pkgs/development/libraries/freetype/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
+index ed847cb3ffea..850709660868 100644
+--- a/pkgs/development/libraries/freetype/default.nix
++++ b/pkgs/development/libraries/freetype/default.nix
+@@ -38,7 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+   propagatedBuildInputs = [ zlib bzip2 brotli libpng ]; # needed when linking against freetype
+ 
+   # dependence on harfbuzz is looser than the reverse dependence
+-  nativeBuildInputs = [ pkg-config which makeWrapper ]
++  nativeBuildInputs = [ pkg-config which ]
++    ++ lib.optional (!stdenv.hostPlatform.isWindows) makeWrapper
+     # FreeType requires GNU Make, which is not part of stdenv on FreeBSD.
+     ++ lib.optional (!stdenv.isLinux) gnumake;
+ 
+@@ -63,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = glib.flattenInclude + ''
+     substituteInPlace $dev/bin/freetype-config \
+       --replace ${buildPackages.pkg-config} ${pkgsHostHost.pkg-config}
++  '' + lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+ 
+     wrapProgram "$dev/bin/freetype-config" \
+       --set PKG_CONFIG_PATH "$PKG_CONFIG_PATH:$dev/lib/pkgconfig"
