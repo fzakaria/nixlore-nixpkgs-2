@@ -1,27 +1,31 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv: fix build with clang 16 and on x86_64-darwin
-Date: Wed, 26 Jul 2023 00:54:08 +0000
-Message-ID: <245452.rc1274255252@nixpkgs.nixlore.dev>
-In-Reply-To: <245452.rc1274182288@nixpkgs.nixlore.dev>
-References: <245452@nixpkgs.nixlore.dev> <245452.rc1274182288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ubootOdroidN2: init
+Date: Wed, 26 Jul 2023 00:55:52 +0000
+Message-ID: <245100.rc1274256741@nixpkgs.nixlore.dev>
+In-Reply-To: <245100@nixpkgs.nixlore.dev>
+References: <245100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245452#discussion_r1274255252
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245100#discussion_r1274256741
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -82,7 +82,20 @@ let
+> diff --git a/pkgs/misc/meson64-tools/default.nix b/pkgs/misc/meson64-tools/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> -in stdenv.mkDerivation (finalAttrs: {
+> +    )
+> +  '';
 > +
-> +  overrideSDK = platform: version:
-> +    platform // lib.optionalAttrs (platform ? darwinMinVersion) {
-> +      darwinMinVersion = version;
-> +    };
+> +  makeFlags = [ "PREFIX=$(out)/bin" ];
 > +
-> +  stdenv' = if !(swiftSupport && stdenv.isDarwin && stdenv.isx86_64)
+> +  meta = with lib; {
+> +    homepage = "https://github.com/angerman/meson64-tools";
+> +    description = "Tools for Amlogic Meson ARM64 platforms";
 
-I did that to put the trivial branch first, but I can switch it to the general code style.
+```suggestion
+    description = "Tools for Amlogic G12 platforms";
+```
+
+Meson would be mostly redundant here. You won't find non-meson Amlogic SoCs, especially not G12. And G12 is all AArch64.
