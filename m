@@ -1,27 +1,27 @@
-From: "luizribeiro" <luizribeiro@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats.toml: fix TOML semantics by upgrading tomlkit
-Date: Wed, 26 Jul 2023 21:19:40 +0000
-Message-ID: <245440.rc1275494228@nixpkgs.nixlore.dev>
-In-Reply-To: <245440.rc1275452239@nixpkgs.nixlore.dev>
-References: <245440@nixpkgs.nixlore.dev> <245440.rc1275452239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flood: repackage using buildNpmPackage; flood: 4.7.0 -> unstable-2023-06-03
+Date: Wed, 26 Jul 2023 21:30:47 +0000
+Message-ID: <245435.rc1275502118@nixpkgs.nixlore.dev>
+In-Reply-To: <245435.rc1274693239@nixpkgs.nixlore.dev>
+References: <245435@nixpkgs.nixlore.dev> <245435.rc1274693239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440#discussion_r1275494228
-X-GitHub-Login: luizribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245435#discussion_r1275502118
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
-> @@ -54,7 +54,9 @@ buildPythonPackage rec {
->      pytest-mock
->      pytestCheckHook
->      setuptools
-> -    tomlkit
-> +    # tomlkit 0.11.6 is the last version to not rely on poetry to build,
-> +    # so we use it here to prevent a circular dependency
-> +    tomlkit_11_6
+> diff --git a/pkgs/applications/networking/p2p/flood/default.nix b/pkgs/applications/networking/p2p/flood/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-BR+ZGkBBfd0dSQqAvujsbgsEPFYw/ThrylxUbOksYxM=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-tuEfyePwlOy2/mOPdXbqJskO6IowvAP4DWg8xSZwbJw=";
+> +
+> +  # The prepack script runs the build script, which we'd rather do in the build phase.
+> +  npmPackFlags = [ "--ignore-scripts" ];
 
-Filed https://github.com/sdispater/tomlkit/issues/305
-
-Will revert this PR to the original PR with a comment linking to that issue.
+Done.
