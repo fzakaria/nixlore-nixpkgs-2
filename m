@@ -1,17 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_docutils:_0.19_=E2=86=92_0.20.1?=
-Date: Tue, 25 Jul 2023 20:15:47 +0000
-Message-ID: <243078.c1650492040@nixpkgs.nixlore.dev>
-In-Reply-To: <243078@nixpkgs.nixlore.dev>
-References: <243078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312: 3.12.0b3 -> 3.12.0b4
+Date: Wed, 26 Jul 2023 01:03:04 +0000
+Message-ID: <243074.c1650810213@nixpkgs.nixlore.dev>
+In-Reply-To: <243074@nixpkgs.nixlore.dev>
+References: <243074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243078#issuecomment-1650492040
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243074#issuecomment-1650810213
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. It was less dramatic than I was thought initially.
+Result of `nixpkgs-review pr 243074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I would like someone tested Darwin locally, because ofborg is bailing out.
+  2 packages built:
+
+- python312
+- python312.debug
