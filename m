@@ -1,12 +1,12 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] python3.pkgs.bootstrap.flit-core: init at 3.8.0
-Date: Wed, 26 Jul 2023 09:00:04 +0000
-Message-ID: <245509.patch.636849610892@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] python3.pkgs.bootstrap.installer: init at 0.7.0
+Date: Wed, 26 Jul 2023 09:00:05 +0000
+Message-ID: <245509.patch.c14741f737d6@nixpkgs.nixlore.dev>
 In-Reply-To: <245509@nixpkgs.nixlore.dev>
 References: <245509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509/commits/63684961089292187bb61cc173b741c9a535975a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509/commits/c14741f737d64ca63ab907904cb8622e3572d11b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: K900 <me@0upti.me>
 ---
- .../bootstrap/flit-core/default.nix           | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/bootstrap/flit-core/default.nix
+ .../bootstrap/installer/default.nix           | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bootstrap/installer/default.nix
 
-diff --git a/pkgs/development/python-modules/bootstrap/flit-core/default.nix b/pkgs/development/python-modules/bootstrap/flit-core/default.nix
+diff --git a/pkgs/development/python-modules/bootstrap/installer/default.nix b/pkgs/development/python-modules/bootstrap/installer/default.nix
 new file mode 100644
-index 000000000000..ab9e52538d34
+index 000000000000..b569e7fa6dc8
 --- /dev/null
-+++ b/pkgs/development/python-modules/bootstrap/flit-core/default.nix
++++ b/pkgs/development/python-modules/bootstrap/installer/default.nix
 @@ -0,0 +1,29 @@
 +{ lib
 +, stdenv
 +, python
 +, flit-core
++, installer
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "${python.libPrefix}-bootstrap-${flit-core.pname}";
-+  inherit (flit-core) version src patches meta;
-+
-+  sourceRoot = "source/flit_core";
++  pname = "${python.libPrefix}-bootstrap-${installer.pname}";
++  inherit (installer) version src meta;
 +
 +  buildPhase = ''
 +    runHook preBuild
 +
-+    ${python.interpreter} -m flit_core.wheel
++    PYTHONPATH="${flit-core}/${python.sitePackages}" \
++      ${python.interpreter} -m flit_core.wheel
 +
 +    runHook postBuild
 +  '';
@@ -48,24 +48,23 @@ index 000000000000..ab9e52538d34
 +  installPhase = ''
 +    runHook preInstall
 +
-+    ${python.interpreter} bootstrap_install.py dist/flit_core-*.whl \
-+      --install-root "$out" --installdir "/${python.sitePackages}"
++    PYTHONPATH=src ${python.interpreter} -m installer \
++      --destdir "$out" --prefix "" dist/installer-*.whl
 +
 +    runHook postInstall
 +  '';
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f52bf39033c..0181f6633ce0 100644
+index 0181f6633ce0..4c90c5b686f9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8,6 +8,10 @@
+@@ -10,6 +10,9 @@ self: super: with self; {
  
- self: super: with self; {
+   bootstrap = lib.recurseIntoAttrs {
+     flit-core = toPythonModule (callPackage ../development/python-modules/bootstrap/flit-core { });
++    installer = toPythonModule (callPackage ../development/python-modules/bootstrap/installer {
++      inherit (bootstrap) flit-core;
++    });
+   };
  
-+  bootstrap = lib.recurseIntoAttrs {
-+    flit-core = toPythonModule (callPackage ../development/python-modules/bootstrap/flit-core { });
-+  };
-+
    bootstrapped-pip = toPythonModule (callPackage ../development/python-modules/bootstrapped-pip { });
- 
-   setuptools = callPackage ../development/python-modules/setuptools { };
