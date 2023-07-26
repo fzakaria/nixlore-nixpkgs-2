@@ -1,45 +1,17 @@
-From: "emilylange" <git@emilylange.de>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-agent: 0.35.0 -> 0.35.2
-Date: Wed, 26 Jul 2023 16:12:30 +0000
-Message-ID: <245555.patch.8c3e91278e9e@nixpkgs.nixlore.dev>
-In-Reply-To: <245555@nixpkgs.nixlore.dev>
-References: <245555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: remove PrivateTmp for netdata-ipc
+Date: Wed, 26 Jul 2023 16:12:51 +0000
+Message-ID: <245538.c1652121852@nixpkgs.nixlore.dev>
+In-Reply-To: <245538@nixpkgs.nixlore.dev>
+References: <245538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245555/commits/8c3e91278e9e3adb5ca25ba7a1fa749448635677
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245538#issuecomment-1652121852
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/agent/releases/tag/v0.35.1
-https://github.com/grafana/agent/blob/v0.35.1/CHANGELOG.md
-diff: https://github.com/grafana/agent/compare/v0.35.0...v0.35.1
+> @RaitoBezarius I just discovered that we did have a patch to change the socket path, but it was [removed](https://github.com/NixOS/nixpkgs/pull/244423/files#diff-9b159fac24c325a98758ba3f1f54178b06e03689e6a3179526f54e491d670d56L56) when updating to v1.41.0. (probably because it's no longer compatible due to the addition of env var?) Should I fix the old patch, or make use of the env var (by modifying systemd service config and creating a wrapper for netdatacli)?
 
-https://github.com/grafana/agent/releases/tag/v0.35.2
-https://github.com/grafana/agent/blob/v0.35.2/CHANGELOG.md
-diff: https://github.com/grafana/agent/compare/v0.35.1...v0.35.2
----
- pkgs/servers/monitoring/grafana-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index 82e75f022177..3859c2df5965 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "grafana-agent";
--  version = "0.35.0";
-+  version = "0.35.2";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "agent";
-     rev = "v${version}";
--    hash = "sha256-mSU4in+9itJuCdyF10K11f7nhbxztliJq8pX3K0bL2Y=";
-+    hash = "sha256-jotJe7DIPYNekAxiMdghdykEXVD7Pk/MPWSH2XjhkL8=";
-   };
- 
-   vendorHash = "sha256-MqUkGKOzx8Qo9xbD9GdUryVwKjpVUOXFo2x0/2uz8Uk=";
+You just need to make use of the environment variable, yes.
