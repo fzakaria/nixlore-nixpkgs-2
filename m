@@ -1,19 +1,16 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: 2.3.1 -> 3.3.0
-Date: Wed, 26 Jul 2023 12:17:11 +0000
-Message-ID: <245266.c1651693705@nixpkgs.nixlore.dev>
-In-Reply-To: <245266@nixpkgs.nixlore.dev>
-References: <245266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add meta.mainProgram to writeCBin, add tests
+Date: Wed, 26 Jul 2023 12:20:32 +0000
+Message-ID: <245524.c1651698470@nixpkgs.nixlore.dev>
+In-Reply-To: <245524@nixpkgs.nixlore.dev>
+References: <245524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245266#issuecomment-1651693705
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524#issuecomment-1651698470
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245266` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
-
-- edgedb
+@ofborg build tests.trivial-builders
