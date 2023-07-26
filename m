@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-fresh: strip away BUILDCONFIG, reduce runtime closure size by ~20%
-Date: Wed, 26 Jul 2023 10:58:34 +0000
-Message-ID: <245361.c1651552818@nixpkgs.nixlore.dev>
-In-Reply-To: <245361@nixpkgs.nixlore.dev>
-References: <245361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a4term: init at 0.2.2
+Date: Wed, 26 Jul 2023 11:00:35 +0000
+Message-ID: <245247.c1651555675@nixpkgs.nixlore.dev>
+In-Reply-To: <245247@nixpkgs.nixlore.dev>
+References: <245247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245361#issuecomment-1651552818
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245247#issuecomment-1651555675
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@k900 #245518 %)
+ping, @AndersonTorres
