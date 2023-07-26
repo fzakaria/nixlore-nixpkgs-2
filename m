@@ -1,95 +1,63 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/23] python3.pkgs.buildPythonPackage: switch to PyPA build and installer
-Date: Wed, 26 Jul 2023 09:00:10 +0000
-Message-ID: <245509.patch.6804ffefd619@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] python3.pkgs.installer: move tests to passthru
+Date: Wed, 26 Jul 2023 09:00:11 +0000
+Message-ID: <245509.patch.418e03f83cc9@nixpkgs.nixlore.dev>
 In-Reply-To: <245509@nixpkgs.nixlore.dev>
 References: <245509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509/commits/6804ffefd619f1aeaa9eadccf534f0a97efaabe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509/commits/418e03f83cc9a3460b642141215398c7c5179cab
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+While installer is built using bootstrap packages, none of its test
+dependencies should be, so we must move out of the derivation.
 ---
- .../python/mk-python-derivation.nix           | 42 +++++++++++++++----
- 1 file changed, 33 insertions(+), 9 deletions(-)
+ .../python-modules/installer/default.nix      | 25 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 79e45b8dc395..b848c85e3b28 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -12,8 +12,8 @@
- , update-python-libraries
- , setuptools
- , flitBuildHook
--, pipBuildHook
--, pipInstallHook
-+, pypaBuildHook
-+, pypaInstallHook
- , pythonCatchConflictsHook
- , pythonImportsCheckHook
- , pythonNamespacesHook
-@@ -161,6 +161,16 @@ let
+diff --git a/pkgs/development/python-modules/installer/default.nix b/pkgs/development/python-modules/installer/default.nix
+index 9d3c8185322a..7bf1f7bff27a 100644
+--- a/pkgs/development/python-modules/installer/default.nix
++++ b/pkgs/development/python-modules/installer/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , pytestCheckHook
+ , flit-core
++, installer
+ , mock
+ }:
  
-     in inputs: builtins.map (checkDrv) inputs;
+@@ -21,10 +22,26 @@ buildPythonPackage rec {
  
-+  isBootstrapInstallPackage = builtins.elem (attrs.pname or null) [
-+    "flit-core" "installer"
-+  ];
+   nativeBuildInputs = [ flit-core ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    mock
+-  ];
++  # We need to disable tests because this package is part of the bootstrap chain
++  # and its test dependencies cannot be built yet when this is being built.
++  doCheck = false;
 +
-+  isBootstrapPackage = isBootstrapInstallPackage || builtins.elem (attrs.pname or null) ([
-+    "build" "packaging" "pyproject-hooks" "wheel"
-+  ] ++ lib.optionals (python.pythonOlder "3.11") [
-+    "tomli"
-+  ]);
++  passthru.tests = {
++    pytest = buildPythonPackage {
++      pname = "${pname}-pytest";
++      inherit version;
++      format = "other";
 +
-   # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
-   self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
-     "disabled" "checkPhase" "checkInputs" "nativeCheckInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
-@@ -174,7 +184,10 @@ let
-       wrapPython
-       ensureNewerSourcesForZipFilesHook  # move to wheel installer (pip) or builder (setuptools, flit, ...)?
-       pythonRemoveTestsDirHook
--    ] ++ lib.optionals catchConflicts [
-+    ] ++ lib.optionals (catchConflicts && !isBootstrapPackage) [
-+      # When building a package that is also part of the bootstrap chain, we 
-+      # must ignore conflicts after installation, because there will be one with 
-+      # the package in the bootstrap.
-       pythonCatchConflictsHook
-     ] ++ lib.optionals removeBinBytecode [
-       pythonRemoveBinBytecodeHook
-@@ -184,15 +197,26 @@ let
-       setuptoolsBuildHook
-     ] ++ lib.optionals (format == "flit") [
-       flitBuildHook
--    ] ++ lib.optionals (format == "pyproject") [
--      pipBuildHook
--    ] ++ lib.optionals (format == "wheel") [
-+    ] ++ lib.optionals (format == "pyproject") [(
-+      if isBootstrapPackage then
-+        pypaBuildHook.override {
-+          inherit (python.pythonForBuild.pkgs.bootstrap) build;
-+          wheel = null;
-+        }
-+      else
-+        pypaBuildHook
-+    )] ++ lib.optionals (format == "wheel") [
-       wheelUnpackHook
-     ] ++ lib.optionals (format == "egg") [
-       eggUnpackHook eggBuildHook eggInstallHook
--    ] ++ lib.optionals (!(format == "other") || dontUsePipInstall) [
--      pipInstallHook
--    ] ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
-+    ] ++ lib.optionals (format != "other") [(
-+      if isBootstrapInstallPackage then
-+        pypaInstallHook.override {
-+          inherit (python.pythonForBuild.pkgs.bootstrap) installer;
-+        }
-+      else
-+        pypaInstallHook
-+    )] ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
-       # This is a test, however, it should be ran independent of the checkPhase and checkInputs
-       pythonImportsCheckHook
-     ] ++ lib.optionals (python.pythonAtLeast "3.3") [
++      dontBuild = true;
++      dontInstall = true;
++
++      nativeCheckInputs = [
++        installer
++        mock
++        pytestCheckHook
++      ];
++    };
++  };
+ 
+   meta = with lib; {
+     changelog = "https://github.com/pypa/installer/blob/${src.rev}/docs/changelog.md";
