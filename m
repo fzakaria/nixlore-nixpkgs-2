@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yosys: 0.30 -> 0.31
-Date: Wed, 26 Jul 2023 17:33:46 +0000
-Message-ID: <244292.c1652232351@nixpkgs.nixlore.dev>
-In-Reply-To: <244292@nixpkgs.nixlore.dev>
-References: <244292@nixpkgs.nixlore.dev>
+Subject: Re: Musescore 4.1.0 segfault on launch
+Date: Wed, 26 Jul 2023 18:21:20 +0000
+Message-ID: <244409.c1652289736@nixpkgs.nixlore.dev>
+In-Reply-To: <244409@nixpkgs.nixlore.dev>
+References: <244409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244292#issuecomment-1652232351
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244409#issuecomment-1652289736
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Can you create a new user and try for that one?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2470
+I can try this, but the reason I did try on my laptop was that I hadn't run MuseScore on it before.
