@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-bigtable: 2.19.0 -> 2.20.0
-Date: Wed, 26 Jul 2023 18:00:28 +0000
-Message-ID: <245002.merged.1690394428@nixpkgs.nixlore.dev>
-In-Reply-To: <245002@nixpkgs.nixlore.dev>
-References: <245002@nixpkgs.nixlore.dev>
+Subject: Re: GTK/Qt theme not working
+Date: Wed, 26 Jul 2023 18:12:09 +0000
+Message-ID: <244895.c1652279001@nixpkgs.nixlore.dev>
+In-Reply-To: <244895@nixpkgs.nixlore.dev>
+References: <244895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245002
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244895#issuecomment-1652279001
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78df3591ec67310b8cc4b753e1496999da2678cf.
+Here's qt6gtk2: https://github.com/NixOS/nixpkgs/pull/245571
+
+With that PR merged, this issue should be fixed right out of the box when using NixOS to manage qt.
