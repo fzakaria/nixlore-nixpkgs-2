@@ -1,38 +1,23 @@
-From: "Daniel Albert" <git@esclear.de>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgmodeler: 1.0.4 -> 1.0.5
-Date: Wed, 26 Jul 2023 22:57:39 +0000
-Message-ID: <245618.patch.4fe15d0abaf0@nixpkgs.nixlore.dev>
-In-Reply-To: <245618@nixpkgs.nixlore.dev>
-References: <245618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: stable supports up to Linux 6.4
+Date: Wed, 26 Jul 2023 22:58:07 +0000
+Message-ID: <245561.c1652652698@nixpkgs.nixlore.dev>
+In-Reply-To: <245561@nixpkgs.nixlore.dev>
+References: <245561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245618/commits/4fe15d0abaf0861e6aeef8a130a380fabe01c2e9
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245561#issuecomment-1652652698
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pgmodeler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+First of all: really appreciate the effort of trying to avoid stepping zfs compat backwards. Thanks!
 
-diff --git a/pkgs/applications/misc/pgmodeler/default.nix b/pkgs/applications/misc/pgmodeler/default.nix
-index fa6b1f86e03b..87847e32f6cc 100644
---- a/pkgs/applications/misc/pgmodeler/default.nix
-+++ b/pkgs/applications/misc/pgmodeler/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgmodeler";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "pgmodeler";
-     repo = "pgmodeler";
-     rev = "v${version}";
--    sha256 = "sha256-1d+zox46h22ox9zC+SvN3w3LkpHmN1jpf/tDPD5D80s=";
-+    sha256 = "sha256-Wl4MKsZhn5FKEhsezt+j8qpZs+KNHaQrWQ8x7y51MNE=";
-   };
- 
-   nativeBuildInputs = [ pkg-config qmake wrapQtAppsHook ];
+That said, I _am_ slightly concerned about deviating from upstreams' stability guarantees. According to [this comment](https://github.com/openzfs/zfs/issues/14024#issuecomment-1292633207) from a ZFS developer:
+
+> The version in the META file represents latest kernel which we have tested. Fast moving downstream distributions, and end users building from source, are always welcome to perform their own testing and bump that max version as they see fit. What we want to avoid is misleading anyone about what has, and has not, been tested by the developers.
+
+I don't think we can match the same level of testing, or can we? Filesystem bugs are danger zone™
+
+Personally, I'd prefer keeping EOL kernels around until zfs formally catches up, but that touches on another (controversial) debate..
