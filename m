@@ -1,24 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localproxy: init at 3.1.0
-Date: Wed, 26 Jul 2023 12:48:46 +0000
-Message-ID: <245073.rc1274908901@nixpkgs.nixlore.dev>
-In-Reply-To: <245073.rc1273709632@nixpkgs.nixlore.dev>
-References: <245073@nixpkgs.nixlore.dev> <245073.rc1273709632@nixpkgs.nixlore.dev>
+Subject: Re: hugo on darwin can't download modules with openssl error, STORE routines::unregistered scheme
+Date: Wed, 26 Jul 2023 12:55:41 +0000
+Message-ID: <245185.c1651751773@nixpkgs.nixlore.dev>
+In-Reply-To: <245185@nixpkgs.nixlore.dev>
+References: <245185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245073#discussion_r1274908901
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245185#issuecomment-1651751773
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15560,6 +15560,10 @@
->      githubId = 7669898;
->      name = "Katharina Fey";
->    };
-> +  spalf = {
-> +    email = "tom@tombarrett.xyz";
-> +    name = "tom barrett";
+I would like to exclude "rework openssl's certificate bundle logic to work fundamentally differently on macOS" or "use Security.framework from cli tools on macOS" from the scope of this issue: Reducing the bug to be the smallest it can be, it would be that currently openssl looks in a default location that doesn't exist for several people (suspect it's those of us who delete or never set up the profile named "default").
 
-`githubId` and `github` is helpful as then you'll be automatically requested as a reviewer in github, when someone does a PR on one of your packages
+Given that there seems to be some (reasonable!) reluctance to making openssl reference the cacert package directly for its hard-coded certificate bundle path, and that nix-darwin sets up a decent-enough `/etc/ssl/certs/ca-certificates.crt` (which can be managed via system config), I continue to think it's the best path forward to using the same path on both systems.
