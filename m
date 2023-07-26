@@ -1,29 +1,27 @@
 From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hheretic: init at 0.2.3
-Date: Wed, 26 Jul 2023 23:52:30 +0000
-Message-ID: <245626.patch.443642ecc066@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hhexen: sdlmixer audio backend and various tidy
+Date: Wed, 26 Jul 2023 23:52:31 +0000
+Message-ID: <245626.patch.8aaa5716419f@nixpkgs.nixlore.dev>
 In-Reply-To: <245626@nixpkgs.nixlore.dev>
 References: <245626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245626/commits/443642ecc06677b089fa2d9d7376af427db0dc57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245626/commits/8aaa5716419f84ad96ad74a1e55d26a89b3b1070
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/hheretic/default.nix | 56 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/games/hheretic/default.nix
+ pkgs/games/hhexen/default.nix | 53 ++++++++++++++++++++++++++++-------
+ 1 file changed, 43 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/games/hheretic/default.nix b/pkgs/games/hheretic/default.nix
-new file mode 100644
-index 000000000000..73adca8928cd
---- /dev/null
-+++ b/pkgs/games/hheretic/default.nix
-@@ -0,0 +1,56 @@
+diff --git a/pkgs/games/hhexen/default.nix b/pkgs/games/hhexen/default.nix
+index 4b978ab56511..075aae69978b 100644
+--- a/pkgs/games/hhexen/default.nix
++++ b/pkgs/games/hhexen/default.nix
+@@ -1,23 +1,56 @@
+-{ lib, fetchurl, SDL, stdenv }:
 +{ lib
 +, stdenv
 +, fetchFromGitHub
@@ -32,18 +30,23 @@ index 000000000000..73adca8928cd
 +, autoreconfHook
 +, gitUpdater
 +}:
-+
+ 
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "hheretic";
-+  version = "0.2.3";
+   pname = "hhexen";
+   version = "1.6.3";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/hhexen/hhexen-${version}-src.tgz";
+-    sha256 = "1jwccqawbdn0rjn5p59j21rjy460jdhps7zwn2z0gq9biggw325b";
 +
 +  src = fetchFromGitHub {
 +    owner = "sezero";
-+    repo = "hheretic";
-+    rev = "hheretic-${finalAttrs.version}";
-+    hash = "sha256-e9N869W8STZdLUBSscxEnF2Z+SrdVv8ARDL8AMe1SJ8=";
-+  };
-+
++    repo = "hhexen";
++    rev = "hhexen-${finalAttrs.version}";
++    hash = "sha256-y3jKfU4e8R2pJQN/FN7W6KQ7D/P+7pmQkdmZug15ApI=";
+   };
+ 
+-  buildInputs = [ SDL ];
 +  nativeBuildInputs = [
 +    autoreconfHook
 +    SDL.dev
@@ -59,37 +62,28 @@ index 000000000000..73adca8928cd
 +
 +  configureFlags = [ "--with-audio=sdlmixer" ];
 +
-+  installPhase = ''
+   installPhase = ''
 +    runHook preInstall
 +
-+    install -Dm755 hheretic-gl -t $out/bin
+     install -Dm755 hhexen-gl -t $out/bin
 +
 +    runHook postInstall
-+  '';
-+
+   '';
+ 
+-  meta = with lib; {
 +  passthru.updateScript = gitUpdater {
-+    rev-prefix = "hheretic-";
++    rev-prefix = "hhexen-";
 +  };
 +
 +  meta = {
-+    description = "Linux port of Raven Game's Heretic";
-+    homepage = "https://hhexen.sourceforge.net/hhexen.html";
+     description = "Linux port of Raven Game's Hexen";
+     homepage = "https://hhexen.sourceforge.net/hhexen.html";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ djanatyn ];
 +    license = lib.licenses.gpl2Plus;
-+    mainProgram = "hheretic-gl";
-+    maintainers = with lib.maintainers; [ moody ];
++    maintainers = with lib.maintainers; [ moody djanatyn ];
+     mainProgram = "hhexen-gl";
 +    inherit (SDL.meta) platforms;
-+  };
+   };
+-}
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b95d1dd96bb..9b440eafbb62 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38228,6 +38228,8 @@ with pkgs;
- 
-   hhexen = callPackage ../games/hhexen { };
- 
-+  hheretic = callPackage ../games/hheretic { };
-+
-   wyvern = callPackage ../games/wyvern { };
- 
-   hsetroot = callPackage ../tools/X11/hsetroot { };
