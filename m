@@ -1,27 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Wed, 26 Jul 2023 19:27:38 +0000
-Message-ID: <239722.c1652367106@nixpkgs.nixlore.dev>
-In-Reply-To: <239722@nixpkgs.nixlore.dev>
-References: <239722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: init at 0.3.3
+Date: Wed, 26 Jul 2023 22:02:35 +0000
+Message-ID: <239684.c1652558307@nixpkgs.nixlore.dev>
+In-Reply-To: <239684@nixpkgs.nixlore.dev>
+References: <239684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#issuecomment-1652367106
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239684#issuecomment-1652558307
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If it's called `sort`, I'd expect a sorted list to be returned.
+Result of `nixpkgs-review pr 239684` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-A version of `unique` that first sorts items and then makes them unique, will return a sorted result.
+  1 package built:
 
-> allUnique seems like a good name
-
-As mentioned earlier, we already have `lib.unique` that only uses `==` (and is therefore slower). It would be odd for these two functions to behave differently. In particular the implementation of `allUnique` should be equivalent to
-```nix
-allUnique = list:
-  list == unique list
-```
-
-Which wouldn't be the case.
+- kubernetes-helmPlugins.helm-unittest
