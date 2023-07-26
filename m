@@ -1,27 +1,31 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers/scripts/instantiate-constitutents.sh: init
-Date: Tue, 25 Jul 2023 22:53:23 +0000
-Message-ID: <221540.rc1274195069@nixpkgs.nixlore.dev>
-In-Reply-To: <221540.rc1274162047@nixpkgs.nixlore.dev>
-References: <221540@nixpkgs.nixlore.dev> <221540.rc1274162047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] to-html: init at 0.1.4
+Date: Wed, 26 Jul 2023 08:45:53 +0000
+Message-ID: <221364.rc1274590183@nixpkgs.nixlore.dev>
+In-Reply-To: <221364.patch.d0d2424bc04f@nixpkgs.nixlore.dev>
+References: <221364@nixpkgs.nixlore.dev> <221364.patch.d0d2424bc04f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221540#discussion_r1274195069
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221364#discussion_r1274590183
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/instantiate-constitutents.sh b/maintainers/scripts/instantiate-constitutents.sh
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/tools/text/to-html/default.nix b/pkgs/tools/text/to-html/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
 > +
-> +readonly DEST IMPORT TOPLEVEL_ATTR ARGS
+> +rustPlatform.buildRustPackage rec {
+> +  version = "0.1.4";
+> +  pname = "to-html";
 > +
-> +echo "default: build"
-> +ATTRS=$(nix eval --raw --impure --expr "let lib = import <nixpkgs/lib>; in lib.concatStringsSep \"\\n\" (with import $IMPORT {$ARGS}; $TOPLEVEL_ATTR.constituents)")
-> +for ATTR in $ATTRS; do
-> +    cat << EOF
-> +$DEST/$ATTR:; @nix-instantiate --expr '(import $IMPORT {$ARGS}).$ATTR' --add-root $DEST/$ATTR
+> +  src = fetchFromGitHub {
+> +    owner = "Aloso";
+> +    repo = pname;
 
-I actually don't know if `@Q` works on macos, their bash is pretty old. Needs double checking
+```suggestion
+    repo = "to-html";
+```
+
+See: https://github.com/nix-community/nixpkgs-lint/issues/21
