@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] standardnotes: 3.166.9 -> 3.167.2
-Date: Wed, 26 Jul 2023 11:28:48 +0000
-Message-ID: <245140.c1651605771@nixpkgs.nixlore.dev>
-In-Reply-To: <245140@nixpkgs.nixlore.dev>
-References: <245140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] standardnotes: 3.166.9 -> 3.167.2
+Date: Wed, 26 Jul 2023 11:29:55 +0000
+Message-ID: <245523.merged.1690370995@nixpkgs.nixlore.dev>
+In-Reply-To: <245523@nixpkgs.nixlore.dev>
+References: <245523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245140#issuecomment-1651605771
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245523
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #245523
+Merged into release-23.05 as f3fbbc36b4e179a5985b9ab12624e9dfe7989341.
