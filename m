@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-ledger: init at 0.1.2
-Date: Mon, 24 Jul 2023 05:47:44 +0000
-Message-ID: <231275.merged.1690177664@nixpkgs.nixlore.dev>
-In-Reply-To: <231275@nixpkgs.nixlore.dev>
-References: <231275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] helmfile: set HELM_PLUGINS if pluginsDir is given
+Date: Wed, 26 Jul 2023 21:57:43 +0000
+Message-ID: <231312.c1652553540@nixpkgs.nixlore.dev>
+In-Reply-To: <231312@nixpkgs.nixlore.dev>
+References: <231312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231275
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231312#issuecomment-1652553540
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3b2ffeeda3bf91b893edc1d69f178009d4e3094.
+I've rebased and since it's been a while and we got a couple of :tada: reactions, I guess no one's opposed, so I'll go ahead and merge. Based on CONTRIBUTING.md I think it makes sense NOT to squash here.
