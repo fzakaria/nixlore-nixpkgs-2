@@ -1,17 +1,27 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hugo on darwin can't download modules with openssl error, STORE routines::unregistered scheme
-Date: Wed, 26 Jul 2023 12:55:41 +0000
-Message-ID: <245185.c1651751773@nixpkgs.nixlore.dev>
-In-Reply-To: <245185@nixpkgs.nixlore.dev>
-References: <245185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-manager: 2.1.2 -> 2.2.2
+Date: Wed, 26 Jul 2023 12:56:59 +0000
+Message-ID: <245442.rc1274918951@nixpkgs.nixlore.dev>
+In-Reply-To: <245442.rc1274408064@nixpkgs.nixlore.dev>
+References: <245442@nixpkgs.nixlore.dev> <245442.rc1274408064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245185#issuecomment-1651751773
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245442#discussion_r1274918951
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to exclude "rework openssl's certificate bundle logic to work fundamentally differently on macOS" or "use Security.framework from cli tools on macOS" from the scope of this issue: Reducing the bug to be the smallest it can be, it would be that currently openssl looks in a default location that doesn't exist for several people (suspect it's those of us who delete or never set up the profile named "default").
+> diff --git a/pkgs/applications/version-management/git-credential-manager/default.nix b/pkgs/applications/version-management/git-credential-manager/default.nix
+> @@ -7,38 +7,49 @@
+> [...]
+> +    updateScript = ./update.sh;
+> +    tests.version = testers.testVersion {
+> +      package = git-credential-manager;
+> +    };
+> +  };
+>  
+>    meta = with lib; {
+>      description = "Secure, cross-platform Git credential storage with authentication to GitHub, Azure Repos, and other popular Git hosting services.";
 
-Given that there seems to be some (reasonable!) reluctance to making openssl reference the cacert package directly for its hard-coded certificate bundle path, and that nix-darwin sets up a decent-enough `/etc/ssl/certs/ca-certificates.crt` (which can be managed via system config), I continue to think it's the best path forward to using the same path on both systems.
+We still don't put a dot at the end of the description. I'm fine without the `A`.  And `A` isn't used to replace the name of the package since we don't allow the package name in the description attribute.
