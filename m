@@ -1,39 +1,23 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qscintilla: 2.13.2 -> 2.14.0 (+ add qscintilla-qt6)
-Date: Wed, 26 Jul 2023 11:50:51 +0000
-Message-ID: <245408.c1651655056@nixpkgs.nixlore.dev>
-In-Reply-To: <245408@nixpkgs.nixlore.dev>
-References: <245408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 16.1.3 -> 16.3.0
+Date: Wed, 26 Jul 2023 11:52:14 +0000
+Message-ID: <245517.rc1274845089@nixpkgs.nixlore.dev>
+In-Reply-To: <245517.patch.da8e8cb4e31f@nixpkgs.nixlore.dev>
+References: <245517@nixpkgs.nixlore.dev> <245517.patch.da8e8cb4e31f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245408#issuecomment-1651655056
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245517#discussion_r1274845089
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-indexer/default.nix b/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-indexer/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  buildGoModule rec {
+>    pname = "gitlab-elasticsearch-indexer";
+> -  version = "4.3.5";
+> +  version = "4.3.6";
 
-  4 packages failed to build:
-
-- sonic-pi
-- tora
-- tortoisehg
-- tortoisehg.dist
-
-  14 packages built:
-
-- glaxnimate
-- octaveFull
-- openscad
-- ovito
-- python310Packages.qscintilla (python310Packages.qscintilla-qt5)
-- python310Packages.qscintilla.dist (python310Packages.qscintilla-qt5.dist)
-- python311Packages.qscintilla (python311Packages.qscintilla-qt5)
-- python311Packages.qscintilla.dist (python311Packages.qscintilla-qt5.dist)
-- qgis
-- qgis-ltr
-- qscintilla
-- qscintilla-qt6
-- snis
-- vimPlugins.openscad-nvim
+From our discussion in https://github.com/NixOS/nixpkgs/pull/245251#issuecomment-1651511467: Could you add the comment `# nixpkgs-update: no auto update` to make @r-ryantm ignore it?
