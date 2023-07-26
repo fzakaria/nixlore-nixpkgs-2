@@ -1,60 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pantheon.elementary-settings-daemon: 1.3.0 -> 1.3.1
-Date: Wed, 26 Jul 2023 04:31:37 +0000
-Message-ID: <245481.patch.e7cfc23ce4f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pantheon.wingpanel-indicator-a11y: 1.0.1 -> 1.0.2
+Date: Wed, 26 Jul 2023 04:31:38 +0000
+Message-ID: <245481.patch.1865a3e4ace5@nixpkgs.nixlore.dev>
 In-Reply-To: <245481@nixpkgs.nixlore.dev>
 References: <245481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245481/commits/e7cfc23ce4f2a347e2d3abe48d53ab9b4afc9b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245481/commits/1865a3e4ace559584e510cd67192220bc6e286f0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/settings-daemon/releases/tag/1.3.1
+https://github.com/elementary/wingpanel-indicator-a11y/releases/tag/1.0.2
 ---
- .../elementary-settings-daemon/default.nix       | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ .../pantheon/desktop/wingpanel-indicators/a11y/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index 134c7f9e8ed0..805956d33279 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix
+index 163351075c6a..a5a011fbaa19 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-settings-daemon";
--  version = "1.3.0";
-+  version = "1.3.1";
+   pname = "wingpanel-indicator-a11y";
+-  version = "1.0.1";
++  version = "1.0.2";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "settings-daemon";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-464caR36oSUhxCU0utP5eMYiiBekU6W4bVIbsUoiFRI=";
-+    sha256 = "sha256-mEmc9uLwUTObsP70P0G2vcRdQF6do/wMTQjvfLUU//o=";
+-    sha256 = "sha256-iS+xTCjbRZfaUiOtHbQ+/SaajfWWAlC9XiZbIGZPO9I=";
++    sha256 = "sha256-HECK+IEUAKJ4F1TotTHF84j4BYS6EZdAtLBoM401+mw=";
    };
  
    nativeBuildInputs = [
-@@ -58,20 +58,8 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     chmod +x meson/post_install.py
-     patchShebangs meson/post_install.py
--
--    substituteInPlace data/io.elementary.settings-daemon.check-for-firmware-updates.service \
--      --replace "/usr/bin/busctl" "${systemd}/bin/busctl"
--  '';
--
--  postInstall = ''
--    # https://github.com/elementary/settings-daemon/pull/75
--    mkdir -p $out/etc/xdg/autostart
--    ln -s $out/share/applications/io.elementary.settings-daemon.desktop $out/etc/xdg/autostart/io.elementary.settings-daemon.desktop
-   '';
- 
--  # https://github.com/elementary/settings-daemon/pull/74
--  PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
--
-   passthru = {
-     updateScript = nix-update-script { };
-   };
