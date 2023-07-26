@@ -1,23 +1,27 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "pkharvey" <pkharvey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: Add rfc42 settings option
-Date: Wed, 26 Jul 2023 10:18:28 +0000
-Message-ID: <244626.c1651479095@nixpkgs.nixlore.dev>
-In-Reply-To: <244626@nixpkgs.nixlore.dev>
-References: <244626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcumgr: init at unstable-2022-10-04
+Date: Wed, 26 Jul 2023 10:54:34 +0000
+Message-ID: <244930.rc1274785816@nixpkgs.nixlore.dev>
+In-Reply-To: <244930.rc1273375801@nixpkgs.nixlore.dev>
+References: <244930@nixpkgs.nixlore.dev> <244930.rc1273375801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244626#issuecomment-1651479095
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244930#discussion_r1274785816
+X-GitHub-Login: pkharvey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you be ok with the change if the docstring were more explicit that usually using the other options (which assemble a Caddyfile) is preferred?
+> diff --git a/pkgs/tools/admin/mcumgr/default.nix b/pkgs/tools/admin/mcumgr/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    repo = "mynewt-mcumgr-cli";
+> +    rev = "5c56bd24066c780aad5836429bfa2ecc4f9a944c";
+> +    sha256 = "sha256-WyaDnCRyZRwOkZyzNp1ouhNY5HuAvU6U3yUjiB5m+uE=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-EPwV47zeBqxQPtD9QeQTKB64PmMt4HYseg38cI/owwE=";
+> +
+> +  patchPhase = ''
 
-I think we should provide a rfc42 style settings option for the json config, because it means that we can utilize the module system to merge json configs. If you need features from the json config, you currently have to do something like
-```nix
-configFile = pkgs.writeText "caddy.json" (builtins.toJSON {
-  …
-});
-```
-which then can't be merged or overridden anymore.
+Won't this mean that people won't be able to define their own postPatch in an overrideAttrs?
