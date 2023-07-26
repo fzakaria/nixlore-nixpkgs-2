@@ -1,19 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marp-cli: init at 3.1.0
-Date: Wed, 26 Jul 2023 10:29:25 +0000
-Message-ID: <244504.c1651508760@nixpkgs.nixlore.dev>
-In-Reply-To: <244504@nixpkgs.nixlore.dev>
-References: <244504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add `lib.trivial.orElse`, and tests for `lib.trivial.mapNullable`
+Date: Wed, 26 Jul 2023 11:02:12 +0000
+Message-ID: <244222.c1651558880@nixpkgs.nixlore.dev>
+In-Reply-To: <244222@nixpkgs.nixlore.dev>
+References: <244222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244504#issuecomment-1651508760
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244222#issuecomment-1651558880
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ofborg-eval fails but I thought it had been solved in #214952 😕
+> calls 3 functions
 
-This is a different issue, unfortunately. You still need to manually fetch deps with `offlineCache = fetchYarnDeps { ... }` and also vendor `package.json` with yarn2nix, but I was cooking up a patch to allow it to work without vendoring `package.json` or IFD and updating the documentation to describe such
+Make that 10 calls.
+ - `lib.pipe`
+ - `lib.pipe null`
+ - `mapNullable`
+ - `x: x + 1`
+ - `orElse`
+ - `foldl'` (curried primops are a bit more efficient than curried lambdas, so I'll count this once)
+ - `reverseApply` 2×
+ - `reverseApply x` 2×
 
-But for now, I guess you'll just have to vendor it
+... almost all of which allocate closures (`Env`s), and there's the unavoidable list allocation as well.
