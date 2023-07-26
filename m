@@ -1,45 +1,31 @@
-From: "figsoda" <figsoda@pm.me>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argc: 1.7.0 -> 1.8.0
-Date: Wed, 26 Jul 2023 02:31:53 +0000
-Message-ID: <245469.patch.e749b0c4f9ba@nixpkgs.nixlore.dev>
-In-Reply-To: <245469@nixpkgs.nixlore.dev>
-References: <245469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskell.packages.ghc96: Build fixes
+Date: Wed, 26 Jul 2023 02:42:57 +0000
+Message-ID: <245326.rc1274309286@nixpkgs.nixlore.dev>
+In-Reply-To: <245326.patch.e45b99dfb50a@nixpkgs.nixlore.dev>
+References: <245326@nixpkgs.nixlore.dev> <245326.patch.e45b99dfb50a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245469/commits/e749b0c4f9bade8372441afbd6dd01f256d27ab5
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245326#discussion_r1274309286
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sigoden/argc/compare/v1.7.0...v1.8.0
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+> @@ -63,13 +63,20 @@ in {
+> [...]
+> 
+>    # the dontHaddock is due to a GHC panic. might be this bug, not sure.
+>    # https://gitlab.haskell.org/ghc/ghc/-/issues/21619
+>    hedgehog = dontHaddock super.hedgehog;
+> 
+> +  # Cherry-pick GHC 9.4 changes from hnix master branch
+> +  hnix = appendPatches [
+> +    ./patches/hnix-compat-for-ghc-9.4.patch
 
-Changelog: https://github.com/sigoden/argc/releases/tag/v1.8.0
----
- pkgs/development/tools/argc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Could you fetch this patch from upstream somehow?  Maybe pulling a diff for a single file from a specific commit?  There should be a few examples of this in the other `configuration-*` files.
 
-diff --git a/pkgs/development/tools/argc/default.nix b/pkgs/development/tools/argc/default.nix
-index 924cf5e834af..0dca25bc2729 100644
---- a/pkgs/development/tools/argc/default.nix
-+++ b/pkgs/development/tools/argc/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "argc";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigoden";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-B0oN5qYCShIsSvMFJB5EJPWOWM3Ubn8jl2gm+l5Wqg0=";
-+    hash = "sha256-xuSoTTtULVdG1LZFiEPYYuwJxG7FdN9vY+7K7OmfWZI=";
-   };
- 
--  cargoHash = "sha256-50ETDUKbK4oeVm9Ox44WVrAH5EAdH9F+sQk0WBTEQmY=";
-+  cargoHash = "sha256-BJaVaOBCLH5c7/DrsOq6uVN02wEfLA7k+FgxCBmOUTA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+We generally try to pull patches from upstream if at all possible rather than committing them to Nixpkgs.
+
+Other than that, this PR LGTM!  Thanks
