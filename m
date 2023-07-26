@@ -1,44 +1,125 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tests.trivial-builders.references: Only run where supported
-Date: Wed, 26 Jul 2023 11:54:29 +0000
-Message-ID: <245524.patch.a6aabd9d28ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tests.trivial-builders.writeTextFile: Test meta.mainProgram logic
+Date: Wed, 26 Jul 2023 11:54:30 +0000
+Message-ID: <245524.patch.0dd3989cef1f@nixpkgs.nixlore.dev>
 In-Reply-To: <245524@nixpkgs.nixlore.dev>
 References: <245524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524/commits/a6aabd9d28ea935072b4825bbc15ef7cc40e5e36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524/commits/0dd3989cef1fb458101ab6fd94221449401ec2af
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/trivial-builders/test/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../trivial-builders/test/write-text-file.nix | 99 +++++++++++++------
+ 1 file changed, 68 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
-index cde2014b5adc..683f4b9fd04f 100644
---- a/pkgs/build-support/trivial-builders/test/default.nix
-+++ b/pkgs/build-support/trivial-builders/test/default.nix
-@@ -11,7 +11,7 @@
- 
- */
- 
--{ callPackage, lib }:
-+{ callPackage, lib, stdenv }:
+diff --git a/pkgs/build-support/trivial-builders/test/write-text-file.nix b/pkgs/build-support/trivial-builders/test/write-text-file.nix
+index ac83a75fca4a..2e6685c1980b 100644
+--- a/pkgs/build-support/trivial-builders/test/write-text-file.nix
++++ b/pkgs/build-support/trivial-builders/test/write-text-file.nix
+@@ -1,34 +1,71 @@
+-{ writeTextFile }:
++/*
++  To run:
++
++      cd nixpkgs
++      nix-build -A tests.trivial-builders.writeTextFile
++
++  or to run an individual test case
++
++      cd nixpkgs
++      nix-build -A tests.trivial-builders.writeTextFile.foo
++*/
++{ lib, runCommand, runtimeShell, writeTextFile }:
  let
-   inherit (lib) recurseIntoAttrs;
- in
-@@ -19,7 +19,11 @@ recurseIntoAttrs {
-   concat = callPackage ./concat-test.nix {};
-   linkFarm = callPackage ./link-farm.nix {};
-   overriding = callPackage ../test-overriding.nix {};
--  references = callPackage ./references.nix {};
-+  references =
-+    # VM test not supported beyond linux yet
-+    if stdenv.hostPlatform.isLinux
-+    then callPackage ./references.nix {}
-+    else null;
-   writeCBin = callPackage ./writeCBin.nix {};
-   writeScriptBin = callPackage ./writeScriptBin.nix {};
-   writeShellScript = callPackage ./write-shell-script.nix {};
+   veryWeirdName = ''here's a name with some "bad" characters, like spaces and quotes'';
+-in writeTextFile {
+-  name = "weird-names";
+-  destination = "/etc/${veryWeirdName}";
+-  text = ''passed!'';
+-  checkPhase = ''
+-    # intentionally hardcode everything here, to make sure
+-    # Nix does not mess with file paths
+-
+-    name="here's a name with some \"bad\" characters, like spaces and quotes"
+-    fullPath="$out/etc/$name"
+-
+-    if [ -f "$fullPath" ]; then
+-      echo "[PASS] File exists!"
+-    else
+-      echo "[FAIL] File was not created at expected path!"
+-      exit 1
+-    fi
+-
+-    content=$(<"$fullPath")
+-    expected="passed!"
+-
+-    if [ "$content" = "$expected" ]; then
+-      echo "[PASS] Contents match!"
+-    else
+-      echo "[FAIL] File contents don't match!"
+-      echo "       Expected: $expected"
+-      echo "       Got:      $content"
+-      exit 2
+-    fi
+-  '';
++in
++lib.recurseIntoAttrs {
++
++  different-exe-name =
++    let
++      pkg = writeTextFile {
++        name = "bar";
++        destination = "/bin/foo";
++        executable = true;
++        text = ''
++          #!${runtimeShell}
++          echo hi
++        '';
++      };
++    in
++      assert pkg.meta.mainProgram == "foo";
++      assert baseNameOf (lib.getExe pkg) == "foo";
++      assert pkg.name == "bar";
++      runCommand "test-writeTextFile-different-exe-name" {} ''
++        PATH="${lib.makeBinPath [ pkg ]}:$PATH"
++        x=$(foo)
++        [[ "$x" == hi ]]
++        touch $out
++      '';
++
++  weird-name = writeTextFile {
++    name = "weird-names";
++    destination = "/etc/${veryWeirdName}";
++    text = ''passed!'';
++    checkPhase = ''
++      # intentionally hardcode everything here, to make sure
++      # Nix does not mess with file paths
++
++      name="here's a name with some \"bad\" characters, like spaces and quotes"
++      fullPath="$out/etc/$name"
++
++      if [ -f "$fullPath" ]; then
++        echo "[PASS] File exists!"
++      else
++        echo "[FAIL] File was not created at expected path!"
++        exit 1
++      fi
++
++      content=$(<"$fullPath")
++      expected="passed!"
++
++      if [ "$content" = "$expected" ]; then
++        echo "[PASS] Contents match!"
++      else
++        echo "[FAIL] File contents don't match!"
++        echo "       Expected: $expected"
++        echo "       Got:      $content"
++        exit 2
++      fi
++    '';
++  };
+ }
