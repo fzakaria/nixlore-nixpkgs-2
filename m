@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncthing NixOS module `jq` based config script doesn't merge folders correctly
-Date: Mon, 24 Jul 2023 06:38:52 +0000
-Message-ID: <230146.closed.1690180732@nixpkgs.nixlore.dev>
-In-Reply-To: <230146@nixpkgs.nixlore.dev>
-References: <230146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker: add extraPackages option
+Date: Wed, 26 Jul 2023 13:14:13 +0000
+Message-ID: <230109.merged.1690377253@nixpkgs.nixlore.dev>
+In-Reply-To: <230109@nixpkgs.nixlore.dev>
+References: <230109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230146
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230109
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d242834675e9a479aa3cbffe73a2da0518194270.
