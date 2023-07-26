@@ -1,39 +1,39 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nu_scripts: add updateScript
-Date: Wed, 26 Jul 2023 06:18:01 +0000
-Message-ID: <245494.patch.a44e9d1ac500@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nu_scripts: 2023-04-26 -> 2023-07-24
+Date: Wed, 26 Jul 2023 06:18:02 +0000
+Message-ID: <245494.patch.472de7a9bcf9@nixpkgs.nixlore.dev>
 In-Reply-To: <245494@nixpkgs.nixlore.dev>
 References: <245494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245494/commits/a44e9d1ac50057dda8379474e5faf57e160e8cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245494/commits/472de7a9bcf9a5fd18fc4981a2fbcd2d43ba64c4
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/nushell/nu_scripts/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/shells/nushell/nu_scripts/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/shells/nushell/nu_scripts/default.nix b/pkgs/shells/nushell/nu_scripts/default.nix
-index ce01f25743c4..7693138a20b9 100644
+index 7693138a20b9..3c6718d1da80 100644
 --- a/pkgs/shells/nushell/nu_scripts/default.nix
 +++ b/pkgs/shells/nushell/nu_scripts/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenvNoCC
- , fetchFromGitHub
-+, unstableGitUpdater
- }:
+@@ -6,13 +6,13 @@
  
  stdenvNoCC.mkDerivation rec {
-@@ -23,6 +24,8 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
+   pname = "nu_scripts";
+-  version = "unstable-2023-04-26";
++  version = "unstable-2023-07-24";
  
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = {
-     description = "A place to share Nushell scripts with each other";
-     homepage = "https://github.com/nushell/nu_scripts";
+   src = fetchFromGitHub {
+     owner = "nushell";
+     repo = pname;
+-    rev = "724f89c330dc5b93a2fde29f732cbd5b8d73785c";
+-    hash = "sha256-aCLFbxVE8/hWsPNPLt2Qn8CaBkYJJLSDgpl6LYvFVYc=";
++    rev = "e6adf4e0ae04f946fcc93a77e0992e2e00467e26";
++    hash = "sha256-6hQEBotZyNuBL0vAzqS1C9LLMk2RMv5ZwFCcSI3aSU8=";
+   };
+ 
+   installPhase = ''
