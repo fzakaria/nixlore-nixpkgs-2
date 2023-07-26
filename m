@@ -1,19 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 25.0.1 -> 25.1.1
-Date: Wed, 26 Jul 2023 06:00:33 +0000
-Message-ID: <245461.c1651029433@nixpkgs.nixlore.dev>
-In-Reply-To: <245461@nixpkgs.nixlore.dev>
-References: <245461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polaris-web: use buildNpmPackage
+Date: Wed, 26 Jul 2023 06:04:24 +0000
+Message-ID: <245489.r1546887486@nixpkgs.nixlore.dev>
+In-Reply-To: <245489@nixpkgs.nixlore.dev>
+References: <245489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245461#issuecomment-1651029433
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245489#pullrequestreview-1546887486
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- iosevka-bin
+We can drop `meta.platforms` now that we use buildNpmPackages.
