@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiogram: init at 2.25.1
-Date: Wed, 26 Jul 2023 22:32:37 +0000
-Message-ID: <244909.merged.1690410757@nixpkgs.nixlore.dev>
-In-Reply-To: <244909@nixpkgs.nixlore.dev>
-References: <244909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
+Date: Wed, 26 Jul 2023 22:33:02 +0000
+Message-ID: <244694.rc1275545380@nixpkgs.nixlore.dev>
+In-Reply-To: <244694.patch.f5a0d549d3f8@nixpkgs.nixlore.dev>
+References: <244694@nixpkgs.nixlore.dev> <244694.patch.f5a0d549d3f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694#discussion_r1275545380
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ab574142ed570825fe1640d5e5d906efe1e38aa.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5553,6 +5553,10 @@ with pkgs;
+>  
+>    klog = qt5.callPackage ../applications/radio/klog { };
+>  
+> +  knxd = callPackage ../servers/knxd {
+> +    fmt = fmt_9;
+> +  };
+
+```suggestion
+  knxd = callPackage ../servers/knxd { };
+```
+
+this usually breaks cross
