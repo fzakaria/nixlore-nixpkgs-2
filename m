@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] check-meta.nix: Add package warnings
-Date: Wed, 26 Jul 2023 21:03:37 +0000
-Message-ID: <177272.rc1275482041@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 21:26:29 +0000
+Message-ID: <177272.rc1275499164@nixpkgs.nixlore.dev>
 In-Reply-To: <177272.rc1275408912@nixpkgs.nixlore.dev>
 References: <177272@nixpkgs.nixlore.dev> <177272.rc1275408912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r1275482041
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r1275499164
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      default = false;
 > +      default = true;
 
-You apparently [tried this before](https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1260692375) but it [was reverted](https://github.com/NixOS/nixpkgs/pull/194058).
+Oh I'm sorry, this is still in there from testing. I have no aspirations to enabling this flag again given the backlash last time ^^
