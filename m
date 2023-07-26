@@ -1,39 +1,31 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pantheon.elementary-greeter: 6.1.1 -> 7.0.0
-Date: Wed, 26 Jul 2023 04:31:39 +0000
-Message-ID: <245481.patch.3abda3dfda25@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/pantheon: Install orca
+Date: Wed, 26 Jul 2023 04:31:40 +0000
+Message-ID: <245481.patch.497229d3c2e5@nixpkgs.nixlore.dev>
 In-Reply-To: <245481@nixpkgs.nixlore.dev>
 References: <245481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245481/commits/3abda3dfda254c24569d5ff140aa83714dbdd13b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245481/commits/497229d3c2e56c72ef582c0575d0dcf5a2320731
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/greeter/releases/tag/7.0.0
+ref: https://github.com/elementary/greeter/commit/ec0eb376891c59ced4e486fe94e8f28f4e7b93bc
 ---
- pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/desktop-managers/pantheon.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-index 94a6e533dda3..c3f31624fff2 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-@@ -30,13 +30,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-greeter";
--  version = "6.1.1";
-+  version = "7.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "greeter";
-     rev = version;
--    sha256 = "sha256-6rjZOX9JOTjZwqWVWTtKjGNy8KgWllE9VQZzwhuBAwE=";
-+    sha256 = "sha256-m/xuaMCAPoqhl/M547mdafBPBu3UhHmVmBIUKQoS5L8=";
-   };
- 
-   patches = [
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index e87ae5ae8124..a8a291a203c8 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -199,6 +199,7 @@ in
+         gnome.adwaita-icon-theme
+         gtk3.out # for gtk-launch program
+         onboard
++        orca # elementary/greeter#668
+         qgnomeplatform
+         sound-theme-freedesktop
+         xdg-user-dirs # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
