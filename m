@@ -1,17 +1,15 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: enable wayland support
-Date: Wed, 26 Jul 2023 14:39:16 +0000
-Message-ID: <245458.r1547921742@nixpkgs.nixlore.dev>
-In-Reply-To: <245458@nixpkgs.nixlore.dev>
-References: <245458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyxt: 3.4.0 -> 3.5.0
+Date: Wed, 26 Jul 2023 14:40:27 +0000
+Message-ID: <245537.merged.1690382427@nixpkgs.nixlore.dev>
+In-Reply-To: <245537@nixpkgs.nixlore.dev>
+References: <245537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245458#pullrequestreview-1547921742
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245537
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: herberteuler <herberteuler@users.noreply.github.com>
+Merged into master as 37754ea600e97ad7c57cd261f21c63a9b7bebecc.
