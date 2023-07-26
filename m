@@ -1,45 +1,42 @@
-From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: add a patch to fix emacs easypg
-Date: Wed, 26 Jul 2023 04:28:55 +0000
-Message-ID: <245479.patch.f2475a1f6972@nixpkgs.nixlore.dev>
-In-Reply-To: <245479@nixpkgs.nixlore.dev>
-References: <245479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.72.1 -> 3.76.0
+Date: Wed, 26 Jul 2023 04:29:51 +0000
+Message-ID: <245480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245479/commits/f2475a1f6972e01f0f103c02a3850a7e39693d0e
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245480
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnupg 2.4.1 update breaks emacs easypg, see https://dev.gnupg.org/T6481
----
- pkgs/tools/security/gnupg/24.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
-index 2f5c6e2ce428..b91af3f580d1 100644
---- a/pkgs/tools/security/gnupg/24.nix
-+++ b/pkgs/tools/security/gnupg/24.nix
-@@ -6,7 +6,7 @@
- , withPcsc ? !enableMinimal, pcsclite
- , guiSupport ? stdenv.isDarwin, pinentry
- , withTpm2Tss ? !stdenv.isDarwin && !enableMinimal, tpm2-tss
--, nixosTests
-+, nixosTests, fetchpatch
- }:
- 
- assert guiSupport -> enableMinimal == false;
-@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
-     ./24-allow-import-of-previously-known-keys-even-without-UI.patch
-     # Patch for DoS vuln from https://seclists.org/oss-sec/2022/q3/27
-     ./v3-0001-Disallow-compressed-signatures-and-certificates.patch
-+    # Patch for emacs easypg https://dev.gnupg.org/T6481
-+    # It's merged to gnupg master so can be removed in the next major version
-+    (fetchpatch {
-+      url = "https://dev.gnupg.org/rG2f872fa68c6576724b9dabee9fb0844266f55d0d?diff=1";
-+      sha256 = "sha256-irxxBBO0MqHaUj0a0qZ8yfhKp4wXRdQErj3eD/ZF66I=";
-+    })
-   ];
- 
-   postPatch = ''
+https://github.com/pulumi/pulumi/releases/tag/v3.76.0
+
+###### Things done
+
+Ran `./update.sh 3.76.0`
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245480
+base-commit: 5c327bc55b8ea32d0d4095c9fdeb5b28b1de81e5
