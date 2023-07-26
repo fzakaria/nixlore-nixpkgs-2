@@ -1,39 +1,52 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] python3.pkgs.setuptools: 67.4.0 -> 68.0.0
-Date: Wed, 26 Jul 2023 09:00:24 +0000
-Message-ID: <245509.patch.567e7a11545b@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] python3.pkgs.pip: install shell completions
+Date: Wed, 26 Jul 2023 09:00:25 +0000
+Message-ID: <245509.patch.3dbdd8b15c39@nixpkgs.nixlore.dev>
 In-Reply-To: <245509@nixpkgs.nixlore.dev>
 References: <245509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509/commits/567e7a11545b8f4c633309e91a22ee9606e9420f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509/commits/3dbdd8b15c397cab06041e18d26fe702beaf3e5c
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/setuptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pip/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 2204ba74c740..ad7638f3cb38 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index 1c308697797f..bc06cb39e247 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, installShellFiles
+ , mock
+ , scripttest
+ , setuptools
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+   '';
  
- buildPythonPackage rec {
-   pname = "setuptools";
--  version = "67.4.0";
-+  version = "68.0.0";
-   format = "pyproject";
+   nativeBuildInputs = [
++    installShellFiles
+     setuptools
+     wheel
+   ];
+@@ -41,6 +43,13 @@ buildPythonPackage rec {
+   # Pip wants pytest, but tests are not distributed
+   doCheck = false;
  
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = "setuptools";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QDHycUFA2VRUE9alan8rF0efZTNV3Jt0CskjkCc+in0=";
-+    hash = "sha256-Ew/DpI5XsYMB4kBfkFeeB5wv5cjx4oYTddZCWLgBHBs=";
-   };
++  postInstall = ''
++    installShellCompletion --cmd pip \
++      --bash <($out/bin/pip completion --bash) \
++      --fish <($out/bin/pip completion --fish) \
++      --zsh <($out/bin/pip completion --zsh)
++  '';
++
+   passthru.tests = { inherit pip-tools; };
  
-   patches = [
+   meta = {
