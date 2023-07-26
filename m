@@ -1,17 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 7.1 -> 7.2
-Date: Wed, 26 Jul 2023 17:09:06 +0000
-Message-ID: <245529.c1652199889@nixpkgs.nixlore.dev>
-In-Reply-To: <245529@nixpkgs.nixlore.dev>
-References: <245529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: revert "do not install sys-include headers for cross-compilers."
+Date: Wed, 26 Jul 2023 17:09:09 +0000
+Message-ID: <245550.c1652199947@nixpkgs.nixlore.dev>
+In-Reply-To: <245550@nixpkgs.nixlore.dev>
+References: <245550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245529#issuecomment-1652199889
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245550#issuecomment-1652199947
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> almost forgot, the commit for libnbtplusplus needs to be bumped :p [PrismLauncher/PrismLauncher#1419](https://github.com/PrismLauncher/PrismLauncher/pull/1419)
+And also tested on @Cynerd 's config as:
 
-that's 7.3
+```
+$ nix build .#legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform.ubootTurrisMox --override-input nixpkgs ~/patched-staging
+```
+
+The change recovered the build.
