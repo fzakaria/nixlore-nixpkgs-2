@@ -1,31 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulnz: init at 5.1.2
-Date: Wed, 26 Jul 2023 16:04:56 +0000
-Message-ID: <245540.rc1275193037@nixpkgs.nixlore.dev>
-In-Reply-To: <245540.r1548107877@nixpkgs.nixlore.dev>
-References: <245540@nixpkgs.nixlore.dev> <245540.r1548107877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: update build instructions after nrd
+Date: Wed, 26 Jul 2023 16:05:05 +0000
+Message-ID: <245358.rc1275193206@nixpkgs.nixlore.dev>
+In-Reply-To: <245358.patch.35471bd13402@nixpkgs.nixlore.dev>
+References: <245358@nixpkgs.nixlore.dev> <245358.patch.35471bd13402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245540#discussion_r1275193037
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245358#discussion_r1275193206
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/vulnz/default.nix b/pkgs/tools/security/vulnz/default.nix
-> @@ -0,0 +1,115 @@
+> diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+> @@ -1,24 +1,12 @@
 > [...]
-> +    '';
-> +    sourceProvenance = with sourceTypes; [
-> +      fromSource
-> +      binaryBytecode  # deps
-> +    ];
-> +    license = licenses.asl20;
-> +    platforms = platforms.unix;
-> +    maintainers = with maintainers; [ raboof ];
+> -$ cd /path/to/nixpkgs/doc
+> -$ nix-shell
+> -[nix-shell]$ make
+> -```
+> -
+> -If you experience problems, run `make debug` to help understand the docbook errors.
+> -
+> -After making modifications to the manual, it's important to build it before committing. You can do that as follows:
 
-```suggestion
-    license = lib.licenses.asl20;
-    platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ raboof ];
-```
+just notice that this message went away. not sure how necessary it is anymore since markdown literally does not have a concept of invalid syntax (and egregious nrd-extension errors would be caught by CI).
