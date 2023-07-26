@@ -1,40 +1,53 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ikos: fix build
-Date: Wed, 26 Jul 2023 18:52:40 +0000
-Message-ID: <245577.patch.efc4ac34916c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ikos:_3.0_=E2=86=92_3.1?=
+Date: Wed, 26 Jul 2023 18:52:41 +0000
+Message-ID: <245577.patch.c9431a279533@nixpkgs.nixlore.dev>
 In-Reply-To: <245577@nixpkgs.nixlore.dev>
 References: <245577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245577/commits/efc4ac34916ca3df9d8c5adc1b8a6ec9a9bbded4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245577/commits/c9431a2795336d59ad9a49033af8f5b6a9e545db
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/ikos/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/tools/analysis/ikos/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                  | 3 ++-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/analysis/ikos/default.nix b/pkgs/development/tools/analysis/ikos/default.nix
-index a1eec36204bf..83fae91c4ec0 100644
+index 83fae91c4ec0..65d5f0e91bd8 100644
 --- a/pkgs/development/tools/analysis/ikos/default.nix
 +++ b/pkgs/development/tools/analysis/ikos/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, cmake, boost, tbb
-+{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, boost, tbb
- , gmp, llvm, clang, sqlite, python3
- , ocamlPackages, mpfr, ppl, doxygen, graphviz
- }:
-@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0k3kp1af0qx3l1x6a4sl4fm8qlwchjvwkvs2ck0fhfnc62q2im5f";
+@@ -11,13 +11,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "ikos";
+-  version = "3.0";
++  version = "3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "NASA-SW-VnV";
+     repo = "ikos";
+     rev = "v${version}";
+-    sha256 = "0k3kp1af0qx3l1x6a4sl4fm8qlwchjvwkvs2ck0fhfnc62q2im5f";
++    hash = "sha256-scaFkUhCkIi41iR6CGPbEndzXkgqTKMb3PDNvhgVbCE=";
    };
  
-+  patches = fetchpatch {
-+    url = "https://github.com/NASA-SW-VnV/ikos/commit/2e647432427b3f0dbb639e0371d976ab6406f290.patch";
-+    hash = "sha256-ffzjlqEp4qp76Kwl5zpyQlg/xUMt8aLDSSP4XA4ndS8=";
-+  };
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ boost tbb gmp clang llvm sqlite python
-                   ocamlPackages.apron mpfr ppl doxygen graphviz ];
+   patches = fetchpatch {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 76b08a4c430c..a252fa19a793 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19249,7 +19249,8 @@ with pkgs;
+   iconnamingutils = callPackage ../development/tools/misc/icon-naming-utils { };
+ 
+   ikos = callPackage ../development/tools/analysis/ikos {
+-    inherit (llvmPackages_9) stdenv clang llvm;
++    inherit (llvmPackages_14) stdenv clang llvm;
++    tbb = tbb_2021_8;
+   };
+ 
+   img = callPackage ../development/tools/img { };
