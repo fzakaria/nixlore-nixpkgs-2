@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: 2.34.3 -> 2.35.2
-Date: Wed, 26 Jul 2023 15:58:13 +0000
-Message-ID: <245551.patch.8e75edcc6445@nixpkgs.nixlore.dev>
-In-Reply-To: <245551@nixpkgs.nixlore.dev>
-References: <245551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wttrbar: init at 0.3.2
+Date: Wed, 26 Jul 2023 15:58:51 +0000
+Message-ID: <245546.rc1275185851@nixpkgs.nixlore.dev>
+In-Reply-To: <245546.patch.17332ad84929@nixpkgs.nixlore.dev>
+References: <245546@nixpkgs.nixlore.dev> <245546.patch.17332ad84929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245551/commits/8e75edcc6445c8452cb0b14033a7ce852efcabc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245546#discussion_r1275185851
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chezmoi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8708,6 +8708,12 @@
+>      githubId = 546087;
+>      name = "Kristoffer K. Føllesdal";
+>    };
+> +  khaneliman = {
 
-diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
-index 1a4c9b36fbbe..e9da12b3282a 100644
---- a/pkgs/tools/misc/chezmoi/default.nix
-+++ b/pkgs/tools/misc/chezmoi/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "chezmoi";
--  version = "2.34.3";
-+  version = "2.35.2";
- 
-   src = fetchFromGitHub {
-     owner = "twpayne";
-     repo = "chezmoi";
-     rev = "v${version}";
--    hash = "sha256-Cy2mRcx8UZp9+7O824sosQ8ld9ppl2YvCssvL16aBsA=";
-+    hash = "sha256-drydLWt0B7mQKMn1GzEe/I352b2hvhCKV8tUicZoVHk=";
-   };
- 
--  vendorHash = "sha256-Z812v+UTaAi3tA2hWtZkQXrtlXhQzlawYtbQdX1HHN0=";
-+  vendorHash = "sha256-HZYYENQIkmAhm0oDfUUpiAqWTbmNsy6u6hOyUvd8iC8=";
- 
-   doCheck = false;
- 
+Maintainer info should be in a separated commit.
