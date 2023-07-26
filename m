@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] writeTextFile: support `preInstall`, `postInstall`, `doInstallCheck`, and `installCheckPhase` attributes via `derivationArgs`
-Date: Wed, 26 Jul 2023 17:13:17 +0000
-Message-ID: <243023.r1548232040@nixpkgs.nixlore.dev>
-In-Reply-To: <243023@nixpkgs.nixlore.dev>
-References: <243023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.path.subpath.components`: init
+Date: Wed, 26 Jul 2023 21:29:11 +0000
+Message-ID: <242695.rc1275501002@nixpkgs.nixlore.dev>
+In-Reply-To: <242695.rc1270500431@nixpkgs.nixlore.dev>
+References: <242695@nixpkgs.nixlore.dev> <242695.rc1270500431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023#pullrequestreview-1548232040
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242695#discussion_r1275501002
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In normal stdenv, `checkPhase` comes **before** `installPhase` (including `postInstall`), so making the same names ordered the other way here could be confusing.
+> diff --git a/lib/path/default.nix b/lib/path/default.nix
+> @@ -336,6 +336,37 @@ in /* No rec! Add dependencies on this file at the top. */ {
+> [...]
+> +  Laws:
+> +
+> +  - Splitting a subpath into components and [joining](#function-library-lib.path.subpath.join) the components gives the same subpath but [normalised](#function-library-lib.path.subpath.normalise):
+> +
+> +        subpath.join (subpath.components s) == subpath.normalise s
+> +
+> +  Type:
+> +    subpath.components :: String -> [ String ]
+
+All of `lib.lists` uses `[ ]` so let's stick with that for now. Am wondering what the problem with `[ ]` in Haskell is though (I only know Idris doesn't support `[ ]`)
