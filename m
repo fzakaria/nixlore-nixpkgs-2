@@ -1,27 +1,24 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Tue, 25 Jul 2023 20:39:23 +0000
-Message-ID: <240498.rc1274098250@nixpkgs.nixlore.dev>
-In-Reply-To: <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
-References: <240498@nixpkgs.nixlore.dev> <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 02:23:05 +0000
+Message-ID: <240498.c1650874199@nixpkgs.nixlore.dev>
+In-Reply-To: <240498@nixpkgs.nixlore.dev>
+References: <240498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1274098250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#issuecomment-1650874199
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
-> @@ -30,7 +63,16 @@ in
-> [...]
-> +        # need from the package. CMake requires:
-> +        # - the cuda_runtime.h header, which is in the dev output
-> +        # - the dynamic library, which is in the lib output
-> +        # - the static library, which is in the static output
-> +        cudartRootInclude = "${final.cuda_cudart.dev}";
-> +        cudartRootLib = "${final.cuda_cudart.lib}";
-> +        cudartRootStatic = "${final.cuda_cudart.static}";
-> +      };
+Marked as ready for review. Still running `nixpkgs-review` on this, but it looks mostly clean. Aside from the usual TensorRT and Mathematica failures, I'm seeing a `cudatoolkit-10.1` and `cudatoolkit-10.2` failure, and failures related to `xformers`. I'll see if I can reproduce those on `master`.
 
-@SomeoneSerge I had to replace the usage of `getDev` you had here previously because, unlike other `dev` outputs, the `dev` output of CUDA redist packages does NOT include a dependency on `out`. The hook would fail to find libraries in the `lib` folder under the path given by `getDev` (since our `dev` output does not include libraries).
+---
+
+EDIT: I was able to reproduce them on `master`, so it's unrelated to this PR.
+
+- [x] `cudaPackages_10_1.cudatoolkit`: patchelf: getting info about '/nix/store/60nwn9h1cg9k08qynz02n0v4rxh7dzll-cudatoolkit-10.1.243/lib64/libnvrtc.so': No such file or directory
+- [x] `cudaPackages_10_2.cudatoolkit`: patchelf: getting info about '/nix/store/z1q4lpfw1aj6r0p8sph0n92ydi0xbg70-cudatoolkit-10.2.89/lib64/libnvrtc.so': No such file or directory
+- [x] `python310Packages.xformers`: CMake Error: The source directory "/build/source" does not appear to contain CMakeLists.txt.
+- [x] `python311Packages.xformers`: CMake Error: The source directory "/build/source" does not appear to contain CMakeLists.txt.
