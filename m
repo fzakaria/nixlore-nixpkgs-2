@@ -1,19 +1,30 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: 0.35.0 -> 0.35.2
-Date: Wed, 26 Jul 2023 19:22:59 +0000
-Message-ID: <245555.c1652361701@nixpkgs.nixlore.dev>
-In-Reply-To: <245555@nixpkgs.nixlore.dev>
-References: <245555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: revert "do not install sys-include headers for cross-compilers."
+Date: Wed, 26 Jul 2023 19:25:07 +0000
+Message-ID: <245550.r1548445989@nixpkgs.nixlore.dev>
+In-Reply-To: <245550@nixpkgs.nixlore.dev>
+References: <245550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245555#issuecomment-1652361701
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245550#pullrequestreview-1548445989
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245555` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+This is a very good idea.  Especially because the conditional can't be known at eval-time, so this `if-then-fi` can't be lifted into Nix code.
 
-- grafana-agent
+I will merge this as soon as my rebuilds complete.
+
+Building on:
+- [x] `x86_64-linux`
+- [x] `powerpc64le-linux`
+- [x] `aarch64-linux` (cross from `x86_64-linux`)
+- [x] `mips64el-linux` mixed `n32`/`64` (cross from `x86_64-linux`)
+
+Also built:
+- [ ] `pkgs.tests.cross.sanity` (almost finished)
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
