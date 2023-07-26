@@ -1,41 +1,31 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fx-cast-bridge: adopt buildNpmPackage
-Date: Wed, 26 Jul 2023 16:45:18 +0000
-Message-ID: <245562.patch.1a357a921e2e@nixpkgs.nixlore.dev>
-In-Reply-To: <245562@nixpkgs.nixlore.dev>
-References: <245562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fx_cast_bridge: adopt buildNpmPackage; rename to fx-cast-bridge
+Date: Wed, 26 Jul 2023 16:47:03 +0000
+Message-ID: <245562.rc1275239498@nixpkgs.nixlore.dev>
+In-Reply-To: <245562.r1548187816@nixpkgs.nixlore.dev>
+References: <245562@nixpkgs.nixlore.dev> <245562.r1548187816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245562/commits/1a357a921e2ee77fa329bd5ee0a5296991e62811
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245562#discussion_r1275239498
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fx-cast-bridge/default.nix |   55 +
- pkgs/tools/misc/fx_cast/default.nix        |   66 -
- pkgs/tools/misc/fx_cast/node-env.nix       |  686 ----
- pkgs/tools/misc/fx_cast/node-packages.nix  | 2043 ----------
- pkgs/tools/misc/fx_cast/package-lock.json  | 3950 --------------------
- pkgs/tools/misc/fx_cast/package.json       |   37 -
- pkgs/top-level/all-packages.nix            |    2 +-
- 7 files changed, 56 insertions(+), 6783 deletions(-)
- create mode 100644 pkgs/tools/misc/fx-cast-bridge/default.nix
- delete mode 100644 pkgs/tools/misc/fx_cast/default.nix
- delete mode 100644 pkgs/tools/misc/fx_cast/node-env.nix
- delete mode 100644 pkgs/tools/misc/fx_cast/node-packages.nix
- delete mode 100644 pkgs/tools/misc/fx_cast/package-lock.json
- delete mode 100644 pkgs/tools/misc/fx_cast/package.json
+> diff --git a/pkgs/tools/misc/fx_cast/bridge.nix b/pkgs/tools/misc/fx_cast/bridge.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Implementation of the Chrome Sender API (Chromecast) within Firefox";
+> +    homepage = "https://hensm.github.io/fx_cast/";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ dtzWill kevincox pedrohlc ];
 
-[nixlore: this patch is 285564 bytes, so its hunks are left out. The file headers below are complete.]
+```suggestion
+    maintainers = with maintainers; [ dtzWill pedrohlc ];
+```
 
-diff --git a/pkgs/tools/misc/fx-cast-bridge/default.nix b/pkgs/tools/misc/fx-cast-bridge/default.nix
-diff --git a/pkgs/tools/misc/fx_cast/default.nix b/pkgs/tools/misc/fx_cast/default.nix
-diff --git a/pkgs/tools/misc/fx_cast/node-env.nix b/pkgs/tools/misc/fx_cast/node-env.nix
-diff --git a/pkgs/tools/misc/fx_cast/node-packages.nix b/pkgs/tools/misc/fx_cast/node-packages.nix
-diff --git a/pkgs/tools/misc/fx_cast/package-lock.json b/pkgs/tools/misc/fx_cast/package-lock.json
-diff --git a/pkgs/tools/misc/fx_cast/package.json b/pkgs/tools/misc/fx_cast/package.json
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1a357a921e2ee77fa329bd5ee0a5296991e62811.patch
+Do you mind rolling this into the change. I no longer user fx-cast so won't be maintaining it anymore.
