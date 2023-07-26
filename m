@@ -1,15 +1,19 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: add indication for the nix option
-Date: Wed, 26 Jul 2023 13:04:58 +0000
-Message-ID: <222390.merged.1690376698@nixpkgs.nixlore.dev>
-In-Reply-To: <222390@nixpkgs.nixlore.dev>
-References: <222390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add devcontainers cli
+Date: Wed, 26 Jul 2023 13:06:23 +0000
+Message-ID: <222114.r1547689997@nixpkgs.nixlore.dev>
+In-Reply-To: <222114@nixpkgs.nixlore.dev>
+References: <222114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222114#pullrequestreview-1547689997
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d01d2bcb1b8fa2ddf276d1f4e43edbe8bccae00.
+Changes requested.
+
+Please make sure there's only 1 commit in this PR and I'll merge it. Setting it to draft, unset the draft when it's done.
+
+Thanks.
