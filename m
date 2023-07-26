@@ -1,201 +1,50 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Wed, 26 Jul 2023 03:22:58 +0000
-Message-ID: <240498.c1650918385@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 03:26:49 +0000
+Message-ID: <240498.c1650920966@nixpkgs.nixlore.dev>
 In-Reply-To: <240498@nixpkgs.nixlore.dev>
 References: <240498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#issuecomment-1650918385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#issuecomment-1650920966
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240498 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "8.9" ]; cudaForwardCompat = false; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Failed derivations
 
-  10 packages marked as broken and skipped:
-
-- cudaPackages.nvidia_driver
-- cudaPackages.nvidia_driver.bin
-- cudaPackages.nvidia_driver.lib
-- python310Packages.caffeWithCuda
-- python310Packages.caffeWithCuda.bin
-- python310Packages.theanoWithCuda
-- python310Packages.theanoWithCuda.dist
-- python311Packages.theanoWithCuda
-- python311Packages.theanoWithCuda.dist
-- truecrack-cuda
-
-  31 packages failed to build:
-
-- caffeWithCuda
-- caffeWithCuda.bin
-- cudaPackages.nsight_systems (cudaPackages.nsight_systems.bin)
-- cudaPackages.tensorrt (cudaPackages.tensorrt_8_5_3)
-- cudaPackages.tensorrt.dev (cudaPackages.tensorrt_8_5_3.dev)
-- cudaPackages.tensorrt_8_5_1
-- cudaPackages.tensorrt_8_5_1.dev
-- cudaPackages.tensorrt_8_5_2
-- cudaPackages.tensorrt_8_5_2.dev
-- cudaPackages.tensorrt_8_6_0
-- cudaPackages.tensorrt_8_6_0.dev
-- gpu-screen-recorder
-- gpu-screen-recorder-gtk
-- katagoTensorRT
-- mathematica-cuda
-- python310Packages.tensorrt
-- python310Packages.tensorrt.dist
-- python310Packages.xformers
-- python310Packages.xformers.dist
-- python311Packages.caffeWithCuda
-- python311Packages.caffeWithCuda.bin
-- python311Packages.tensorflowWithCuda
-- python311Packages.tensorflowWithCuda.dist
-- python311Packages.tensorrt
-- python311Packages.tensorrt.dist
-- python311Packages.torchWithRocm
-- python311Packages.torchWithRocm.dev
-- python311Packages.torchWithRocm.dist
-- python311Packages.torchWithRocm.lib
-- python311Packages.xformers
-- python311Packages.xformers.dist
-
-  136 packages built:
-
-- colmapWithCuda
-- cudaPackages.cuda-samples
-- cudaPackages.cuda_cccl (cudaPackages.cuda_cccl.dev)
-- cudaPackages.cuda_cudart (cudaPackages.cuda_cudart.dev ,cudaPackages.cuda_cudart.lib ,cudaPackages.cuda_cudart.static)
-- cudaPackages.cuda_cuobjdump (cudaPackages.cuda_cuobjdump.bin)
-- cudaPackages.cuda_cupti (cudaPackages.cuda_cupti.dev ,cudaPackages.cuda_cupti.lib ,cudaPackages.cuda_cupti.sample ,cudaPackages.cuda_cupti.static)
-- cudaPackages.cuda_cuxxfilt (cudaPackages.cuda_cuxxfilt.bin ,cudaPackages.cuda_cuxxfilt.dev ,cudaPackages.cuda_cuxxfilt.static)
-- cudaPackages.cuda_demo_suite
-- cudaPackages.cuda_documentation
-- cudaPackages.cuda_gdb (cudaPackages.cuda_gdb.bin)
-- cudaPackages.cuda_memcheck (cudaPackages.cuda_memcheck.bin)
-- cudaPackages.cuda_nsight (cudaPackages.cuda_nsight.bin)
-- cudaPackages.cuda_nvcc (cudaPackages.cuda_nvcc.bin ,cudaPackages.cuda_nvcc.dev ,cudaPackages.cuda_nvcc.static)
-- cudaPackages.cuda_nvdisasm (cudaPackages.cuda_nvdisasm.bin)
-- cudaPackages.cuda_nvml_dev (cudaPackages.cuda_nvml_dev.dev ,cudaPackages.cuda_nvml_dev.lib)
-- cudaPackages.cuda_nvprof (cudaPackages.cuda_nvprof.bin ,cudaPackages.cuda_nvprof.lib)
-- cudaPackages.cuda_nvprune (cudaPackages.cuda_nvprune.bin)
-- cudaPackages.cuda_nvrtc (cudaPackages.cuda_nvrtc.dev ,cudaPackages.cuda_nvrtc.lib ,cudaPackages.cuda_nvrtc.static)
-- cudaPackages.cuda_nvtx (cudaPackages.cuda_nvtx.dev ,cudaPackages.cuda_nvtx.lib)
-- cudaPackages.cuda_nvvp (cudaPackages.cuda_nvvp.bin)
-- cudaPackages.cuda_profiler_api (cudaPackages.cuda_profiler_api.dev)
-- cudaPackages.cuda_sanitizer_api (cudaPackages.cuda_sanitizer_api.bin)
-- cudatoolkit (cudaPackages.cudatoolkit ,cudatoolkit_11)
-- cudatoolkit.doc (cudaPackages.cudatoolkit.doc ,cudatoolkit_11.doc)
-- cudatoolkit.lib (cudaPackages.cudatoolkit.lib ,cudatoolkit_11.lib)
-- cudaPackages.cudnn (cudaPackages.cudnn.dev ,cudaPackages.cudnn.lib ,cudaPackages.cudnn.static ,cudaPackages.cudnn_8_9 ,cudaPackages.cudnn_8_9.dev ,cudaPackages.cudnn_8_9.lib ,cudaPackages.cudnn_8_9.static)
-- cudaPackages.cudnn_8_6 (cudaPackages.cudnn_8_6.dev ,cudaPackages.cudnn_8_6.lib ,cudaPackages.cudnn_8_6.static)
-- cudaPackages.cudnn_8_7 (cudaPackages.cudnn_8_7.dev ,cudaPackages.cudnn_8_7.lib ,cudaPackages.cudnn_8_7.static)
-- cudaPackages.cudnn_8_8 (cudaPackages.cudnn_8_8.dev ,cudaPackages.cudnn_8_8.lib ,cudaPackages.cudnn_8_8.static)
-- cudaPackages.cutensor
-- cudaPackages.cutensor.dev
-- cudaPackages.fabricmanager (cudaPackages.fabricmanager.bin ,cudaPackages.fabricmanager.dev ,cudaPackages.fabricmanager.lib)
-- cudaPackages.libcublas (cudaPackages.libcublas.dev ,cudaPackages.libcublas.lib ,cudaPackages.libcublas.static)
-- cudaPackages.libcufft (cudaPackages.libcufft.dev ,cudaPackages.libcufft.lib ,cudaPackages.libcufft.static)
-- cudaPackages.libcufile (cudaPackages.libcufile.dev ,cudaPackages.libcufile.lib ,cudaPackages.libcufile.sample ,cudaPackages.libcufile.static)
-- cudaPackages.libcurand (cudaPackages.libcurand.dev ,cudaPackages.libcurand.lib ,cudaPackages.libcurand.static)
-- cudaPackages.libcusolver (cudaPackages.libcusolver.dev ,cudaPackages.libcusolver.lib ,cudaPackages.libcusolver.static)
-- cudaPackages.libcusparse (cudaPackages.libcusparse.dev ,cudaPackages.libcusparse.lib ,cudaPackages.libcusparse.static)
-- cudaPackages.libnpp (cudaPackages.libnpp.dev ,cudaPackages.libnpp.lib ,cudaPackages.libnpp.static)
-- cudaPackages.libnvidia_nscq (cudaPackages.libnvidia_nscq.lib)
-- cudaPackages.libnvjpeg (cudaPackages.libnvjpeg.dev ,cudaPackages.libnvjpeg.lib ,cudaPackages.libnvjpeg.static)
-- cudaPackages.nccl
-- cudaPackages.nccl.dev
-- cudaPackages.nsight_compute (cudaPackages.nsight_compute.bin)
-- cudaPackages.nvidia_fs
-- cudaPackages.saxpy
-- cudaPackages.setupCudaHook
-- faissWithCuda
-- faissWithCuda.demos
-- forge
-- gpu-burn
-- gromacsCudaMpi
-- gwe
-- hip-nvidia
-- hip-nvidia.doc
-- katagoWithCuda
-- librealsenseWithCuda
-- librealsenseWithCuda.dev
-- magma (magma-cuda ,magma_2_7_1)
-- magma-cuda-static
-- magma_2_6_2
-- nvidia-thrust-cuda
-- nvtop
-- nvtop-nvidia
-- python310Packages.bitsandbytes
-- python310Packages.bitsandbytes.dist
-- python310Packages.cupy
-- python310Packages.cupy.dist
-- python310Packages.encodec
-- python310Packages.encodec.dist
-- python310Packages.jaxlibWithCuda
-- python310Packages.jaxlibWithCuda.dist
-- python310Packages.numbaWithCuda
-- python310Packages.numbaWithCuda.dist
-- python310Packages.openai-triton
-- python310Packages.openai-triton-bin
-- python310Packages.openai-triton-bin.dist
-- python310Packages.openai-triton.dist
-- python310Packages.pycuda
-- python310Packages.pycuda.dist
-- python310Packages.pynvml
-- python310Packages.pynvml.dist
-- python310Packages.pyrealsense2WithCuda
-- python310Packages.pyrealsense2WithCuda.dev
-- python310Packages.tensorflowWithCuda
-- python310Packages.tensorflowWithCuda.dist
-- python310Packages.tiny-cuda-nn
-- python310Packages.torchWithCuda
-- python310Packages.torchWithCuda.dev
-- python310Packages.torchWithCuda.dist
-- python310Packages.torchWithCuda.lib
-- python310Packages.torchWithRocm
-- python310Packages.torchWithRocm.dev
-- python310Packages.torchWithRocm.dist
-- python310Packages.torchWithRocm.lib
-- python310Packages.torchaudio-bin
-- python310Packages.torchaudio-bin.dist
-- python310Packages.torchvision-bin
-- python310Packages.torchvision-bin.dist
-- python310Packages.trainer
-- python310Packages.trainer.dist
-- python311Packages.bitsandbytes
-- python311Packages.bitsandbytes.dist
-- python311Packages.cupy
-- python311Packages.cupy.dist
-- python311Packages.encodec
-- python311Packages.encodec.dist
-- python311Packages.jaxlibWithCuda
-- python311Packages.jaxlibWithCuda.dist
-- python311Packages.openai-triton
-- python311Packages.openai-triton-bin
-- python311Packages.openai-triton-bin.dist
-- python311Packages.openai-triton.dist
-- python311Packages.pycuda
-- python311Packages.pycuda.dist
-- python311Packages.pynvml
-- python311Packages.pynvml.dist
-- python311Packages.pyrealsense2WithCuda
-- python311Packages.pyrealsense2WithCuda.dev
-- python311Packages.tiny-cuda-nn
-- python311Packages.torchWithCuda
-- python311Packages.torchWithCuda.dev
-- python311Packages.torchWithCuda.dist
-- python311Packages.torchWithCuda.lib
-- python311Packages.torchaudio-bin
-- python311Packages.torchaudio-bin.dist
-- python311Packages.torchvision-bin
-- python311Packages.torchvision-bin.dist
-- python311Packages.trainer
-- python311Packages.trainer.dist
-- tiny-cuda-nn
-- tts
-- tts.dist
-- xgboostWithCuda
-- xpraWithNvenc
-- xpraWithNvenc.dist
+- [x] nsight_systems-2022.4.2.1.drv (derivation hash: ij0s879hg2pkhnw6lnlkf9fji63akva6)
+  - https://gist.github.com/ConnorBaker/262867b5f401e38b333d46e2d340a2f2
+  - Fixed by reverting change which made `autoPatchelfIgnoreMissingDeps` more specific -- the package is effectively broken, setting `autoPatchelfIgnoreMissingDeps = true;` just glosses over the problem
+- [x] Mathematica_13.3.0_BNDL_LINUX.sh.drv (derivation hash: c1i2vddgkkajjwqc574gvcvhv2qi3bbd)
+  - https://gist.github.com/ConnorBaker/ea29cec2e5bc34aafb6971062070fa35
+  - Not in the store, expected
+- [x] TensorRT-8.5.1.7.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv (derivation hash: z0p5rhrilvalqkz2n0qda5zgrzqq12va)
+  - https://gist.github.com/ConnorBaker/221af16d6add17a5f599c0aa3be9eadf
+  - Not in the store, expected
+- [x] TensorRT-8.5.2.2.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv (derivation hash: kafa8qrrfp0fq4p93wpzb7fxn31l72ms)
+  - https://gist.github.com/ConnorBaker/217a2465dab6cf9a574a509187343752
+  - Not in the store, expected
+- [x] TensorRT-8.5.3.1.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv (derivation hash: sdayyl861icp0wd777y5j7chnr1f2vhs)
+  - https://gist.github.com/ConnorBaker/0223715559aad40835e0ba9df63613be
+  - Not in the store, expected
+- [x] TensorRT-8.6.0.12.Linux.x86_64-gnu.cuda-11.8.tar.gz.drv (derivation hash: j5b3vqwfq2ydzbgllrkpqh5d9njrzhmk)
+  - https://gist.github.com/ConnorBaker/24c225933d37b23073c5e10750f9e429
+  - Not in the store, expected
+- [x] cudatoolkit-10.1.243.drv (derivation hash: qgp4j5jss45m6iyrq96530awgq7dgqpr)
+  - https://gist.github.com/ConnorBaker/50d24683d536b6cde3f70f8d2513b9ba
+  - Able to reproduce on master; unrelated
+- [x] cudatoolkit-10.2.89.drv (derivation hash: lyg5xh9j43jrjh023qyikqglq7vmqpwl)
+  - https://gist.github.com/ConnorBaker/c6444e5ad67414f6aecd302ede265123
+  - Able to reproduce on master; unrelated
+- [x] python3.10-xformers-0.0.20.drv (derivation hash: hkfisbjxanj6zjiw8a760lk5if4b1zq6)
+  - https://gist.github.com/ConnorBaker/ca624c70f87a1dc8d2134383bf10915c
+  - Able to reproduce on master; unrelated
+- [ ] python3.11-torch-2.0.1.drv (derivation hash: 9mbvpsss4brhl88jr78j5hp1gif86lvm)
+  - https://gist.github.com/ConnorBaker/b6642d2bb3f123a79375753dddb72f7f
+- [x] python3.11-xformers-0.0.20.drv (derivation hash: zggwqbf2p6qzfpn7n606pxfzs6xl47gs)
+  - https://gist.github.com/ConnorBaker/82c806738d0961a27c72b9245934a0e0
+  - Able to reproduce on master; unrelated
+- [ ] tensorflow-gpu-2.11.1.drv (derivation hash: jlzvq17q3wg8lmpbv93dy6wh0hnmmr6s)
+  - https://gist.github.com/ConnorBaker/ef89c6c3fd1f0de1c8a6f2024775ab23
