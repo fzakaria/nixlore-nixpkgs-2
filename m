@@ -1,18 +1,29 @@
-From: "woojiq" <woojiq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keyd: 2.4.2 -> 2.4.3
-Date: Wed, 26 Jul 2023 09:48:39 +0000
-Message-ID: <245327.c1651397407@nixpkgs.nixlore.dev>
-In-Reply-To: <245327@nixpkgs.nixlore.dev>
-References: <245327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flood: repackage using buildNpmPackage; flood: 4.7.0 -> unstable-2023-06-03
+Date: Wed, 26 Jul 2023 09:50:56 +0000
+Message-ID: <245435.rc1274693228@nixpkgs.nixlore.dev>
+In-Reply-To: <245435.patch.207166a65d5a@nixpkgs.nixlore.dev>
+References: <245435@nixpkgs.nixlore.dev> <245435.patch.207166a65d5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245327#issuecomment-1651397407
-X-GitHub-Login: woojiq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245435#discussion_r1274693228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg haven't tested it manually, but if it passes the qemu test it's probably fine. Have you read this comment:
-https://github.com/NixOS/nixpkgs/blob/3e01b0434e7a1777b421c1e2571de6cbeaa06656/nixos/modules/services/hardware/keyd.nix#L115-L119
-See: https://github.com/NixOS/nixpkgs/pull/221321#issuecomment-1479471297
-It's not mine, so does the new release affect it somehow?
+> diff --git a/pkgs/applications/networking/p2p/flood/default.nix b/pkgs/applications/networking/p2p/flood/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  # The prepack script runs the build script, which we'd rather do in the build phase.
+> +  npmPackFlags = [ "--ignore-scripts" ];
+> +
+> +  NODE_OPTIONS = "--openssl-legacy-provider";
+> +
+> +  meta = with lib; {
+> +    description = "A modern web UI for various torrent clients with a Node.js backend and React frontend";
+
+```suggestion
+    description = "Modern web UI for various torrent clients with a Node.js backend and React frontend";
+```
