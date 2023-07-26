@@ -1,22 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bentoml: init at 1.0.22
-Date: Wed, 26 Jul 2023 02:00:17 +0000
-Message-ID: <245377.c1650858768@nixpkgs.nixlore.dev>
-In-Reply-To: <245377@nixpkgs.nixlore.dev>
-References: <245377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldgallery: drop package
+Date: Wed, 26 Jul 2023 02:05:03 +0000
+Message-ID: <245459.c1650861973@nixpkgs.nixlore.dev>
+In-Reply-To: <245459@nixpkgs.nixlore.dev>
+References: <245459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245377#issuecomment-1650858768
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245459#issuecomment-1650861973
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.bentoml
-- python310Packages.bentoml.dist
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
+Seems reasonable, thanks for removing!
