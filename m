@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] zenroom: init at 3.5.0
-Date: Wed, 26 Jul 2023 09:03:56 +0000
-Message-ID: <238578.r1547191576@nixpkgs.nixlore.dev>
-In-Reply-To: <238578@nixpkgs.nixlore.dev>
-References: <238578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.13.3 -> 2.13.4
+Date: Wed, 26 Jul 2023 14:14:59 +0000
+Message-ID: <238933.c1651895449@nixpkgs.nixlore.dev>
+In-Reply-To: <238933@nixpkgs.nixlore.dev>
+References: <238933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238578#pullrequestreview-1547191576
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238933#issuecomment-1651895449
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for your contribution.
-
-Could you please rebase and sort your commits so in the end there's only 2 commits in your PR.
-
-1. One commit for adding yourself in the maintainers list
-2. One commit for adding `zenroom`
+superseded by #245077
