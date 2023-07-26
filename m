@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add U-Boot firmware environment tool package and tool configuration module
-Date: Wed, 26 Jul 2023 18:46:12 +0000
-Message-ID: <245511.r1548388101@nixpkgs.nixlore.dev>
-In-Reply-To: <245511@nixpkgs.nixlore.dev>
-References: <245511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] capstone: 4.0.2 -> 5.0.1
+Date: Wed, 26 Jul 2023 18:58:24 +0000
+Message-ID: <245527.c1652333572@nixpkgs.nixlore.dev>
+In-Reply-To: <245527@nixpkgs.nixlore.dev>
+References: <245527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#pullrequestreview-1548388101
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245527#issuecomment-1652333572
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I'm not convinced by the namespace choices, neither for the `fwenv` name.
+@ofborg build capstone python3.pkgs.capstone
