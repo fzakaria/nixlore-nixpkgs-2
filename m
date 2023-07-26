@@ -1,80 +1,100 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.music-tag: init at 0.4.3
-Date: Wed, 26 Jul 2023 07:54:59 +0000
-Message-ID: <245501.patch.6852867140a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.librespot: init at 0.0.9
+Date: Wed, 26 Jul 2023 07:55:00 +0000
+Message-ID: <245501.patch.4c26a41a99d2@nixpkgs.nixlore.dev>
 In-Reply-To: <245501@nixpkgs.nixlore.dev>
 References: <245501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245501/commits/6852867140a119f20299b950266d5d567fec38de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245501/commits/4c26a41a99d20f271598b55041c49192aa489363
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/music-tag/default.nix      | 41 +++++++++++++++++++
+ .../python-modules/librespot/default.nix      | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/music-tag/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/librespot/default.nix
 
-diff --git a/pkgs/development/python-modules/music-tag/default.nix b/pkgs/development/python-modules/music-tag/default.nix
+diff --git a/pkgs/development/python-modules/librespot/default.nix b/pkgs/development/python-modules/librespot/default.nix
 new file mode 100644
-index 000000000000..f997ca47253c
+index 000000000000..21a25729fa4b
 --- /dev/null
-+++ b/pkgs/development/python-modules/music-tag/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/librespot/default.nix
+@@ -0,0 +1,61 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, mutagen
++, fetchFromGitHub
++, defusedxml
++, protobuf
++, pythonRelaxDepsHook
++, websocket-client
++, pyogg
++, zeroconf
++, requests
++, pycryptodomex
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "music-tag";
-+  version = "0.4.3";
++  pname = "librespot";
++  version = "0.0.9";
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Cqtubu2o3w9TFuwtIZC9dFYbfgNWKrCRzo1Wh828//Y=";
++  src = fetchFromGitHub {
++    owner = "kokarare1212";
++    repo = "librespot-python";
++    rev = "v${version}";
++    hash = "sha256-k9qVsxjRlUZ7vCBx00quiAR7S+YkfyoZiAKVnOOG4xM=";
 +  };
 +
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
 +  propagatedBuildInputs = [
-+    mutagen
++    defusedxml
++    protobuf
++    pycryptodomex
++    pyogg
++    requests
++    websocket-client
++    zeroconf
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
++  pythonRelaxDeps = [
++    "protobuf"
++    "pyogg"
++    "requests"
++    "zeroconf"
 +  ];
 +
-+  pytestFlagsArray = [ "test" ];
-+
-+  # Tests fail: ModuleNotFoundError: No module named '_test_common'
++  # Doesn't include any tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "music_tag"
++    "librespot"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Simple interface to edit audio file metadata";
-+    homepage = "https://github.com/KristoforMaynard/music-tag";
-+    license = licenses.mit;
++    description = "Open Source Spotify Client";
++    homepage = "https://github.com/kokarare1212/librespot-python";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 52c5deef152c..6d95bf6fd875 100644
+index 6d95bf6fd875..e716250d9215 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6710,6 +6710,8 @@ self: super: with self; {
+@@ -5860,6 +5860,8 @@ self: super: with self; {
+     (p: p.py)
+   ];
  
-   musicbrainzngs = callPackage ../development/python-modules/musicbrainzngs { };
- 
-+  music-tag = callPackage ../development/python-modules/music-tag { };
++  librespot = callPackage ../development/python-modules/librespot { };
 +
-   mutag = callPackage ../development/python-modules/mutag { };
+   libretranslate = callPackage ../development/python-modules/libretranslate { };
  
-   mutagen = callPackage ../development/python-modules/mutagen { };
+   librosa = callPackage ../development/python-modules/librosa { };
