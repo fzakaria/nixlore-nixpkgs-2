@@ -1,16 +1,16 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: Add pkg test for rendering
-Date: Wed, 26 Jul 2023 22:26:22 +0000
-Message-ID: <245613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: Add pkg test for rendering
+Date: Wed, 26 Jul 2023 22:26:23 +0000
+Message-ID: <245613.patch.5dda35956098@nixpkgs.nixlore.dev>
+In-Reply-To: <245613@nixpkgs.nixlore.dev>
+References: <245613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245613/commits/5dda359560984eb0f9e2598b76e41246c11efb8c
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Basic headless render test for Eevee and Cycles CPU. Did this because I
 got a bit tired of testing render manually for both renderers (though
@@ -27,28 +27,82 @@ make it appear like something is broken.
 
 Cycles denoising needs openimagedenoise and is not currently included in
 aarch64 build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245613
-base-commit: 9e69bdb431d5e5db29de818323bc0a600166ff64
+ pkgs/applications/misc/blender/default.nix | 46 ++++++++++++++++++++--
+ 1 file changed, 43 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 84aaa4295729..53494af69455 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -15,6 +15,8 @@
+ , potrace
+ , openxr-loader
+ , embree, gmp, libharu
++, mesa
++, runCommand
+ }:
+ 
+ let
+@@ -26,7 +28,7 @@ let
+   };
+ 
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "blender";
+   version = "3.6.2";
+ 
+@@ -184,7 +186,45 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  passthru = { inherit python; };
++  passthru = {
++    inherit python;
++
++    tests = {
++      render = runCommand "${pname}-test" { } ''
++        set -euo pipefail
++
++        export LIBGL_DRIVERS_PATH=${mesa.drivers}/lib/dri
++        export __EGL_VENDOR_LIBRARY_FILENAMES=${mesa.drivers}/share/glvnd/egl_vendor.d/50_mesa.json
++
++        cat <<'PYTHON' > scene-config.py
++        import bpy
++        bpy.context.scene.eevee.taa_render_samples = 32
++        bpy.context.scene.cycles.samples = 32
++        if ${if stdenv.isAarch64 then "True" else "False"}:
++            bpy.context.scene.cycles.use_denoising = False
++        bpy.context.scene.render.resolution_x = 100
++        bpy.context.scene.render.resolution_y = 100
++        bpy.context.scene.render.threads_mode = 'FIXED'
++        bpy.context.scene.render.threads = 1
++        PYTHON
++
++        mkdir $out
++        for engine in BLENDER_EEVEE CYCLES; do
++          echo "Rendering with $engine..."
++          # Beware that argument order matters
++          ${finalAttrs.finalPackage}/bin/blender \
++            --background \
++            -noaudio \
++            --factory-startup \
++            --python-exit-code 1 \
++            --python scene-config.py \
++            --engine "$engine" \
++            --render-output "$out/$engine" \
++            --render-frame 1
++        done
++      '';
++    };
++  };
+ 
+   meta = with lib; {
+     description = "3D Creation/Animation/Publishing System";
+@@ -198,4 +238,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ goibhniu veprbl ];
+     mainProgram = "blender";
+   };
+-}
++})
