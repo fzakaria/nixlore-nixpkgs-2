@@ -1,27 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init: chromium darwin
-Date: Wed, 26 Jul 2023 09:40:33 +0000
-Message-ID: <244152.rc1274679345@nixpkgs.nixlore.dev>
-In-Reply-To: <244152.rc1271353788@nixpkgs.nixlore.dev>
-References: <244152@nixpkgs.nixlore.dev> <244152.rc1271353788@nixpkgs.nixlore.dev>
+Subject: Re: Musescore 4.1.0 segfault on launch
+Date: Wed, 26 Jul 2023 09:52:23 +0000
+Message-ID: <244409.c1651405318@nixpkgs.nixlore.dev>
+In-Reply-To: <244409@nixpkgs.nixlore.dev>
+References: <244409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244152#discussion_r1274679345
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244409#issuecomment-1651405318
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/extract-darwin-app/default.nix b/pkgs/build-support/extract-darwin-app/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +
-> +    installPhase = ''
-> +    appDir="$out/Applications/${appName}.app"
-> +    binDir="$appDir"/Contents/MacOS
-> +
-> +    mkdir -p $out/bin
-> +    if [[ "${toString isDmg}" = "1" ]] ; then
-> +      # .dmg uses sourceRoot, which means PWD is already in the sourceRoot
+> Posted the backtrace and also confirmed it crashes on my laptop as well, also running nixos with kde but on wayland.
 
-It makes everything more complex for very little gain though. When would you want to use a straight app as source and be unable to use the directory containing it instead?
+Do you set `QT_QPA_PLATFORM` in your environment? Musescore is wrapped with `--set-default QT_QPA_PLATFORM xcb`.
