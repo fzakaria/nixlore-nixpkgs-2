@@ -1,13 +1,13 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] haskell.packages.ghc96: Build fixes
-Date: Wed, 26 Jul 2023 03:23:29 +0000
-Message-ID: <245326.rc1274331465@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 03:23:54 +0000
+Message-ID: <245326.rc1274331632@nixpkgs.nixlore.dev>
 In-Reply-To: <245326.rc1274309286@nixpkgs.nixlore.dev>
 References: <245326@nixpkgs.nixlore.dev> <245326.rc1274309286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245326#discussion_r1274331465
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245326#discussion_r1274331632
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  hnix = appendPatches [
 > +    ./patches/hnix-compat-for-ghc-9.4.patch
 
-Ah, I see, that's unfortunate.
-
-Could you write that in a comment in the code and link to the commits that you had manually pulled these changes from?
+I added a message to the patch noting that it's a backport.
