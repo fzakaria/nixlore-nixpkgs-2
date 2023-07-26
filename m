@@ -1,76 +1,111 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] python3.pkgs.pyproject-hooks: move tests to passthru
-Date: Wed, 26 Jul 2023 09:00:12 +0000
-Message-ID: <245509.patch.f283127ed4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] python3.pkgs.build: move tests to passthru
+Date: Wed, 26 Jul 2023 09:00:13 +0000
+Message-ID: <245509.patch.5a828fe7a1b7@nixpkgs.nixlore.dev>
 In-Reply-To: <245509@nixpkgs.nixlore.dev>
 References: <245509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509/commits/f283127ed4fe610dd28c39147821bfffe8e3b3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509/commits/5a828fe7a1b7f7895056c9ea881cdd2f57b25908
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While pyproject-hooks is built using bootstrap packages, none of its
-test dependencies should be, so we must move out of the derivation.
+While build is built using bootstrap packages, none of its test
+dependencies should be, so we must move out of the derivation.
 ---
- .../pyproject-hooks/default.nix               | 37 ++++++++++++++-----
- 1 file changed, 27 insertions(+), 10 deletions(-)
+ .../python-modules/build/default.nix          | 71 ++++++++++++-------
+ 1 file changed, 44 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyproject-hooks/default.nix b/pkgs/development/python-modules/pyproject-hooks/default.nix
-index 76bf3902c3d2..147e173db2da 100644
---- a/pkgs/development/python-modules/pyproject-hooks/default.nix
-+++ b/pkgs/development/python-modules/pyproject-hooks/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/build/default.nix b/pkgs/development/python-modules/build/default.nix
+index e7c45afdd317..a61c6166632b 100644
+--- a/pkgs/development/python-modules/build/default.nix
++++ b/pkgs/development/python-modules/build/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, build
  , buildPythonPackage
- , fetchPypi
+ , fetchFromGitHub
  , flit-core
-+, pyproject-hooks
- , pytestCheckHook
- , pythonOlder
- , setuptools
-@@ -31,17 +32,33 @@ buildPythonPackage rec {
+@@ -41,36 +42,52 @@ buildPythonPackage rec {
      tomli
    ];
  
 -  nativeCheckInputs = [
+-    filelock
+-    pytest-mock
+-    pytest-rerunfailures
+-    pytest-xdist
 -    pytestCheckHook
 -    setuptools
--    testpath
+-    toml
 -  ];
 +  # We need to disable tests because this package is part of the bootstrap chain
 +  # and its test dependencies cannot be built yet when this is being built.
 +  doCheck = false;
  
--  disabledTests = [
--    # fail to import setuptools
--    "test_setup_py"
--    "test_issue_104"
+-  pytestFlagsArray = [
+-    "-W"
+-    "ignore::DeprecationWarning"
 -  ];
 +  passthru.tests = {
 +    pytest = buildPythonPackage {
 +      pname = "${pname}-pytest";
 +      inherit version;
 +      format = "other";
-+
+ 
+-  __darwinAllowLocalNetworking = true;
 +      dontBuild = true;
 +      dontInstall = true;
-+
+ 
+-  disabledTests = [
+-    # Tests often fail with StopIteration
+-    "test_isolat"
+-    "test_default_pip_is_never_too_old"
+-    "test_build"
+-    "test_with_get_requires"
+-    "test_init"
+-    "test_output"
+-    "test_wheel_metadata"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # Expects Apple's Python and its quirks
+-    "test_can_get_venv_paths_with_conflicting_default_scheme"
+-  ];
 +      nativeCheckInputs = [
-+        pyproject-hooks
++        build
++        filelock
++        pytest-mock
++        pytest-rerunfailures
++        pytest-xdist
 +        pytestCheckHook
 +        setuptools
-+        testpath
++        toml
 +      ];
 +
++      pytestFlagsArray = [
++        "-W"
++        "ignore::DeprecationWarning"
++      ];
++
++      __darwinAllowLocalNetworking = true;
++
 +      disabledTests = [
-+        # fail to import setuptools
-+        "test_setup_py"
-+        "test_issue_104"
++        # Tests often fail with StopIteration
++        "test_isolat"
++        "test_default_pip_is_never_too_old"
++        "test_build"
++        "test_with_get_requires"
++        "test_init"
++        "test_output"
++        "test_wheel_metadata"
++      ] ++ lib.optionals stdenv.isDarwin [
++        # Expects Apple's Python and its quirks
++        "test_can_get_venv_paths_with_conflicting_default_scheme"
 +      ];
 +    };
 +  };
  
    pythonImportsCheck = [
-     "pyproject_hooks"
+     "build"
