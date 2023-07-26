@@ -1,21 +1,26 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: revert "do not install sys-include headers for cross-compilers."
-Date: Wed, 26 Jul 2023 16:28:59 +0000
-Message-ID: <245550.c1652144511@nixpkgs.nixlore.dev>
-In-Reply-To: <245550@nixpkgs.nixlore.dev>
-References: <245550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add meta.mainProgram to writeCBin, add tests
+Date: Wed, 26 Jul 2023 16:31:39 +0000
+Message-ID: <245524.rc1275223037@nixpkgs.nixlore.dev>
+In-Reply-To: <245524.rc1275164624@nixpkgs.nixlore.dev>
+References: <245524@nixpkgs.nixlore.dev> <245524.rc1275164624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245550#issuecomment-1652144511
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524#discussion_r1275223037
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Validated the fix helped for a smaller test:
-```
-$ nix shell -f. pkgsCross.aarch64-multiplatform.stdenv.cc
-$$ touch stdio.h
-$$ printf "#include <stdio.h>" | aarch64-unknown-linux-gnu-gcc -E - -o - -idirafter . >/dev/null; echo $?
-0
-```
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -242,7 +242,14 @@ rec {
+>  
+>  
+>    */
+> -  writeScriptBin = name: text: writeTextFile {inherit name text; executable = true; destination = "/bin/${name}";};
+> +  writeScriptBin = name: text: writeTextFile {
+
+Thanks!
+Turns out I didn't pay attention to changes on master when rebasing. The original problem occurred on the release.
+I've opened a PR to backport your solution:
+ - https://github.com/NixOS/nixpkgs/pull/245560
