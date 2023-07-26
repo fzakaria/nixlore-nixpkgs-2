@@ -1,31 +1,31 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] jack2: Comment
-Date: Wed, 26 Jul 2023 06:07:43 +0000
-Message-ID: <245492.patch.0efe01cdc879@nixpkgs.nixlore.dev>
-In-Reply-To: <245492@nixpkgs.nixlore.dev>
-References: <245492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: enable wayland support
+Date: Wed, 26 Jul 2023 06:07:52 +0000
+Message-ID: <245458.rc1274417418@nixpkgs.nixlore.dev>
+In-Reply-To: <245458.patch.ff73ec1d6d67@nixpkgs.nixlore.dev>
+References: <245458@nixpkgs.nixlore.dev> <245458.patch.ff73ec1d6d67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245492/commits/0efe01cdc879273bc602ad3de52cb4d824e45e06
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245458#discussion_r1274417418
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/jackaudio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
+> @@ -126,7 +126,7 @@ in stdenv.mkDerivation {
+>      # Fix xkeyboard config path for Qt
+>      "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
+>      # wayland isn't supported
+> -    "--set QT_QPA_PLATFORM xcb"
+> +    "--set QT_QPA_PLATFORM wayland;xcb"
 
-diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
-index 85ced86b0177..f645c2b2d513 100644
---- a/pkgs/misc/jackaudio/default.nix
-+++ b/pkgs/misc/jackaudio/default.nix
-@@ -14,7 +14,7 @@
- # Optional build-time dependencies
- , doxygen ? null
- 
--# Extra options
-+# Use prefix = "lib" to build a minimal libraries-only package
- , prefix ? ""
- }:
- 
+I do not use Wayland, but I saw this message with this patch:
+
+```
+Qt issued a critical error: Failed to create wl_display (No such file or directory)
+```
+
+Mathematica started normally, nonetheless.
+
+If this is sensible behavior, consider modifying the comment above your change to reflect it.
