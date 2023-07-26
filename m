@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jamesdsp: 2.3 -> 2.4
-Date: Tue, 25 Jul 2023 12:07:49 +0000
-Message-ID: <194448.c1649713558@nixpkgs.nixlore.dev>
-In-Reply-To: <194448@nixpkgs.nixlore.dev>
-References: <194448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nututils: init at unstable-2020-11-06
+Date: Wed, 26 Jul 2023 11:54:28 +0000
+Message-ID: <194103.r1547555143@nixpkgs.nixlore.dev>
+In-Reply-To: <194103@nixpkgs.nixlore.dev>
+References: <194103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194448#issuecomment-1649713558
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194103#pullrequestreview-1547555143
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-194448-to-release-23.05 origin/release-23.05
-cd .worktree/backport-194448-to-release-23.05
-git checkout -b backport-194448-to-release-23.05
-ancref=$(git merge-base be81e234a5c6e157aaadfbddd02283e596376de9 6ec9e2520787f319a6efd29cb67ed3e51237af7e)
-git cherry-pick -x $ancref..6ec9e2520787f319a6efd29cb67ed3e51237af7e
-```
+Quite neat. You may want to post to https://discourse.nixos.org/t/prs-ready-for-review/3032 if nothing happens during PRs.
+
+Reviewed-by: necrophcodr <necrophcodr@users.noreply.github.com>
