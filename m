@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fleimgruber" <fleimgruber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.xknx: 2.11.1 -> 2.11.2
-Date: Wed, 26 Jul 2023 18:58:57 +0000
-Message-ID: <245490.merged.1690397937@nixpkgs.nixlore.dev>
-In-Reply-To: <245490@nixpkgs.nixlore.dev>
-References: <245490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] jabref: fix gapps wrapper
+Date: Wed, 26 Jul 2023 18:59:31 +0000
+Message-ID: <245190.c1652334847@nixpkgs.nixlore.dev>
+In-Reply-To: <245190@nixpkgs.nixlore.dev>
+References: <245190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245490
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245190#issuecomment-1652334847
+X-GitHub-Login: fleimgruber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f784435e840c17be5cf4ceb277794f15329a07a6.
+@wamserma @bobby285271 since you were also reviewers for https://github.com/NixOS/nixpkgs/pull/182633
