@@ -1,19 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "chivay" <chivay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: Build with Draco support
-Date: Wed, 26 Jul 2023 21:44:55 +0000
-Message-ID: <245535.r1548656812@nixpkgs.nixlore.dev>
-In-Reply-To: <245535@nixpkgs.nixlore.dev>
-References: <245535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] capstone: 4.0.2 -> 5.0.1
+Date: Wed, 26 Jul 2023 21:47:19 +0000
+Message-ID: <245527.c1652541729@nixpkgs.nixlore.dev>
+In-Reply-To: <245527@nixpkgs.nixlore.dev>
+References: <245527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245535#pullrequestreview-1548656812
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245527#issuecomment-1652541729
+X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>Maybe create capstone_5 version, instead of updating actual one.
 
-Confirming that exporting to glb with compression behaves as expected with these changes.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+:+1: It may take a while for some packages like QEMU and VirtualBox to catch up
