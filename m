@@ -1,26 +1,15 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaac: init at 1.0-beta182
-Date: Wed, 26 Jul 2023 15:46:25 +0000
-Message-ID: <242764.rc1275170652@nixpkgs.nixlore.dev>
-In-Reply-To: <242764.rc1271562753@nixpkgs.nixlore.dev>
-References: <242764@nixpkgs.nixlore.dev> <242764.rc1271562753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] writeTextFile: support `preInstall`, `postInstall`, `doInstallCheck`, and `installCheckPhase` attributes via `derivationArgs`
+Date: Wed, 26 Jul 2023 17:13:17 +0000
+Message-ID: <243023.r1548232040@nixpkgs.nixlore.dev>
+In-Reply-To: <243023@nixpkgs.nixlore.dev>
+References: <243023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242764#discussion_r1275170652
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243023#pullrequestreview-1548232040
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/yaac/default.nix b/pkgs/applications/radio/yaac/default.nix
-> @@ -0,0 +1,48 @@
-> +{ ant, fetchsvn, jdk, jre8, lib, makeWrapper, stdenv, unzip }:
-> +
-> +stdenv.mkDerivation rec {
-> +
-> +  pname = "yaac";
-> +  version = "1.0-beta182";
-
-I don't believe so, the versioning of the application is different from the sourceforge revision.
-
-![image](https://github.com/NixOS/nixpkgs/assets/11077277/33b0678c-4dfa-4108-b594-8bafbb29502d)
+In normal stdenv, `checkPhase` comes **before** `installPhase` (including `postInstall`), so making the same names ordered the other way here could be confusing.
