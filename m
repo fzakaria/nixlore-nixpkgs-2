@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: openGL does not work with Nvidia GPUs
-Date: Fri, 07 Jul 2023 12:16:23 +0000
-Message-ID: <164436.c1625329056@nixpkgs.nixlore.dev>
-In-Reply-To: <164436@nixpkgs.nixlore.dev>
-References: <164436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: Always symlink nginx configuration to /etc/nginx/nginx.conf
+Date: Wed, 26 Jul 2023 13:15:28 +0000
+Message-ID: <164100.c1651784948@nixpkgs.nixlore.dev>
+In-Reply-To: <164100@nixpkgs.nixlore.dev>
+References: <164100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164436#issuecomment-1625329056
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164100#issuecomment-1651784948
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not a NixOS issue but with qemu/spice/libvirt and the Nvidia drivers in general. We can't fix this here and thus this issue will be kept closed.
+So, what do we do in the end here?
