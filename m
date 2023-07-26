@@ -1,15 +1,19 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] capstone: 4.0.2 -> 5.0.1
-Date: Wed, 26 Jul 2023 18:58:24 +0000
-Message-ID: <245527.c1652333572@nixpkgs.nixlore.dev>
-In-Reply-To: <245527@nixpkgs.nixlore.dev>
-References: <245527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.xknx: 2.11.1 -> 2.11.2
+Date: Wed, 26 Jul 2023 18:58:35 +0000
+Message-ID: <245490.r1548405106@nixpkgs.nixlore.dev>
+In-Reply-To: <245490@nixpkgs.nixlore.dev>
+References: <245490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245527#issuecomment-1652333572
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245490#pullrequestreview-1548405106
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build capstone python3.pkgs.capstone
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
