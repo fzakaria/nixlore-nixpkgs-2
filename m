@@ -1,17 +1,29 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-ea: 3702 -> 3783, yuzu-mainline: 1475 -> 1513
-Date: Wed, 26 Jul 2023 10:45:12 +0000
-Message-ID: <243777.c1651533782@nixpkgs.nixlore.dev>
-In-Reply-To: <243777@nixpkgs.nixlore.dev>
-References: <243777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netlify-cli: use buildNpmPackage
+Date: Wed, 26 Jul 2023 11:08:05 +0000
+Message-ID: <243664.rc1274799492@nixpkgs.nixlore.dev>
+In-Reply-To: <243664.rc1274690570@nixpkgs.nixlore.dev>
+References: <243664@nixpkgs.nixlore.dev> <243664.rc1274690570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243777#issuecomment-1651533782
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243664#discussion_r1274799492
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (But the mainline one could have been updated earlier on if we did a separate PR.)
+> diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
+> @@ -1,17 +1,41 @@
+> [...]
+> -    '';
+> -    src = fetchFromGitHub {
+> -      inherit (sourceInfo) owner repo rev sha256;
+> -    };
+> -    bypassCache = true;
+> -    reconstructLock = true;
+> -    passthru.tests.test = callPackage ./test.nix { };
+> -    meta.maintainers = with lib.maintainers; [ roberth ];
 
-Agree, but the script to update bumps both versions, so I just did both, and I think that's what happens most of the time.
+I won't be an _active_ maintainer of this package, as I don't really do much js packaging.
+I'm not a fan of complex fixed output derivations, but I can see that it may solve a problem as a stop gap until RFC 92 is implemented and adopted, which will take a while.
+So I won't spend much time on this package, but I can answer questions, ask contributors for tests and hit merge.
