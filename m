@@ -1,33 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv: fix build with clang 16 and on x86_64-darwin
-Date: Wed, 26 Jul 2023 03:10:33 +0000
-Message-ID: <245452.rc1274326279@nixpkgs.nixlore.dev>
-In-Reply-To: <245452.patch.1b26b41be720@nixpkgs.nixlore.dev>
-References: <245452@nixpkgs.nixlore.dev> <245452.patch.1b26b41be720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform-providers: update 2023-07-26
+Date: Wed, 26 Jul 2023 03:11:34 +0000
+Message-ID: <245474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245452#discussion_r1274326279
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245474
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -82,7 +82,20 @@ let
-> [...]
-> +      darwinMinVersion = version;
-> +    };
-> +
-> +  stdenv' = if swiftSupport && stdenv.isDarwin && stdenv.isx86_64
-> +    then stdenv.override (old: {
-> +      buildPlatform =  overrideSDK old.buildPlatform  "10.15";
-> +      targetPlatform = overrideSDK old.targetPlatform "10.15";
-> +      hostPlatform =   overrideSDK old.hostPlatform   "10.15";
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-Too much whitespace (editorconfig should catch these):
+https://github.com/NixOS/nixpkgs/actions/runs/5664170417
 
-```suggestion
-      buildPlatform = overrideSDK old.buildPlatform  "10.15";
-      targetPlatform = overrideSDK old.targetPlatform "10.15";
-      hostPlatform = overrideSDK old.hostPlatform   "10.15";
+These providers failed to update:
 ```
+terraform-provider-kubectl.log
+terraform-provider-kubernetes.log
+terraform-provider-linode.log
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245474
+base-commit: 094f4083b41035b9e00680da6a3fd2b0ffcc8150
