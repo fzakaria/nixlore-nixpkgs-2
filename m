@@ -1,27 +1,15 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] haskell.packages.ghc96: Build fixes
-Date: Wed, 26 Jul 2023 03:25:44 +0000
-Message-ID: <245326.rc1274332874@nixpkgs.nixlore.dev>
-In-Reply-To: <245326.rc1274309286@nixpkgs.nixlore.dev>
-References: <245326@nixpkgs.nixlore.dev> <245326.rc1274309286@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 03:26:12 +0000
+Message-ID: <245326.merged.1690341972@nixpkgs.nixlore.dev>
+In-Reply-To: <245326@nixpkgs.nixlore.dev>
+References: <245326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245326#discussion_r1274332874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245326
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-> @@ -63,13 +63,20 @@ in {
-> [...]
-> 
->    # the dontHaddock is due to a GHC panic. might be this bug, not sure.
->    # https://gitlab.haskell.org/ghc/ghc/-/issues/21619
->    hedgehog = dontHaddock super.hedgehog;
-> 
-> +  # Cherry-pick GHC 9.4 changes from hnix master branch
-> +  hnix = appendPatches [
-> +    ./patches/hnix-compat-for-ghc-9.4.patch
-
-Thanks, I appreciate it
+Merged into haskell-updates as 6eb0db2b60e49c9dac29ab00496eae14e595a9ca.
