@@ -1,15 +1,26 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add U-Boot firmware environment tool package and tool configuration module
-Date: Wed, 26 Jul 2023 18:41:32 +0000
-Message-ID: <245511.r1548381827@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 18:44:26 +0000
+Message-ID: <245511.rc1275359211@nixpkgs.nixlore.dev>
 In-Reply-To: <245511@nixpkgs.nixlore.dev>
 References: <245511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#pullrequestreview-1548381827
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#discussion_r1275359211
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why introduce a new package rather than just adding these tools to `ubootTools`?
+> diff --git a/nixos/modules/hardware/fwenv.nix b/nixos/modules/hardware/fwenv.nix
+> @@ -0,0 +1,65 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +let
+> +  cfg = config.hardware.fwenv;
+> +in
+> +
+> +{
+> +  options.hardware.fwenv = {
+
+Not sure if it should go into the `hardware` namespace.
