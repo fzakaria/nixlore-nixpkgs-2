@@ -1,103 +1,80 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] onthespot: init at 0.5
-Date: Wed, 26 Jul 2023 07:54:58 +0000
-Message-ID: <245501.patch.446c03f5d80e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.music-tag: init at 0.4.3
+Date: Wed, 26 Jul 2023 07:54:59 +0000
+Message-ID: <245501.patch.6852867140a1@nixpkgs.nixlore.dev>
 In-Reply-To: <245501@nixpkgs.nixlore.dev>
 References: <245501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245501/commits/446c03f5d80ec8207c8ca59d031d2876d7fdc5c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245501/commits/6852867140a119f20299b950266d5d567fec38de
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/onthespot/default.nix | 64 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/applications/misc/onthespot/default.nix
+ .../python-modules/music-tag/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/music-tag/default.nix
 
-diff --git a/pkgs/applications/misc/onthespot/default.nix b/pkgs/applications/misc/onthespot/default.nix
+diff --git a/pkgs/development/python-modules/music-tag/default.nix b/pkgs/development/python-modules/music-tag/default.nix
 new file mode 100644
-index 000000000000..642c76563329
+index 000000000000..f997ca47253c
 --- /dev/null
-+++ b/pkgs/applications/misc/onthespot/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/music-tag/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
-+, python3
-+, fetchFromGitHub
-+, copyDesktopItems
-+, wrapQtAppsHook
-+, makeDesktopItem
++, buildPythonPackage
++, fetchPypi
++, mutagen
++, pytestCheckHook
 +}:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "onthespot";
-+  version = "0.5";
-+  format = "pyproject";
++buildPythonPackage rec {
++  pname = "music-tag";
++  version = "0.4.3";
++  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "casualsnek";
-+    repo = "onthespot";
-+    rev = "v${version}";
-+    hash = "sha256-VaJBNsT7uNOGY43GnzhUqDQNiPoFZcc2UaIfOKgkufg=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Cqtubu2o3w9TFuwtIZC9dFYbfgNWKrCRzo1Wh828//Y=";
 +  };
 +
-+  nativeBuildInputs = with python3.pkgs; [
-+    copyDesktopItems
-+    pythonRelaxDepsHook
-+    wrapQtAppsHook
++  propagatedBuildInputs = [
++    mutagen
 +  ];
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    charset-normalizer
-+    defusedxml
-+    librespot
-+    music-tag
-+    packaging
-+    pillow
-+    protobuf
-+    pyogg
-+    pyqt5
-+    pyqt5_sip
-+    pyxdg
-+    requests
-+    setuptools
-+    show-in-file-manager
-+    urllib3
-+    zeroconf
++  checkInputs = [
++    pytestCheckHook
 +  ];
 +
-+  pythonRemoveDeps = [
-+    "PyQt5-Qt5"
-+    "PyQt5-stubs"
++  pytestFlagsArray = [ "test" ];
++
++  # Tests fail: ModuleNotFoundError: No module named '_test_common'
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "music_tag"
 +  ];
 +
-+  pythonRelaxDeps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-+  meta = {
-+    description = " QT based Spotify music downloader written in Python";
-+    homepage = "https://github.com/casualsnek/onthespot";
-+    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [ onny ];
-+    platforms = lib.platforms.linux;
++  meta = with lib; {
++    description = "Simple interface to edit audio file metadata";
++    homepage = "https://github.com/KristoforMaynard/music-tag";
++    license = licenses.mit;
++    maintainers = with maintainers; [ onny ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0dc16d75b44c..e6155f030f4e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11042,6 +11042,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 52c5deef152c..6d95bf6fd875 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6710,6 +6710,8 @@ self: super: with self; {
  
-+  onthespot = libsForQt5.callPackage ../applications/misc/onthespot { };
+   musicbrainzngs = callPackage ../development/python-modules/musicbrainzngs { };
+ 
++  music-tag = callPackage ../development/python-modules/music-tag { };
 +
-   opencorsairlink = callPackage ../tools/misc/opencorsairlink { };
+   mutag = callPackage ../development/python-modules/mutag { };
  
-   openfpgaloader = callPackage ../development/embedded/fpga/openfpgaloader { };
+   mutagen = callPackage ../development/python-modules/mutagen { };
