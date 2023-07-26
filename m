@@ -1,27 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pypitoken: 6.0.3 -> 7.0.0
-Date: Wed, 26 Jul 2023 19:32:22 +0000
-Message-ID: <245584.c1652373706@nixpkgs.nixlore.dev>
-In-Reply-To: <245584@nixpkgs.nixlore.dev>
-References: <245584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.weconnect-mqtt: 0.42.3 -> 0.45.1
+Date: Wed, 26 Jul 2023 19:33:02 +0000
+Message-ID: <245580.r1548456844@nixpkgs.nixlore.dev>
+In-Reply-To: <245580@nixpkgs.nixlore.dev>
+References: <245580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245584#issuecomment-1652373706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245580#pullrequestreview-1548456844
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245584` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
+Change looks good to me.
 
-- devpi-client
-- devpi-client.dist
-
-  4 packages built:
-
-- python310Packages.pypitoken
-- python310Packages.pypitoken.dist
-- python311Packages.pypitoken
-- python311Packages.pypitoken.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
