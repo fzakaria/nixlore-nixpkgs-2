@@ -1,31 +1,40 @@
-From: "DDoSolitary" <DDoSolitary@gmail.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netdata: remove PrivateTmp for netdata-ipc
-Date: Wed, 26 Jul 2023 13:38:54 +0000
-Message-ID: <245538.patch.34b8bc5b33ab@nixpkgs.nixlore.dev>
-In-Reply-To: <245538@nixpkgs.nixlore.dev>
-References: <245538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blender: 3.6.0 -> 3.6.2
+Date: Wed, 26 Jul 2023 13:40:15 +0000
+Message-ID: <245539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245538/commits/34b8bc5b33ab1480e3987449d20647292848e190
-X-GitHub-Login: DDoSolitary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245539
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This exposes /tmp/netdata-ipc, making utilities like netdatacli and netdata-claim.sh usable.
----
- nixos/modules/services/monitoring/netdata.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index 89a842023c88..8a3a29aa3e37 100644
---- a/nixos/modules/services/monitoring/netdata.nix
-+++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -266,7 +266,6 @@ in {
-         # Sandboxing
-         ProtectSystem = "full";
-         ProtectHome = "read-only";
--        PrivateTmp = true;
-         ProtectControlGroups = true;
-         PrivateMounts = true;
-       } // (lib.optionalAttrs (cfg.claimTokenFile != null) {
+###### Things done
+
+Built vanilla and with cudaSupport. Tested default cube render with Cycles CPU and OptiX.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245539
+base-commit: 31d5265afe1c8eeee6232ec71c6822560ab16fb1
