@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localproxy: init at 3.1.0
-Date: Wed, 26 Jul 2023 13:17:50 +0000
-Message-ID: <245073.rc1274945135@nixpkgs.nixlore.dev>
-In-Reply-To: <245073.rc1273709632@nixpkgs.nixlore.dev>
-References: <245073@nixpkgs.nixlore.dev> <245073.rc1273709632@nixpkgs.nixlore.dev>
+Subject: Re: hugo on darwin can't download modules with openssl error, STORE routines::unregistered scheme
+Date: Wed, 26 Jul 2023 13:19:26 +0000
+Message-ID: <245185.c1651791908@nixpkgs.nixlore.dev>
+In-Reply-To: <245185@nixpkgs.nixlore.dev>
+References: <245185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245073#discussion_r1274945135
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245185#issuecomment-1651791908
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15560,6 +15560,10 @@
->      githubId = 7669898;
->      name = "Katharina Fey";
->    };
-> +  spalf = {
-> +    email = "tom@tombarrett.xyz";
-> +    name = "tom barrett";
-
-@70m6 Awaiting for your feedback on this before merging the PR.
+Yes, agreed. Given that a lot of sources discourage the use of nix-env, I believe we should let users either configure the cacerts manually by setting the environment variable / adding `cacert` to their environment, or letting nix-darwin configure it for them. Leaving the default on darwin as is is likely to lead to users unknowingly using very old cacert bundles.
