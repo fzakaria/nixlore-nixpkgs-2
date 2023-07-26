@@ -1,40 +1,48 @@
-From: "pietdevries94" <pietdevries94@users.noreply.github.com>
+From: "Piet de Vries" <piet@compenda.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azuredatastudio: 1.35.1 -> 1.44.1
-Date: Wed, 26 Jul 2023 08:00:09 +0000
-Message-ID: <245502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azuredatastudio: 1.35.1 -> 1.44.1
+Date: Wed, 26 Jul 2023 08:00:10 +0000
+Message-ID: <245502.patch.70779762306b@nixpkgs.nixlore.dev>
+In-Reply-To: <245502@nixpkgs.nixlore.dev>
+References: <245502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245502/commits/70779762306b6bb42eb1c434504aa13fb24fdde1
 X-GitHub-Login: pietdevries94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated the package azuredatastudio from 1.35.1 to 1.44.1. I'm currently running this update on my nixos and I haven't found any regressions
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245502
-base-commit: 539e08e12a1a96a0513d71694a2acc8574f9984e
+ pkgs/applications/misc/azuredatastudio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/azuredatastudio/default.nix b/pkgs/applications/misc/azuredatastudio/default.nix
+index 0261f983ac79..7e366d19d54c 100644
+--- a/pkgs/applications/misc/azuredatastudio/default.nix
++++ b/pkgs/applications/misc/azuredatastudio/default.nix
+@@ -62,14 +62,14 @@ in
+ stdenv.mkDerivation rec {
+ 
+   pname = "azuredatastudio";
+-  version = "1.35.1";
++  version = "1.44.1";
+ 
+   desktopItems = [ desktopItem urlHandlerDesktopItem ];
+ 
+   src = fetchurl {
+     name = "${pname}-${version}.tar.gz";
+     url = "https://azuredatastudio-update.azurewebsites.net/${version}/linux-x64/stable";
+-    sha256 = "sha256-b/ha+81TlffnvSENzaePvfFugcKJffvjRU7y+x60OuQ=";
++    sha256 = "sha256-6kEV331kt+/7/uWKZmTTkJX4P06CfxC8Ogq052qlUEg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -112,7 +112,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # this will most likely need to be updated when azuredatastudio's version changes
+-  sqltoolsservicePath = "${targetPath}/resources/app/extensions/mssql/sqltoolsservice/Linux/3.0.0-release.215";
++  sqltoolsservicePath = "${targetPath}/resources/app/extensions/mssql/sqltoolsservice/Linux/4.7.1.6";
+ 
+   rpath = lib.concatStringsSep ":" [
+     atomEnv.libPath
