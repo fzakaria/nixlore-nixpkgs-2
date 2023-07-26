@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytorch-metric-learning: 2.2.0 -> 2.3.0
-Date: Wed, 26 Jul 2023 21:35:23 +0000
-Message-ID: <245608.patch.3a10c8d2d245@nixpkgs.nixlore.dev>
-In-Reply-To: <245608@nixpkgs.nixlore.dev>
-References: <245608@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_jetbrains:_2023.1.*_=E2=86=92_2023.2?=
+Date: Wed, 26 Jul 2023 21:37:07 +0000
+Message-ID: <245609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245608/commits/3a10c8d2d245e3fa27d631bf61904801df69c491
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245609
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytorch-metric-learning/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+jetbrains.clion:     2023.1.5 → 2023.2
+jetbrains.datagrip:  2023.1.2 → 2023.2
+jetbrains.gateway:   2023.1.3 → 2023.2
+jetbrains.idea-*:    2023.1.4 → 2023.2
+jetbrains.pycharm-*: 2023.1.4 → 2023.2
+jetbrains.rubymine:  2023.1.4 → 2023.2
+jetbrains.webstorm:  2023.1.4 → 2023.2
 
-diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-index e9526ebb354a..b73af6f8658b 100644
---- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-+++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname   = "pytorch-metric-learning";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   disabled = isPy27;
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "KevinMusgrave";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KolC1lcJWOcVjFEEYK2RNZodVrS/GjBzhlQ6z8kFOmE=";
-+    hash = "sha256-eDQQPIyUUEkvpXjWAcyljlFgVlu9is4fPPUTudP7NF4=";
-   };
- 
-   propagatedBuildInputs = [
+###### Description of changes
+
+###### Things done
+
+Tested with IntelliJ IDEA Community Edition
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245609
+base-commit: 0c7765a38ad7bd8182c6284a8b5877218bfa078a
