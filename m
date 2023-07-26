@@ -1,27 +1,15 @@
-From: "pkharvey" <pkharvey@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcumgr: init at unstable-2022-10-04
-Date: Wed, 26 Jul 2023 10:54:34 +0000
-Message-ID: <244930.rc1274785816@nixpkgs.nixlore.dev>
-In-Reply-To: <244930.rc1273375801@nixpkgs.nixlore.dev>
-References: <244930@nixpkgs.nixlore.dev> <244930.rc1273375801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 4.12.3 -> 4.13.2
+Date: Wed, 26 Jul 2023 11:23:49 +0000
+Message-ID: <244762.merged.1690370629@nixpkgs.nixlore.dev>
+In-Reply-To: <244762@nixpkgs.nixlore.dev>
+References: <244762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244930#discussion_r1274785816
-X-GitHub-Login: pkharvey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244762
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/mcumgr/default.nix b/pkgs/tools/admin/mcumgr/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    repo = "mynewt-mcumgr-cli";
-> +    rev = "5c56bd24066c780aad5836429bfa2ecc4f9a944c";
-> +    sha256 = "sha256-WyaDnCRyZRwOkZyzNp1ouhNY5HuAvU6U3yUjiB5m+uE=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-EPwV47zeBqxQPtD9QeQTKB64PmMt4HYseg38cI/owwE=";
-> +
-> +  patchPhase = ''
-
-Won't this mean that people won't be able to define their own postPatch in an overrideAttrs?
+Merged into master as 1e310f3f3bcf4c358de587b8118cc835bc646241.
