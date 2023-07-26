@@ -1,79 +1,44 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] trivial-builders: Move test list closer
-Date: Wed, 26 Jul 2023 11:54:28 +0000
-Message-ID: <245524.patch.89bdfd468735@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tests.trivial-builders.references: Only run where supported
+Date: Wed, 26 Jul 2023 11:54:29 +0000
+Message-ID: <245524.patch.a6aabd9d28ea@nixpkgs.nixlore.dev>
 In-Reply-To: <245524@nixpkgs.nixlore.dev>
 References: <245524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524/commits/89bdfd468735de3c526da5203d3a6731b1a285d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524/commits/a6aabd9d28ea935072b4825bbc15ef7cc40e5e36
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../trivial-builders/test/default.nix         | 29 +++++++++++++++++++
- pkgs/test/default.nix                         | 13 +--------
- 2 files changed, 30 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/build-support/trivial-builders/test/default.nix
+ pkgs/build-support/trivial-builders/test/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
-new file mode 100644
-index 000000000000..cde2014b5adc
---- /dev/null
+index cde2014b5adc..683f4b9fd04f 100644
+--- a/pkgs/build-support/trivial-builders/test/default.nix
 +++ b/pkgs/build-support/trivial-builders/test/default.nix
-@@ -0,0 +1,29 @@
-+/*
-+  Run all tests with:
-+
-+      cd nixpkgs
-+      nix-build -A tests.trivial-builders
-+
-+  or run a specific test with:
-+
-+      cd nixpkgs
-+      nix-build -A tests.trivial-builders.foo
-+
-+*/
-+
-+{ callPackage, lib }:
-+let
-+  inherit (lib) recurseIntoAttrs;
-+in
-+recurseIntoAttrs {
-+  concat = callPackage ./concat-test.nix {};
-+  linkFarm = callPackage ./link-farm.nix {};
-+  overriding = callPackage ../test-overriding.nix {};
-+  references = callPackage ./references.nix {};
-+  writeCBin = callPackage ./writeCBin.nix {};
-+  writeScriptBin = callPackage ./writeScriptBin.nix {};
-+  writeShellScript = callPackage ./write-shell-script.nix {};
-+  writeShellScriptBin = callPackage ./writeShellScriptBin.nix {};
-+  writeStringReferencesToFile = callPackage ./writeStringReferencesToFile.nix {};
-+  writeTextFile = callPackage ./write-text-file.nix {};
-+}
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index 141b4c67fbeb..6bfa1c4393c4 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -66,18 +66,7 @@ with pkgs;
+@@ -11,7 +11,7 @@
  
-   cuda = callPackage ./cuda { };
+ */
  
--  trivial-builders = recurseIntoAttrs {
--    writeCBin = callPackage ../build-support/trivial-builders/test/writeCBin.nix {};
--    writeScriptBin = callPackage ../build-support/trivial-builders/test/writeScriptBin.nix {};
--    writeStringReferencesToFile = callPackage ../build-support/trivial-builders/test/writeStringReferencesToFile.nix {};
--    writeTextFile = callPackage ../build-support/trivial-builders/test/write-text-file.nix {};
--    writeShellScript = callPackage ../build-support/trivial-builders/test/write-shell-script.nix {};
--    writeShellScriptBin = callPackage ../build-support/trivial-builders/test/writeShellScriptBin.nix {};
--    references = callPackage ../build-support/trivial-builders/test/references.nix {};
--    overriding = callPackage ../build-support/trivial-builders/test-overriding.nix {};
--    concat = callPackage ../build-support/trivial-builders/test/concat-test.nix {};
--    linkFarm = callPackage ../build-support/trivial-builders/test/link-farm.nix {};
--  };
-+  trivial-builders = callPackage ../build-support/trivial-builders/test/default.nix {};
- 
-   writers = callPackage ../build-support/writers/test.nix {};
- 
+-{ callPackage, lib }:
++{ callPackage, lib, stdenv }:
+ let
+   inherit (lib) recurseIntoAttrs;
+ in
+@@ -19,7 +19,11 @@ recurseIntoAttrs {
+   concat = callPackage ./concat-test.nix {};
+   linkFarm = callPackage ./link-farm.nix {};
+   overriding = callPackage ../test-overriding.nix {};
+-  references = callPackage ./references.nix {};
++  references =
++    # VM test not supported beyond linux yet
++    if stdenv.hostPlatform.isLinux
++    then callPackage ./references.nix {}
++    else null;
+   writeCBin = callPackage ./writeCBin.nix {};
+   writeScriptBin = callPackage ./writeScriptBin.nix {};
+   writeShellScript = callPackage ./write-shell-script.nix {};
