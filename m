@@ -1,31 +1,40 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: enable wayland support
-Date: Wed, 26 Jul 2023 06:07:52 +0000
-Message-ID: <245458.rc1274417418@nixpkgs.nixlore.dev>
-In-Reply-To: <245458.patch.ff73ec1d6d67@nixpkgs.nixlore.dev>
-References: <245458@nixpkgs.nixlore.dev> <245458.patch.ff73ec1d6d67@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.coq-ext-lib:_0.11.7_=E2=86=92_0.11.8?=
+Date: Wed, 26 Jul 2023 06:12:42 +0000
+Message-ID: <245493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245458#discussion_r1274417418
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245493
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
-> @@ -126,7 +126,7 @@ in stdenv.mkDerivation {
->      # Fix xkeyboard config path for Qt
->      "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
->      # wayland isn't supported
-> -    "--set QT_QPA_PLATFORM xcb"
-> +    "--set QT_QPA_PLATFORM wayland;xcb"
+###### Description of changes
 
-I do not use Wayland, but I saw this message with this patch:
+https://github.com/coq-community/coq-ext-lib/releases/tag/v0.11.8
 
-```
-Qt issued a critical error: Failed to create wl_display (No such file or directory)
-```
+###### Things done
 
-Mathematica started normally, nonetheless.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If this is sensible behavior, consider modifying the comment above your change to reflect it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245493
+base-commit: 12f21439d54693eb07647b27ba05c9e2163ab2b4
