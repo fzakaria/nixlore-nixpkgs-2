@@ -1,38 +1,60 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Pantheon updates 2023-07-26
-Date: Wed, 26 Jul 2023 04:31:36 +0000
-Message-ID: <245481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pantheon.elementary-settings-daemon: 1.3.0 -> 1.3.1
+Date: Wed, 26 Jul 2023 04:31:37 +0000
+Message-ID: <245481.patch.e7cfc23ce4f2@nixpkgs.nixlore.dev>
+In-Reply-To: <245481@nixpkgs.nixlore.dev>
+References: <245481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245481/commits/e7cfc23ce4f2a347e2d3abe48d53ab9b4afc9b52
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/settings-daemon/releases/tag/1.3.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245481
-base-commit: 5c327bc55b8ea32d0d4095c9fdeb5b28b1de81e5
+ .../elementary-settings-daemon/default.nix       | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+index 134c7f9e8ed0..805956d33279 100644
+--- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+@@ -23,13 +23,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-settings-daemon";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "settings-daemon";
+     rev = version;
+-    sha256 = "sha256-464caR36oSUhxCU0utP5eMYiiBekU6W4bVIbsUoiFRI=";
++    sha256 = "sha256-mEmc9uLwUTObsP70P0G2vcRdQF6do/wMTQjvfLUU//o=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -58,20 +58,8 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
+-
+-    substituteInPlace data/io.elementary.settings-daemon.check-for-firmware-updates.service \
+-      --replace "/usr/bin/busctl" "${systemd}/bin/busctl"
+-  '';
+-
+-  postInstall = ''
+-    # https://github.com/elementary/settings-daemon/pull/75
+-    mkdir -p $out/etc/xdg/autostart
+-    ln -s $out/share/applications/io.elementary.settings-daemon.desktop $out/etc/xdg/autostart/io.elementary.settings-daemon.desktop
+   '';
+ 
+-  # https://github.com/elementary/settings-daemon/pull/74
+-  PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
+-
+   passthru = {
+     updateScript = nix-update-script { };
+   };
