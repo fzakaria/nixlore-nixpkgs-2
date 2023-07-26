@@ -1,19 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] jabref: fix gapps wrapper
-Date: Wed, 26 Jul 2023 19:46:35 +0000
-Message-ID: <245190.c1652398174@nixpkgs.nixlore.dev>
-In-Reply-To: <245190@nixpkgs.nixlore.dev>
-References: <245190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] capstone: 4.0.2 -> 5.0.1
+Date: Wed, 26 Jul 2023 19:47:30 +0000
+Message-ID: <245527.r1548485508@nixpkgs.nixlore.dev>
+In-Reply-To: <245527@nixpkgs.nixlore.dev>
+References: <245527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245190#issuecomment-1652398174
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245527#pullrequestreview-1548485508
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245190` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- jabref
+Reviewed-by: patryk4815 <patryk4815@users.noreply.github.com>
