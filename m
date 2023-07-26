@@ -1,24 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubo: 0.20.0 -> 0.21.0
-Date: Tue, 25 Jul 2023 21:02:56 +0000
-Message-ID: <241481.c1650556122@nixpkgs.nixlore.dev>
-In-Reply-To: <241481@nixpkgs.nixlore.dev>
-References: <241481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.32 -> 0.107.34
+Date: Wed, 26 Jul 2023 11:27:22 +0000
+Message-ID: <241520.merged.1690370842@nixpkgs.nixlore.dev>
+In-Reply-To: <241520@nixpkgs.nixlore.dev>
+References: <241520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241481#issuecomment-1650556122
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241520
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mayeu can you add an assertion to the existing list of assertions instead? I think something like this should work:
-```nix
-{
-  assertion = !((lib.versionAtLeast cfg.package.version "0.21") && (builtins.hasAttr "Experimental" cfg.settings) && (builtins.hasAttr "AcceleratedDHTClient" cfg.settings.Experimental));
-  message = ''
-    The `services.kubo.settings.Experimental.AcceleratedDHTClient` option was renamed to `services.kubo.settings.Routing.AcceleratedDHTClient` in Kubo 0.21.
-  '';
-}
-```
-I haven't tested this yet though.
+Merged into master as 75e7d755cc4c8ac4284ffda7756083c87c1b15f7.
