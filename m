@@ -1,27 +1,29 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-manager: 2.1.2 -> 2.2.2
-Date: Wed, 26 Jul 2023 09:54:10 +0000
-Message-ID: <245442.rc1274698472@nixpkgs.nixlore.dev>
-In-Reply-To: <245442.rc1274408104@nixpkgs.nixlore.dev>
-References: <245442@nixpkgs.nixlore.dev> <245442.rc1274408104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polaris-web: use buildNpmPackage
+Date: Wed, 26 Jul 2023 09:59:13 +0000
+Message-ID: <245489.rc1274706667@nixpkgs.nixlore.dev>
+In-Reply-To: <245489.rc1274425926@nixpkgs.nixlore.dev>
+References: <245489@nixpkgs.nixlore.dev> <245489.rc1274425926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245442#discussion_r1274698472
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245489#discussion_r1274706667
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-credential-manager/default.nix b/pkgs/applications/version-management/git-credential-manager/default.nix
-> @@ -7,38 +7,49 @@
+> diff --git a/pkgs/servers/polaris/web.nix b/pkgs/servers/polaris/web.nix
+> @@ -1,65 +1,31 @@
 > [...]
-> +, testers
->  , withGuiSupport ? true
->  , withLibsecretSupport ? true
->  , withGpgSupport ? true
->  }:
+> +    hash = "sha256-mhrgHNbqxLhhLWP4eu1A3ytrx9Q3X0EESL2LuTfgsBE=";
+>    };
 >  
-> +# note: requires sandbox to be disabled on MacOS, so that
-> +# .NET can find `/usr/bin/codesign` to sign the compiled binary
+> +  npmDepsHash = "sha256-lScXbxkJiRq5LLFkoz5oZsmKz8I/t1rZJVonfct9r+0=";
+> +
+>    nativeBuildInputs = [
+> -    nodejs
+> +    nodePackages.node-gyp-build
 
-This sounds like it's a general issue on macOS affecting many packages but I'm personally not using macOS, so I can't check. Should we really add this comment to specifically this package?
+If the package depends on `node-gyp-build`, it should be in the `devDependencies` in `package.json` (but `node-gyp` itself is included in the nodejs distribution and should not be included)
+
+Does it not do that?
