@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.holoviews: 1.16.2 -> 1.17.0
-Date: Wed, 26 Jul 2023 00:20:51 +0000
-Message-ID: <245462.patch.bafa6a3d6ebe@nixpkgs.nixlore.dev>
-In-Reply-To: <245462@nixpkgs.nixlore.dev>
-References: <245462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ubootOdroidN2: init
+Date: Wed, 26 Jul 2023 00:29:25 +0000
+Message-ID: <245100.rc1274242104@nixpkgs.nixlore.dev>
+In-Reply-To: <245100@nixpkgs.nixlore.dev>
+References: <245100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245462/commits/bafa6a3d6ebea9b021a6de725652a04b9059b8e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245100#discussion_r1274242104
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/holoviews/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/meson64-tools/default.nix b/pkgs/misc/meson64-tools/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  '';
+> +
+> +  # Also prefix tool names since some names are really generic (e.g. `pkg`).
+> +  # Otherwise something could shadow those generic names in other builds.
+> +  postInstall = ''
+> +    (cd $out/bin
+> +      for bin in *; do
+> +        ln -s $bin meson64-$bin
 
-diff --git a/pkgs/development/python-modules/holoviews/default.nix b/pkgs/development/python-modules/holoviews/default.nix
-index 538a6b489c44..e3f46c92ce4a 100644
---- a/pkgs/development/python-modules/holoviews/default.nix
-+++ b/pkgs/development/python-modules/holoviews/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "holoviews";
--  version = "1.16.2";
-+  version = "1.17.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-RcVorlekOvc4k6CT5vrelrdxPLsP5v/0ZCamthMSJ0Y=";
-+    hash = "sha256-SucfkjVXFluIbN4qzE1NSyItPY2zs0zydyIQ/kVsdFI=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+        ln -s $bin meson64-g12-$bin
+```
+
+Since then, I've learned more about Amlogic (meson). There are families of hardware (different SoCs configured broadly the same) and those families can be grouped in "supersets" for how they work
+
+ - https://linux-meson.com/hardware.html#supported-wip-soc-families
+
+As far as I know, up to today, there are only "super-families", `gx` and `g12`. (I suspect gx is g10, follow-up from meson8, which was a follow-up from meson6?)
+
+This would better represent what the tool does, since it's a replacement for `aml_encrypt_g12b`, which is used basically for all g12 family devices.
