@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sway: add package-option
-Date: Tue, 25 Jul 2023 22:01:15 +0000
-Message-ID: <213482.c1650620267@nixpkgs.nixlore.dev>
+Date: Wed, 26 Jul 2023 09:44:53 +0000
+Message-ID: <213482.c1651390952@nixpkgs.nixlore.dev>
 In-Reply-To: <213482@nixpkgs.nixlore.dev>
 References: <213482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213482#issuecomment-1650620267
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213482#issuecomment-1651390952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also find `null` much cleaner. Then it's also "documented" via the type system while `pkgs.emptyDirectory` feels **super** hacky.
+We shouldn't have to carry weird edge cases in the module system just that something out of tree works. Do we have alternatives to this?
