@@ -1,27 +1,29 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-manager: 2.1.2 -> 2.2.2
-Date: Wed, 26 Jul 2023 10:14:55 +0000
-Message-ID: <245442.rc1274730334@nixpkgs.nixlore.dev>
-In-Reply-To: <245442.rc1274408104@nixpkgs.nixlore.dev>
-References: <245442@nixpkgs.nixlore.dev> <245442.rc1274408104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polaris-web: use buildNpmPackage
+Date: Wed, 26 Jul 2023 10:16:53 +0000
+Message-ID: <245489.rc1274735411@nixpkgs.nixlore.dev>
+In-Reply-To: <245489.rc1274425926@nixpkgs.nixlore.dev>
+References: <245489@nixpkgs.nixlore.dev> <245489.rc1274425926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245442#discussion_r1274730334
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245489#discussion_r1274735411
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-credential-manager/default.nix b/pkgs/applications/version-management/git-credential-manager/default.nix
-> @@ -7,38 +7,49 @@
+> diff --git a/pkgs/servers/polaris/web.nix b/pkgs/servers/polaris/web.nix
+> @@ -1,65 +1,31 @@
 > [...]
-> +, testers
->  , withGuiSupport ? true
->  , withLibsecretSupport ? true
->  , withGpgSupport ? true
->  }:
+> +    hash = "sha256-mhrgHNbqxLhhLWP4eu1A3ytrx9Q3X0EESL2LuTfgsBE=";
+>    };
 >  
-> +# note: requires sandbox to be disabled on MacOS, so that
-> +# .NET can find `/usr/bin/codesign` to sign the compiled binary
+> +  npmDepsHash = "sha256-lScXbxkJiRq5LLFkoz5oZsmKz8I/t1rZJVonfct9r+0=";
+> +
+>    nativeBuildInputs = [
+> -    nodejs
+> +    nodePackages.node-gyp-build
 
-For me it sounds like a specific issue with `/usr/bin/codesign` on darwin so I would still add it to this package. But I don't even own a mac so I don't care too much tbh. And I think we can both agree that meta.longDescription is easier to find for users getting having this problem then some comment in the package definition?
+Oh I admittedly had to look up what node-gyp-build was again, but this is the thing that basically checks whether prebuilt binaries exist in the downloaded package and uses them (if a compatible addon build is found) and runs its own `node-gyp rebuild` if not
+
+I'm wondering if we should just make a fake `node-gyp-build` command that just does `node-gyp rebuild`...
