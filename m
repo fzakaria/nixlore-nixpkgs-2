@@ -1,45 +1,40 @@
-From: "gianmarcogg03" <gianmarcogg03@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Peertube should not serve remote avatars as lazy-static
-Date: Wed, 26 Jul 2023 17:20:35 +0000
-Message-ID: <245567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] iina: 1.3.2 -> 1.3.3
+Date: Wed, 26 Jul 2023 17:22:38 +0000
+Message-ID: <245568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245567
-X-GitHub-Login: gianmarcogg03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245568
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When having Peertube autoconfigure nginx, the nginx configuration it generates serves remote avatars as `lazy-static` when the [official nginx configuration for Peertube](https://github.com/Chocobozzz/PeerTube/blob/develop/support/nginx/peertube) does not do that, the developer mentioned it in [this other issue](https://github.com/Chocobozzz/PeerTube/issues/5895#issuecomment-1651061613).
+###### Description of changes
+https://github.com/iina/iina/releases/tag/v1.3.3
+Also add `meta.sourceProvenance` because this package is not built from source.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use the option `configureNginx`.
-2. Check remote avatars in the notifications or the subscriptions list.
+###### Things done
 
-### Expected behavior
-The avatars should load.
-
-### Screenshots
-The avatars do not load and empty frames are shown in their place.
-![image](https://github.com/NixOS/nixpkgs/assets/28053717/7342b799-727e-4628-9c51-aebc3df1309b)
-![image](https://github.com/NixOS/nixpkgs/assets/28053717/75a257d7-08dd-47ea-89ab-0903c9692483)
-
-### Notify maintainers
-@immae @Izorkin @mohe2015 @stevenroose 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.12, NixOS, 23.05 (Stoat), 23.05.2209.ac1acba43b2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/245567
+GitHub: https://github.com/NixOS/nixpkgs/pull/245568
+base-commit: 6540f039d4bcc69d3f54237d400159a9153684b6
