@@ -1,15 +1,17 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Atlas
-Date: Wed, 26 Jul 2023 14:58:18 +0000
-Message-ID: <245472.c1651984298@nixpkgs.nixlore.dev>
-In-Reply-To: <245472@nixpkgs.nixlore.dev>
-References: <245472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjack2: fix cross compilation
+Date: Wed, 26 Jul 2023 15:01:10 +0000
+Message-ID: <245228.r1547976789@nixpkgs.nixlore.dev>
+In-Reply-To: <245228@nixpkgs.nixlore.dev>
+References: <245228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245472#issuecomment-1651984298
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245228#pullrequestreview-1547976789
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost-working derivation in https://github.com/ariga/atlas/issues/1899#issuecomment-1651982758
+Approved.
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
