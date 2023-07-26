@@ -1,21 +1,15 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add U-Boot firmware environment tool package and tool configuration module
-Date: Wed, 26 Jul 2023 19:43:17 +0000
-Message-ID: <245511.c1652391984@nixpkgs.nixlore.dev>
-In-Reply-To: <245511@nixpkgs.nixlore.dev>
-References: <245511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: splice python within python3Packages.callPackage
+Date: Wed, 26 Jul 2023 19:43:38 +0000
+Message-ID: <245475.merged.1690400618@nixpkgs.nixlore.dev>
+In-Reply-To: <245475@nixpkgs.nixlore.dev>
+References: <245475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245511#issuecomment-1652391984
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245475
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why introduce a new package rather than just adding these tools to ubootTools?
-
-Because they are separate in terms of U-Boot as well. They just target a different side of the deployment. On platform where you prepare images you need `ubootTools` while on target you need `ubootEnvTools`. `ubootTools` are pretty much useless on target and you do not need `ubootEnvTools` outside of the target. We already build multiple packages from the same source with a different configuration. It is true that in this case I am using default configuration (`tools-only_defconfig`) and thus it could be merged and just output env tools to the `env` output. What do you think?
-
-> I'm not convinced by the namespace choices, neither for the fwenv name.
-
-That is up to the discussion. Take it as an initial suggestion. I also kind of like `boot.uboot.env` 😉
+Merged into master as 906f999a2fc8ff1617bd6ca5866157e8aab78260.
