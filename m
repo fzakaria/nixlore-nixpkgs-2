@@ -1,58 +1,40 @@
-From: "Yannick Markus" <ym@ymarkus.dev>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: add more compressMimeTypes
-Date: Wed, 26 Jul 2023 07:49:24 +0000
-Message-ID: <245500.patch.bd061940d3d4@nixpkgs.nixlore.dev>
-In-Reply-To: <245500@nixpkgs.nixlore.dev>
-References: <245500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] onthespot: init at 0.5
+Date: Wed, 26 Jul 2023 07:54:57 +0000
+Message-ID: <245501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245500/commits/bd061940d3d4bca44f216b604201ccf83b42a687
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245501
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index e87159ba99c7..2d71ccda2b13 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -35,10 +35,13 @@ let
-   compressMimeTypes = [
-     "application/atom+xml"
-     "application/geo+json"
-+    "application/javascript"
-+    "application/x-javascript"
-     "application/json"
-     "application/ld+json"
-     "application/manifest+json"
-     "application/rdf+xml"
-+    "application/rss+xml"
-     "application/vnd.ms-fontobject"
-     "application/wasm"
-     "application/x-rss+xml"
-@@ -47,11 +50,13 @@ let
-     "application/xliff+xml"
-     "application/xml"
-     "font/collection"
-+    "font/eot"
-     "font/otf"
-     "font/ttf"
-     "image/bmp"
-     "image/svg+xml"
-     "image/vnd.microsoft.icon"
-+    "image/x-icon"
-     "text/cache-manifest"
-     "text/calendar"
-     "text/css"
-@@ -64,6 +69,7 @@ let
-     "text/vtt"
-     "text/x-component"
-     "text/xml"
-+    "text/x-cross-domain-policy"
-   ];
- 
-   defaultFastcgiParams = {
+Spotify downloader with QT5 frontend written in Python https://github.com/casualsnek/onthespot
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245501
+base-commit: 570f93b3e24e88beed521c8be4be41cb3151023a
