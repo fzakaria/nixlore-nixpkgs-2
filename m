@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
-Date: Thu, 27 Jul 2023 11:15:00 +0000
-Message-ID: <237640.rc1276133654@nixpkgs.nixlore.dev>
-In-Reply-To: <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
-References: <237640@nixpkgs.nixlore.dev> <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jul 2023 19:38:43 +0000
+Message-ID: <237640.rc1276745304@nixpkgs.nixlore.dev>
+In-Reply-To: <237640.rc1276133654@nixpkgs.nixlore.dev>
+References: <237640@nixpkgs.nixlore.dev> <237640.rc1276133654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1276133654
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1276745304
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +, asgiref
 > +, django
 
-```suggestion
-, django
-, python
-```
+Merged in
