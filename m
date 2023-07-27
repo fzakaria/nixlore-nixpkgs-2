@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Thu, 27 Jul 2023 14:36:28 +0000
-Message-ID: <245243.c1653752732@nixpkgs.nixlore.dev>
-In-Reply-To: <245243@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wttrbar: init at 0.3.2
+Date: Thu, 27 Jul 2023 14:40:56 +0000
+Message-ID: <245546.c1653760920@nixpkgs.nixlore.dev>
+In-Reply-To: <245546@nixpkgs.nixlore.dev>
+References: <245546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#issuecomment-1653752732
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245546#issuecomment-1653760920
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-07-27-documentation-team-meeting-notes-67/30998/1
+Fixed to build on darwin. @AndersonTorres waiting on anything to merge?
