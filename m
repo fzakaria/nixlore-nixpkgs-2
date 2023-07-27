@@ -1,17 +1,16 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/image: systemd-repart based GPT image builder
-Date: Thu, 27 Jul 2023 07:37:03 +0000
-Message-ID: <245250.r1549192354@nixpkgs.nixlore.dev>
-In-Reply-To: <245250@nixpkgs.nixlore.dev>
-References: <245250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: 7.1 -> 7.2
+Date: Thu, 27 Jul 2023 07:46:08 +0000
+Message-ID: <245529.c1653077275@nixpkgs.nixlore.dev>
+In-Reply-To: <245529@nixpkgs.nixlore.dev>
+References: <245529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245250#pullrequestreview-1549192354
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245529#issuecomment-1653077275
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Successfully created backport PR for `release-23.05`:
+- #245678
