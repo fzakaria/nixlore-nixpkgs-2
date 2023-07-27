@@ -1,42 +1,33 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: remove unnecessary acme locations to allow double proxied setups
-Date: Thu, 27 Jul 2023 13:29:35 +0000
-Message-ID: <245737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: remove unnecessary acme locations to allow double proxied setups
+Date: Thu, 27 Jul 2023 13:29:36 +0000
+Message-ID: <245737.patch.cbdaab0f1721@nixpkgs.nixlore.dev>
+In-Reply-To: <245737@nixpkgs.nixlore.dev>
+References: <245737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245737/commits/cbdaab0f172114d15e489ca18e6f5c4f727115ab
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently, acme challenge locations are unconditionally added to nginx vhosts if any `security.acme` provided certificate is used at all. But when `dnsProvider` is set, the certificates are obtained by using a DNS-01 challenge. This leads to an unnecessary inclusion of the acme-challenge location, which prevents configuration of double-proxied setups (DNS-01 on the proxy, HTTP-01 challenge on the true host) since the challenge location cannot be proxied easily.
-
-This PR removes the locations for any vhosts that set `useACMEHost` that point to a certificate specifying a `dnsProvider`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245737
-base-commit: b8fab6a504012ff7e3013826d990199b70fa3d84
+ nixos/modules/services/web-servers/nginx/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index e87159ba99c7..74a00f20b653 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -362,7 +362,9 @@ let
+ 
+         redirectListen = filter (x: !x.ssl) defaultListen;
+ 
+-        acmeLocation = optionalString (vhost.enableACME || vhost.useACMEHost != null) ''
++        # The acme-challenge location doesn't need to be added if we are not using any automated
++        # certificate provisioning and can also be omitted when we use a certificate obtained via a DNS-01 challenge
++        acmeLocation = optionalString (vhost.enableACME || (vhost.useACMEHost != null && config.security.acme.certs.${vhost.useACMEHost}.dnsProvider == null)) ''
+           # Rule for legitimate ACME Challenge requests (like /.well-known/acme-challenge/xxxxxxxxx)
+           # We use ^~ here, so that we don't check any regexes (which could
+           # otherwise easily override this intended match accidentally).
