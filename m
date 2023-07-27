@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wietsedv" <wietsedv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixpkgs/NixOS manuals: devmode feature
-Date: Thu, 27 Jul 2023 14:36:23 +0000
-Message-ID: <243062.c1653752553@nixpkgs.nixlore.dev>
-In-Reply-To: <243062@nixpkgs.nixlore.dev>
-References: <243062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.2.23 -> 2.3.3
+Date: Thu, 27 Jul 2023 14:46:47 +0000
+Message-ID: <243489.c1653771138@nixpkgs.nixlore.dev>
+In-Reply-To: <243489@nixpkgs.nixlore.dev>
+References: <243489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243062#issuecomment-1653752553
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243489#issuecomment-1653771138
+X-GitHub-Login: wietsedv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm assuming that the this PR is blocked by the `aarch64-darwin` test? Is there a known reason that this check is still in queue after more than 6 days? Also, if I'm not mistaken, the check will not do anything, since no `passthru.tests` is defined. The x86-variant and the linux variants have simply skipped.
 
-https://discourse.nixos.org/t/2023-07-27-documentation-team-meeting-notes-67/30998/1
+Maybe this can be merged anyway regardless of the missing check.
