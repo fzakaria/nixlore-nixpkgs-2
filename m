@@ -1,54 +1,53 @@
-From: "Janik H" <janik@aq0.de>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] containerlab: add shell completions
-Date: Thu, 27 Jul 2023 12:37:37 +0000
-Message-ID: <245729.patch.031c2c70b25c@nixpkgs.nixlore.dev>
-In-Reply-To: <245729@nixpkgs.nixlore.dev>
-References: <245729@nixpkgs.nixlore.dev>
+Subject: Bitscope tools don't seem to work
+Date: Thu, 27 Jul 2023 12:43:04 +0000
+Message-ID: <245730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245729/commits/031c2c70b25ca9e155165eedf19c16356b4263d1
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245730
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/containerlab/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+### Describe the bug
+None of the Bitscope tools seem to work for me.
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/science/electronics/bitscope/packages.nix
 
-diff --git a/pkgs/tools/networking/containerlab/default.nix b/pkgs/tools/networking/containerlab/default.nix
-index b90ee096c4cb..d6e78b2cfb79 100644
---- a/pkgs/tools/networking/containerlab/default.nix
-+++ b/pkgs/tools/networking/containerlab/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, installShellFiles
- }:
- 
- buildGoModule rec {
-@@ -14,6 +15,8 @@ buildGoModule rec {
-     hash = "sha256-Wo6Dfcdax8EjZRP5JBKrnxpFTVx0GV+7uaDgBY/zg6I=";
-   };
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   vendorHash = "sha256-uaYeFzG74VTUrtql6mSi+LNh6IjDomixrWwGQMgmONc=";
- 
-   ldflags = [
-@@ -24,6 +27,14 @@ buildGoModule rec {
-     "-X" "github.com/srl-labs/containerlab/cmd.date=1970-01-01T00:00:00Z"
-   ];
- 
-+  postInstall = ''
-+    local INSTALL="$out/bin/containerlab"
-+    installShellCompletion --cmd containerlab \
-+      --bash <($out/bin/containerlab completion bash) \
-+      --fish <($out/bin/containerlab completion fish) \
-+      --zsh <($out/bin/containerlab completion zsh)
-+  '';
-+
-   meta = with lib; {
-     description = "Container-based networking lab";
-     homepage = "https://containerlab.dev/";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `nix-shell -p bitscope.meter`
+2. Try to run `bitscope.meter` (according to https://search.nixos.org/packages)
+3. See that it wasn't found.
+4. Try to run `bitscope-meter-2.0.FK22G`
+5. Get error message `bwrap: Can't chdir to /path/you/was/in: No such file or directory`
+
+### Expected behavior
+The Bitscope Meter UI opens
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+
+I'm on today's NixOS Unstable
+
+### Notify maintainers
+
+@vidbina, @bjornfor
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.38, NixOS, 23.11 (Tapir), 23.11.20230725.ef99fa5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245730
