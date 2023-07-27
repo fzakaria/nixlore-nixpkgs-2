@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Remove roy mirror
-Date: Tue, 25 Jul 2023 15:29:38 +0000
-Message-ID: <237693.c1650062299@nixpkgs.nixlore.dev>
-In-Reply-To: <237693@nixpkgs.nixlore.dev>
-References: <237693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
+Date: Thu, 27 Jul 2023 11:15:00 +0000
+Message-ID: <237640.rc1276133654@nixpkgs.nixlore.dev>
+In-Reply-To: <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
+References: <237640@nixpkgs.nixlore.dev> <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237693#issuecomment-1650062299
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1276133654
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably be backported to 23.05 in some way...
+> diff --git a/pkgs/development/python-modules/django-rapyd-modernauth/default.nix b/pkgs/development/python-modules/django-rapyd-modernauth/default.nix
+> @@ -0,0 +1,50 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +, asgiref
+> +, django
+
+```suggestion
+, django
+, python
+```
