@@ -1,40 +1,96 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jfsw: init at 20211225
-Date: Thu, 27 Jul 2023 02:30:09 +0000
-Message-ID: <245647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jfsw: init at stable-20211225
+Date: Thu, 27 Jul 2023 02:30:10 +0000
+Message-ID: <245647.patch.cd68dbf4c1a0@nixpkgs.nixlore.dev>
+In-Reply-To: <245647@nixpkgs.nixlore.dev>
+References: <245647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245647/commits/cd68dbf4c1a0f9308a46a6ceb6de43423547fdac
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds jfsw, a modern port of the classic shadow warrior DOS game.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245647
-base-commit: b5616857af88e74749862555ac46fe429192cc8c
+ pkgs/games/jfsw/default.nix     | 57 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/games/jfsw/default.nix
+
+diff --git a/pkgs/games/jfsw/default.nix b/pkgs/games/jfsw/default.nix
+new file mode 100644
+index 000000000000..e170f0024531
+--- /dev/null
++++ b/pkgs/games/jfsw/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, which
++, SDL2
++, perl
++, pkg-config
++, wrapGAppsHook
++, gtk3
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "jfsw";
++  version = "20211225";
++
++  src = fetchFromGitHub {
++    owner = "jonof";
++    repo = "jfsw";
++    rev = "refs/tags/${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-oRJHVsVo+KQfJyd8TcPxTMPPi993qxQb0wnD9nR4vJY=";
++  };
++
++  nativeBuildInputs = [
++    which
++    SDL2
++    perl
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    SDL2
++    gtk3
++  ];
++
++  strictDeps = true;
++  enableParallelBuilding = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 sw -t $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Modern port the original Shadow Warrior";
++    homepage = "http://www.jonof.id.au/jfsw/";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "sw";
++    maintainers = with lib.maintainers; [ moody ];
++    broken = stdenv.isDarwin;
++    inherit (SDL2.meta) platforms;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b95d1dd96bb..ac5d2ca0f181 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37494,6 +37494,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+   };
+ 
++  jfsw = callPackage ../games/jfsw { };
++
+   katago = callPackage ../games/katago { };
+ 
+   katagoWithCuda = katago.override {
