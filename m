@@ -1,47 +1,40 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crun: 1.8.5 -> 1.8.6
-Date: Thu, 27 Jul 2023 11:35:11 +0000
-Message-ID: <245723.patch.02dcb9bb17ae@nixpkgs.nixlore.dev>
-In-Reply-To: <245723@nixpkgs.nixlore.dev>
-References: <245723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubefirst: 2.2.2 -> 2.2.5
+Date: Thu, 27 Jul 2023 11:42:10 +0000
+Message-ID: <245724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245723/commits/02dcb9bb17ae73de9f0a45e60880e2ee8f42f8f5
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245724
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/applications/virtualization/crun/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
-index fbc4482536f1..7b994433840b 100644
---- a/pkgs/applications/virtualization/crun/default.nix
-+++ b/pkgs/applications/virtualization/crun/default.nix
-@@ -23,6 +23,7 @@ let
-     "test_exec.py"
-     "test_hooks.py"
-     "test_hostname.py"
-+    "test_oci_features"
-     "test_paths.py"
-     "test_pid.py"
-     "test_pid_file.py"
-@@ -38,13 +39,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "crun";
--  version = "1.8.5";
-+  version = "1.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = version;
--    hash = "sha256-T51dVNtqQbXoPshlAkBzJOGTNTPM+AlqRYbqS8GX2NE=";
-+    hash = "sha256-qPbJ8h/s4E7EmNlgBdrNZ0AW0D/N7PkK57C1cXjuM9U=";
-     fetchSubmodules = true;
-   };
- 
+full changelog: https://github.com/kubefirst/kubefirst/compare/v2.2.2...v2.2.5
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245724
+base-commit: ab5f46ddc21cece75492c78f8a611b7e222f8a9d
