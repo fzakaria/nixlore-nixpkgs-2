@@ -1,44 +1,40 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/atuin: fix `database.createLocally`, harden systemd unit
-Date: Thu, 27 Jul 2023 19:57:44 +0000
-Message-ID: <245605.rc1276761809@nixpkgs.nixlore.dev>
-In-Reply-To: <245605.rc1276694485@nixpkgs.nixlore.dev>
-References: <245605@nixpkgs.nixlore.dev> <245605.rc1276694485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/autorandr: add matchEdid option
+Date: Thu, 27 Jul 2023 20:02:51 +0000
+Message-ID: <245779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245605#discussion_r1276761809
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245779
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
-> @@ -73,28 +83,63 @@ in
-> [...]
->        environment = {
->          ATUIN_HOST = cfg.host;
->          ATUIN_PORT = toString cfg.port;
->          ATUIN_MAX_HISTORY_LENGTH = toString cfg.maxHistoryLength;
-> -        ATUIN_OPEN_REGISTRATION = boolToString cfg.openRegistration;
-> -        ATUIN_DB_URI =  mkIf cfg.database.createLocally "postgresql:///atuin";
-> +        ATUIN_OPEN_REGISTRATION = lib.boolToString cfg.openRegistration;
-> +        ATUIN_DB_URI = cfg.database.uri;
+###### Description of changes
 
-I had a go at it just to make sure I hadn't missed any hidden features, and it gave me this:
+Add matchEdid option to autorandr. This flag allows autorandr to match displays based on edid instead of name. It is useful as the name of a display sometimes varies on different machines.
 
-```nix
-services.atuin = {
-  enable = true;
-  database.createLocally = false;
-};
-```
+###### Things done
 
-```
-Error: could not load server settings
-Caused by:
-    failed to deserialize: missing field `db_uri`
-Location:
-    atuin-server/src/settings.rs:69:26
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If there is any SQLite support, it's at least not enabled by letting the setting be empty.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245779
+base-commit: 5a8c712023e8fd5640fc6112d8f748fcc110dfd3
