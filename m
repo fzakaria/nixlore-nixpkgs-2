@@ -1,45 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bentoml: init at 1.0.22
-Date: Thu, 27 Jul 2023 02:12:52 +0000
-Message-ID: <245377.rc1275657125@nixpkgs.nixlore.dev>
-In-Reply-To: <245377.patch.b79b3bbcf6af@nixpkgs.nixlore.dev>
-References: <245377@nixpkgs.nixlore.dev> <245377.patch.b79b3bbcf6af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs.formats.toml: fix TOML semantics by upgrading tomlkit
+Date: Thu, 27 Jul 2023 02:13:55 +0000
+Message-ID: <245440.r1548891895@nixpkgs.nixlore.dev>
+In-Reply-To: <245440@nixpkgs.nixlore.dev>
+References: <245440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245377#discussion_r1275657125
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440#pullrequestreview-1548891895
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bentoml/default.nix b/pkgs/development/python-modules/bentoml/default.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +    orjson
-> +    pytest-cov
-> +    pytest-asyncio
-> +    pillow
-> +    fastapi
-> +    starlette
-> +  ];
-> +
+Changes requested.
 
-```suggestion
-
-  preCheck = ''
-    # required for CI testing
-    # https://github.com/bentoml/BentoML/pull/4056/commits/66302b502a3f4df4e8e6643d2afefefca974073e
-    export GITHUB_ACTIONS=1
-  '';
-  
-  disabledTestPaths = [
-    "tests/e2e"
-    "tests/integration"
-  ];
-  
-  disabledTests = [
-    # flaky test
-    "test_store"
-  ];
-  
-```
+Nice! Could you split this into separate commits like this?
+1. Remove poetry dependency on tomlkit and set `format = "pyproject" on tomlkit
+2. Update tomlkit to 0.11.8
+3. Introduce the test case
