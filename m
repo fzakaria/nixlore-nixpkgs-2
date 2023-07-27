@@ -1,21 +1,41 @@
-From: "niknetniko" <niknetniko@users.noreply.github.com>
+From: "ORichterSec" <ORichterSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2023.1.2 -> 2023.2
-Date: Thu, 27 Jul 2023 11:18:03 +0000
-Message-ID: <245566.r1549614266@nixpkgs.nixlore.dev>
-In-Reply-To: <245566@nixpkgs.nixlore.dev>
-References: <245566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] djent: init at 1.0
+Date: Thu, 27 Jul 2023 11:18:15 +0000
+Message-ID: <245719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245566#pullrequestreview-1549614266
-X-GitHub-Login: niknetniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245719
+X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
+Add djent as a package. djent is a reimplementation of ent, which is a tool for entropy estimation.
 
-Works for me (tested Intellij Ultimate).
+djent is a tool which can be used to analyze the entropy of a given file. It contains the same base functionality of ent (which is already part of the nixpkgs) and contains several improvements.
+For more details: https://github.com/dj-on-github/djent/
+###### Things done
 
-For those interested, I have also created a follow-up PR to bump the JCEF fork in the JetBrains JDK, to ensure the markdown previews etc. keep working: https://github.com/NixOS/nixpkgs/pull/245717.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: niknetniko <niknetniko@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245719
+base-commit: 6f379b9d04199569432f610ecb606b0ac674c591
