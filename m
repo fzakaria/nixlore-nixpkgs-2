@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: fix cross failing to build checks
-Date: Thu, 27 Jul 2023 18:45:37 +0000
-Message-ID: <245761.rc1276692490@nixpkgs.nixlore.dev>
-In-Reply-To: <245761.patch.6e9e74cd88f4@nixpkgs.nixlore.dev>
-References: <245761@nixpkgs.nixlore.dev> <245761.patch.6e9e74cd88f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/atuin: fix `database.createLocally`, harden systemd unit
+Date: Thu, 27 Jul 2023 18:47:56 +0000
+Message-ID: <245605.rc1276694485@nixpkgs.nixlore.dev>
+In-Reply-To: <245605.patch.670535873d1f@nixpkgs.nixlore.dev>
+References: <245605@nixpkgs.nixlore.dev> <245605.patch.670535873d1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245761#discussion_r1276692490
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245605#discussion_r1276694485
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-> @@ -46,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
->      umockdev
->    ];
->  
-> +  mesonFlags = [
-> +    (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
+> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+> @@ -73,28 +83,63 @@ in
+> [...]
+>        environment = {
+>          ATUIN_HOST = cfg.host;
+>          ATUIN_PORT = toString cfg.port;
+>          ATUIN_MAX_HISTORY_LENGTH = toString cfg.maxHistoryLength;
+> -        ATUIN_OPEN_REGISTRATION = boolToString cfg.openRegistration;
+> -        ATUIN_DB_URI =  mkIf cfg.database.createLocally "postgresql:///atuin";
+> +        ATUIN_OPEN_REGISTRATION = lib.boolToString cfg.openRegistration;
+> +        ATUIN_DB_URI = cfg.database.uri;
 
-Why not just `finalAttrs.doCheck`?
+Why dropping the `mkIf`?
