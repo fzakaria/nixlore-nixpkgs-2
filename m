@@ -1,38 +1,39 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_lunarml:_unstable-2023-06-25_=E2=86=92_unstable-202?= =?utf-8?q?3-07-25?=
-Date: Thu, 27 Jul 2023 10:54:30 +0000
-Message-ID: <245712@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_lunarml:_unstable-2023-06-25_=E2=86=92_unstable-202?= =?utf-8?q?3-07-25?=
+Date: Thu, 27 Jul 2023 10:54:31 +0000
+Message-ID: <245712.patch.53fb715df19d@nixpkgs.nixlore.dev>
+In-Reply-To: <245712@nixpkgs.nixlore.dev>
+References: <245712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245712/commits/53fb715df19dc3b5f1a93dcb10f05d84d842c57d
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245712
-base-commit: deae49609e8cfe1dde467c48e89b75be2574b9b5
+ pkgs/development/compilers/lunarml/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/lunarml/default.nix b/pkgs/development/compilers/lunarml/default.nix
+index ff3122ce2198..16e4997993c1 100644
+--- a/pkgs/development/compilers/lunarml/default.nix
++++ b/pkgs/development/compilers/lunarml/default.nix
+@@ -11,13 +11,13 @@ in
+ stdenvNoCC.mkDerivation {
+   inherit pname;
+ 
+-  version = "unstable-2023-06-25";
++  version = "unstable-2023-07-25";
+ 
+   src = fetchFromGitHub {
+     owner = "minoki";
+     repo = "LunarML";
+-    rev = "f58f90cf7a2f26340403245907ed183f6a12ab52";
+-    sha256 = "djHJfUAPplsejFW9L3fbwTeeWgvR+gKkI8TmwIh8n7E=";
++    rev = "4a5f9c7d42c6b1fcd3d73ab878321f887a153aa7";
++    sha256 = "dpYUXMbYPRvk+t6Cnc4uh8w5MwuPXuKPgZQl2P0EBZU=";
+   };
+ 
+   outputs = [ "out" "doc" ];
