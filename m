@@ -1,13 +1,13 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cudaPackages.autoAddOpenGLRunpathHook: fix to skip unsupported
-Date: Thu, 27 Jul 2023 21:30:29 +0000
-Message-ID: <245789.rc1276840121@nixpkgs.nixlore.dev>
-In-Reply-To: <245789.patch.03e72e46cbbd@nixpkgs.nixlore.dev>
-References: <245789@nixpkgs.nixlore.dev> <245789.patch.03e72e46cbbd@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jul 2023 21:33:03 +0000
+Message-ID: <245789.rc1276842055@nixpkgs.nixlore.dev>
+In-Reply-To: <245789.rc1276840121@nixpkgs.nixlore.dev>
+References: <245789@nixpkgs.nixlore.dev> <245789.rc1276840121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245789#discussion_r1276840121
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245789#discussion_r1276842055
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if isELF "$f"; then
 > +      if containsAny "$(patchelf --print-needed "$f" 2>/dev/null || :)" "${openGLRunpathLibs[@]}"; then
 
-The concern here is that -- IIRC -- we have previously encountered situations in which a library attempts to load `libcuda.so` (or others) but does not include it in DT_NEEDED. Not sure if there's a convenient resolution for that. 
-
-I suppose it could be argued that manual intervention _should_ be required in those cases. But for whatever reason I don't think that's the approach that we've taken so far.
-
-Perhaps @SomeoneSerge @ConnorBaker might have other thoughts?
+Yeah I suspected that would be the case. `autoPatchelf` is much stricter about this and requires that NEEDEDs be configured correctly for the auto-patching behavior. I think that's certainly the *ideal* place we should be, but it might be too painful to go there *right now*. I figured I'd put the ideal solution up first and we could walk our way back from there as needed.
