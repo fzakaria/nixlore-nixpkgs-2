@@ -1,17 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flood: repackage using buildNpmPackage; flood: 4.7.0 -> unstable-2023-06-03
-Date: Thu, 27 Jul 2023 09:39:33 +0000
-Message-ID: <245435.r1549440172@nixpkgs.nixlore.dev>
-In-Reply-To: <245435@nixpkgs.nixlore.dev>
-References: <245435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onthespot: init at 0.5
+Date: Thu, 27 Jul 2023 09:42:01 +0000
+Message-ID: <245501.rc1276025901@nixpkgs.nixlore.dev>
+In-Reply-To: <245501.patch.446c03f5d80e@nixpkgs.nixlore.dev>
+References: <245501@nixpkgs.nixlore.dev> <245501.patch.446c03f5d80e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245435#pullrequestreview-1549440172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245501#discussion_r1276025901
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/onthespot/default.nix b/pkgs/applications/misc/onthespot/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "onthespot";
+> +  version = "0.5";
+> +  format = "pyproject";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "casualsnek";
+> +    repo = pname;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+    repo = "onthespot";
+```
