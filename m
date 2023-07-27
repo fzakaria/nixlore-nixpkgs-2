@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automatic-timezoned: 1.0.110 -> 1.0.116
-Date: Thu, 27 Jul 2023 01:31:36 +0000
-Message-ID: <245637.merged.1690421496@nixpkgs.nixlore.dev>
-In-Reply-To: <245637@nixpkgs.nixlore.dev>
-References: <245637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hheretic: init at 0.2.3
+Date: Thu, 27 Jul 2023 01:32:03 +0000
+Message-ID: <245626.rc1275635871@nixpkgs.nixlore.dev>
+In-Reply-To: <245626.patch.443642ecc066@nixpkgs.nixlore.dev>
+References: <245626@nixpkgs.nixlore.dev> <245626.patch.443642ecc066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245637
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245626#discussion_r1275635871
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57b3afbeb1bab93dd416ee9b13561866a665e9a6.
+> diff --git a/pkgs/games/hheretic/default.nix b/pkgs/games/hheretic/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    SDL
+> +    SDL_mixer
+> +  ];
+> +
+> +  strictDeps = true;
+> +  enableParallelBuilding = true;
+
+Is this needed? Autoconf usually enables paralellism.
