@@ -1,44 +1,78 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nbqa: init at 1.7.0
-Date: Thu, 27 Jul 2023 06:20:25 +0000
-Message-ID: <245670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blacken-docs: init at 1.15.0
+Date: Thu, 27 Jul 2023 06:20:26 +0000
+Message-ID: <245670.patch.e295e134ff9b@nixpkgs.nixlore.dev>
+In-Reply-To: <245670@nixpkgs.nixlore.dev>
+References: <245670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670/commits/e295e134ff9b22157c56c5f554debbb270feca58
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Jupyter Notebook linter/formatter runner. From the [project](https://github.com/nbQA-dev/nbQA):
-
->  Run ruff, isort, pyupgrade, mypy, pylint, flake8, and more on Jupyter Notebooks
-
-Closes #210444.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245670
-base-commit: aa8af99ba933176051b0e5851effd4d75fdf6c02
+ pkgs/tools/misc/blacken-docs/default.nix | 38 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/misc/blacken-docs/default.nix
+
+diff --git a/pkgs/tools/misc/blacken-docs/default.nix b/pkgs/tools/misc/blacken-docs/default.nix
+new file mode 100644
+index 000000000000..186f1d393ac3
+--- /dev/null
++++ b/pkgs/tools/misc/blacken-docs/default.nix
+@@ -0,0 +1,38 @@
++{ black
++, fetchFromGitHub
++, lib
++, python3
++}:
++python3.pkgs.buildPythonApplication rec {
++  pname = "blacken-docs";
++  version = "1.15.0";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "adamchainz";
++    repo = "blacken-docs";
++    rev = version;
++    hash = "sha256-3FGuFOAHCcybPwujWlh58NWtuF5CebaKTgBWgCGpSL8=";
++  };
++
++  nativeBuildInputs = [
++    python3.pkgs.setuptools
++  ];
++
++  propagatedBuildInputs = [
++    black
++  ];
++
++  nativeCheckInputs = [
++    black
++    python3.pkgs.pytestCheckHook
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/adamchainz/blacken-docs";
++    changelog = "https://github.com/adamchainz/blacken-docs/blob/${src.rev}/CHANGELOG.rst";
++    description = "Run Black on Python code blocks in documentation files";
++    license = licenses.mit;
++    maintainers = with maintainers; [ l0b0 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 538f4623d7ab..9be5921c2dc4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6916,6 +6916,8 @@ with pkgs;
+ 
+   bbin = callPackage ../development/tools/bbin { };
+ 
++  blacken-docs = callPackage ../tools/misc/blacken-docs { };
++
+   bore = callPackage ../tools/networking/bore {
+     inherit (darwin) Libsystem;
+     inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
