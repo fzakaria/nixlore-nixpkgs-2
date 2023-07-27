@@ -1,60 +1,27 @@
-From: "lloeki" <lloeki@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tailscale 1.46.0 fails on arm64 with page size != 4k
-Date: Thu, 27 Jul 2023 18:38:48 +0000
-Message-ID: <245769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6Packages.qt6gtk2: init at 0.2
+Date: Thu, 27 Jul 2023 18:39:43 +0000
+Message-ID: <245571.rc1276687428@nixpkgs.nixlore.dev>
+In-Reply-To: <245571.rc1276647217@nixpkgs.nixlore.dev>
+References: <245571@nixpkgs.nixlore.dev> <245571.rc1276647217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245769
-X-GitHub-Login: lloeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245571#discussion_r1276687428
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/tools/misc/qt6gtk2/default.nix b/pkgs/tools/misc/qt6gtk2/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "GTK+2.0 integration plugins for Qt6";
+> +    license = lib.licenses.gpl2Plus;
+> +    homepage = "https://github.com/trialuser02/qt6gtk2";
+> +    platforms = lib.platforms.linux;
 
-tailscaled crashes with:
-
-```
-panic: Only 4K page size is supported on arm64!
-```
-
-See "additional notes" regarding upstream yank.
-
-Workaround, revert to 1.44.0:
-
-```
-  services.tailscale.enable = true;
-  services.tailscale.package = let
-    old = import(fetchTarball("https://github.com/NixOS/nixpkgs/archive/a695c109a2c.tar.gz")) {};
-  in
-    old.tailscale;
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install tailscale 1.46 derivation on linux arm64 with e.g 16k page (typically, apple silicon)
-2. start tailscaled
-3. witness panic
-
-### Expected behavior
-
-no crash!
-
-### Screenshots
-
-n/a
-
-### Additional context
-
-[Tailscale 1.46.0 has been yanked. Fix inbound for 1.46.1.](https://github.com/tailscale/tailscale/issues/8658#issuecomment-1644967537)
-
-### Notify maintainers
-
-@leftl (who did the update in https://github.com/NixOS/nixpkgs/commit/1397d49173a60f25fa7bb6376c97a0f76cce4c8b)
-
-### Metadata
-
-n/a
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245769
+Oopsie, forgot to! Addressed.
