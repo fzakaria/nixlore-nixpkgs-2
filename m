@@ -1,42 +1,81 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuclear: 0.6.6 -> 0.6.27
-Date: Thu, 27 Jul 2023 07:51:17 +0000
-Message-ID: <245680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nuclear: 0.6.6 -> 0.6.27
+Date: Thu, 27 Jul 2023 07:51:18 +0000
+Message-ID: <245680.patch.c4ee3d504af9@nixpkgs.nixlore.dev>
+In-Reply-To: <245680@nixpkgs.nixlore.dev>
+References: <245680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245680/commits/c4ee3d504af9e6e9476642a8952daad49b98f222
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Bumped nuclear package version from 0.6.6 to 0.6.27
-- Cleaned package structure
-- Added NotAShelf to maintainers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245680
-base-commit: 3b4a2c7eddd23c6f1144372ac6192be6db0e1c60
+ pkgs/applications/audio/nuclear/default.nix | 51 +++++++++++----------
+ 1 file changed, 26 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
+index e107f44cf6f1..6fd277a39adb 100644
+--- a/pkgs/applications/audio/nuclear/default.nix
++++ b/pkgs/applications/audio/nuclear/default.nix
+@@ -1,32 +1,33 @@
+-{ appimageTools, lib, fetchurl }:
+-let
++{
++  appimageTools,
++  lib,
++  fetchurl,
++}: let
+   pname = "nuclear";
+-  version = "0.6.6";
+-  name = "${pname}-v${version}";
++  version = "0.6.27";
+ 
+   src = fetchurl {
+-    url = "https://github.com/nukeop/nuclear/releases/download/v${version}/${name}.AppImage";
+-    sha256 = "0c1335m76fv0wfbk07s8r6ln7zbmlqd66052gqfisakl8a1aafl6";
++    url = "https://github.com/nukeop/nuclear/releases/download/v${version}/${pname}-v${version}.AppImage";
++    hash = "sha256-vCtGuId2yMVIQrMZcjN1i2buV4sah2qKupbr4LhqMbA=";
+   };
+ 
+-  appimageContents = appimageTools.extract { inherit name src; };
+-in appimageTools.wrapType2 {
+-  inherit name src;
++  appimageContents = appimageTools.extract {inherit pname version src;};
++in
++  appimageTools.wrapType2 {
++    inherit pname version src;
+ 
+-  extraInstallCommands = ''
+-    mv $out/bin/${name} $out/bin/${pname}
++    extraInstallCommands = ''
++      install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
++      substituteInPlace $out/share/applications/${pname}.desktop \
++        --replace 'Exec=AppRun' 'Exec=${pname}'
++      cp -r ${appimageContents}/usr/share/icons $out/share
++    '';
+ 
+-    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
+-    cp -r ${appimageContents}/usr/share/icons $out/share
+-  '';
+-
+-  meta = with lib; {
+-    description = "Streaming music player that finds free music for you";
+-    homepage = "https://nuclear.js.org/";
+-    license = licenses.agpl3Plus;
+-    maintainers = [ maintainers.ivar ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
++    meta = with lib; {
++      description = "Streaming music player that finds free music for you";
++      homepage = "https://nuclear.js.org/";
++      license = licenses.agpl3Plus;
++      maintainers = with maintainers; [NotAShelf ivar];
++      platforms = ["x86_64-linux"];
++    };
++  }
