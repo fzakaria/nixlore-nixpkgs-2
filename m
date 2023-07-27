@@ -1,44 +1,92 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.flit-core: remove passthru tests
-Date: Thu, 27 Jul 2023 06:21:39 +0000
-Message-ID: <245671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.flit-core: remove passthru tests
+Date: Thu, 27 Jul 2023 06:21:40 +0000
+Message-ID: <245671.patch.5f6cf220f996@nixpkgs.nixlore.dev>
+In-Reply-To: <245671@nixpkgs.nixlore.dev>
+References: <245671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245671/commits/5f6cf220f99685a7d55e1869b4addf3494c521f5
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-These tests are run as part of building the "flit" application. There are no flit-core specific tests. Doing this lets us simplify the build of `flit-core` a little bit.
-
-I discovered this while working on bootstrapping flit-core and decided to break this out as its own PR. Organized this way, it's one less detail that will need to reviewed in those bootstrapping PRs.
-
-Extracted from https://github.com/NixOS/nixpkgs/pull/245509.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These tests are run as part of building the "flit" application. There
+are no flit-core specific tests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245671
-base-commit: 8470989a96eb1c0e0c12c30c1b7bd7174ed9349b
+ .../python-modules/flit-core/default.nix      | 18 ++-------------
+ .../python-modules/flit-core/tests.nix        | 22 -------------------
+ 2 files changed, 2 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/flit-core/tests.nix
+
+diff --git a/pkgs/development/python-modules/flit-core/default.nix b/pkgs/development/python-modules/flit-core/default.nix
+index c81a8567de2f..16c15e4249cb 100644
+--- a/pkgs/development/python-modules/flit-core/default.nix
++++ b/pkgs/development/python-modules/flit-core/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , buildPythonPackage
+-, callPackage
+ , flit
+ }:
+ 
+@@ -9,28 +8,15 @@ buildPythonPackage rec {
+   inherit (flit) version;
+   format = "pyproject";
+ 
+-  outputs = [
+-    "out"
+-    "testsout"
+-  ];
+-
+   inherit (flit) src patches;
+ 
+-  preConfigure = ''
+-    cd flit_core
+-  '';
+-
+-  postInstall = ''
+-    mkdir $testsout
+-    cp -R ../tests $testsout/tests
+-  '';
++  sourceRoot = "source/flit_core";
+ 
+-  # check in passthru.tests.pytest to escape infinite recursion with setuptools-scm
++  # Tests are run in the "flit" package.
+   doCheck = false;
+ 
+   passthru.tests = {
+     inherit flit;
+-    pytest = callPackage ./tests.nix { };
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/python-modules/flit-core/tests.nix b/pkgs/development/python-modules/flit-core/tests.nix
+deleted file mode 100644
+index 49d6ac89fce6..000000000000
+--- a/pkgs/development/python-modules/flit-core/tests.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ buildPythonPackage
+-, flit
+-, flit-core
+-, pytestCheckHook
+-, testpath
+-}:
+-
+-buildPythonPackage {
+-  pname = "flit-core";
+-  inherit (flit-core) version;
+-
+-  src = flit-core.testsout;
+-
+-  dontBuild = true;
+-  dontInstall = true;
+-
+-  nativeCheckInputs = [
+-    flit
+-    pytestCheckHook
+-    testpath
+-  ];
+-}
