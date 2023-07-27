@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wttrbar: init at 0.3.2
-Date: Thu, 27 Jul 2023 20:46:15 +0000
-Message-ID: <245546.r1550746409@nixpkgs.nixlore.dev>
-In-Reply-To: <245546@nixpkgs.nixlore.dev>
-References: <245546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave-kernel: fix broken logo path and modernize meta
+Date: Thu, 27 Jul 2023 21:39:32 +0000
+Message-ID: <245339.c1654620991@nixpkgs.nixlore.dev>
+In-Reply-To: <245339@nixpkgs.nixlore.dev>
+References: <245339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245546#pullrequestreview-1550746409
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245339#issuecomment-1654620991
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@SuperSandro2000 so I would have thought, but a previous reviewer felt strongly about it:
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/244775#issuecomment-1647725642
