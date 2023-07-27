@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lxd: 5.15 -> 5.16, update URLs and statically compile tools
-Date: Thu, 27 Jul 2023 02:36:58 +0000
-Message-ID: <244348.c1652825923@nixpkgs.nixlore.dev>
-In-Reply-To: <244348@nixpkgs.nixlore.dev>
-References: <244348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovmf: add support for 4MB flash image
+Date: Thu, 27 Jul 2023 02:36:59 +0000
+Message-ID: <244346.c1652825931@nixpkgs.nixlore.dev>
+In-Reply-To: <244346@nixpkgs.nixlore.dev>
+References: <244346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244348#issuecomment-1652825923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244346#issuecomment-1652825931
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
