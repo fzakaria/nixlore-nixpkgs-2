@@ -1,28 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/modules/busylight: init
-Date: Thu, 27 Jul 2023 07:02:40 +0000
-Message-ID: <245412.rc1275819199@nixpkgs.nixlore.dev>
-In-Reply-To: <245412.patch.058721960fd0@nixpkgs.nixlore.dev>
-References: <245412@nixpkgs.nixlore.dev> <245412.patch.058721960fd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bentoml: init at 1.0.22
+Date: Thu, 27 Jul 2023 07:03:46 +0000
+Message-ID: <245377.c1653024672@nixpkgs.nixlore.dev>
+In-Reply-To: <245377@nixpkgs.nixlore.dev>
+References: <245377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245412#discussion_r1275819199
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245377#issuecomment-1653024672
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/busylight/default.nix b/pkgs/development/python-modules/busylight/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    hidapi
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    black
-> +    pytest-cov
-> +    mypy
+Result of `nixpkgs-review pr 245377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
+  4 packages built:
+
+- python310Packages.bentoml
+- python310Packages.bentoml.dist
+- python311Packages.bentoml
+- python311Packages.bentoml.dist
