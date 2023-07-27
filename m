@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timoni: 0.10.0 -> 0.11.0
-Date: Thu, 27 Jul 2023 01:15:39 +0000
-Message-ID: <245514.merged.1690420539@nixpkgs.nixlore.dev>
-In-Reply-To: <245514@nixpkgs.nixlore.dev>
-References: <245514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: 2.7.0 -> 2.8.1
+Date: Thu, 27 Jul 2023 01:18:29 +0000
+Message-ID: <245312.r1548842526@nixpkgs.nixlore.dev>
+In-Reply-To: <245312@nixpkgs.nixlore.dev>
+References: <245312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245312#pullrequestreview-1548842526
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47fdab7b5b982dd16017f95948e1219e6b40c06c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
