@@ -1,26 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jneem" <jneem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasm-bindgen-cli: 0.2.84 -> 0.2.87
-Date: Wed, 26 Jul 2023 23:57:04 +0000
-Message-ID: <232070.c1652699504@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jul 2023 02:11:25 +0000
+Message-ID: <232070.c1652810373@nixpkgs.nixlore.dev>
 In-Reply-To: <232070@nixpkgs.nixlore.dev>
 References: <232070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232070#issuecomment-1652699504
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232070#issuecomment-1652810373
+X-GitHub-Login: jneem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, I think it would still be better to provide multiple wasm-bindgen versions, for two reasons:
-> 
->     * If we have only a single version in nixpkgs, we will need to patch the `Cargo.lock` of every rust package that uses `wasm-bindgen`. It would be much easier if we could just copy the upstream `Cargo.lock`s (which is currently the case for lldap, according to [this](https://github.com/NixOS/nixpkgs/blob/96f7ceb7b980489b79e9cc084bdb4b9481d421a6/pkgs/servers/ldap/lldap/default.nix#L52)) and then use whichever version of `wasm-bindgen-cli` is needed.
-> 
->     * having multiple versions is useful for devshells because then nixpkgs can be used to provide whichever version is needed
+> If your main concern is ability to copy upstream Cargo.lock then its not an issue with `substituteAll` in `postPatch`
 
-- usually multiple versions only added as last resort, eg true incompatibilities
-- lldap doesn't depend on that specific version
-- patching can coexist with Cargo.lock file copied from upstream repo ( eg `substituteAll` )  
-- i don't object introducing multiple versions of wasm-bindgen-cli, it's all about balance of correctness and maintenance overhead 
+Just to check that I've understood correctly, are you suggesting having a `cargo-lock.patch` file containing some variables that get `substituteAll`ed out depending on the wasm-bindgen-cli version in nixpkgs?
 
-in case for `lldap`, in my opinion there isn't enough to justify an extra version. If your main concern is ability to copy upstream Cargo.lock then its not an issue with `substituteAll` in `postPatch`
+I can give that a try, but at first glance it appears like more maintenance burden than keeping multiple wasm-bindgen-cli versions around. For example, lldap's `Cargo.lock` file appears to contain 5 crates that should be kept in sync (wasm-bindgen, wasm-bindgen-backend, wasm-bindgen-macro, wasm-bindgen-macro-support, and wasm-bindgen-shared). These all have the same version but different checksums, and so updating the variables to substitute would require looking up those 5 checksums on each wasm-bindgen-cli bump. Then the `cargo-lock.patch` would probably need to be recreated each time lldap gets updated because I wouldn't expect the old patch to apply to the new Cargo.lock. This is probably feasible as long as lldap is the only user of `wasm-bindgen-cli`, but I don't think it would scale very well.
+
+In contrast, maintaining multiple versions of wasm-bindgen-cli just requires appending to the list of known hashes.
