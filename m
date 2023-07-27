@@ -1,45 +1,20 @@
-From: "DCsunset" <DCsunset@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/autorandr: add matchEdid option
-Date: Thu, 27 Jul 2023 20:02:52 +0000
-Message-ID: <245779.patch.3e7015b923d9@nixpkgs.nixlore.dev>
-In-Reply-To: <245779@nixpkgs.nixlore.dev>
-References: <245779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-23.05] dotnet-sdk: 6.0.411 -> 6.0.412, dotnet-sdk_7: 7.0.305 -> 7.0.306
+Date: Thu, 27 Jul 2023 20:03:03 +0000
+Message-ID: <245780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245779/commits/3e7015b923d9eb54fb4c74d5fcdfe02cf69ff5db
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245780
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/autorandr.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.05`, triggered by a label in #245099.
 
-diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-index aa96acb61306..22d1fb727477 100644
---- a/nixos/modules/services/misc/autorandr.nix
-+++ b/nixos/modules/services/misc/autorandr.nix
-@@ -260,6 +260,12 @@ in {
-         description = lib.mdDoc "Treat outputs as connected even if their lids are closed";
-       };
- 
-+      matchEdid = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = lib.mdDoc "Match displays based on edid instead of name";
-+      };
-+
-       hooks = mkOption {
-         type = hooksModule;
-         description = lib.mdDoc "Global hook scripts";
-@@ -351,7 +357,8 @@ in {
-             --batch \
-             --change \
-             --default ${cfg.defaultTarget} \
--            ${optionalString cfg.ignoreLid "--ignore-lid"}
-+            ${optionalString cfg.ignoreLid "--ignore-lid"} \
-+            ${optionalString cfg.matchEdid "--match-edid"}
-         '';
-         Type = "oneshot";
-         RemainAfterExit = false;
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245780
+base-commit: 9462344318b376e157c94fa60c20a25b913b2381
