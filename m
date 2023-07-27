@@ -1,25 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: add extraUpFlags option
-Date: Thu, 27 Jul 2023 22:45:10 +0000
-Message-ID: <245570.rc1276892840@nixpkgs.nixlore.dev>
-In-Reply-To: <245570.patch.2dbda3314fb7@nixpkgs.nixlore.dev>
-References: <245570@nixpkgs.nixlore.dev> <245570.patch.2dbda3314fb7@nixpkgs.nixlore.dev>
+Subject: Package request: vite-node
+Date: Thu, 27 Jul 2023 22:51:10 +0000
+Message-ID: <245799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245570#discussion_r1276892840
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245799
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-> @@ -58,6 +58,13 @@ in {
->          A file containing the auth key.
->        '';
->      };
-> +
-> +    extraUpFlags = mkOption {
-> +      description = lib.mdDoc "Extra flags to pass to {command}`tailscale up`.";
-> +      type = types.separatedString " ";
+**Project description**
 
-please make this a `listOf str` and then use `escapeShellArgs` to turn it into one unified string.
+Vite-node is a Node.js runtime with Vite's resolvers and transformers. It supports running TypeScript files directly.
+
+I'm willing to submit a PR for this package but need a few pointers. It seems that `node2nix` is no longer a recommended way to add node packages. However, vite-node doesn't provide `package-lock.json`. If using `buildNpmPackage`, I'll need to add a `package-lock.json` to the repository manually. I'm wondering which way could be better for this package.
+
+**Metadata**
+
+* homepage URL: https://www.npmjs.com/package/vite-node
+* source URL: https://github.com/vitest-dev/vitest/tree/main/packages/vite-node
+* license: MIT
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245799
