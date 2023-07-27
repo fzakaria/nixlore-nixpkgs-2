@@ -1,39 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.http-mirage-client:_0.0.3_=E2=86=92_0?= =?utf-8?q?.0.5?=
-Date: Thu, 27 Jul 2023 03:36:51 +0000
-Message-ID: <245652.patch.0e3d1fe6613d@nixpkgs.nixlore.dev>
-In-Reply-To: <245652@nixpkgs.nixlore.dev>
-References: <245652@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] [Backport release-23.05] linuxPackages.nvidiaPackages.*: update to latest version
+Date: Thu, 27 Jul 2023 03:39:54 +0000
+Message-ID: <245653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245652/commits/0e3d1fe6613d405500ef86fbd793b47ac42898d6
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245653
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/http-mirage-client/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Description of changes
+Addresses https://github.com/NixOS/nixpkgs/pull/244181#issuecomment-1652403497
 
-diff --git a/pkgs/development/ocaml-modules/http-mirage-client/default.nix b/pkgs/development/ocaml-modules/http-mirage-client/default.nix
-index 434482bdc3bc..f6c9a59193e2 100644
---- a/pkgs/development/ocaml-modules/http-mirage-client/default.nix
-+++ b/pkgs/development/ocaml-modules/http-mirage-client/default.nix
-@@ -16,14 +16,13 @@
- 
- buildDunePackage rec {
-   pname = "http-mirage-client";
--  version = "0.0.3";
-+  version = "0.0.5";
- 
--  duneVersion = "3";
-   minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
-     url = "https://github.com/roburio/http-mirage-client/releases/download/v${version}/http-mirage-client-${version}.tbz";
--    hash = "sha256-6PMxZQfPiDTFbj9gOO2tW5FHF0MUP5tOySjkYg+QwGA=";
-+    hash = "sha256-w/dMv5QvgglTFj9V4wRoDqK+36YeE0xWLxcAVS0oHz0=";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245653
+base-commit: bf76f3342c50f7554fe33d99d94745166c17fa53
