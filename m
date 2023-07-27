@@ -1,44 +1,113 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/vaultwarden: harden systemd units, add tests
-Date: Thu, 27 Jul 2023 20:05:44 +0000
-Message-ID: <245781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/vaultwarden: harden systemd units
+Date: Thu, 27 Jul 2023 20:05:45 +0000
+Message-ID: <245781.patch.f7b63db9f799@nixpkgs.nixlore.dev>
+In-Reply-To: <245781@nixpkgs.nixlore.dev>
+References: <245781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245781/commits/f7b63db9f7992ccf2f2f4fff318e85a9ece757e9
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Harden both normal and backup systemd unit
-- Fix backup script, which tried copying nonexistent files
-- Add nixos test for running the backup script.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I've run all vaultwarden tests and made sure they pass.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245781
-base-commit: 22e859ae442d8db72711dfb69aeaeae5df5df18f
+ .../services/security/vaultwarden/backup.sh   |  2 +-
+ .../services/security/vaultwarden/default.nix | 61 +++++++++++++++++--
+ 2 files changed, 57 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/security/vaultwarden/backup.sh b/nixos/modules/services/security/vaultwarden/backup.sh
+index 2a3de0ab1dee..a62bf9feb891 100644
+--- a/nixos/modules/services/security/vaultwarden/backup.sh
++++ b/nixos/modules/services/security/vaultwarden/backup.sh
+@@ -12,6 +12,6 @@ if [[ ! -f "$DATA_FOLDER"/db.sqlite3 ]]; then
+ fi
+ 
+ sqlite3 "$DATA_FOLDER"/db.sqlite3 ".backup '$BACKUP_FOLDER/db.sqlite3'"
+-cp "$DATA_FOLDER"/rsa_key.{der,pem,pub.der} "$BACKUP_FOLDER"
++cp "$DATA_FOLDER"/rsa_key.* "$BACKUP_FOLDER"
+ cp -r "$DATA_FOLDER"/attachments "$BACKUP_FOLDER"
+ cp -r "$DATA_FOLDER"/icon_cache "$BACKUP_FOLDER"
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index 0517615a4c6a..991fb8168f88 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -193,14 +193,43 @@ in {
+         EnvironmentFile = [ configFile ] ++ optional (cfg.environmentFile != null) cfg.environmentFile;
+         ExecStart = "${vaultwarden}/bin/vaultwarden";
+         LimitNOFILE = "1048576";
+-        PrivateTmp = "true";
+-        PrivateDevices = "true";
+-        ProtectHome = "true";
+-        ProtectSystem = "strict";
+-        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+         StateDirectory = "bitwarden_rs";
+         StateDirectoryMode = "0700";
+         Restart = "always";
++
++        # Hardening
++        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
++        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
++        LockPersonality = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        PrivateTmp = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "full";
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        RemoveIPC = true;
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++        ];
++        UMask = "0007";
+       };
+       wantedBy = [ "multi-user.target" ];
+     };
+@@ -221,6 +250,28 @@ in {
+         User = mkDefault user;
+         Group = mkDefault group;
+         ExecStart = "${pkgs.bash}/bin/bash ${./backup.sh}";
++
++        ReadOnlyDirectories = mkIf (!hasPrefix "/var/lib/bitwarden_rs" cfg.backupDir) [ "/var/lib/bitwarden_rs" ];
++        ReadWriteDirectories = [ "-${cfg.backupDir}" ];
++
++        # Hardening
++        LockPersonality = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        PrivateNetwork = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "full";
+       };
+       wantedBy = [ "multi-user.target" ];
+     };
