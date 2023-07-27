@@ -1,44 +1,71 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "Sergey Kazenyuk" <kazenyuk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] czkawka: fix build and check on darwin
-Date: Thu, 27 Jul 2023 04:15:13 +0000
-Message-ID: <245655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] czkawka: fix build and check on darwin
+Date: Thu, 27 Jul 2023 04:15:14 +0000
+Message-ID: <245655.patch.3f42dcce7d30@nixpkgs.nixlore.dev>
+In-Reply-To: <245655@nixpkgs.nixlore.dev>
+References: <245655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245655/commits/3f42dcce7d305e29b7a6bbbb71734937140cfe65
 X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix build and check phases on darwin
-- added build (link) dependency on `darwin.apple_sdk.frameworks.Foundation` for `i18n-embed-fl`
-- `xfvb-run` is present only on linux, `doCheck` now reflects the official project's workflows:
-  - https://github.com/qarmin/czkawka/blob/6.0.0/.github/workflows/linux_gui.yml
-  - https://github.com/qarmin/czkawka/blob/6.0.0/.github/workflows/mac.yml
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245655
-base-commit: 4e9f191620ef263f417984bb28e4aea63b4bd500
+ pkgs/tools/misc/czkawka/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix     | 4 +++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/czkawka/default.nix b/pkgs/tools/misc/czkawka/default.nix
+index 408e5b9f7bf9..6506101908d0 100644
+--- a/pkgs/tools/misc/czkawka/default.nix
++++ b/pkgs/tools/misc/czkawka/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , rustPlatform
+ , fetchFromGitHub
+ , pkg-config
+@@ -8,6 +9,7 @@
+ , gdk-pixbuf
+ , atk
+ , gtk4
++, Foundation
+ , wrapGAppsHook4
+ , gobject-introspection
+ , xvfb-run
+@@ -41,6 +43,8 @@ rustPlatform.buildRustPackage rec {
+     gdk-pixbuf
+     atk
+     gtk4
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    Foundation
+   ];
+ 
+   nativeCheckInputs = [
+@@ -53,6 +57,9 @@ rustPlatform.buildRustPackage rec {
+     runHook postCheck
+   '';
+ 
++  doCheck = stdenv.hostPlatform.isLinux
++          && (stdenv.hostPlatform == stdenv.buildPlatform);
++
+   passthru.tests.version = testers.testVersion {
+     package = czkawka;
+     command = "czkawka_cli --version";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ba142c1e461a..c953b29e4bed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4566,7 +4566,9 @@ with pkgs;
+ 
+   cowsay = callPackage ../tools/misc/cowsay { };
+ 
+-  czkawka = callPackage ../tools/misc/czkawka { };
++  czkawka = callPackage ../tools/misc/czkawka {
++    inherit (darwin.apple_sdk.frameworks) Foundation;
++  };
+ 
+   cherrytree = callPackage ../applications/misc/cherrytree { };
+ 
