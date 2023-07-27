@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "AngryAnt" <AngryAnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
-Date: Thu, 27 Jul 2023 13:21:12 +0000
-Message-ID: <244694.rc1276273656@nixpkgs.nixlore.dev>
-In-Reply-To: <244694.rc1275546236@nixpkgs.nixlore.dev>
-References: <244694@nixpkgs.nixlore.dev> <244694.rc1275546236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalonia-ilspy: build from source
+Date: Thu, 27 Jul 2023 14:12:03 +0000
+Message-ID: <244680.c1653706680@nixpkgs.nixlore.dev>
+In-Reply-To: <244680@nixpkgs.nixlore.dev>
+References: <244680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694#discussion_r1276273656
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244680#issuecomment-1653706680
+X-GitHub-Login: AngryAnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/knxd/default.nix b/pkgs/servers/knxd/default.nix
-> @@ -0,0 +1,49 @@
-> +{ lib, stdenv, fetchFromGitHub, buildPackages
-> +, autoreconfHook, pkg-config, indent, perl
-> +, argp-standalone, fmt, libev
-> +, withSystemd ? stdenv.isLinux, systemd
-> +, withUsb ? stdenv.isLinux, libusb1
+Apologies for the delay - currently on vacation.
 
-It fails on darwin with libusb enabled:
-```sh
-knxd> checking for libusb-1.0 >= 1.0.9 ... yes
-knxd> configure: error: not all needed functions for USB backend available
-```
+Built & smoke tested on x86 Linux - no issues. Very nice work :)
