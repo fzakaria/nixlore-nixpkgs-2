@@ -1,38 +1,44 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-iam-authenticator: 0.5.9 -> 0.6.11
-Date: Thu, 27 Jul 2023 09:19:48 +0000
-Message-ID: <245695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-iam-authenticator: 0.5.9 -> 0.6.11
+Date: Thu, 27 Jul 2023 09:19:49 +0000
+Message-ID: <245695.patch.17f7ef5bf22a@nixpkgs.nixlore.dev>
+In-Reply-To: <245695@nixpkgs.nixlore.dev>
+References: <245695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245695/commits/17f7ef5bf22af16df7b3c24de9434061224d99d1
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245695
-base-commit: 035064ee659d56b35932c0c75593c0b2ec72d8da
+ pkgs/tools/security/aws-iam-authenticator/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/aws-iam-authenticator/default.nix b/pkgs/tools/security/aws-iam-authenticator/default.nix
+index b6ae17a61176..4f1dcf318282 100644
+--- a/pkgs/tools/security/aws-iam-authenticator/default.nix
++++ b/pkgs/tools/security/aws-iam-authenticator/default.nix
+@@ -2,18 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "aws-iam-authenticator";
+-  version = "0.5.9";
++  version = "0.6.11";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes-sigs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-lopOFEWqRWZox/XniQX6OiQPWlmWJpnQ7yFueiTZpss=";
++    hash = "sha256-4bZnGgf/H2/uLhh8ip8rrA+U0vA+1SO5uhjLK40j3wE=";
+   };
+ 
+-  # Upstream has inconsistent vendoring, see https://github.com/kubernetes-sigs/aws-iam-authenticator/issues/377
+-  deleteVendor = true;
+-  vendorSha256 = null;
++  vendorHash = "sha256-RcZqnyZtonE4qeu+llL1OPGPG93/Rx8ESWM5wapZ1BM=";
+ 
+   ldflags = let PKG = "sigs.k8s.io/aws-iam-authenticator"; in [
+     "-s" "-w"
