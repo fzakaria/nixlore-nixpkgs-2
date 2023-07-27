@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/tools/admin: remove dead code
-Date: Thu, 27 Jul 2023 03:15:02 +0000
-Message-ID: <245385.merged.1690427702@nixpkgs.nixlore.dev>
-In-Reply-To: <245385@nixpkgs.nixlore.dev>
-References: <245385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planner: init at 0.14.91
+Date: Thu, 27 Jul 2023 03:15:08 +0000
+Message-ID: <245149.c1652849430@nixpkgs.nixlore.dev>
+In-Reply-To: <245149@nixpkgs.nixlore.dev>
+References: <245149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245385
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245149#issuecomment-1652849430
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a42c0debf16b84ed342967a03c82f43e74ca5ee8.
+Squash the commits into one.
