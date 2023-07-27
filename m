@@ -1,19 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-git-revision-date-localized-plugin: init at 1.2.0
-Date: Thu, 27 Jul 2023 21:00:48 +0000
-Message-ID: <242851.r1550774074@nixpkgs.nixlore.dev>
-In-Reply-To: <242851@nixpkgs.nixlore.dev>
-References: <242851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: add authKeyFile option
+Date: Thu, 27 Jul 2023 22:48:40 +0000
+Message-ID: <242703.rc1276895701@nixpkgs.nixlore.dev>
+In-Reply-To: <242703.patch.7fc0e3334e18@nixpkgs.nixlore.dev>
+References: <242703@nixpkgs.nixlore.dev> <242703.patch.7fc0e3334e18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242851#pullrequestreview-1550774074
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242703#discussion_r1276895701
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -82,6 +91,21 @@ in {
+> [...]
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        Type = "oneshot";
+> +      };
+> +      script = with pkgs; ''
+> +        status=$(${config.systemd.package}/bin/systemctl show -P StatusText tailscaled.service)
+> +        if [[ $status != Connected* ]]; then
+> +          ${pkgs.tailscale}/bin/tailscale up --auth-key 'file:${cfg.authKeyFile}'
 
-LGTM; but can you do a rebase?
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+You forgot to use cfg.package, can you add it in a follow-up PR? Thanks.
