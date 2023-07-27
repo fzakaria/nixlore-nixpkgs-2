@@ -1,42 +1,85 @@
-From: "ORichterSec" <ORichterSec@users.noreply.github.com>
+From: "Oliver Richter" <oliver.richter@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] djenrandom: init at 1.0
-Date: Thu, 27 Jul 2023 15:34:17 +0000
-Message-ID: <245757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] djenrandom: init at 1.0
+Date: Thu, 27 Jul 2023 15:34:18 +0000
+Message-ID: <245757.patch.33c4d1eba0dc@nixpkgs.nixlore.dev>
+In-Reply-To: <245757@nixpkgs.nixlore.dev>
+References: <245757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245757/commits/33c4d1eba0dcbca231b74d4eccca1d0ec1be3de1
 X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Add djenrandom as a package. djenrandom is a tool to generate random data.
 
-djenrandom contains several models (biased, normal, etc.), which can be used for random bit generation.
-As stated in the github repository: "This program generates random data with known controlled statistical properties. Its primary reason for existing is to provide test data for calibrating and validating random number testing algorithms."
-For more details: https://github.com/dj-on-github/djenrandom
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Oliver Richter <richter-oliver@gmx.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245757
-base-commit: fad6722244d7c53cb6b91814bfc025fd56237cfb
+ pkgs/tools/misc/djenrandom/default.nix | 43 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/tools/misc/djenrandom/default.nix
+
+diff --git a/pkgs/tools/misc/djenrandom/default.nix b/pkgs/tools/misc/djenrandom/default.nix
+new file mode 100644
+index 000000000000..f55329a66180
+--- /dev/null
++++ b/pkgs/tools/misc/djenrandom/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "djenrandom";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "dj-on-github";
++    repo = "djenrandom";
++    rev = "${version}";
++    hash = "sha256-r5UT8z8vvFZDffsl6CqBXuvBaZ/sl1WLxJi26CxkpAw=";
++  };
++
++  preBuild = ''
++    sed -i s/gcc/${stdenv.cc.targetPrefix}gcc/g Makefile
++  ''
++  + lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
++    sed -i s/-m64//g Makefile
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -D djenrandom $out/bin/djenrandom
++    runHook postInstall
++  '';
++
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++
++  meta = {
++    homepage = "http://www.deadhat.com/";
++    description = ''
++      A C program to generate random data using several random models,
++      with parameterized non uniformities and flexible output formats
++    '';
++    license = lib.licenses.gpl2Only;
++    # djenrandom uses x86 specific instructions, therefore we can only compile for the x86 architechture
++    platforms = lib.platforms.x86;
++    maintainers = with lib.maintainers; [ orichter thillux ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 21289fab6073..84ebdbd85fc7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39741,6 +39741,8 @@ with pkgs;
+ 
+   terminal-parrot = callPackage ../applications/misc/terminal-parrot { };
+ 
++  djenrandom = callPackage ../tools/misc/djenrandom { };
++
+   epsonscan2 = pkgs.libsForQt5.callPackage ../misc/drivers/epsonscan2 { };
+ 
+   epson-alc1100 = callPackage ../misc/drivers/epson-alc1100 { };
