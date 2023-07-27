@@ -1,86 +1,129 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mastodon: add runHooks
-Date: Thu, 27 Jul 2023 18:41:53 +0000
-Message-ID: <245770.patch.c8d25fb350e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mastodon: simplify update script
+Date: Thu, 27 Jul 2023 18:41:54 +0000
+Message-ID: <245770.patch.30a9a47a840a@nixpkgs.nixlore.dev>
 In-Reply-To: <245770@nixpkgs.nixlore.dev>
 References: <245770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245770/commits/c8d25fb350e655f9803111c78a8b3cde2bd65155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245770/commits/30a9a47a840a7f91b52cd1411457b9d746e36e7e
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes constructing overrides easier
-
-(cherry picked from commit 74ca55400e6c559ce2452bb39b0b3c9e83d3abb1)
+(cherry picked from commit 71a96bd985dcaa116a0c59f5f19f811b44461849)
 ---
- pkgs/servers/mastodon/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/servers/mastodon/default.nix |  3 ++-
+ pkgs/servers/mastodon/update.nix  | 29 -----------------------------
+ pkgs/servers/mastodon/update.sh   | 23 ++++++++++++-----------
+ 3 files changed, 14 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/servers/mastodon/update.nix
 
 diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
-index 8f34d284df21..422b3e2be5c5 100644
+index 422b3e2be5c5..1547485a0378 100644
 --- a/pkgs/servers/mastodon/default.nix
 +++ b/pkgs/servers/mastodon/default.nix
-@@ -52,6 +52,8 @@ stdenv.mkDerivation rec {
-     NODE_ENV = "production";
- 
-     buildPhase = ''
-+      runHook preBuild
-+
-       export HOME=$PWD
-       # This option is needed for openssl-3 compatibility
-       # Otherwise we encounter this upstream issue: https://github.com/mastodon/mastodon/issues/17924
-@@ -79,13 +81,19 @@ stdenv.mkDerivation rec {
-       brotli --best --keep ~/public/packs/report.html
-       find ~/public/assets -type f -regextype posix-extended -iregex '.*\.(css|js|json|html)' \
-         -exec brotli --best --keep {} ';'
-+
-+      runHook postBuild
-     '';
- 
-     installPhase = ''
-+      runHook preInstall
-+
-       mkdir -p $out/public
-       cp -r node_modules $out/node_modules
-       cp -r public/assets $out/public
-       cp -r public/packs $out/public
-+
-+      runHook postInstall
-     '';
-   };
- 
-@@ -93,6 +101,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ mastodonGems nodejs-slim ];
- 
-   buildPhase = ''
-+    runHook preBuild
-+
-     ln -s $mastodonModules/node_modules node_modules
-     ln -s $mastodonModules/public/assets public/assets
-     ln -s $mastodonModules/public/packs public/packs
-@@ -125,6 +135,8 @@ stdenv.mkDerivation rec {
-     rm -rf log
-     ln -s /var/log/mastodon log
-     ln -s /tmp tmp
-+
-+    runHook postBuild
-   '';
- 
-   installPhase = let
-@@ -133,9 +145,13 @@ stdenv.mkDerivation rec {
-       ${nodejs-slim}/bin/node ./streaming
-     '';
-   in ''
-+    runHook preInstall
-+
-     mkdir -p $out
-     cp -r * $out/
-     ln -s ${run-streaming} $out/run-streaming.sh
-+
-+    runHook postInstall
-   '';
+@@ -156,7 +156,8 @@ stdenv.mkDerivation rec {
  
    passthru = {
+     tests.mastodon = nixosTests.mastodon;
+-    updateScript = callPackage ./update.nix {};
++    # run with: nix-shell ./maintainers/scripts/update.nix --argstr package mastodon
++    updateScript = ./update.sh;
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/servers/mastodon/update.nix b/pkgs/servers/mastodon/update.nix
+deleted file mode 100644
+index f9dc8db3980a..000000000000
+--- a/pkgs/servers/mastodon/update.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ runCommand
+-, lib
+-, makeWrapper
+-, yarn2nix
+-, bundix
+-, coreutils
+-, diffutils
+-, nix-prefetch-github
+-, gnused
+-, jq
+-}:
+-let
+-  binPath = lib.makeBinPath [ yarn2nix bundix coreutils diffutils nix-prefetch-github gnused jq ];
+-in
+-runCommand "mastodon-update-script"
+-{
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  meta = {
+-    maintainers = with lib.maintainers; [ happy-river ];
+-    description = "Utility to generate Nix expressions for Mastodon's dependencies";
+-    platforms = lib.platforms.unix;
+-  };
+-} ''
+-  mkdir -p $out/bin
+-  cp ${./update.sh} $out/bin/update.sh
+-  patchShebangs $out/bin/update.sh
+-  wrapProgram $out/bin/update.sh --prefix PATH : ${binPath}
+-''
+diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
+index 7b4d97fd1397..e36072160dfe 100755
+--- a/pkgs/servers/mastodon/update.sh
++++ b/pkgs/servers/mastodon/update.sh
+@@ -1,4 +1,5 @@
+-#!/usr/bin/env bash
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash -p yarn2nix bundix coreutils diffutils nix-prefetch-github gnused jq
+ set -e
+ 
+ OWNER=mastodon
+@@ -41,22 +42,22 @@ while [[ $# -gt 0 ]]; do
+     esac
+ done
+ 
+-if [[ -z "$VERSION" || -n "$POSITIONAL" ]]; then
+-    echo "Usage: update.sh [--owner OWNER] [--repo REPO] --ver VERSION [--rev REVISION] [--patches PATCHES]"
+-    echo "OWNER and repo must be paths on github."
+-    echo "If VERSION is not a revision acceptable to 'git checkout', you must provide one in REVISION."
++if [[ -n "$POSITIONAL" ]]; then
++    echo "Usage: update.sh [--owner OWNER] [--repo REPO] [--ver VERSION] [--rev REVISION] [--patches PATCHES]"
++    echo "OWNER and REPO must be paths on github."
++    echo "If REVISION is not provided, the latest tag from github.com/mastodon/mastodon is fetched and VERSION is calculated from it."
+     echo "If OWNER and REPO are not provided, it defaults they default to mastodon and mastodon."
+     echo "PATCHES, if provided, should be one or more Nix expressions separated by spaces."
+     exit 1
+ fi
+ 
+ if [[ -z "$REVISION" ]]; then
+-    REVISION="$VERSION"
++    REVISION="$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s "https://api.github.com/repos/$OWNER/$REPO/releases" | jq -r  'map(select(.prerelease == false)) | .[0].tag_name')"
++    VERSION="$(echo "$REVISION" | cut -c2-)"
+ fi
+ 
+ rm -f gemset.nix version.nix source.nix
+-TARGET_DIR="$PWD"
+-
++cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+ 
+ WORK_DIR=$(mktemp -d)
+ 
+@@ -85,8 +86,8 @@ cat > source.nix << EOF
+ # This file was generated by pkgs.mastodon.updateScript.
+ { fetchFromGitHub, applyPatches }: let
+   src = fetchFromGitHub {
+-    owner = "mastodon";
+-    repo = "mastodon";
++    owner = "$OWNER";
++    repo = "$REPO";
+     rev = "$REVISION";
+     sha256 = "$SHA";
+   };
+@@ -99,4 +100,4 @@ SOURCE_DIR="$(nix-build --no-out-link -E '(import <nixpkgs> {}).callPackage ./so
+ 
+ echo "Creating gemset.nix"
+ bundix --lockfile="$SOURCE_DIR/Gemfile.lock" --gemfile="$SOURCE_DIR/Gemfile"
+-echo "" >> "$TARGET_DIR/gemset.nix"  # Create trailing newline to please EditorConfig checks
++echo "" >> gemset.nix  # Create trailing newline to please EditorConfig checks
