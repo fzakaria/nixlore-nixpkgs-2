@@ -1,40 +1,27 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS option request: security.pam.u2f.mode and security.pam.u2f.fallback
-Date: Thu, 27 Jul 2023 19:51:42 +0000
-Message-ID: <245777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/atuin: fix `database.createLocally`, harden systemd unit
+Date: Thu, 27 Jul 2023 19:51:43 +0000
+Message-ID: <245605.rc1276756614@nixpkgs.nixlore.dev>
+In-Reply-To: <245605.rc1276694485@nixpkgs.nixlore.dev>
+References: <245605@nixpkgs.nixlore.dev> <245605.rc1276694485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245777
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245605#discussion_r1276756614
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Topic
-The `pam_u2f.so` library supports the following options (copied from manpage):
+> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+> @@ -73,28 +83,63 @@ in
+> [...]
+>        environment = {
+>          ATUIN_HOST = cfg.host;
+>          ATUIN_PORT = toString cfg.port;
+>          ATUIN_MAX_HISTORY_LENGTH = toString cfg.maxHistoryLength;
+> -        ATUIN_OPEN_REGISTRATION = boolToString cfg.openRegistration;
+> -        ATUIN_DB_URI =  mkIf cfg.database.createLocally "postgresql:///atuin";
+> +        ATUIN_OPEN_REGISTRATION = lib.boolToString cfg.openRegistration;
+> +        ATUIN_DB_URI = cfg.database.uri;
 
-```
-       userpresence=int
-           If 1, require user presence during authentication. If 0, do not request user presence during
-           authentication. If omitted, fallback to the authenticator’s default behaviour.
-
-       userverification=int
-           If 1, require user verification during authentication (e.g. biometrics). If 0, do not request
-           user verification during authentication. If omitted, fallback to the authenticator’s default
-           behaviour. If enabled, an authenticator with support for FIDO2 user verification is required.
-
-       pinverification=int
-           If 1, require PIN verification during authentication. If 0, do not request PIN verification
-           during authentication. If omitted, fallback to the authenticator’s default behaviour. If enabled,
-           an authenticator with support for a FIDO2 PIN is required.
-```
-I'm not quite sure how exactly the options should look like but they should have the ability to express all 8 possible configurations. The fall back option is for the very common use case where you would like to attempt u2f again but in a different mode. This is particularly useful when e.g. unreliable biometric authentication fails.
-
-## Maintainers
-
-NixOS options don't have maintainers so I chose the maintainer of pam-u2f
-
-@philandstuff
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245777
+I didn't know atuin had an SQLite backend. [According to their docs, a postgres database is required](https://atuin.sh/docs/self-hosting)
