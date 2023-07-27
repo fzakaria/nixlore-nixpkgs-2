@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: enable cross-compilation
-Date: Thu, 27 Jul 2023 05:45:58 +0000
-Message-ID: <245420.c1652948889@nixpkgs.nixlore.dev>
-In-Reply-To: <245420@nixpkgs.nixlore.dev>
-References: <245420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Switch to PyPA build, installer, and flit-core to build Python packages
+Date: Thu, 27 Jul 2023 05:46:48 +0000
+Message-ID: <245509.c1652949471@nixpkgs.nixlore.dev>
+In-Reply-To: <245509@nixpkgs.nixlore.dev>
+References: <245509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245420#issuecomment-1652948889
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509#issuecomment-1652949471
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Each of these eggs only takes a few seconds to build and we have done this many times before, so it should not be a problem. but I can target staging if it is necessary.
-
-If that's the case then we are fine.
+FWIW this entire thing will end up in staging anyway as soon as you touch any of the hooks and/or pip and/or setuptools, so I wouldn't worry about it too much. (re: last commit message)
