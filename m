@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wttrbar: init at 0.3.2
-Date: Thu, 27 Jul 2023 14:40:56 +0000
-Message-ID: <245546.c1653760920@nixpkgs.nixlore.dev>
-In-Reply-To: <245546@nixpkgs.nixlore.dev>
-References: <245546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polaris-web: use buildNpmPackage
+Date: Thu, 27 Jul 2023 14:43:56 +0000
+Message-ID: <245489.c1653766228@nixpkgs.nixlore.dev>
+In-Reply-To: <245489@nixpkgs.nixlore.dev>
+References: <245489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245546#issuecomment-1653760920
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245489#issuecomment-1653766228
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed to build on darwin. @AndersonTorres waiting on anything to merge?
+Duplicate effort in #203146, but merge this since it is blocked by a git dependency upstream
