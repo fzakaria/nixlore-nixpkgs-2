@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] staging-next-23.05 iteration 4 - 2023-07-22
-Date: Thu, 27 Jul 2023 15:00:57 +0000
-Message-ID: <244867.merged.1690470057@nixpkgs.nixlore.dev>
-In-Reply-To: <244867@nixpkgs.nixlore.dev>
-References: <244867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_3: drop as EOL
+Date: Thu, 27 Jul 2023 16:07:47 +0000
+Message-ID: <244883.rc1276510564@nixpkgs.nixlore.dev>
+In-Reply-To: <244883.rc1271339307@nixpkgs.nixlore.dev>
+References: <244883@nixpkgs.nixlore.dev> <244883.rc1271339307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244867
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244883#discussion_r1276510564
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 9462344318b376e157c94fa60c20a25b913b2381.
+> diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+> @@ -11,17 +11,11 @@ let
+> [...]
+>    kernelCompatible = if stdenv'.isx86_64 || removeLinuxDRM
+>      then kernel.kernelOlder "6.4"
+>      else kernel.kernelOlder "6.2";
+> 
+> -  latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM then
+> -    linuxKernel.packages.linux_6_3
+> -  else
+> -    linuxKernel.packages.linux_6_1;
+
+Let's proceed now.
