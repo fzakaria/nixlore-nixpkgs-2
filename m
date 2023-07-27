@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: init at 0.3.3
-Date: Wed, 26 Jul 2023 22:10:20 +0000
-Message-ID: <239684.merged.1690409420@nixpkgs.nixlore.dev>
-In-Reply-To: <239684@nixpkgs.nixlore.dev>
-References: <239684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
+Date: Thu, 27 Jul 2023 18:56:51 +0000
+Message-ID: <239722.c1654249718@nixpkgs.nixlore.dev>
+In-Reply-To: <239722@nixpkgs.nixlore.dev>
+References: <239722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239684
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#issuecomment-1654249718
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a07a20bc011e3793b56c44fe69a29177c975cc9.
+so you all agree to the naming of the functions? or are there any objections?
