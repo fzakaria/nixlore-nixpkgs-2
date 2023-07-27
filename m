@@ -1,37 +1,19 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.2.8 -> 3.2.9
-Date: Thu, 27 Jul 2023 07:19:02 +0000
-Message-ID: <245676.patch.9d6f1799e29e@nixpkgs.nixlore.dev>
-In-Reply-To: <245676@nixpkgs.nixlore.dev>
-References: <245676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: 0.48.0 -> 0.49.0
+Date: Thu, 27 Jul 2023 07:19:07 +0000
+Message-ID: <245651.c1653042435@nixpkgs.nixlore.dev>
+In-Reply-To: <245651@nixpkgs.nixlore.dev>
+References: <245651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245676/commits/9d6f1799e29e49f26b39135dc81b046e9af5ef0d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245651#issuecomment-1653042435
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.2.9
----
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 245651` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index ba394429926a..492ab6131621 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.2.8";
-+  version = "3.2.9";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "ef419a428f327def77780bc90eda763b51e6121fe548543da84b9eb96a261a6e";
-+    sha256 = "bc1f9eb8c9f67f52805f3acfa2d0153190245fa145b007fafa9068d2da292506";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+  1 package built:
+
+- difftastic
