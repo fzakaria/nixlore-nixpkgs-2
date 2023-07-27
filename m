@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixci: init at 0.1.3
-Date: Thu, 27 Jul 2023 12:38:18 +0000
-Message-ID: <244487.merged.1690461498@nixpkgs.nixlore.dev>
-In-Reply-To: <244487@nixpkgs.nixlore.dev>
-References: <244487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lxd: 5.15 -> 5.16, update URLs and statically compile tools
+Date: Thu, 27 Jul 2023 14:28:43 +0000
+Message-ID: <244348.r1549993649@nixpkgs.nixlore.dev>
+In-Reply-To: <244348@nixpkgs.nixlore.dev>
+References: <244348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244487
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244348#pullrequestreview-1549993649
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 478c0fd0a450d887dbb6198d813d489832638aa1.
+Approved.
+
+Thank you!
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
