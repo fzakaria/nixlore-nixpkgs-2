@@ -1,24 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wttrbar: init at 0.3.2
-Date: Thu, 27 Jul 2023 17:36:54 +0000
-Message-ID: <245546.rc1276613115@nixpkgs.nixlore.dev>
-In-Reply-To: <245546.patch.9f8b5828509c@nixpkgs.nixlore.dev>
-References: <245546@nixpkgs.nixlore.dev> <245546.patch.9f8b5828509c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-manager: 2.1.2 -> 2.2.2
+Date: Thu, 27 Jul 2023 17:56:20 +0000
+Message-ID: <245442.r1550447713@nixpkgs.nixlore.dev>
+In-Reply-To: <245442@nixpkgs.nixlore.dev>
+References: <245442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245546#discussion_r1276613115
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245442#pullrequestreview-1550447713
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/wttrbar/default.nix b/pkgs/applications/misc/wttrbar/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, rustPlatform
-> +, darwin
-> +, stdenv
+Approved.
 
-```suggestion
-```
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
