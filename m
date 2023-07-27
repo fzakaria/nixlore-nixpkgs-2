@@ -1,46 +1,48 @@
-From: "raja" <raja@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] tilt: 0.33.1 -> 0.33.3
-Date: Thu, 27 Jul 2023 11:01:40 +0000
-Message-ID: <245714@nixpkgs.nixlore.dev>
+Subject: Mounting error for HDD (ntfs)
+Date: Thu, 27 Jul 2023 11:04:52 +0000
+Message-ID: <245715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245714
-X-GitHub-Login: raja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245715
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meta.description for tilt is: Local development tool to manage your developer instance when your team deploys to Kubernetes in production
+### Describe the bug
+Following the transition from NixOS stable to NixOS unstable, I encountered an issue when attempting to access my NTFS HDD. Remarkably, ntfs3g worked flawlessly before the switch to the unstable channel.
 
-meta.homepage for tilt is: https://tilt.dev/
+### Error
+Error mounting /dev/sda1 at /run/media/user/HDD EXT.:wrong fs type, bad option, bad superblock on /dev/sda1, missing codepage or helper program, or other error.
 
-###### Description of changes
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1.  Switch from NixOS stable to unstable.
+2.  Try to access an NTFS HDD.
 
-https://github.com/tilt-dev/tilt/compare/v0.33.1...v0.33.3
+### Expected behavior
+Opening the HDD (with write permissions) without encountering issues.
 
-###### Things done
+### Additional context
+**```boot.supportedFilesystems = [ "ntfs" ];```** does not work as a solution.
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+### Notify maintainers
 
-cc @anton-dessiatov for testing.
+@dezgeg 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - host os: `Linux 6.4.4, NixOS, 23.11 (Tapir), 23.11pre507322.b12803b6d90`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos"`
+ - channels(user): `"home-manager-23.05.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245714
-base-commit: e1d80a357d5b64ac0453f6d1fbda764c3852393d
+GitHub: https://github.com/NixOS/nixpkgs/issues/245715
