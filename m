@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debian-devscripts: update `platforms` to `platforms.unix`
-Date: Thu, 27 Jul 2023 17:36:47 +0000
-Message-ID: <245747.merged.1690479407@nixpkgs.nixlore.dev>
-In-Reply-To: <245747@nixpkgs.nixlore.dev>
-References: <245747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "pkgs.formats.toml: fix TOML semantics by upgrading tomlkit"
+Date: Thu, 27 Jul 2023 17:43:47 +0000
+Message-ID: <245763.r1550428101@nixpkgs.nixlore.dev>
+In-Reply-To: <245763@nixpkgs.nixlore.dev>
+References: <245763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245747
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245763#pullrequestreview-1550428101
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 869d0f85f2022ca7ddd045735e0a6c5903ad2898.
+Approved.
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
