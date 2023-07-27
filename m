@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.aiohomekit: 2.6.10 -> 2.6.11
-Date: Thu, 27 Jul 2023 09:29:57 +0000
-Message-ID: <245341.merged.1690450197@nixpkgs.nixlore.dev>
-In-Reply-To: <245341@nixpkgs.nixlore.dev>
-References: <245341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] dnsrecon: 1.1.4 -> 1.1.5
+Date: Thu, 27 Jul 2023 09:31:29 +0000
+Message-ID: <245348.rc1276014023@nixpkgs.nixlore.dev>
+In-Reply-To: <245348.rc1274736336@nixpkgs.nixlore.dev>
+References: <245348@nixpkgs.nixlore.dev> <245348.rc1274736336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245341
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245348#discussion_r1276014023
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd3aa60aa55540d19431c5b55e9fc55ca16a3187.
+> diff --git a/pkgs/tools/security/dnsrecon/default.nix b/pkgs/tools/security/dnsrecon/default.nix
+> @@ -41,3 +47,4 @@ python3.pkgs.buildPythonApplication rec {
+>      maintainers = with maintainers; [ c0bw3b fab ];
+>    };
+>  }
+> +
+
+can you remove it again? It should be good to go after that.
