@@ -1,17 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: Add rfc42 settings option
-Date: Thu, 27 Jul 2023 13:00:28 +0000
-Message-ID: <244626.c1653576822@nixpkgs.nixlore.dev>
-In-Reply-To: <244626@nixpkgs.nixlore.dev>
-References: <244626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
+Date: Thu, 27 Jul 2023 13:21:12 +0000
+Message-ID: <244694.rc1276273656@nixpkgs.nixlore.dev>
+In-Reply-To: <244694.rc1275546236@nixpkgs.nixlore.dev>
+References: <244694@nixpkgs.nixlore.dev> <244694.rc1275546236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244626#issuecomment-1653576822
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694#discussion_r1276273656
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you be ok with the change if the docstring were more explicit that usually using the other options (which assemble a Caddyfile) is preferred?
+> diff --git a/pkgs/servers/knxd/default.nix b/pkgs/servers/knxd/default.nix
+> @@ -0,0 +1,49 @@
+> +{ lib, stdenv, fetchFromGitHub, buildPackages
+> +, autoreconfHook, pkg-config, indent, perl
+> +, argp-standalone, fmt, libev
+> +, withSystemd ? stdenv.isLinux, systemd
+> +, withUsb ? stdenv.isLinux, libusb1
 
-Yeah, I guess that could work and would be fine with me :)
+It fails on darwin with libusb enabled:
+```sh
+knxd> checking for libusb-1.0 >= 1.0.9 ... yes
+knxd> configure: error: not all needed functions for USB backend available
+```
