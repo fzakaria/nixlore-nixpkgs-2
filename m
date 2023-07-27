@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add meta.mainProgram to writeCBin, add tests
-Date: Thu, 27 Jul 2023 08:41:59 +0000
-Message-ID: <245524.c1653168117@nixpkgs.nixlore.dev>
-In-Reply-To: <245524@nixpkgs.nixlore.dev>
-References: <245524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: handle typeless options in mergeModules
+Date: Thu, 27 Jul 2023 08:55:03 +0000
+Message-ID: <245271.r1549339595@nixpkgs.nixlore.dev>
+In-Reply-To: <245271@nixpkgs.nixlore.dev>
+References: <245271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245524#issuecomment-1653168117
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245271#pullrequestreview-1549339595
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #245684
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
