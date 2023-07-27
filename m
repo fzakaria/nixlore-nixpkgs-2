@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloodhound: init at 4.3.1
-Date: Wed, 26 Jul 2023 18:13:08 +0000
-Message-ID: <242534.r1548336078@nixpkgs.nixlore.dev>
-In-Reply-To: <242534@nixpkgs.nixlore.dev>
-References: <242534@nixpkgs.nixlore.dev>
+Subject: Re: Module request: inadyn
+Date: Thu, 27 Jul 2023 06:17:00 +0000
+Message-ID: <242330.c1652975718@nixpkgs.nixlore.dev>
+In-Reply-To: <242330@nixpkgs.nixlore.dev>
+References: <242330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242534#pullrequestreview-1548336078
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242330#issuecomment-1652975718
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Binary provenance should be indicated explicitly.
+Well, so far I called ddclient with cron, since the machine running will not easil see altered public IP change. I tried to use inadyn but can't get it to work with desec.io / dedyn.io.
