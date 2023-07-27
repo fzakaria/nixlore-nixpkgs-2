@@ -1,136 +1,86 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mastodon: use fetchFromGitHub, fix shellcheck hints
-Date: Thu, 27 Jul 2023 18:41:52 +0000
-Message-ID: <245770.patch.b766372f8aee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mastodon: add runHooks
+Date: Thu, 27 Jul 2023 18:41:53 +0000
+Message-ID: <245770.patch.c8d25fb350e6@nixpkgs.nixlore.dev>
 In-Reply-To: <245770@nixpkgs.nixlore.dev>
 References: <245770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245770/commits/b766372f8aeeb8d4aa633156e282814917e6d219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245770/commits/c8d25fb350e655f9803111c78a8b3cde2bd65155
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0000005ec61c166d27aedc3195b189886a0118c3)
----
- pkgs/servers/mastodon/update.nix |  7 +++--
- pkgs/servers/mastodon/update.sh  | 44 +++++++++++++++++---------------
- 2 files changed, 27 insertions(+), 24 deletions(-)
+This makes constructing overrides easier
 
-diff --git a/pkgs/servers/mastodon/update.nix b/pkgs/servers/mastodon/update.nix
-index 1bd557a74a5b..f9dc8db3980a 100644
---- a/pkgs/servers/mastodon/update.nix
-+++ b/pkgs/servers/mastodon/update.nix
-@@ -1,17 +1,16 @@
--{ pkgs
--, runCommand
-+{ runCommand
- , lib
- , makeWrapper
- , yarn2nix
- , bundix
- , coreutils
- , diffutils
--, nix-prefetch-git
-+, nix-prefetch-github
- , gnused
- , jq
- }:
- let
--  binPath = lib.makeBinPath [ yarn2nix bundix coreutils diffutils nix-prefetch-git gnused jq ];
-+  binPath = lib.makeBinPath [ yarn2nix bundix coreutils diffutils nix-prefetch-github gnused jq ];
- in
- runCommand "mastodon-update-script"
- {
-diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
-index 3a0686a72158..7b4d97fd1397 100755
---- a/pkgs/servers/mastodon/update.sh
-+++ b/pkgs/servers/mastodon/update.sh
-@@ -1,15 +1,21 @@
- #!/usr/bin/env bash
- set -e
+(cherry picked from commit 74ca55400e6c559ce2452bb39b0b3c9e83d3abb1)
+---
+ pkgs/servers/mastodon/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index 8f34d284df21..422b3e2be5c5 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -52,6 +52,8 @@ stdenv.mkDerivation rec {
+     NODE_ENV = "production";
  
--URL=https://github.com/mastodon/mastodon.git
-+OWNER=mastodon
-+REPO=mastodon
+     buildPhase = ''
++      runHook preBuild
++
+       export HOME=$PWD
+       # This option is needed for openssl-3 compatibility
+       # Otherwise we encounter this upstream issue: https://github.com/mastodon/mastodon/issues/17924
+@@ -79,13 +81,19 @@ stdenv.mkDerivation rec {
+       brotli --best --keep ~/public/packs/report.html
+       find ~/public/assets -type f -regextype posix-extended -iregex '.*\.(css|js|json|html)' \
+         -exec brotli --best --keep {} ';'
++
++      runHook postBuild
+     '';
  
- POSITIONAL=()
- while [[ $# -gt 0 ]]; do
-     key="$1"
- 
-     case $key in
--        --url)
--            URL="$2"
-+        --owner)
-+            OWNER="$2"
-+            shift # past argument
-+            shift # past value
-+            ;;
-+        --repo)
-+            REPO="$2"
-             shift # past argument
-             shift # past value
-             ;;
-@@ -36,13 +42,11 @@ while [[ $# -gt 0 ]]; do
- done
- 
- if [[ -z "$VERSION" || -n "$POSITIONAL" ]]; then
--    echo "Usage: update.sh [--url URL] --ver VERSION [--rev REVISION] [--patches PATCHES]"
--    echo "URL may be any path acceptable to 'git clone' and VERSION the"
--    echo "semantic version number.  If VERSION is not a revision acceptable to"
--    echo "'git checkout', you must provide one in REVISION.  If URL is not"
--    echo "provided, it defaults to https://github.com/mastodon/mastodon.git."
--    echo "PATCHES, if provided, should be one or more Nix expressions"
--    echo "separated by spaces."
-+    echo "Usage: update.sh [--owner OWNER] [--repo REPO] --ver VERSION [--rev REVISION] [--patches PATCHES]"
-+    echo "OWNER and repo must be paths on github."
-+    echo "If VERSION is not a revision acceptable to 'git checkout', you must provide one in REVISION."
-+    echo "If OWNER and REPO are not provided, it defaults they default to mastodon and mastodon."
-+    echo "PATCHES, if provided, should be one or more Nix expressions separated by spaces."
-     exit 1
- fi
- 
-@@ -57,7 +61,7 @@ TARGET_DIR="$PWD"
- WORK_DIR=$(mktemp -d)
- 
- # Check that working directory was created.
--if [[ ! "$WORK_DIR" || ! -d "$WORK_DIR" ]]; then
-+if [[ -z "$WORK_DIR" || ! -d "$WORK_DIR" ]]; then
-     echo "Could not create temporary directory"
-     exit 1
- fi
-@@ -70,19 +74,19 @@ function cleanup {
- }
- trap cleanup EXIT
- 
--echo "Fetching source code $REVISION from $URL"
--JSON=$(nix-prefetch-git --url "$URL" --rev "$REVISION"  2> $WORK_DIR/nix-prefetch-git.out)
--SHA=$(echo $JSON | jq -r .sha256)
--FETCHED_SOURCE_DIR=$(grep '^path is' $WORK_DIR/nix-prefetch-git.out | sed 's/^path is //')
-+echo "Fetching source code $REVISION"
-+JSON=$(nix-prefetch-github "$OWNER" "$REPO" --rev "$REVISION"  2> $WORK_DIR/nix-prefetch-git.out)
-+SHA=$(echo "$JSON" | jq -r .sha256)
- 
- echo "Creating version.nix"
--echo \"$VERSION\" | sed 's/^"v/"/' > version.nix
-+echo "\"$VERSION\"" | sed 's/^"v/"/' > version.nix
- 
- cat > source.nix << EOF
- # This file was generated by pkgs.mastodon.updateScript.
--{ fetchgit, applyPatches }: let
--  src = fetchgit {
--    url = "$URL";
-+{ fetchFromGitHub, applyPatches }: let
-+  src = fetchFromGitHub {
-+    owner = "mastodon";
-+    repo = "mastodon";
-     rev = "$REVISION";
-     sha256 = "$SHA";
+     installPhase = ''
++      runHook preInstall
++
+       mkdir -p $out/public
+       cp -r node_modules $out/node_modules
+       cp -r public/assets $out/public
+       cp -r public/packs $out/public
++
++      runHook postInstall
+     '';
    };
-@@ -95,4 +99,4 @@ SOURCE_DIR="$(nix-build --no-out-link -E '(import <nixpkgs> {}).callPackage ./so
  
- echo "Creating gemset.nix"
- bundix --lockfile="$SOURCE_DIR/Gemfile.lock" --gemfile="$SOURCE_DIR/Gemfile"
--echo "" >> $TARGET_DIR/gemset.nix  # Create trailing newline to please EditorConfig checks
-+echo "" >> "$TARGET_DIR/gemset.nix"  # Create trailing newline to please EditorConfig checks
+@@ -93,6 +101,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ mastodonGems nodejs-slim ];
+ 
+   buildPhase = ''
++    runHook preBuild
++
+     ln -s $mastodonModules/node_modules node_modules
+     ln -s $mastodonModules/public/assets public/assets
+     ln -s $mastodonModules/public/packs public/packs
+@@ -125,6 +135,8 @@ stdenv.mkDerivation rec {
+     rm -rf log
+     ln -s /var/log/mastodon log
+     ln -s /tmp tmp
++
++    runHook postBuild
+   '';
+ 
+   installPhase = let
+@@ -133,9 +145,13 @@ stdenv.mkDerivation rec {
+       ${nodejs-slim}/bin/node ./streaming
+     '';
+   in ''
++    runHook preInstall
++
+     mkdir -p $out
+     cp -r * $out/
+     ln -s ${run-streaming} $out/run-streaming.sh
++
++    runHook postInstall
+   '';
+ 
+   passthru = {
