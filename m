@@ -1,38 +1,52 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlcl: 22.4.0.342.1212 -> 23.2.0.178.1027
-Date: Thu, 27 Jul 2023 14:42:54 +0000
-Message-ID: <245748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlcl: 22.4.0.342.1212 -> 23.2.0.178.1027
+Date: Thu, 27 Jul 2023 14:42:55 +0000
+Message-ID: <245748.patch.080b5682193f@nixpkgs.nixlore.dev>
+In-Reply-To: <245748@nixpkgs.nixlore.dev>
+References: <245748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245748/commits/080b5682193fa3d2eca5fa0085e359e3f28e97c6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245748
-base-commit: 018e7bbe2c0ded26caa6ad64e7b37f7ca5d4700b
+ pkgs/development/tools/database/sqlcl/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/tools/database/sqlcl/default.nix b/pkgs/development/tools/database/sqlcl/default.nix
+index ccf3bd4a23d3..67d905ae0565 100644
+--- a/pkgs/development/tools/database/sqlcl/default.nix
++++ b/pkgs/development/tools/database/sqlcl/default.nix
+@@ -1,17 +1,12 @@
+ { lib, stdenv, makeWrapper, requireFile, unzip, jdk }:
+ 
+-let
+-  version = "22.4.0.342.1212";
+-  fileVersion = "1032835-01";
+-in
+-  stdenv.mkDerivation {
+-
+-  inherit version;
++stdenv.mkDerivation rec {
+   pname = "sqlcl";
++  version = "23.2.0.178.1027";
+ 
+   src = requireFile rec {
+     url = "https://www.oracle.com/database/sqldeveloper/technologies/sqlcl/download/";
+-    name = "V${fileVersion}.zip";
++    name = "sqlcl-${version}.zip";
+     message = ''
+       This Nix expression requires that ${name} already be part of the store. To
+       obtain it you need to
+@@ -37,7 +32,7 @@ in
+ 
+         nix-prefetch-url --type sha256 file:///path/to/${name}
+     '';
+-    sha256 = "0i4xsj502s465fgmlcqn80r8rqzr11mv74x9fzrlbqmkkh5c782k";
++    hash = "sha256-wGqLlV88yYJrVblKzeG6VerfsEgCi1JQd49ONZmUB4Y=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper unzip ];
