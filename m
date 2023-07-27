@@ -1,40 +1,91 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <sam@jurabio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.flax: fix build
-Date: Thu, 27 Jul 2023 21:18:52 +0000
-Message-ID: <245792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.tensorstore: init at 0.1.40
+Date: Thu, 27 Jul 2023 21:18:53 +0000
+Message-ID: <245792.patch.46388074bef0@nixpkgs.nixlore.dev>
+In-Reply-To: <245792@nixpkgs.nixlore.dev>
+References: <245792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245792/commits/46388074bef0736c8b5598d5efc8f50134f6653d
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes the flax build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245792
-base-commit: e0d40b94732d0a077ea8e409d394bcd36750584e
+ .../python-modules/tensorstore/default.nix    | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tensorstore/default.nix
+
+diff --git a/pkgs/development/python-modules/tensorstore/default.nix b/pkgs/development/python-modules/tensorstore/default.nix
+new file mode 100644
+index 000000000000..fdb5725372e6
+--- /dev/null
++++ b/pkgs/development/python-modules/tensorstore/default.nix
+@@ -0,0 +1,52 @@
++{ autoPatchelfHook
++, buildPythonPackage
++, fetchPypi
++, lib
++, numpy
++, python
++, stdenv
++}:
++
++let
++  pythonVersionNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
++  systemToPlatform = {
++    "x86_64-linux" = "manylinux_2_17_x86_64.manylinux2014_x86_64";
++    "aarch64-darwin" = "macosx_11_0_arm64";
++  };
++  hashes = {
++    "310-x86_64-linux" = "sha256-Zuy2zBLV950CMbdtpLNpIWqnXHw2jkjrZG48eGtm42w=";
++    "311-x86_64-linux" = "sha256-Bg5j8QB5z8Ju4bEQsZDojJHTJ4UoQF1pkd4ma83Sc/s=";
++    "310-aarch64-darwin" = "sha256-6Tta4ru1TnobFa4FXWz8fm9rAxF0G09Y2Pj/KaQPVnE=";
++    "311-aarch64-darwin" = "sha256-Sb0tv9ZPQJ4n9b0ybpjJWpreQPZvSC5Sd7CXuUwHCn0=";
++  };
++in
++buildPythonPackage rec {
++  pname = "tensorstore";
++  version = "0.1.40";
++  format = "wheel";
++
++  # The source build involves some wonky Bazel stuff.
++  src = fetchPypi {
++    inherit pname version;
++    format = "wheel";
++    python = "cp${pythonVersionNoDot}";
++    abi = "cp${pythonVersionNoDot}";
++    dist = "cp${pythonVersionNoDot}";
++    platform = systemToPlatform.${stdenv.system} or (throw "unsupported system");
++    hash = hashes."${pythonVersionNoDot}-${stdenv.system}" or (throw "unsupported system/python version combination");
++  };
++
++  nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
++
++  propagatedBuildInputs = [ numpy ];
++
++  pythonImportsCheck = [ "tensorstore" ];
++
++  meta = with lib; {
++    description = "Library for reading and writing large multi-dimensional arrays";
++    homepage = "https://google.github.io/tensorstore";
++    changelog = "https://github.com/google/tensorstore/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 088b79d86c37..6e3c2f015d51 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12424,6 +12424,8 @@ self: super: with self; {
+ 
+   tensorrt = callPackage ../development/python-modules/tensorrt { };
+ 
++  tensorstore = callPackage ../development/python-modules/tensorstore { };
++
+   tellduslive = callPackage ../development/python-modules/tellduslive { };
+ 
+   termcolor = callPackage ../development/python-modules/termcolor { };
