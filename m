@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ciao: 1.22.0-m1 -> 1.22.0-m7
-Date: Thu, 27 Jul 2023 00:49:12 +0000
-Message-ID: <245633.patch.9232c1ce1528@nixpkgs.nixlore.dev>
-In-Reply-To: <245633@nixpkgs.nixlore.dev>
-References: <245633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wl-clipboard: 2.1.0 -> 2.2.0
+Date: Thu, 27 Jul 2023 00:51:57 +0000
+Message-ID: <245631.rc1275617333@nixpkgs.nixlore.dev>
+In-Reply-To: <245631.patch.5865a4932fc6@nixpkgs.nixlore.dev>
+References: <245631@nixpkgs.nixlore.dev> <245631.patch.5865a4932fc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245633/commits/9232c1ce1528e97f4a3e27610033c569a27c9456
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245631#discussion_r1275617333
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ciao/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/wayland/wl-clipboard/default.nix b/pkgs/tools/wayland/wl-clipboard/default.nix
+> @@ -11,13 +11,13 @@
+> [...]
+> +  version = "2.2.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "bugaevc";
+>      repo = "wl-clipboard";
+>      rev = "v${version}";
+> -    sha256 = "sha256-lqtLHLsSChWcYWsfFigj0Xveo9doAr7G31fRSaxm0Lw=";
+> +    sha256 = "sha256-L4k2jOZ2YtkFpDs2+LAUElYl5aNSC42QxkbMNJ2ZhWQ=";
 
-diff --git a/pkgs/development/compilers/ciao/default.nix b/pkgs/development/compilers/ciao/default.nix
-index 171419a39e80..bc85f6e1009f 100644
---- a/pkgs/development/compilers/ciao/default.nix
-+++ b/pkgs/development/compilers/ciao/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ciao";
--  version = "1.22.0-m1";
-+  version = "1.22.0-m7";
-   src = fetchFromGitHub {
-     owner = "ciao-lang";
-     repo = "ciao";
-     rev = "v${version}";
--    sha256 = "sha256-p7QNSsDI8hVMPPfkX3PNjJo01hsPGKZ7jMR9Kmj2qxY=";
-+    sha256 = "sha256-5LX+NVDAtdffQeLTD4Camp5aNm0K3Cwmavh7OF5XcZU=";
-   };
- 
-   configurePhase = ''
+```suggestion
+    hash = "sha256-L4k2jOZ2YtkFpDs2+LAUElYl5aNSC42QxkbMNJ2ZhWQ=";
+```
