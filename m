@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "res0nat0r" <res0nat0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovmf: add support for 4MB flash image
-Date: Thu, 27 Jul 2023 02:36:59 +0000
-Message-ID: <244346.c1652825931@nixpkgs.nixlore.dev>
-In-Reply-To: <244346@nixpkgs.nixlore.dev>
-References: <244346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: M4i -> M5b
+Date: Thu, 27 Jul 2023 02:58:19 +0000
+Message-ID: <244225.c1652839311@nixpkgs.nixlore.dev>
+In-Reply-To: <244225@nixpkgs.nixlore.dev>
+References: <244225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244346#issuecomment-1652825931
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244225#issuecomment-1652839311
+X-GitHub-Login: res0nat0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Sounds good to me. 😎 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2472
+Maybe the original authors intent was just to flag this app as alpha quality, but the release names slightly differing from the original naming scheme seems a bit confusing.
