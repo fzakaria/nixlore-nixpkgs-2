@@ -1,17 +1,31 @@
-From: "luizribeiro" <luizribeiro@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats.toml: fix TOML semantics by upgrading tomlkit
-Date: Thu, 27 Jul 2023 01:33:23 +0000
-Message-ID: <245440.c1652784268@nixpkgs.nixlore.dev>
-In-Reply-To: <245440@nixpkgs.nixlore.dev>
-References: <245440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bentoml: init at 1.0.22
+Date: Thu, 27 Jul 2023 01:38:55 +0000
+Message-ID: <245377.rc1275639249@nixpkgs.nixlore.dev>
+In-Reply-To: <245377.patch.b79b3bbcf6af@nixpkgs.nixlore.dev>
+References: <245377@nixpkgs.nixlore.dev> <245377.patch.b79b3bbcf6af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440#issuecomment-1652784268
-X-GitHub-Login: luizribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245377#discussion_r1275639249
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After discussing this upstream on https://github.com/sdispater/tomlkit/issues/305, it turns out that `poetry-core` should not depend on `tomlkit`. `poetry-core` has no dependencies on other libraries and should be used to build `tomlkit` instead of `poetry`.
+> diff --git a/pkgs/development/python-modules/bentoml/default.nix b/pkgs/development/python-modules/bentoml/default.nix
+> @@ -0,0 +1,195 @@
+> [...]
+> +    pillow
+> +    fastapi
+> +    starlette
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Build Production-Grade AI Applications";
+> +    homepage = "https://github.com/bentoml/BentoML";
 
-I've updated this PR accordingly.
+```suggestion
+    homepage = "https://github.com/bentoml/BentoML";
+    changelog = "https://github.com/bentoml/BentoML/releases/tag/v${version}";
+```
+Would you please add meta.changelog for future updates?
