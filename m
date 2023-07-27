@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mkdocs-git-revision-date-localized-plugin: init at 1.2.0
-Date: Thu, 27 Jul 2023 23:10:37 +0000
-Message-ID: <242851.rc1276914853@nixpkgs.nixlore.dev>
+Date: Thu, 27 Jul 2023 23:12:08 +0000
+Message-ID: <242851.rc1276916234@nixpkgs.nixlore.dev>
 In-Reply-To: <242851.patch.821a77962d87@nixpkgs.nixlore.dev>
 References: <242851@nixpkgs.nixlore.dev> <242851.patch.821a77962d87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242851#discussion_r1276914853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242851#discussion_r1276916234
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/mkdocs-git-revision-date-localized-plugin/default.nix b/pkgs/development/python-modules/mkdocs-git-revision-date-localized-plugin/default.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
 > +    gitpython
 > +    mkdocs
 > +    pytz
 > +  ];
 > +
+> +  pythonImportsCheck = [ "mkdocs_git_revision_date_localized_plugin" ];
+> +
+> +  meta = with lib; {
 
-Please add `pytestCheckHook` to `nativeCheckInputs` or `doCheck = false` with a comment.
+How about adding `meta.changelog`?
+It's helpful for future updates.
