@@ -1,23 +1,27 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker fails to run containers
-Date: Thu, 27 Jul 2023 18:56:43 +0000
-Message-ID: <244159.c1654249550@nixpkgs.nixlore.dev>
-In-Reply-To: <244159@nixpkgs.nixlore.dev>
-References: <244159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fonts: rename fonts.fonts option to fonts.packages, other cleanups
+Date: Thu, 27 Jul 2023 19:06:09 +0000
+Message-ID: <244332.rc1276711744@nixpkgs.nixlore.dev>
+In-Reply-To: <244332.rc1273476618@nixpkgs.nixlore.dev>
+References: <244332@nixpkgs.nixlore.dev> <244332.rc1273476618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244159#issuecomment-1654249550
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244332#discussion_r1276711744
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still broken for me on release-23.05, after a `nix flake update` (nixos.verison 23.05.20230727.9462344), even though it seems like this has been backported.
+> diff --git a/nixos/modules/config/fonts/packages.nix b/nixos/modules/config/fonts/packages.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +let
+> +  cfg = config.fonts;
+> +in
+> +{
+> +  imports = [
+> +    (lib.mkRemovedOptionModule [ "fonts" "enableCoreFonts" ] "Use fonts.packages = [ pkgs.corefonts ]; instead.")
+> +    (lib.mkRenamedOptionModule [ "fonts" "enableDefaultFonts " ] [ "fonts" "enableDefaultPackages" ])
 
-```
-# docker compose up
-[+] Building 0.0s (0/0)
-http: invalid Host header
-```
-
-EDIT: Looks like it might be a docker vs docker compose issue, `docker run hello-world` works.
+@linuxmobile https://github.com/NixOS/nixpkgs/pull/245380 or do you mean something else?
