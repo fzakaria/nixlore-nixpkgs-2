@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Large binaries in the dev output of the linux kernel
-Date: Tue, 25 Jul 2023 21:32:11 +0000
-Message-ID: <240765.c1650590578@nixpkgs.nixlore.dev>
-In-Reply-To: <240765@nixpkgs.nixlore.dev>
-References: <240765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.13p3 -> 1.9.14p3
+Date: Thu, 27 Jul 2023 02:09:11 +0000
+Message-ID: <240681.c1652808853@nixpkgs.nixlore.dev>
+In-Reply-To: <240681@nixpkgs.nixlore.dev>
+References: <240681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240765#issuecomment-1650590578
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240681#issuecomment-1652808853
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That commit, and its grandparent 7de3f08ce38aca9fddb5db7bcb7741fd389be9ef, have caused a great deal of suffering.
-
-Unfortunately they were followed by a massive refactoring in f521f4613355f8628fe378dad4c41d3fd8886966.  Reverting anything prior to that commit is extremely labor-intensive.
+The upstream bug was fixed. Cherry-picked the patch since there's no immediate plans to include it in a patch release (it's a minor bug that's unlikely to have impacted much other than us), this should be ready to review/merge when ofborg is happy.
