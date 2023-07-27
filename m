@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats.toml: fix TOML semantics by upgrading tomlkit
-Date: Thu, 27 Jul 2023 19:00:05 +0000
-Message-ID: <245440.c1654253356@nixpkgs.nixlore.dev>
-In-Reply-To: <245440@nixpkgs.nixlore.dev>
-References: <245440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave-kernel: fix broken logo path and modernize meta
+Date: Thu, 27 Jul 2023 19:19:39 +0000
+Message-ID: <245339.c1654374842@nixpkgs.nixlore.dev>
+In-Reply-To: <245339@nixpkgs.nixlore.dev>
+References: <245339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440#issuecomment-1654253356
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245339#issuecomment-1654374842
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like pylint is aware of this problem: https://github.com/pylint-dev/pylint/pull/8633
+> This PR fixes it and also modernizes the `meta` field slightly.
+
+This is nonsense, it does not matter if meta is using with lib or not and neither is more modern than the other.
