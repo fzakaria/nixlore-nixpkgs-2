@@ -1,17 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Tillerino" <Tillerino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubo: 0.20.0 -> 0.21.0
-Date: Thu, 27 Jul 2023 17:18:36 +0000
-Message-ID: <241481.r1550390159@nixpkgs.nixlore.dev>
-In-Reply-To: <241481@nixpkgs.nixlore.dev>
-References: <241481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhall-yaml: add package
+Date: Thu, 27 Jul 2023 17:27:28 +0000
+Message-ID: <241093.c1654074309@nixpkgs.nixlore.dev>
+In-Reply-To: <241093@nixpkgs.nixlore.dev>
+References: <241093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241481#pullrequestreview-1550390159
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241093#issuecomment-1654074309
+X-GitHub-Login: Tillerino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+@ehmry Hi. I saw that you took care of a different Dhall-related PR. I can't assign PRs or anything. Would you mind taking a look?
