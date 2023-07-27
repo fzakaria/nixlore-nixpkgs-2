@@ -1,38 +1,37 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetype: pkgsCross.mingwW64.pkg-config doesn't build
-Date: Thu, 27 Jul 2023 19:40:10 +0000
-Message-ID: <245775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetype: pkgsCross.mingwW64.pkg-config doesn't build
+Date: Thu, 27 Jul 2023 19:40:11 +0000
+Message-ID: <245775.patch.0c33a7cd3e77@nixpkgs.nixlore.dev>
+In-Reply-To: <245775@nixpkgs.nixlore.dev>
+References: <245775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245775/commits/0c33a7cd3e774ed4fa20d78fdc20e05c08ea0b22
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245775
-base-commit: 78faafa6e6684acd1ec9770161a85d3b83caf7c5
+ pkgs/development/libraries/freetype/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
+index 850709660868..d96b0e14013c 100644
+--- a/pkgs/development/libraries/freetype/default.nix
++++ b/pkgs/development/libraries/freetype/default.nix
+@@ -61,10 +61,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
+-  postInstall = glib.flattenInclude + ''
++  postInstall = glib.flattenInclude
++    # pkgsCross.mingwW64.pkg-config doesn't build
++    # makeWrapper doesn't cross-compile to windows #120726
++    + lib.optionalString (!stdenv.hostPlatform.isMinGW) ''
+     substituteInPlace $dev/bin/freetype-config \
+       --replace ${buildPackages.pkg-config} ${pkgsHostHost.pkg-config}
+-  '' + lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+ 
+     wrapProgram "$dev/bin/freetype-config" \
+       --set PKG_CONFIG_PATH "$PKG_CONFIG_PATH:$dev/lib/pkgconfig"
