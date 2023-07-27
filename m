@@ -1,29 +1,44 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nvmd" <nvmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-23.05] linuxPackages.nvidiaPackages.*: update to latest version
-Date: Thu, 27 Jul 2023 03:43:10 +0000
-Message-ID: <245653.c1652864590@nixpkgs.nixlore.dev>
-In-Reply-To: <245653@nixpkgs.nixlore.dev>
-References: <245653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] czkawka: fix build and check on darwin
+Date: Thu, 27 Jul 2023 04:15:13 +0000
+Message-ID: <245655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245653#issuecomment-1652864590
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245655
+X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The remaining diff between this and master:
-```diff
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 8825c5f39b3e..254a02f1f0c1 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -18,6 +18,8 @@ let
-     else a;
- in
- rec {
-+  mkDriver = generic;
-+
-   # Official Unix Drivers - https://www.nvidia.com/en-us/drivers/unix/
-   # Branch/Maturity data - http://people.freedesktop.org/~aplattner/nvidia-versions.txt
-```
+###### Description of changes
+
+Fix build and check phases on darwin
+- added build (link) dependency on `darwin.apple_sdk.frameworks.Foundation` for `i18n-embed-fl`
+- `xfvb-run` is present only on linux, `doCheck` now reflects the official project's workflows:
+  - https://github.com/qarmin/czkawka/blob/6.0.0/.github/workflows/linux_gui.yml
+  - https://github.com/qarmin/czkawka/blob/6.0.0/.github/workflows/mac.yml
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245655
+base-commit: 4e9f191620ef263f417984bb28e4aea63b4bd500
