@@ -1,71 +1,43 @@
-From: "Sergey Kazenyuk" <kazenyuk@pm.me>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] czkawka: fix build and check on darwin
-Date: Thu, 27 Jul 2023 04:15:14 +0000
-Message-ID: <245655.patch.3f42dcce7d30@nixpkgs.nixlore.dev>
-In-Reply-To: <245655@nixpkgs.nixlore.dev>
-References: <245655@nixpkgs.nixlore.dev>
+Subject: Intermittent build failure: json5 timing test
+Date: Thu, 27 Jul 2023 04:21:06 +0000
+Message-ID: <245656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245655/commits/3f42dcce7d305e29b7a6bbbb71734937140cfe65
-X-GitHub-Login: nvmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245656
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/czkawka/default.nix | 7 +++++++
- pkgs/top-level/all-packages.nix     | 4 +++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/misc/czkawka/default.nix b/pkgs/tools/misc/czkawka/default.nix
-index 408e5b9f7bf9..6506101908d0 100644
---- a/pkgs/tools/misc/czkawka/default.nix
-+++ b/pkgs/tools/misc/czkawka/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , rustPlatform
- , fetchFromGitHub
- , pkg-config
-@@ -8,6 +9,7 @@
- , gdk-pixbuf
- , atk
- , gtk4
-+, Foundation
- , wrapGAppsHook4
- , gobject-introspection
- , xvfb-run
-@@ -41,6 +43,8 @@ rustPlatform.buildRustPackage rec {
-     gdk-pixbuf
-     atk
-     gtk4
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    Foundation
-   ];
- 
-   nativeCheckInputs = [
-@@ -53,6 +57,9 @@ rustPlatform.buildRustPackage rec {
-     runHook postCheck
-   '';
- 
-+  doCheck = stdenv.hostPlatform.isLinux
-+          && (stdenv.hostPlatform == stdenv.buildPlatform);
-+
-   passthru.tests.version = testers.testVersion {
-     package = czkawka;
-     command = "czkawka_cli --version";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba142c1e461a..c953b29e4bed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4566,7 +4566,9 @@ with pkgs;
- 
-   cowsay = callPackage ../tools/misc/cowsay { };
- 
--  czkawka = callPackage ../tools/misc/czkawka { };
-+  czkawka = callPackage ../tools/misc/czkawka {
-+    inherit (darwin.apple_sdk.frameworks) Foundation;
-+  };
- 
-   cherrytree = callPackage ../applications/misc/cherrytree { };
- 
+Steps to reproduce the behavior:
+
+1. `nix-build --attr python3Packages.json5 --check`
+
+### Build log
+
+https://gist.github.com/l0b0/7eb402a75380b6415f904b92d0f7de6e
+
+### Additional context
+
+I don't have the time to test against other Python versions. Presumably it should be enough to skip `tests/lib_test.py::TestDumps::test_object_roundtrip` and any other tests using `hypothesis.errors.Flaky`.
+
+### Notify maintainers
+
+@veehaitch 
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.41, NixOS, 23.05 (Stoat), 23.05.2274.6dc93f0daec`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05"`
+ - channels(username): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245656
