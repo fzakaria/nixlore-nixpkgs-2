@@ -1,43 +1,27 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dart-sass: 1.63.3 -> 1.64.1
-Date: Thu, 27 Jul 2023 19:44:43 +0000
-Message-ID: <245776.patch.f2954a87e2f9@nixpkgs.nixlore.dev>
-In-Reply-To: <245776@nixpkgs.nixlore.dev>
-References: <245776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/atuin: fix `database.createLocally`, harden systemd unit
+Date: Thu, 27 Jul 2023 19:48:16 +0000
+Message-ID: <245605.rc1276753496@nixpkgs.nixlore.dev>
+In-Reply-To: <245605.rc1276694485@nixpkgs.nixlore.dev>
+References: <245605@nixpkgs.nixlore.dev> <245605.rc1276694485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245776/commits/f2954a87e2f933f8ab64da95b00dc6bc67feb34c
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245605#discussion_r1276753496
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/dart-sass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+> @@ -73,28 +83,63 @@ in
+> [...]
+>        environment = {
+>          ATUIN_HOST = cfg.host;
+>          ATUIN_PORT = toString cfg.port;
+>          ATUIN_MAX_HISTORY_LENGTH = toString cfg.maxHistoryLength;
+> -        ATUIN_OPEN_REGISTRATION = boolToString cfg.openRegistration;
+> -        ATUIN_DB_URI =  mkIf cfg.database.createLocally "postgresql:///atuin";
+> +        ATUIN_OPEN_REGISTRATION = lib.boolToString cfg.openRegistration;
+> +        ATUIN_DB_URI = cfg.database.uri;
 
-diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
-index e3f37ca5ccdb..3d0a9855bf9f 100644
---- a/pkgs/development/tools/misc/dart-sass/default.nix
-+++ b/pkgs/development/tools/misc/dart-sass/default.nix
-@@ -15,17 +15,17 @@ let
- in
- buildDartApplication rec {
-   pname = "dart-sass";
--  version = "1.63.3";
-+  version = "1.64.1";
- 
-   src = fetchFromGitHub {
-     owner = "sass";
-     repo = pname;
-     rev = version;
--    hash = "sha256-PBFBepG7b5M9LKSQOp7+mVhtwSLgQzUTu3i1055uNBk=";
-+    hash = "sha256-JIw1I60Av5hUSRyqhc4nK5x9gHJcHTUIdYBTfQf8ob4=";
-   };
- 
-   pubspecLockFile = ./pubspec.lock;
--  vendorHash = "sha256-ciJUjkItnwzKH6k8a5zxIbARQAEfg/GJEsKfSaygsXU=";
-+  vendorHash = "sha256-kGeQIlNTHhlIEFH4MdWF5smc9lLg4YHx11bZS4BTPgI=";
- 
-   nativeBuildInputs = [
-     buf
+Before these changes, with `createLocally = false` it would use the defaults in Atuin (SQLite backend, I believe), but with this it will change to a `postgresql://…` that likely isn’t configured, and so it will cease to work. (Please take comment with grain of salt.)
