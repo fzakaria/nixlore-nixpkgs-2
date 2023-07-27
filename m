@@ -1,35 +1,54 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dotnet-sdk: update.sh - fail if determining a nuget hash fails
-Date: Thu, 27 Jul 2023 20:03:04 +0000
-Message-ID: <245780.patch.c4e4ed5cf8fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dotnet-sdk: update.sh - run atomically
+Date: Thu, 27 Jul 2023 20:03:05 +0000
+Message-ID: <245780.patch.4ac2fd1068b5@nixpkgs.nixlore.dev>
 In-Reply-To: <245780@nixpkgs.nixlore.dev>
 References: <245780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245780/commits/c4e4ed5cf8fafd3a78a3562e2e67e6f51225ed72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245780/commits/4ac2fd1068b5577362046fc4d41510a356b959fb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f79c73c2ca8b4d01c78eb1448bd85e9c12405ad8)
+(cherry picked from commit 4217948676306cbbb89a4d63a3c7aff76e8858b6)
 ---
- pkgs/development/compilers/dotnet/update.sh | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/compilers/dotnet/update.sh | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-index 617dfa743327..f42272c51fc9 100755
+index f42272c51fc9..94929b3ae5b9 100755
 --- a/pkgs/development/compilers/dotnet/update.sh
 +++ b/pkgs/development/compilers/dotnet/update.sh
-@@ -64,6 +64,11 @@ generate_package_list() {
-         local url hash
-         url="${nuget_url}${pkg,,}/${version,,}/${pkg,,}.${version,,}.nupkg"
-         hash="$(nix-prefetch-url "$url")"
-+        if [[ -z "$hash" ]]; then
-+            echo "Failed to fetch hash for $url" >&2
-+            exit 1
-+        fi
+@@ -2,7 +2,7 @@
+ #!nix-shell -I nixpkgs=../../../../. -i bash -p curl jq nix gnused
+ # shellcheck shell=bash
+ 
+-set -euo pipefail
++set -Eeuo pipefail
+ 
+ release () {
+   local content="$1"
+@@ -324,6 +324,10 @@ Examples:
+ 
+     channel_version=$(jq -r '."channel-version"' <<< "$content")
+     support_phase=$(jq -r '."support-phase"' <<< "$content")
 +
-         echo "      (fetchNuGet { pname = \"${pkg}\"; version = \"${version}\"; sha256 = \"${hash}\"; })"
-     done
++    result=$(mktemp)
++    trap 'rm -f $result' TERM INT EXIT
++
+     echo "{ buildAspNetCore, buildNetRuntime, buildNetSdk }:
+ 
+ # v$channel_version ($support_phase)
+@@ -346,7 +350,9 @@ $(aspnetcore_packages "${aspnetcore_version}")
+ $(sdk_packages "${runtime_version}")
+     ];
+   };
+-}" > "./versions/${sem_version}.nix"
++}" > "${result}"
++
++    cp "${result}" "./versions/${sem_version}.nix"
+     echo "Generated ./versions/${sem_version}.nix"
+   done
  }
