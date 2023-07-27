@@ -1,31 +1,80 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.tensorstore: specify meta.sourceProvenance
-Date: Thu, 27 Jul 2023 21:18:55 +0000
-Message-ID: <245792.patch.ef573449913f@nixpkgs.nixlore.dev>
-In-Reply-To: <245792@nixpkgs.nixlore.dev>
-References: <245792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] dotnet-sdk: 6.0.411 -> 6.0.412, dotnet-sdk_7: 7.0.305 -> 7.0.306
+Date: Thu, 27 Jul 2023 21:26:22 +0000
+Message-ID: <245780.c1654608299@nixpkgs.nixlore.dev>
+In-Reply-To: <245780@nixpkgs.nixlore.dev>
+References: <245780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245792/commits/ef573449913f7c3c883945aac284b2d036aad2a4
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245780#issuecomment-1654608299
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Scott <github@humanleg.org.uk>
----
- pkgs/development/python-modules/tensorstore/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 245780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/tensorstore/default.nix b/pkgs/development/python-modules/tensorstore/default.nix
-index fdb5725372e6..5e8631062394 100644
---- a/pkgs/development/python-modules/tensorstore/default.nix
-+++ b/pkgs/development/python-modules/tensorstore/default.nix
-@@ -47,6 +47,7 @@ buildPythonPackage rec {
-     homepage = "https://google.github.io/tensorstore";
-     changelog = "https://github.com/google/tensorstore/releases/tag/v${version}";
-     license = licenses.asl20;
-+    sourceProvenance = [ sourceTypes.binaryNativeCode ];
-     maintainers = with maintainers; [ samuela ];
-   };
- }
+  1 package marked as broken and skipped:
+
+- github-runner
+
+  1 package blacklisted:
+
+- tests.writers
+
+  54 packages built:
+
+- ArchiSteamFarm
+- BeatSaberModManager
+- alttpr-opentracker
+- audiobookshelf
+- azure-functions-core-tools
+- boogie (dotnetPackages.Boogie)
+- btcpayserver
+- btcpayserver-altcoins
+- commitizen
+- commitizen.dist
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore (dotnet-aspnetcore_6 ,dotnetCorePackages.aspnetcore_6_0)
+- dotnet-aspnetcore_7 (dotnetCorePackages.aspnetcore_7_0)
+- dotnet-runtime (dotnet-runtime_6 ,dotnetCorePackages.runtime_6_0)
+- dotnet-runtime_7 (dotnetCorePackages.runtime_7_0)
+- dotnet-sdk (dotnet-sdk_6 ,dotnetCorePackages.sdk_6_0)
+- dotnet-sdk_7 (dotnetCorePackages.sdk_7_0)
+- eventstore
+- formula
+- galaxy-buds-client
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.rider
+- kavita
+- lidarr
+- marksman
+- msbuild
+- nbxplorer
+- netcoredbg
+- nuget-to-nix
+- omnisharp-roslyn
+- opentabletdriver
+- osu-lazer
+- pinta
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- radarr
+- readarr
+- roslyn
+- ryujinx
+- scarab
+- slskd
+- space-station-14-launcher
+- tests.dotnet.project-references
+- tone
+- wasabibackend
+- wasabiwallet
+- xivlauncher
