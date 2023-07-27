@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-ui: 0.21.8 -> 0.21.11
-Date: Thu, 27 Jul 2023 01:07:22 +0000
-Message-ID: <245635.patch.7ed6d31f0de0@nixpkgs.nixlore.dev>
-In-Reply-To: <245635@nixpkgs.nixlore.dev>
-References: <245635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.weconnect-mqtt: 0.42.3 -> 0.45.1
+Date: Thu, 27 Jul 2023 01:14:49 +0000
+Message-ID: <245580.r1548838135@nixpkgs.nixlore.dev>
+In-Reply-To: <245580@nixpkgs.nixlore.dev>
+References: <245580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245635/commits/7ed6d31f0de09a1066f6dbc68341dc1776543175
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245580#pullrequestreview-1548838135
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 2ca9261f1f25..83b0c0b39ace 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.21.8";
-+  version = "0.21.11";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-BSLstxiiFUJZLIVqHsAFv20GdXJaq2OucG40+lu5LYU=";
-+    sha256 = "sha256-WC2KZ9geskQtwtWitQTR1GPBHXs/7KWSuZNw7u+gkZA=";
-   };
- 
--  vendorHash = "sha256-R5LhqW6uh7R8/vr60Sy0kVpAaTL3rwh5c4Ix08Rx6Zk=";
-+  vendorHash = "sha256-RgvFbhhvfo4GyimAbUGjdU5DsuqS0pslD/oCmvFrtdg=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
