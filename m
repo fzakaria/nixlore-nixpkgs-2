@@ -1,17 +1,26 @@
-From: "exploitoverload" <exploitoverload@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psudohash: init at unstable-2023-05-15
-Date: Thu, 27 Jul 2023 18:24:26 +0000
-Message-ID: <245421.c1654181908@nixpkgs.nixlore.dev>
-In-Reply-To: <245421@nixpkgs.nixlore.dev>
-References: <245421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/modules/busylight: init
+Date: Thu, 27 Jul 2023 18:54:51 +0000
+Message-ID: <245412.c1654247091@nixpkgs.nixlore.dev>
+In-Reply-To: <245412@nixpkgs.nixlore.dev>
+References: <245412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245421#issuecomment-1654181908
-X-GitHub-Login: exploitoverload
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245412#issuecomment-1654247091
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like a simple python script with no external dependencies, we can just use `stdenv.mkDerivation` and `patchShebangs`and call it a day.
+Thank you for your feedback.  I've made most of the changes that you've suggested.
 
-@NickCao Done! Updated with patchShebangs and stdenv :wink:
+However, it appears that `pythonRelaxDepsHook` doesn't when:
+```nix
+pythonRelaxDeps = [
+  "loguru"
+  "hidapi"
+  "typer"
+];
+```
+
+I'm wondering if it has something to do with the use of `poetry.masonry`.
