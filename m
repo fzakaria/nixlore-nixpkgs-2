@@ -1,49 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python310Packages.prance: 0.22.02.22.0 -> 23.06.21.0
-Date: Fri, 28 Jul 2023 19:42:55 +0000
-Message-ID: <245935.patch.e0326ced6611@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python310Packages.dnspython: 2.3.0 -> 2.4.1
+Date: Fri, 28 Jul 2023 19:42:56 +0000
+Message-ID: <245935.patch.5444a903c6ba@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/e0326ced66114dc965cdb697643aa81b58ab4e53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/5444a903c6ba25bb3c8c5bf94982fa6c1fa5c7f2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/RonnyPfannschmidt/prance/blob/v23.06.21.0/CHANGES.rst
+https://github.com/rthalley/dnspython/blob/v2.4.1/doc/whatsnew.rst
 ---
- pkgs/development/python-modules/prance/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dnspython/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prance/default.nix b/pkgs/development/python-modules/prance/default.nix
-index 572e1efceb67..1fffa8cde714 100644
---- a/pkgs/development/python-modules/prance/default.nix
-+++ b/pkgs/development/python-modules/prance/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
+index 01e3dd2cb55e..402272fb54b8 100644
+--- a/pkgs/development/python-modules/dnspython/default.nix
++++ b/pkgs/development/python-modules/dnspython/default.nix
+@@ -9,29 +9,29 @@
+ , h2
+ , httpx
+ , idna
++, poetry-core
+ , pytestCheckHook
+ , pythonOlder
+ , requests
+ , requests-toolbelt
+-, setuptools-scm
+ , sniffio
+ , trio
+ }:
  
  buildPythonPackage rec {
-   pname = "prance";
--  version = "0.22.02.22.0";
-+  version = "23.06.21.0";
-   format = "pyproject";
+   pname = "dnspython";
+-  version = "2.3.0";
+-  format = "setuptools";
++  version = "2.4.1";
++  format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     repo = pname;
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-NtIbZp34IcMYJzaNQVL9GLdNS3NYOCRoWS1wGg/gLVA=";
-+    hash = "sha256-p+LZbQal4DPeMp+eJ2O83rCaL+QIUDcU34pZhYdN4bE=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Ik4ysD60a+cOEu9tZOC+Ejpk5iGrTAgi/21FDVKlQLk=";
++    hash = "sha256-wzlxx5r1vpaLuJfpXCRI4RpkXuhNk7Jlzgt6q+Xf3Kg=";
    };
  
-   postPatch = ''
-@@ -70,6 +70,7 @@ buildPythonPackage rec {
-     "test_convert_defaults"
-     "test_convert_output"
-     "test_fetch_url_http"
-+    "test_openapi_spec_validator_validate_failure"
+   nativeBuildInputs = [
+-    setuptools-scm
++    poetry-core
    ];
-   pythonImportsCheck = [ "prance" ];
  
+   passthru.optional-dependencies = {
