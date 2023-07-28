@@ -1,87 +1,40 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alertmanager-bot: remove
-Date: Fri, 28 Jul 2023 02:10:37 +0000
-Message-ID: <245810.patch.530a7a5e43fb@nixpkgs.nixlore.dev>
-In-Reply-To: <245810@nixpkgs.nixlore.dev>
-References: <245810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stratisd: 3.5.7 -> 3.5.8
+Date: Fri, 28 Jul 2023 02:10:58 +0000
+Message-ID: <245811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245810/commits/530a7a5e43fbd67e3714ea31dad5eb493cfda094
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245811
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/alertmanager-bot/default.nix   | 35 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 37 deletions(-)
- delete mode 100644 pkgs/servers/monitoring/alertmanager-bot/default.nix
+Diff: https://github.com/stratis-storage/stratisd/compare/v3.5.7...stratisd-v3.5.8
 
-diff --git a/pkgs/servers/monitoring/alertmanager-bot/default.nix b/pkgs/servers/monitoring/alertmanager-bot/default.nix
-deleted file mode 100644
-index beb2bf08d4b5..000000000000
---- a/pkgs/servers/monitoring/alertmanager-bot/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub }:
--
--buildGoModule rec {
--  pname = "alertmanager-bot";
--  version = "0.4.3";
--
--  src = fetchFromGitHub {
--    owner = "metalmatze";
--    repo = pname;
--    rev = version;
--    sha256 = "1hjfkksqb675gabzjc221b33h2m4s6qsanmkm382d3fyzqj71dh9";
--  };
--
--  vendorSha256 = null; #vendorSha256 = "";
--
--  postPatch = ''
--    sed "s;/templates/default.tmpl;$out/share&;" -i cmd/alertmanager-bot/main.go
--  '';
--
--  ldflags = [
--    "-s" "-w" "-X main.Version=v${version}" "-X main.Revision=${src.rev}"
--  ];
--
--  postInstall = ''
--    install -Dm644 -t $out/share/templates $src/default.tmpl
--  '';
--
--  meta = with lib; {
--    description = "Bot for Prometheus' Alertmanager";
--    homepage = "https://github.com/metalmatze/alertmanager-bot";
--    license = licenses.mit;
--    maintainers = with maintainers; [ mmahut ];
--    broken = true; # vendor isn't reproducible with go > 1.17: nix-build -A $name.goModules --check
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e069cc0aa2ee..884bd0b3c5e6 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -67,6 +67,7 @@ mapAliases ({
-   aircrackng = throw "'aircrackng' has been renamed to/replaced by 'aircrack-ng'"; # Converted to throw 2022-02-22
-   airfield = throw "airfield has been removed due to being unmaintained"; # Added 2023-05-19
-   airtame = throw "airtame has been removed due to being unmaintained"; # Added 2022-01-19
-+  alertmanager-bot = throw "alertmanager-bot is broken and has been archived by upstream" ; # Added 2023-07-28
-   aleth = throw "aleth (previously packaged as cpp_ethereum) has been removed; abandoned upstream"; # Added 2020-11-30
-   alsaLib = alsa-lib; # Added 2021-06-09
-   alsaOss = alsa-oss; # Added 2021-06-10
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f396085da5ad..30e6a4d8e88c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27321,8 +27321,6 @@ with pkgs;
- 
-   alfred = callPackage ../os-specific/linux/batman-adv/alfred.nix { };
- 
--  alertmanager-bot = callPackage ../servers/monitoring/alertmanager-bot { };
--
-   alertmanager-irc-relay = callPackage ../servers/monitoring/alertmanager-irc-relay { };
- 
-   tinyalsa = callPackage ../os-specific/linux/tinyalsa { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245811
+base-commit: c67cd8f56f9e46500c5851ba10bfee718a7f6a7d
