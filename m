@@ -1,40 +1,85 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.{trace,trace-tef}: init at 0.2
-Date: Fri, 28 Jul 2023 05:43:28 +0000
-Message-ID: <245831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.{trace,trace-tef}: init at 0.2
+Date: Fri, 28 Jul 2023 05:43:29 +0000
+Message-ID: <245831.patch.0ce6ced1b10e@nixpkgs.nixlore.dev>
+In-Reply-To: <245831@nixpkgs.nixlore.dev>
+References: <245831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245831/commits/0ce6ced1b10eef5b00074a8fa69d8063dce854b3
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> Common interface for tracing/instrumentation libraries in OCaml
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245831
-base-commit: 91d48bf4bdb3ae2744b86d9588dac61678a5e300
+ .../ocaml-modules/trace/default.nix           | 21 +++++++++++++++++++
+ pkgs/development/ocaml-modules/trace/tef.nix  | 15 +++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 ++++
+ 3 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/trace/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/trace/tef.nix
+
+diff --git a/pkgs/development/ocaml-modules/trace/default.nix b/pkgs/development/ocaml-modules/trace/default.nix
+new file mode 100644
+index 000000000000..208a879b1d1c
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/trace/default.nix
+@@ -0,0 +1,21 @@
++{ lib, fetchurl, buildDunePackage }:
++
++buildDunePackage rec {
++  pname = "trace";
++  version = "0.2";
++
++  minimalOCamlVersion = "4.05";
++
++  src = fetchurl {
++    url = "https://github.com/c-cube/trace/releases/download/v${version}/trace-${version}.tbz";
++    hash = "sha256-iScnZxjgzDqZFxbDDXB0K4TkdDJDcrMC03sK/ltbqJQ=";
++  };
++
++  meta = {
++    description = "Common interface for tracing/instrumentation libraries in OCaml";
++    license = lib.licenses.mit;
++    homepage = "https://c-cube.github.io/trace/";
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++
++}
+diff --git a/pkgs/development/ocaml-modules/trace/tef.nix b/pkgs/development/ocaml-modules/trace/tef.nix
+new file mode 100644
+index 000000000000..c1a6f9251554
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/trace/tef.nix
+@@ -0,0 +1,15 @@
++{ buildDunePackage, trace, mtime }:
++
++buildDunePackage {
++  pname = "trace-tef";
++  inherit (trace) src version;
++
++  propagatedBuildInputs = [ mtime trace ];
++
++  doCheck = true;
++
++  meta = trace.meta // {
++    description = "A simple backend for trace, emitting Catapult JSON into a file";
++  };
++
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 85c79981cc00..35a56faa6e00 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1640,6 +1640,10 @@ let
+       inherit (pkgs.python3Packages) torch;
+     };
+ 
++    trace = callPackage ../development/ocaml-modules/trace { };
++
++    trace-tef = callPackage ../development/ocaml-modules/trace/tef.nix { };
++
+     trie = callPackage ../development/ocaml-modules/trie { };
+ 
+     tsdl = callPackage ../development/ocaml-modules/tsdl {
