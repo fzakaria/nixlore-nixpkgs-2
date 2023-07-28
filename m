@@ -1,16 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsh: init at 4.11.0
-Date: Thu, 27 Jul 2023 23:54:30 +0000
-Message-ID: <245794.r1551022493@nixpkgs.nixlore.dev>
-In-Reply-To: <245794@nixpkgs.nixlore.dev>
-References: <245794@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.paco:_4.1.2_=E2=86=92_4.2.0?=
+Date: Fri, 28 Jul 2023 00:09:53 +0000
+Message-ID: <245668.r1551032043@nixpkgs.nixlore.dev>
+In-Reply-To: <245668@nixpkgs.nixlore.dev>
+References: <245668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245794#pullrequestreview-1551022493
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245668#pullrequestreview-1551032043
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about sharing the source with the python package?
-I mean, we can add this tlsh to the inputs of the python derivation and add the line `inherit (tlsh) version src meta;`.
+Approved.
+
+Reviewed-by: Ptival <Ptival@users.noreply.github.com>
