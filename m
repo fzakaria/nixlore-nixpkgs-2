@@ -1,63 +1,34 @@
-From: "ajs124" <git@ajs124.de>
+From: "tc-kaluza" <tautvydas.cerniauska@kaluza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/50] mpvScripts.mpris: 1.0 -> 1.1
-Date: Fri, 28 Jul 2023 18:38:56 +0000
-Message-ID: <245923.patch.e57b62a8d013@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/50] maintainers: add tc-kaluza
+Date: Fri, 28 Jul 2023 18:38:57 +0000
+Message-ID: <245923.patch.1b47ccd4e0cd@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/e57b62a8d0138324208f367a33d991fecfc57092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/1b47ccd4e0cdb39f0ad8f67fea3228b370abfabc
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hoyon/mpv-mpris/releases/tag/1.1
 ---
- pkgs/applications/video/mpv/scripts/mpris.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpris.nix b/pkgs/applications/video/mpv/scripts/mpris.nix
-index 2deb0e9b976e..cc230c2f1f43 100644
---- a/pkgs/applications/video/mpv/scripts/mpris.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpris.nix
-@@ -1,25 +1,25 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, glib, mpv-unwrapped }:
-+{ lib, stdenv, fetchFromGitHub, pkg-config, glib, mpv-unwrapped, ffmpeg }:
- 
- stdenv.mkDerivation rec {
-   pname = "mpv-mpris";
--  version = "1.0";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "hoyon";
-     repo = "mpv-mpris";
-     rev = version;
--    sha256 = "sha256-7kPpCfiWe58V4fBOsEVvGoGeNIlMUAyD1fqS5/8k/e4=";
-+    hash = "sha256-vZIO6ILatIWa9nJYOp4AMKwvaZLahqYWRLMDOizyBI0=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 904f5c39f201..71372744ccda 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17773,6 +17773,11 @@
+     githubId = 7914437;
+     name = "Thomas Cheronneau";
    };
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ glib mpv-unwrapped ];
-+  buildInputs = [ glib mpv-unwrapped ffmpeg ];
- 
-   postPatch = ''
-     substituteInPlace Makefile --replace 'PKG_CONFIG =' 'PKG_CONFIG ?='
-   '';
- 
--  installFlags = [ "SCRIPTS_DIR=$(out)/share/mpv/scripts" ];
-+  installFlags = [ "SCRIPTS_DIR=${placeholder "out"}/share/mpv/scripts" ];
- 
-   # Otherwise, the shared object isn't `strip`ped. See:
-   # https://discourse.nixos.org/t/debug-why-a-derivation-has-a-reference-to-gcc/7009
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/hoyon/mpv-mpris";
-     license = licenses.mit;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ ajs124 ];
-     changelog = "https://github.com/hoyon/mpv-mpris/releases/tag/${version}";
-   };
- }
++  tc-kaluza = {
++    github = "tc-kaluza";
++    githubId = 101565936;
++    name = "Tautvydas Cerniauskas";
++  };
+   tckmn = {
+     email = "andy@tck.mn";
+     github = "tckmn";
