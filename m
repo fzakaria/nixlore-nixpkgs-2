@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cloud-sql-proxy: 1.31.2 -> 2.6.0
-Date: Thu, 27 Jul 2023 20:55:50 +0000
-Message-ID: <243947.merged.1690491350@nixpkgs.nixlore.dev>
-In-Reply-To: <243947@nixpkgs.nixlore.dev>
-References: <243947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncast: 0.0.13 -> 0.1.1
+Date: Fri, 28 Jul 2023 13:41:41 +0000
+Message-ID: <243867.c1655701814@nixpkgs.nixlore.dev>
+In-Reply-To: <243867@nixpkgs.nixlore.dev>
+References: <243867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243947
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243867#issuecomment-1655701814
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a830314d4da9242e61a485f050d4fe6c4d1dba6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2475
