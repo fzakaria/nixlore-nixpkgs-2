@@ -1,31 +1,17 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cannot use `~/.xsession` unless some other session type is explicitly enabled in `configuration.nix`
-Date: Fri, 28 Jul 2023 20:11:38 +0000
-Message-ID: <177555.c1656272092@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jul 2023 20:30:07 +0000
+Message-ID: <177555.c1656297846@nixpkgs.nixlore.dev>
 In-Reply-To: <177555@nixpkgs.nixlore.dev>
 References: <177555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177555#issuecomment-1656272092
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177555#issuecomment-1656297846
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, it seems that `~/.xsession` will be run in the wrapper:
+Yes, that's correct. And I agree it's not a good approach. The issues with that overall approach should probably be discussed on #190442, however.
 
-https://github.com/NixOS/nixpkgs/blob/66ce081fafa2dca0038006ec7c6482d7a11d13d8/nixos/modules/services/x11/display-managers/default.nix#L119-L122
-
-Before the actual session defined by `displayManager.session` is run:
-
-https://github.com/NixOS/nixpkgs/blob/66ce081fafa2dca0038006ec7c6482d7a11d13d8/nixos/modules/services/x11/display-managers/default.nix#L124-L126
-
-So if you're using your `~/.xsession` to start your window manager or something, the actual session file will never be run, only the wrapper will.
-
-Which is why you have issues like `gnome-keyring` not working: https://github.com/NixOS/nixpkgs/issues/174099#issuecomment-1201697954
-
-It's because the actual session file containing the lines responsible for running the dbus command was never actually run:
-
-https://github.com/NixOS/nixpkgs/blob/5150e29817fac10811f1084549209af9de5ef762/nixos/modules/services/x11/display-managers/default.nix#L471-L473
-
-What a mess, I wish there's a cleaner approach to this.
+I do think the gnome-keyring example is a poor one, though. If you have a `.xsession` file, then it should take responsibility for any setup that should be happening. The chosen session in the display manager is completely irrelevant. At least that's the intended model.
