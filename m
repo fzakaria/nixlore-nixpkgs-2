@@ -1,36 +1,46 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dnscrypt-wrapper fixes
-Date: Fri, 28 Jul 2023 10:12:09 +0000
-Message-ID: <245852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dnscrypt-wrapper: disable fortify3 hardening flag
+Date: Fri, 28 Jul 2023 10:12:10 +0000
+Message-ID: <245852.patch.f65d93f9f8dc@nixpkgs.nixlore.dev>
+In-Reply-To: <245852@nixpkgs.nixlore.dev>
+References: <245852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245852/commits/f65d93f9f8dc60fa382919de9fe9869181920e30
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This was enabled by default in db3e94c3 and breaks the key generation,
+specifically `dnscrypt-wrapper --gen-crypt-keypair` fails with:
 
-Fix dnscrypt-wrapper functionality and flaky NixOS test
+    Generate crypt key pair... ok.
+    Secret key stored in 2.dnscrypt-cert.server.key
+    *** buffer overflow detected ***: terminated
 
-###### Things done
+FAQ:
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested `nixosTests.dnscrypt-wrapper`
-- [x] Tested compilation of all packages that depend on this change (only `dnscrypt-wrapper`)
-- [x] Tested basic functionality of all binary files
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+  1. Is the buffer overflow real? Probably.
 
+  2. Is it maintained? Is upstream going to fix it? Not really.
+
+  3. Are you willing to investigate and patch it yourself? Nope.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245852
-base-commit: bfbd4a3fa66d5859cf1da95c3f8032c802ee6b4c
+ pkgs/tools/networking/dnscrypt-wrapper/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/networking/dnscrypt-wrapper/default.nix b/pkgs/tools/networking/dnscrypt-wrapper/default.nix
+index ddec798a8467..1e414b0521cd 100644
+--- a/pkgs/tools/networking/dnscrypt-wrapper/default.nix
++++ b/pkgs/tools/networking/dnscrypt-wrapper/default.nix
+@@ -13,6 +13,9 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  # causes `dnscrypt-wrapper --gen-provider-keypair` to crash
++  hardeningDisable = [ "fortify3" ];
++
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   buildInputs = [ libsodium libevent ];
+ 
