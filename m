@@ -1,45 +1,105 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hnswlib: init at 0.7.0
-Date: Fri, 28 Jul 2023 04:30:17 +0000
-Message-ID: <245828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hnswlib: init at 0.7.0
+Date: Fri, 28 Jul 2023 04:30:18 +0000
+Message-ID: <245828.patch.7cba299e554e@nixpkgs.nixlore.dev>
+In-Reply-To: <245828@nixpkgs.nixlore.dev>
+References: <245828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245828/commits/7cba299e554e99d9a733c013ac090c99e7b0786d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Header-only C++ HNSW implementation with python bindings, insertions and updates.
-
-homepage: https://github.com/nmslib/hnswlib
-
-relates to #245804
-cc @happysalada
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245828
-base-commit: 7c48fc21a3373c6588e950821b2dd0554481b3a3
+ .../development/libraries/hnswlib/default.nix | 66 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/libraries/hnswlib/default.nix
+
+diff --git a/pkgs/development/libraries/hnswlib/default.nix b/pkgs/development/libraries/hnswlib/default.nix
+new file mode 100644
+index 000000000000..c3a543972e06
+--- /dev/null
++++ b/pkgs/development/libraries/hnswlib/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, python3
++}:
++let
++  python = python3.withPackages(ps: with ps; [
++    numpy
++  ]);
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hnswlib";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "nmslib";
++    repo = "hnswlib";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-XXz0NIQ5dCGwcX2HtbK5NFTalP0TjLO6ll6TmH3oflI=";
++  };
++
++  # this is a header-only library, so we don't need to build it
++  # we need `cmake` only to run tests
++  nativeBuildInputs = lib.optionals finalAttrs.doCheck [
++    cmake
++    python
++  ];
++
++  # we only want to run buildPhase when we run tests
++  dontBuild = !finalAttrs.doCheck;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 $src/hnswlib/*.h -t $out/include/hnswlib
++
++    runHook postInstall
++  '';
++
++  doCheck = true;
++
++  preCheck = ''
++    pushd ../tests/cpp
++    ${python.interpreter} update_gen_data.py
++    popd
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++
++    ./test_updates
++
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    description = "Header-only C++/python library for fast approximate nearest neighbors";
++    homepage = "https://github.com/nmslib/hnswlib";
++    changelog = "https://github.com/nmslib/hnswlib/releases/tag/${finalAttrs.src.rev}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ natsukium ];
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c798c7b5b55e..9857d64f30e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21202,6 +21202,8 @@ with pkgs;
+ 
+   graphinder = callPackage ../tools/security/graphinder { };
+ 
++  hnswlib = callPackage ../development/libraries/hnswlib { };
++
+   httplib = callPackage ../development/libraries/httplib { };
+ 
+   icon-lang = callPackage ../development/interpreters/icon-lang { };
