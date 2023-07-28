@@ -1,43 +1,37 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/50] liberasurecode: remove -Werror
-Date: Fri, 28 Jul 2023 18:38:30 +0000
-Message-ID: <245923.patch.893e1a6775a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/50] cozette: 1.22.2 -> 1.23.1
+Date: Fri, 28 Jul 2023 18:38:31 +0000
+Message-ID: <245923.patch.0a8416b3f11e@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/893e1a6775a36751fbcb6305498109beb750cb69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/0a8416b3f11e4dac3b5418ae7b9af4f1676a97e6
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/slavfox/Cozette/blob/v.1.23.1/CHANGELOG.md
 ---
- pkgs/applications/misc/liberasurecode/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/cozette/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/liberasurecode/default.nix b/pkgs/applications/misc/liberasurecode/default.nix
-index 5910bc3eb532..f94496d0b125 100644
---- a/pkgs/applications/misc/liberasurecode/default.nix
-+++ b/pkgs/applications/misc/liberasurecode/default.nix
-@@ -23,6 +23,9 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace doc/doxygen.cfg.in \
-       --replace "GENERATE_MAN           = NO" "GENERATE_MAN           = YES"
-+
-+    substituteInPlace Makefile.am src/Makefile.am \
-+      --replace "-Werror" ""
-   '';
+diff --git a/pkgs/data/fonts/cozette/default.nix b/pkgs/data/fonts/cozette/default.nix
+index f20e4d82222c..afac3dbd8f83 100644
+--- a/pkgs/data/fonts/cozette/default.nix
++++ b/pkgs/data/fonts/cozette/default.nix
+@@ -2,11 +2,11 @@
  
-   nativeBuildInputs = [ autoreconfHook doxygen installShellFiles ];
-@@ -30,9 +33,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ zlib ];
+ stdenvNoCC.mkDerivation rec {
+   pname = "cozette";
+-  version = "1.22.2";
++  version = "1.23.1";
  
-   configureFlags = [
-+    "--disable-werror"
-     "--enable-doxygen"
--  ] ++ lib.optionals stdenv.cc.isClang [
--    "CFLAGS=-Wno-error=strict-prototypes"
-   ];
+   src = fetchzip {
+     url = "https://github.com/slavfox/Cozette/releases/download/v.${version}/CozetteFonts-v-${builtins.replaceStrings ["."] ["-"] version}.zip";
+-    hash = "sha256-Y6StCbAsFJrRZtJu1IAsMYuyNhwe3YIlT41EhSXhCUE=";
++    hash = "sha256-LbC5siSxDZnOEkfxeqOSyoaDuTEMG2xCpZaOZrHLTJo=";
+   };
  
-   postInstall = ''
+   installPhase = ''
