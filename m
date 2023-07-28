@@ -1,44 +1,41 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox_decrypt: unstable-2023-07-06 -> 1.1.0
-Date: Fri, 28 Jul 2023 09:31:32 +0000
-Message-ID: <245848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox_decrypt: unstable-2023-07-06 -> 1.1.0
+Date: Fri, 28 Jul 2023 09:31:33 +0000
+Message-ID: <245848.patch.6d8794342c1a@nixpkgs.nixlore.dev>
+In-Reply-To: <245848@nixpkgs.nixlore.dev>
+References: <245848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245848/commits/6d8794342c1a16749b451845b512184d756777f1
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-see <https://github.com/NixOS/nixpkgs/pull/245755#pullrequestreview-1551696648>
-
-> There is [virtually no difference](https://github.com/unode/firefox_decrypt/compare/1.1.0...a3b981efa86ce53503ddbbbd9181ea430965d148) between version [1.1.0](https://github.com/unode/firefox_decrypt/releases/tag/1.1.0) and <https://github.com/unode/firefox_decrypt/commit/a3b981efa86ce53503ddbbbd9181ea430965d148> so we can just use 1.1.0 this time.
->
-> If we use the commit hash in `fetchFromGitHub { rev = ...` instead of `version` then _nix-update_ can still update the package correctly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245848
-base-commit: 8cacc05fbfffeaab910e8c2c9e2a7c6b32ce881a
+ pkgs/tools/security/firefox_decrypt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/firefox_decrypt/default.nix b/pkgs/tools/security/firefox_decrypt/default.nix
+index def4fc50c103..d006e3140bf8 100644
+--- a/pkgs/tools/security/firefox_decrypt/default.nix
++++ b/pkgs/tools/security/firefox_decrypt/default.nix
+@@ -8,15 +8,15 @@
+ 
+ buildPythonApplication rec {
+   pname = "firefox_decrypt";
+-  version = "unstable-2023-07-06";
++  version = "1.1.0";
+ 
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "unode";
+     repo = pname;
+-    rev = "2c61b27e6754cdf6a518ea617d05433f5ccf9f39";
+-    sha256 = "sha256-/Q6ET6NJ23eYo0ywYMY5TPYpzPHGDzH5+wEpFdsibh8=";
++    rev = "0931c0484d7429f7d4de3a2f5b62b01b7924b49f";
++    sha256 = "sha256-9HbH8DvHzmlem0XnDbcrIsMQRBuf82cHObqpLzQxNZM=";
+   };
+ 
+   nativeBuildInputs = [
