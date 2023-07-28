@@ -1,40 +1,67 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Vulkan 1.3.259 bullshittery
-Date: Fri, 28 Jul 2023 20:56:16 +0000
-Message-ID: <245954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] glslang: 12.2.0 -> 12.3.1
+Date: Fri, 28 Jul 2023 20:56:17 +0000
+Message-ID: <245954.patch.f02a1b805969@nixpkgs.nixlore.dev>
+In-Reply-To: <245954@nixpkgs.nixlore.dev>
+References: <245954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245954/commits/f02a1b8059692b6e32b78dc38c361d6ff8b63dde
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-SPIRV stuff gets an unstable version because tags aren't real and can't hurt you. Somehow, everything actually builds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/KhronosGroup/glslang/compare/12.2.0...12.3.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245954
-base-commit: 649a0ab2daa133cd55e11f5d6a9e5d0a487318a5
+ pkgs/development/compilers/glslang/default.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index a53e78103ad5..3c9c9021ee2c 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , bison
+ , cmake
+ , jq
+@@ -10,24 +9,15 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "glslang";
+-  version = "12.2.0";
++  version = "12.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "glslang";
+     rev = version;
+-    hash = "sha256-2i6DZA42b0s1ul6VDhjPi9lpSYvsRD8r9yiRoRfVoW0=";
++    hash = "sha256-NP5ph598YSPbpzJJUR2r+EkqFmuItxgvOSDgDaN+Swg=";
+   };
+ 
+-  patches = [
+-    # Fix build on Darwin
+-    # FIXME: remove for next release
+-    (fetchpatch {
+-      url = "https://github.com/KhronosGroup/glslang/commit/6a7ec4be7b8a22ab16cea0f294b5973dbcdd637a.diff";
+-      hash = "sha256-O1N62X6LZNRNHHz90TLJDbt6pDr28EI6IKMbMXcKBj8=";
+-    })
+-  ];
+-
+   # These get set at all-packages, keep onto them for child drvs
+   passthru = {
+     spirv-tools = spirv-tools;
+@@ -50,6 +40,9 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     substituteInPlace "$out"/lib/pkgconfig/SPIRV-Tools{,-shared}.pc \
+       --replace '=''${prefix}//' '=/'
++
++    # add a symlink for backwards compatibility
++    ln -s $out/bin/glslang $out/bin/glslangValidator
+   '';
+ 
+   meta = with lib; {
