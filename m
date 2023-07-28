@@ -1,58 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] karma: 0.114 -> 0.115
-Date: Fri, 28 Jul 2023 20:55:57 +0000
-Message-ID: <245953.patch.e75a8ae64834@nixpkgs.nixlore.dev>
-In-Reply-To: <245953@nixpkgs.nixlore.dev>
-References: <245953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Vulkan 1.3.259 bullshittery
+Date: Fri, 28 Jul 2023 20:56:16 +0000
+Message-ID: <245954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245953/commits/e75a8ae64834b45486c5b1e322b4b178ffc85f97
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245954
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prymitive/karma/compare/v0.114...v0.115
+## Description of changes
 
-Changelog: https://github.com/prymitive/karma/blob/v0.115/CHANGELOG.md
+SPIRV stuff gets an unstable version because tags aren't real and can't hurt you. Somehow, everything actually builds.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/monitoring/karma/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/karma/default.nix b/pkgs/servers/monitoring/karma/default.nix
-index e176a692780d..5bc19740d8de 100644
---- a/pkgs/servers/monitoring/karma/default.nix
-+++ b/pkgs/servers/monitoring/karma/default.nix
-@@ -10,20 +10,20 @@
- 
- buildGoModule rec {
-   pname = "karma";
--  version = "0.114";
-+  version = "0.115";
- 
-   src = fetchFromGitHub {
-     owner = "prymitive";
-     repo = "karma";
-     rev = "v${version}";
--    hash = "sha256-ZstBumK2ywwdr1ksMN7P8mHdYUiMOpfpYnvt0v0Io4w=";
-+    hash = "sha256-SW/nmJcSk/LmoKLuD5stsSaRGaJctl6hVSODNCT9i64=";
-   };
- 
--  vendorHash = "sha256-ZsXPA4KyKbc/bwkidyHNDg62mE8KlE+yIssOBZLmHVg=";
-+  vendorHash = "sha256-Y55AaB8KRV+Tq/Trg1BOOwziyt+yJ2b3iVYA6bDebQY=";
- 
-   npmDeps = fetchNpmDeps {
-     src = "${src}/ui";
--    hash = "sha256-gxsq+wwD+fUACkC07DWeVkvVtipZkEcPIR5RcPsPato=";
-+    hash = "sha256-/L+eU0xwaopL2im9epiZiZ23dUqJ+3OwhWw/rIZC6hI=";
-   };
- 
-   npmRoot = "ui";
-@@ -60,6 +60,7 @@ buildGoModule rec {
-   passthru.tests.karma = nixosTests.karma;
- 
-   meta = with lib; {
-+    changelog = "https://github.com/prymitive/karma/blob/${src.rev}/CHANGELOG.md";
-     description = "Alert dashboard for Prometheus Alertmanager";
-     homepage = "https://karma-dashboard.io/";
-     license = licenses.asl20;
+GitHub: https://github.com/NixOS/nixpkgs/pull/245954
+base-commit: 649a0ab2daa133cd55e11f5d6a9e5d0a487318a5
