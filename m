@@ -1,32 +1,42 @@
-From: "Turmaxx" <Turmaxx@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stage 1 Boot Failed for NixOS
-Date: Fri, 28 Jul 2023 17:21:50 +0000
-Message-ID: <245912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jenkinsapi: fix failing build
+Date: Fri, 28 Jul 2023 17:22:07 +0000
+Message-ID: <245913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245912
-X-GitHub-Login: Turmaxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245913
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was trying to replicate my system to another laptop so I installed the Plasma ISO. 
+## Description of changes
 
-## Describing the bug
-When booting using a USB drive, NixOS boot does not get past stage 1 of its boot to then go the stage 2, later land at a graphical installer when you can install NixOS.
+Build was failing when using `setuptools` build system, but with `pyproject` it works. I also refactored how tests are managed.
 
-## Steps to reproduce
-1. [You can click here if you want to install the ISO and run it in a VM or something.](https://channels.nixos.org/nixos-23.05/latest-nixos-plasma5-x86_64-linux.iso)
-2. Burn into onto a USB stick how ever you like or use a VM.
-3. Wait
+cc @drets
 
-## Expected Behavior
-past stage 1 and stage 2 boot process and land at graphical installer.
+## Things done
 
-## Screenshot of Bug
-![](https://media.discordapp.net/attachments/1041929183724589058/1134532183332237524/IMG_5058.jpg?width=496&height=662)
-
-I have tried formatting my USB stick and burning the ISO on it again and again hopes of installing. Any help would be appreciated.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/245912
+GitHub: https://github.com/NixOS/nixpkgs/pull/245913
+base-commit: d1c39e165158ae91717d10692f55116c83ecb8b8
