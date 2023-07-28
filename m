@@ -1,24 +1,25 @@
-From: "simoneruffini" <simoneruffini@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootcommander: init at 1.17.00, libopenblt: init at 1.17.00
-Date: Fri, 28 Jul 2023 10:49:24 +0000
-Message-ID: <243137.rc1277399269@nixpkgs.nixlore.dev>
-In-Reply-To: <243137.rc1271607655@nixpkgs.nixlore.dev>
-References: <243137@nixpkgs.nixlore.dev> <243137.rc1271607655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multiviewer-for-f1: init at 1.24.1
+Date: Fri, 28 Jul 2023 12:05:49 +0000
+Message-ID: <243291.c1655569864@nixpkgs.nixlore.dev>
+In-Reply-To: <243291@nixpkgs.nixlore.dev>
+References: <243291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137#discussion_r1277399269
-X-GitHub-Login: simoneruffini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243291#issuecomment-1655569864
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/bootcommander/default.nix b/pkgs/development/embedded/bootcommander/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib, stdenv, fetchgit, cmake, libopenblt }:
-> +
-> +stdenv.mkDerivation rec {
-> +
-> +  pname = "bootcommander";
-> +  version = "011500";
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-no the version in the tag doesn't translate to nothing.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-243291-to-release-23.05 origin/release-23.05
+cd .worktree/backport-243291-to-release-23.05
+git checkout -b backport-243291-to-release-23.05
+ancref=$(git merge-base f5c8c3c410b13882cfd0a26d5a576dd01b671973 5e496c9a72beb9619cca6bd45ca6bd52aed40dde)
+git cherry-pick -x $ancref..5e496c9a72beb9619cca6bd45ca6bd52aed40dde
+```
