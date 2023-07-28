@@ -1,10 +1,12 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchfirefoxaddon: fix passing md5 to fetchurl
-Date: Fri, 28 Jul 2023 20:22:45 +0000
-Message-ID: <245951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchfirefoxaddon: fix passing md5 to fetchurl
+Date: Fri, 28 Jul 2023 20:22:46 +0000
+Message-ID: <245951.patch.ffabc8c65820@nixpkgs.nixlore.dev>
+In-Reply-To: <245951@nixpkgs.nixlore.dev>
+References: <245951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245951/commits/ffabc8c65820ff71f4de8b4e4ecd09a94c38100f
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,28 @@ Content-Transfer-Encoding: 8bit
 Broken in 6f30e0a9062685bd7aa3b9cf025b31f32af0463f.
 
 See https://github.com/NixOS/nixpkgs/issues/245949.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245951
-base-commit: 205b4117a5324c8f1a768910bde639acb8dad3bd
+ pkgs/build-support/fetchfirefoxaddon/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/fetchfirefoxaddon/default.nix b/pkgs/build-support/fetchfirefoxaddon/default.nix
+index 41eaa550ea27..e07a6a1a79dd 100644
+--- a/pkgs/build-support/fetchfirefoxaddon/default.nix
++++ b/pkgs/build-support/fetchfirefoxaddon/default.nix
+@@ -9,7 +9,6 @@
+ 
+ { name
+ , url ? null
+-, md5 ? ""
+ , sha1 ? ""
+ , sha256 ? ""
+ , sha512 ? ""
+@@ -23,7 +22,7 @@ let
+   source = if url == null then src else
+   fetchurl {
+     url = url;
+-    inherit md5 sha1 sha256 sha512 hash;
++    inherit sha1 sha256 sha512 hash;
+   };
+ in
+ stdenv.mkDerivation {
