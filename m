@@ -1,43 +1,71 @@
-From: "kilianar" <mail@kilianar.de>
+From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/50] broot: 1.28.1 -> 1.29.0
-Date: Fri, 28 Jul 2023 18:38:49 +0000
-Message-ID: <245923.patch.b2242f728b10@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/50] badlion-client: init at 3.15.0
+Date: Fri, 28 Jul 2023 18:38:50 +0000
+Message-ID: <245923.patch.bfd4c30615a2@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/b2242f728b10ac085764cc9dac218cd4b5d9c2b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/bfd4c30615a2c37a50d0a0edf9ddf5f9e09444e3
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Canop/broot/releases/tag/v1.29.0
 ---
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/badlion-client/default.nix | 32 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/games/badlion-client/default.nix
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 91fc20857b90..afa31e2feaf1 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -17,16 +17,16 @@
+diff --git a/pkgs/games/badlion-client/default.nix b/pkgs/games/badlion-client/default.nix
+new file mode 100644
+index 000000000000..6772557a3ea5
+--- /dev/null
++++ b/pkgs/games/badlion-client/default.nix
+@@ -0,0 +1,32 @@
++{ lib, fetchurl, appimageTools }:
++
++let
++  pname = "badlion-client";
++  version = "3.15.0";
++
++  src = fetchurl {
++    url = "https://client-updates-cdn77.badlion.net/BadlionClient";
++    hash = "sha256-HqMgY9+Xnp4uSTWr//REZGv3p7ivwLX97vxGD5wqu9E=";
++  };
++
++  appimageContents = appimageTools.extract { inherit pname version src; };
++in
++  appimageTools.wrapType2 rec {
++    inherit pname version src;
++
++    extraInstallCommands = ''
++      mv $out/bin/{${pname}-${version},${pname}}
++      install -Dm444 ${appimageContents}/BadlionClient.desktop $out/share/applications/BadlionClient.desktop
++      install -Dm444 ${appimageContents}/BadlionClient.png $out/share/pixmaps/BadlionClient.png
++      substituteInPlace $out/share/applications/BadlionClient.desktop \
++        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=badlion-client'
++    '';
++
++    meta = with lib; {
++      description = "The Most Complete All-In-One Mod Library for Minecraft with 100+ Mods, FPS Improvements, and more";
++      homepage = "https://client.badlion.net";
++      license = with licenses; [ unfree ];
++      maintainers = with maintainers; [];
++      platforms = platforms.linux;
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 48466dc6e76a..4cbbf7018480 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -336,6 +336,8 @@ with pkgs;
  
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.28.1";
-+  version = "1.29.0";
+   bada-bib = callPackage ../applications/science/misc/bada-bib { };
  
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-zq63PfKVcCLudsIBugGQIozG4Ve4vgBwYz0ID5k1J5o=";
-+    hash = "sha256-Wx+hUm0y7w0+IYtaRE5X/5Ra37mMEMEliYFbl7c03Ww=";
-   };
++  badlion-client = callPackage ../games/badlion-client {};
++
+   banana-accounting = callPackage ../applications/office/banana-accounting { };
  
--  cargoHash = "sha256-jjov7kW6iH+Tfi5XBjMFbRk0a4HRYZ7pWm+Aa0hUndM=";
-+  cargoHash = "sha256-7B5Uxr1SsAx+mRpvQPSW7pemxp11WngEIK6vF2cbzh4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   beebeep = libsForQt5.callPackage ../applications/office/beebeep { };
