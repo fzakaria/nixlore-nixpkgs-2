@@ -1,25 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.63.3 -> 1.64.1
-Date: Fri, 28 Jul 2023 13:08:53 +0000
-Message-ID: <245776.c1655658974@nixpkgs.nixlore.dev>
-In-Reply-To: <245776@nixpkgs.nixlore.dev>
-References: <245776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doomrunner: 1.7.3 -> 1.8.0
+Date: Fri, 28 Jul 2023 13:09:14 +0000
+Message-ID: <245873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245776#issuecomment-1655658974
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245873
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+###### Description of changes
+Bumped to 1.8.0
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-245776-to-release-23.05 origin/release-23.05
-cd .worktree/backport-245776-to-release-23.05
-git checkout -b backport-245776-to-release-23.05
-ancref=$(git merge-base 78faafa6e6684acd1ec9770161a85d3b83caf7c5 f2954a87e2f933f8ab64da95b00dc6bc67feb34c)
-git cherry-pick -x $ancref..f2954a87e2f933f8ab64da95b00dc6bc67feb34c
-```
+Release: https://github.com/Youda008/DoomRunner/releases/tag/v1.8.0
+Diff: https://github.com/Youda008/DoomRunner/compare/v1.7.3...v1.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245873
+base-commit: 2a9d660ff0f7ffde9d73be328ee6e6f10ef66b28
