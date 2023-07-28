@@ -1,40 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python310Packages.poetry-core: use vendored tomlkit
-Date: Fri, 28 Jul 2023 19:42:52 +0000
-Message-ID: <245935.patch.7933516c827d@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python310Packages.tomlkit: 0.11.6 -> 0.12.1
+Date: Fri, 28 Jul 2023 19:42:53 +0000
+Message-ID: <245935.patch.d84e0ddeb66e@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/7933516c827da88f818825c6ca57bef79b18bec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/d84e0ddeb66e44cea31dc62487f2719f8b3bd93c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is so we can build tomlkit with poetry-core with running into an
-infinite recursion.
+https://github.com/sdispater/tomlkit/blob/0.12.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/poetry-core/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ .../python-modules/tomlkit/default.nix        | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
-index daf45528202f..270c78a69826 100644
---- a/pkgs/development/python-modules/poetry-core/default.nix
-+++ b/pkgs/development/python-modules/poetry-core/default.nix
-@@ -11,7 +11,6 @@
- , pytest-mock
+diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
+index 861560c2aee0..605291edda0b 100644
+--- a/pkgs/development/python-modules/tomlkit/default.nix
++++ b/pkgs/development/python-modules/tomlkit/default.nix
+@@ -1,28 +1,31 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, isPy27
+-, enum34
+-, functools32, typing ? null
++
++# build-system
++, poetry-core
++
++# tests
  , pytestCheckHook
- , setuptools
--, tomlkit
- , virtualenv
+-, pyaml
++, pyyaml
  }:
  
-@@ -54,7 +53,6 @@ buildPythonPackage rec {
-     pytest-mock
+ buildPythonPackage rec {
+   pname = "tomlkit";
+-  version = "0.11.6";
++  version = "0.12.1";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cblS5XIWiJN/sCz501TbzweFBmFJ0oVeRFMevdK2XXM=";
++    hash = "sha256-OOH/jtuZEnPsn2GBJEpqORrDDp9QmOdTVkDqa+l6fIY=";
+   };
+ 
+-  propagatedBuildInputs =
+-    lib.optionals isPy27 [ enum34 functools32 ]
+-    ++ lib.optional isPy27 typing;
++  nativeBuildInputs = [
++    poetry-core
++  ];
+ 
+   nativeCheckInputs = [
+-    pyaml
++    pyyaml
      pytestCheckHook
-     setuptools
--    tomlkit
-     virtualenv
    ];
  
