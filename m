@@ -1,38 +1,42 @@
-From: "Dmitry Ivankov" <dmitry.ivankov@cognite.com>
+From: "cloudlena" <cloudlena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel_6: installCheckPhase .bazelversion override
-Date: Fri, 28 Jul 2023 11:44:06 +0000
-Message-ID: <245860.patch.579091251486@nixpkgs.nixlore.dev>
-In-Reply-To: <245860@nixpkgs.nixlore.dev>
-References: <245860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-history-substring-search: 1.0.2 -> 1.1.0
+Date: Fri, 28 Jul 2023 11:49:02 +0000
+Message-ID: <245861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245860/commits/57909125148692d055362e8340b05f4ab6df372e
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245861
+X-GitHub-Login: cloudlena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case bazel dist archive includes .bazelversion (like in 5.4.1 https://github.com/bazelbuild/bazel/issues/18189 or 6.3.1rc1) running bazel commands in dist worktree will require using version specified in .bazelversion. If .bazelversion is absent there any available version will be used.
+###### Description of changes
 
-Let's make sure we don't fail installCheckPhase for dist archives that do include .bazelversion (note: bazel bootstrapping from sources not via bazel works regardless of that file, so that's only about test/check phases)
+Upgrade `zsh-history-substring-search` from version 1.0.2 to 1.1.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@alyssais
+
 ---
- .../tools/build-managers/bazel/bazel_6/default.nix          | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
-index 1424817edc90..91f0a71c3603 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
-@@ -625,6 +625,12 @@ stdenv.mkDerivation rec {
- 
-     cd ./bazel_src
- 
-+    # If .bazelversion file is present in dist files and doesn't match `bazel` version
-+    # running `bazel` command within bazel_src will fail.
-+    # Let's remove .bazelversion within the test, if present it is meant to indicate bazel version
-+    # to compile bazel with, not version of bazel to be built and tested.
-+    rm -f .bazelversion
-+
-     # test whether $WORKSPACE_ROOT/tools/bazel works
- 
-     mkdir -p tools
+GitHub: https://github.com/NixOS/nixpkgs/pull/245861
+base-commit: 6c05a4c70ca92a313486e4a54d47489b6c05c7e5
