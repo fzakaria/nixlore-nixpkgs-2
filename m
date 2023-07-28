@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python311Packages.hologram: disable
-Date: Fri, 28 Jul 2023 19:42:51 +0000
-Message-ID: <245935.patch.18601b84248f@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python310Packages.poetry-core: use vendored tomlkit
+Date: Fri, 28 Jul 2023 19:42:52 +0000
+Message-ID: <245935.patch.7933516c827d@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/18601b84248ffec5f490d3481f6005c7f83b5bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/7933516c827da88f818825c6ca57bef79b18bec2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has not been updated for Python 3.11.
+This is so we can build tomlkit with poetry-core with running into an
+infinite recursion.
 ---
- pkgs/development/python-modules/hologram/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/poetry-core/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hologram/default.nix b/pkgs/development/python-modules/hologram/default.nix
-index 0964bbf89ca4..aeec391e1cb3 100644
---- a/pkgs/development/python-modules/hologram/default.nix
-+++ b/pkgs/development/python-modules/hologram/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, pythonAtLeast
- , jsonschema
+diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
+index daf45528202f..270c78a69826 100644
+--- a/pkgs/development/python-modules/poetry-core/default.nix
++++ b/pkgs/development/python-modules/poetry-core/default.nix
+@@ -11,7 +11,6 @@
+ , pytest-mock
  , pytestCheckHook
- , python-dateutil
-@@ -12,6 +13,9 @@ buildPythonPackage rec {
-   version = "0.0.16";
-   format = "pyproject";
+ , setuptools
+-, tomlkit
+ , virtualenv
+ }:
  
-+  # ValueError: mutable default <class 'tests.conftest.Point'> for field a is not allowed: use default_factory
-+  disabled = pythonAtLeast "3.11";
-+
-   src = fetchFromGitHub {
-     owner = "dbt-labs";
-     repo = pname;
+@@ -54,7 +53,6 @@ buildPythonPackage rec {
+     pytest-mock
+     pytestCheckHook
+     setuptools
+-    tomlkit
+     virtualenv
+   ];
+ 
