@@ -1,17 +1,17 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-terminal-exec: Init at 75fa03c9df3c96e16223f23b09f4d47e58a51233
-Date: Fri, 28 Jul 2023 20:38:03 +0000
-Message-ID: <244886.r1552929540@nixpkgs.nixlore.dev>
-In-Reply-To: <244886@nixpkgs.nixlore.dev>
-References: <244886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.insightface: init at 0.7.3
+Date: Fri, 28 Jul 2023 21:08:11 +0000
+Message-ID: <244655.r1552962942@nixpkgs.nixlore.dev>
+In-Reply-To: <244655@nixpkgs.nixlore.dev>
+References: <244655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244886#pullrequestreview-1552929540
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244655#pullrequestreview-1552962942
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
