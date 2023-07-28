@@ -1,27 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: remove overrideScope'
-Date: Fri, 28 Jul 2023 16:43:52 +0000
-Message-ID: <245905.rc1277779060@nixpkgs.nixlore.dev>
-In-Reply-To: <245905.patch.f6a944e359f3@nixpkgs.nixlore.dev>
-References: <245905@nixpkgs.nixlore.dev> <245905.patch.f6a944e359f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update deshaw team
+Date: Fri, 28 Jul 2023 16:46:47 +0000
+Message-ID: <245907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245905#discussion_r1277779060
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245907
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -329,9 +329,8 @@ let
->          propagatedBuildInputs = [ self.qtbase.dev buildPackages.makeBinaryWrapper ]
->            ++ lib.optional stdenv.isLinux self.qtwayland.dev;
->        } ../hooks/wrap-qt-apps-hook.sh;
-> -    } // lib.optionalAttrs config.allowAliases {
-> -      # remove before 23.11
-> -      overrideScope' = lib.warn "qt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
-> +
-> +      overrideScope' = throw "qt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\".";
+## Description of changes
 
-```suggestion
-```
+@limeytexan is no longer at D. E. Shaw. @invokes-su and I are now responsible for maintaining packages under this team.
+
+You can independently verify this claim my visiting all of these GitHub handles and seeing the organizations we belong to.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245907
+base-commit: 3ac8c61e9d2b491ed1421c63c3c0c53df64eb489
