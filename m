@@ -1,47 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python310Packages.wagtail: 4.2.2 -> 5.0.2
-Date: Fri, 28 Jul 2023 19:43:16 +0000
-Message-ID: <245935.patch.83efccef831b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] Merge master into staging-next
+Date: Fri, 28 Jul 2023 19:43:17 +0000
+Message-ID: <245935.patch.3460ec6a31b7@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/83efccef831bfd2e383f4135e37c8d1268108c67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/3460ec6a31b730cd630335a683790c93095962f8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wagtail/wagtail/blob/v5.0.2/CHANGELOG.txt
----
- pkgs/development/python-modules/wagtail/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index c01464f27ceb..54c30dabc781 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -24,19 +24,20 @@
- 
- buildPythonPackage rec {
-   pname = "wagtail";
--  version = "4.2.2";
-+  version = "5.0.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-s89gs3H//Dc3k6BLZUC4APyDgiWY9LetWAkI+kXQTf8=";
-+    hash = "sha256-3r0h34el2zRF1l/94S7xTjBqJPWtSQFQvtVW8Mjq0rs=";
-   };
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "beautifulsoup4>=4.8,<4.12" "beautifulsoup4>=4.8"
-+      --replace "beautifulsoup4>=4.8,<4.12" "beautifulsoup4>=4.8" \
-+      --replace "Pillow>=4.0.0,<10.0.0" "Pillow>=9.1.0,<11.0.0"
-   '';
- 
-   propagatedBuildInputs = [
+[nixlore: commit 3460ec6a31b730cd630335a683790c93095962f8 is a merge and has no patch of its own.]
