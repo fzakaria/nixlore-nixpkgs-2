@@ -1,25 +1,42 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "gp2112" <gp2112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: remove unnecessary acme locations to allow double proxied setups
-Date: Fri, 28 Jul 2023 17:22:30 +0000
-Message-ID: <245737.rc1277820077@nixpkgs.nixlore.dev>
-In-Reply-To: <245737.rc1277810889@nixpkgs.nixlore.dev>
-References: <245737@nixpkgs.nixlore.dev> <245737.rc1277810889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onionshare-gui: add .desktop, icon and appdata
+Date: Fri, 28 Jul 2023 17:22:58 +0000
+Message-ID: <245914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245737#discussion_r1277820077
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245914
+X-GitHub-Login: gp2112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -362,7 +362,9 @@ let
->  
->          redirectListen = filter (x: !x.ssl) defaultListen;
->  
-> -        acmeLocation = optionalString (vhost.enableACME || vhost.useACMEHost != null) ''
-> +        # The acme-challenge location doesn't need to be added if we are not using any automated
-> +        # certificate provisioning and can also be omitted when we use a certificate obtained via a DNS-01 challenge
-> +        acmeLocation = optionalString (vhost.enableACME || (vhost.useACMEHost != null && config.security.acme.certs.${vhost.useACMEHost}.dnsProvider == null)) ''
+## Description of changes
 
-So we only want that block if we are not using DNS-01
+I've added .desktop file, icon and appdata to $out/share, to appear in application menus.
+
+Related to #245721
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245914
+base-commit: 41ebe3a503acbeeec5bdcf9e30ecc4c46c56454e
