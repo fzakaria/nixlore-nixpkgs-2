@@ -1,15 +1,15 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: invalid opcode in libtiledb.so.2.8
-Date: Fri, 28 Jul 2023 11:34:53 +0000
-Message-ID: <245400.c1655533664@nixpkgs.nixlore.dev>
-In-Reply-To: <245400@nixpkgs.nixlore.dev>
-References: <245400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onthespot: init at 0.5
+Date: Fri, 28 Jul 2023 12:16:30 +0000
+Message-ID: <245501.c1655582834@nixpkgs.nixlore.dev>
+In-Reply-To: <245501@nixpkgs.nixlore.dev>
+References: <245501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245400#issuecomment-1655533664
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245501#issuecomment-1655582834
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like you should be able to [override](https://github.com/TileDB-Inc/tiledb-feedstock/blob/50897ef10ab4e71b9f01ab329062bdff785a2ad9/recipe/build.sh#L27C4-L27C27) it to force not passing `-mavx2`.
+Thank you @AndersonTorres, fixed the mentioned issues :)
