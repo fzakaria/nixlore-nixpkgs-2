@@ -1,42 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.fixedPoints.extends: document order of invocation
-Date: Fri, 28 Jul 2023 04:11:27 +0000
-Message-ID: <245825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.fixedPoints.extends: document order of invocation
+Date: Fri, 28 Jul 2023 04:11:28 +0000
+Message-ID: <245825.patch.db2e3b0a488f@nixpkgs.nixlore.dev>
+In-Reply-To: <245825@nixpkgs.nixlore.dev>
+References: <245825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245825/commits/db2e3b0a488f4cc32299571f14f7e4f514dd5369
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The description for lib.fixedPoints.extends is very hard to understand.  I read it a few times trying to figure out "in what order are its arguments applied by the resulting function?" and couldn't figure that out.  So I added the answer to that question in a comment.
+The description for lib.fixedPoints.extends is very hard to
+understand.  I read it a few times trying to figure out "in what
+order are its arguments applied by the resulting function?" and
+couldn't figure that out.  So I added the answer to that question in
+a comment.
 
 I don't think the allusion to Java is particularly helpful.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245825
-base-commit: 35abc090402873ed73b2df539472d5a9648850fa
+ lib/fixed-points.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+index a63f349b713d..7250a734d03e 100644
+--- a/lib/fixed-points.nix
++++ b/lib/fixed-points.nix
+@@ -75,6 +75,10 @@ rec {
+     Java. It may seem counter-intuitive to have the "base class" as the second
+     argument, but it's nice this way if several uses of `extends` are cascaded.
+ 
++    In other words, the argument order for `extends g f` is the same as `g ∘ f`
++    in [mathematics](https://en.wikipedia.org/wiki/Function_composition) -- in
++    both cases the resulting function will perform `f` first, then perform `g`.
++
+     To get a better understanding how `extends` turns a function with a fix
+     point (the package set we start with) into a new function with a different fix
+     point (the desired packages set) lets just see, how `extends g f`
