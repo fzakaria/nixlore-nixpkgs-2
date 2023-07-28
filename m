@@ -1,43 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python310Packages.mistune: 2.0.5 -> 3.0.1
-Date: Fri, 28 Jul 2023 07:18:34 +0000
-Message-ID: <245838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python310Packages.mistune: 2.0.5 -> 3.0.1
+Date: Fri, 28 Jul 2023 07:18:35 +0000
+Message-ID: <245838.patch.42601e6f1c75@nixpkgs.nixlore.dev>
+In-Reply-To: <245838@nixpkgs.nixlore.dev>
+References: <245838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245838/commits/42601e6f1c756e2780c5984e3a00df35c8bd127b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Changelog: https://github.com/lepture/mistune/blob/v3.0.1/docs/changes.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-closes https://github.com/NixOS/nixpkgs/pull/223536
-
-cc @msm-code
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245838
-base-commit: 59e3ceebffcaaea038062d5365fc64e0dd39da4f
+ pkgs/development/python-modules/mistune/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
+index 8025fbd48628..2023b478cb85 100644
+--- a/pkgs/development/python-modules/mistune/default.nix
++++ b/pkgs/development/python-modules/mistune/default.nix
+@@ -2,18 +2,21 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytestCheckHook
++, pythonOlder
+ , setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mistune";
+-  version = "2.0.5";
++  version = "3.0.1";
++
++  disabled = pythonOlder "3.7";
+ 
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AkYRPLJJLbh1xr5Wl0p8iTMzvybNkokchfYxUc7gnTQ=";
++    hash = "sha256-6RIRbBOqCUT53FMNs464j2p3CHqxKPSfhKSPTAXqFjw=";
+   };
+ 
+   nativeBuildInputs = [
