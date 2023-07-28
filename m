@@ -1,34 +1,22 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] setup-hooks/separate-debug-info.sh: Warn if necessary variables are not set
-Date: Fri, 28 Jul 2023 16:48:44 +0000
-Message-ID: <245909.patch.fa98c56f75e7@nixpkgs.nixlore.dev>
-In-Reply-To: <245909@nixpkgs.nixlore.dev>
-References: <245909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airbuddy: 2.7 -> 2.7.1
+Date: Fri, 28 Jul 2023 16:51:54 +0000
+Message-ID: <245906.c1656000067@nixpkgs.nixlore.dev>
+In-Reply-To: <245906@nixpkgs.nixlore.dev>
+References: <245906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245909/commits/fa98c56f75e798656dc8df7dca11f9bc06cee6f8
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245906#issuecomment-1656000067
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`$OBJCOPY` is not available in bootstrap tools
-`stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.bash.stdenv.cc.bintools`
----
- pkgs/build-support/setup-hooks/separate-debug-info.sh | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-index 334db4cfcd9c..3a16ac4fee90 100644
---- a/pkgs/build-support/setup-hooks/separate-debug-info.sh
-+++ b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-@@ -21,6 +21,9 @@ _separateDebugInfo() {
-     while IFS= read -r -d $'\0' i; do
-         if ! isELF "$i"; then continue; fi
- 
-+        [ -z "${READELF:-}" ] && echo "_separateDebugInfo: '\$READELF' variable is empty, skipping." 1>&2 && break
-+        [ -z "${OBJCOPY:-}" ] && echo "_separateDebugInfo: '\$OBJCOPY' variable is empty, skipping." 1>&2 && break
-+
-         # Extract the Build ID. FIXME: there's probably a cleaner way.
-         local id="$($READELF -n "$i" | sed 's/.*Build ID: \([0-9a-f]*\).*/\1/; t; d')"
-         if [ "${#id}" != 40 ]; then
+On aarch64-darwin:
+```shell
+$ nix run nixpkgs#nixpkgs-review -- pr 245906
+1 package updated:
+airbuddy (2.7 → 2.7.1)
+1 package built:
+airbuddy
+```
