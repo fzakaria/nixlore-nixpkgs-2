@@ -1,17 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.accelerate: 0.19.0 -> 0.21.0
-Date: Fri, 28 Jul 2023 08:05:32 +0000
-Message-ID: <245802.c1655236664@nixpkgs.nixlore.dev>
-In-Reply-To: <245802@nixpkgs.nixlore.dev>
-References: <245802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] docker-compose: cherry-pick patches to fix starting containers using a local socket
+Date: Fri, 28 Jul 2023 08:10:02 +0000
+Message-ID: <245782.r1551587902@nixpkgs.nixlore.dev>
+In-Reply-To: <245782@nixpkgs.nixlore.dev>
+References: <245782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245802#issuecomment-1655236664
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245782#pullrequestreview-1551587902
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe, no. See #244660
+Approved.
 
-However, it seems to be incompatible with torch except for x86_64-linux.
+Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
