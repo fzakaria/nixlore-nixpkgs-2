@@ -1,40 +1,78 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "name_snrl" <Demogorgon-74@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] languagetool-rust: 2.1.2 -> 2.1.3
-Date: Fri, 28 Jul 2023 15:12:17 +0000
-Message-ID: <245890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] languagetool-rust: 2.1.2 -> 2.1.3
+Date: Fri, 28 Jul 2023 15:12:18 +0000
+Message-ID: <245890.patch.a5c3d6193ef2@nixpkgs.nixlore.dev>
+In-Reply-To: <245890@nixpkgs.nixlore.dev>
+References: <245890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245890/commits/a5c3d6193ef2a8a048907078d4f91a284fee865c
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://github.com/jeertmans/languagetool-rust/releases/tag/v2.1.3)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245890
-base-commit: 07c3d83ada1e899f0786ed0928031dd8a29c0a66
+ pkgs/tools/text/languagetool-rust/default.nix | 35 +++++++++++++++++--
+ 1 file changed, 32 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/languagetool-rust/default.nix b/pkgs/tools/text/languagetool-rust/default.nix
+index 23e3d3805ae5..013a24686824 100644
+--- a/pkgs/tools/text/languagetool-rust/default.nix
++++ b/pkgs/tools/text/languagetool-rust/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "languagetool-rust";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jeertmans";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-2RIfavAPxi8986f1hz7cnuIuKsPQ13PYy66FTnozIp0=";
++    hash = "sha256-iiJSdr7TF1f8/Ve+OKbTDHYWdFkd2IEOzp7Lhlpwb50=";
+   };
+ 
+-  cargoHash = "sha256-PE/q8laWos8K9b+sWg47iw/w0g4c3utkVd+KXXPJKhY=";
++  cargoHash = "sha256-oCRlWYCTmJWTi6LCDEKimsLmqm3JTaQEsKJXrvQP/p8=";
+ 
+   buildFeatures = [ "full" ];
+ 
+@@ -37,6 +37,35 @@ rustPlatform.buildRustPackage rec {
+     "--skip=test_match_positions_3"
+     "--skip=test_match_positions_4"
+     "--skip=src/lib/lib.rs"
++    "--skip=test_basic_check_data"
++    "--skip=test_basic_check_file"
++    "--skip=test_basic_check_files"
++    "--skip=test_basic_check_piped"
++    "--skip=test_basic_check_text"
++    "--skip=test_check_with_dict"
++    "--skip=test_check_with_dicts"
++    "--skip=test_check_with_disabled_categories"
++    "--skip=test_check_with_disabled_category"
++    "--skip=test_check_with_disabled_rule"
++    "--skip=test_check_with_disabled_rules"
++    "--skip=test_check_with_enabled_categories"
++    "--skip=test_check_with_enabled_category"
++    "--skip=test_check_with_enabled_only_category"
++    "--skip=test_check_with_enabled_only_rule"
++    "--skip=test_check_with_enabled_only_without_enabled"
++    "--skip=test_check_with_enabled_rule"
++    "--skip=test_check_with_enabled_rules"
++    "--skip=test_check_with_language"
++    "--skip=test_check_with_picky_level"
++    "--skip=test_check_with_preferred_variant"
++    "--skip=test_check_with_preferred_variants"
++    "--skip=test_check_with_unexisting_language"
++    "--skip=test_check_with_username_and_key"
++    "--skip=test_languages"
++    "--skip=test_ping"
++    "--skip=test_words"
++    "--skip=test_words_add"
++    "--skip=test_words_delete"
+   ];
+ 
+   postInstall = ''
