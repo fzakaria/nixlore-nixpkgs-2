@@ -1,97 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python310Packages.joblib: 1.2.0 -> 1.3.1
-Date: Fri, 28 Jul 2023 19:42:32 +0000
-Message-ID: <245935.patch.2a06c513cda7@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python310Packages.av: use headless ffmpeg variant
+Date: Fri, 28 Jul 2023 19:42:33 +0000
+Message-ID: <245935.patch.52dc6bf6290b@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/2a06c513cda7de66bde3bbff4a2db17eab06315e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/52dc6bf6290b34a7c0fdec37bbc276a4ff03e26a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/joblib/joblib/releases/tag/1.3.0
-https://github.com/joblib/joblib/releases/tag/1.3.1
+I think this leads to a more reasonable dependency closure for this
+library.
 ---
- .../python-modules/joblib/default.nix         | 44 ++++++++++++++-----
- 1 file changed, 33 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/av/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-index 7317ee8fc144..84e693bb7223 100644
---- a/pkgs/development/python-modules/joblib/default.nix
-+++ b/pkgs/development/python-modules/joblib/default.nix
-@@ -1,32 +1,53 @@
- { lib
--, pythonAtLeast
--, pythonOlder
- , buildPythonPackage
-+, pythonOlder
- , fetchPypi
- , stdenv
--, numpydoc
--, pytestCheckHook
--, lz4
-+
-+# build-system
+diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
+index 91b50e798c5b..64f12ed24a1a 100644
+--- a/pkgs/development/python-modules/av/default.nix
++++ b/pkgs/development/python-modules/av/default.nix
+@@ -9,7 +9,7 @@
  , setuptools
--, sphinx
-+
-+# propagates (optional, but unspecified)
-+# https://github.com/joblib/joblib#dependencies
-+, lz4
- , psutil
-+
-+# tests
-+, pytestCheckHook
-+, threadpoolctl
- }:
  
+ # runtime
+-, ffmpeg
++, ffmpeg-headless
  
- buildPythonPackage rec {
-   pname = "joblib";
--  version = "1.2.0";
-+  version = "1.3.1";
-+  format = "pyproject";
-+
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4c7kp55K8iiBFk8hjUMR9gB0GX+3B+CC6AO2H20TcBg=";
-+    hash = "sha256-H5N5Bt9lMpupgBPclpL+IqTF5KZIES3lAFCLGKIbQeM=";
-   };
- 
--  nativeCheckInputs = [ sphinx numpydoc pytestCheckHook psutil ];
--  propagatedBuildInputs = [ lz4 setuptools ];
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    lz4
-+    psutil
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    threadpoolctl
-+  ];
-+
-+  pytestFlagsArray = [
-+    "joblib/test"
-+  ];
- 
--  pytestFlagsArray = [ "joblib/test" ];
-   disabledTests = [
-     "test_disk_used" # test_disk_used is broken: https://github.com/joblib/joblib/issues/57
-     "test_parallel_call_cached_function_defined_in_jupyter" # jupyter not available during tests
-@@ -36,6 +57,7 @@ buildPythonPackage rec {
+ # tests
+ , numpy
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
    ];
  
-   meta = with lib; {
-+    changelog = "https://github.com/joblib/joblib/releases/tag/${version}";
-     description = "Lightweight pipelining: using Python functions as pipeline jobs";
-     homepage = "https://joblib.readthedocs.io/";
-     license = licenses.bsd3;
+   buildInputs = [
+-    ffmpeg
++    ffmpeg-headless
+   ];
+ 
+   preCheck = ''
