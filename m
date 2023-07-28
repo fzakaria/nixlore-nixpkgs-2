@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.hnswlib: init at 0.7.0
-Date: Fri, 28 Jul 2023 07:44:34 +0000
-Message-ID: <245804.c1655206922@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jul 2023 07:44:35 +0000
+Message-ID: <245804.closed.1690530275@nixpkgs.nixlore.dev>
 In-Reply-To: <245804@nixpkgs.nixlore.dev>
 References: <245804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245804#issuecomment-1655206922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245804
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closed in favour of https://github.com/NixOS/nixpkgs/pull/245828
+Closed without merging.
