@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.backports_*: remove
-Date: Fri, 28 Jul 2023 21:15:08 +0000
-Message-ID: <245894.merged.1690578908@nixpkgs.nixlore.dev>
-In-Reply-To: <245894@nixpkgs.nixlore.dev>
-References: <245894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix GPU acceleration not working
+Date: Fri, 28 Jul 2023 21:16:29 +0000
+Message-ID: <245705.merged.1690578989@nixpkgs.nixlore.dev>
+In-Reply-To: <245705@nixpkgs.nixlore.dev>
+References: <245705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245894
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245705
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8d56b900b2fb1d2237b5511d8a6e1d544943744.
+Merged into master as 77a0f8dd164bfaed883f16798506672dd33630ed.
