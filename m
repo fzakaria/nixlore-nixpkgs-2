@@ -1,54 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python311Packages.cherrypy: disable failing tests
-Date: Fri, 28 Jul 2023 19:42:58 +0000
-Message-ID: <245935.patch.258a83f9e79d@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python310Packages.cvxpy: 1.3.1 -> 1.3.2
+Date: Fri, 28 Jul 2023 19:42:59 +0000
+Message-ID: <245935.patch.c677ee5cd45d@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/258a83f9e79d76726cf04eb27901aed7fb47daf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/c677ee5cd45d8d46c5a290f14fd3410091c9388e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are a bunch, but other distros are also disabling a few of them, so
-we are in good company.
+https://github.com/cvxpy/cvxpy/releases/tag/v1.3.2
 ---
- .../python-modules/cherrypy/default.nix          | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/cvxpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
-index 48b040565f79..8a61e6606611 100644
---- a/pkgs/development/python-modules/cherrypy/default.nix
-+++ b/pkgs/development/python-modules/cherrypy/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   version = "18.8.0";
-   format = "setuptools";
+diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
+index 393418555305..5820914737ca 100644
+--- a/pkgs/development/python-modules/cvxpy/default.nix
++++ b/pkgs/development/python-modules/cvxpy/default.nix
+@@ -16,14 +16,14 @@
  
--  disabled = pythonOlder "3.7" || pythonAtLeast "3.11";
-+  disabled = pythonOlder "3.7";
+ buildPythonPackage rec {
+   pname = "cvxpy";
+-  version = "1.3.1";
++  version = "1.3.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     pname = "CherryPy";
-@@ -86,6 +86,20 @@ buildPythonPackage rec {
-     "test_basic_request"
-     "test_3_Redirect"
-     "test_4_File_deletion"
-+  ] ++ lib.optionals (pythonAtLeast "3.11") [
-+    "testErrorHandling"
-+    "testHookErrors"
-+    "test_HTTP10_KeepAlive"
-+    "test_No_Message_Body"
-+    "test_HTTP11_Timeout"
-+    "testGzip"
-+    "test_malformed_header"
-+    "test_no_content_length"
-+    "test_post_filename_with_special_characters"
-+    "test_post_multipart"
-+    "test_iterator"
-+    "test_1_Ram_Concurrency"
-+    "test_2_File_Concurrency"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "test_block"
-   ];
+     inherit pname version;
+-    hash = "sha256-8Hv+k2d6dVqFVMT9piLvAeIkes6Zs6eBB6qQcODQo8s=";
++    hash = "sha256-C2heUEDxmfPXA/MPXSLR+GVZdiNFUVPR3ddwJFrvCXU=";
+   };
+ 
+   propagatedBuildInputs = [
