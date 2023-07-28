@@ -1,68 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyemd: 0.5.1 -> 1.0.0
-Date: Fri, 28 Jul 2023 18:04:32 +0000
-Message-ID: <245917.patch.09a904902b74@nixpkgs.nixlore.dev>
-In-Reply-To: <245917@nixpkgs.nixlore.dev>
-References: <245917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages.autoAddOpenGLRunpathHook: fix to skip unsupported
+Date: Fri, 28 Jul 2023 18:04:33 +0000
+Message-ID: <245789.rc1277926418@nixpkgs.nixlore.dev>
+In-Reply-To: <245789.rc1276840121@nixpkgs.nixlore.dev>
+References: <245789@nixpkgs.nixlore.dev> <245789.rc1276840121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245917/commits/09a904902b74c4acfcd2d0c0b20fd0cb1173a30e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245789#discussion_r1277926418
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyemd/default.nix          | 34 ++++++++++++++++---
- 1 file changed, 29 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh b/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh
+> @@ -1,14 +1,33 @@
+> [...]
+> +    return 1
+> +  }
+> +
+> +  local openGLRunpathLibs=(${openGLRunpathLibs[*]-libcuda.so libnvidia-ml.so})
+> +  local outputPaths=($(for o in $(getAllOutputNames); do echo "${!o}"; done))
+> +  find "${outputPaths[@]}" -type f -executable -print0 | while IFS= read -rd "" f; do
+> +    if isELF "$f"; then
+> +      if containsAny "$(patchelf --print-needed "$f" 2>/dev/null || :)" "${openGLRunpathLibs[@]}"; then
 
-diff --git a/pkgs/development/python-modules/pyemd/default.nix b/pkgs/development/python-modules/pyemd/default.nix
-index c7b277a60989..bb178a572415 100644
---- a/pkgs/development/python-modules/pyemd/default.nix
-+++ b/pkgs/development/python-modules/pyemd/default.nix
-@@ -1,16 +1,40 @@
--{ lib, buildPythonPackage, fetchPypi, numpy, cython }:
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, cython
-+, packaging
-+, setuptools
-+, numpy
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "pyemd";
--  version = "0.5.1";
-+  version = "1.0.0";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fc81c2116f8573e559dfbb8d73e03d9f73c22d0770559f406516984302e07e70";
-+    hash = "sha256-tCta57LRWx1N7mOBDqeYo5IX6Kdre0nA62OoTg/ZAP4=";
-   };
- 
--  propagatedBuildInputs = [ numpy ];
--  buildInputs = [ cython ];
-+  nativeBuildInputs = [
-+    cython
-+    packaging
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     description = "A Python wrapper for Ofir Pele and Michael Werman's implementation of the Earth Mover's Distance";
+> The one "saving grace" we may be able to leverage is the fact that autoAddOpenGLRunpathHook is actually only used in about a dozen places, and most of them are in cudaPackages itself.
+
+Indeed this is convenient. However the main challenge is that we don't (yet) have a great way to test for failures... the sneaky ones all occur at runtime and require a GPU, something that nixpkgs checkPhase isn't currently set up for. Solutions to this are being discussed in https://github.com/NixOS/nixpkgs/issues/225912.
+
+For the scope of this PR, I propose we as @NixOS/cuda-maintainers establish a policy as to whether autoAddOpenGLRunpathHook should respect DT_NEEDED or not, and then we can proceed from there. Waiting on https://github.com/NixOS/nixpkgs/issues/225912 could take a while.
