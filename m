@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mya: init at 1.0.0
-Date: Fri, 28 Jul 2023 09:06:21 +0000
-Message-ID: <240405.rc1277303803@nixpkgs.nixlore.dev>
-In-Reply-To: <240405.rc1254929755@nixpkgs.nixlore.dev>
-References: <240405@nixpkgs.nixlore.dev> <240405.rc1254929755@nixpkgs.nixlore.dev>
+Subject: Re: Drop the automation for #118661
+Date: Fri, 28 Jul 2023 09:14:07 +0000
+Message-ID: <240314.c1655348764@nixpkgs.nixlore.dev>
+In-Reply-To: <240314@nixpkgs.nixlore.dev>
+References: <240314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240405#discussion_r1277303803
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240314#issuecomment-1655348764
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/myanimelist-cli/default.nix b/pkgs/applications/misc/myanimelist-cli/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    mkdir -p $out
-> +    cp -a bin $out
-> +    runHook postInstall
-> +  '';
-> +
-> +  # You have to run this with MYANIMELIST_CLIENT_ID set.
-> +  # Where to get one: https://myanimelist.net/apiconfig
-> +  # Select the type "other".
-
-@pbsds Do you plan to implement this feedback?
+Yay, achievement unlocked (finally got my false positive for a web merge, from r-ryantm even)
