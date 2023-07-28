@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.flet: init at 0.6.2
-Date: Fri, 28 Jul 2023 15:17:11 +0000
-Message-ID: <229482.rc1277688894@nixpkgs.nixlore.dev>
-In-Reply-To: <229482.patch.5ea150db8873@nixpkgs.nixlore.dev>
-References: <229482@nixpkgs.nixlore.dev> <229482.patch.5ea150db8873@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jul 2023 15:17:36 +0000
+Message-ID: <229482.rc1277689300@nixpkgs.nixlore.dev>
+In-Reply-To: <229482.patch.47ffbb993d94@nixpkgs.nixlore.dev>
+References: <229482@nixpkgs.nixlore.dev> <229482.patch.47ffbb993d94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229482#discussion_r1277688894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229482#discussion_r1277689300
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flet-core/default.nix b/pkgs/development/python-modules/flet-core/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = with python3.pkgs; [
-> +    typing-extensions
-> +    repath
+> +    watchdog
+> +    oauthlib
+> +    websockets
+> +    httpx
+> +    packaging
 > +  ];
 > +
 > +  doCheck = false;
 
-Why? Also, `pythonImportsCheck` is missing.
+Why?
