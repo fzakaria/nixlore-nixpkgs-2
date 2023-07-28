@@ -1,19 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.customisation: uncurry makeScopeWithSplicing
-Date: Fri, 28 Jul 2023 21:04:47 +0000
-Message-ID: <245824.c1656334214@nixpkgs.nixlore.dev>
-In-Reply-To: <245824@nixpkgs.nixlore.dev>
-References: <245824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "lib.customisation: uncurry makeScopeWithSplicing"
+Date: Fri, 28 Jul 2023 21:04:48 +0000
+Message-ID: <245955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245824#issuecomment-1656334214
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245955
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is not okay, this is a breaking change to `lib` which breaks all third-party uses of it
+Reverts NixOS/nixpkgs#245824, because it's a breaking change to `lib` without appropriate deprecation.
 
-You're right.  For some reason I thought `makeScopeWithSplicing` was added recently, but I was wrong about that.
-
-Will revert and reintroduce with a new name for the uncurried version.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245955
+base-commit: 49b4b4e8725fa0791d3a3c40bd7ea15b5ce7ff8f
