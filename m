@@ -1,15 +1,27 @@
-From: "sebkur" <sebkur@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briar-desktop: use tor binary shipped by upstream
-Date: Fri, 28 Jul 2023 17:51:00 +0000
-Message-ID: <245398.c1656103270@nixpkgs.nixlore.dev>
-In-Reply-To: <245398@nixpkgs.nixlore.dev>
-References: <245398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k40-whisperer: Add desktop item
+Date: Fri, 28 Jul 2023 18:03:46 +0000
+Message-ID: <245437.rc1277925784@nixpkgs.nixlore.dev>
+In-Reply-To: <245437.patch.4ec52ba71f9a@nixpkgs.nixlore.dev>
+References: <245437@nixpkgs.nixlore.dev> <245437.patch.4ec52ba71f9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245398#issuecomment-1656103270
-X-GitHub-Login: sebkur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245437#discussion_r1277925784
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just got around to trying my changes on a NixOS live CD. I cloned this repository and then ran `nix-build -A briar-desktop`. Afterwards I can run `./result/bin/briar-desktop -v`, however briar-desktop cannot run the Tor executable that we ship with the app. I didn't know about this, but apparently it's not trivial at all to run arbitrary binaries on NixOS! No idea how to move forward with this. @onny if you've got any idea that would be very useful. (Btw. I also tried a new Tor binary we just compiled that does no longer require zstd. However the whole problem of not being able to run the executable seems not to have anything to do with the dependency on zstd).
+> diff --git a/pkgs/applications/misc/k40-whisperer/default.nix b/pkgs/applications/misc/k40-whisperer/default.nix
+> @@ -46,14 +48,29 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    gm convert "$out/scorchworks.ico" "$out/share/icons/hicolor/128x128/apps/scorchworks.png"
+>  
+>      makeWrapper '${pythonEnv.interpreter}' $out/bin/k40-whisperer \
+>        --add-flags $out/k40_whisperer.py \
+>        --prefix PYTHONPATH : $out
+>    '';
+>  
+> +  desktopItem = makeDesktopItem {
+
+Move this into a let binding please. I know you can put anything into `mkDerivation` and it will magically show up as shell variable in the build script, however this is horrible and should never have been possible in the first place and I really hope we'll get a sane mkDerivation one day …
