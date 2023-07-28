@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Vulkan 1.3.259 bullshittery
-Date: Fri, 28 Jul 2023 21:19:52 +0000
-Message-ID: <245954.c1656345804@nixpkgs.nixlore.dev>
-In-Reply-To: <245954@nixpkgs.nixlore.dev>
-References: <245954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.16 -> 9.18.17
+Date: Fri, 28 Jul 2023 21:21:10 +0000
+Message-ID: <245921.c1656346671@nixpkgs.nixlore.dev>
+In-Reply-To: <245921@nixpkgs.nixlore.dev>
+References: <245921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245954#issuecomment-1656345804
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245921#issuecomment-1656346671
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900  as per the vulkan-sdk distributors is not advisable to package components that are not in stable SDK (those listed in https://vulkan.lunarg.com/sdk/home).
+Removed `nix-review` failures, failed for `-ENOSPC`: `filesystem error: cannot rename: No space left on device [/nix/store/.tmp-link-1257869-2021760633] [/nix/store/h2xqpjphk3z3mqyvh4g0j5q0b1zlj2fy-tmpfiles.d/var.conf]`
