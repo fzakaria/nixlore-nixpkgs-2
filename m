@@ -1,37 +1,27 @@
-From: "StepBroBD" <Hi@StepBroBD.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] airbuddy: 2.7 -> 2.7.1
-Date: Fri, 28 Jul 2023 16:43:00 +0000
-Message-ID: <245906.patch.b94abe0b543f@nixpkgs.nixlore.dev>
-In-Reply-To: <245906@nixpkgs.nixlore.dev>
-References: <245906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: remove overrideScope'
+Date: Fri, 28 Jul 2023 16:43:52 +0000
+Message-ID: <245905.rc1277779060@nixpkgs.nixlore.dev>
+In-Reply-To: <245905.patch.f6a944e359f3@nixpkgs.nixlore.dev>
+References: <245905@nixpkgs.nixlore.dev> <245905.patch.f6a944e359f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245906/commits/b94abe0b543f5d55c7d2580e05fd98a4db811493
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245905#discussion_r1277779060
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/airbuddy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+> @@ -329,9 +329,8 @@ let
+>          propagatedBuildInputs = [ self.qtbase.dev buildPackages.makeBinaryWrapper ]
+>            ++ lib.optional stdenv.isLinux self.qtwayland.dev;
+>        } ../hooks/wrap-qt-apps-hook.sh;
+> -    } // lib.optionalAttrs config.allowAliases {
+> -      # remove before 23.11
+> -      overrideScope' = lib.warn "qt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
+> +
+> +      overrideScope' = throw "qt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\".";
 
-diff --git a/pkgs/os-specific/darwin/airbuddy/default.nix b/pkgs/os-specific/darwin/airbuddy/default.nix
-index 1dfb5cf1c135..303311ccb105 100644
---- a/pkgs/os-specific/darwin/airbuddy/default.nix
-+++ b/pkgs/os-specific/darwin/airbuddy/default.nix
-@@ -6,12 +6,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "airbuddy";
--  version = "2.7";
-+  version = "2.7.1";
- 
-   src = fetchurl {
-     name = "AirBuddy.dmg";
-     url = "https://download.airbuddy.app/WebDownload/AirBuddy_v${finalAttrs.version}.dmg";
--    hash = "sha256-i/pxRG5o03jh9D46F9s8cSpf8A1aQEb+u3JiPjDlubA=";
-+    hash = "sha256-z8iy3kIBO+1HDgmWxXmFHArLdw85CLNSMvMFZfEJAp0=";
-   };
- 
-   dontPatch = true;
+```suggestion
+```
