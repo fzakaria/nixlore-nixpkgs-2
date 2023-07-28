@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.plugwise: 0.31.8 -> 0.31.9
-Date: Fri, 28 Jul 2023 19:44:29 +0000
-Message-ID: <245940.patch.3db3151cf172@nixpkgs.nixlore.dev>
-In-Reply-To: <245940@nixpkgs.nixlore.dev>
-References: <245940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.mypy-boto3-builder: 7.15.1 -> 7.16.1
+Date: Fri, 28 Jul 2023 19:44:37 +0000
+Message-ID: <245941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245940/commits/3db3151cf172212001a8b5e275c2250f38a81d6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245941
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/plugwise/python-plugwise/compare/refs/tags/v0.31.8...v0.31.9
+Diff: https://github.com/youtype/mypy_boto3_builder/compare/refs/tags/7.15.1...7.16.1
 
-Changelog: https://github.com/plugwise/python-plugwise/releases/tag/v0.31.9
+Changelog: https://github.com/youtype/mypy_boto3_builder/releases/tag/7.16.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 4cd07a0249d8..7c7d36167fea 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.31.8";
-+  version = "0.31.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-glC/2bpjw0SKE6EezWLk9a4otBU21JSxsbIE5/LBGnY=";
-+    hash = "sha256-IRetWNKVzWsrHOphdgV5xmdiubwDx8KOUA7x+BmTt9A=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/245941
+base-commit: 5da131bd94a160d543342e4182fdc0e041d0f024
