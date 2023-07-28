@@ -1,133 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_vulkan_beta: 525.47.34 -> 525.47.35
-Date: Fri, 28 Jul 2023 21:54:12 +0000
-Message-ID: <245956.c1656369863@nixpkgs.nixlore.dev>
-In-Reply-To: <245956@nixpkgs.nixlore.dev>
-References: <245956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.zope-component: 5.1.0 -> 6.0
+Date: Fri, 28 Jul 2023 21:54:46 +0000
+Message-ID: <245808.r1553000224@nixpkgs.nixlore.dev>
+In-Reply-To: <245808@nixpkgs.nixlore.dev>
+References: <245808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245956#issuecomment-1656369863
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245808#pullrequestreview-1553000224
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245956` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  115 packages built:
-
-- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_6_3.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_3.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_3.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_3.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_3.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_3_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_3_hardened.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_3_hardened.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_3_hardened.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_3_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_4.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_4.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_4.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_4.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_4.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.bin)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.firmware)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.lib32)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
