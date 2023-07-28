@@ -1,31 +1,23 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots: set default to 0.16
-Date: Fri, 28 Jul 2023 01:36:17 +0000
-Message-ID: <245704.c1654846815@nixpkgs.nixlore.dev>
-In-Reply-To: <245704@nixpkgs.nixlore.dev>
-References: <245704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writers: use `callPackages` to import sub-groups of writers
+Date: Fri, 28 Jul 2023 01:36:20 +0000
+Message-ID: <245785.c1654846838@nixpkgs.nixlore.dev>
+In-Reply-To: <245785@nixpkgs.nixlore.dev>
+References: <245785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245704#issuecomment-1654846815
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245785#issuecomment-1654846838
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245704` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is an old discussion: because of the current splicing method, some "natural" expressions break.
 
-  13 packages built:
+For me, it all started here:
+https://github.com/NixOS/nixpkgs/issues/204303
 
-- hyprland
-- hyprland-share-picker
-- hyprland.dev
-- hyprland.man
-- hyprpicker
-- mpvpaper
-- qt-video-wlr
-- tinywl
-- waybar
-- wl-gammactl
-- wlroots
-- wlroots.examples
-- xdg-desktop-portal-hyprland
+But there are many complains about splicing running out there
+
+https://github.com/NixOS/nixpkgs/issues/227327
+https://github.com/NixOS/nixpkgs/issues/211340
