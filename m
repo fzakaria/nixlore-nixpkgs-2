@@ -1,23 +1,21 @@
-From: "svniemeijer" <svniemeijer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: invalid opcode in libtiledb.so.2.8
-Date: Fri, 28 Jul 2023 12:17:17 +0000
-Message-ID: <245400.c1655583891@nixpkgs.nixlore.dev>
-In-Reply-To: <245400@nixpkgs.nixlore.dev>
-References: <245400@nixpkgs.nixlore.dev>
+Subject: Re: Enhancement Request: use SRI hashes in automated generators
+Date: Fri, 28 Jul 2023 12:45:04 +0000
+Message-ID: <245473.c1655629043@nixpkgs.nixlore.dev>
+In-Reply-To: <245473@nixpkgs.nixlore.dev>
+References: <245473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245400#issuecomment-1655583891
-X-GitHub-Login: svniemeijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245473#issuecomment-1655629043
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that adding `"-DCOMPILER_SUPPORTS_AVX2=FALSE"` to `cmakeFlags` in the derivation does the trick.
-However, this then removes all AVX code from the library. So any [runtime check](https://discourse.nixos.org/t/packages-in-nixpkgs-cache-build-with-avx-instructions/30991/11) will then also no longer work.
+Tracking when I bump them:
 
-Unless anyone has any better ideas, I would propose to introduce a `useAVX2 ? false` option to the derivation and then use:
-```
-  cmakeFlags = [
-    "-DTILEDB_WERROR=0"
-  ] ++ lib.optional (!useAVX2) "-DCOMPILER_SUPPORTS_AVX2=FALSE";
-```
+- [ ] https://github.com/NixOS/nixpkgs/pull/245275/
+
+- [ ] https://github.com/NixOS/nixpkgs/pull/245237
+
+- [ ] Elisp packages
