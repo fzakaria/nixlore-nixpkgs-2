@@ -1,81 +1,37 @@
-From: "Nick Hu" <me@nickhu.co.uk>
+From: "nanashi0x74" <rian.lindenberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/50] sway-assign-cgroups: init at 0.4.0 (#268949)
-Date: Fri, 28 Jul 2023 18:38:42 +0000
-Message-ID: <245923.patch.501bcf77aeff@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/50] pythonPackages.qdarkstyle: 3.1 -> 3.2.3
+Date: Fri, 28 Jul 2023 18:38:43 +0000
+Message-ID: <245923.patch.7618769839e3@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/501bcf77aeff71f186a4fc08ae01adfcc524db2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/7618769839e34f20bb066e39f77ac8f4b9c3a683
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/sway/assign-cgroups.nix   | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/window-managers/sway/assign-cgroups.nix
+ pkgs/development/python-modules/qdarkstyle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/sway/assign-cgroups.nix b/pkgs/applications/window-managers/sway/assign-cgroups.nix
-new file mode 100644
-index 000000000000..c6029de3ee80
---- /dev/null
-+++ b/pkgs/applications/window-managers/sway/assign-cgroups.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, fetchFromGitHub
-+, python3Packages
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "assign-cgroups";
-+  version = "0.4.0";
-+  src = fetchFromGitHub {
-+    owner = "alebastr";
-+    repo = "sway-systemd";
-+    rev = "v${version}";
-+    sha256 = "sha256-wznYE1/lVJtvf5Nq96gbPYisxc2gWLahVydwcH1vwoQ=";
-+  };
-+  format = "other";
-+
-+  propagatedBuildInputs = with python3Packages; [ dbus-next i3ipc psutil tenacity xlib ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp src/assign-cgroups.py $out/bin/
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Place GUI applications into systemd scopes for systemd-oomd compatibility.";
-+    longDescription = ''
-+      Automatically assign a dedicated systemd scope to the GUI applications
-+      launched in the same cgroup as the compositor. This could be helpful for
-+      implementing cgroup-based resource management and would be necessary when
-+      `systemd-oomd` is in use.
-+
-+      Limitations: The script is using i3ipc window:new event to detect application
-+      launches and would fail to detect background apps or special surfaces.
-+      Therefore it's recommended to supplement the script with use of systemd user
-+      services for such background apps.
-+    '';
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ nickhu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b980a351ec0..48466dc6e76a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32648,6 +32648,7 @@ with pkgs;
-   swayosd = callPackage ../applications/window-managers/sway/osd.nix { };
-   swayws = callPackage ../applications/window-managers/sway/ws.nix { };
-   swaywsr = callPackage ../applications/window-managers/sway/wsr.nix { };
-+  sway-assign-cgroups = callPackage ../applications/window-managers/sway/assign-cgroups.nix { };
-   sway-contrib = recurseIntoAttrs (callPackages ../applications/window-managers/sway/contrib.nix { });
+diff --git a/pkgs/development/python-modules/qdarkstyle/default.nix b/pkgs/development/python-modules/qdarkstyle/default.nix
+index 30e7afd82b4c..f83a741dfd90 100644
+--- a/pkgs/development/python-modules/qdarkstyle/default.nix
++++ b/pkgs/development/python-modules/qdarkstyle/default.nix
+@@ -7,12 +7,12 @@
  
-   swaycons = callPackage ../applications/window-managers/sway/swaycons.nix { };
+ buildPythonPackage rec {
+   pname = "qdarkstyle";
+-  version = "3.1";
++  version = "3.2.3";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "QDarkStyle";
+-    hash = "sha256-YAWE1iU0Pg3dEo3gg5PTw1Y3eGpJgn8XTSmqfKqCecE=";
++    hash = "sha256-DAt/dKbpISEAiZKzabq2BGgVfbHALNMNZKXpo7QC8a4=";
+   };
+ 
+   # No tests available
