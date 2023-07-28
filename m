@@ -1,36 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/sslh: update and refactor for RFC42
-Date: Fri, 28 Jul 2023 10:40:23 +0000
-Message-ID: <245855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sslh: install sslh-select binary
+Date: Fri, 28 Jul 2023 10:40:24 +0000
+Message-ID: <245855.patch.edb4422d730b@nixpkgs.nixlore.dev>
+In-Reply-To: <245855@nixpkgs.nixlore.dev>
+References: <245855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245855/commits/edb4422d730b57bdab3a1a886b8ec6b84b581020
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update the sslh package and rewrite the module for RFC42
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested via `nixosTests.sslh`
-- [x] Tested compilation of all packages that depend on this change (`sslh`)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245855
-base-commit: 9f689d42a7bb21f28fb2189f4c566f203ab009ad
+ pkgs/servers/sslh/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/sslh/default.nix b/pkgs/servers/sslh/default.nix
+index 6add47454c2f..25e40294747c 100644
+--- a/pkgs/servers/sslh/default.nix
++++ b/pkgs/servers/sslh/default.nix
+@@ -17,6 +17,13 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "USELIBCAP=1" "USELIBWRAP=1" ];
+ 
++  postInstall = ''
++    # install all flavours
++    install -p sslh-fork "$out/sbin/sslh-fork"
++    install -p sslh-select "$out/sbin/sslh-select"
++    ln -sf sslh-fork "$out/sbin/sslh"
++  '';
++
+   installFlags = [ "PREFIX=$(out)" ];
+ 
+   hardeningDisable = [ "format" ];
