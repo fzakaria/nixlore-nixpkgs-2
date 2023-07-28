@@ -1,53 +1,81 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python310Packages.pillow: 9.5.0 -> 10.0.0
-Date: Fri, 28 Jul 2023 19:42:34 +0000
-Message-ID: <245935.patch.bdf1a9657080@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python310Packages.kombu: 5.3.0 -> 5.3.1
+Date: Fri, 28 Jul 2023 19:42:35 +0000
+Message-ID: <245935.patch.8cb27687cdf9@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/bdf1a96570808dc9e11cfbb1ffa5b8a7ff001e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/8cb27687cdf9ca6f3e476c7c49a25acc829e1487
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-pillow/Pillow/releases/tag/10.0.0
+https://github.com/celery/kombu/releases/tag/v5.3.1
 ---
- .../python-modules/pillow/default.nix            | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ .../python-modules/kombu/default.nix          | 20 +++++++------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index b3ff63b1fb93..f1489e1f458d 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -13,25 +13,17 @@
+diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
+index 9ba249f52816..f7c9ce32bb8d 100644
+--- a/pkgs/development/python-modules/kombu/default.nix
++++ b/pkgs/development/python-modules/kombu/default.nix
+@@ -4,43 +4,36 @@
+ , azure-servicebus
+ , backports-zoneinfo
+ , buildPythonPackage
+-, cached-property
+ , case
+ , fetchPypi
+ , hypothesis
+-, importlib-metadata
+ , pyro4
+ , pytestCheckHook
+ , pythonOlder
+ , pytz
+ , vine
++, typing-extensions
+ }:
  
- import ./generic.nix (rec {
-   pname = "pillow";
--  version = "9.5.0";
--  format = "setuptools";
-+  version = "10.0.0";
-+  format = "pyproject";
+ buildPythonPackage rec {
+   pname = "kombu";
+-  version = "5.3.0";
++  version = "5.3.1";
+   format = "setuptools";
  
 -  disabled = pythonOlder "3.7";
 +  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
-     pname = "Pillow";
-     inherit version;
--    hash = "sha256-v1SEedM2cm16Ds6252fhefveN4M65CeUYCYxoHDWMPE=";
-+    hash = "sha256-nIK1s+BDx68NlXktDSDM9o9hof7Gs1MOcYtohCJyc5Y=";
+     inherit pname version;
+-    hash = "sha256-0ITsH5b3p8N7qegWgjvbwI8Px92zpb5VWAXmkhAil9g=";
++    hash = "sha256-+9dXLZLAv3HBEqa0UWMVPepae2pwHsFrVown0P0jcPI=";
    };
  
--  patches = [
--    (fetchpatch {
--      # Fixed type handling for include and lib directories; Remove with 10.0.0
--      url = "https://github.com/python-pillow/Pillow/commit/0ec0a89ead648793812e11739e2a5d70738c6be5.patch";
--      hash = "sha256-m5R5fLflnbJXbRxFlTjT2X3nKdC05tippMoJUDsJmy0=";
--    })
--  ];
+-  postPatch = ''
+-    substituteInPlace requirements/test.txt \
+-      --replace "pytz>dev" "pytz"
+-  '';
 -
-   passthru.tests = {
-     inherit imageio matplotlib pilkit pydicom reportlab;
-   };
+   propagatedBuildInputs = [
+     amqp
+     vine
++  ] ++ lib.optionals (pythonOlder "3.10") [
++    typing-extensions
+   ] ++ lib.optionals (pythonOlder "3.9") [
+     backports-zoneinfo
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    cached-property
+-    importlib-metadata
+   ];
+ 
+   nativeCheckInputs = [
+@@ -58,6 +51,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/celery/kombu/releases/tag/v${version}";
+     description = "Messaging library for Python";
+     homepage = "https://github.com/celery/kombu";
+     license = licenses.bsd3;
