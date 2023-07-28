@@ -1,108 +1,171 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python310Packages.backports_weakref: remove
-Date: Fri, 28 Jul 2023 15:26:46 +0000
-Message-ID: <245894.patch.7fdbac6563c1@nixpkgs.nixlore.dev>
-In-Reply-To: <245894@nixpkgs.nixlore.dev>
-References: <245894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: fix build with clang 16
+Date: Fri, 28 Jul 2023 15:30:02 +0000
+Message-ID: <245806.c1655889216@nixpkgs.nixlore.dev>
+In-Reply-To: <245806@nixpkgs.nixlore.dev>
+References: <245806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245894/commits/7fdbac6563c1b1f41c90fae7d9e71b358e34d298
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245806#issuecomment-1655889216
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we no longer need to backport to python3.3
----
- .../backports_weakref/default.nix             | 32 -------------------
- .../python-modules/tensorflow/bin.nix         |  4 +--
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 4 files changed, 2 insertions(+), 37 deletions(-)
- delete mode 100644 pkgs/development/python-modules/backports_weakref/default.nix
+Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/backports_weakref/default.nix b/pkgs/development/python-modules/backports_weakref/default.nix
-deleted file mode 100644
-index 2a0ef0b43203..000000000000
---- a/pkgs/development/python-modules/backports_weakref/default.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, setuptools-scm
--# , backports
--, unittestCheckHook
--}:
--
--buildPythonPackage rec {
--  pname = "backports.weakref";
--  version = "1.0.post1";
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "bc4170a29915f8b22c9e7c4939701859650f2eb84184aee80da329ac0b9825c2";
--  };
--
--  buildInputs = [ setuptools-scm ];
--#   nativeCheckInputs = [ backports ];
--
--  # Requires backports package
--  doCheck = false;
--
--  nativeCheckInputs = [ unittestCheckHook ];
--
--  unittestFlagsArray = [ "tests" ];
--
--  meta = with lib; {
--    description = "Backports of new features in Python’s weakref module";
--    license = licenses.psfl;
--    maintainers = with maintainers; [ jyp ];
--  };
--}
-diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-index fbedcae3cc56..0fc684b83c87 100644
---- a/pkgs/development/python-modules/tensorflow/bin.nix
-+++ b/pkgs/development/python-modules/tensorflow/bin.nix
-@@ -18,7 +18,6 @@
- , wheel
- , jax
- , opt-einsum
--, backports_weakref
- , tensorflow-estimator-bin
- , tensorboard
- , config
-@@ -83,8 +82,7 @@ in buildPythonPackage {
-     keras-applications
-     keras-preprocessing
-     h5py
--  ] ++ lib.optional (!isPy3k) mock
--    ++ lib.optionals (pythonOlder "3.4") [ backports_weakref ];
-+  ] ++ lib.optional (!isPy3k) mock;
- 
-   nativeBuildInputs = [ wheel ] ++ lib.optionals cudaSupport [ addOpenGLRunpath ];
- 
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index bc61bdca3f3d..e4719eddde87 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -52,6 +52,7 @@ mapAliases ({
-   backports_functools_lru_cache = throw "backports_functools_lru_cache has been removed, since we no longer need to backport to python3.2"; # added 2023-07-28
-   backports_tempfile = throw "backports_tempfile has been removed, since we no longer need to backport to python3.3"; # added 2023-07-28
-   backports_unittest-mock = throw "backports_unittest-mock has been removed, since we no longer need to backport to python3.2"; # added 2023-07-28
-+  backports_weakref = throw "backports_weakref has been removed, since we no longer need to backport to python3.3"; # added 2023-07-28
-   bedup = throw "bedup was removed because it was broken and abandoned upstream"; # added 2023-02-04
-   bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
-   BlinkStick = blinkstick; # added 2023-02-19
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0c7021a45ef1..8710fbac8ae1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1207,8 +1207,6 @@ self: super: with self; {
- 
-   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which { };
- 
--  backports_weakref = callPackage ../development/python-modules/backports_weakref { };
--
-   backports-zoneinfo = callPackage ../development/python-modules/backports-zoneinfo { };
- 
-   bacpypes = callPackage ../development/python-modules/bacpypes { };
+  11 packages marked as broken and skipped:
+
+- frescobaldi
+- frescobaldi.dist
+- python310Packages.cnvkit
+- python310Packages.cnvkit.dist
+- python311Packages.cnvkit
+- python311Packages.cnvkit.dist
+- therion
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+
+  5 packages failed to build:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- dwarf-fortress-packages.dwarf-therapist
+- dwarf-fortress-packages.dwarf-therapist-original
+
+  131 packages built:
+
+- R
+- advi
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- asymptote
+- auctex
+- auctex.tex
+- auto-multiple-choice
+- blahtexml
+- blahtexml.doc
+- cddlib
+- dblatex
+- dblatexFull
+- dot2tex (python310Packages.dot2tex)
+- dot2tex.dist (python310Packages.dot2tex.dist)
+- eclib
+- evince
+- evince.dev
+- evince.devdoc
+- gap
+- gap-full
+- gap-minimal
+- gfan
+- giac
+- giac.doc
+- gnu-cobol
+- gnu-cobol.bin
+- gnu-cobol.dev
+- gnu-cobol.lib
+- gp2c
+- herwig
+- kakounePlugins.rep
+- latte-integrale
+- lcalc
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- manga-cli
+- ne
+- nuweb
+- ocamlPackages.ocaml-r
+- pari
+- postgresql11JitPackages.plr
+- postgresql11Packages.plr
+- postgresql12JitPackages.plr
+- postgresql12Packages.plr
+- postgresql13JitPackages.plr
+- postgresql13Packages.plr
+- postgresqlJitPackages.plr (postgresql14JitPackages.plr)
+- postgresql14Packages.plr
+- postgresql15JitPackages.plr
+- postgresql15Packages.plr
+- pynac
+- python310Packages.cypari2
+- python310Packages.cypari2.dist
+- python310Packages.cysignals
+- python310Packages.cysignals.dist
+- python310Packages.fpylll
+- python310Packages.fpylll.dist
+- python310Packages.paranoid-crypto
+- python310Packages.paranoid-crypto.dist
+- python310Packages.pplpy
+- python310Packages.pplpy.dist
+- python310Packages.pplpy.doc
+- python310Packages.primecountpy
+- python310Packages.primecountpy.dist
+- python310Packages.pypandoc
+- python310Packages.pypandoc.dist
+- python310Packages.radian
+- python310Packages.radian.dist
+- python310Packages.rchitect
+- python310Packages.rchitect.dist
+- rivet (python310Packages.rivet)
+- python310Packages.rpy2
+- python310Packages.rpy2.dist
+- python310Packages.sphinxcontrib-bayesnet
+- python310Packages.sphinxcontrib-bayesnet.dist
+- python310Packages.sphinxcontrib-tikz
+- python310Packages.sphinxcontrib-tikz.dist
+- python310Packages.unstructured
+- python310Packages.unstructured.dist
+- python311Packages.cypari2
+- python311Packages.cypari2.dist
+- python311Packages.cysignals
+- python311Packages.cysignals.dist
+- python311Packages.dot2tex
+- python311Packages.dot2tex.dist
+- python311Packages.fpylll
+- python311Packages.fpylll.dist
+- python311Packages.pplpy
+- python311Packages.pplpy.dist
+- python311Packages.pplpy.doc
+- python311Packages.primecountpy
+- python311Packages.primecountpy.dist
+- python311Packages.pypandoc
+- python311Packages.pypandoc.dist
+- python311Packages.radian
+- python311Packages.radian.dist
+- python311Packages.rchitect
+- python311Packages.rchitect.dist
+- python311Packages.rivet
+- python311Packages.rpy2
+- python311Packages.rpy2.dist
+- python311Packages.sphinxcontrib-bayesnet
+- python311Packages.sphinxcontrib-bayesnet.dist
+- python311Packages.sphinxcontrib-tikz
+- python311Packages.sphinxcontrib-tikz.dist
+- python311Packages.unstructured
+- python311Packages.unstructured.dist
+- rWrapper
+- radianWrapper
+- sagetex
+- sherpa
+- singular
+- texlive.combined.scheme-basic
+- texlive.combined.scheme-context
+- texlive.combined.scheme-full
+- texlive.combined.scheme-gust
+- texlive.combined.scheme-infraonly
+- texlive.combined.scheme-medium
+- texlive.combined.scheme-minimal
+- texlive.combined.scheme-small
+- texlive.combined.scheme-tetex
+- thepeg
+- vimPlugins.openscad-nvim
+- wayback-machine-archiver
+- wayback-machine-archiver.dist
+- zathura
