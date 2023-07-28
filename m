@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doomrunner: 1.7.3 -> 1.8.0
-Date: Fri, 28 Jul 2023 21:19:51 +0000
-Message-ID: <245873.merged.1690579191@nixpkgs.nixlore.dev>
-In-Reply-To: <245873@nixpkgs.nixlore.dev>
-References: <245873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Vulkan 1.3.259 bullshittery
+Date: Fri, 28 Jul 2023 21:19:52 +0000
+Message-ID: <245954.c1656345804@nixpkgs.nixlore.dev>
+In-Reply-To: <245954@nixpkgs.nixlore.dev>
+References: <245954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245873
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245954#issuecomment-1656345804
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc647c0e380980e4a884f51d7497f3a321d0867c.
+@K900  as per the vulkan-sdk distributors is not advisable to package components that are not in stable SDK (those listed in https://vulkan.lunarg.com/sdk/home).
