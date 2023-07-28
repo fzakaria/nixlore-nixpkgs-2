@@ -1,40 +1,31 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-qt: fix gui plugin
-Date: Fri, 28 Jul 2023 18:27:07 +0000
-Message-ID: <245920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-qt: fix gui plugin
+Date: Fri, 28 Jul 2023 18:27:08 +0000
+Message-ID: <245920.patch.e92760602e10@nixpkgs.nixlore.dev>
+In-Reply-To: <245920@nixpkgs.nixlore.dev>
+References: <245920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245920/commits/e92760602e10d8e819613a22a36ea469d78a7118
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fcitx5-config-qt opens some gui plugins via fcitx5-qt5-gui-wrapper. It finds addons in `$FCITX_ADDON_DIRS/qt5`. See https://github.com/fcitx/fcitx5-qt/blob/0a2141eacd9f5bf9e9e4d22c639cc4b641b260b5/qt5/widgetsaddons/fcitxqtconfiguifactory.cpp#L75. There are two gui plugin: quick phrase editor and pinyin dict manager. They doesn't work without this patch.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245920
-base-commit: f2488b0fe4902cdf19d6da299b54d440829973da
+ pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
+index 24019041eb19..8adc271ff8ff 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
+@@ -48,6 +48,8 @@ mkDerivation rec {
+     libXdmcp
+   ];
+ 
++  qtWrapperArgs = [ "--prefix" "FCITX_ADDON_DIRS" ":" "${placeholder "out"}/lib/fcitx5" ];
++
+   meta = with lib; {
+     description = "Fcitx5 Qt Library";
+     homepage = "https://github.com/fcitx/fcitx5-qt";
