@@ -1,127 +1,38 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/50] openocd-rp2040: override openocd package instead
-Date: Fri, 28 Jul 2023 18:38:32 +0000
-Message-ID: <245923.patch.9d122ba37033@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/50] firewalld: 2.0.1 -> 2.0.2
+Date: Fri, 28 Jul 2023 18:38:33 +0000
+Message-ID: <245923.patch.3bf1c67b8208@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/9d122ba37033087e310f1ffcecacc3be9f0f39ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/3bf1c67b820808fb47944586e0508830e2fbed0d
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../embedded/openocd-rp2040/default.nix       | 74 -------------------
- pkgs/top-level/all-packages.nix               | 16 +++-
- 2 files changed, 15 insertions(+), 75 deletions(-)
- delete mode 100644 pkgs/development/embedded/openocd-rp2040/default.nix
+ pkgs/applications/networking/firewalld/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/embedded/openocd-rp2040/default.nix b/pkgs/development/embedded/openocd-rp2040/default.nix
-deleted file mode 100644
-index 688d83ac27e8..000000000000
---- a/pkgs/development/embedded/openocd-rp2040/default.nix
-+++ /dev/null
-@@ -1,74 +0,0 @@
--{ lib
--, stdenv
--, fetchgit
--, pkg-config
--, hidapi
--, libftdi1
--, libusb1
--, which
--, libtool
--, autoconf
--, automake
--, texinfo
--, git
--, libgpiod_1
--}:
--
--stdenv.mkDerivation {
--  pname = "openocd-rp2040";
--  version = "0.12.0";
--  src = fetchgit {
--    url = "https://github.com/raspberrypi/openocd";
--    rev = "4d87f6dcae77d3cbcd8ac3f7dc887adf46ffa504";
--    sha256 = "sha256-SYC0qqNx09yO/qeKDDN8dF/9d/dofJ5B1h/PofhG8Jw=";
--    fetchSubmodules = true;
--  };
--
--  nativeBuildInputs = [
--    pkg-config
--  ];
--
--  buildInputs = [
--    hidapi
--    libftdi1
--    libusb1
--    which
--    libtool
--    autoconf
--    automake
--    texinfo
--    git
--  ]
--    ++
--    # tracking issue for v2 api changes https://sourceforge.net/p/openocd/tickets/306/
--    lib.optional stdenv.isLinux libgpiod_1;
--
--  configurePhase = ''
--    SKIP_SUBMODULE=1 ./bootstrap
--    ./configure --prefix=$out
--  '';
--
--  enableParallelBuilding = true;
--
--  postInstall = lib.optionalString stdenv.isLinux ''
--    mkdir -p "$out/etc/udev/rules.d"
--    rules="$out/share/openocd/contrib/60-openocd.rules"
--    if [ ! -f "$rules" ]; then
--        echo "$rules is missing, must update the Nix file."
--        exit 1
--    fi
--    ln -s "$rules" "$out/etc/udev/rules.d/"
--  '';
--
--  meta = with lib; {
--    description = "OpenOCD fork for rp2040 microcontroller";
--    longDescription = ''
--      This is a fork of OpenOCD by Raspberry Pi,
--      which brings support to the rp2040 microcontroller.
--    '';
--    homepage = "https://github.com/raspberrypi/openocd";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ lu15w1r7h ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 882d083ff535..9b980a351ec0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19706,7 +19706,21 @@ with pkgs;
+diff --git a/pkgs/applications/networking/firewalld/default.nix b/pkgs/applications/networking/firewalld/default.nix
+index 6b96332a6f90..0af5c0c9caac 100644
+--- a/pkgs/applications/networking/firewalld/default.nix
++++ b/pkgs/applications/networking/firewalld/default.nix
+@@ -31,13 +31,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "firewalld";
+-  version = "2.0.1";
++  version = "2.0.2";
  
-   openocd = callPackage ../development/embedded/openocd { };
+   src = fetchFromGitHub {
+     owner = "firewalld";
+     repo = "firewalld";
+     rev = "v${version}";
+-    sha256 = "sha256-hGMO3uqUlh5h4HYmJiFdfZZw+y1yjprlSadYvix2LIU=";
++    sha256 = "sha256-nCCIi+UAQqvx+IqQDr6tQj42OHYamvCnKeBJOm6XjZE=";
+   };
  
--  openocd-rp2040 = callPackage ../development/embedded/openocd-rp2040 { };
-+  openocd-rp2040 = openocd.overrideAttrs (old: {
-+    pname = "openocd-rp2040";
-+    src = fetchFromGitHub {
-+      owner = "raspberrypi";
-+      repo = "openocd";
-+      rev = "4d87f6dcae77d3cbcd8ac3f7dc887adf46ffa504";
-+      hash = "sha256-bBqVoHsnNoaC2t8hqcduI8GGlO0VDMUovCB0HC+rxvc=";
-+      # openocd disables the vendored libraries that use submodules and replaces them with nix versions.
-+      # this works out as one of the submodule sources seems to be flakey.
-+      fetchSubmodules = false;
-+    };
-+    nativeBuildInputs = old.nativeBuildInputs ++ [
-+      autoreconfHook
-+    ];
-+  });
- 
-   oprofile = callPackage ../development/tools/profiling/oprofile {
-     libiberty_static = libiberty.override { staticBuild = true; };
+   patches = [
