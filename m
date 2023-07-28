@@ -1,41 +1,136 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.lektor: 3.4.0b4 -> 3.4.0b8
-Date: Fri, 28 Jul 2023 16:46:50 +0000
-Message-ID: <245908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.lektor: 3.4.0b4 -> 3.4.0b8
+Date: Fri, 28 Jul 2023 16:46:51 +0000
+Message-ID: <245908.patch.8850d389fad8@nixpkgs.nixlore.dev>
+In-Reply-To: <245908@nixpkgs.nixlore.dev>
+References: <245908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245908/commits/8850d389fad813e74478c5b1e74b5845200a30b1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/lektor/lektor/compare/refs/tags/v3.4.0b4...v3.4.0b8
 
 Changelog: https://github.com/lektor/lektor/blob/v3.4.0b8/CHANGES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245908
-base-commit: 3ac8c61e9d2b491ed1421c63c3c0c53df64eb489
+ .../python-modules/lektor/default.nix         | 47 +++++++++++++------
+ 1 file changed, 33 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lektor/default.nix b/pkgs/development/python-modules/lektor/default.nix
+index 1549ea201f14..b483a05caabb 100644
+--- a/pkgs/development/python-modules/lektor/default.nix
++++ b/pkgs/development/python-modules/lektor/default.nix
+@@ -2,11 +2,13 @@
+ , babel
+ , buildPythonPackage
+ , click
+-, deprecated
+ , exifread
+ , fetchFromGitHub
++, fetchNpmDeps
+ , filetype
+ , flask
++, hatch-vcs
++, hatchling
+ , importlib-metadata
+ , inifile
+ , jinja2
+@@ -14,8 +16,10 @@
+ , marshmallow
+ , marshmallow-dataclass
+ , mistune
++, nodejs
++, npmHooks
++, pillow
+ , pip
+-, pyopenssl
+ , pytest-click
+ , pytest-mock
+ , pytest-pylint
+@@ -25,15 +29,13 @@
+ , python-slugify
+ , pytz
+ , requests
+-, setuptools
+-, typing-inspect
+-, watchdog
++, watchfiles
+ , werkzeug
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "lektor";
+-  version = "3.4.0b4";
++  version = "3.4.0b8";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -42,13 +44,28 @@ buildPythonPackage rec {
+     owner = "lektor";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-O0bTmJqRymrQuHW19Y7/Kp+2XlbmDzcjl/jDACDlCSk=";
++    hash = "sha256-FtmRW4AS11zAX2jvGY8XTsPrN3mhHkIWoFY7sXmqG/U=";
+   };
+ 
++  npmDeps = fetchNpmDeps {
++    src = "${src}/frontend";
++    hash = "sha256-Z7LP9rrVSzKoLITUarsnRbrhIw7W7TZSZUgV/OT+m0M=";
++  };
++
++  npmRoot = "frontend";
++
++  nativeBuildInputs = [
++    hatch-vcs
++    hatchling
++    nodejs
++    npmHooks.npmConfigHook
++  ];
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
+   propagatedBuildInputs = [
+     babel
+     click
+-    deprecated
+     exifread
+     filetype
+     flask
+@@ -58,17 +75,16 @@ buildPythonPackage rec {
+     marshmallow
+     marshmallow-dataclass
+     mistune
++    pillow
+     pip
+-    pyopenssl
+     python-slugify
+-    pytz
+     requests
+-    setuptools
+-    typing-inspect
+-    watchdog
++    watchfiles
+     werkzeug
+   ] ++ lib.optionals (pythonOlder "3.8") [
+     importlib-metadata
++  ] ++ lib.optionals (pythonOlder "3.9") [
++    pytz
+   ];
+ 
+   nativeCheckInputs = [
+@@ -86,8 +102,11 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # Test requires network access
++    # Tests require network access
+     "test_path_installed_plugin_is_none"
++    "test_VirtualEnv_run_pip_install"
++    # expects FHS paths
++    "test_VirtualEnv_executable"
+   ];
+ 
+   meta = with lib; {
