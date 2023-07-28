@@ -1,98 +1,108 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python310Packages.backports_unittest-mock: remove
-Date: Fri, 28 Jul 2023 15:26:45 +0000
-Message-ID: <245894.patch.0e1093ec3122@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python310Packages.backports_weakref: remove
+Date: Fri, 28 Jul 2023 15:26:46 +0000
+Message-ID: <245894.patch.7fdbac6563c1@nixpkgs.nixlore.dev>
 In-Reply-To: <245894@nixpkgs.nixlore.dev>
 References: <245894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245894/commits/0e1093ec31221740831cd46dc716bffdd3b011a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245894/commits/7fdbac6563c1b1f41c90fae7d9e71b358e34d298
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we no longer need to backport to python3.2
+we no longer need to backport to python3.3
 ---
- .../backports_unittest-mock/default.nix       | 26 -------------------
- .../python-modules/sseclient/default.nix      |  2 --
+ .../backports_weakref/default.nix             | 32 -------------------
+ .../python-modules/tensorflow/bin.nix         |  4 +--
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 4 files changed, 1 insertion(+), 30 deletions(-)
- delete mode 100644 pkgs/development/python-modules/backports_unittest-mock/default.nix
+ 4 files changed, 2 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/backports_weakref/default.nix
 
-diff --git a/pkgs/development/python-modules/backports_unittest-mock/default.nix b/pkgs/development/python-modules/backports_unittest-mock/default.nix
+diff --git a/pkgs/development/python-modules/backports_weakref/default.nix b/pkgs/development/python-modules/backports_weakref/default.nix
 deleted file mode 100644
-index 99980cba6bff..000000000000
---- a/pkgs/development/python-modules/backports_unittest-mock/default.nix
+index 2a0ef0b43203..000000000000
+--- a/pkgs/development/python-modules/backports_weakref/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ lib, buildPythonPackage, fetchPypi, setuptools-scm, mock }:
+@@ -1,32 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, setuptools-scm
+-# , backports
+-, unittestCheckHook
+-}:
 -
 -buildPythonPackage rec {
--  pname = "backports.unittest_mock";
--  version = "1.5";
--
+-  pname = "backports.weakref";
+-  version = "1.0.post1";
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "eff58e53de8fdeb27a1c87a9d57e7b91d15d1bc3854e85344b1a2e69f31ecda7";
+-    sha256 = "bc4170a29915f8b22c9e7c4939701859650f2eb84184aee80da329ac0b9825c2";
 -  };
--
--  propagatedBuildInputs = [ mock ];
 -
 -  buildInputs = [ setuptools-scm ];
+-#   nativeCheckInputs = [ backports ];
 -
--  # does not contain tests
+-  # Requires backports package
 -  doCheck = false;
--  pythonImportsCheck = [ "backports.unittest_mock" ];
+-
+-  nativeCheckInputs = [ unittestCheckHook ];
+-
+-  unittestFlagsArray = [ "tests" ];
 -
 -  meta = with lib; {
--    description = "Provides a function install() which makes the mock module";
--    homepage = "https://github.com/jaraco/backports.unittest_mock";
--    license = licenses.mit;
--    maintainers = with maintainers; [ ];
+-    description = "Backports of new features in Python’s weakref module";
+-    license = licenses.psfl;
+-    maintainers = with maintainers; [ jyp ];
 -  };
 -}
-diff --git a/pkgs/development/python-modules/sseclient/default.nix b/pkgs/development/python-modules/sseclient/default.nix
-index b0a3fac3f328..bc1be1222bbe 100644
---- a/pkgs/development/python-modules/sseclient/default.nix
-+++ b/pkgs/development/python-modules/sseclient/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, backports_unittest-mock
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
-@@ -26,7 +25,6 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index fbedcae3cc56..0fc684b83c87 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -18,7 +18,6 @@
+ , wheel
+ , jax
+ , opt-einsum
+-, backports_weakref
+ , tensorflow-estimator-bin
+ , tensorboard
+ , config
+@@ -83,8 +82,7 @@ in buildPythonPackage {
+     keras-applications
+     keras-preprocessing
+     h5py
+-  ] ++ lib.optional (!isPy3k) mock
+-    ++ lib.optionals (pythonOlder "3.4") [ backports_weakref ];
++  ] ++ lib.optional (!isPy3k) mock;
  
-   nativeCheckInputs = [
--    backports_unittest-mock
-     pytestCheckHook
-   ];
+   nativeBuildInputs = [ wheel ] ++ lib.optionals cudaSupport [ addOpenGLRunpath ];
  
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 7736baef2237..bc61bdca3f3d 100644
+index bc61bdca3f3d..e4719eddde87 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -51,6 +51,7 @@ mapAliases ({
-   backports_csv = throw "backports_csv has been removed, since we no longer need to backport to python2"; # added 2023-07-28
+@@ -52,6 +52,7 @@ mapAliases ({
    backports_functools_lru_cache = throw "backports_functools_lru_cache has been removed, since we no longer need to backport to python3.2"; # added 2023-07-28
    backports_tempfile = throw "backports_tempfile has been removed, since we no longer need to backport to python3.3"; # added 2023-07-28
-+  backports_unittest-mock = throw "backports_unittest-mock has been removed, since we no longer need to backport to python3.2"; # added 2023-07-28
+   backports_unittest-mock = throw "backports_unittest-mock has been removed, since we no longer need to backport to python3.2"; # added 2023-07-28
++  backports_weakref = throw "backports_weakref has been removed, since we no longer need to backport to python3.3"; # added 2023-07-28
    bedup = throw "bedup was removed because it was broken and abandoned upstream"; # added 2023-02-04
    bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
    BlinkStick = blinkstick; # added 2023-02-19
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d58d2b62f42e..0c7021a45ef1 100644
+index 0c7021a45ef1..8710fbac8ae1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -1207,8 +1207,6 @@ self: super: with self; {
  
    backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which { };
  
--  backports_unittest-mock = callPackage ../development/python-modules/backports_unittest-mock { };
+-  backports_weakref = callPackage ../development/python-modules/backports_weakref { };
 -
-   backports_weakref = callPackage ../development/python-modules/backports_weakref { };
- 
    backports-zoneinfo = callPackage ../development/python-modules/backports-zoneinfo { };
+ 
+   bacpypes = callPackage ../development/python-modules/bacpypes { };
