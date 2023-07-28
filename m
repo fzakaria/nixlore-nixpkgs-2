@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "evalgrind" <evalgrind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge master into staging-next
-Date: Fri, 28 Jul 2023 19:43:30 +0000
-Message-ID: <245935.patch.1f2d6d554892@nixpkgs.nixlore.dev>
-In-Reply-To: <245935@nixpkgs.nixlore.dev>
-References: <245935@nixpkgs.nixlore.dev>
+Subject: Re: regression: Blank black screen when booting into unstable ISO (minimal/plasma/gnome) after flashing with Rufus
+Date: Fri, 28 Jul 2023 19:43:31 +0000
+Message-ID: <245915.c1656232527@nixpkgs.nixlore.dev>
+In-Reply-To: <245915@nixpkgs.nixlore.dev>
+References: <245915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/1f2d6d554892fc242bdaa8f911a6605d8fc18709
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245915#issuecomment-1656232527
+X-GitHub-Login: evalgrind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1f2d6d554892fc242bdaa8f911a6605d8fc18709 is a merge and has no patch of its own.]
+Nope, still the same result even after replacing the GRUB files.
