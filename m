@@ -1,238 +1,38 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.zope-component: 5.1.0 -> 6.0
-Date: Fri, 28 Jul 2023 02:03:56 +0000
-Message-ID: <245808.c1654867718@nixpkgs.nixlore.dev>
-In-Reply-To: <245808@nixpkgs.nixlore.dev>
-References: <245808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pprof: unstable-2022-05-09 -> unstable-2023-07-05
+Date: Fri, 28 Jul 2023 02:05:35 +0000
+Message-ID: <245809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245808#issuecomment-1654867718
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245809
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  4 packages marked as broken and skipped:
+###### Things done
 
-- devpi-client
-- devpi-client.dist
-- devpi-server
-- devpi-server.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  4 packages failed to build:
-
-- python310Packages.slack-bolt
-- python310Packages.slack-bolt.dist
-- python311Packages.sopel
-- python311Packages.sopel.dist
-
-  206 packages built:
-
-- apache-airflow
-- apache-airflow.dist
-- awslimitchecker
-- awslimitchecker.dist
-- backblaze-b2
-- backblaze-b2.dist
-- buildbot
-- buildbot-full
-- buildbot-ui
-- buildbot.dist
-- bump2version
-- bump2version.dist
-- certbot (python310Packages.certbot)
-- certbot-full
-- certbot.dist (python310Packages.certbot.dist)
-- check-esxi-hardware
-- deja-dup
-- duplicity
-- duplicity.dist
-- duply
-- fusesoc
-- fusesoc.dist
-- giara
-- home-assistant-component-tests.google
-- home-assistant-component-tests.local_calendar
-- home-assistant-component-tests.openerz
-- home-assistant-component-tests.rainbird
-- home-assistant-component-tests.reddit
-- mailman
-- mailman-hyperkitty
-- mailman-hyperkitty.dist
-- mailman.dist
-- pdb2pqr (python310Packages.pdb2pqr)
-- pdb2pqr.dist (python310Packages.pdb2pqr.dist)
-- privacyidea
-- privacyidea.dist
-- python310Packages.aiohttp-apispec
-- python310Packages.aiohttp-apispec.dist
-- python310Packages.b2sdk
-- python310Packages.b2sdk.dist
-- python310Packages.certbot-dns-cloudflare
-- python310Packages.certbot-dns-cloudflare.dist
-- python310Packages.certbot-dns-google
-- python310Packages.certbot-dns-google.dist
-- python310Packages.certbot-dns-inwx
-- python310Packages.certbot-dns-inwx.dist
-- python310Packages.certbot-dns-rfc2136
-- python310Packages.certbot-dns-rfc2136.dist
-- python310Packages.certbot-dns-route53
-- python310Packages.certbot-dns-route53.dist
-- python310Packages.connexion
-- python310Packages.connexion.dist
-- python310Packages.cornice
-- python310Packages.cornice.dist
-- python310Packages.cypherpunkpay
-- python310Packages.cypherpunkpay.dist
-- python310Packages.deform
-- python310Packages.deform.dist
-- python310Packages.django-simple-captcha
-- python310Packages.django-simple-captcha.dist
-- python310Packages.gcal-sync
-- python310Packages.gcal-sync.dist
-- python310Packages.ical
-- python310Packages.ical.dist
-- python310Packages.logfury
-- python310Packages.logfury.dist
-- python310Packages.okonomiyaki
-- python310Packages.okonomiyaki.dist
-- python310Packages.openerz-api
-- python310Packages.openerz-api.dist
-- python310Packages.praw
-- python310Packages.praw.dist
-- python310Packages.prawcore
-- python310Packages.prawcore.dist
-- python310Packages.pykwalify
-- python310Packages.pykwalify.dist
-- python310Packages.pypugjs
-- python310Packages.pypugjs.dist
-- python310Packages.pyrainbird
-- python310Packages.pyrainbird.dist
-- python310Packages.pyramid
-- python310Packages.pyramid-jinja2
-- python310Packages.pyramid-jinja2.dist
-- python310Packages.pyramid.dist
-- python310Packages.pyramid_chameleon
-- python310Packages.pyramid_chameleon.dist
-- python310Packages.pyramid_exclog
-- python310Packages.pyramid_exclog.dist
-- python310Packages.pyramid_mako
-- python310Packages.pyramid_mako.dist
-- python310Packages.pyramid_multiauth
-- python310Packages.pyramid_multiauth.dist
-- python310Packages.pytest-golden
-- python310Packages.pytest-golden.dist
-- python310Packages.pywbem
-- python310Packages.pywbem.dist
-- python310Packages.scrapy
-- python310Packages.scrapy-deltafetch
-- python310Packages.scrapy-deltafetch.dist
-- python310Packages.scrapy-fake-useragent
-- python310Packages.scrapy-fake-useragent.dist
-- python310Packages.scrapy-splash
-- python310Packages.scrapy-splash.dist
-- python310Packages.scrapy.dist
-- python310Packages.simplesat
-- python310Packages.simplesat.dist
-- python310Packages.sopel
-- python310Packages.sopel.dist
-- python310Packages.testfixtures
-- python310Packages.testfixtures.dist
-- python310Packages.webargs
-- python310Packages.webargs.dist
-- python310Packages.west
-- python310Packages.west.dist
-- python310Packages.zope-component
-- python310Packages.zope-component.dist
-- python310Packages.zope_lifecycleevent
-- python310Packages.zope_lifecycleevent.dist
-- python311Packages.aiohttp-apispec
-- python311Packages.aiohttp-apispec.dist
-- python311Packages.b2sdk
-- python311Packages.b2sdk.dist
-- python311Packages.certbot
-- python311Packages.certbot-dns-cloudflare
-- python311Packages.certbot-dns-cloudflare.dist
-- python311Packages.certbot-dns-google
-- python311Packages.certbot-dns-google.dist
-- python311Packages.certbot-dns-inwx
-- python311Packages.certbot-dns-inwx.dist
-- python311Packages.certbot-dns-rfc2136
-- python311Packages.certbot-dns-rfc2136.dist
-- python311Packages.certbot-dns-route53
-- python311Packages.certbot-dns-route53.dist
-- python311Packages.certbot.dist
-- python311Packages.connexion
-- python311Packages.connexion.dist
-- python311Packages.cornice
-- python311Packages.cornice.dist
-- python311Packages.cypherpunkpay
-- python311Packages.cypherpunkpay.dist
-- python311Packages.deform
-- python311Packages.deform.dist
-- python311Packages.django-simple-captcha
-- python311Packages.django-simple-captcha.dist
-- python311Packages.gcal-sync
-- python311Packages.gcal-sync.dist
-- python311Packages.ical
-- python311Packages.ical.dist
-- python311Packages.logfury
-- python311Packages.logfury.dist
-- python311Packages.okonomiyaki
-- python311Packages.okonomiyaki.dist
-- python311Packages.openerz-api
-- python311Packages.openerz-api.dist
-- python311Packages.pdb2pqr
-- python311Packages.pdb2pqr.dist
-- python311Packages.praw
-- python311Packages.praw.dist
-- python311Packages.prawcore
-- python311Packages.prawcore.dist
-- python311Packages.pykwalify
-- python311Packages.pykwalify.dist
-- python311Packages.pypugjs
-- python311Packages.pypugjs.dist
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
-- python311Packages.pyramid
-- python311Packages.pyramid-jinja2
-- python311Packages.pyramid-jinja2.dist
-- python311Packages.pyramid.dist
-- python311Packages.pyramid_chameleon
-- python311Packages.pyramid_chameleon.dist
-- python311Packages.pyramid_exclog
-- python311Packages.pyramid_exclog.dist
-- python311Packages.pyramid_mako
-- python311Packages.pyramid_mako.dist
-- python311Packages.pyramid_multiauth
-- python311Packages.pyramid_multiauth.dist
-- python311Packages.pytest-golden
-- python311Packages.pytest-golden.dist
-- python311Packages.pywbem
-- python311Packages.pywbem.dist
-- python311Packages.scrapy
-- python311Packages.scrapy-deltafetch
-- python311Packages.scrapy-deltafetch.dist
-- python311Packages.scrapy-fake-useragent
-- python311Packages.scrapy-fake-useragent.dist
-- python311Packages.scrapy-splash
-- python311Packages.scrapy-splash.dist
-- python311Packages.scrapy.dist
-- python311Packages.simplesat
-- python311Packages.simplesat.dist
-- python311Packages.testfixtures
-- python311Packages.testfixtures.dist
-- python311Packages.webargs
-- python311Packages.webargs.dist
-- python311Packages.west
-- python311Packages.west.dist
-- python311Packages.zope-component
-- python311Packages.zope-component.dist
-- python311Packages.zope_lifecycleevent
-- python311Packages.zope_lifecycleevent.dist
-- seahub
-- tribler
-- visidata
-- visidata.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245809
+base-commit: c67cd8f56f9e46500c5851ba10bfee718a7f6a7d
