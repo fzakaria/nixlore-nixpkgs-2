@@ -1,23 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcitx5: add quickPhrase
-Date: Fri, 28 Jul 2023 15:37:20 +0000
-Message-ID: <245886.c1655899032@nixpkgs.nixlore.dev>
-In-Reply-To: <245886@nixpkgs.nixlore.dev>
-References: <245886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nginx: move status page config to `services.nginx`
+Date: Fri, 28 Jul 2023 15:39:46 +0000
+Message-ID: <245893.c1655902127@nixpkgs.nixlore.dev>
+In-Reply-To: <245893@nixpkgs.nixlore.dev>
+References: <245893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245886#issuecomment-1655899032
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245893#issuecomment-1655902127
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is pretty cool! But do you mind if we make the API into an attrset?
+> When you say "test fix for status page", do you mind if I create a test specifically for the status page and ignore the other failures?
 
-Something like this:
-
-```
-quickPhrases = {
-  smile = "（・∀・）";
-  angry = "(￣ー￣)";
-}
+Yes, as long as we have a precise test for status page, that's fine by me.
