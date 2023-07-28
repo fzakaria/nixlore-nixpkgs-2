@@ -1,46 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python310Packages.html5tagger: init at 1.3.0
-Date: Fri, 28 Jul 2023 19:42:48 +0000
-Message-ID: <245935.patch.0ef17cbd0c83@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python310Packages.tracerite: init at 1.1.0
+Date: Fri, 28 Jul 2023 19:42:49 +0000
+Message-ID: <245935.patch.06e2ff5aa006@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/0ef17cbd0c83dac24b6aee1e72273d3bab263908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/06e2ff5aa00689406b7ba0c97bb4fa8ce018c90e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced for sanic upgrade.
+Introduced for a sanic bump
 ---
- .../python-modules/html5tagger/default.nix    | 38 +++++++++++++++++++
+ .../python-modules/tracerite/default.nix      | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/html5tagger/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tracerite/default.nix
 
-diff --git a/pkgs/development/python-modules/html5tagger/default.nix b/pkgs/development/python-modules/html5tagger/default.nix
+diff --git a/pkgs/development/python-modules/tracerite/default.nix b/pkgs/development/python-modules/tracerite/default.nix
 new file mode 100644
-index 000000000000..42bc3aa18ad6
+index 000000000000..e94e8a8d1d95
 --- /dev/null
-+++ b/pkgs/development/python-modules/html5tagger/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/tracerite/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, setuptools-scm
++, html5tagger
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "html5tagger";
-+  version = "1.3.0";
++  pname = "tracerite";
++  version = "1.1.0";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
 +    owner = "sanic-org";
-+    repo = "html5tagger";
++    repo = "tracerite";
 +    rev = "v${version}";
-+    hash = "sha256-Or0EizZC9FMjTcbgecDvgGB09KNGyxHreSDojgB7ysg=";
++    hash = "sha256-At8wVR3EcHEi051BBfjb+sOhs93GyzWlEAjtehTMeNU=";
 +  };
 +
 +  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -49,30 +51,38 @@ index 000000000000..42bc3aa18ad6
 +    setuptools-scm
 +  ];
 +
++  propagatedBuildInputs = [
++    html5tagger
++  ];
++
++  postInstall = ''
++    cp tracerite/style.css $out/${python.sitePackages}/tracerite
++  '';
++
 +  # no tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "html5tagger"
++    "tracerite"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Create HTML documents from Python";
-+    homepage = "https://github.com/sanic-org/html5tagger";
++    description = "Tracebacks for Humans (in Jupyter notebooks";
++    homepage = "https://github.com/sanic-org/tracerite";
 +    license = licenses.unlicense;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71c5fdbcbc6d..36d3b84fde59 100644
+index 36d3b84fde59..206984bd7a2e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4833,6 +4833,8 @@ self: super: with self; {
+@@ -12770,6 +12770,8 @@ self: super: with self; {
  
-   html5lib = callPackage ../development/python-modules/html5lib { };
+   traceback2 = callPackage ../development/python-modules/traceback2 { };
  
-+  html5tagger = callPackage ../development/python-modules/html5tagger { };
++  tracerite = callPackage ../development/python-modules/tracerite { };
 +
-   html5-parser = callPackage ../development/python-modules/html5-parser { };
+   tracing = callPackage ../development/python-modules/tracing { };
  
-   htmllaundry = callPackage ../development/python-modules/htmllaundry { };
+   trackpy = callPackage ../development/python-modules/trackpy { };
