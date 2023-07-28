@@ -1,58 +1,36 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mir: 2.13.0 -> 2.14.1
-Date: Fri, 28 Jul 2023 10:32:26 +0000
-Message-ID: <245854.patch.ae7fb1102f86@nixpkgs.nixlore.dev>
-In-Reply-To: <245854@nixpkgs.nixlore.dev>
-References: <245854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/sslh: update and refactor for RFC42
+Date: Fri, 28 Jul 2023 10:40:23 +0000
+Message-ID: <245855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245854/commits/ae7fb1102f8668467bfc18320ad04a1137beae4f
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245855
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mir/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
-index 013c3190e3b8..6221c467689f 100644
---- a/pkgs/servers/mir/default.nix
-+++ b/pkgs/servers/mir/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchFromGitHub
--, fetchpatch
- , gitUpdater
- , testers
- , cmake
-@@ -41,25 +40,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mir";
--  version = "2.13.0";
-+  version = "2.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "MirServer";
-     repo = "mir";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Ip8p4mjcgmZQJTU4MNvWkTTtSJc+cCL3x1mMDFlZrVY=";
-+    hash = "sha256-IEGeZVNxwzHn5GASCyjNuQsnCzzfQBHdC33MWVMeZws=";
-   };
- 
--  patches = [
--    # Fixes Mir being able to drop first input device on launch
--    # Drop when https://github.com/MirServer/mir/issues/2837 fixed in a release
--    (fetchpatch {
--      name = "0001-mir-Simplify_probing_of_evdev_input_platform.patch";
--      url = "https://github.com/MirServer/mir/commit/7787cfa721934bb43d3255218e7c92e700923fcb.patch";
--      hash = "sha256-9C9qcmngd+K8EAcyOYUJFTdFDu1Nt1MM7Y9TRNOXFB4=";
--    })
--  ];
--
-   postPatch = ''
-     # Fix scripts that get run in tests
-     patchShebangs tools/detect_fd_leaks.bash tests/acceptance-tests/wayland-generator/test_wayland_generator.sh.in
+Update the sslh package and rewrite the module for RFC42
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested via `nixosTests.sslh`
+- [x] Tested compilation of all packages that depend on this change (`sslh`)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245855
+base-commit: 9f689d42a7bb21f28fb2189f4c566f203ab009ad
