@@ -1,41 +1,41 @@
-From: "Sander Niemeijer" <sander.niemeijer@stcorp.nl>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiledb: don't require AVX2 instructions
-Date: Fri, 28 Jul 2023 14:31:46 +0000
-Message-ID: <245884.patch.0e9d57971c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <245884@nixpkgs.nixlore.dev>
-References: <245884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gettext: do not output date when --no-translator is set
+Date: Fri, 28 Jul 2023 14:32:19 +0000
+Message-ID: <245885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245884/commits/0e9d57971c0bd3bec20481b8972f71b1ab782047
-X-GitHub-Login: svniemeijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245885
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This disables AVX2 support when it is not supported by the `hostPlatform`'s CPU.
-The newly added `useAVX2` option allows overriding the default.
----
- pkgs/development/libraries/tiledb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
-index 163e35971a77..21c63f71221e 100644
---- a/pkgs/development/libraries/tiledb/default.nix
-+++ b/pkgs/development/libraries/tiledb/default.nix
-@@ -17,6 +17,7 @@
- , gtest
- , doxygen
- , fixDarwinDylibNames
-+, useAVX2 ? stdenv.hostPlatform.avx2Support
- }:
- 
- stdenv.mkDerivation rec {
-@@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
-   # unaccelerated routines.
-   cmakeFlags = [
-     "-DTILEDB_WERROR=0"
--  ];
-+  ] ++ lib.optional (!useAVX2) "-DCOMPILER_SUPPORTS_AVX2=FALSE";
- 
-   nativeBuildInputs = [
-     clang-tools
+See upstream https://savannah.gnu.org/bugs/index.php?59658
+Fixes #245356
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245885
+base-commit: 70b27286364d6f03f2e4bcb030e51e92676a9451
