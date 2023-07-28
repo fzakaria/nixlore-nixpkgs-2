@@ -1,59 +1,39 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/50] passExtensions.pass-file: init at 1.0.0
-Date: Fri, 28 Jul 2023 18:39:13 +0000
-Message-ID: <245923.patch.f05f5dbefa26@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/50] changedetection-io: 0.45.7.3 -> 0.45.8.1
+Date: Fri, 28 Jul 2023 18:39:14 +0000
+Message-ID: <245923.patch.8a2e4d50a91c@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/f05f5dbefa26f562e13d604ec787f0700c615d41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/8a2e4d50a91ce2f4679aed57a1785bd030cb38e1
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../security/pass/extensions/default.nix      |  1 +
- pkgs/tools/security/pass/extensions/file.nix  | 23 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/security/pass/extensions/file.nix
+ pkgs/servers/web-apps/changedetection-io/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/pass/extensions/default.nix b/pkgs/tools/security/pass/extensions/default.nix
-index 96c252156de8..f7ac0a3d16ba 100644
---- a/pkgs/tools/security/pass/extensions/default.nix
-+++ b/pkgs/tools/security/pass/extensions/default.nix
-@@ -12,4 +12,5 @@ with pkgs;
-   pass-tomb = callPackage ./tomb.nix {};
-   pass-update = callPackage ./update.nix {};
-   pass-genphrase = callPackage ./genphrase.nix {};
-+  pass-file = callPackage ./file.nix {};
- }
-diff --git a/pkgs/tools/security/pass/extensions/file.nix b/pkgs/tools/security/pass/extensions/file.nix
-new file mode 100644
-index 000000000000..43321d80855c
---- /dev/null
-+++ b/pkgs/tools/security/pass/extensions/file.nix
-@@ -0,0 +1,23 @@
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pass-file";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "dvogt23";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-18KvmcfLwelyk9RV/IMaj6O/nkQEQz84eUEB/mRaKE4=";
-+  };
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with lib; {
-+    description = "A pass extension that allows to add files to password-store.";
-+    homepage = "https://github.com/dvogt23/pass-file";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ taranarmo ];
-+    platforms = platforms.unix;
-+  };
-+}
+diff --git a/pkgs/servers/web-apps/changedetection-io/default.nix b/pkgs/servers/web-apps/changedetection-io/default.nix
+index 142e83edbfe0..be97cf838e70 100644
+--- a/pkgs/servers/web-apps/changedetection-io/default.nix
++++ b/pkgs/servers/web-apps/changedetection-io/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "changedetection-io";
+-  version = "0.45.7.3";
++  version = "0.45.8.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "dgtlmoon";
+     repo = "changedetection.io";
+     rev = version;
+-    hash = "sha256-axj23LEZgSNpwkVtXQ/2QZVbbV+xTpkf57ajYnqTGFA=";
++    hash = "sha256-DRbqWcbk9fwFp/gSCbAqEv8ZhWsOOnBBXCK8jXT5HdY=";
+   };
+ 
+   postPatch = ''
