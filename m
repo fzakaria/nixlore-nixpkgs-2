@@ -1,143 +1,44 @@
-From: "Babeuh" <60193302+babeuh@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] multiviewer-for-f1: init at 1.24.1
-Date: Fri, 28 Jul 2023 12:33:49 +0000
-Message-ID: <245869.patch.a4deae9a9cee@nixpkgs.nixlore.dev>
-In-Reply-To: <245869@nixpkgs.nixlore.dev>
-References: <245869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgcat: init at 1.1.0
+Date: Fri, 28 Jul 2023 12:47:56 +0000
+Message-ID: <245870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245869/commits/a4deae9a9cee0d9321655617e69c8bbabe05e046
-X-GitHub-Login: babeuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245870
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e496c9a72beb9619cca6bd45ca6bd52aed40dde)
----
- .../video/multiviewer-for-f1/default.nix      | 103 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 105 insertions(+)
- create mode 100644 pkgs/applications/video/multiviewer-for-f1/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/video/multiviewer-for-f1/default.nix b/pkgs/applications/video/multiviewer-for-f1/default.nix
-new file mode 100644
-index 000000000000..d373a850e65a
---- /dev/null
-+++ b/pkgs/applications/video/multiviewer-for-f1/default.nix
-@@ -0,0 +1,103 @@
-+{ stdenvNoCC
-+, fetchurl
-+, lib
-+, makeWrapper
-+, autoPatchelfHook
-+, dpkg
-+, alsa-lib
-+, at-spi2-atk
-+, cairo
-+, cups
-+, dbus
-+, expat
-+, ffmpeg
-+, glib
-+, gtk3
-+, libdrm
-+, libudev0-shim
-+, libxkbcommon
-+, mesa
-+, nspr
-+, nss
-+, pango
-+, xorg
-+}:
-+
-+let
-+  id = "117980724";
-+in
-+stdenvNoCC.mkDerivation rec {
-+  pname = "multiviewer-for-f1";
-+  version = "1.24.1";
-+
-+  src = fetchurl {
-+    url = "https://releases.multiviewer.dev/download/${id}/multiviewer-for-f1_${version}_amd64.deb";
-+    sha256 = "sha256-uEcxDIWolouIUJ8Xuva3rtW51gfCddAwTGqOBnucmmY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    makeWrapper
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    at-spi2-atk
-+    cairo
-+    cups
-+    dbus
-+    expat
-+    ffmpeg
-+    glib
-+    gtk3
-+    libdrm
-+    libxkbcommon
-+    mesa
-+    nspr
-+    nss
-+    pango
-+    xorg.libX11
-+    xorg.libXcomposite
-+    xorg.libxcb
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXrandr
-+  ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+
-+    # The deb file contains a setuid binary, so 'dpkg -x' doesn't work here
-+    dpkg --fsys-tarfile $src | tar --extract
-+
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share
-+    mv -t $out/share usr/share/* usr/lib/multiviewer-for-f1
-+
-+    makeWrapper "$out/share/multiviewer-for-f1/MultiViewer for F1" $out/bin/multiviewer-for-f1 \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}" \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libudev0-shim ]}:\"$out/share/Multiviewer for F1\""
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Unofficial desktop client for F1 TV®";
-+    homepage = "https://multiviewer.app";
-+    downloadPage = "https://multiviewer.app/download";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ babeuh ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 089c41d33def..df87a3d1892d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30954,6 +30954,8 @@ with pkgs;
- 
-   molsketch = libsForQt5.callPackage ../applications/editors/molsketch { };
- 
-+  multiviewer-for-f1 = callPackage ../applications/video/multiviewer-for-f1 { };
-+
-   pattypan = callPackage ../applications/misc/pattypan {
-     jdk = jdk.override { enableJavaFX = true; };
-   };
+PostgreSQL pooler with sharding, load balancing and failover support.
+
+Homepage: https://github.com/postgresml/pgcat
+
+Resolves https://github.com/NixOS/nixpkgs/issues/245733
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245870
+base-commit: 07c3d83ada1e899f0786ed0928031dd8a29c0a66
