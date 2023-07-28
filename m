@@ -1,26 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: remove overrideScope'
-Date: Fri, 28 Jul 2023 16:55:56 +0000
-Message-ID: <245905.rc1277790407@nixpkgs.nixlore.dev>
-In-Reply-To: <245905.rc1277779060@nixpkgs.nixlore.dev>
-References: <245905@nixpkgs.nixlore.dev> <245905.rc1277779060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 8.19.0 -> 8.20.0
+Date: Fri, 28 Jul 2023 16:57:46 +0000
+Message-ID: <245867.merged.1690563466@nixpkgs.nixlore.dev>
+In-Reply-To: <245867@nixpkgs.nixlore.dev>
+References: <245867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245905#discussion_r1277790407
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245867
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -329,9 +329,8 @@ let
->          propagatedBuildInputs = [ self.qtbase.dev buildPackages.makeBinaryWrapper ]
->            ++ lib.optional stdenv.isLinux self.qtwayland.dev;
->        } ../hooks/wrap-qt-apps-hook.sh;
-> -    } // lib.optionalAttrs config.allowAliases {
-> -      # remove before 23.11
-> -      overrideScope' = lib.warn "qt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
-> +
-> +      overrideScope' = throw "qt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\".";
-
-Considering this is not used in nixpkgs, it's likely not used outside of it too. Makes sense to not pollute code with error messages that will not be seen by anyone.
+Merged into master as 3df1ca155f5acf1d586b66e131f1474f3e3711f5.
