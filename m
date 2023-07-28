@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.socid-extractor: 0.0.24 -> 0.0.25
-Date: Fri, 28 Jul 2023 08:14:11 +0000
-Message-ID: <245840.patch.0f4b09d43874@nixpkgs.nixlore.dev>
-In-Reply-To: <245840@nixpkgs.nixlore.dev>
-References: <245840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hnswlib: init at 0.7.0
+Date: Fri, 28 Jul 2023 08:20:25 +0000
+Message-ID: <245828.rc1277256440@nixpkgs.nixlore.dev>
+In-Reply-To: <245828.rc1277109239@nixpkgs.nixlore.dev>
+References: <245828@nixpkgs.nixlore.dev> <245828.rc1277109239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245840/commits/0f4b09d438743cf9fef748c908c90e47430d2b45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245828#discussion_r1277256440
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/socid-extractor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/hnswlib/default.nix b/pkgs/development/libraries/hnswlib/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    ${python.interpreter} update_gen_data.py
+> +    popd
+> +  '';
+> +
+> +  # this is a header only library so that we don't need to build it
+> +  dontUseCmakeConfigure = !finalAttrs.doCheck;
+> +
+> +  dontBuild = !finalAttrs.doCheck;
 
-diff --git a/pkgs/development/python-modules/socid-extractor/default.nix b/pkgs/development/python-modules/socid-extractor/default.nix
-index 19c41c35ac11..509505b27028 100644
---- a/pkgs/development/python-modules/socid-extractor/default.nix
-+++ b/pkgs/development/python-modules/socid-extractor/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "socid-extractor";
--  version = "0.0.24";
-+  version = "0.0.25";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "soxoj";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-INewgfm+E2t4QfE+SRAm5a74AKsifNtnwC0WPBqPUns=";
-+    hash = "sha256-3aqtuaecqtUcKLp+LRUct5aZb9mP0cE9xH91xWqtb1Q=";
-   };
- 
-   propagatedBuildInputs = [
+When the `cmakeConfigurePhase` runs with `doCheck = true`, we want it to run `make` in buildPhase with the Makefile that cmake generated. Otherwise, we don't want it to run `make` because it will try to use the [Makefile](https://github.com/nmslib/hnswlib/blob/359b2ba87358224963986f709e593d799064ace6/Makefile#L1) in the repository.
