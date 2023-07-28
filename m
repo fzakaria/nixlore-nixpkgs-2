@@ -1,10 +1,12 @@
-From: "dcarosone" <dcarosone@users.noreply.github.com>
+From: "Daniel Carosone" <dan@geek.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: 'want', don't 'require', systemd-udev-settle
-Date: Fri, 28 Jul 2023 07:06:34 +0000
-Message-ID: <245837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: 'want', don't 'require', systemd-udev-settle
+Date: Fri, 28 Jul 2023 07:06:35 +0000
+Message-ID: <245837.patch.4ffc1c82c6ab@nixpkgs.nixlore.dev>
+In-Reply-To: <245837@nixpkgs.nixlore.dev>
+References: <245837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245837/commits/4ffc1c82c6abb61aebf1a452020a4d41201e89e7
 X-GitHub-Login: dcarosone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,35 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 This completes changes in #227208
 Fixes: #244737, #245089.
-
-###### Description of changes
-
-Break the chain of 'requires' systemd dependencies all the way from `systemd-udev-settle.service` through to `local-fs.target`, by using a 'wants' instead. This prevents the chain of services being killed, and mounts failing, if the settle service is stopped. There is a race between mounts succeeding and this happening during stage1 → stage2 transition.
-
-Completes changes in #227208, which effectively (and correctly) changed the late-end of the chain to 'requires'. More discussion in #224737 (mostly)
-
-Ping @ElvishJerricco
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245837
-base-commit: 05ea04c13345aefce98bc118fd988c2283f360e7
+ nixos/modules/tasks/filesystems/zfs.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index e148446540bd..21d604bee6e3 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -110,10 +110,11 @@ let
+   createImportService = { pool, systemd, force, prefix ? "" }:
+     nameValuePair "zfs-import-${pool}" {
+       description = "Import ZFS pool \"${pool}\"";
+-      # we need systemd-udev-settle to ensure devices are available
++      # We wait for systemd-udev-settle to ensure devices are available,
++      # but don't *require* it, because mounts shouldn't be killed if it's stopped.
+       # In the future, hopefully someone will complete this:
+       # https://github.com/zfsonlinux/zfs/pull/4943
+-      requires = [ "systemd-udev-settle.service" ];
++      wants = [ "systemd-udev-settle.service" ];
+       after = [
+         "systemd-udev-settle.service"
+         "systemd-modules-load.service"
