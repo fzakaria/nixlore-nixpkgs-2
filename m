@@ -1,56 +1,42 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.customisation: uncurry makeScopeWithSplicing
-Date: Fri, 28 Jul 2023 14:00:41 +0000
-Message-ID: <245824.rc1277581801@nixpkgs.nixlore.dev>
-In-Reply-To: <245824.patch.3716ef19d837@nixpkgs.nixlore.dev>
-References: <245824@nixpkgs.nixlore.dev> <245824.patch.3716ef19d837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] test-driver: add persistent history
+Date: Fri, 28 Jul 2023 14:02:14 +0000
+Message-ID: <245879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245824#discussion_r1277581801
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245879
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
+across sessions of interactive testing
 
-```diff
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index a46913dc5bde..4dfe75023b96 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -279,7 +279,7 @@ rec {
- 
-   /* Like the above, but aims to support cross compilation. It's still ugly, but
-      hopefully it helps a little bit. */
--  makeScopeWithSplicing = { splicePackages, newScope }: { otherSplices, keep, extra, f }:
-+  makeScopeWithSplicing = { splicePackages, newScope, otherSplices, keep, extra, f }:
-     let
-       spliced0 = splicePackages {
-         pkgsBuildBuild = otherSplices.selfBuildBuild;
-@@ -296,8 +296,7 @@ rec {
-         # N.B. the other stages of the package set spliced in are *not*
-         # overridden.
-         overrideScope = g: (makeScopeWithSplicing
--          { inherit splicePackages newScope; }
--          { inherit otherSplices keep extra;
-+          { inherit splicePackages newScope otherSplices keep extra;
-             f = lib.fixedPoints.extends g f;
-           });
-         packages = f;
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index 57cedb12a2f5..01407c107a16 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -144,7 +144,7 @@ in
-   newScope = extra: lib.callPackageWith (splicedPackagesWithXorg // extra);
- 
-   # prefill 2 fields of the function for convenience
--  makeScopeWithSplicing = lib.makeScopeWithSplicing { inherit splicePackages; inherit (pkgs) newScope; };
-+  makeScopeWithSplicing = a: lib.makeScopeWithSplicing ({ inherit splicePackages; inherit (pkgs) newScope; } // a);
- 
-   # generate 'otherSplices' for 'makeScopeWithSplicing'
-   generateSplicesForMkScope = attr:
-```
+###### Description of changes
 
-Alternative which would not require 2 input sets, which looks nicer if lib.makeScopeWithSplicing is used directly, IMO.
+This saves commands entered in the REPL into the current directory. This could be in ~/.cache/nix per test instead (in which case the script may need to create the folder if missing). Let me know your opinion
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245879
+base-commit: 9664ef8cc7efadd4d21d633394562c6a22583aa1
