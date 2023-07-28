@@ -1,43 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyschlage: 2023.6.0 -> 2023.7.0
-Date: Fri, 28 Jul 2023 19:46:16 +0000
-Message-ID: <245945.patch.dd28ccaf96ca@nixpkgs.nixlore.dev>
-In-Reply-To: <245945@nixpkgs.nixlore.dev>
-References: <245945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages.autoAddOpenGLRunpathHook: fix to skip unsupported
+Date: Fri, 28 Jul 2023 19:48:25 +0000
+Message-ID: <245789.rc1278022849@nixpkgs.nixlore.dev>
+In-Reply-To: <245789.rc1276840121@nixpkgs.nixlore.dev>
+References: <245789@nixpkgs.nixlore.dev> <245789.rc1276840121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245945/commits/dd28ccaf96ca269f021691dc4d8a402c672acf9a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245789#discussion_r1278022849
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dknowles2/pyschlage/compare/refs/tags/2023.6.0...2023.7.0
+> diff --git a/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh b/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh
+> @@ -1,14 +1,33 @@
+> [...]
+> +    return 1
+> +  }
+> +
+> +  local openGLRunpathLibs=(${openGLRunpathLibs[*]-libcuda.so libnvidia-ml.so})
+> +  local outputPaths=($(for o in $(getAllOutputNames); do echo "${!o}"; done))
+> +  find "${outputPaths[@]}" -type f -executable -print0 | while IFS= read -rd "" f; do
+> +    if isELF "$f"; then
+> +      if containsAny "$(patchelf --print-needed "$f" 2>/dev/null || :)" "${openGLRunpathLibs[@]}"; then
 
-Changelog: https://github.com/dknowles2/pyschlage/releases/tag/2023.7.0
----
- pkgs/development/python-modules/pyschlage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@samuela I agree that manual intervention should be required in those cases -- is it fair to call it an upstream bug in the way these binaries are produced? Ideally if we enumerate the places where a library is trying to load a binary not included in `DT_NEEDED`, we could report it upstream. @SomeoneSerge what are your thoughts?
 
-diff --git a/pkgs/development/python-modules/pyschlage/default.nix b/pkgs/development/python-modules/pyschlage/default.nix
-index 80920c5c9148..abc30c72ce84 100644
---- a/pkgs/development/python-modules/pyschlage/default.nix
-+++ b/pkgs/development/python-modules/pyschlage/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyschlage";
--  version = "2023.6.0";
-+  version = "2023.7.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "dknowles2";
-     repo = "pyschlage";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ogYVk0Kvv595IlIa/qdV1lqlnW45IG29PX5EEaMaphw=";
-+    hash = "sha256-PH8ClpuYwTu+34hSPPwI1KMFut6UaxWVrbf38LYb9EQ=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@de11n thank you for your work on this :)
