@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] terraform-providers.ns1: 2.0.4 -> 2.0.5
-Date: Fri, 28 Jul 2023 03:49:23 +0000
-Message-ID: <245822.patch.d516a0adf76d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] terraform-providers.opsgenie: 0.6.28 -> 0.6.29
+Date: Fri, 28 Jul 2023 03:49:24 +0000
+Message-ID: <245822.patch.c9dba31cb612@nixpkgs.nixlore.dev>
 In-Reply-To: <245822@nixpkgs.nixlore.dev>
 References: <245822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245822/commits/d516a0adf76d7aa0d84aea6318cc78a4588fb8c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245822/commits/c9dba31cb612e43e4e246083dde9759d6a0e6db1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index fb92bf3c0306..57ca6b24f6b2 100644
+index 57ca6b24f6b2..d363f53e2035 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -790,13 +790,13 @@
-     "vendorHash": "sha256-jnZ7LzKgyPVCnYoWp+nDeQy2w91sBVX43KjInzqRWqc="
+@@ -872,11 +872,11 @@
+     "vendorHash": "sha256-zlviJb2EYw/9NiD64xLFY8cd4H9Nb63tSbBUzFhW8Qo="
    },
-   "ns1": {
--    "hash": "sha256-8m9uj6s7oSaqKUv2kwbPmk7R3MsydWKVLMvcbXg945k=",
-+    "hash": "sha256-faxvq99kkJS0rxNflmIhSDCO/VAVvPsIGV4MTgyRf+Y=",
-     "homepage": "https://registry.terraform.io/providers/ns1-terraform/ns1",
-     "owner": "ns1-terraform",
-     "repo": "terraform-provider-ns1",
--    "rev": "v2.0.4",
-+    "rev": "v2.0.5",
+   "opsgenie": {
+-    "hash": "sha256-fZidZFpusgO1PTXArsxn/omo+DC1nfVu6649BvBzj+k=",
++    "hash": "sha256-Jz3JMq39C2NvA0kvJdjjkOHNvZOMuw4Fq2+nyVHRIL4=",
+     "homepage": "https://registry.terraform.io/providers/opsgenie/opsgenie",
+     "owner": "opsgenie",
+     "repo": "terraform-provider-opsgenie",
+-    "rev": "v0.6.28",
++    "rev": "v0.6.29",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-37mQ0/2a9nG3+WMvYgQofhhFw94OxSdnzez8RTgWSNU="
-+    "vendorHash": "sha256-FLQhshuqIcMeqrW6h68pXzPaY0VqRXhfL0YMpHyKfkY="
+     "vendorHash": null
    },
-   "null": {
-     "hash": "sha256-ExXDbAXMVCTZBlYmi4kD/7JFB1fCFAoPL637+1N6rEI=",
