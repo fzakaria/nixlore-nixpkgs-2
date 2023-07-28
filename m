@@ -1,47 +1,86 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python310Packages.backports_*: remove
-Date: Fri, 28 Jul 2023 15:26:41 +0000
-Message-ID: <245894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python310Packages.backports_csv: remove
+Date: Fri, 28 Jul 2023 15:26:42 +0000
+Message-ID: <245894.patch.561a8461e50a@nixpkgs.nixlore.dev>
+In-Reply-To: <245894@nixpkgs.nixlore.dev>
+References: <245894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245894/commits/561a8461e50af247fb70ca5811633249923c19a5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-remove the following python310Packages
-- backports_csv
-- backports_functools_lru_cache
-- backports_tempfile
-- backports_unittest-mock
-- backports_weakref
-
-relates to #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+we no longer need to backport to python2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245894
-base-commit: fd304ecc8ac7cc8a0348c48908331e6da1426104
+ .../python-modules/backports_csv/default.nix  | 20 -------------------
+ .../python-modules/cli-helpers/default.nix    |  1 -
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 4 files changed, 1 insertion(+), 23 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/backports_csv/default.nix
+
+diff --git a/pkgs/development/python-modules/backports_csv/default.nix b/pkgs/development/python-modules/backports_csv/default.nix
+deleted file mode 100644
+index 6086178c9597..000000000000
+--- a/pkgs/development/python-modules/backports_csv/default.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi, future }:
+-
+-buildPythonPackage rec {
+-
+-  pname = "backports.csv";
+-  version = "1.0.7";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0vdx5jlhs91iizc8j8l8811nqprwvdx39pgkdc82w2qkfgzxyxqj";
+-  };
+-
+-  propagatedBuildInputs = [ future ];
+-
+-  meta = with lib; {
+-    description = "Backport of Python 3 csv module";
+-    homepage = "https://github.com/ryanhiebert";
+-    license = licenses.psfl;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/cli-helpers/default.nix b/pkgs/development/python-modules/cli-helpers/default.nix
+index a6b2ba5e9f11..faf20403e62b 100644
+--- a/pkgs/development/python-modules/cli-helpers/default.nix
++++ b/pkgs/development/python-modules/cli-helpers/default.nix
+@@ -2,7 +2,6 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-, backports_csv
+ , configobj
+ , mock
+ , pytestCheckHook
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 8b9160d2a5ca..d4b05723b09d 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -48,6 +48,7 @@ mapAliases ({
+   asyncio-nats-client = nats-py; # added 2022-02-08
+   awkward0 = throw "awkward0 has been removed, use awkward instead"; # added 2022-12-13
+   Babel = babel; # added 2022-05-06
++  backports_csv = throw "backports_csv has been removed, since we no longer need to backport to python2"; # added 2023-07-28
+   bedup = throw "bedup was removed because it was broken and abandoned upstream"; # added 2023-02-04
+   bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
+   BlinkStick = blinkstick; # added 2023-02-19
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b171e8e9ba75..d2e50c0ceab4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1199,8 +1199,6 @@ self: super: with self; {
+ 
+   backports-cached-property = callPackage ../development/python-modules/backports-cached-property { };
+ 
+-  backports_csv = callPackage ../development/python-modules/backports_csv { };
+-
+   backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat { };
+ 
+   backports-entry-points-selectable = callPackage ../development/python-modules/backports-entry-points-selectable { };
