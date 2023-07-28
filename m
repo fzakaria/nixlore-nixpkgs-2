@@ -1,299 +1,214 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.customisation: uncurry makeScopeWithSplicing
-Date: Fri, 28 Jul 2023 03:58:16 +0000
-Message-ID: <245824.patch.cb13669b0049@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.makeScopeWithSplicing: provide default for keep,extra
+Date: Fri, 28 Jul 2023 03:58:17 +0000
+Message-ID: <245824.patch.3716ef19d837@nixpkgs.nixlore.dev>
 In-Reply-To: <245824@nixpkgs.nixlore.dev>
 References: <245824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245824/commits/cb13669b0049e795c3421987fe9367d82a0525b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245824/commits/3716ef19d837998c35cc102c80ad800d26517d7e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deeply-curried functions are pretty error-prone in untyped languages
-like Nix.  This is a particularly bad case because
-`top-level/splice.nix` *also* declares a makeScopeWithSplicing, but
-it takes *two fewer arguments*.
-
-Let's switch to attrset-passing form, to provide some minimal level
-of sanity-checking.
+These are often unneeded by the user.
 ---
- lib/customisation.nix                              | 14 ++++++--------
- pkgs/desktops/xfce/default.nix                     | 12 ++++++------
- pkgs/development/interpreters/lua-5/default.nix    |  9 ++++-----
- pkgs/development/interpreters/perl/default.nix     |  9 ++++-----
- .../interpreters/python/passthrufun.nix            | 10 ++++------
- pkgs/development/libraries/qt-5/5.15/default.nix   |  7 ++++++-
- pkgs/games/steam/default.nix                       |  6 +++++-
- pkgs/os-specific/bsd/freebsd/default.nix           | 13 +++++++------
- pkgs/os-specific/bsd/netbsd/default.nix            | 13 +++++++------
- pkgs/top-level/all-packages.nix                    | 10 +++++-----
- pkgs/top-level/darwin-packages.nix                 |  9 +++++++--
- pkgs/top-level/splice.nix                          |  2 +-
- 12 files changed, 62 insertions(+), 52 deletions(-)
+ lib/customisation.nix                                | 10 +++++++++-
+ pkgs/desktops/xfce/default.nix                       |  6 ------
+ pkgs/development/interpreters/lua-5/default.nix      |  4 +---
+ pkgs/development/interpreters/perl/default.nix       |  4 +---
+ pkgs/development/interpreters/python/passthrufun.nix |  3 +--
+ pkgs/development/libraries/qt-5/5.15/default.nix     |  2 --
+ pkgs/games/steam/default.nix                         |  3 ---
+ pkgs/os-specific/bsd/freebsd/default.nix             |  2 --
+ pkgs/os-specific/bsd/netbsd/default.nix              |  2 --
+ pkgs/top-level/all-packages.nix                      |  4 ----
+ pkgs/top-level/darwin-packages.nix                   |  1 -
+ 11 files changed, 12 insertions(+), 29 deletions(-)
 
 diff --git a/lib/customisation.nix b/lib/customisation.nix
-index a9281b1ab698..a46913dc5bde 100644
+index a46913dc5bde..5c66169f215f 100644
 --- a/lib/customisation.nix
 +++ b/lib/customisation.nix
-@@ -279,7 +279,7 @@ rec {
+@@ -279,7 +279,15 @@ rec {
  
    /* Like the above, but aims to support cross compilation. It's still ugly, but
       hopefully it helps a little bit. */
--  makeScopeWithSplicing = splicePackages: newScope: otherSplices: keep: extra: f:
-+  makeScopeWithSplicing = { splicePackages, newScope }: { otherSplices, keep, extra, f }:
+-  makeScopeWithSplicing = { splicePackages, newScope }: { otherSplices, keep, extra, f }:
++  makeScopeWithSplicing =
++    { splicePackages
++    , newScope
++    }:
++    { otherSplices
++    , keep ? (_self: {})
++    , extra ? (_spliced0: {})
++    , f
++    }:
      let
        spliced0 = splicePackages {
          pkgsBuildBuild = otherSplices.selfBuildBuild;
-@@ -295,13 +295,11 @@ rec {
-         callPackage = newScope spliced; # == self.newScope {};
-         # N.B. the other stages of the package set spliced in are *not*
-         # overridden.
--        overrideScope = g: makeScopeWithSplicing
--          splicePackages
--          newScope
--          otherSplices
--          keep
--          extra
--          (lib.fixedPoints.extends g f);
-+        overrideScope = g: (makeScopeWithSplicing
-+          { inherit splicePackages newScope; }
-+          { inherit otherSplices keep extra;
-+            f = lib.fixedPoints.extends g f;
-+          });
-         packages = f;
-       };
-     in self;
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 5dc21338a72c..41de05a41de3 100644
+index 41de05a41de3..1593deca9c35 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
-@@ -10,11 +10,10 @@ let
-   extra = _spliced0: { };
+@@ -5,14 +5,8 @@
+ , makeScopeWithSplicing
+ }:
  
- in
--makeScopeWithSplicing
--  (generateSplicesForMkScope "xfce")
--  keep
--  extra
--  (self:
-+makeScopeWithSplicing {
-+  otherSplices = generateSplicesForMkScope "xfce";
-+  inherit keep extra;
-+  f = (self:
+-let
+-  keep = _self: { };
+-  extra = _spliced0: { };
+-
+-in
+ makeScopeWithSplicing {
+   otherSplices = generateSplicesForMkScope "xfce";
+-  inherit keep extra;
+   f = (self:
      let
        inherit (self) callPackage;
-     in
-@@ -177,4 +176,5 @@ makeScopeWithSplicing
-       thunar-bare = self.thunar.override { thunarPlugins = [ ]; }; # added 2019-11-04
- 
-       xfce4-hardware-monitor-plugin = throw "xfce.xfce4-hardware-monitor-plugin has been removed: abandoned by upstream and does not build"; # added 2023-01-15
--    })
-+    });
-+}
 diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
-index f4c622515d7d..b0c6182caddd 100644
+index b0c6182caddd..918c3375b0d4 100644
 --- a/pkgs/development/interpreters/lua-5/default.nix
 +++ b/pkgs/development/interpreters/lua-5/default.nix
-@@ -46,11 +46,10 @@ let
+@@ -39,15 +39,13 @@ let
+             selfHostHost = luaOnHostForHost.pkgs;
+             selfTargetTarget = luaOnTargetForTarget.pkgs or {};
+           };
+-          keep = self: { };
+-          extra = spliced0: {};
+           extensions = lib.composeManyExtensions [
+             generatedPackages
              overriddenPackages
              overrides
            ];
--        in makeScopeWithSplicing
--          otherSplices
--          keep
--          extra
--          (lib.extends extensions luaPackagesFun))
-+        in makeScopeWithSplicing {
-+          inherit otherSplices keep extra;
-+          f = lib.extends extensions luaPackagesFun;
-+        })
+         in makeScopeWithSplicing {
+-          inherit otherSplices keep extra;
++          inherit otherSplices;
+           f = lib.extends extensions luaPackagesFun;
+         })
          {
-           overrides = packageOverrides;
-           lua = self;
 diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index 3c57d8a2b690..6eb439ea4a9e 100644
+index 6eb439ea4a9e..faf9e26cff7f 100644
 --- a/pkgs/development/interpreters/perl/default.nix
 +++ b/pkgs/development/interpreters/perl/default.nix
-@@ -36,11 +36,10 @@ let
+@@ -34,10 +34,8 @@ let
+             selfHostHost = perlOnHostForHost.pkgs;
+             selfTargetTarget = perlOnTargetForTarget.pkgs or {};
            };
-           keep = self: { };
-           extra = spliced0: {};
--        in makeScopeWithSplicing
--          otherSplices
--          keep
--          extra
--          perlPackagesFun)
-+        in makeScopeWithSplicing {
-+          inherit otherSplices keep extra;
-+          f = perlPackagesFun;
-+        })
+-          keep = self: { };
+-          extra = spliced0: {};
+         in makeScopeWithSplicing {
+-          inherit otherSplices keep extra;
++          inherit otherSplices;
+           f = perlPackagesFun;
+         })
          {
-           perl = self;
-         };
 diff --git a/pkgs/development/interpreters/python/passthrufun.nix b/pkgs/development/interpreters/python/passthrufun.nix
-index aa63f354e085..a4a04164ef31 100644
+index a4a04164ef31..91ff48d95719 100644
 --- a/pkgs/development/interpreters/python/passthrufun.nix
 +++ b/pkgs/development/interpreters/python/passthrufun.nix
-@@ -60,12 +60,10 @@
-         overrides
+@@ -48,7 +48,6 @@
+       };
+       hooks = import ./hooks/default.nix;
+       keep = lib.extends hooks pythonPackagesFun;
+-      extra = _: {};
+       optionalExtensions = cond: as: lib.optionals cond as;
+       pythonExtension = import ../../../top-level/python-packages.nix;
+       python2Extension = import ../../../top-level/python2-packages.nix;
+@@ -61,7 +60,7 @@
        ]);
        aliases = self: super: lib.optionalAttrs config.allowAliases (import ../../../top-level/python-aliases.nix lib self super);
--    in makeScopeWithSplicing
--      otherSplices
--      keep
--      extra
--      (lib.extends (lib.composeExtensions aliases extensions) keep))
--    {
-+    in makeScopeWithSplicing {
-+      inherit otherSplices keep extra;
-+      f = lib.extends (lib.composeExtensions aliases extensions) keep;
-+    }) {
+     in makeScopeWithSplicing {
+-      inherit otherSplices keep extra;
++      inherit otherSplices keep;
+       f = lib.extends (lib.composeExtensions aliases extensions) keep;
+     }) {
        overrides = packageOverrides;
-       python = self;
-     });
 diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 5f8290090383..453106643837 100644
+index 453106643837..289af985e04b 100644
 --- a/pkgs/development/libraries/qt-5/5.15/default.nix
 +++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -334,4 +334,9 @@ let
-       overrideScope' = lib.warn "qt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
-     };
+@@ -336,7 +336,5 @@ let
  
--in makeScopeWithSplicing (generateSplicesForMkScope "qt5") (_: {}) (_: {}) addPackages
-+in makeScopeWithSplicing {
-+  otherSplices = generateSplicesForMkScope "qt5";
-+  keep = _: {};
-+  extra = _: {};
-+  f = addPackages;
-+}
+ in makeScopeWithSplicing {
+   otherSplices = generateSplicesForMkScope "qt5";
+-  keep = _: {};
+-  extra = _: {};
+   f = addPackages;
+ }
 diff --git a/pkgs/games/steam/default.nix b/pkgs/games/steam/default.nix
-index 370f22268a9a..ebd0570d351a 100644
+index ebd0570d351a..487175970cd5 100644
 --- a/pkgs/games/steam/default.nix
 +++ b/pkgs/games/steam/default.nix
-@@ -34,4 +34,8 @@ let
+@@ -32,10 +32,7 @@ let
+ 
+     steamcmd = callPackage ./steamcmd.nix { };
    };
-   keep = self: { };
-   extra = spliced0: { };
--in makeScopeWithSplicing (generateSplicesForMkScope "steamPackages") keep extra steamPackagesFun
-+in makeScopeWithSplicing {
-+  otherSplices = generateSplicesForMkScope "steamPackages";
-+  inherit keep extra;
-+  f = steamPackagesFun;
-+}
+-  keep = self: { };
+-  extra = spliced0: { };
+ in makeScopeWithSplicing {
+   otherSplices = generateSplicesForMkScope "steamPackages";
+-  inherit keep extra;
+   f = steamPackagesFun;
+ }
 diff --git a/pkgs/os-specific/bsd/freebsd/default.nix b/pkgs/os-specific/bsd/freebsd/default.nix
-index 136c9721c6bb..e68b4ef87b3d 100644
+index e68b4ef87b3d..e7541125436a 100644
 --- a/pkgs/os-specific/bsd/freebsd/default.nix
 +++ b/pkgs/os-specific/bsd/freebsd/default.nix
-@@ -66,11 +66,11 @@ let
-     done
-   '';
+@@ -68,8 +68,6 @@ let
  
--in makeScopeWithSplicing
--  (generateSplicesForMkScope "freebsd")
--  (_: {})
--  (_: {})
--  (self: let
-+in makeScopeWithSplicing {
-+  otherSplices = generateSplicesForMkScope "freebsd";
-+  keep = _: {};
-+  extra = _: {};
-+  f = (self: let
+ in makeScopeWithSplicing {
+   otherSplices = generateSplicesForMkScope "freebsd";
+-  keep = _: {};
+-  extra = _: {};
+   f = (self: let
      inherit (self) mkDerivation;
    in {
-   inherit freebsdSrc;
-@@ -898,4 +898,5 @@ in makeScopeWithSplicing
-     '';
-   });
- 
--})
-+});
-+}
 diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 6bf884d38284..6782bbf9df61 100644
+index 6782bbf9df61..f12f5d2b18eb 100644
 --- a/pkgs/os-specific/bsd/netbsd/default.nix
 +++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -26,11 +26,11 @@ let
-       else "no"}"
-   ];
+@@ -28,8 +28,6 @@ let
  
--in makeScopeWithSplicing
--  (generateSplicesForMkScope "netbsd")
--  (_: {})
--  (_: {})
--  (self: let
-+in makeScopeWithSplicing {
-+  otherSplices = generateSplicesForMkScope "netbsd";
-+  keep = _: {};
-+  extra = _: {};
-+  f = (self: let
+ in makeScopeWithSplicing {
+   otherSplices = generateSplicesForMkScope "netbsd";
+-  keep = _: {};
+-  extra = _: {};
+   f = (self: let
      inherit (self) mkDerivation;
    in {
- 
-@@ -1011,4 +1011,5 @@ in makeScopeWithSplicing
-   # END MISCELLANEOUS
-   #
- 
--})
-+});
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f396085da5ad..6047098baed0 100644
+index 6047098baed0..601955b0ac8f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27232,11 +27232,11 @@ with pkgs;
+@@ -27215,9 +27215,6 @@ with pkgs;
+   };
  
-     generatedPackages = lib.callPackageWith __splicedPackages ../servers/x11/xorg/default.nix { };
+   xorg = let
+-    keep = _self: { };
+-    extra = _spliced0: { };
+-
+     # Use `lib.callPackageWith __splicedPackages` rather than plain `callPackage`
+     # so as not to have the newly bound xorg items already in scope,  which would
+     # have created a cycle.
+@@ -27234,7 +27231,6 @@ with pkgs;
  
--    xorgPackages = makeScopeWithSplicing
--      (generateSplicesForMkScope "xorg")
--      keep
--      extra
--      (lib.extends overrides generatedPackages);
-+    xorgPackages = makeScopeWithSplicing {
-+      otherSplices = generateSplicesForMkScope "xorg";
-+      inherit keep extra;
-+      f = lib.extends overrides generatedPackages;
-+    };
- 
-   in recurseIntoAttrs xorgPackages;
+     xorgPackages = makeScopeWithSplicing {
+       otherSplices = generateSplicesForMkScope "xorg";
+-      inherit keep extra;
+       f = lib.extends overrides generatedPackages;
+     };
  
 diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index ef4240955b9c..55f908db9806 100644
+index 55f908db9806..c30d1c1c1920 100644
 --- a/pkgs/top-level/darwin-packages.nix
 +++ b/pkgs/top-level/darwin-packages.nix
-@@ -15,7 +15,11 @@ let
-                                         (stdenv.targetPlatform.config + "-");
- in
+@@ -17,7 +17,6 @@ in
  
--makeScopeWithSplicing (generateSplicesForMkScope "darwin") (_: {}) (spliced: spliced.apple_sdk.frameworks) (self: let
-+makeScopeWithSplicing {
-+  otherSplices = generateSplicesForMkScope "darwin";
-+  keep = _: {};
-+  extra = spliced: spliced.apple_sdk.frameworks;
-+  f = (self: let
+ makeScopeWithSplicing {
+   otherSplices = generateSplicesForMkScope "darwin";
+-  keep = _: {};
+   extra = spliced: spliced.apple_sdk.frameworks;
+   f = (self: let
    inherit (self) mkDerivation callPackage;
- 
-   # Must use pkgs.callPackage to avoid infinite recursion.
-@@ -251,4 +255,5 @@ impure-cmds // appleSourcePackages // chooseLibs // {
- 
- } // lib.optionalAttrs config.allowAliases {
-   builder = throw "'darwin.builder' has been changed and renamed to 'darwin.linux-builder'. The default ssh port is now 31022. Please update your configuration or override the port back to 22. See https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-builder"; # added 2023-07-06
--})
-+});
-+}
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index 0a138947e8da..57cedb12a2f5 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -144,7 +144,7 @@ in
-   newScope = extra: lib.callPackageWith (splicedPackagesWithXorg // extra);
- 
-   # prefill 2 fields of the function for convenience
--  makeScopeWithSplicing = lib.makeScopeWithSplicing splicePackages pkgs.newScope;
-+  makeScopeWithSplicing = lib.makeScopeWithSplicing { inherit splicePackages; inherit (pkgs) newScope; };
- 
-   # generate 'otherSplices' for 'makeScopeWithSplicing'
-   generateSplicesForMkScope = attr:
