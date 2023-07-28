@@ -1,93 +1,68 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python310Packages.pint: 0.20.1 -> 0.22
-Date: Fri, 28 Jul 2023 19:42:42 +0000
-Message-ID: <245935.patch.42205573c186@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python310Packages.mypy: 1.3.0 -> 1.4.1
+Date: Fri, 28 Jul 2023 19:42:43 +0000
+Message-ID: <245935.patch.b9af64aad28a@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/42205573c18651c1a4dd8c8e162757902fc2d8bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/b9af64aad28a6d9a0e09cd7494923db44e72b279
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hgrecco/pint/blob/0.22/CHANGES
+https://github.com/python/mypy/compare/v1.3.0...v1.4.1
 ---
- .../python-modules/pint/default.nix           | 34 +++++++++++++------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/mypy/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pint/default.nix b/pkgs/development/python-modules/pint/default.nix
-index 2259ecf655d7..9252a2a5fbe1 100644
---- a/pkgs/development/python-modules/pint/default.nix
-+++ b/pkgs/development/python-modules/pint/default.nix
-@@ -2,10 +2,15 @@
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index 141caaad1928..2623f5c376a6 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
  , buildPythonPackage
- , fetchPypi
+ , fetchFromGitHub
++, fetchpatch
  , pythonOlder
-+
-+# build-system
-+, setuptools
- , setuptools-scm
--, importlib-metadata
--, packaging
--# Check Inputs
-+
-+# propagates
-+, typing-extensions
-+
-+# tests
- , pytestCheckHook
- , pytest-subtests
- , numpy
-@@ -15,20 +20,25 @@
+ 
+ # build-system
+@@ -31,7 +32,7 @@
  
  buildPythonPackage rec {
-   pname = "pint";
--  version = "0.20.1";
-+  version = "0.22";
-+  format = "pyproject";
+   pname = "mypy";
+-  version = "1.3.0";
++  version = "1.4.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "Pint";
--    hash = "sha256-OHzwQHjcff5KcIAzuq1Uq2HYKrBsTuPUkiseRdViYGc=";
-+    hash = "sha256-LROfarvPMBbK19POwFcH/pCKxPmc9Zrt/W7mZ7emRDM=";
+   disabled = pythonOlder "3.7";
+@@ -40,9 +41,17 @@ buildPythonPackage rec {
+     owner = "python";
+     repo = "mypy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-dfKuIyzgZo5hAZHighpXH78dHJ1PMbyCakyxF34CnMQ=";
++    hash = "sha256-2PeE/L9J6J0IuUpHZasemM8xxefNJrdzYnutgJjevWQ=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
--  propagatedBuildInputs = [ packaging ]
--    ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-+  propagatedBuildInputs = [
-+    typing-extensions
-+  ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-@@ -38,13 +48,17 @@ buildPythonPackage rec {
-     uncertainties
-   ];
- 
--  dontUseSetuptoolsCheck = true;
--
-   preCheck = ''
-     export HOME=$(mktemp -d)
-   '';
- 
-+  disabledTests = [
-+    # https://github.com/hgrecco/pint/issues/1825
-+    "test_equal_zero_nan_NP"
++  patches = [
++    (fetchpatch {
++      # pytest 7.4 compat
++      url = "https://github.com/python/mypy/commit/0a020fa73cf5339a80d81c5b44e17116a5c5307e.patch";
++      hash = "sha256-3HQPo+V7T8Gr92clXAt5QJUJPmhjnGjQgFq0qR0whfw=";
++    })
 +  ];
 +
+   nativeBuildInputs = [
+     mypy-extensions
+     setuptools
+@@ -108,6 +117,8 @@ buildPythonPackage rec {
+     "mypy/test/testdaemon.py"
+     # fails to find setuptools
+     "mypyc/test/test_commandline.py"
++    # fails to find hatchling
++    "mypy/test/testpep561.py"
+   ];
+ 
    meta = with lib; {
-+    changelog = "https://github.com/hgrecco/pint/blob/${version}/CHANGES";
-     description = "Physical quantities module";
-     license = licenses.bsd3;
-     homepage = "https://github.com/hgrecco/pint/";
