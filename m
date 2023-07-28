@@ -1,15 +1,17 @@
-From: "evalgrind" <evalgrind@users.noreply.github.com>
+From: "jwygoda" <jwygoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression: Blank black screen when booting into unstable ISO (minimal/plasma/gnome) after flashing with Rufus
-Date: Fri, 28 Jul 2023 18:33:54 +0000
-Message-ID: <245915.c1656159895@nixpkgs.nixlore.dev>
-In-Reply-To: <245915@nixpkgs.nixlore.dev>
-References: <245915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: add extraUpFlags option
+Date: Fri, 28 Jul 2023 18:35:18 +0000
+Message-ID: <245570.c1656161238@nixpkgs.nixlore.dev>
+In-Reply-To: <245570@nixpkgs.nixlore.dev>
+References: <245570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245915#issuecomment-1656159895
-X-GitHub-Login: evalgrind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245570#issuecomment-1656161238
+X-GitHub-Login: jwygoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using a release ISO, didn't built one so I dont know how to rebuild GRUB.
+Thanks for the reviews.
+@drupol There are over [20 flags](https://tailscale.com/kb/1241/tailscale-up/) we can pass to `tailscale up` so I'm going to go with `extraUpFlags`.
+@Kranzes Done, also changed `pkgs.tailscale` to `cfg.package`.
