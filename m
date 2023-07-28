@@ -1,23 +1,19 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/modules/busylight: init
-Date: Fri, 28 Jul 2023 15:57:18 +0000
-Message-ID: <245412.rc1277729218@nixpkgs.nixlore.dev>
-In-Reply-To: <245412.rc1277639864@nixpkgs.nixlore.dev>
-References: <245412@nixpkgs.nixlore.dev> <245412.rc1277639864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.opentelemetry: unified the source code
+Date: Fri, 28 Jul 2023 16:20:30 +0000
+Message-ID: <245210.r1552452198@nixpkgs.nixlore.dev>
+In-Reply-To: <245210@nixpkgs.nixlore.dev>
+References: <245210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245412#discussion_r1277729218
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245210#pullrequestreview-1552452198
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/busylight.nix b/nixos/modules/hardware/busylight.nix
-> @@ -0,0 +1,25 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +with lib;
+Approved.
 
-Interesting.  For what reason?  I attempted to mimic the style found elsewhere in `nixos/modules/hardware` many of which use `with lib;`.
+Thanks for doing this. I was unsure if this was the best approach when adding these packages originally, but I'm fine with doing it this way. FYI: I'm the original author of these packages and on the deshaw team, but the members are out of date (see #245907).
 
-I'll make the change, however.
+Reviewed-by: de11n <de11n@users.noreply.github.com>
