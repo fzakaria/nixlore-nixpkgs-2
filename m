@@ -1,15 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2023.1.2 -> 2023.2
-Date: Fri, 28 Jul 2023 11:05:36 +0000
-Message-ID: <245566.merged.1690542336@nixpkgs.nixlore.dev>
-In-Reply-To: <245566@nixpkgs.nixlore.dev>
-References: <245566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots: set default to 0.16
+Date: Fri, 28 Jul 2023 11:12:41 +0000
+Message-ID: <245704.r1551893885@nixpkgs.nixlore.dev>
+In-Reply-To: <245704@nixpkgs.nixlore.dev>
+References: <245704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245566
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245704#pullrequestreview-1551893885
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7253cf9c10d6cfe2db664280103e4b565b4da18.
+Approved.
+
+Lgtm
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
