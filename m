@@ -1,15 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcitx5: add quickPhrase
-Date: Fri, 28 Jul 2023 15:40:15 +0000
-Message-ID: <245886.c1655902752@nixpkgs.nixlore.dev>
-In-Reply-To: <245886@nixpkgs.nixlore.dev>
-References: <245886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-defer: init at unstable-2022-06-13
+Date: Fri, 28 Jul 2023 15:45:13 +0000
+Message-ID: <245899.r1552395529@nixpkgs.nixlore.dev>
+In-Reply-To: <245899@nixpkgs.nixlore.dev>
+References: <245899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245886#issuecomment-1655902752
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245899#pullrequestreview-1552395529
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting idea!
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
