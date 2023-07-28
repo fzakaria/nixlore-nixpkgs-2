@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiohttp: unvendor llhttp
-Date: Fri, 28 Jul 2023 07:37:24 +0000
-Message-ID: <244541.c1655198668@nixpkgs.nixlore.dev>
-In-Reply-To: <244541@nixpkgs.nixlore.dev>
-References: <244541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2023-07-18
+Date: Fri, 28 Jul 2023 07:52:29 +0000
+Message-ID: <244135.c1655217019@nixpkgs.nixlore.dev>
+In-Reply-To: <244135@nixpkgs.nixlore.dev>
+References: <244135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244541#issuecomment-1655198668
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244135#issuecomment-1655217019
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @mweinelt Should this go into python-updates?
+What's the status of this? Is only the sphinx update missing?
