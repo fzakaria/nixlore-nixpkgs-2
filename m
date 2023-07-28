@@ -1,16 +1,30 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bitscope tools don't seem to work
-Date: Fri, 28 Jul 2023 19:41:35 +0000
-Message-ID: <245730.c1656230863@nixpkgs.nixlore.dev>
-In-Reply-To: <245730@nixpkgs.nixlore.dev>
-References: <245730@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-07-28
+Date: Fri, 28 Jul 2023 19:42:22 +0000
+Message-ID: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245730#issuecomment-1656230863
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor, thank you for your explanation. I'm not sure if I know enough of if to attempt to open a generic issue where I would explain the issue.
-@vidbina, yes, on newer installation I've my nixcfg also in my home directory, it was a coincidence that I was in that directory while testing the tools...
+##### Helpful links
+
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/244111
+- - - 
+##### Mass breakages
+(will be edited based on progress)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245935
+base-commit: 9f27c36e18b5221650a6292c2deb1e893d72afce
