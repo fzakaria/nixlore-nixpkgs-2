@@ -1,13 +1,13 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terminal-emulators/kitty: Fix ShellCheck lints
-Date: Thu, 27 Jul 2023 02:10:31 +0000
-Message-ID: <148947.rc1275655910@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jul 2023 00:37:04 +0000
+Message-ID: <148947.rc1276960262@nixpkgs.nixlore.dev>
 In-Reply-To: <148947.rc1275282963@nixpkgs.nixlore.dev>
 References: <148947@nixpkgs.nixlore.dev> <148947.rc1275282963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148947#discussion_r1275655910
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148947#discussion_r1276960262
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,12 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    installPhase = ''
 > +    set -o nounset
 
-I've removed the `set -o nounset` line - adding it to a more central test file should probably go into a separate PR. Relatedly:
+Changing the tests won't cause many rebuilds but fixing the issue will of course.
 
-- Isn't changing that line going to cause thousands of rebuilds?
-- There are several other useful strictness directives; should we try to introduce several/all of the following?
-
-   ```bash
-   set -o errexit -o noclobber -o nounset -o pipefail
-   shopt -s failglob inherit_errexit
-   ```
+`set -eu`,`set -o pipefail`, and `shopt -s inherit_errexit` are already set `setup.sh` but for them to be set during the build i guess they should be set in `default-builder.sh`
