@@ -1,15 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] nixos/frigate: fix recording and serving of clips/recordings
-Date: Fri, 28 Jul 2023 10:05:15 +0000
-Message-ID: <245851.merged.1690538715@nixpkgs.nixlore.dev>
-In-Reply-To: <245851@nixpkgs.nixlore.dev>
-References: <245851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dnscrypt-wrapper fixes
+Date: Fri, 28 Jul 2023 10:12:09 +0000
+Message-ID: <245852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245851
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245852
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as d6760b897a91e54d248b8a433ad88763afff142a.
+###### Description of changes
+
+Fix dnscrypt-wrapper functionality and flaky NixOS test
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested `nixosTests.dnscrypt-wrapper`
+- [x] Tested compilation of all packages that depend on this change (only `dnscrypt-wrapper`)
+- [x] Tested basic functionality of all binary files
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245852
+base-commit: bfbd4a3fa66d5859cf1da95c3f8032c802ee6b4c
