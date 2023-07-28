@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sebkur" <sebkur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k40-whisperer: Add desktop item
-Date: Fri, 28 Jul 2023 13:41:42 +0000
-Message-ID: <245437.c1655701831@nixpkgs.nixlore.dev>
-In-Reply-To: <245437@nixpkgs.nixlore.dev>
-References: <245437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] briar-desktop: use tor binary shipped by upstream
+Date: Fri, 28 Jul 2023 14:29:39 +0000
+Message-ID: <245398.c1655789109@nixpkgs.nixlore.dev>
+In-Reply-To: <245398@nixpkgs.nixlore.dev>
+References: <245398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245437#issuecomment-1655701831
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245398#issuecomment-1655789109
+X-GitHub-Login: sebkur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2475
+Our next release will most likely include a tor binary that no longer depends on zstd by the way. Adding some kind of workaround for this version however still seems to make sense to me.
