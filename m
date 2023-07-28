@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.slack-bolt: fix build
-Date: Fri, 28 Jul 2023 07:40:37 +0000
-Message-ID: <245817.merged.1690530037@nixpkgs.nixlore.dev>
-In-Reply-To: <245817@nixpkgs.nixlore.dev>
-References: <245817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: stable supports up to Linux 6.4
+Date: Fri, 28 Jul 2023 07:41:07 +0000
+Message-ID: <245561.c1655202806@nixpkgs.nixlore.dev>
+In-Reply-To: <245561@nixpkgs.nixlore.dev>
+References: <245561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245817
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245561#issuecomment-1655202806
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6f2df779870ee0c368e0a90a3266dfac41dc3b9.
+Thanks. It seems like they got a handful of 6.4 compat fixes in for 2.1.12, though I don't know if those are exhaustive.
