@@ -1,134 +1,59 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/50] certmgr: 1.6.4 -> 3.0.3, migrate to buildGoModule and by-name
-Date: Fri, 28 Jul 2023 18:39:12 +0000
-Message-ID: <245923.patch.ec3084bb719e@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/50] passExtensions.pass-file: init at 1.0.0
+Date: Fri, 28 Jul 2023 18:39:13 +0000
+Message-ID: <245923.patch.f05f5dbefa26@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/ec3084bb719eb26457e12127c6abf9e1791f0d2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/f05f5dbefa26f562e13d604ec787f0700c615d41
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ce/certmgr/package.nix     | 28 +++++++++++++++
- pkgs/tools/security/certmgr/default.nix | 45 -------------------------
- pkgs/top-level/aliases.nix              |  1 +
- pkgs/top-level/all-packages.nix         |  3 --
- 4 files changed, 29 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/by-name/ce/certmgr/package.nix
- delete mode 100644 pkgs/tools/security/certmgr/default.nix
+ .../security/pass/extensions/default.nix      |  1 +
+ pkgs/tools/security/pass/extensions/file.nix  | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/security/pass/extensions/file.nix
 
-diff --git a/pkgs/by-name/ce/certmgr/package.nix b/pkgs/by-name/ce/certmgr/package.nix
+diff --git a/pkgs/tools/security/pass/extensions/default.nix b/pkgs/tools/security/pass/extensions/default.nix
+index 96c252156de8..f7ac0a3d16ba 100644
+--- a/pkgs/tools/security/pass/extensions/default.nix
++++ b/pkgs/tools/security/pass/extensions/default.nix
+@@ -12,4 +12,5 @@ with pkgs;
+   pass-tomb = callPackage ./tomb.nix {};
+   pass-update = callPackage ./update.nix {};
+   pass-genphrase = callPackage ./genphrase.nix {};
++  pass-file = callPackage ./file.nix {};
+ }
+diff --git a/pkgs/tools/security/pass/extensions/file.nix b/pkgs/tools/security/pass/extensions/file.nix
 new file mode 100644
-index 000000000000..7b7ccbf34d68
+index 000000000000..43321d80855c
 --- /dev/null
-+++ b/pkgs/by-name/ce/certmgr/package.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
++++ b/pkgs/tools/security/pass/extensions/file.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchFromGitHub }:
 +
-+buildGoModule rec {
-+  pname = "certmgr";
-+  version = "3.0.3";
++stdenv.mkDerivation rec {
++  pname = "pass-file";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "cloudflare";
-+    repo = "certmgr";
-+    rev = "v${version}";
-+    hash = "sha256-MgNPU06bv31tdfUnigcmct8UTVztNLXcmTg3H/J7mic=";
++    owner = "dvogt23";
++    repo = pname;
++    rev = version;
++    hash = "sha256-18KvmcfLwelyk9RV/IMaj6O/nkQEQz84eUEB/mRaKE4=";
 +  };
 +
-+  vendorHash = null;
-+
-+  ldflags = [ "-s" "-w" ];
++  installFlags = [ "PREFIX=$(out)" ];
 +
 +  meta = with lib; {
-+    homepage = "https://cfssl.org/";
-+    description = "Cloudflare's automated certificate management using a CFSSL CA";
-+    platforms = platforms.linux;
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ johanot srhb ];
++    description = "A pass extension that allows to add files to password-store.";
++    homepage = "https://github.com/dvogt23/pass-file";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ taranarmo ];
++    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/tools/security/certmgr/default.nix b/pkgs/tools/security/certmgr/default.nix
-deleted file mode 100644
-index da62e7d0568e..000000000000
---- a/pkgs/tools/security/certmgr/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{ lib, buildGoPackage, fetchFromGitHub, fetchpatch }:
--
--let
--  generic = { patches ? [] }:
--    buildGoPackage rec {
--      version = "1.6.4";
--      pname = "certmgr";
--
--      goPackagePath = "github.com/cloudflare/certmgr/";
--
--      src = fetchFromGitHub {
--        owner = "cloudflare";
--        repo = "certmgr";
--        rev = "v${version}";
--        sha256 = "0glvyp61ya21pdm2bsvq3vfhmmxc2998vxc6hiyc79ijsv9n6jqi";
--      };
--
--      inherit patches;
--
--      meta = with lib; {
--        homepage = "https://cfssl.org/";
--        description = "Cloudflare's certificate manager";
--        platforms = platforms.linux;
--        license = licenses.bsd2;
--        maintainers = with maintainers; [ johanot srhb ];
--      };
--    };
--in
--{
--  certmgr = generic {};
--
--  certmgr-selfsigned = generic {
--    # The following patch makes it possible to use a self-signed x509 cert
--    # for the cfssl apiserver.
--    # TODO: remove patch when PR is merged.
--    patches = [
--      (fetchpatch {
--        # https://github.com/cloudflare/certmgr/pull/51
--        name   = "cloudflare-certmgr-pull-51.patch";
--        url    = "https://github.com/cloudflare/certmgr/compare/232e0adf8379db28ab74c46e0dd3eddb3cd8f2ea...55c595a4a2dc871726b3c8337469daf5597718a3.patch";
--        sha256 = "0jhsw159d2mgybvbbn6pmvj4yqr5cwcal5fjwkcn9m4f4zlb6qrs";
--      })
--    ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 166d00a264dd..6b8ccb889580 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -137,6 +137,7 @@ mapAliases ({
-   catfish = throw "'catfish' has been renamed to/replaced by 'xfce.catfish'"; # Converted to throw 2023-09-10
-   cawbird = throw "cawbird has been abandoned upstream and is broken anyways due to Twitter closing its API";
-   ccloud-cli = throw "ccloud-cli has been removed, please use confluent-cli instead"; # Added 2023-06-09
-+  certmgr-selfsigned = certmgr; # Added 2023-11-30
-   chefdk = throw "chefdk has been removed due to being deprecated upstream by Chef Workstation"; # Added 2023-03-22
-   chocolateDoom = chocolate-doom; # Added 2023-05-01
-   chrome-gnome-shell = gnome-browser-connector; # Added 2022-07-27
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d55698f1362f..38445a2b1c4d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6803,9 +6803,6 @@ with pkgs;
-     ceph-client;
-   ceph-dev = ceph;
- 
--  inherit (callPackages ../tools/security/certmgr { })
--    certmgr certmgr-selfsigned;
--
-   cfdg = callPackage ../tools/graphics/cfdg { };
- 
-   cglm = callPackage ../development/libraries/cglm { };
