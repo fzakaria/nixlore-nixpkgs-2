@@ -1,41 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "rotten777" <rotten777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iptsd: 1.3.0 -> 1.3.1
-Date: Fri, 28 Jul 2023 15:56:37 +0000
-Message-ID: <245901.patch.4e356caa4ef1@nixpkgs.nixlore.dev>
-In-Reply-To: <245901@nixpkgs.nixlore.dev>
-References: <245901@nixpkgs.nixlore.dev>
+Subject: Package request: GoatCounter
+Date: Fri, 28 Jul 2023 16:04:35 +0000
+Message-ID: <245902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245901/commits/4e356caa4ef1eb78d44bed16dba77ac13cd1abe2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245902
+X-GitHub-Login: rotten777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/linux-surface/iptsd/compare/v1.3.0...v1.3.1
+**Project description**
 
-Changelog: https://github.com/linux-surface/iptsd/releases/tag/v1.3.1
+GoatCounter is an open source web analytics platform available as a (free) hosted service or self-hosted app. It aims to offer easy to use and meaningful privacy-friendly web analytics as an alternative to Google Analytics or Matomo.
+
+There are two ways to run this: as hosted service on [goatcounter.com](https://www.goatcounter.com/), or run it on your own server. The source code is completely Open Source/Free Software, and it can be self-hosted without restrictions.
+
+go, golang, analytics
+
+* homepage URL: https://www.goatcounter.com/
+* source URL: https://github.com/arp242/goatcounter
+* license: a slightly modified version of European Union
+Public License (EUPL) 1.2; the only difference is that the “Compatible Licenses”
+Appendix removes some licenses, but is otherwise identical.
+
+* platforms: any platform supported by Go
+
 ---
- pkgs/applications/misc/iptsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/iptsd/default.nix b/pkgs/applications/misc/iptsd/default.nix
-index 268538957344..833ea7203d11 100644
---- a/pkgs/applications/misc/iptsd/default.nix
-+++ b/pkgs/applications/misc/iptsd/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iptsd";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "linux-surface";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-6sP50sdjuOijukztLQ4HoXqU9qjZuTzs5NMIBENVw2w=";
-+    hash = "sha256-06KGMXkp5lR05iNQOll1h0q+Z+XWMberqG1C9Cs7VfA=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/245902
