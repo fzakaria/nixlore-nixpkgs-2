@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: fails to find libGLESv2.so.2, which causes gpu acceleration to be disabled
-Date: Fri, 28 Jul 2023 21:16:30 +0000
-Message-ID: <243372.closed.1690578990@nixpkgs.nixlore.dev>
-In-Reply-To: <243372@nixpkgs.nixlore.dev>
-References: <243372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _389-ds-base: 2.4.1 -> 2.4.2
+Date: Fri, 28 Jul 2023 21:44:27 +0000
+Message-ID: <243473.r1552992929@nixpkgs.nixlore.dev>
+In-Reply-To: <243473@nixpkgs.nixlore.dev>
+References: <243473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243372
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243473#pullrequestreview-1552992929
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+`nixpkgs-review` happy, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
