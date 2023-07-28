@@ -1,73 +1,45 @@
-From: "Basti n00b0ss" <github@n00b0ss.de>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/50] python3.pkgs.gcodepy: init at 0.1.1
-Date: Fri, 28 Jul 2023 18:38:47 +0000
-Message-ID: <245923.patch.b2b465ad5157@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/50] broot: optional support for clipboard feature
+Date: Fri, 28 Jul 2023 18:38:48 +0000
+Message-ID: <245923.patch.338be1a90155@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/b2b465ad515703b4596e8836f08955de3cc6ca9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/338be1a901551d8f53de20cb639ac3e8f4112f09
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit introduces support for the clipboard feature flag in broot,
+allowing users to copy paths to the system clipboard. Enabling this
+feature is done by setting withClipboard = true. However, as per the
+upstream documentation, enabling this option may cause compilation
+issues on certain platforms, which is why it remains disabled by
+default.
 ---
- .../python-modules/gcodepy/default.nix        | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/gcodepy/default.nix
+ pkgs/tools/misc/broot/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/gcodepy/default.nix b/pkgs/development/python-modules/gcodepy/default.nix
-new file mode 100644
-index 000000000000..51f32d202241
---- /dev/null
-+++ b/pkgs/development/python-modules/gcodepy/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "gcodepy";
-+  version = "0.1.1";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "rmeno12";
-+    repo = "gcodepy";
-+    rev = "v${version}";
-+    hash = "sha256-+amBkwwISPyes8ABdqgCw50Zg5ioDa46WZgQsZZgl+8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [
-+    "gcodepy"
-+  ];
-+
-+  meta = with lib; {
-+    description = "G-code generator for 3D printers that use Marlin Firmware";
-+    homepage = "https://github.com/rmeno12/gcodepy";
-+    changelog = "https://github.com/rmeno12/gcodepy/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ n00b0ss ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c6dc66d3b0f..07f44dcf96fd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4347,6 +4347,8 @@ self: super: with self; {
+diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
+index c12e93f94da3..91fc20857b90 100644
+--- a/pkgs/tools/misc/broot/default.nix
++++ b/pkgs/tools/misc/broot/default.nix
+@@ -12,6 +12,7 @@
+ , xorg
+ , zlib
+ , buildPackages
++, withClipboard ? false
+ }:
  
-   gcal-sync = callPackage ../development/python-modules/gcal-sync { };
+ rustPlatform.buildRustPackage rec {
+@@ -39,6 +40,8 @@ rustPlatform.buildRustPackage rec {
+     zlib
+   ];
  
-+  gcodepy = callPackage ../development/python-modules/gcodepy { };
++  buildFeatures = lib.optionals withClipboard [ "clipboard" ];
 +
-   gcovr = callPackage ../development/python-modules/gcovr { };
+   RUSTONIG_SYSTEM_LIBONIG = true;
  
-   gcs-oauth2-boto-plugin = callPackage ../development/python-modules/gcs-oauth2-boto-plugin { };
+   postPatch = ''
