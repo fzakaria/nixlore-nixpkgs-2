@@ -1,80 +1,53 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] github-desktop: switch to `finalAttrs` pattern
-Date: Fri, 28 Jul 2023 09:28:55 +0000
-Message-ID: <245847.patch.f3615998acc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] github-desktop: 3.2.1 -> 3.2.5
+Date: Fri, 28 Jul 2023 09:28:56 +0000
+Message-ID: <245847.patch.059cc3bfbe48@nixpkgs.nixlore.dev>
 In-Reply-To: <245847@nixpkgs.nixlore.dev>
 References: <245847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245847/commits/f3615998acc45521fb58485bce7dbecf2adee4d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245847/commits/059cc3bfbe48e42e6bb6303cc65346f053f04cdd
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../github-desktop/default.nix                | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ .../version-management/github-desktop/default.nix            | 4 ++--
+ pkgs/top-level/all-packages.nix                              | 5 +----
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/version-management/github-desktop/default.nix b/pkgs/applications/version-management/github-desktop/default.nix
-index 16fdebe670f3..842f4414aba2 100644
+index 842f4414aba2..33233fe9cf86 100644
 --- a/pkgs/applications/version-management/github-desktop/default.nix
 +++ b/pkgs/applications/version-management/github-desktop/default.nix
-@@ -19,12 +19,12 @@
- , openssl
- }:
+@@ -21,11 +21,11 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "github-desktop";
-   version = "3.2.1";
+-  version = "3.2.1";
++  version = "3.2.5";
  
    src = fetchurl {
--    url = "https://github.com/shiftkey/desktop/releases/download/release-${version}-linux1/GitHubDesktop-linux-${version}-linux1.deb";
-+    url = "https://github.com/shiftkey/desktop/releases/download/release-${finalAttrs.version}-linux1/GitHubDesktop-linux-${finalAttrs.version}-linux1.deb";
-     hash = "sha256-OdvebRvOTyadgNjzrv6CGDPkljfpo4RVvVAc+X9hjSo=";
+     url = "https://github.com/shiftkey/desktop/releases/download/release-${finalAttrs.version}-linux1/GitHubDesktop-linux-${finalAttrs.version}-linux1.deb";
+-    hash = "sha256-OdvebRvOTyadgNjzrv6CGDPkljfpo4RVvVAc+X9hjSo=";
++    hash = "sha256-p+qr9/aEQcfkKArC3oTyIijHkaNzLum3xXeSnNexgbU=";
    };
  
-@@ -50,16 +50,16 @@ stdenv.mkDerivation rec {
-   ];
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74ab7a9dec52..1050bb686846 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3674,10 +3674,7 @@ with pkgs;
  
-   unpackPhase = ''
--    mkdir -p $TMP/${pname} $out/{opt,bin}
--    cp $src $TMP/${pname}.deb
--    ar vx ${pname}.deb
--    tar --no-overwrite-dir -xvf data.tar.xz -C $TMP/${pname}/
-+    mkdir -p $TMP/${finalAttrs.pname} $out/{opt,bin}
-+    cp $src $TMP/${finalAttrs.pname}.deb
-+    ar vx ${finalAttrs.pname}.deb
-+    tar --no-overwrite-dir -xvf data.tar.xz -C $TMP/${finalAttrs.pname}/
-   '';
+   github-copilot-intellij-agent = callPackage ../development/tools/github-copilot-intellij-agent { };
  
-   installPhase = ''
--    cp -R $TMP/${pname}/usr/share $out/
--    cp -R $TMP/${pname}/usr/lib/${pname}/* $out/opt/
--    ln -sf $out/opt/${pname} $out/bin/${pname}
-+    cp -R $TMP/${finalAttrs.pname}/usr/share $out/
-+    cp -R $TMP/${finalAttrs.pname}/usr/lib/${finalAttrs.pname}/* $out/opt/
-+    ln -sf $out/opt/${finalAttrs.pname} $out/bin/${finalAttrs.pname}
-   '';
+-  github-desktop = callPackage ../applications/version-management/github-desktop {
+-    openssl = openssl_1_1;
+-    curl = curl.override { openssl = openssl_1_1; };
+-  };
++  github-desktop = callPackage ../applications/version-management/github-desktop { };
  
-   preFixup = ''
-@@ -72,12 +72,12 @@ stdenv.mkDerivation rec {
-     (lib.getLib systemd)
-   ];
+   github-to-sqlite = with python3Packages; toPythonApplication github-to-sqlite;
  
--  meta = with lib; {
-+  meta = {
-     description = "GUI for managing Git and GitHub.";
-     homepage = "https://desktop.github.com/";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.mit;
--    maintainers = with maintainers; [ dan4ik605743 ];
--    platforms = platforms.linux;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dan4ik605743 ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
