@@ -1,142 +1,134 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/50] rancid: init at 3.13
-Date: Fri, 28 Jul 2023 18:39:11 +0000
-Message-ID: <245923.patch.8214cdb35508@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/50] certmgr: 1.6.4 -> 3.0.3, migrate to buildGoModule and by-name
+Date: Fri, 28 Jul 2023 18:39:12 +0000
+Message-ID: <245923.patch.ec3084bb719e@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/8214cdb355089dae7c7dabff07cfb3172e8715b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/ec3084bb719eb26457e12127c6abf9e1791f0d2e
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rancid/package.nix | 117 +++++++++++++++++++++++++++++
- 1 file changed, 117 insertions(+)
- create mode 100644 pkgs/by-name/ra/rancid/package.nix
+ pkgs/by-name/ce/certmgr/package.nix     | 28 +++++++++++++++
+ pkgs/tools/security/certmgr/default.nix | 45 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ pkgs/top-level/all-packages.nix         |  3 --
+ 4 files changed, 29 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/ce/certmgr/package.nix
+ delete mode 100644 pkgs/tools/security/certmgr/default.nix
 
-diff --git a/pkgs/by-name/ra/rancid/package.nix b/pkgs/by-name/ra/rancid/package.nix
+diff --git a/pkgs/by-name/ce/certmgr/package.nix b/pkgs/by-name/ce/certmgr/package.nix
 new file mode 100644
-index 000000000000..f23cb1f9c712
+index 000000000000..7b7ccbf34d68
 --- /dev/null
-+++ b/pkgs/by-name/ra/rancid/package.nix
-@@ -0,0 +1,117 @@
-+{ stdenv
-+, lib
++++ b/pkgs/by-name/ce/certmgr/package.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildGoModule
 +, fetchFromGitHub
-+, writeShellScriptBin
-+, autoreconfHook
-+, libtool
-+, makeBinaryWrapper
-+, coreutils
-+, expect
-+, git
-+, gnugrep
-+, inetutils # for telnet
-+, gnused
-+, openssh
-+, perl
-+, runtimeShell
 +}:
 +
-+# we cannot use resholve.mkDerivation yet - the scripts are too hairy, although it might be possible
-+# to do them bit by bit
-+
-+let
-+  inherit (lib)
-+    concatStringsSep getExe makeBinPath mapAttrsToList replaceStrings;
-+
-+  # The installer executes ping to figure out how to call it and then sets the full path to the
-+  # binary. This script "handles" it by pretending everything is OK and has very much not been
-+  # tested on !NixOS.
-+  wrappedPing = writeShellScriptBin "ping" ''
-+    for b in /run/wrappers/bin/ping /usr/bin/ping /usr/local/bin/ping; do
-+      if [ -x "$b" ]; then
-+        exec "$b" "$@"
-+      fi
-+    done
-+
-+    # we are inside the installer. Pretend everything is OK so the installer will set the path to
-+    # this wrapper as the ping program
-+    exit 0
-+  '';
-+
-+  # executables that need additional directories on their PATHs
-+  needsBin = {
-+    hlogin = [ (placeholder "out") ];
-+    ulogin = [ (placeholder "out") ];
-+    rancid-cvs = [ git ];
-+  };
-+
-+  telnet' = inetutils;
-+
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rancid";
-+  version = "3.13";
++buildGoModule rec {
++  pname = "certmgr";
++  version = "3.0.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "haussli";
-+    repo = "rancid";
-+    rev = "v" + replaceStrings [ "." ] [ "_" ] finalAttrs.version;
-+    hash = "sha256-TAeOSwdDhP06OSV0en/hMVF3qWVwJUsiqt97rdgtAzE=";
++    owner = "cloudflare";
++    repo = "certmgr";
++    rev = "v${version}";
++    hash = "sha256-MgNPU06bv31tdfUnigcmct8UTVztNLXcmTg3H/J7mic=";
 +  };
 +
-+  postPatch = ''
-+    patchShebangs .
++  vendorHash = null;
 +
-+    substituteInPlace configure.ac \
-+      --replace 'm4_esyscmd(configure.vers package_name),' ${finalAttrs.pname}, \
-+      --replace 'm4_esyscmd(configure.vers package_version),' ${finalAttrs.version},
-+
-+    substituteInPlace etc/rancid.conf.sample.in \
-+      --replace @ENV_PATH@ ${makeBinPath [ "/run/wrappers" (placeholder "out") coreutils git gnugrep gnused openssh perl runtimeShell telnet' ]}
-+
-+    for f in bin/*.in; do \
-+      if grep -q /usr/bin/tail $f ; then
-+        substituteInPlace $f --replace /usr/bin/tail ${coreutils}/bin/tail
-+      fi
-+    done
-+
-+    substituteInPlace bin/par.c \
-+      --replace '"sh"' '"${runtimeShell}"'
-+
-+    substituteInPlace bin/rancid-run.in \
-+      --replace '>$LOGDIR/$GROUP.`date +%Y%m%d.%H%M%S` 2>&1' ' ' \
-+      --replace 'perl ' '${getExe perl} ' \
-+      --replace 'sh ' '${runtimeShell} ' \
-+      --replace '"control_rancid ' '"${placeholder "out"}/bin/control_rancid ' \
-+
-+    substituteInPlace bin/control_rancid.in \
-+      --replace "'rancid-fe " "'${placeholder "out"}/bin/rancid-fe "
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [ autoreconfHook libtool makeBinaryWrapper wrappedPing ];
-+
-+  buildInputs = [ expect openssh perl telnet' ];
-+
-+  postInstall = concatStringsSep "\n" (mapAttrsToList
-+    (n: v: ''
-+      mkdir -p $out/libexec
-+      mv $out/bin/${n} $out/libexec/
-+      makeWrapper $out/libexec/${n} $out/bin/${n} \
-+        --prefix PATH : ${makeBinPath v}
-+    '')
-+    needsBin);
++  ldflags = [ "-s" "-w" ];
 +
 +  meta = with lib; {
-+    description = "Really Awesome New Cisco confIg Differ";
-+    longDescription = ''
-+      RANCID monitors a device's configuration, including software and hardware
-+      and uses a VCS to maintain history of changes.
-+    '';
-+    homepage = "https://shrubbery.net/rancid/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ peterhoeg ];
++    homepage = "https://cfssl.org/";
++    description = "Cloudflare's automated certificate management using a CFSSL CA";
 +    platforms = platforms.linux;
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ johanot srhb ];
 +  };
-+})
++}
+diff --git a/pkgs/tools/security/certmgr/default.nix b/pkgs/tools/security/certmgr/default.nix
+deleted file mode 100644
+index da62e7d0568e..000000000000
+--- a/pkgs/tools/security/certmgr/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub, fetchpatch }:
+-
+-let
+-  generic = { patches ? [] }:
+-    buildGoPackage rec {
+-      version = "1.6.4";
+-      pname = "certmgr";
+-
+-      goPackagePath = "github.com/cloudflare/certmgr/";
+-
+-      src = fetchFromGitHub {
+-        owner = "cloudflare";
+-        repo = "certmgr";
+-        rev = "v${version}";
+-        sha256 = "0glvyp61ya21pdm2bsvq3vfhmmxc2998vxc6hiyc79ijsv9n6jqi";
+-      };
+-
+-      inherit patches;
+-
+-      meta = with lib; {
+-        homepage = "https://cfssl.org/";
+-        description = "Cloudflare's certificate manager";
+-        platforms = platforms.linux;
+-        license = licenses.bsd2;
+-        maintainers = with maintainers; [ johanot srhb ];
+-      };
+-    };
+-in
+-{
+-  certmgr = generic {};
+-
+-  certmgr-selfsigned = generic {
+-    # The following patch makes it possible to use a self-signed x509 cert
+-    # for the cfssl apiserver.
+-    # TODO: remove patch when PR is merged.
+-    patches = [
+-      (fetchpatch {
+-        # https://github.com/cloudflare/certmgr/pull/51
+-        name   = "cloudflare-certmgr-pull-51.patch";
+-        url    = "https://github.com/cloudflare/certmgr/compare/232e0adf8379db28ab74c46e0dd3eddb3cd8f2ea...55c595a4a2dc871726b3c8337469daf5597718a3.patch";
+-        sha256 = "0jhsw159d2mgybvbbn6pmvj4yqr5cwcal5fjwkcn9m4f4zlb6qrs";
+-      })
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 166d00a264dd..6b8ccb889580 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -137,6 +137,7 @@ mapAliases ({
+   catfish = throw "'catfish' has been renamed to/replaced by 'xfce.catfish'"; # Converted to throw 2023-09-10
+   cawbird = throw "cawbird has been abandoned upstream and is broken anyways due to Twitter closing its API";
+   ccloud-cli = throw "ccloud-cli has been removed, please use confluent-cli instead"; # Added 2023-06-09
++  certmgr-selfsigned = certmgr; # Added 2023-11-30
+   chefdk = throw "chefdk has been removed due to being deprecated upstream by Chef Workstation"; # Added 2023-03-22
+   chocolateDoom = chocolate-doom; # Added 2023-05-01
+   chrome-gnome-shell = gnome-browser-connector; # Added 2022-07-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d55698f1362f..38445a2b1c4d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6803,9 +6803,6 @@ with pkgs;
+     ceph-client;
+   ceph-dev = ceph;
+ 
+-  inherit (callPackages ../tools/security/certmgr { })
+-    certmgr certmgr-selfsigned;
+-
+   cfdg = callPackage ../tools/graphics/cfdg { };
+ 
+   cglm = callPackage ../development/libraries/cglm { };
