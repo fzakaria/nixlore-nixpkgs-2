@@ -1,44 +1,99 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tpm2-pytss: enable tests
-Date: Fri, 28 Jul 2023 22:10:11 +0000
-Message-ID: <245962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tpm2-pytss: enable tests
+Date: Fri, 28 Jul 2023 22:10:12 +0000
+Message-ID: <245962.patch.108c1d886668@nixpkgs.nixlore.dev>
+In-Reply-To: <245962@nixpkgs.nixlore.dev>
+References: <245962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245962/commits/108c1d886668fd66c05176cf505ef5bdeadffbde
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Included in that PR are the changes required to re-enable tests.
-
-Included are:
-  - https://github.com/tpm2-software/tpm2-pytss/pull/525
-  - https://github.com/NixOS/nixpkgs/pull/245675
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245962
-base-commit: 4e90ab6cca0795346b4fbe4ac639ce9cbb72bfb6
+ .../python-modules/tpm2-pytss/default.nix     | 23 +++++++++++++++----
+ .../tpm2-pytss/fapi-config.patch              | 12 ++++++++++
+ 2 files changed, 31 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tpm2-pytss/fapi-config.patch
+
+diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
+index 3c18e7cbdc03..b732988db39d 100644
+--- a/pkgs/development/python-modules/tpm2-pytss/default.nix
++++ b/pkgs/development/python-modules/tpm2-pytss/default.nix
+@@ -6,7 +6,6 @@
+ , asn1crypto
+ , cffi
+ , cryptography
+-, ibm-sw-tpm2
+ , pkgconfig # see nativeBuildInputs
+ , pkg-config # see nativeBuildInputs
+ , pycparser
+@@ -15,6 +14,8 @@
+ , pyyaml
+ , setuptools-scm
+ , tpm2-tss
++, tpm2-tools
++, swtpm
+ }:
+ 
+ buildPythonPackage rec {
+@@ -40,8 +41,22 @@ buildPythonPackage rec {
+       url = "https://github.com/baloo/tpm2-pytss/commit/099c069f28cfcd0a3019adebfeafa976f9395221.patch";
+       sha256 = "sha256-wU2WfLYFDmkhGzYornZ386tB3zb3GYfGOTc+/QOFb1o=";
+     })
++
++    # Lookup tcti via getinfo not system's ld_library_path
++    # https://github.com/tpm2-software/tpm2-pytss/pull/525
++    (fetchpatch {
++      url = "https://github.com/tpm2-software/tpm2-pytss/commit/97289a08ddf44f7bdccdd122d6055c69e12dc584.patch";
++      sha256 = "sha256-VFq3Hv4I8U8ifP/aSjyu0BiW/4jfPlRDKqRcqUGw6UQ=";
++    })
++
++    # Fix hardcoded `fapi-config.json` configuration path
++    ./fapi-config.patch
+   ];
+ 
++  postPatch = ''
++    sed -i "s#@TPM2_TSS@#${tpm2-tss.out}#" src/tpm2_pytss/FAPI.py
++  '';
++
+   nativeBuildInputs = [
+     cffi
+     pkgconfig # this is the Python module
+@@ -60,12 +75,12 @@ buildPythonPackage rec {
+     pyyaml
+   ];
+ 
+-  # https://github.com/tpm2-software/tpm2-pytss/issues/341
+-  doCheck = false;
++  doCheck = true;
+ 
+   nativeCheckInputs = [
+-    ibm-sw-tpm2
+     pytestCheckHook
++    tpm2-tools
++    swtpm
+   ];
+ 
+   pythonImportsCheck = [
+diff --git a/pkgs/development/python-modules/tpm2-pytss/fapi-config.patch b/pkgs/development/python-modules/tpm2-pytss/fapi-config.patch
+new file mode 100644
+index 000000000000..f6245ef30467
+--- /dev/null
++++ b/pkgs/development/python-modules/tpm2-pytss/fapi-config.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/tpm2_pytss/FAPI.py b/src/tpm2_pytss/FAPI.py
++index 916eda6..1afba3f 100644
++--- a/src/tpm2_pytss/FAPI.py
+++++ b/src/tpm2_pytss/FAPI.py
++@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
++ 
++ FAPI_CONFIG_ENV = "TSS2_FAPICONF"
++ FAPI_CONFIG_PATHS = [
+++    "@TPM2_TSS@/etc/tpm2-tss/fapi-config.json",
++     "/etc/tpm2-tss/fapi-config.json",
++     "/usr/local/etc/tpm2-tss/fapi-config.json",
++ ]
