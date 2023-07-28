@@ -1,17 +1,23 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfsUnstable: 2.1.12 -> 2.2.0-rc2
-Date: Fri, 28 Jul 2023 15:15:45 +0000
-Message-ID: <245330.c1655871861@nixpkgs.nixlore.dev>
-In-Reply-To: <245330@nixpkgs.nixlore.dev>
-References: <245330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/modules/busylight: init
+Date: Fri, 28 Jul 2023 15:57:18 +0000
+Message-ID: <245412.rc1277729218@nixpkgs.nixlore.dev>
+In-Reply-To: <245412.rc1277639864@nixpkgs.nixlore.dev>
+References: <245412@nixpkgs.nixlore.dev> <245412.rc1277639864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245330#issuecomment-1655871861
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245412#discussion_r1277729218
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I remember often seeing zfsUnstable pointing to `-staging` branches' commit in the past.
+> diff --git a/nixos/modules/hardware/busylight.nix b/nixos/modules/hardware/busylight.nix
+> @@ -0,0 +1,25 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
 
-But after searching for a bit I realized `-staging` branches come after the `-release` ones, so in this case it makes sense to keep in 2.1.x, I apologize for the confusion.
+Interesting.  For what reason?  I attempted to mimic the style found elsewhere in `nixos/modules/hardware` many of which use `with lib;`.
+
+I'll make the change, however.
