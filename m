@@ -1,67 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] glslang: 12.2.0 -> 12.3.1
-Date: Fri, 28 Jul 2023 20:56:17 +0000
-Message-ID: <245954.patch.f02a1b805969@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] vulkan-headers: 1.3.254 -> 1.3.259
+Date: Fri, 28 Jul 2023 20:56:18 +0000
+Message-ID: <245954.patch.86c31cf27d2c@nixpkgs.nixlore.dev>
 In-Reply-To: <245954@nixpkgs.nixlore.dev>
 References: <245954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245954/commits/f02a1b8059692b6e32b78dc38c361d6ff8b63dde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245954/commits/86c31cf27d2cbff340363fec6b5170a27c7c6be6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/glslang/compare/12.2.0...12.3.1
+Diff: https://github.com/KhronosGroup/Vulkan-Headers/compare/v1.3.254...v1.3.259
 ---
- pkgs/development/compilers/glslang/default.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/vulkan-headers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-index a53e78103ad5..3c9c9021ee2c 100644
---- a/pkgs/development/compilers/glslang/default.nix
-+++ b/pkgs/development/compilers/glslang/default.nix
-@@ -1,6 +1,5 @@
- { lib, stdenv
- , fetchFromGitHub
--, fetchpatch
- , bison
- , cmake
- , jq
-@@ -10,24 +9,15 @@
- }:
+diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
+index 7206fc1bc530..5c23be1ff919 100644
+--- a/pkgs/development/libraries/vulkan-headers/default.nix
++++ b/pkgs/development/libraries/vulkan-headers/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, cmake }:
  stdenv.mkDerivation rec {
-   pname = "glslang";
--  version = "12.2.0";
-+  version = "12.3.1";
+   pname = "vulkan-headers";
+-  version = "1.3.254";
++  version = "1.3.259";
  
-   src = fetchFromGitHub {
+   nativeBuildInputs = [ cmake ];
+ 
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
      owner = "KhronosGroup";
-     repo = "glslang";
-     rev = version;
--    hash = "sha256-2i6DZA42b0s1ul6VDhjPi9lpSYvsRD8r9yiRoRfVoW0=";
-+    hash = "sha256-NP5ph598YSPbpzJJUR2r+EkqFmuItxgvOSDgDaN+Swg=";
+     repo = "Vulkan-Headers";
+     rev = "v${version}";
+-    hash = "sha256-4erHZKx4jksAtyG8ZHtlVoEY3EqE4p2pEtcGHqv7G7A=";
++    hash = "sha256-Q13vIEbLDt0L2kPFkgmh3wvKba7Ud0RgiI7AVhEbUok=";
    };
  
--  patches = [
--    # Fix build on Darwin
--    # FIXME: remove for next release
--    (fetchpatch {
--      url = "https://github.com/KhronosGroup/glslang/commit/6a7ec4be7b8a22ab16cea0f294b5973dbcdd637a.diff";
--      hash = "sha256-O1N62X6LZNRNHHz90TLJDbt6pDr28EI6IKMbMXcKBj8=";
--    })
--  ];
--
-   # These get set at all-packages, keep onto them for child drvs
-   passthru = {
-     spirv-tools = spirv-tools;
-@@ -50,6 +40,9 @@ stdenv.mkDerivation rec {
-   postFixup = ''
-     substituteInPlace "$out"/lib/pkgconfig/SPIRV-Tools{,-shared}.pc \
-       --replace '=''${prefix}//' '=/'
-+
-+    # add a symlink for backwards compatibility
-+    ln -s $out/bin/glslang $out/bin/glslangValidator
-   '';
- 
-   meta = with lib; {
+   passthru.updateScript = ./update.sh;
