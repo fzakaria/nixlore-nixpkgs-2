@@ -1,19 +1,31 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib: Expand list of supported platforms
-Date: Tue, 25 Jul 2023 08:53:29 +0000
-Message-ID: <143732.c1649407129@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jul 2023 03:02:10 +0000
+Message-ID: <143732.c1654906449@nixpkgs.nixlore.dev>
 In-Reply-To: <143732@nixpkgs.nixlore.dev>
 References: <143732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143732#issuecomment-1649407129
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143732#issuecomment-1654906449
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem with the Hydra jobsets is that they're a flat specification of things Hydra builds. AFAIK Hydra only needs the doubles? Adding tier information to the jobsets is superfluous and the tiers need more than just doubles. The documentation would also be more comfortably written against a stable API.
+> AFAIK Hydra only needs the doubles?
 
-I'm not sure why lib is such a bad location for this information but I also don't care all that much where it goes. If there's an appropiate alternate location, I'm perfectly willing to refactor.
+You're just starting to scratch the surface of why it's a bad idea to try to put this stuff into code.
 
-It seems like you're worried about bikeshedding platform tiers more than anything but that's already a thing. There officially *is* a tier list (even though almost unwritten at this point) and people already want to change the official tier of certain platforms. We should simply require RFCs or whatever due process is decided on for changes to this file.
+It's one thing to write documentation that says in prose what non-developer users should expect.  It's quite another to specify that precisely enough that it can be used programmatically; it's a minefield we shouldn't step into.
+
+> I'm not sure why lib is such a bad location for this information
+
+Because, like I said,
+
+> > `lib` is one of the very few interfaces that nixpkgs declares to be public and stable.
+
+Things that turn out to be a bad idea are are easy to revert if they aren't exposed in `lib`, because *we can see all the users of that code* -- it's all in-tree.  If we have to revert changes to `lib` things are much more difficult because we can't see all the code that relies on it.
+
+> It seems like you're worried about bikeshedding platform tiers
+
+No.
