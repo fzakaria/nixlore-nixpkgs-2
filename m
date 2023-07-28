@@ -1,19 +1,23 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: ensure service started again after dependency restarts
-Date: Fri, 28 Jul 2023 17:12:14 +0000
-Message-ID: <245240.r1552539663@nixpkgs.nixlore.dev>
-In-Reply-To: <245240@nixpkgs.nixlore.dev>
-References: <245240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsForQt5.qttools: Add option for building qdoc
+Date: Fri, 28 Jul 2023 17:15:46 +0000
+Message-ID: <245379.rc1277808888@nixpkgs.nixlore.dev>
+In-Reply-To: <245379.patch.954cea5708a7@nixpkgs.nixlore.dev>
+References: <245379@nixpkgs.nixlore.dev> <245379.patch.954cea5708a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245240#pullrequestreview-1552539663
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245379#discussion_r1277808888
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
+> @@ -11,6 +23,12 @@ qtModule {
+>          -e '/^cmake_linguist_config_version_file.input =/ s|$$\[QT_HOST_DATA.*\]|${lib.getDev qtbase}|'
+>      sed -i "src/qtattributionsscanner/qtattributionsscanner.pro" \
+>          -e '/^cmake_qattributionsscanner_config_version_file.input =/ s|$$\[QT_HOST_DATA.*\]|${lib.getDev qtbase}|'
+> +    sed -i "src/qdoc/qdoc.pro" \
+> +        -e '/^cmake_qdoc_config_version_file.input =/ s|$$\[QT_HOST_DATA.*\]|${lib.getDev qtbase}|'
 
-this issue has been bugging me for a while, but I never got around to looking for the issue. thanks for fixing this 👍🏼
-
-Reviewed-by: n0emis <n0emis@users.noreply.github.com>
+why this is not part of `lib.optionalString withClang`  so we can rebuild 0 ?
