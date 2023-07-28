@@ -1,17 +1,19 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,ungoogled-chromium: fix ofborg maintainer pings
-Date: Fri, 28 Jul 2023 17:54:49 +0000
-Message-ID: <245762.r1552662249@nixpkgs.nixlore.dev>
-In-Reply-To: <245762@nixpkgs.nixlore.dev>
-References: <245762@nixpkgs.nixlore.dev>
+Subject: Re: regression: Blank black screen when booting into unstable ISO (minimal/plasma/gnome) after flashing with Rufus
+Date: Fri, 28 Jul 2023 17:56:50 +0000
+Message-ID: <245915.c1656109904@nixpkgs.nixlore.dev>
+In-Reply-To: <245915@nixpkgs.nixlore.dev>
+References: <245915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245762#pullrequestreview-1552662249
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245915#issuecomment-1656109904
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The only supported method of using the ISO is to copy byte-for-byte on the media.
 
-Reviewed-by: networkException <networkException@users.noreply.github.com>
+There are loads of reasons it is hard to support other schemes, mainly because they have to work around distro idiosyncrasies to actually achieve what they do.
+
+Can you verify that it works when using e.g. etcher or win32imager (assuming you can't use `dd`)?
