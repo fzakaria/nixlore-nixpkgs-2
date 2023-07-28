@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2: build with GNUTLS instead of OpenSSL
-Date: Fri, 28 Jul 2023 15:36:28 +0000
-Message-ID: <241620.merged.1690558588@nixpkgs.nixlore.dev>
-In-Reply-To: <241620@nixpkgs.nixlore.dev>
-References: <241620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] Kubo testing
+Date: Fri, 28 Jul 2023 16:41:14 +0000
+Message-ID: <241931.closed.1690562474@nixpkgs.nixlore.dev>
+In-Reply-To: <241931@nixpkgs.nixlore.dev>
+References: <241931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241620
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241931
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 074e1daf50dd0a6bf670108bc0feac6fcd85470d.
+Closed without merging.
