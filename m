@@ -1,29 +1,15 @@
-From: "skorpy2009" <skorpy2009@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_semgrep_1.27.0_=E2=86=92_1.34.0?=
-Date: Fri, 28 Jul 2023 21:39:32 +0000
-Message-ID: <245961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.16 -> 9.18.17
+Date: Fri, 28 Jul 2023 21:40:31 +0000
+Message-ID: <245921.c1656360717@nixpkgs.nixlore.dev>
+In-Reply-To: <245921@nixpkgs.nixlore.dev>
+References: <245921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245961
-X-GitHub-Login: skorpy2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245921#issuecomment-1656360717
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name:
-- Latest released version: 1.34.0
-
-- Current version on the unstable channel: 1.27.0
-- Current version on the stable/release channel: 1.27.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@06kellyjac @ambroisie
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245961
+Can you post some of those failures?  I had no trouble building: `acme-sh,hw-probe,inxi,testssl,twa`.
