@@ -1,38 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/50] python310Packages.drms: 0.6.4 -> 0.7.0
-Date: Fri, 28 Jul 2023 18:39:06 +0000
-Message-ID: <245923.patch.1a1ec5c8c93c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/50] onefetch: 2.18.1 -> 2.19.0
+Date: Fri, 28 Jul 2023 18:39:07 +0000
+Message-ID: <245923.patch.517b3e3610a1@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/1a1ec5c8c93c3dcb7552643770e09ac1578e7085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/517b3e3610a17914e17d1d3ffe787e30d0999048
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/drms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/onefetch/default.nix           |  6 +++---
+ pkgs/tools/misc/onefetch/zstd-pkg-config.patch | 14 ++++++--------
+ 2 files changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/drms/default.nix b/pkgs/development/python-modules/drms/default.nix
-index 913e069f4fbe..cf51ddb6b376 100644
---- a/pkgs/development/python-modules/drms/default.nix
-+++ b/pkgs/development/python-modules/drms/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/tools/misc/onefetch/default.nix b/pkgs/tools/misc/onefetch/default.nix
+index 3dbd384884e0..fe509320a712 100644
+--- a/pkgs/tools/misc/onefetch/default.nix
++++ b/pkgs/tools/misc/onefetch/default.nix
+@@ -14,16 +14,16 @@
  
- buildPythonPackage rec {
-   pname = "drms";
--  version = "0.6.4";
-+  version = "0.7.0";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+ rustPlatform.buildRustPackage rec {
+   pname = "onefetch";
+-  version = "2.18.1";
++  version = "2.19.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fH290QRhhglkhkMrpwHUkqVuYvZ6w/MDIYo9V0queVY=";
-+    hash = "sha256-BHWoyjYYxblw5I3ADqXTUzAdntLU28uk/Qv3Zm0arGo=";
+   src = fetchFromGitHub {
+     owner = "o2sh";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-xa7LdIeeSzCoSUVe9CzC3hKDiKlQdr011+iF/WOVGx0=";
++    hash = "sha256-IaXQyTQMvgfm3CWU6z0T4nTJNgA8/8urG+hhuthB4+U=";
    };
  
-   nativeBuildInputs = [
+-  cargoHash = "sha256-zaRoL5fV0Vyca0Ay1WIl/1jAlPSeuoBevgrEFER6XJU=";
++  cargoHash = "sha256-8brPYBVqoBg9wO/Y6LdNgVasJgmyZvdNIC0Cclpyk68=";
+ 
+   cargoPatches = [
+     # enable pkg-config feature of zstd
+diff --git a/pkgs/tools/misc/onefetch/zstd-pkg-config.patch b/pkgs/tools/misc/onefetch/zstd-pkg-config.patch
+index 0539dc6ca542..9bfc271dc912 100644
+--- a/pkgs/tools/misc/onefetch/zstd-pkg-config.patch
++++ b/pkgs/tools/misc/onefetch/zstd-pkg-config.patch
+@@ -1,6 +1,8 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index f6d5b6c..a631bbf 100644
+ --- a/Cargo.lock
+ +++ b/Cargo.lock
+-@@ -2534,6 +2534,7 @@ dependencies = [
++@@ -2544,6 +2544,7 @@ dependencies = [
+   "typetag",
+   "winres",
+   "yaml-rust",
+@@ -8,15 +10,11 @@
+  ]
+  
+  [[package]]
+-@@ -4113,4 +4114,5 @@ checksum = "9fd07cbbc53846d9145dbffdf6dd09a7a0aa52be46741825f5c97bdd4f73f12b"
+- dependencies = [
+-  "cc",
+-  "libc",
+-+ "pkg-config",
+- ]
++diff --git a/Cargo.toml b/Cargo.toml
++index b77f70d..861f1ac 100644
+ --- a/Cargo.toml
+ +++ b/Cargo.toml
+-@@ -51,6 +51,7 @@ tokei = "12.1.2"
++@@ -65,6 +65,7 @@ tokei = "12.1.2"
+  typetag = "0.2"
+  yaml-rust = "0.4.5"
+  parking_lot = "0.12"
