@@ -1,73 +1,39 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/dnscrypt-wrapper: fix flakyness
-Date: Fri, 28 Jul 2023 10:12:12 +0000
-Message-ID: <245852.patch.0bd475c296ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dnscrypt-wrapper: link NixOS test
+Date: Fri, 28 Jul 2023 10:12:13 +0000
+Message-ID: <245852.patch.4cd4b1b166d7@nixpkgs.nixlore.dev>
 In-Reply-To: <245852@nixpkgs.nixlore.dev>
 References: <245852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245852/commits/0bd475c296ed8d6a27323249996745beb9755fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245852/commits/4cd4b1b166d7ac2e8135f70e9456fa9babd356f1
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                |  2 +-
- nixos/tests/dnscrypt-wrapper/default.nix | 14 ++++++++------
- 2 files changed, 9 insertions(+), 7 deletions(-)
+ pkgs/tools/networking/dnscrypt-wrapper/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5f4aefad890f..781d5c0fc5cf 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -214,7 +214,7 @@ in {
-   disable-installer-tools = handleTest ./disable-installer-tools.nix {};
-   discourse = handleTest ./discourse.nix {};
-   dnscrypt-proxy2 = handleTestOn ["x86_64-linux"] ./dnscrypt-proxy2.nix {};
--  dnscrypt-wrapper = handleTestOn ["x86_64-linux"] ./dnscrypt-wrapper {};
-+  dnscrypt-wrapper = runTestOn ["x86_64-linux"] ./dnscrypt-wrapper;
-   dnsdist = handleTest ./dnsdist.nix {};
-   doas = handleTest ./doas.nix {};
-   docker = handleTestOn ["aarch64-linux" "x86_64-linux"] ./docker.nix {};
-diff --git a/nixos/tests/dnscrypt-wrapper/default.nix b/nixos/tests/dnscrypt-wrapper/default.nix
-index 1bdd064e1130..1c05376e097b 100644
---- a/nixos/tests/dnscrypt-wrapper/default.nix
-+++ b/nixos/tests/dnscrypt-wrapper/default.nix
-@@ -1,4 +1,6 @@
--import ../make-test-python.nix ({ pkgs, ... }: {
-+{ lib, pkgs, ... }:
+diff --git a/pkgs/tools/networking/dnscrypt-wrapper/default.nix b/pkgs/tools/networking/dnscrypt-wrapper/default.nix
+index 1e414b0521cd..944fd1b58977 100644
+--- a/pkgs/tools/networking/dnscrypt-wrapper/default.nix
++++ b/pkgs/tools/networking/dnscrypt-wrapper/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libsodium, libevent }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libsodium, libevent, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dnscrypt-wrapper";
+@@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   buildInputs = [ libsodium libevent ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) dnscrypt-wrapper;
++  };
 +
-+{
-   name = "dnscrypt-wrapper";
-   meta = with pkgs.lib.maintainers; {
-     maintainers = [ rnhmjoj ];
-@@ -50,23 +52,23 @@ import ../make-test-python.nix ({ pkgs, ... }: {
-         server.wait_for_unit("dnscrypt-wrapper")
-         server.wait_for_file("/var/lib/dnscrypt-wrapper/2.dnscrypt-cert.server.key")
-         server.wait_for_file("/var/lib/dnscrypt-wrapper/2.dnscrypt-cert.server.crt")
-+        almost_expiration = server.succeed("date --date '4days 23 hours 56min'").strip()
- 
-     with subtest("The client can connect to the server"):
-         server.wait_for_unit("tinydns")
-         client.wait_for_unit("dnscrypt-proxy2")
--        assert "1.2.3.4" in client.succeed(
-+        assert "1.2.3.4" in client.wait_until_succeeds(
-             "host it.works"
-         ), "The IP address of 'it.works' does not match 1.2.3.4"
- 
-     with subtest("The server rotates the ephemeral keys"):
-         # advance time by a little less than 5 days
--        server.succeed("date -s \"$(date --date '4 days 6 hours')\"")
--        client.succeed("date -s \"$(date --date '4 days 6 hours')\"")
-+        server.succeed(f"date -s '{almost_expiration}'")
-+        client.succeed(f"date -s '{almost_expiration}'")
-         server.wait_for_file("/var/lib/dnscrypt-wrapper/oldkeys")
- 
-     with subtest("The client can still connect to the server"):
-         server.wait_for_unit("dnscrypt-wrapper")
-         client.succeed("host it.works")
-   '';
--})
--
-+}
+   meta = with lib; {
+     description = "A tool for adding dnscrypt support to any name resolver";
+     homepage = "https://dnscrypt.info/";
