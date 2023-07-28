@@ -1,21 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/modules/busylight: init
-Date: Fri, 28 Jul 2023 14:42:55 +0000
-Message-ID: <245412.r1552271818@nixpkgs.nixlore.dev>
-In-Reply-To: <245412@nixpkgs.nixlore.dev>
-References: <245412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfsUnstable: 2.1.12 -> 2.2.0-rc2
+Date: Fri, 28 Jul 2023 14:57:48 +0000
+Message-ID: <245330.c1655839671@nixpkgs.nixlore.dev>
+In-Reply-To: <245330@nixpkgs.nixlore.dev>
+References: <245330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245412#pullrequestreview-1552271818
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245330#issuecomment-1655839671
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I don't think getting an rc is risky considering that zfsUnstable used to point to the staging branch commits which don't even have a proper release.
 
-Hi!
-
-Thanks for your contribution.
-
-I've left a small change, let me know if this is clear.
+As a zfsUnstable user I'd rather have this point to 2.2.0-rc.3 so that I can securely use it with a 6.4 kernel than have it be a stable version even when it explicitly says **unstable** in its name.
