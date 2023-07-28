@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-catwalk: init at 0.4.0
-Date: Fri, 28 Jul 2023 09:07:34 +0000
-Message-ID: <245476.rc1277304922@nixpkgs.nixlore.dev>
-In-Reply-To: <245476.rc1277302073@nixpkgs.nixlore.dev>
-References: <245476@nixpkgs.nixlore.dev> <245476.rc1277302073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] function-runner: 3.5.0 -> 3.6.0
+Date: Fri, 28 Jul 2023 09:07:50 +0000
+Message-ID: <245553.merged.1690535270@nixpkgs.nixlore.dev>
+In-Reply-To: <245553@nixpkgs.nixlore.dev>
+References: <245553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245476#discussion_r1277304922
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245553
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/catppuccin-catwalk/default.nix b/pkgs/development/tools/misc/catppuccin-catwalk/default.nix
-> @@ -0,0 +1,36 @@
-> +{ lib
-> +, fetchPypi
-> +, python3
-> +,
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "catppuccin-catwalk";
-
-`catwalk` is one of the `toolbox` packages.
-https://github.com/catppuccin/toolbox#-catwalk
+Merged into master as b5b32308f5f97edaed7252809896f41d5e83035c.
