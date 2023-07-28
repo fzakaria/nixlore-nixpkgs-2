@@ -1,49 +1,38 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foot: Pull patch to fix under Mir
-Date: Fri, 28 Jul 2023 14:06:43 +0000
-Message-ID: <245880.patch.f383ce3623b6@nixpkgs.nixlore.dev>
-In-Reply-To: <245880@nixpkgs.nixlore.dev>
-References: <245880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-07-28
+Date: Fri, 28 Jul 2023 14:08:58 +0000
+Message-ID: <245881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245880/commits/f383ce3623b60cf8297a530d59981ae41b128411
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245881
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://codeberg.org/dnkl/foot/issues/1444, fixes miriway VM tests.
----
- .../applications/terminal-emulators/foot/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
-index ec2d0d9250dc..5a50ba9448a6 100644
---- a/pkgs/applications/terminal-emulators/foot/default.nix
-+++ b/pkgs/applications/terminal-emulators/foot/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , fetchFromGitea
- , fetchurl
-+, fetchpatch
- , runCommand
- , fcft
- , freetype
-@@ -101,6 +102,17 @@ stdenv.mkDerivation rec {
-     hash = "sha256-YCwmPSn+XtF7HkMOFJft7j/2vr+8UE59yu/iGZ1dT8A=";
-   };
- 
-+  patches = [
-+    # Check viewporter protocol support before using it, fixes crash under Mir
-+    # Remove when https://codeberg.org/dnkl/foot/pulls/1445 in version > 1.15.1
-+    (fetchpatch {
-+      name = "0001-foot-dont-try-to-use-a-non-existing-viewporter-interface.patch";
-+      url = "https://codeberg.org/dnkl/foot/commit/9d75c551465fa3dbb3cd20ae87d6de294fcebce1.patch";
-+      excludes = [ "CHANGELOG.md" ];
-+      hash = "sha256-sVfGbudsmwh7phbbobBgSXoGe1lKJ8s1UdyBnVLmLYQ=";
-+    })
-+  ];
-+
-   depsBuildBuild = [
-     pkg-config
-   ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245881
+base-commit: 0fa6394cbbebf30c1acb76a00c87c1a5f59ea53c
