@@ -1,40 +1,142 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/50] python310Packages.django-import-export: 3.3.1 -> 3.3.3
-Date: Fri, 28 Jul 2023 18:39:10 +0000
-Message-ID: <245923.patch.e2d83b73846f@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/50] rancid: init at 3.13
+Date: Fri, 28 Jul 2023 18:39:11 +0000
+Message-ID: <245923.patch.8214cdb35508@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/e2d83b73846fbbaf84776e6e56c98580b41884d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/8214cdb355089dae7c7dabff07cfb3172e8715b4
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-import-export/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/rancid/package.nix | 117 +++++++++++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rancid/package.nix
 
-diff --git a/pkgs/development/python-modules/django-import-export/default.nix b/pkgs/development/python-modules/django-import-export/default.nix
-index 5f68c82b1f56..33e74e3c70f8 100644
---- a/pkgs/development/python-modules/django-import-export/default.nix
-+++ b/pkgs/development/python-modules/django-import-export/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-import-export";
--  version = "3.3.1";
-+  version = "3.3.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "django-import-export";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-9eFBFTx+M28tbIKflldvDJW1po5ht/5FBX5ImfHGFuk=";
-+    hash = "sha256-pV8esZBK1ne2Cl0NBejEi2wLu7HbqTnKG16MU/gl4Ig=";
-   };
- 
-   propagatedBuildInputs = [
+diff --git a/pkgs/by-name/ra/rancid/package.nix b/pkgs/by-name/ra/rancid/package.nix
+new file mode 100644
+index 000000000000..f23cb1f9c712
+--- /dev/null
++++ b/pkgs/by-name/ra/rancid/package.nix
+@@ -0,0 +1,117 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, writeShellScriptBin
++, autoreconfHook
++, libtool
++, makeBinaryWrapper
++, coreutils
++, expect
++, git
++, gnugrep
++, inetutils # for telnet
++, gnused
++, openssh
++, perl
++, runtimeShell
++}:
++
++# we cannot use resholve.mkDerivation yet - the scripts are too hairy, although it might be possible
++# to do them bit by bit
++
++let
++  inherit (lib)
++    concatStringsSep getExe makeBinPath mapAttrsToList replaceStrings;
++
++  # The installer executes ping to figure out how to call it and then sets the full path to the
++  # binary. This script "handles" it by pretending everything is OK and has very much not been
++  # tested on !NixOS.
++  wrappedPing = writeShellScriptBin "ping" ''
++    for b in /run/wrappers/bin/ping /usr/bin/ping /usr/local/bin/ping; do
++      if [ -x "$b" ]; then
++        exec "$b" "$@"
++      fi
++    done
++
++    # we are inside the installer. Pretend everything is OK so the installer will set the path to
++    # this wrapper as the ping program
++    exit 0
++  '';
++
++  # executables that need additional directories on their PATHs
++  needsBin = {
++    hlogin = [ (placeholder "out") ];
++    ulogin = [ (placeholder "out") ];
++    rancid-cvs = [ git ];
++  };
++
++  telnet' = inetutils;
++
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rancid";
++  version = "3.13";
++
++  src = fetchFromGitHub {
++    owner = "haussli";
++    repo = "rancid";
++    rev = "v" + replaceStrings [ "." ] [ "_" ] finalAttrs.version;
++    hash = "sha256-TAeOSwdDhP06OSV0en/hMVF3qWVwJUsiqt97rdgtAzE=";
++  };
++
++  postPatch = ''
++    patchShebangs .
++
++    substituteInPlace configure.ac \
++      --replace 'm4_esyscmd(configure.vers package_name),' ${finalAttrs.pname}, \
++      --replace 'm4_esyscmd(configure.vers package_version),' ${finalAttrs.version},
++
++    substituteInPlace etc/rancid.conf.sample.in \
++      --replace @ENV_PATH@ ${makeBinPath [ "/run/wrappers" (placeholder "out") coreutils git gnugrep gnused openssh perl runtimeShell telnet' ]}
++
++    for f in bin/*.in; do \
++      if grep -q /usr/bin/tail $f ; then
++        substituteInPlace $f --replace /usr/bin/tail ${coreutils}/bin/tail
++      fi
++    done
++
++    substituteInPlace bin/par.c \
++      --replace '"sh"' '"${runtimeShell}"'
++
++    substituteInPlace bin/rancid-run.in \
++      --replace '>$LOGDIR/$GROUP.`date +%Y%m%d.%H%M%S` 2>&1' ' ' \
++      --replace 'perl ' '${getExe perl} ' \
++      --replace 'sh ' '${runtimeShell} ' \
++      --replace '"control_rancid ' '"${placeholder "out"}/bin/control_rancid ' \
++
++    substituteInPlace bin/control_rancid.in \
++      --replace "'rancid-fe " "'${placeholder "out"}/bin/rancid-fe "
++  '';
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [ autoreconfHook libtool makeBinaryWrapper wrappedPing ];
++
++  buildInputs = [ expect openssh perl telnet' ];
++
++  postInstall = concatStringsSep "\n" (mapAttrsToList
++    (n: v: ''
++      mkdir -p $out/libexec
++      mv $out/bin/${n} $out/libexec/
++      makeWrapper $out/libexec/${n} $out/bin/${n} \
++        --prefix PATH : ${makeBinPath v}
++    '')
++    needsBin);
++
++  meta = with lib; {
++    description = "Really Awesome New Cisco confIg Differ";
++    longDescription = ''
++      RANCID monitors a device's configuration, including software and hardware
++      and uses a VCS to maintain history of changes.
++    '';
++    homepage = "https://shrubbery.net/rancid/";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ peterhoeg ];
++    platforms = platforms.linux;
++  };
++})
