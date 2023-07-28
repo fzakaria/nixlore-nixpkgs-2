@@ -1,16 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mkdocs-git-revision-date-localized-plugin: init at 1.2.0
-Date: Fri, 28 Jul 2023 09:18:33 +0000
-Message-ID: <242851.c1655354916@nixpkgs.nixlore.dev>
-In-Reply-To: <242851@nixpkgs.nixlore.dev>
-References: <242851@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jul 2023 09:29:09 +0000
+Message-ID: <242851.rc1277326823@nixpkgs.nixlore.dev>
+In-Reply-To: <242851.rc1276913281@nixpkgs.nixlore.dev>
+References: <242851@nixpkgs.nixlore.dev> <242851.rc1276913281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242851#issuecomment-1655354916
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242851#discussion_r1277326823
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you please change `pythonPackages` to `python310Packages` in the commit message and PR title?
-pythonPackages means python2.
+> diff --git a/pkgs/development/python-modules/mkdocs-git-revision-date-localized-plugin/default.nix b/pkgs/development/python-modules/mkdocs-git-revision-date-localized-plugin/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, gitpython
+> +, mkdocs
+> +, pytz
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "mkdocs-git-revision-date-localized-plugin";
+> +  version = "1.2.0";
+
+Done!
