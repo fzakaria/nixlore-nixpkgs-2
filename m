@@ -1,25 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Icon-Shelf
-Date: Fri, 28 Jul 2023 18:40:03 +0000
-Message-ID: <245924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_6: fix typo in comments
+Date: Fri, 28 Jul 2023 18:45:58 +0000
+Message-ID: <245859.r1552745931@nixpkgs.nixlore.dev>
+In-Reply-To: <245859@nixpkgs.nixlore.dev>
+References: <245859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245924
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245859#pullrequestreview-1552745931
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Icon Shelf is a free SVG icon manager tailored for developers. It offers easy icon previews, a searchable library, and customizable import statements. Its file-based system keeps your project icons in sync, and it's compatible with Windows, Mac, and Linux.
-
-**Metadata**
-
-* homepage URL: https://icon-shelf.github.io/
-* source URL: https://github.com/Icon-Shelf/icon-shelf
-* license: mit
-* platforms: Windows, Mac and Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245924
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
