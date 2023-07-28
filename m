@@ -1,86 +1,53 @@
-From: "~noodlez1232" <contact@nathanielbarragan.xyz>
+From: "Adam House" <hi@adamhouse.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/50] joycond-cemuhook: init at unstable-2023-08-09
-Date: Fri, 28 Jul 2023 18:39:00 +0000
-Message-ID: <245923.patch.4802e8eea431@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/50] litterbox: init at 1.9
+Date: Fri, 28 Jul 2023 18:39:01 +0000
+Message-ID: <245923.patch.d5ec83fbf5d1@nixpkgs.nixlore.dev>
 In-Reply-To: <245923@nixpkgs.nixlore.dev>
 References: <245923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/4802e8eea43140a2ee165a0d3c66bd505ff6059c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245923/commits/d5ec83fbf5d16c0a196c8d0ddddb0afad645a6d8
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/joycond-cemuhook.nix  | 17 +++++++++
- pkgs/by-name/jo/joycond-cemuhook/package.nix | 36 ++++++++++++++++++++
- 2 files changed, 53 insertions(+)
- create mode 100644 nixos/modules/programs/joycond-cemuhook.nix
- create mode 100644 pkgs/by-name/jo/joycond-cemuhook/package.nix
+ pkgs/by-name/li/litterbox/package.nix | 28 +++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/li/litterbox/package.nix
 
-diff --git a/nixos/modules/programs/joycond-cemuhook.nix b/nixos/modules/programs/joycond-cemuhook.nix
+diff --git a/pkgs/by-name/li/litterbox/package.nix b/pkgs/by-name/li/litterbox/package.nix
 new file mode 100644
-index 000000000000..7b129868db28
+index 000000000000..dcf6a3d0d125
 --- /dev/null
-+++ b/nixos/modules/programs/joycond-cemuhook.nix
-@@ -0,0 +1,17 @@
-+{ lib, pkgs, config, ... }:
-+with lib;
-+{
-+  options.programs.joycond-cemuhook = {
-+    enable = mkEnableOption (lib.mdDoc "joycond-cemuhook, a program to enable support for cemuhook's UDP protocol for joycond devices.");
++++ b/pkgs/by-name/li/litterbox/package.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, libressl, fetchzip, pkg-config, sqlite }:
++
++stdenv.mkDerivation rec {
++  pname = "litterbox";
++  version = "1.9";
++
++  src = fetchzip {
++    url = "https://git.causal.agency/litterbox/snapshot/litterbox-${version}.tar.gz";
++    hash = "sha256-w4qW7J5CKm+hXHsNNbl9roBslHD14JOe0Nj5WntETqM=";
 +  };
 +
-+  config = lib.mkIf config.programs.joycond-cemuhook.enable {
-+    assertions = [
-+      {
-+        assertion = config.services.joycond.enable;
-+        message = "joycond must be enabled through `services.joycond.enable`";
-+      }
-+    ];
-+    environment.systemPackages = [ pkgs.joycond-cemuhook ];
-+  };
-+}
-diff --git a/pkgs/by-name/jo/joycond-cemuhook/package.nix b/pkgs/by-name/jo/joycond-cemuhook/package.nix
-new file mode 100644
-index 000000000000..9913aaf8af94
---- /dev/null
-+++ b/pkgs/by-name/jo/joycond-cemuhook/package.nix
-@@ -0,0 +1,36 @@
-+{ lib, python3Packages, fetchFromGitHub}:
++  buildInputs = [ libressl sqlite ];
 +
-+python3Packages.buildPythonApplication {
-+  pname = "joycond-cemuhook";
-+  pyproject = true;
-+  version = "unstable-2023-08-09";
++  nativeBuildInputs = [ pkg-config ];
 +
-+  src = fetchFromGitHub {
-+    owner = "joaorb64";
-+    repo = "joycond-cemuhook";
-+    rev = "3c0e07374ff431a0f8ae70dbb0b5a62fb3de06ee";
-+    hash = "sha256-K24CEmYWhgkvVX4geg2bylH8TSvHIpsWjsPwY5BpquI=";
-+  };
++  strictDeps = true;
 +
-+  nativeBuildInputs = with python3Packages; [
-+    setuptools
-+    setuptools-git-versioning
-+    setuptools-git
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    dbus-python
-+    evdev
-+    pyudev
-+    termcolor
-+  ];
++  buildFlags = [ "all" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/joaorb64/joycond-cemuhook";
-+    description = "Support for cemuhook's UDP protocol for joycond devices";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.noodlez1232 ];
-+    mainProgram = "joycond-cemuhook";
++    description = "Simple TLS-only IRC logger";
++    homepage = "https://code.causal.agency/june/litterbox";
++    license = licenses.gpl3Plus;
++    mainProgram = "litterbox";
++    maintainers = with maintainers; [ ajwhouse ];
 +    platforms = platforms.linux;
 +  };
 +}
