@@ -1,25 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: splice python within python3Packages.callPackage
-Date: Fri, 28 Jul 2023 06:20:57 +0000
-Message-ID: <245475.c1655098123@nixpkgs.nixlore.dev>
-In-Reply-To: <245475@nixpkgs.nixlore.dev>
-References: <245475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfsUnstable: 2.1.12 -> 2.2.0-rc2
+Date: Fri, 28 Jul 2023 07:39:00 +0000
+Message-ID: <245330.c1655200386@nixpkgs.nixlore.dev>
+In-Reply-To: <245330@nixpkgs.nixlore.dev>
+References: <245330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245475#issuecomment-1655098123
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245330#issuecomment-1655200386
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes my brain hurt.
-
-I fought valiantly, but did not vanquish our foe.
-
-But I think the issue can be narrowed down to:
-
-https://github.com/NixOS/nixpkgs/blob/91d48bf4bdb3ae2744b86d9588dac61678a5e300/pkgs/development/interpreters/python/hooks/default.nix#L9
-
-https://github.com/NixOS/nixpkgs/blob/91d48bf4bdb3ae2744b86d9588dac61678a5e300/pkgs/development/interpreters/python/hooks/default.nix#L187
-
-These two uses of `pkgs.` instead of `callPackage` to obtain the needed arguments.  Note that the only two occurrences of `pkgs.` happen to be the two derivations that cause the most trouble here.  I smell the source of the problem thereabouts.
+Flagging as draft so we can revisit when 2.2 is out for real.
