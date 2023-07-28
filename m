@@ -1,15 +1,17 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] SuperSlicer 2.4.58.5 and SuperSlicer 2.5.59.2
-Date: Tue, 25 Jul 2023 12:16:25 +0000
-Message-ID: <225817.c1649727659@nixpkgs.nixlore.dev>
-In-Reply-To: <225817@nixpkgs.nixlore.dev>
-References: <225817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perl: fix modules for compatibility with miniperl
+Date: Fri, 28 Jul 2023 00:45:56 +0000
+Message-ID: <225640.c1654811959@nixpkgs.nixlore.dev>
+In-Reply-To: <225640@nixpkgs.nixlore.dev>
+References: <225640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225817#issuecomment-1649727659
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225640#issuecomment-1654811959
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we include a fix for https://github.com/NixOS/nixpkgs/issues/245255 here or do a separate PR?
+>     * [[staging] perl: 5.36.0 -> 5.38.0 #241848](https://github.com/NixOS/nixpkgs/pull/241848)
+
+This has now been merged into staging, if anyone would like to test cross-builds
