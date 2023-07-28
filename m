@@ -1,235 +1,45 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python310Packages.jupyterlab: 3.6.3 -> 4.0.3
-Date: Fri, 28 Jul 2023 11:40:59 +0000
-Message-ID: <244209.c1655540168@nixpkgs.nixlore.dev>
+Date: Fri, 28 Jul 2023 11:45:02 +0000
+Message-ID: <244209.c1655544419@nixpkgs.nixlore.dev>
 In-Reply-To: <244209@nixpkgs.nixlore.dev>
 References: <244209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244209#issuecomment-1655540168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244209#issuecomment-1655544419
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 244209` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  40 packages marked as broken and skipped:
-
-- python310Packages.batchspawner
-- python310Packages.batchspawner.dist
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.dockerspawner
-- python310Packages.dockerspawner.dist
-- python310Packages.elegy
-- python310Packages.elegy.dist
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-ldapauthenticator.dist
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-systemdspawner.dist
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.jupyterhub-tmpauthenticator.dist
-- python310Packages.jupyterhub.dist
-- python310Packages.oauthenticator
-- python310Packages.oauthenticator.dist
-- python310Packages.treex
-- python310Packages.treex.dist
-- python311Packages.batchspawner
-- python311Packages.batchspawner.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dockerspawner
-- python311Packages.dockerspawner.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-ldapauthenticator.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.jupyterhub-tmpauthenticator.dist
-- python311Packages.jupyterhub.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  6 packages failed to build:
-
-- python310Packages.jupyterlab-lsp
-- python310Packages.jupyterlab-lsp.dist
-- python311Packages.jupyterlab-lsp
-- python311Packages.jupyterlab-lsp.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-
-  165 packages built:
-
-- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
-- ihaskell
-- jupyter
-- jupyter.dist
-- labplot
-- manim
-- manim.dist
-- python310Packages.ansible-kernel
-- python310Packages.ansible-kernel.dist
-- python310Packages.arviz
-- python310Packages.arviz.dist
-- python310Packages.augmax
-- python310Packages.augmax.dist
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.einops
-- python310Packages.einops.dist
-- python310Packages.encodec
-- python310Packages.encodec.dist
-- python310Packages.experiment-utilities
-- python310Packages.experiment-utilities.dist
-- python310Packages.jupyter
-- python310Packages.jupyter-collaboration
-- python310Packages.jupyter-collaboration.dist
-- python310Packages.jupyter-contrib-core
-- python310Packages.jupyter-contrib-core.dist
-- python310Packages.jupyter-contrib-nbextensions
-- python310Packages.jupyter-contrib-nbextensions.dist
-- python310Packages.jupyter-lsp
-- python310Packages.jupyter-lsp.dist
-- python310Packages.jupyter-nbextensions-configurator
-- python310Packages.jupyter-nbextensions-configurator.dist
-- python310Packages.jupyter-server
-- python310Packages.jupyter-server-fileid
-- python310Packages.jupyter-server-fileid.dist
-- python310Packages.jupyter-server-mathjax
-- python310Packages.jupyter-server-mathjax.dist
-- python310Packages.jupyter-server.dist
-- python310Packages.jupyter-ydoc
-- python310Packages.jupyter-ydoc.dist
-- python310Packages.jupyter.dist
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-git
-- python310Packages.jupyterlab-git.dist
-- python310Packages.jupyterlab.dist
-- python310Packages.jupyterlab_launcher
-- python310Packages.jupyterlab_launcher.dist
-- python310Packages.jupyterlab_server
-- python310Packages.jupyterlab_server.dist
-- python310Packages.jupytext
-- python310Packages.jupytext.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.layoutparser
-- python310Packages.layoutparser.dist
-- python310Packages.mkdocs-jupyter
-- python310Packages.mkdocs-jupyter.dist
-- python310Packages.nbclassic
-- python310Packages.nbclassic.dist
-- python310Packages.nbdev
-- python310Packages.nbdev.dist
-- python310Packages.nbdime
-- python310Packages.nbdime.dist
-- python310Packages.nikola
-- python310Packages.nikola.dist
-- python310Packages.nix-kernel
-- python310Packages.nix-kernel.dist
-- python310Packages.notebook
-- python310Packages.notebook-shim
-- python310Packages.notebook-shim.dist
-- python310Packages.notebook.dist
-- python310Packages.notedown
-- python310Packages.notedown.dist
-- python310Packages.pdfplumber
-- python310Packages.pdfplumber.dist
-- python310Packages.phik
-- python310Packages.phik.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python310Packages.pymoo
-- python310Packages.pymoo.dist
-- python310Packages.qgrid
-- python310Packages.qgrid.dist
-- python310Packages.unstructured-inference
-- python310Packages.unstructured-inference.dist
-- python310Packages.vector
-- python310Packages.vector.dist
-- python310Packages.vega
-- python310Packages.vega.dist
-- python310Packages.xarray-einstats
-- python310Packages.xarray-einstats.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.augmax
-- python311Packages.augmax.dist
-- python311Packages.einops
-- python311Packages.einops.dist
-- python311Packages.encodec
-- python311Packages.encodec.dist
-- python311Packages.experiment-utilities
-- python311Packages.experiment-utilities.dist
-- python311Packages.jupyter
-- python311Packages.jupyter-collaboration
-- python311Packages.jupyter-collaboration.dist
-- python311Packages.jupyter-contrib-core
-- python311Packages.jupyter-contrib-core.dist
-- python311Packages.jupyter-contrib-nbextensions
-- python311Packages.jupyter-contrib-nbextensions.dist
-- python311Packages.jupyter-lsp
-- python311Packages.jupyter-lsp.dist
-- python311Packages.jupyter-nbextensions-configurator
-- python311Packages.jupyter-nbextensions-configurator.dist
-- python311Packages.jupyter-server
-- python311Packages.jupyter-server-fileid
-- python311Packages.jupyter-server-fileid.dist
-- python311Packages.jupyter-server-mathjax
-- python311Packages.jupyter-server-mathjax.dist
-- python311Packages.jupyter-server.dist
-- python311Packages.jupyter-ydoc
-- python311Packages.jupyter-ydoc.dist
-- python311Packages.jupyter.dist
-- python311Packages.jupyterlab
-- python311Packages.jupyterlab-git
-- python311Packages.jupyterlab-git.dist
-- python311Packages.jupyterlab.dist
-- python311Packages.jupyterlab_launcher
-- python311Packages.jupyterlab_launcher.dist
-- python311Packages.jupyterlab_server
-- python311Packages.jupyterlab_server.dist
-- python311Packages.jupytext
-- python311Packages.jupytext.dist
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python311Packages.nbclassic
-- python311Packages.nbclassic.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- python311Packages.nbdime
-- python311Packages.nbdime.dist
-- python311Packages.nikola
-- python311Packages.nikola.dist
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python311Packages.notebook
-- python311Packages.notebook-shim
-- python311Packages.notebook-shim.dist
-- python311Packages.notebook.dist
-- python311Packages.notedown
-- python311Packages.notedown.dist
-- python311Packages.pdfplumber
-- python311Packages.pdfplumber.dist
-- python311Packages.qgrid
-- python311Packages.qgrid.dist
-- python311Packages.unstructured-inference
-- python311Packages.unstructured-inference.dist
-- python311Packages.vega
-- python311Packages.vega.dist
-- quarto
-- sage
-- sageWithDoc
-- tts
-- tts.dist
-- wolfram-notebook
+Ok, I might not be interpreting nixpkgs-review output correctly, but anyway here is what I got about tensorflow:
+```cpp
+ERROR: /build/source/tensorflow/python/eager/BUILD:18:11: Compiling tensorflow/python/eager/pywrap_tfe_src.cc failed: (Exit 1): gcc failed: error executing command /nix/store/bxic6j2whyg3z4h2x>
+In file included from tensorflow/python/eager/pywrap_tfe_src.cc:55:
+./tensorflow/python/util/stack_trace.h: In static member function 'static tensorflow::StackTrace tensorflow::StackTrace::Capture(int)':
+./tensorflow/python/util/stack_trace.h:64:55: error: 'PyThreadState' {aka 'struct _ts'} has no member named 'frame'; did you mean 'cframe'?
+   64 |     const PyFrameObject* frame = PyThreadState_GET()->frame;
+      |                                                       ^~~~~
+      |                                                       cframe
+./tensorflow/python/util/stack_trace.h:66:56: error: invalid use of incomplete type 'const PyFrameObject' {aka 'const struct _frame'}
+   66 |     for (; i < limit && frame != nullptr; frame = frame->f_back, ++i) {
+      |                                                        ^~
+In file included from bazel-out/k8-opt/bin/external/local_config_python/python_include/Python.h:42,
+                 from ./tensorflow/python/lib/core/numpy.h:35,
+                 from ./tensorflow/python/eager/pywrap_tensor.h:21,
+                 from tensorflow/python/eager/pywrap_tfe_src.cc:51:
+bazel-out/k8-opt/bin/external/local_config_python/python_include/pytypedefs.h:22:16: note: forward declaration of 'PyFrameObject' {aka 'struct _frame'}
+   22 | typedef struct _frame PyFrameObject;
+      |                ^~~~~~
+./tensorflow/python/util/stack_trace.h:67:37: error: invalid use of incomplete type 'const PyFrameObject' {aka 'const struct _frame'}
+   67 |       PyCodeObject* code_obj = frame->f_code;
+      |                                     ^~
+bazel-out/k8-opt/bin/external/local_config_python/python_include/pytypedefs.h:22:16: note: forward declaration of 'PyFrameObject' {aka 'struct _frame'}
+   22 | typedef struct _frame PyFrameObject;
+      |                ^~~~~~
+At global scope:
+cc1plus: note: unrecognized command-line option '-Wno-unknown-warning' may have been intended to silence earlier diagnostics
+ERROR: /build/source/tensorflow/lite/python/BUILD:68:10 Middleman _middlemen/tensorflow_Slite_Spython_Stflite_Uconvert-runfiles failed: (Exit 1): gcc failed: error executing command /nix/store>
+INFO: Elapsed time: 3887.905s, Critical Path: 785.93s
+INFO: 6843 processes: 761 internal, 6082 local.
+FAILED: Build did NOT complete successfully
