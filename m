@@ -1,35 +1,39 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Fix nounset issues
-Date: Fri, 28 Jul 2023 17:42:07 +0000
-Message-ID: <245909.rc1277907363@nixpkgs.nixlore.dev>
-In-Reply-To: <245909.patch.1db1e3c46750@nixpkgs.nixlore.dev>
-References: <245909@nixpkgs.nixlore.dev> <245909.patch.1db1e3c46750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update release-notes and aliases.nix for wayfire refactor
+Date: Fri, 28 Jul 2023 17:48:10 +0000
+Message-ID: <245916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245909#discussion_r1277907363
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245916
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+## Description of changes
+They were renamed/removed in a recent refactoring：https://github.com/NixOS/nixpkgs/pull/236041#issuecomment-1656045713
 
-`stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.bash`
-errors with
+## Things done
 
-```
-bash> separating debug info from /nix/store/bs8x6nmcmvpjl5yb1fdn5r21s6nvzdag-bash-5.2-p15/bin/bash (build ID e4af9590ace0593550c6e4e0b89637791d34ee21)
-bash> /nix/store/22y3il65vigclb1384qjad50wybh1vsw-separate-debug-info.sh: line 43: OBJCOPY: unbound variable
-bash> rmdir: failed to remove directory '/nix/store': Permission denied
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-`stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.bash.stdenv.cc.bintools` doesn't contain objcopy
-```
-$ \ls repl-result-out/bin
-ar  as	ld  nm	objdump  ranlib  readelf  strip
-```
-
-https://github.com/NixOS/nixpkgs/blob/5150e29817fac10811f1084549209af9de5ef762/pkgs/stdenv/linux/make-bootstrap-tools.nix#L174-L177
-
-
-The `for` line has been unchanged since at least 2009
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245916
+base-commit: d7937ece5bc75bc13679a2c2ace1211bc6b55d04
