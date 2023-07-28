@@ -1,38 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pyemd: 0.5.1 -> 1.0.0
-Date: Fri, 28 Jul 2023 18:04:31 +0000
-Message-ID: <245917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pyemd: 0.5.1 -> 1.0.0
+Date: Fri, 28 Jul 2023 18:04:32 +0000
+Message-ID: <245917.patch.09a904902b74@nixpkgs.nixlore.dev>
+In-Reply-To: <245917@nixpkgs.nixlore.dev>
+References: <245917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245917/commits/09a904902b74c4acfcd2d0c0b20fd0cb1173a30e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245917
-base-commit: d7937ece5bc75bc13679a2c2ace1211bc6b55d04
+ .../python-modules/pyemd/default.nix          | 34 ++++++++++++++++---
+ 1 file changed, 29 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyemd/default.nix b/pkgs/development/python-modules/pyemd/default.nix
+index c7b277a60989..bb178a572415 100644
+--- a/pkgs/development/python-modules/pyemd/default.nix
++++ b/pkgs/development/python-modules/pyemd/default.nix
+@@ -1,16 +1,40 @@
+-{ lib, buildPythonPackage, fetchPypi, numpy, cython }:
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, cython
++, packaging
++, setuptools
++, numpy
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pyemd";
+-  version = "0.5.1";
++  version = "1.0.0";
++
++  disabled = pythonOlder "3.7";
++
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "fc81c2116f8573e559dfbb8d73e03d9f73c22d0770559f406516984302e07e70";
++    hash = "sha256-tCta57LRWx1N7mOBDqeYo5IX6Kdre0nA62OoTg/ZAP4=";
+   };
+ 
+-  propagatedBuildInputs = [ numpy ];
+-  buildInputs = [ cython ];
++  nativeBuildInputs = [
++    cython
++    packaging
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     description = "A Python wrapper for Ofir Pele and Michael Werman's implementation of the Earth Mover's Distance";
