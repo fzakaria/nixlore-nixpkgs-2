@@ -1,45 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] karma: use buildNpmPackage, 0.114 -> 0.115
-Date: Fri, 28 Jul 2023 20:55:55 +0000
-Message-ID: <245953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] karma: use buildNpmPackage
+Date: Fri, 28 Jul 2023 20:55:56 +0000
+Message-ID: <245953.patch.b0e1416a6b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <245953@nixpkgs.nixlore.dev>
+References: <245953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245953/commits/b0e1416a6b7fff4e3c4c837d1d7b0cf4910e63e3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-See https://github.com/NixOS/nixpkgs/issues/229475.
-
-Diff: https://github.com/prymitive/karma/compare/v0.114...v0.115
-
-Changelog: https://github.com/prymitive/karma/blob/v0.115/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @NukaDuka
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245953
-base-commit: 21ad1050bf67f6a31acc38d41b7999e1a0bd0ca0
+ pkgs/servers/monitoring/karma/default.nix     |    56 +-
+ .../monitoring/karma/generate-dependencies.sh |    30 -
+ .../monitoring/karma/node-composition.nix     |    17 -
+ pkgs/servers/monitoring/karma/node-env.nix    |   686 -
+ .../monitoring/karma/node-packages.nix        | 21059 ----------------
+ pkgs/servers/monitoring/karma/package.json    |   138 -
+ 6 files changed, 19 insertions(+), 21967 deletions(-)
+ delete mode 100755 pkgs/servers/monitoring/karma/generate-dependencies.sh
+ delete mode 100644 pkgs/servers/monitoring/karma/node-composition.nix
+ delete mode 100644 pkgs/servers/monitoring/karma/node-env.nix
+ delete mode 100644 pkgs/servers/monitoring/karma/node-packages.nix
+ delete mode 100644 pkgs/servers/monitoring/karma/package.json
+
+[nixlore: this patch is 889592 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/monitoring/karma/default.nix b/pkgs/servers/monitoring/karma/default.nix
+diff --git a/pkgs/servers/monitoring/karma/generate-dependencies.sh b/pkgs/servers/monitoring/karma/generate-dependencies.sh
+diff --git a/pkgs/servers/monitoring/karma/node-composition.nix b/pkgs/servers/monitoring/karma/node-composition.nix
+diff --git a/pkgs/servers/monitoring/karma/node-env.nix b/pkgs/servers/monitoring/karma/node-env.nix
+diff --git a/pkgs/servers/monitoring/karma/node-packages.nix b/pkgs/servers/monitoring/karma/node-packages.nix
+diff --git a/pkgs/servers/monitoring/karma/package.json b/pkgs/servers/monitoring/karma/package.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b0e1416a6b7fff4e3c4c837d1d7b0cf4910e63e3.patch
