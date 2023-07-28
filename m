@@ -1,40 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.cdcs: 0.2.1 -> 0.2.2
-Date: Fri, 28 Jul 2023 19:44:58 +0000
-Message-ID: <245943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.cdcs: 0.2.1 -> 0.2.2
+Date: Fri, 28 Jul 2023 19:44:59 +0000
+Message-ID: <245943.patch.6838ebcb45dd@nixpkgs.nixlore.dev>
+In-Reply-To: <245943@nixpkgs.nixlore.dev>
+References: <245943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245943/commits/6838ebcb45dd1c40977de5ca3cf9f711e91c46ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/usnistgov/pycdcs/compare/3aeaeb4782054a220e916c189ffe440d113b571d...v0.2.2
+Diff: https://github.com/usnistgov/pycdcs/compare/refs/tags/v0.2.1...v0.2.2
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/usnistgov/pycdcs/releases/tag/v0.2.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245943
-base-commit: f024cd6abd47bdd5fa3b4a41bd357e2dde5f4195
+ pkgs/development/python-modules/cdcs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cdcs/default.nix b/pkgs/development/python-modules/cdcs/default.nix
+index 4a3f89a3c831..511a3975d97f 100644
+--- a/pkgs/development/python-modules/cdcs/default.nix
++++ b/pkgs/development/python-modules/cdcs/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "cdcs";
+-  version = "0.2.1";
++  version = "0.2.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -22,9 +22,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "usnistgov";
+     repo = "pycdcs";
+-    # https://github.com/usnistgov/pycdcs/issues/1
+-    rev = "3aeaeb4782054a220e916c189ffe440d113b571d";
+-    hash = "sha256-OsabgO2B2PRhU3DVvkK+f9VLOMqctl4nyCETxLtzwNs=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-WiNjMMcpp5K+Re44ryB7LNzr2LnnYzLZ5b0iT7u1ZiA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -51,6 +50,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python client for performing REST calls to configurable data curation system (CDCS) databases";
+     homepage = "https://github.com/usnistgov/pycdcs";
++    changelog = "https://github.com/usnistgov/pycdcs/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
