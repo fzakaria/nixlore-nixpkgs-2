@@ -1,17 +1,15 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa broke rendering in Chromium/Chrome/Electron
-Date: Fri, 28 Jul 2023 21:21:35 +0000
-Message-ID: <244742.c1656346976@nixpkgs.nixlore.dev>
-In-Reply-To: <244742@nixpkgs.nixlore.dev>
-References: <244742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/immich: init at 1.79.1
+Date: Fri, 28 Jul 2023 21:23:44 +0000
+Message-ID: <244803.c1656348543@nixpkgs.nixlore.dev>
+In-Reply-To: <244803@nixpkgs.nixlore.dev>
+References: <244803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244742#issuecomment-1656346976
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244803#issuecomment-1656348543
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Therefore, you may experience garbled fonts in your program, to solve this, you can follow the instructions in [discussion.fedoraproject.org/t/chromium-based-browsers-display-garbled-web-pages-after-mesa-is-updated/83438](https://discussion.fedoraproject.org/t/chromium-based-browsers-display-garbled-web-pages-after-mesa-is-updated/83438) option A) or option B).
-
-Option B works after restarting the program. But after a reboot I find the problem resurfaces.
+updated to 1.70.0, added automatic update script, split into separate commits
