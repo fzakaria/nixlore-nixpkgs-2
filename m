@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 115.0.5790.102 -> 115.0.5790.110
-Date: Fri, 28 Jul 2023 20:50:10 +0000
-Message-ID: <245710.merged.1690577410@nixpkgs.nixlore.dev>
-In-Reply-To: <245710@nixpkgs.nixlore.dev>
-References: <245710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3: splice python within python3Packages.callPackage"
+Date: Fri, 28 Jul 2023 20:51:35 +0000
+Message-ID: <245639.c1656322831@nixpkgs.nixlore.dev>
+In-Reply-To: <245639@nixpkgs.nixlore.dev>
+References: <245639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245710
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245639#issuecomment-1656322831
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac4cb90b0347f3475833f243e12916427b64f04f.
+> fyi @Artturin
+
+https://github.com/NixOS/nixpkgs/pull/245475#issuecomment-1652686302
+
+https://github.com/NixOS/nixpkgs/pull/245475#issuecomment-1652751286
