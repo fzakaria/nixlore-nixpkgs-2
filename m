@@ -1,40 +1,123 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minimal-bootstrap.findutils: init at 4.4.2
-Date: Fri, 28 Jul 2023 09:23:57 +0000
-Message-ID: <245846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minimal-bootstrap.findutils: init at 4.4.2
+Date: Fri, 28 Jul 2023 09:23:58 +0000
+Message-ID: <245846.patch.52ec937b7786@nixpkgs.nixlore.dev>
+In-Reply-To: <245846@nixpkgs.nixlore.dev>
+References: <245846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245846/commits/52ec937b7786187feb97c4570839b100745cb1e6
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Related #227914
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245846
-base-commit: 8cacc05fbfffeaab910e8c2c9e2a7c6b32ce881a
+ .../linux/minimal-bootstrap/default.nix       |  7 ++
+ .../minimal-bootstrap/findutils/default.nix   | 72 +++++++++++++++++++
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index 1c286e73aa18..3b84795678ef 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -48,6 +48,12 @@ lib.makeScope
+       glibc = glibc22;
+     };
+ 
++    findutils = callPackage ./findutils {
++      bash = bash_2_05;
++      gcc = gcc2;
++      glibc = glibc22;
++    };
++
+     gawk = callPackage ./gawk {
+       bash = bash_2_05;
+       tinycc = tinycc-mes;
+@@ -141,6 +147,7 @@ lib.makeScope
+       echo ${binutils-mes.tests.get-version}
+       echo ${bzip2.tests.get-version}
+       echo ${diffutils.tests.get-version}
++      echo ${findutils.tests.get-version}
+       echo ${gawk.tests.get-version}
+       echo ${gcc2.tests.get-version}
+       echo ${gcc2-mes.tests.get-version}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix
+new file mode 100644
+index 000000000000..cf26abd21383
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix
+@@ -0,0 +1,72 @@
++{ lib
++, buildPlatform
++, hostPlatform
++, fetchurl
++, bash
++, gcc
++, glibc
++, binutils
++, linux-headers
++, gnumake
++, gnugrep
++, gnused
++, gawk
++, gnutar
++, gzip
++}:
++let
++  pname = "findutils";
++  version = "4.4.2";
++
++  src = fetchurl {
++    url = "mirror://gnu/findutils/findutils-${version}.tar.gz";
++    sha256 = "0amn0bbwqvsvvsh6drfwz20ydc2czk374lzw5kksbh6bf78k4ks3";
++  };
++in
++bash.runCommand "${pname}-${version}" {
++  inherit pname version;
++
++  nativeBuildInputs = [
++    gcc
++    binutils
++    gnumake
++    gnused
++    gnugrep
++    gawk
++    gnutar
++    gzip
++  ];
++
++  passthru.tests.get-version = result:
++    bash.runCommand "${pname}-get-version-${version}" {} ''
++      ${result}/bin/find --version
++      mkdir $out
++    '';
++
++  meta = with lib; {
++    description = "GNU Find Utilities, the basic directory searching utilities of the GNU operating system";
++    homepage = "https://www.gnu.org/software/findutils";
++    license = licenses.gpl3Plus;
++    maintainers = teams.minimal-bootstrap.members;
++    platforms = platforms.unix;
++  };
++} ''
++  # Unpack
++  tar xzf ${src}
++  cd findutils-${version}
++
++  # Configure
++  export C_INCLUDE_PATH="${glibc}/include:${linux-headers}/include"
++  export LIBRARY_PATH="${glibc}/lib"
++  export LIBS="-lc -lnss_files -lnss_dns -lresolv"
++  bash ./configure \
++    --prefix=$out \
++    --build=${buildPlatform.config} \
++    --host=${hostPlatform.config}
++
++  # Build
++  make
++
++  # Install
++  make install
++''
