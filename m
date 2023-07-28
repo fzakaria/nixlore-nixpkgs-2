@@ -1,77 +1,42 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cage: 0.1.4 ->0.1.5
-Date: Fri, 28 Jul 2023 15:25:35 +0000
-Message-ID: <245892.patch.71302e5c147a@nixpkgs.nixlore.dev>
-In-Reply-To: <245892@nixpkgs.nixlore.dev>
-References: <245892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/nginx: move status page config to `services.nginx`
+Date: Fri, 28 Jul 2023 15:26:33 +0000
+Message-ID: <245893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245892/commits/71302e5c147ae5fa5c9ba798d6ffd78fa02403df
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245893
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/cage/default.nix | 12 ++++--------
- pkgs/top-level/all-packages.nix                    |  2 +-
- 2 files changed, 5 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/window-managers/cage/default.nix b/pkgs/applications/window-managers/cage/default.nix
-index fafad73527dc..6c56c75418f9 100644
---- a/pkgs/applications/window-managers/cage/default.nix
-+++ b/pkgs/applications/window-managers/cage/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub
- , meson, ninja, pkg-config, wayland-scanner, scdoc, makeWrapper
--, wlroots, wayland, wayland-protocols, pixman, libxkbcommon
-+, wlroots, wayland, wayland-protocols, pixman, libxkbcommon, xcbutilwm
- , systemd, libGL, libX11, mesa
- , xwayland ? null
- , nixosTests
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cage";
--  version = "0.1.4";
-+  version = "0.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "Hjdskes";
-     repo = "cage";
-     rev = "v${version}";
--    sha256 = "0vm96gxinhy48m3x9p1sfldyd03w3gk6iflb7n9kn06j1vqyswr6";
-+    hash = "sha256-Suq14YRw/MReDRvO/TQqjpZvpzAEDnHUyVbQj0BPT4c=";
-   };
- 
-   depsBuildBuild = [
-@@ -24,15 +24,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ meson ninja pkg-config wayland-scanner scdoc makeWrapper ];
- 
-   buildInputs = [
--    wlroots wayland wayland-protocols pixman libxkbcommon
-+    wlroots wayland wayland-protocols pixman libxkbcommon xcbutilwm
-     mesa # for libEGL headers
-     systemd libGL libX11
-   ];
- 
--  # https://github.com/cage-kiosk/cage/issues/231
--  # cage will segfault on start with `-m last` without this
--  CFLAGS = "-O0";
--
-   mesonFlags = [ "-Dxwayland=${lib.boolToString (xwayland != null)}" ];
- 
-   postFixup = lib.optionalString (xwayland != null) ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2185766a0923..88edbffacd58 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30359,7 +30359,7 @@ with pkgs;
-   cardo = callPackage ../data/fonts/cardo { };
- 
-   cage = callPackage ../applications/window-managers/cage {
--    wlroots = wlroots_0_14;
-+    wlroots = wlroots_0_16;
-   };
- 
-   calf = callPackage ../applications/audio/calf {
+The current status page declares itself as the localhost server in raw text, which is problematic if you want to host several endpoints there. I've moved it to `services.nginx.virtualHosts.localhost`, so it will get merged with any other config.
+
+[The nginx nixos tests are currently broken](https://hydra.nixos.org/build/229450287#tabs-summary), and I don't really have the competence to fix them. But I have verified that this change works on my own machine, it behaves as expected, and `nixosTests.prometheus-exporters.nginx` which depends on this specific feature also passes fine.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245893
+base-commit: e1d80a357d5b64ac0453f6d1fbda764c3852393d
