@@ -1,60 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] hatch: 1.6.3 -> 1.7.0
-Date: Fri, 28 Jul 2023 19:42:54 +0000
-Message-ID: <245935.patch.5cb5c7d9fb5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python310Packages.prance: 0.22.02.22.0 -> 23.06.21.0
+Date: Fri, 28 Jul 2023 19:42:55 +0000
+Message-ID: <245935.patch.e0326ced6611@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/5cb5c7d9fb5fffcbb96b5622c37819b226361df0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/e0326ced66114dc965cdb697643aa81b58ab4e53
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/hatch/blob/hatch-v1.7.0/docs/history/hatch.md
+https://github.com/RonnyPfannschmidt/prance/blob/v23.06.21.0/CHANGES.rst
 ---
- pkgs/development/tools/hatch/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/prance/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/hatch/default.nix b/pkgs/development/tools/hatch/default.nix
-index f6760d5938a6..0fcdb8ad1405 100644
---- a/pkgs/development/tools/hatch/default.nix
-+++ b/pkgs/development/tools/hatch/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/prance/default.nix b/pkgs/development/python-modules/prance/default.nix
+index 572e1efceb67..1fffa8cde714 100644
+--- a/pkgs/development/python-modules/prance/default.nix
++++ b/pkgs/development/python-modules/prance/default.nix
+@@ -18,7 +18,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "hatch";
--  version = "1.6.3";
-+  version = "1.7.0";
+ buildPythonPackage rec {
+   pname = "prance";
+-  version = "0.22.02.22.0";
++  version = "23.06.21.0";
    format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ZQ5nG6MAMY5Jjvk7vjuZsyzhSSB2T7h1P4mZP2Pu15o=";
-+    hash = "sha256-evxwH9WzNoSmZQ4eyriVfhloX4JCQLp0WNys1m+Q+0Y=";
+   disabled = pythonOlder "3.8";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     repo = pname;
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-NtIbZp34IcMYJzaNQVL9GLdNS3NYOCRoWS1wGg/gLVA=";
++    hash = "sha256-p+LZbQal4DPeMp+eJ2O83rCaL+QIUDcU34pZhYdN4bE=";
    };
  
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -61,8 +61,10 @@ python3.pkgs.buildPythonApplication rec {
-     "test_editable_pth"
-     # AssertionError: assert len(extract_installed_requirements(output.splitlines())) > 0
-     "test_creation_allow_system_packages"
--    # Formatting changes with pygments 2.14.0
--    "test_create_necessary_directories"
-+    # tomlkit 0.12 changes
-+    "test_no_strict_naming"
-+    "test_project_location_basic_set_first_project"
-+    "test_project_location_complex_set_first_project"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # https://github.com/NixOS/nixpkgs/issues/209358
-     "test_scripts_no_environment"
-@@ -71,7 +73,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Modern, extensible Python project manager";
-     homepage = "https://hatch.pypa.io/latest/";
--    changelog = "https://github.com/pypa/hatch/blob/hatch-v${version}/docs/history.md#hatch";
-+    changelog = "https://github.com/pypa/hatch/blob/hatch-v${version}/docs/history/hatch.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ onny ];
-   };
+   postPatch = ''
+@@ -70,6 +70,7 @@ buildPythonPackage rec {
+     "test_convert_defaults"
+     "test_convert_output"
+     "test_fetch_url_http"
++    "test_openapi_spec_validator_validate_failure"
+   ];
+   pythonImportsCheck = [ "prance" ];
+ 
