@@ -1,23 +1,42 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ns-usbloader: init at 7.0
-Date: Fri, 28 Jul 2023 22:12:48 +0000
-Message-ID: <245931.c1656381757@nixpkgs.nixlore.dev>
-In-Reply-To: <245931@nixpkgs.nixlore.dev>
-References: <245931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxManualConfig: set badPlatforms
+Date: Fri, 28 Jul 2023 22:15:04 +0000
+Message-ID: <245963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245931#issuecomment-1656381757
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245963
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah. hmm. There is most definetly something wrong with how its pulling dependencies. Just look at [the OfBorg logs for "ns-usbloader.passthru.tests on aarch64-linux"](https://logs.ofborg.org/?key=nixos/nixpkgs.245931&attempt_id=4b6cf273-382d-41a6-b6d4-a5ab1d40ce39).
+This reapplies #237769 following the revert of #221707 in #245449
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/qidgfnjhiwi9dyiacrcmbc73m6ifi0h5-ns-usbloader-7.0-maven-deps.drv':
-         specified: sha256-vXZAlZOh9pXNF1RL78oQRal5pkXFRKDz/7SP9LibgiA=
-            got:    sha256-xC+feb41EPi30gBrVR8usanVULI2Pt0knztzNagPQiw=
-```
+## Description of changes
 
-I am not sure what is going on.
+Older kernels shouldn't be marked as supporting architectures that were only added to the kernel later.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/245963
+base-commit: b34c60cf8cf6b8207bef5d712ab83df55c97a519
