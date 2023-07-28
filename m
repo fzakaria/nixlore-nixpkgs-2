@@ -1,25 +1,32 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "Turmaxx" <Turmaxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: remove unnecessary acme locations to allow double proxied setups
-Date: Fri, 28 Jul 2023 17:21:42 +0000
-Message-ID: <245737.rc1277817883@nixpkgs.nixlore.dev>
-In-Reply-To: <245737.rc1277810889@nixpkgs.nixlore.dev>
-References: <245737@nixpkgs.nixlore.dev> <245737.rc1277810889@nixpkgs.nixlore.dev>
+Subject: Stage 1 Boot Failed for NixOS
+Date: Fri, 28 Jul 2023 17:21:50 +0000
+Message-ID: <245912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245737#discussion_r1277817883
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245912
+X-GitHub-Login: Turmaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -362,7 +362,9 @@ let
->  
->          redirectListen = filter (x: !x.ssl) defaultListen;
->  
-> -        acmeLocation = optionalString (vhost.enableACME || vhost.useACMEHost != null) ''
-> +        # The acme-challenge location doesn't need to be added if we are not using any automated
-> +        # certificate provisioning and can also be omitted when we use a certificate obtained via a DNS-01 challenge
-> +        acmeLocation = optionalString (vhost.enableACME || (vhost.useACMEHost != null && config.security.acme.certs.${vhost.useACMEHost}.dnsProvider == null)) ''
+I was trying to replicate my system to another laptop so I installed the Plasma ISO. 
 
-If the dnsProvider is set (i.e. != null), then the certificate will use a DNS challenge and not a HTTP challenge, so there's no need for the nginx well-known/acme-challenge location
+## Describing the bug
+When booting using a USB drive, NixOS boot does not get past stage 1 of its boot to then go the stage 2, later land at a graphical installer when you can install NixOS.
+
+## Steps to reproduce
+1. [You can click here if you want to install the ISO and run it in a VM or something.](https://channels.nixos.org/nixos-23.05/latest-nixos-plasma5-x86_64-linux.iso)
+2. Burn into onto a USB stick how ever you like or use a VM.
+3. Wait
+
+## Expected Behavior
+past stage 1 and stage 2 boot process and land at graphical installer.
+
+## Screenshot of Bug
+![](https://media.discordapp.net/attachments/1041929183724589058/1134532183332237524/IMG_5058.jpg?width=496&height=662)
+
+I have tried formatting my USB stick and burning the ISO on it again and again hopes of installing. Any help would be appreciated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/245912
