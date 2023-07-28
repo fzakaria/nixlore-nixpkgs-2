@@ -1,30 +1,38 @@
-From: "rotten777" <rotten777@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: GoatCounter
-Date: Fri, 28 Jul 2023 16:04:35 +0000
-Message-ID: <245902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5ct: 1.5 -> 1.7
+Date: Fri, 28 Jul 2023 16:12:12 +0000
+Message-ID: <245903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245902
-X-GitHub-Login: rotten777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245903
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-GoatCounter is an open source web analytics platform available as a (free) hosted service or self-hosted app. It aims to offer easy to use and meaningful privacy-friendly web analytics as an alternative to Google Analytics or Matomo.
+## Things done
 
-There are two ways to run this: as hosted service on [goatcounter.com](https://www.goatcounter.com/), or run it on your own server. The source code is completely Open Source/Free Software, and it can be self-hosted without restrictions.
-
-go, golang, analytics
-
-* homepage URL: https://www.goatcounter.com/
-* source URL: https://github.com/arp242/goatcounter
-* license: a slightly modified version of European Union
-Public License (EUPL) 1.2; the only difference is that the “Compatible Licenses”
-Appendix removes some licenses, but is otherwise identical.
-
-* platforms: any platform supported by Go
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/245902
+GitHub: https://github.com/NixOS/nixpkgs/pull/245903
+base-commit: 868ced9c6dab015f34196f2af0cd69854b17e6f2
