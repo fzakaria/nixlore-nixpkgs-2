@@ -1,41 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coqPackages.interval:_4.7.0_=E2=86=92_4.8.0;_coqPac?= =?utf-8?q?kages.coquelicot:_3.3.1_=E2=86=92_3.4.0?=
-Date: Fri, 28 Jul 2023 06:58:10 +0000
-Message-ID: <245836@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_coqPackages.interval:_4.7.0_=E2=86=92_4.8.0?=
+Date: Fri, 28 Jul 2023 06:58:11 +0000
+Message-ID: <245836.patch.16d5bc3418d4@nixpkgs.nixlore.dev>
+In-Reply-To: <245836@nixpkgs.nixlore.dev>
+References: <245836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245836/commits/16d5bc3418d43b5cd7522b6fd3fa8de007abeed0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.inria.fr/coqinterval/interval/-/blob/interval-4.8.0/NEWS.md
-https://gitlab.inria.fr/coquelicot/coquelicot/-/blob/coquelicot-3.4.0/NEWS.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/245836
-base-commit: 05ea04c13345aefce98bc118fd988c2283f360e7
+ pkgs/development/coq-modules/interval/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/interval/default.nix b/pkgs/development/coq-modules/interval/default.nix
+index 9e8a691fca3e..1e31323f2e36 100644
+--- a/pkgs/development/coq-modules/interval/default.nix
++++ b/pkgs/development/coq-modules/interval/default.nix
+@@ -7,13 +7,14 @@ mkCoqDerivation rec {
+   domain = "gitlab.inria.fr";
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
+-    { case = range "8.12" "8.17"; out = "4.7.0"; }
++    { case = range "8.12" "8.17"; out = "4.8.0"; }
+     { case = range "8.12" "8.16"; out = "4.6.0"; }
+     { case = range "8.8" "8.16"; out = "4.5.2"; }
+     { case = range "8.8" "8.12"; out = "4.0.0"; }
+     { case = range "8.7" "8.11"; out = "3.4.2"; }
+     { case = range "8.5" "8.6";  out = "3.3.0"; }
+   ] null;
++  release."4.8.0".sha256 = "sha256-YPQ1tuUgGixAVdQUJ9a3lZUNVgm2pKK3RKvl3m+/8rY=";
+   release."4.7.0".sha256 = "sha256-Cel25w4BeaNqu9KAW3N2KYO2IGY0EOAK5FQ6VHBPmFQ=";
+   release."4.6.1".sha256 = "sha256-ZZSxt8ksz0g6dl/LEido5qJXgsaxHrVLqkGUHu90+e0=";
+   release."4.6.0".sha256 = "sha256-n9ECKnV0L6XYcIcbYyOJKwlbisz/RRbNW5YESHo07X0=";
