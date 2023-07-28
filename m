@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Thu, 27 Jul 2023 18:56:51 +0000
-Message-ID: <239722.c1654249718@nixpkgs.nixlore.dev>
-In-Reply-To: <239722@nixpkgs.nixlore.dev>
-References: <239722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/kernel/common-config: support DFS radiations for ath(9|10)k drivers
+Date: Fri, 28 Jul 2023 21:01:19 +0000
+Message-ID: <239780.r1552955564@nixpkgs.nixlore.dev>
+In-Reply-To: <239780@nixpkgs.nixlore.dev>
+References: <239780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#issuecomment-1654249718
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239780#pullrequestreview-1552955564
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so you all agree to the naming of the functions? or are there any objections?
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
