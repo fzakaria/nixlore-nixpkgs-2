@@ -1,25 +1,19 @@
-From: "prajjwald" <prajjwald@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vscode-extensions.almenon.arepl
-Date: Fri, 28 Jul 2023 05:24:04 +0000
-Message-ID: <245830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hnswlib: init at 0.7.0
+Date: Fri, 28 Jul 2023 05:35:39 +0000
+Message-ID: <245828.c1655049976@nixpkgs.nixlore.dev>
+In-Reply-To: <245828@nixpkgs.nixlore.dev>
+References: <245828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245830
-X-GitHub-Login: prajjwald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245828#issuecomment-1655049976
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**: VS Code Extension: AREPL for python
+Result of `nixpkgs-review pr 245828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This VS Code extension allows for near real-time evaluation of python code within the editor in a 'preview' panel.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://github.com/almenon/arepl-vscode
-* source URL: https://github.com/Almenon/AREPL-vscode
-* license: MIT License
-* platforms: VS Code Extension: runs on all platforms
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245830
+- hnswlib
