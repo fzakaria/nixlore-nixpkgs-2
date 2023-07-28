@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats.toml: fix TOML semantics by upgrading tomlkit
-Date: Fri, 28 Jul 2023 00:23:06 +0000
-Message-ID: <245440.c1654793904@nixpkgs.nixlore.dev>
-In-Reply-To: <245440@nixpkgs.nixlore.dev>
-References: <245440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.unstructured-api-tools: init at 0.10.10
+Date: Fri, 28 Jul 2023 00:31:46 +0000
+Message-ID: <245504.merged.1690504306@nixpkgs.nixlore.dev>
+In-Reply-To: <245504@nixpkgs.nixlore.dev>
+References: <245504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245440#issuecomment-1654793904
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245504
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked into #244135.
+Merged into master as 242c4025eddd0635d9f7ca76c459126ef6fe1afd.
