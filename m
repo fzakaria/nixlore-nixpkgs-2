@@ -1,19 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "evalgrind" <evalgrind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncoid: set PrivateUsers=false for zfs 2.2.0
-Date: Fri, 28 Jul 2023 17:28:07 +0000
-Message-ID: <245333.r1552599295@nixpkgs.nixlore.dev>
-In-Reply-To: <245333@nixpkgs.nixlore.dev>
-References: <245333@nixpkgs.nixlore.dev>
+Subject: Re: regression: installer ISO is no longer bootable using ventoy after grub update
+Date: Fri, 28 Jul 2023 17:30:02 +0000
+Message-ID: <245101.c1656070582@nixpkgs.nixlore.dev>
+In-Reply-To: <245101@nixpkgs.nixlore.dev>
+References: <245101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245333#pullrequestreview-1552599295
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245101#issuecomment-1656070582
+X-GitHub-Login: evalgrind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+Can confirm this when booting the latest unstable ISO from releases.nixos.org using Ventoy. When I instead use Rufus, it instead gives me a blank black screen with no underscore.
