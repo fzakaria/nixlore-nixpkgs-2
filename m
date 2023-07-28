@@ -1,37 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "evalgrind" <evalgrind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bind: 9.18.16 -> 9.18.17
-Date: Fri, 28 Jul 2023 18:27:44 +0000
-Message-ID: <245921.patch.0092231e8404@nixpkgs.nixlore.dev>
-In-Reply-To: <245921@nixpkgs.nixlore.dev>
-References: <245921@nixpkgs.nixlore.dev>
+Subject: Re: regression: Blank black screen when booting into unstable ISO (minimal/plasma/gnome) after flashing with Rufus
+Date: Fri, 28 Jul 2023 18:29:23 +0000
+Message-ID: <245915.c1656153835@nixpkgs.nixlore.dev>
+In-Reply-To: <245915@nixpkgs.nixlore.dev>
+References: <245915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245921/commits/0092231e840431525cd583c7069e4e53e89fd14b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245915#issuecomment-1656153835
+X-GitHub-Login: evalgrind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://downloads.isc.org/isc/bind9/9.18.17/doc/arm/html/notes.html#notes-for-bind-9-18-17
----
- pkgs/servers/dns/bind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 6d13c600a702..fcda25cabfdc 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.18.16";
-+  version = "9.18.17";
- 
-   src = fetchurl {
-     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-yII0/gfudcPIqeWRUv7mS3FGQ96OIs+Y2j200LV+B3U=";
-+    hash = "sha256-veHFAXuB0decaeuPU38uUDL9NiOs3V7oMNT3S8JINFg=";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+Rufus with DD Image mode, win32imager and etcher all result with a blank black screen. When using the dd method, it creates two boot options, and I've tried booting into both but both show a black screen, nothing else.
