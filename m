@@ -1,50 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python310Packages.dashing: specify dependencies as function args
-Date: Fri, 28 Jul 2023 19:43:11 +0000
-Message-ID: <245935.patch.e66ea733b037@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python310Packages.glad2: specify dependencies as function args
+Date: Fri, 28 Jul 2023 19:43:12 +0000
+Message-ID: <245935.patch.92d6b02a3399@nixpkgs.nixlore.dev>
 In-Reply-To: <245935@nixpkgs.nixlore.dev>
 References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/e66ea733b0374cff001e3132cf366214e60a75f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935/commits/92d6b02a3399172d9cd604d04847bc8fdb52a7ad
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also disable the check phase, given there are no python tests and update
+meta.homepage.
 ---
- pkgs/development/python-modules/dashing/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/glad2/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dashing/default.nix b/pkgs/development/python-modules/dashing/default.nix
-index d49fd667cdbe..9caa56a87649 100644
---- a/pkgs/development/python-modules/dashing/default.nix
-+++ b/pkgs/development/python-modules/dashing/default.nix
-@@ -1,21 +1,23 @@
+diff --git a/pkgs/development/python-modules/glad2/default.nix b/pkgs/development/python-modules/glad2/default.nix
+index 47728d793b05..57ee88c4997a 100644
+--- a/pkgs/development/python-modules/glad2/default.nix
++++ b/pkgs/development/python-modules/glad2/default.nix
+@@ -1,9 +1,10 @@
  { lib
 -, python3
 +, buildPythonPackage
  , fetchPypi
-+, pythonOlder
-+, blessed
++, jinja2
  }:
  
 -python3.pkgs.buildPythonPackage rec {
 +buildPythonPackage rec {
-   pname = "dashing";
-   version = "0.1.0";
+   pname = "glad2";
+   version = "2.0.4";
    format = "setuptools";
- 
--  disabled = python3.pythonOlder "3.7";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-JRRgjg8pp3Xb0bERFWEhnOg9U8+kuqL+QQH6uE/Vbxs=";
+@@ -13,15 +14,18 @@ python3.pkgs.buildPythonPackage rec {
+     hash = "sha256-7eFjn2nyugjx9JikCnB/NKYJ0k6y6g1sk2RomnmM99A=";
    };
  
 -  propagatedBuildInputs = with python3.pkgs; [
 +  propagatedBuildInputs = [
-     blessed
+     jinja2
    ];
  
++  # no python tests
++  doCheck = false;
++
+   pythonImportsCheck = [ "glad" ];
+ 
+   meta = with lib; {
+     description = "Multi-Language GL/GLES/EGL/GLX/WGL Loader-Generator based on the official specifications";
+-    homepage = "https://pypi.org/project/glad2";
++    homepage = "https://github.com/Dav1dde/glad";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kranzes ];
+   };
