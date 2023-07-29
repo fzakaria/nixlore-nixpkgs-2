@@ -1,63 +1,43 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] edUnstable: init at 1.20-pre2
-Date: Sat, 29 Jul 2023 10:58:23 +0000
-Message-ID: <246030.patch.32b0309a8e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <246030@nixpkgs.nixlore.dev>
-References: <246030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ludusavi: 0.19.0 -> 0.20.0
+Date: Sat, 29 Jul 2023 10:58:27 +0000
+Message-ID: <246031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246030/commits/32b0309a8e2abe3c8e4ea95b239fddb24f84756d
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246031
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/ed/default.nix |  1 +
- pkgs/applications/editors/ed/sources.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix          |  2 +-
- 3 files changed, 13 insertions(+), 1 deletion(-)
+Diff: https://github.com/mtkennerly/ludusavi/compare/v0.19.0...v0.20.0
 
-diff --git a/pkgs/applications/editors/ed/default.nix b/pkgs/applications/editors/ed/default.nix
-index cf27d772596f..c1f99de71057 100644
---- a/pkgs/applications/editors/ed/default.nix
-+++ b/pkgs/applications/editors/ed/default.nix
-@@ -10,4 +10,5 @@ lib.makeScope pkgs.newScope (self:
-     };
- 
-     ed = callPackage (self.sources.ed) { };
-+    edUnstable = callPackage (self.sources.edUnstable) { };
-   })
-diff --git a/pkgs/applications/editors/ed/sources.nix b/pkgs/applications/editors/ed/sources.nix
-index 5d3535a834dc..5cb750183053 100644
---- a/pkgs/applications/editors/ed/sources.nix
-+++ b/pkgs/applications/editors/ed/sources.nix
-@@ -31,4 +31,15 @@ in
-   in import ./generic.nix {
-     inherit pname version src meta;
-   };
-+
-+  edUnstable = let
-+    pname = "ed";
-+    version = "1.20-pre2";
-+    src = fetchurl {
-+      url = "http://download.savannah.gnu.org/releases/ed/ed-${version}.tar.lz";
-+      hash = "sha256-bHTDeMhVNNo3qqDNoBNaBA+DHDa4WJpfQNcTvAUPgsY=";
-+    };
-+  in import ./generic.nix {
-+    inherit pname version src meta;
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2606a48065dc..8429fc2fbecb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30924,7 +30924,7 @@ with pkgs;
-   ecs-agent = callPackage ../applications/virtualization/ecs-agent { };
- 
-   inherit (recurseIntoAttrs (callPackage ../applications/editors/ed { }))
--    ed;
-+    ed edUnstable;
- 
-   edbrowse = callPackage ../applications/editors/edbrowse { };
- 
+Changelog: https://github.com/mtkennerly/ludusavi/blob/v0.20.0/CHANGELOG.md
+
+## Description of changes
+This version now supports cloud backups using rclone. Since it's an optional functionality, and it works even when rclone is installed as a system package, I'm not adding it as a dependency here.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246031
+base-commit: cb8e68fd59e743c8ec0ab276bfe550417bbf964f
