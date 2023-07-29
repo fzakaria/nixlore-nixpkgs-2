@@ -1,45 +1,124 @@
-From: "rouven0" <rouven0@users.noreply.github.com>
+From: "Rouven Seifert" <rouven@rfive.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bacula: fix postgresql config and remove unneeded quotation marks
-Date: Sat, 29 Jul 2023 17:49:41 +0000
-Message-ID: <246081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bacula: fix postgresql config and remove unneeded quotation marks
+Date: Sat, 29 Jul 2023 17:49:42 +0000
+Message-ID: <246081.patch.b12923631d6a@nixpkgs.nixlore.dev>
+In-Reply-To: <246081@nixpkgs.nixlore.dev>
+References: <246081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246081/commits/b12923631d6ace3a2f9e6fe05d34ec5211b67fd5
 X-GitHub-Login: rouven0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Description of changes
 The module falsely disabled postgresql completely when the bacula-sd was not enabled.
-
 Quotation marks are not necessary and only useful in `name` fields.
-See https://www.bacula.org/13.0.x-manuals/en/main/Customizing_Configuration_F.html
-> In general, if you want spaces in a name to the right of the first equal sign (=), you must enclose that name within double quotes. Otherwise quotes are not generally necessary because once defined, quoted strings and unquoted strings are all equal.
-
-Removing quotes allows including other files in the options. (e.g. Specifying a path for a secret)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246081
-base-commit: 463935ed8f5ab8cdea507c696e986dcd6c703bd1
+ nixos/modules/services/backup/bacula.nix | 40 ++++++++++++------------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
+
+diff --git a/nixos/modules/services/backup/bacula.nix b/nixos/modules/services/backup/bacula.nix
+index 0acbf1b3eabb..5a75a46e5259 100644
+--- a/nixos/modules/services/backup/bacula.nix
++++ b/nixos/modules/services/backup/bacula.nix
+@@ -15,16 +15,16 @@ let
+       Client {
+         Name = "${fd_cfg.name}";
+         FDPort = ${toString fd_cfg.port};
+-        WorkingDirectory = "${libDir}";
+-        Pid Directory = "/run";
++        WorkingDirectory = ${libDir};
++        Pid Directory = /run;
+         ${fd_cfg.extraClientConfig}
+       }
+ 
+       ${concatStringsSep "\n" (mapAttrsToList (name: value: ''
+       Director {
+         Name = "${name}";
+-        Password = "${value.password}";
+-        Monitor = "${value.monitor}";
++        Password = ${value.password};
++        Monitor = ${value.monitor};
+       }
+       '') fd_cfg.director)}
+ 
+@@ -41,8 +41,8 @@ let
+       Storage {
+         Name = "${sd_cfg.name}";
+         SDPort = ${toString sd_cfg.port};
+-        WorkingDirectory = "${libDir}";
+-        Pid Directory = "/run";
++        WorkingDirectory = ${libDir};
++        Pid Directory = /run;
+         ${sd_cfg.extraStorageConfig}
+       }
+ 
+@@ -50,8 +50,8 @@ let
+       Autochanger {
+         Name = "${name}";
+         Device = ${concatStringsSep ", " (map (a: "\"${a}\"") value.devices)};
+-        Changer Device =  "${value.changerDevice}";
+-        Changer Command = "${value.changerCommand}";
++        Changer Device =  ${value.changerDevice};
++        Changer Command = ${value.changerCommand};
+         ${value.extraAutochangerConfig}
+       }
+       '') sd_cfg.autochanger)}
+@@ -59,8 +59,8 @@ let
+       ${concatStringsSep "\n" (mapAttrsToList (name: value: ''
+       Device {
+         Name = "${name}";
+-        Archive Device = "${value.archiveDevice}";
+-        Media Type = "${value.mediaType}";
++        Archive Device = ${value.archiveDevice};
++        Media Type = ${value.mediaType};
+         ${value.extraDeviceConfig}
+       }
+       '') sd_cfg.device)}
+@@ -68,8 +68,8 @@ let
+       ${concatStringsSep "\n" (mapAttrsToList (name: value: ''
+       Director {
+         Name = "${name}";
+-        Password = "${value.password}";
+-        Monitor = "${value.monitor}";
++        Password = ${value.password};
++        Monitor = ${value.monitor};
+       }
+       '') sd_cfg.director)}
+ 
+@@ -85,18 +85,18 @@ let
+     ''
+     Director {
+       Name = "${dir_cfg.name}";
+-      Password = "${dir_cfg.password}";
++      Password = ${dir_cfg.password};
+       DirPort = ${toString dir_cfg.port};
+-      Working Directory = "${libDir}";
+-      Pid Directory = "/run/";
+-      QueryFile = "${pkgs.bacula}/etc/query.sql";
++      Working Directory = ${libDir};
++      Pid Directory = /run/;
++      QueryFile = ${pkgs.bacula}/etc/query.sql;
+       ${dir_cfg.extraDirectorConfig}
+     }
+ 
+     Catalog {
+-      Name = "PostgreSQL";
+-      dbname = "bacula";
+-      user = "bacula";
++      Name = PostgreSQL;
++      dbname = bacula;
++      user = bacula;
+     }
+ 
+     Messages {
+@@ -533,7 +533,7 @@ in {
+       };
+     };
+ 
+-    services.postgresql.enable = dir_cfg.enable == true;
++    services.postgresql.enable = lib.mkIf dir_cfg.enable true;
+ 
+     systemd.services.bacula-dir = mkIf dir_cfg.enable {
+       after = [ "network.target" "postgresql.service" ];
