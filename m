@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cfitsio: 4.2.0 -> 4.3.0
-Date: Sat, 29 Jul 2023 06:31:47 +0000
-Message-ID: <245876.merged.1690612307@nixpkgs.nixlore.dev>
-In-Reply-To: <245876@nixpkgs.nixlore.dev>
-References: <245876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgcat: init at 1.1.0
+Date: Sat, 29 Jul 2023 06:32:20 +0000
+Message-ID: <245870.merged.1690612340@nixpkgs.nixlore.dev>
+In-Reply-To: <245870@nixpkgs.nixlore.dev>
+References: <245870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245870
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c3928e2fac6f16a6d3e1407ddacd39acd2d1fc2.
+Merged into master as 2321125ba7f5f455bfc5041b1ccfc0e3425376e6.
