@@ -1,17 +1,40 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ns-usbloader: init at 7.0
-Date: Sat, 29 Jul 2023 11:46:57 +0000
-Message-ID: <245931.c1656712310@nixpkgs.nixlore.dev>
-In-Reply-To: <245931@nixpkgs.nixlore.dev>
-References: <245931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uxn: unstable-2022-10-22 -> unstable-2023-07-26
+Date: Sat, 29 Jul 2023 11:48:53 +0000
+Message-ID: <246033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245931#issuecomment-1656712310
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246033
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah hmm. Aarch64 is not happy about the missing javafx libs. It seems i might need to fix that too.
+## Description of changes
 
-`Could not resolve dependencies for project loper:ns-usbloader:jar:7.0: The following artifacts could not be resolved: org.openjfx:javafx-graphics:jar:linux-aarch64:19.0.2.1 (absent), org.openjfx:javafx-base:jar:linux-aarch64:19.0.2.1 (absent), org.openjfx:javafx-controls:jar:linux-aarch64:19.0.2.1 (absent), org.openjfx:javafx-fxml:jar:linux-aarch64:19.0.2.1 (absent): Cannot access redrise (https://repo.redrise.ru/releases) in offline mode and the artifact org.openjfx:javafx-graphics:jar:linux-aarch64:19.0.2.1 has not been downloaded from it before.`
+Closes https://github.com/NixOS/nixpkgs/issues/245998
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246033
+base-commit: 0dddbfa67e5826d07a5e6830ab97257125359b30
