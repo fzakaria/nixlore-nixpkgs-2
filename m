@@ -1,15 +1,17 @@
-From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: commitmono
-Date: Sat, 29 Jul 2023 17:36:43 +0000
-Message-ID: <245864.c1656802144@nixpkgs.nixlore.dev>
-In-Reply-To: <245864@nixpkgs.nixlore.dev>
-References: <245864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots: set default to 0.16
+Date: Sat, 29 Jul 2023 17:44:47 +0000
+Message-ID: <245704.c1656804663@nixpkgs.nixlore.dev>
+In-Reply-To: <245704@nixpkgs.nixlore.dev>
+References: <245704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245864#issuecomment-1656802144
-X-GitHub-Login: yoav-lavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245704#issuecomment-1656804663
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added here: https://github.com/NixOS/nixpkgs/pull/246078
+> Could you elaborate? What is broken?
+
+Click at the grey square messages from OfBorg.
