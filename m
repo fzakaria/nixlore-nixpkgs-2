@@ -1,19 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Salaheldean" <Salaheldean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots_0_14: remove
-Date: Sat, 29 Jul 2023 14:13:51 +0000
-Message-ID: <246011.r1553289261@nixpkgs.nixlore.dev>
-In-Reply-To: <246011@nixpkgs.nixlore.dev>
-References: <246011@nixpkgs.nixlore.dev>
+Subject: Re: Salah
+Date: Sat, 29 Jul 2023 14:14:57 +0000
+Message-ID: <246054.c1656740364@nixpkgs.nixlore.dev>
+In-Reply-To: <246054@nixpkgs.nixlore.dev>
+References: <246054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246011#pullrequestreview-1553289261
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246054#issuecomment-1656740364
+X-GitHub-Login: Salaheldean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks! :)
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+هل يمكن ان نصنع مستقبل ع اتم استعداد للنظام بيئي نظيف ومحترم ونزرع فيه العادات والتقاليد الأصيله اللي بجد
