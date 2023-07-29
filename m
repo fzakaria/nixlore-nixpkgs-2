@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] treewide: remove issue #56943 workarounds
-Date: Sat, 29 Jul 2023 23:43:16 +0000
-Message-ID: <215715.rc1278465612@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jul 2023 23:58:48 +0000
+Message-ID: <215715.rc1278469153@nixpkgs.nixlore.dev>
 In-Reply-To: <215715.rc1278463778@nixpkgs.nixlore.dev>
 References: <215715@nixpkgs.nixlore.dev> <215715.rc1278463778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215715#discussion_r1278465612
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215715#discussion_r1278469153
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  postInstall = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
 > +  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
 
-We already have that on staging: https://github.com/NixOS/nixpkgs/pull/244602
+Ah, thanks! I did a quick search but missed that. Sorry for the noise 😅
