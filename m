@@ -1,15 +1,23 @@
-From: "yswtrue" <yswtrue@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AnotherRedisDesktopManager
-Date: Fri, 28 Jul 2023 13:12:31 +0000
-Message-ID: <202409.closed.1690549951@nixpkgs.nixlore.dev>
-In-Reply-To: <202409@nixpkgs.nixlore.dev>
-References: <202409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
+Date: Sat, 29 Jul 2023 13:32:45 +0000
+Message-ID: <202526.c1656732027@nixpkgs.nixlore.dev>
+In-Reply-To: <202526@nixpkgs.nixlore.dev>
+References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202409
-X-GitHub-Login: yswtrue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1656732027
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Here are some benchmarks from arch where the person running it kindly did a tl;dr which I am pasting here:
+
+    - there is no or negligible performance benefit of *-march=nehalem*, which corresponds to x86_64-v2,
+
+    - there is a moderate benefit of *-march=haswell* (x86_64-v3) - of around 10%-20% as compared to baseline for the tests performed
+
+Link: https://lists.archlinux.org/pipermail/arch-general/2021-March/048739.html
+
+I know it's a sample size of 1, but I would argue that the burden of proof with regards to demonstrating any benefit now lies with those proposing this change. The argument that "well, everyone else is doing it" doesn't carry much weight in this.
