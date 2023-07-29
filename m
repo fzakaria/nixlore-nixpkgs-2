@@ -1,15 +1,32 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ns-usbloader: init at 7.0
-Date: Sat, 29 Jul 2023 11:56:03 +0000
-Message-ID: <245931.c1656713767@nixpkgs.nixlore.dev>
-In-Reply-To: <245931@nixpkgs.nixlore.dev>
-References: <245931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpic: init at 1.0.0
+Date: Sat, 29 Jul 2023 11:59:17 +0000
+Message-ID: <246023.rc1278289831@nixpkgs.nixlore.dev>
+In-Reply-To: <246023.patch.a8ef9de943c6@nixpkgs.nixlore.dev>
+References: <246023@nixpkgs.nixlore.dev> <246023.patch.a8ef9de943c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245931#issuecomment-1656713767
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246023#discussion_r1278289831
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gonna pull in @Tillerino and @wegank as both seem to have recent experience with `buildMavenPackage`, as i need advice for how to deal with JavaFX packaging architecture-dependent versions, and how i could pull extra arch's into `mvnHash` correctly.
+> diff --git a/pkgs/applications/misc/acpic/default.nix b/pkgs/applications/misc/acpic/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +, fetchPypi
+> +, python3Packages
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "acpic";
+> +  version = "1.0.0";
+> +
+
+```suggestion
+  version = "1.0.0";
+  format = "setuptools";
+```
+
+We are migrating towards explicit formats set.
