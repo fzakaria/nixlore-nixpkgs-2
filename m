@@ -1,40 +1,44 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "tnichols217" <tnichols217@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_linux/hardened/patches/6.4:_6.4.4-hardened1_?= =?utf-8?q?=E2=86=92_6.4.6-hardened1?=
-Date: Sat, 29 Jul 2023 16:50:32 +0000
-Message-ID: <246073.patch.70bb858e1bdf@nixpkgs.nixlore.dev>
-In-Reply-To: <246073@nixpkgs.nixlore.dev>
-References: <246073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] davinci-resolve: update payload request and URL of download
+Date: Sat, 29 Jul 2023 17:01:16 +0000
+Message-ID: <246074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246073/commits/70bb858e1bdfae196bd25092a2dbebefc791e094
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246074
+X-GitHub-Login: tnichols217
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c02110768c25fb179121e76ce0c8e4202eadcee)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 5a69b57a3183..4248b4815e98 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -72,11 +72,11 @@
-     "6.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.4.4-hardened1.patch",
--            "sha256": "0yy02hn190wvl24z1j9kjmnyxrlp6s9fhkyvqgcm8i56d7d69zhb",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.4.4-hardened1/linux-hardened-6.4.4-hardened1.patch"
-+            "name": "linux-hardened-6.4.6-hardened1.patch",
-+            "sha256": "1364ilh3vfvajx2ahd1mkwv13lnbfzmg0cwa9apghqfzqdn1c77x",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.4.6-hardened1/linux-hardened-6.4.6-hardened1.patch"
-         },
--        "sha256": "0apzfnn04w6jda9yw5cbgj8784frvqrryb1iw5ad390lwwmlmg4w",
--        "version": "6.4.4"
-+        "sha256": "192ya79h3lw781ka22ibgbvdcx6maa74nyk0lqjsz2n4xybc9v71",
-+        "version": "6.4.6"
-     }
- }
+Fix the davinci-resolve package by adding a street address to the initial request as davinci now requires it for registration. I used the street address of the Stichting NixOS Foundation found on the Netherland's KVK. I also updated the host for the download from sw.blackmagicdesign.com to sw.cloud.blackmagicdesign.com as blackmagic changed their downloads domain
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I ran a test build on all (3) of my machines and davinci-resolve now successfully compiles on them with this diff applied. I am not sure how to run the nixpkg tests for this package, so if someone could help with that, that would be great
+
+fixes #242091
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246074
+base-commit: 850c828230fa6e5d8079594e1b1c823ae4cc6a6c
