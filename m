@@ -1,20 +1,30 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "inyourfoss" <inyourfoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibcLocales: locale-archive not reproducible
-Date: Sat, 29 Jul 2023 13:48:09 +0000
-Message-ID: <245360.c1656735391@nixpkgs.nixlore.dev>
-In-Reply-To: <245360@nixpkgs.nixlore.dev>
-References: <245360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alsa-scarlett-gui: fixed desktop entry
+Date: Sat, 29 Jul 2023 15:17:01 +0000
+Message-ID: <245260.rc1278313118@nixpkgs.nixlore.dev>
+In-Reply-To: <245260.rc1273565089@nixpkgs.nixlore.dev>
+References: <245260@nixpkgs.nixlore.dev> <245260.rc1273565089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245360#issuecomment-1656735391
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245260#discussion_r1278313118
+X-GitHub-Login: inyourfoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentoo for example uses the following: https://gitweb.gentoo.org/proj/locale-gen.git/tree/locale-gen
+> diff --git a/pkgs/applications/audio/alsa-scarlett-gui/default.nix b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
+> @@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
+>    sourceRoot = "source/src";
+>    nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
+>    buildInputs = [ gtk4 alsa-lib ];
+> +  postInstall = ''
+> +      sed -Ei "s/(Exec\s?=\s?).*/\1alsa-scarlett-gui\nTryExec=alsa-scarlett-gui/" $out/share/applications/vu.b4.${pname}.desktop
 
-- `--no-archive` for parallel phase
-- `--add-to-archive` for sequential phase
+I will test if the tryexec key can be removed and report back.
 
-Would be nice if upstream glibc did it for us.
+Just to summarize: The most preferred way would be to use substituteInPlace to substitute the line with the Exec key exactly and replace that with the desired line?
+And how would I go about applying the changes? A new PR?
+
+EDIT: 
+TryExec could be removed without compromising funcitonality. So I removed it in the newest commit ef76346c3f74aa58b521372f9fe1cdab9f78137c.
+For more details view my comment below.
