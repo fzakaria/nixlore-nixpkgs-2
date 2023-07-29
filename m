@@ -1,42 +1,48 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "Masanori Ogino" <167209+omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakoune-unwrapped: 2022.10.31 -> 2023.07.29
-Date: Sat, 29 Jul 2023 22:23:22 +0000
-Message-ID: <246107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakoune-unwrapped: 2022.10.31 -> 2023.07.29
+Date: Sat, 29 Jul 2023 22:23:23 +0000
+Message-ID: <246107.patch.94fe86cae928@nixpkgs.nixlore.dev>
+In-Reply-To: <246107@nixpkgs.nixlore.dev>
+References: <246107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246107/commits/94fe86cae928be610d59d6b755571b79444de840
 X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Alongside, mark broken if Clang is used.
+See https://github.com/mawww/kakoune/issues/4944 for details.
 
-This updates Kakoune to the latest release. The [release note](https://github.com/mawww/kakoune/releases/tag/v2023.07.29) and the [change log](https://github.com/mawww/kakoune/compare/v2022.10.31...v2023.07.29) are available.
-
-It also marks the package broken on ~~Darwin~~Clang for now, due to <https://github.com/mawww/kakoune/issues/4944>.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Masanori Ogino <167209+omasanori@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246107
-base-commit: f4fcfd6a0870c8b8b74994de05c48a059f5dbe39
+ pkgs/applications/editors/kakoune/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
+index 77d75eb131ff..68e6136cfdb1 100644
+--- a/pkgs/applications/editors/kakoune/default.nix
++++ b/pkgs/applications/editors/kakoune/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kakoune-unwrapped";
+-  version = "2022.10.31";
++  version = "2023.07.29";
+   src = fetchFromGitHub {
+     repo = "kakoune";
+     owner = "mawww";
+     rev = "v${version}";
+-    sha256 = "sha256-vmzGaGl0KSjseSD/s6DXxvMUTmAle+Iv/ZP9llaFnXk=";
++    sha256 = "sha256-v+TX1fGzhBJvym3lLr8K9pWwwMlf1Lt6EiT1Xl3pRPI=";
+   };
+   makeFlags = [ "debug=no" "PREFIX=${placeholder "out"}" ];
+ 
+@@ -38,5 +38,6 @@ stdenv.mkDerivation rec {
+     mainProgram = "kak";
+     maintainers = with maintainers; [ vrthra srapenne ];
+     platforms = platforms.unix;
++    broken = stdenv.cc.isClang; # https://github.com/mawww/kakoune/issues/4944
+   };
+ }
