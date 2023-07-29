@@ -1,17 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "adminy" <adminy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add boot.initrd.unl0kr
-Date: Fri, 28 Jul 2023 22:40:37 +0000
-Message-ID: <218441.c1656406200@nixpkgs.nixlore.dev>
-In-Reply-To: <218441@nixpkgs.nixlore.dev>
-References: <218441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpiod: 1.6.3 -> 1.6.4
+Date: Sat, 29 Jul 2023 09:13:01 +0000
+Message-ID: <218354.c1656671822@nixpkgs.nixlore.dev>
+In-Reply-To: <218354@nixpkgs.nixlore.dev>
+References: <218354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441#issuecomment-1656406200
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218354#issuecomment-1656671822
+X-GitHub-Login: adminy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The test currently non-deterministically fails, I think due to https://gitlab.com/cherrypicker/unl0kr/-/issues/36 .
-
-https://gitlab.com/cherrypicker/unl0kr/-/issues/36 is now fixed, and after updating this test to use unl0kr 2.0.0, this test now passes. I'll tidy up this PR.
+Any updates on this? Current version is at '2.0.1'.
