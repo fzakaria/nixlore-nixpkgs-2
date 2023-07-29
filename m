@@ -1,27 +1,23 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: init module
-Date: Sat, 29 Jul 2023 08:28:09 +0000
-Message-ID: <245184.rc1278268365@nixpkgs.nixlore.dev>
-In-Reply-To: <245184.rc1273004482@nixpkgs.nixlore.dev>
-References: <245184@nixpkgs.nixlore.dev> <245184.rc1273004482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nextcloud: Fix tests, fix broken webdav url
+Date: Sat, 29 Jul 2023 10:39:50 +0000
+Message-ID: <245357.rc1278283664@nixpkgs.nixlore.dev>
+In-Reply-To: <245357.patch.b0ba7d2406ef@nixpkgs.nixlore.dev>
+References: <245357@nixpkgs.nixlore.dev> <245357.patch.b0ba7d2406ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245184#discussion_r1278268365
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245357#discussion_r1278283664
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/audiobookshelf.nix b/nixos/modules/services/web-apps/audiobookshelf.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +    systemd.services.audiobookshelf = {
-> +      description = "Audiobookshelf is a self-hosted audiobook and podcast server";
-> +
-> +      wantedBy = [ "multi-user.target" ];
-> +      wants = [ "network-online.target" ];
-> +      after = [ "network-online.target" ];
-> +
-> +      serviceConfig = {
+> diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
+> @@ -1,6 +1,6 @@
+>  args@{ nextcloudVersion ? 27, ... }:
+>  (import ../make-test-python.nix ({ pkgs, ...}: let
+> -  username = "custom_admin_username";
+> +  adminuser = "root";
 
-@wietsedv Fair enough. I like using systemd wherever possible over bash, but that's merely personal preference. However, it would be good to use the tmpfiles snippet I mentioned in another comment if you're not going to use `StateDirectory` so that the folder is created at first run.
+Was this perhaps part of your debugging that you accidentally pushed? Apparently the issue was that we need a different URL now for rclone.
+Also, I think that this is somewhat useful, i.e. to have the case tested with a non-standard admin user.
