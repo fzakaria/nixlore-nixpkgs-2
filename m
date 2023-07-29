@@ -1,48 +1,42 @@
-From: "oluceps" <i@oluceps.uk>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maple-font: add ttf autohint type
-Date: Sat, 29 Jul 2023 15:04:13 +0000
-Message-ID: <246061.patch.f2a5e9301edc@nixpkgs.nixlore.dev>
-In-Reply-To: <246061@nixpkgs.nixlore.dev>
-References: <246061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pgvector: 0.1.8 -> 0.2.0
+Date: Sat, 29 Jul 2023 15:05:14 +0000
+Message-ID: <246062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246061/commits/f2a5e9301edc749fa027a414d6345a087d93c67b
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246062
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/maple-font/default.nix | 6 ++++++
- pkgs/top-level/all-packages.nix        | 1 +
- 2 files changed, 7 insertions(+)
+Diff: https://github.com/pgvector/pgvector-python/compare/refs/tags/v0.1.8...v0.2.0
 
-diff --git a/pkgs/data/fonts/maple-font/default.nix b/pkgs/data/fonts/maple-font/default.nix
-index c0ed7122898b..af4746fa2c46 100644
---- a/pkgs/data/fonts/maple-font/default.nix
-+++ b/pkgs/data/fonts/maple-font/default.nix
-@@ -67,6 +67,12 @@ in
-     sha256 = "sha256-4akpZGGth4yZjI5wjO3ZXrXcWNxb7/6YChU7T5fNVKs=";
-     desc = "WOFF2.0";
-   };
-+
-+  autohint = maple-font {
-+    pname = "MapleMono-ttf-autohint";
-+    sha256 = "sha256-rSYIC42Bt+KFgxhwRhXS4sbh4etKYkCOo5nP2J2BHt4=";
-+    desc = "ttf autohint";
-+  };
- }
- 
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c48b73f18c0..6c6386aea3e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5735,6 +5735,7 @@ with pkgs;
-   maple-mono-SC-NF = (callPackage ../data/fonts/maple-font { }).SC-NF;
-   maple-mono-otf = (callPackage ../data/fonts/maple-font { }).opentype;
-   maple-mono-woff2 = (callPackage ../data/fonts/maple-font { }).woff2;
-+  maple-mono-autohint = (callPackage ../data/fonts/maple-font { }).autohint;
- 
-   marl = callPackage ../development/libraries/marl { };
- 
+Changelog: https://github.com/pgvector/pgvector-python/blob/refs/tags/v0.2.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246062
+base-commit: 28482dfd4284560ccf20fb2d9535be326cac8d54
