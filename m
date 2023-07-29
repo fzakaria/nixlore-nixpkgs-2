@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevirt: 0.59.2 -> 1.0.0
-Date: Sat, 29 Jul 2023 08:59:55 +0000
-Message-ID: <243626.merged.1690621195@nixpkgs.nixlore.dev>
-In-Reply-To: <243626@nixpkgs.nixlore.dev>
-References: <243626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu-ea: 3702 -> 3783, yuzu-mainline: 1475 -> 1513
+Date: Sat, 29 Jul 2023 11:06:00 +0000
+Message-ID: <243777.c1656706042@nixpkgs.nixlore.dev>
+In-Reply-To: <243777@nixpkgs.nixlore.dev>
+References: <243777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243626
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243777#issuecomment-1656706042
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d5269b304ad402a64ccd447c82e683198f15934.
+We already do it without that PR.
