@@ -1,23 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "yochai" <yochai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pytorch on darwin with GPU (MPS) support
-Date: Sat, 29 Jul 2023 14:11:44 +0000
-Message-ID: <243868.c1656739674@nixpkgs.nixlore.dev>
-In-Reply-To: <243868@nixpkgs.nixlore.dev>
-References: <243868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn-webview: init at 1.1.2
+Date: Sat, 29 Jul 2023 15:06:21 +0000
+Message-ID: <243740.c1656749786@nixpkgs.nixlore.dev>
+In-Reply-To: <243740@nixpkgs.nixlore.dev>
+References: <243740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243868#issuecomment-1656739674
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243740#issuecomment-1656749786
+X-GitHub-Login: yochai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still trying to get it working. Tried adding the `USE_MPS` flag but it still results without MPS support; I think the build script uses `xcrun` to sort out some SDK path business, which fails to find the MPSGraph framework, and disables MPS:
-
-```
-bash: line 1: xcrun: command not found
--- MPS: unable to get MacOS sdk version
--- MPSGraph framework not found
-```
-
-https://github.com/pytorch/pytorch/blob/1da41157028ee8224e456f6fab18bc22fa2637fe/CMakeLists.txt#L99
+I can't test it, can you ask someone else to review it ?
