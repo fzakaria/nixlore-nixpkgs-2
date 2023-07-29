@@ -1,15 +1,19 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ns-usbloader: init at 7.0
-Date: Sat, 29 Jul 2023 20:43:22 +0000
-Message-ID: <245931.c1656880809@nixpkgs.nixlore.dev>
-In-Reply-To: <245931@nixpkgs.nixlore.dev>
-References: <245931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jcef: 654 -> 672
+Date: Sat, 29 Jul 2023 20:58:42 +0000
+Message-ID: <245717.r1553440415@nixpkgs.nixlore.dev>
+In-Reply-To: <245717@nixpkgs.nixlore.dev>
+References: <245717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245931#issuecomment-1656880809
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245717#pullrequestreview-1553440415
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All lights green. This PR should be ready for merging now :)
+Approved.
+
+Works
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
