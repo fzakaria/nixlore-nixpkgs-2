@@ -1,39 +1,71 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maple-font: 6.3 -> 6.4
-Date: Sat, 29 Jul 2023 15:04:11 +0000
-Message-ID: <246061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maple-font: 6.3 -> 6.4
+Date: Sat, 29 Jul 2023 15:04:12 +0000
+Message-ID: <246061.patch.a94a0cbdff84@nixpkgs.nixlore.dev>
+In-Reply-To: <246061@nixpkgs.nixlore.dev>
+References: <246061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246061/commits/a94a0cbdff84ce20495d697d49dcef7c2ec8bef7
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/subframe7536/maple-font/releases/tag/v6.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246061
-base-commit: 9664ef8cc7efadd4d21d633394562c6a22583aa1
+ pkgs/data/fonts/maple-font/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/data/fonts/maple-font/default.nix b/pkgs/data/fonts/maple-font/default.nix
+index 3c870abab6ad..c0ed7122898b 100644
+--- a/pkgs/data/fonts/maple-font/default.nix
++++ b/pkgs/data/fonts/maple-font/default.nix
+@@ -9,7 +9,7 @@ let
+     rec{
+ 
+       inherit pname desc;
+-      version = "6.3";
++      version = "6.4";
+       src = fetchurl {
+         url = "https://github.com/subframe7536/Maple-font/releases/download/v${version}/${pname}.zip";
+         inherit sha256;
+@@ -39,32 +39,32 @@ let
+ in
+ {
+   Mono = maple-font {
+-    pname = "MapleMono";
+-    sha256 = "sha256-Ap4OwP/QGFz9+xn12rekia1/pwRxZvv+H+ZmZiXcxcY=";
+-    desc = "monospace";
++    pname = "MapleMono-ttf";
++    sha256 = "sha256-a06JLIP5aVb9SeEz6kw+LqKy0ydCgaUlPDFWA2Y0G8Q=";
++    desc = "monospace TrueType";
+   };
+ 
+   NF = maple-font {
+     pname = "MapleMono-NF";
+-    sha256 = "sha256-WZHFQRG+81TF5YgOT249c8VA8vAvYowiQx/pqsDuJ4o=";
++    sha256 = "sha256-fy+hdUYZDW5nkMVirhkmys3tIkWezPDrlpNxnRMl4WU=";
+     desc = "Nerd Font";
+   };
+ 
+   SC-NF = maple-font {
+     pname = "MapleMono-SC-NF";
+-    sha256 = "sha256-26odkmMljEwstRywDYJ7Dst5pfOXrtQTcrFFxbRwHcA=";
++    sha256 = "sha256-SbXWkrpLJUrq+Jt1h3GBP9md5TbYpPchdiR0oEDMAgY=";
+     desc = "Nerd Font SC";
+   };
+ 
+   opentype = maple-font {
+     pname = "MapleMono-otf";
+-    sha256 = "sha256-u2IuymjiosoSbdIW7h2QalagTI+eDMRSuhLgXy5RdRA=";
++    sha256 = "sha256-fwfFlNbaWXFCjcno7NK3dZqAzsHLh9rdGkSq26xc9qw=";
+     desc = "OpenType";
+   };
+ 
+   woff2 = maple-font {
+     pname = "MapleMono-woff2";
+-    sha256 = "sha256-iv6Q/aYMlAkhaem8tFWAzqc9mVgWQXghBzcHJz1dg/Y=";
++    sha256 = "sha256-4akpZGGth4yZjI5wjO3ZXrXcWNxb7/6YChU7T5fNVKs=";
+     desc = "WOFF2.0";
+   };
+ }
