@@ -1,17 +1,18 @@
-From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Wed, 26 Jul 2023 12:04:41 +0000
-Message-ID: <216245.c1651673808@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jul 2023 13:44:31 +0000
+Message-ID: <216245.c1656734606@nixpkgs.nixlore.dev>
 In-Reply-To: <216245@nixpkgs.nixlore.dev>
 References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1651673808
-X-GitHub-Login: SimonBrandner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1656734606
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried [updating to the latest version of `howdy`](https://github.com/SimonBrandner/nixpkgs/tree/howdy-update) and it seems it no longer crashes my KDE Lock screen when it cannot unlock
+You're right, it seems like it no longer crashes swaylock either.
 
-Is the issue still present for you all?
+Still unsure whether we should actually go ahead with this module. Opinions?
+Edit: I'll update it anyway in case anyone wants to easily test.
