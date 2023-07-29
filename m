@@ -1,27 +1,26 @@
-From: "patternspandemic" <patternspandemic@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_uxn_2022-10-22_=E2=86=92_2023-07-26?=
-Date: Sat, 29 Jul 2023 05:48:11 +0000
-Message-ID: <245998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dafny: 4.0.0 -> 4.2.0
+Date: Sat, 29 Jul 2023 05:57:22 +0000
+Message-ID: <245958.c1656567922@nixpkgs.nixlore.dev>
+In-Reply-To: <245958@nixpkgs.nixlore.dev>
+References: <245958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245998
-X-GitHub-Login: patternspandemic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245958#issuecomment-1656567922
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: uxn
-- Latest released version: e2e5e865
-- Current version on the unstable channel: 2022-10-22
-- Current version on the stable/release channel: 2022-10-22
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Canot login for now, but I reviewed all the changes, an I consider this ready to merge.
+Thanks for the update!
 
-**Notify maintainers**
-@AndersonTorres @kototama 
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/245998
+Le 29 juillet 2023 00:48:07 GMT+02:00, "ofborg[bot]" ***@***.***> a écrit :
+>@ofborg[bot] requested your review on: NixOS/nixpkgs#245958 dafny: 4.0.0 -&gt; 4.2.0.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/245958#event-9952825561
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>
