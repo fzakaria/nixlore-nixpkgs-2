@@ -1,26 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldid-procursus: init at 2.1.5-procursus7
-Date: Sat, 29 Jul 2023 18:35:24 +0000
-Message-ID: <245131.r1553356925@nixpkgs.nixlore.dev>
-In-Reply-To: <245131@nixpkgs.nixlore.dev>
-References: <245131@nixpkgs.nixlore.dev>
+Subject: Re: glibcLocales: locale-archive not reproducible
+Date: Sat, 29 Jul 2023 19:14:03 +0000
+Message-ID: <245360.c1656842286@nixpkgs.nixlore.dev>
+In-Reply-To: <245360@nixpkgs.nixlore.dev>
+References: <245360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245131#pullrequestreview-1553356925
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245360#issuecomment-1656842286
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> according to [this manpage](https://www.man7.org/linux/man-pages/man1/localedef.1.html), "A locale archive is a memory-mapped file which contains all the system-provided locales" - oh great
 
-Hi !
-
-Thanks for your contribution.
-
-I've left some comments, left me know if this is clear enough.
-
-Don't forget that in the end, there should be 2 commits in this PR:
-
-- 1 for adding your in the maintainers list: `maintainers: add keto`
-- 1 for the rest: `ldid-procursus: init at 2.1.5-procursus7`
+I am totally unsurprised...  glibc is full of these kinds of things... unnecessary use of advanced OS features without forethought for the grief they might cause.
