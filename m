@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/nextcloud: Fix tests, fix broken webdav url
-Date: Sat, 29 Jul 2023 02:21:08 +0000
-Message-ID: <245357.c1656522343@nixpkgs.nixlore.dev>
-In-Reply-To: <245357@nixpkgs.nixlore.dev>
-References: <245357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: Build with Draco support
+Date: Sat, 29 Jul 2023 05:34:34 +0000
+Message-ID: <245535.merged.1690608874@nixpkgs.nixlore.dev>
+In-Reply-To: <245535@nixpkgs.nixlore.dev>
+References: <245535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245357#issuecomment-1656522343
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245535
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @winterqt the Nextcloud tests were broken for me, with error messages of rclone that the webdav endpoint changed. These changes fixes the tests for me :)
+Merged into master as f1468a99463b4e94ff049263e3fda6efd10fe21d.
