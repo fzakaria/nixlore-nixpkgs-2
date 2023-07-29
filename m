@@ -1,15 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bbfc5" <bbfc5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.shellify: add me as a maintainer
-Date: Sat, 29 Jul 2023 22:17:47 +0000
-Message-ID: <246105.closed.1690669067@nixpkgs.nixlore.dev>
-In-Reply-To: <246105@nixpkgs.nixlore.dev>
-References: <246105@nixpkgs.nixlore.dev>
+Subject: Package request: Preload
+Date: Sat, 29 Jul 2023 22:21:19 +0000
+Message-ID: <246106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246105
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246106
+X-GitHub-Login: bbfc5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Project description**
+
+Runs as a daemon and records statistics about usage of programs using Markov chains; files of more frequently-used programs are, during a computer's spare time, loaded into memory.
+
+**Metadata**
+
+* homepage URL: https://sourceforge.net/projects/preload/
+* source URL: https://sourceforge.net/projects/preload/
+* license: gpl2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246106
