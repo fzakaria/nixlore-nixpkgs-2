@@ -1,45 +1,17 @@
-From: "MarSoft" <MarSoft@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cura needs updated to 5.1
-Date: Sun, 09 Jul 2023 18:59:51 +0000
-Message-ID: <186570.c1627797219@nixpkgs.nixlore.dev>
-In-Reply-To: <186570@nixpkgs.nixlore.dev>
-References: <186570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.orval: init at 6.9.6
+Date: Sat, 29 Jul 2023 23:29:03 +0000
+Message-ID: <186921.c1656957565@nixpkgs.nixlore.dev>
+In-Reply-To: <186921@nixpkgs.nixlore.dev>
+References: <186921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186570#issuecomment-1627797219
-X-GitHub-Login: MarSoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186921#issuecomment-1656957565
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's how I solved this issue for myself: I use `AppImage`-based version of Cura with a wrapper. Here's a snipped from my `configuration.nix`:
+> @tfc Please consider squashing and merging for PRs like this in the future, there's no point in having commits like [8ba9b8b](https://github.com/NixOS/nixpkgs/commit/8ba9b8bed612b9624d0cc03b532a879aebc2b7ce) and [f46c967](https://github.com/NixOS/nixpkgs/commit/f46c9675a40e2d75bfbdee458a73f38f855d8c3d) in master. Thanks!
 
-```
-...
-  environment.systemPackages = with pkgs; [
-    ...
-    (let cura5 = appimageTools.wrapType2 rec {
-      name = "cura5";
-      version = "5.4.0";
-      src = fetchurl {
-        url = "https://github.com/Ultimaker/Cura/releases/download/${version}/UltiMaker-Cura-${version}-linux-modern.AppImage";
-        hash = "sha256-QVv7Wkfo082PH6n6rpsB79st2xK2+Np9ivBg/PYZd74=";
-      };
-      extraPkgs = pkgs: with pkgs; [ ];
-    }; in writeScriptBin "cura" ''
-      #! ${pkgs.bash}/bin/bash
-      # AppImage version of Cura loses current working directory and treats all paths relateive to $HOME.
-      # So we convert each of the files passed as argument to an absolute path.
-      # This fixes use cases like `cd /path/to/my/files; cura mymodel.stl anothermodel.stl`.
-      args=()
-      for a in "$@"; do
-        if [ -e "$a" ]; then
-          a="$(realpath "$a")"
-        fi
-        args+=("$a")
-      done
-      exec "${cura5}/bin/cura5" "''${args[@]}"
-    '')
-    ...
-  ];
-```
+Why did nobody acknowledge this? It totally breaks `git blame`.
