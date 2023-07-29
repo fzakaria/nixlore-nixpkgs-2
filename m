@@ -1,17 +1,23 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] docker_24: init at 24.0.5
-Date: Thu, 27 Jul 2023 14:04:35 +0000
-Message-ID: <225309.r1549934776@nixpkgs.nixlore.dev>
-In-Reply-To: <225309@nixpkgs.nixlore.dev>
-References: <225309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] texlive: generate bin containers from tlpdb
+Date: Sat, 29 Jul 2023 16:14:13 +0000
+Message-ID: <225503.rc1278317673@nixpkgs.nixlore.dev>
+In-Reply-To: <225503.rc1264561396@nixpkgs.nixlore.dev>
+References: <225503@nixpkgs.nixlore.dev> <225503.rc1264561396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225309#pullrequestreview-1549934776
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503#discussion_r1278317673
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -126,7 +127,7 @@ in (buildEnv {
+>        rm "$link"
+>        makeWrapper "$target" "$link" \
+>          --inherit-argv0 \
+> -        --prefix PATH : "${lib.makeBinPath [ coreutils gawk ]}:$out/bin" \
+> +        --prefix PATH : "${lib.makeBinPath (lib.optional needsGhostscript ghostscript)}:$out/bin" \
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Updated with coreutils, awk, grep, sed, please check that it looks ok!
