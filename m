@@ -1,17 +1,15 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.20.1 -> 1.20.2
-Date: Sat, 29 Jul 2023 20:41:54 +0000
-Message-ID: <245988.r1553428299@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jul 2023 20:42:05 +0000
+Message-ID: <245988.merged.1690663325@nixpkgs.nixlore.dev>
 In-Reply-To: <245988@nixpkgs.nixlore.dev>
 References: <245988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245988#pullrequestreview-1553428299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245988
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Merged into master as 4ef56e5d516755417f046e2d4c809d1666e64d3c.
