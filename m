@@ -1,25 +1,42 @@
-From: "bbfc5" <bbfc5@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Preload
-Date: Sat, 29 Jul 2023 22:21:19 +0000
-Message-ID: <246106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakoune-unwrapped: 2022.10.31 -> 2023.07.29
+Date: Sat, 29 Jul 2023 22:23:22 +0000
+Message-ID: <246107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246106
-X-GitHub-Login: bbfc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246107
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-Runs as a daemon and records statistics about usage of programs using Markov chains; files of more frequently-used programs are, during a computer's spare time, loaded into memory.
+This updates Kakoune to the latest release. The [release note](https://github.com/mawww/kakoune/releases/tag/v2023.07.29) and the [change log](https://github.com/mawww/kakoune/compare/v2022.10.31...v2023.07.29) are available.
 
-**Metadata**
+It also marks the package broken on ~~Darwin~~Clang for now, due to <https://github.com/mawww/kakoune/issues/4944>.
 
-* homepage URL: https://sourceforge.net/projects/preload/
-* source URL: https://sourceforge.net/projects/preload/
-* license: gpl2
-* platforms: linux
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/246106
+GitHub: https://github.com/NixOS/nixpkgs/pull/246107
+base-commit: f4fcfd6a0870c8b8b74994de05c48a059f5dbe39
