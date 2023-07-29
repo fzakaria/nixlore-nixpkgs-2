@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyschlage: 2023.6.0 -> 2023.7.0
-Date: Sat, 29 Jul 2023 00:36:34 +0000
-Message-ID: <245945.merged.1690590994@nixpkgs.nixlore.dev>
-In-Reply-To: <245945@nixpkgs.nixlore.dev>
-References: <245945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-homewizard-energy: 2.0.1 -> 2.0.2
+Date: Sat, 29 Jul 2023 00:37:06 +0000
+Message-ID: <245948.r1553131273@nixpkgs.nixlore.dev>
+In-Reply-To: <245948@nixpkgs.nixlore.dev>
+References: <245948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245948#pullrequestreview-1553131273
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f58ecb853e690232b562f08a7b108fdfd58860ee.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
