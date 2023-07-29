@@ -1,68 +1,40 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbcl: 2.3.6 -> 2.3.7
-Date: Sat, 29 Jul 2023 17:21:18 +0000
-Message-ID: <246077.patch.86af9428d3da@nixpkgs.nixlore.dev>
-In-Reply-To: <246077@nixpkgs.nixlore.dev>
-References: <246077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] commit-mono: init at 1.132
+Date: Sat, 29 Jul 2023 17:26:45 +0000
+Message-ID: <246078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246077/commits/86af9428d3da0cedc078cc2cd75a2789c6005559
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246078
+X-GitHub-Login: yoav-lavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/sbcl/2.x.nix |  8 ++++----
- pkgs/top-level/all-packages.nix         | 10 +++++-----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/sbcl/2.x.nix b/pkgs/development/compilers/sbcl/2.x.nix
-index 493186389f5e..8fcb1c7c043a 100644
---- a/pkgs/development/compilers/sbcl/2.x.nix
-+++ b/pkgs/development/compilers/sbcl/2.x.nix
-@@ -22,13 +22,13 @@ let
-     # The loosely held nixpkgs convention for SBCL is to keep the last two
-     # versions.
-     # https://github.com/NixOS/nixpkgs/pull/200994#issuecomment-1315042841
--    "2.3.5" = {
--      sha256 = "sha256-ickHIM+dBdvNkNaQ44GiUUwPGAcVng1yIiIMWowtUYY=";
--    };
--
-     "2.3.6" = {
-       sha256 = "sha256-tEFMpNmnR06NiE19YyN+LynvRZ39WoSEJKnD+lUdGbk=";
-     };
-+
-+    "2.3.7" = {
-+      sha256 = "sha256-aYFE+4BaMZGaYQ3pmauYOR1S62mK2qjKGbKPxu0Nmfc=";
-+    };
-   };
- 
- in with versionMap.${version};
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc92464f3cd7..844b1da83e25 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25688,17 +25688,17 @@ with pkgs;
-     pkg = callPackage ../development/compilers/sbcl/bootstrap.nix {};
-     faslExt = "fasl";
-   };
--  sbcl_2_3_5 = wrapLisp {
--    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.5"; };
-+  sbcl_2_3_6 = wrapLisp {
-+    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.6"; };
-     faslExt = "fasl";
-     flags = [ "--dynamic-space-size" "3000" ];
-   };
--  sbcl_2_3_6 = wrapLisp {
--    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.6"; };
-+  sbcl_2_3_7 = wrapLisp {
-+    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.7"; };
-     faslExt = "fasl";
-     flags = [ "--dynamic-space-size" "3000" ];
-   };
--  sbcl = sbcl_2_3_6;
-+  sbcl = sbcl_2_3_7;
- 
-   sbclPackages = recurseIntoAttrs sbcl.pkgs;
- 
+commit-mono: init at 1.132
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246078
+base-commit: 463935ed8f5ab8cdea507c696e986dcd6c703bd1
