@@ -1,32 +1,71 @@
-From: "Maxime Brunet" <max@brnt.mx>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solo2-cli: fix zsh completion
-Date: Sat, 29 Jul 2023 23:16:51 +0000
-Message-ID: <246113.patch.135b79b95463@nixpkgs.nixlore.dev>
-In-Reply-To: <246113@nixpkgs.nixlore.dev>
-References: <246113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] engage: install shell completions
+Date: Sat, 29 Jul 2023 23:18:59 +0000
+Message-ID: <246090.rc1278460127@nixpkgs.nixlore.dev>
+In-Reply-To: <246090.rc1278459123@nixpkgs.nixlore.dev>
+References: <246090@nixpkgs.nixlore.dev> <246090.rc1278459123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246113/commits/135b79b95463e62b1e1db9132b9dbaf79af2f13b
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246090#discussion_r1278460127
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/solo2-cli/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/engage/default.nix b/pkgs/tools/misc/engage/default.nix
+> @@ -1,4 +1,5 @@
+>  { lib
+> +, pkgs
 
-diff --git a/pkgs/tools/security/solo2-cli/default.nix b/pkgs/tools/security/solo2-cli/default.nix
-index ea4b05b79a03..1580b946e71e 100644
---- a/pkgs/tools/security/solo2-cli/default.nix
-+++ b/pkgs/tools/security/solo2-cli/default.nix
-@@ -33,7 +33,8 @@ rustPlatform.buildRustPackage rec {
- 
-   postInstall = ''
-     install -D 70-solo2.rules $out/lib/udev/rules.d/70-solo2.rules
--    installShellCompletion target/*/release/solo2.{bash,fish,zsh}
-+    installShellCompletion target/*/release/solo2.{bash,fish}
-+    installShellCompletion --zsh target/*/release/_solo2
-   '';
- 
-   doCheck = true;
+```diff
+--- a/pkgs/tools/misc/engage/default.nix
++++ b/pkgs/tools/misc/engage/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, pkgs
+ , rustPlatform
+ , fetchgit
+ }:
+@@ -20,7 +19,7 @@ rustPlatform.buildRustPackage {
+
+   cargoHash = "sha256-+4uqC0VoBSmkS9hYC1lzWeJmK873slZT04TljHPE+Eo=";
+
+-  nativeBuildInputs = with pkgs; [
++  nativeBuildInputs = [
+     installShellFiles
+   ];
+```
+gives me
+```
+$ nix shell .#engage
+warning: Git tree '/home/charles/science/nix/nixpkgs' is dirty
+error:
+       … while evaluating a branch condition
+
+         at /nix/store/mx1wcv20iqwcfchb8p6d4hhnhrg9jqhj-source/lib/customisation.nix:173:8:
+
+          172|
+          173|     in if missingArgs == [] then makeOverridable f allArgs else abort error;
+             |        ^
+          174|
+
+       … while calling the 'attrNames' builtin
+
+         at /nix/store/mx1wcv20iqwcfchb8p6d4hhnhrg9jqhj-source/lib/customisation.nix:133:21:
+
+          132|       # wouldn't be passed to it
+          133|       missingArgs = lib.attrNames
+             |                     ^
+          134|         # Filter out arguments that have a default value
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: undefined variable 'installShellFiles'
+
+       at /nix/store/mx1wcv20iqwcfchb8p6d4hhnhrg9jqhj-source/pkgs/tools/misc/engage/default.nix:23:5:
+
+           22|   nativeBuildInputs = [
+           23|     installShellFiles
+             |     ^
+           24|   ];
+```
