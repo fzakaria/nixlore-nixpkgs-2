@@ -1,40 +1,34 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Simplify hibernate test
-Date: Sat, 29 Jul 2023 18:24:16 +0000
-Message-ID: <246084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/systemd: Add util-linux to systemd-mkswap's path
+Date: Sat, 29 Jul 2023 18:24:17 +0000
+Message-ID: <246084.patch.7a3730f90153@nixpkgs.nixlore.dev>
+In-Reply-To: <246084@nixpkgs.nixlore.dev>
+References: <246084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246084/commits/7a3730f90153d136709069d28e2b131f622a2012
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This isn't *exactly* a prerequisite for #243242, but it's closely related. With systemd 254, hibernation will now require us to set `boot.resumeDevice` when we're not EFI booting. I took the opportunity to greatly simplify the test now that we can use `useNixStoreImage` to avoid 9p altogether.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246084
-base-commit: 899b60de3f74855def7dc4710444994031494aa4
+ nixos/modules/system/boot/systemd.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 9557cf45d562..ac55461107fb 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -597,6 +597,11 @@ in
+       # drop-in in /etc, it does apply.
+       overrideStrategy = "asDropin";
+     };
++    systemd.services."systemd-mkswap@" = {
++      restartIfChanged = false;
++      path = [ pkgs.util-linux ];
++      overrideStrategy = "asDropin";
++    };
+     systemd.services.systemd-random-seed.restartIfChanged = false;
+     systemd.services.systemd-remount-fs.restartIfChanged = false;
+     systemd.services.systemd-update-utmp.restartIfChanged = false;
