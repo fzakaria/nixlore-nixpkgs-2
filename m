@@ -1,40 +1,65 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clapboard: init at 0.1.1
-Date: Sat, 29 Jul 2023 16:50:03 +0000
-Message-ID: <246072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clapboard: init at 0.1.1
+Date: Sat, 29 Jul 2023 16:50:04 +0000
+Message-ID: <246072.patch.d3158be89ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <246072@nixpkgs.nixlore.dev>
+References: <246072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246072/commits/d3158be89ba3b174c3a903add83fb35603b97da1
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/bjesus/clapboard
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246072
-base-commit: 6a1255d2d08bdcefbcf58f5ef4e0ff8acb5095ad
+ pkgs/tools/wayland/clapboard/default.nix | 26 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/wayland/clapboard/default.nix
+
+diff --git a/pkgs/tools/wayland/clapboard/default.nix b/pkgs/tools/wayland/clapboard/default.nix
+new file mode 100644
+index 000000000000..151675bf3caf
+--- /dev/null
++++ b/pkgs/tools/wayland/clapboard/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "clapboard";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "bjesus";
++    repo = "clapboard";
++    rev = "v${version}";
++    hash = "sha256-/4HBhsW2C3xYzKVw9TuSj8b7LdirWbNg4OxLm/ebf40=";
++  };
++
++  cargoHash = "sha256-bq+r2J2lhhZKTEV69OnsXiAGKspOZ0kF0q2hDnbIXn8=";
++
++  meta = with lib; {
++    description = "Wayland clipboard manager that will make you clap";
++    homepage = "https://github.com/bjesus/clapboard";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dit7ya ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aab96ffb2ac2..73f96bd00580 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4478,6 +4478,8 @@ with pkgs;
+ 
+   chopchop = callPackage ../tools/security/chopchop { };
+ 
++  clapboard = callPackage ../tools/wayland/clapboard { };
++
+   cliphist = callPackage ../tools/wayland/cliphist { };
+ 
+   clipman = callPackage ../tools/wayland/clipman { };
