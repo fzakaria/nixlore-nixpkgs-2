@@ -1,40 +1,37 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vdrPlugins: update 2023-07
-Date: Sat, 29 Jul 2023 12:22:49 +0000
-Message-ID: <246036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vdrPlugins.softhddevice: 1.10.3 -> 1.11.1
+Date: Sat, 29 Jul 2023 12:22:50 +0000
+Message-ID: <246036.patch.dc617c662350@nixpkgs.nixlore.dev>
+In-Reply-To: <246036@nixpkgs.nixlore.dev>
+References: <246036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246036/commits/dc617c662350c026fade3b0561e43314f0a56da6
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update all packages of vdrPlugins and added nopacity.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246036
-base-commit: 84c3cd84614b280de94ebc27c5c71829e887faaa
+ pkgs/applications/video/vdr/softhddevice/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/vdr/softhddevice/default.nix b/pkgs/applications/video/vdr/softhddevice/default.nix
+index b0ea1b04c258..1be01e63fc58 100644
+--- a/pkgs/applications/video/vdr/softhddevice/default.nix
++++ b/pkgs/applications/video/vdr/softhddevice/default.nix
+@@ -12,12 +12,12 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "vdr-softhddevice";
+-  version = "1.10.3";
++  version = "1.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ua0lnj";
+     repo = "vdr-plugin-softhddevice";
+-    sha256 = "sha256-iuQ6ZHPrtIQzEqHYrLibZ8uOOwNqMbWYCD5plDQcBZg=";
++    sha256 = "sha256-+itSxkyst/KJzyT8ALJkCKumrHHKiWfnvikonwexgnc=";
+     rev = "v${version}";
+   };
+ 
