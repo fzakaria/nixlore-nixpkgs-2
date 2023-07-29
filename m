@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: fix initrd-fstab generation for bind mounts
-Date: Sat, 15 Jul 2023 17:41:51 +0000
-Message-ID: <185089.c1636838380@nixpkgs.nixlore.dev>
-In-Reply-To: <185089@nixpkgs.nixlore.dev>
-References: <185089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intelmetool: 4.14 -> 4.19
+Date: Sat, 29 Jul 2023 01:06:41 +0000
+Message-ID: <185513.closed.1690592801@nixpkgs.nixlore.dev>
+In-Reply-To: <185513@nixpkgs.nixlore.dev>
+References: <185513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185089#issuecomment-1636838380
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185513
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Oh whoa they fixed it upstream. That's awesome
+Closed without merging.
