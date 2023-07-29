@@ -1,35 +1,75 @@
 From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add antonmosich
-Date: Sat, 29 Jul 2023 14:37:10 +0000
-Message-ID: <246058.patch.d6c210d1c49f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qcal: init at 0.9.1
+Date: Sat, 29 Jul 2023 14:37:11 +0000
+Message-ID: <246058.patch.ad02936be1d7@nixpkgs.nixlore.dev>
 In-Reply-To: <246058@nixpkgs.nixlore.dev>
 References: <246058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246058/commits/d6c210d1c49f091e87f054876bd752059dec1b7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246058/commits/ad02936be1d79dedea64dc8c202308c7df1b899e
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/networking/qcal/default.nix | 36 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/networking/qcal/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3c99e7299e07..4ca122b6ced0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1198,6 +1198,12 @@
-     githubId = 20933385;
-     name = "Anton Latukha";
-   };
-+  antonmosich = {
-+    email = "anton@mosich.at";
-+    github = "antonmosich";
-+    githubId = 27223336;
-+    name = "Anton Mosich";
+diff --git a/pkgs/tools/networking/qcal/default.nix b/pkgs/tools/networking/qcal/default.nix
+new file mode 100644
+index 000000000000..efb06fd1be6d
+--- /dev/null
++++ b/pkgs/tools/networking/qcal/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildGoModule
++, fetchFromSourcehut
++}:
++
++buildGoModule rec {
++  pname = "qcal";
++  version = "0.9.1";
++  src = fetchFromSourcehut {
++    owner = "~psic4t";
++    repo = "qcal";
++    rev = version;
++    hash = "sha256-Rj806cKCFxWB8X4EiKvyZ5/xACw+VVbo9hv8AJiB0S4=";
 +  };
-   antono = {
-     email = "self@antono.info";
-     github = "antono";
++  vendorHash = "sha256-ntpSj3Ze7n1sMIMojaESi4tQtx+mrA0aiv3+MQetjZI=";
++
++  # Replace "config-sample.json" in error message with the absolute path
++  # to that config file in the nix store
++  preBuild = ''
++    substituteInPlace helpers.go \
++      --replace " config-sample.json " " $out/share/config-sample.json "
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share
++    cp config-sample.json $out/share/
++  '';
++
++  meta = with lib; {
++    description = "CLI calendar application for CalDAV servers written in Go";
++    homepage = "https://git.sr.ht/~psic4t/qcal";
++    license = licenses.gpl3;
++    mainProgram = "qcal";
++    maintainers = with maintainers; [ antonmosich ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ed1020bb6e1..45d223efb49e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26948,6 +26948,8 @@ with pkgs;
+ 
+   radicale = radicale3;
+ 
++  qcal = callPackage ../tools/networking/qcal/default.nix { };
++
+   rake = callPackage ../development/tools/build-managers/rake { };
+ 
+   rakkess = callPackage ../development/tools/rakkess { };
