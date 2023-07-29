@@ -1,43 +1,71 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc-wrapper: omit adding `-D_FORTIFY_SOURCE` if it would cause redefinition
-Date: Sat, 29 Jul 2023 16:07:32 +0000
-Message-ID: <246067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc-wrapper: omit adding -D_FORTIFY_SOURCE if it would cause redefinition
+Date: Sat, 29 Jul 2023 16:07:33 +0000
+Message-ID: <246067.patch.8edad151748a@nixpkgs.nixlore.dev>
+In-Reply-To: <246067@nixpkgs.nixlore.dev>
+References: <246067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246067/commits/8edad151748a923c198b7671d9291c5725c46cdb
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-See discussion in #224822 regarding annoying redefinition warnings it caused. This is the simplest of my proposed options.
-
-This shouldn't actually change behaviour as the way `hardeningCFlags` are currently *prepended* to supplied params, the caller-supplied value will win anyway, but in omitting our definition, we'll avoid annoying (and potentially fatal) warnings.
-
-Tested against #217390 successfully, nixos x86_64.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this shouldn't actually change behaviour as the way hardeningCFlags
+are currently *prepended* to supplied params, the caller-supplied
+value will win anyway, but in omitting our definition, we'll avoid
+annoying (and potentially fatal) warnings
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246067
-base-commit: 72337d103b419b4a1b0d684de5e74e403adfc963
+ .../build-support/cc-wrapper/add-hardening.sh | 37 +++++++++++--------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+index 07ac6737f39d..a878c96207b3 100644
+--- a/pkgs/build-support/cc-wrapper/add-hardening.sh
++++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
+@@ -46,22 +46,29 @@ fi
+ for flag in "${!hardeningEnableMap[@]}"; do
+   case $flag in
+     fortify | fortify3)
+-      # Use -U_FORTIFY_SOURCE to avoid warnings on toolchains that explicitly
+-      # set -D_FORTIFY_SOURCE=0 (like 'clang -fsanitize=address').
+-      hardeningCFlags+=('-O2' '-U_FORTIFY_SOURCE')
+-      case $flag in
+-        fortify)
+-          if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling fortify >&2; fi
+-          hardeningCFlags+=('-D_FORTIFY_SOURCE=2')
+-        ;;
+-        fortify3)
+-          if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling fortify3 >&2; fi
+-          hardeningCFlags+=('-D_FORTIFY_SOURCE=3')
+-        ;;
+-        *)
+-          # Ignore unsupported.
++      if [[ " ${params[*]} " =~ " -D_FORTIFY_SOURCE=" ]]; then
++        # because hardeningCFlags are always *prepended* to supplied params, a
++        # supplied -D_FORTIFY_SOURCE= will override our value anyway, so skip
++        # adding ours here to avoid the redefinition warning (fatal if -Werror)
++        if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: NOT enabling fortify: already present in params >&2; fi
++      else
++        # Use -U_FORTIFY_SOURCE to avoid warnings on toolchains that explicitly
++        # set -D_FORTIFY_SOURCE=0 (like 'clang -fsanitize=address').
++        hardeningCFlags+=('-O2' '-U_FORTIFY_SOURCE')
++        case $flag in
++          fortify)
++            if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling fortify >&2; fi
++            hardeningCFlags+=('-D_FORTIFY_SOURCE=2')
+           ;;
+-      esac
++          fortify3)
++            if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling fortify3 >&2; fi
++            hardeningCFlags+=('-D_FORTIFY_SOURCE=3')
++          ;;
++          *)
++            # Ignore unsupported.
++            ;;
++        esac
++      fi
+       ;;
+     stackprotector)
+       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling stackprotector >&2; fi
