@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
-Date: Sat, 29 Jul 2023 12:22:27 +0000
-Message-ID: <226734.c1656718708@nixpkgs.nixlore.dev>
-In-Reply-To: <226734@nixpkgs.nixlore.dev>
-References: <226734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owmods-cli: init at 0.10.0
+Date: Sat, 29 Jul 2023 15:12:01 +0000
+Message-ID: <226771.c1656755546@nixpkgs.nixlore.dev>
+In-Reply-To: <226771@nixpkgs.nixlore.dev>
+References: <226771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#issuecomment-1656718708
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771#issuecomment-1656755546
+X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cbourjau Are you still planning to finish this up?
+Sorry for the delay, and sure! I will also update the version to 0.10.0. Should I rename this PR to include the version change? Also, do you have any tips on how to automate the version changes? Because we are having releases almost in a weekly basis at this point.
