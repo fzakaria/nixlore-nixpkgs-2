@@ -1,40 +1,46 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "Philipp Mildenberger" <philipp@mildenberger.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] java-language-server: 0.2.38 -> 0.2.46
-Date: Sat, 29 Jul 2023 12:45:21 +0000
-Message-ID: <246040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] java-language-server: 0.2.38 -> 0.2.46
+Date: Sat, 29 Jul 2023 12:45:22 +0000
+Message-ID: <246040.patch.2bb11b1c6268@nixpkgs.nixlore.dev>
+In-Reply-To: <246040@nixpkgs.nixlore.dev>
+References: <246040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246040/commits/2bb11b1c626826f5a3a575d6a46ed1ad22412cb4
 X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Currently the version on master is broken, this update should make sure that it compiles again
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246040
-base-commit: 037a0529fd0088e6de5e41a2fb2548985987701e
+ .../tools/java/java-language-server/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/java/java-language-server/default.nix b/pkgs/development/tools/java/java-language-server/default.nix
+index cffd77a63e10..d1f050f326f1 100644
+--- a/pkgs/development/tools/java/java-language-server/default.nix
++++ b/pkgs/development/tools/java/java-language-server/default.nix
+@@ -12,19 +12,19 @@ let
+ in
+ maven.buildMavenPackage rec {
+   pname = "java-language-server";
+-  version = "0.2.38";
++  version = "0.2.46";
+ 
+   src = fetchFromGitHub {
+     owner = "georgewfraser";
+     repo = pname;
+     # commit hash is used as owner sometimes forgets to set tags. See https://github.com/georgewfraser/java-language-server/issues/104
+-    rev = "1dfdc54d1f1e57646a0ec9c0b3f4a4f094bd9f17";
+-    sha256 = "sha256-zkbl/SLg09XK2ZhJNzWEtvFCQBRQ62273M/2+4HV1Lk=";
++    rev = "d7f4303cd233cdad84daffbb871dd4512a2c8da2";
++    sha256 = "sha256-BIcfwz+pLQarnK8XBPwDN2nrdvK8xqUo0XFXk8ZV/h0=";
+   };
+ 
+   mvnFetchExtraArgs.dontConfigure = true;
+   mvnParameters = "-DskipTests";
+-  mvnHash = "sha256-XhAqd67RtETd9XvqbiEuTOwPUsUtoLkhXy2Dde7NLTo=";
++  mvnHash = "sha256-2uthmSjFQ43N5lgV11DsxuGce+ZptZsmRLTgjDo0M2w=";
+ 
+   nativeBuildInputs = [ jdk makeWrapper ];
+ 
