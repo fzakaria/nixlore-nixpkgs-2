@@ -1,39 +1,84 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "locochoco" <ivanrwpf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] owmods-gui: init at 0.10.0
-Date: Sat, 29 Jul 2023 22:40:52 +0000
-Message-ID: <246111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] owmods-gui: init at 0.10.0
+Date: Sat, 29 Jul 2023 22:40:53 +0000
+Message-ID: <246111.patch.5c897dc1c5a3@nixpkgs.nixlore.dev>
+In-Reply-To: <246111@nixpkgs.nixlore.dev>
+References: <246111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246111/commits/5c897dc1c5a38952dd1cc838396759b9f7b2adbb
 X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-The [GUI version of the mod manager](https://github.com/ow-mods/ow-mod-man/tree/main/owmods_gui) for [Outer Wilds Mod Loader](https://github.com/ow-mods/owml).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246111
-base-commit: 397b1733f45dc601e82ab9e13d5d427167fc284e
+ pkgs/applications/misc/owmods-gui/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/misc/owmods-gui/default.nix
+
+diff --git a/pkgs/applications/misc/owmods-gui/default.nix b/pkgs/applications/misc/owmods-gui/default.nix
+new file mode 100644
+index 000000000000..1067ba15075b
+--- /dev/null
++++ b/pkgs/applications/misc/owmods-gui/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv
++, lib
++, dpkg
++, fetchurl
++, autoPatchelfHook
++, glib-networking
++, openssl_1_1
++, webkitgtk
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  name = "owmods-gui";
++  version = "0.10.0";
++
++  src = fetchurl {
++    url = "https://github.com/ow-mods/ow-mod-man/releases/download/gui_v${version}/outer-wilds-mod-manager_${version}_amd64.deb";
++    hash = "sha256-a9H9hVdCaqZA7yhdr2NQ/FGFWA45wtqxt+8CV7p5+sw=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++  ];
++
++  buildInputs = [
++    glib-networking
++    openssl_1_1
++    webkitgtk
++    wrapGAppsHook
++  ];
++
++  unpackCmd = "dpkg-deb -x $curSrc source";
++
++  installPhase = "mv usr $out";
++  meta = with lib; {
++    description = "GUI version of the mod manager for Outer Wilds Mod Loader";
++    homepage = "https://github.com/ow-mods/ow-mod-man/tree/main/owmods_gui";
++    downloadPage = "https://github.com/ow-mods/ow-mod-man/releases/tag/gui_v${version}";
++    changelog = "https://github.com/ow-mods/ow-mod-man/releases/tag/gui_v${version}";
++    mainProgram = "outer-wilds-mod-manager";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ locochoco ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3f69dc95745..0d6ef305c6b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40325,6 +40325,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  owmods-gui = callPackage ../applications/misc/owmods-gui { };
++
+   r128gain = callPackage ../applications/audio/r128gain { };
+ 
+   resp-app = libsForQt5.callPackage ../applications/misc/resp-app { };
