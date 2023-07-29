@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] polaris: 0.13.5 -> 0.14.0
-Date: Fri, 28 Jul 2023 19:32:19 +0000
-Message-ID: <203146.c1656222699@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jul 2023 10:14:24 +0000
+Message-ID: <203146.c1656697323@nixpkgs.nixlore.dev>
 In-Reply-To: <203146@nixpkgs.nixlore.dev>
 References: <203146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203146#issuecomment-1656222699
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203146#issuecomment-1656697323
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the problem with the git dependency and the build failure on Darwin for you.
+Thanks! I've pushed a fix for the git dep upstream, but it has yet to get tagged. If this gets merged in its current state then I'll remove the vendored lockfile come next release
