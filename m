@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.mkDerivation: propagate pc deps for GHC >= 9.4
-Date: Sat, 29 Jul 2023 18:51:15 +0000
-Message-ID: <245611.c1656835366@nixpkgs.nixlore.dev>
-In-Reply-To: <245611@nixpkgs.nixlore.dev>
-References: <245611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dafny: 4.0.0 -> 4.2.0
+Date: Sat, 29 Jul 2023 18:59:44 +0000
+Message-ID: <245958.c1656838201@nixpkgs.nixlore.dev>
+In-Reply-To: <245958@nixpkgs.nixlore.dev>
+References: <245958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245611#issuecomment-1656835366
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245958#issuecomment-1656838201
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And I am wondering if any of those packages could be affected by the too long argument list problem that I have been observing.
+Result of `nixpkgs-review pr 245958` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is a possibility, but seems unlikely. I wonder if we could combat the arg list problem by adding a switch that limits propagation to those packages that have `meta.pkgConfigModules` set (this metadata is not entirely accurate at the moment). That would limit propagation for a known well tagged dependency tree.
+  1 package built:
+
+- dafny
