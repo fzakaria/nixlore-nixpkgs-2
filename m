@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam package throws bad to comprehend error on unsupported arch
-Date: Sat, 22 Apr 2023 22:09:11 +0000
-Message-ID: <161803.closed.1682201351@nixpkgs.nixlore.dev>
-In-Reply-To: <161803@nixpkgs.nixlore.dev>
-References: <161803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync-v3: 3.3.5.40925 -> 3.7.1.50307
+Date: Sat, 29 Jul 2023 00:59:12 +0000
+Message-ID: <161631.closed.1690592352@nixpkgs.nixlore.dev>
+In-Reply-To: <161631@nixpkgs.nixlore.dev>
+References: <161631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161803
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161631
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
