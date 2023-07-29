@@ -1,33 +1,17 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtfm: init at 0.2.2
-Date: Sat, 29 Jul 2023 03:34:14 +0000
-Message-ID: <244326.rc1278227080@nixpkgs.nixlore.dev>
-In-Reply-To: <244326.rc1278197650@nixpkgs.nixlore.dev>
-References: <244326@nixpkgs.nixlore.dev> <244326.rc1278197650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.27-14840-842edbcbe -> 0.0.28-15372-38a5313ed
+Date: Sat, 29 Jul 2023 03:36:15 +0000
+Message-ID: <244501.c1656539973@nixpkgs.nixlore.dev>
+In-Reply-To: <244501@nixpkgs.nixlore.dev>
+References: <244501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244326#discussion_r1278227080
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244501#issuecomment-1656539973
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rtfm/patches/make.patch b/pkgs/applications/misc/rtfm/patches/make.patch
-> @@ -0,0 +1,30 @@
-> [...]
-> ++++ b/Makefile	2023-07-19 12:13:44.627168135 +0300
-> +@@ -4,8 +4,7 @@
-> + all: configure .WAIT rtfm docsets
-> + 
-> + configure:
-> +-	shards install
-> +-	./bin/gi-crystal
-> ++	gi-crystal
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I packed `gi-crystal` in `nixpkgs` when I packed the `collision`. You can see these PR's: https://github.com/NixOS/nixpkgs/pull/243914 
-https://github.com/NixOS/nixpkgs/pull/242681
-There is an explanation why we decided to do it this way.
-
-Shortly, nix collects crystal dependencies in separated derivations, then creates a symlimks on it in lib/ directory of project. I am creating a patch when packing `gi-crystal` to make it work with symlinks. The main problem is that all derivations in nix store are read-only and changes in one derivation will change drv hash and all hashes, that depend on it. When we run `./bin/gi-crystal` it fails with error `Permission denied`, because it cannot write to read-only directory.
-
-So, `gi-crystal` in nixpkgs works differently due to this nix features. All you need to do is add `gi-crystal` in build inputs, then run `gi-crystal`. It will scan `lib/` directory with all symlinks, then generate all bindings in `lib/gi-crystal` directory and copy self package to this.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2478
