@@ -1,40 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] syncthingtray: fix plasmoid
-Date: Sat, 29 Jul 2023 20:30:24 +0000
-Message-ID: <246098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cpp-utilities: build as a shared library
+Date: Sat, 29 Jul 2023 20:30:25 +0000
+Message-ID: <246098.patch.90c8630a9a36@nixpkgs.nixlore.dev>
+In-Reply-To: <246098@nixpkgs.nixlore.dev>
+References: <246098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246098/commits/90c8630a9a361e712172eabf7a8c3c4786286831
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Makes the plasmoid actually work.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is required to get some header-only definitions set up
+so that applications using them export symbols properly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246098
-base-commit: 4b4b4cf51b42616bc2de1c8fb92ec6a7ba862071
+ pkgs/development/libraries/cpp-utilities/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+index 45a87690e197..c3731c0e7a75 100644
+--- a/pkgs/development/libraries/cpp-utilities/default.nix
++++ b/pkgs/development/libraries/cpp-utilities/default.nix
+@@ -22,6 +22,9 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optionals stdenv.isDarwin [
+     iconv # needed on Darwin, see https://github.com/Martchus/cpp-utilities/issues/4
+   ];
++
++  cmakeFlags = ["-DBUILD_SHARED_LIBS=ON"];
++
+   # Otherwise, tests fail since the resulting shared object libc++utilities.so is only available in PWD of the make files
+   preCheck = ''
+     checkFlagsArray+=(
