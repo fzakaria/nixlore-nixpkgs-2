@@ -1,15 +1,16 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "adminy" <adminy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Binary cache opencv + gtk
-Date: Mon, 17 Jul 2023 22:17:03 +0000
-Message-ID: <165724.c1638963629@nixpkgs.nixlore.dev>
-In-Reply-To: <165724@nixpkgs.nixlore.dev>
-References: <165724@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling Python `libgpiod` for Raspberry Pi fails
+Date: Sat, 29 Jul 2023 09:11:48 +0000
+Message-ID: <166049.c1656670087@nixpkgs.nixlore.dev>
+In-Reply-To: <166049@nixpkgs.nixlore.dev>
+References: <166049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165724#issuecomment-1638963629
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166049#issuecomment-1656670087
+X-GitHub-Login: adminy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I quite like the idea of a fully-featured `opencvFull` for development.
+The current version that seems to be available from nixos packages is `1.6.4`
+however the latest version available at kernel.org is `2.0.1`.  Would be nice to update packages regularly ...
