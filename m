@@ -1,40 +1,51 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "Charles Hall" <charles@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] engage: install shell completions
-Date: Sat, 29 Jul 2023 19:37:39 +0000
-Message-ID: <246090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] engage: install shell completions
+Date: Sat, 29 Jul 2023 19:37:40 +0000
+Message-ID: <246090.patch.cb4c6f051510@nixpkgs.nixlore.dev>
+In-Reply-To: <246090@nixpkgs.nixlore.dev>
+References: <246090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246090/commits/cb4c6f051510b42aae67d209eec0489698e0f7dd
 X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Modify `engage` to install the shell completions. Apparently I forgot to do this before...
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246090
-base-commit: 7cdce123f56f970e3de40f24f6ec4fafe7cd52b4
+ pkgs/tools/misc/engage/default.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/tools/misc/engage/default.nix b/pkgs/tools/misc/engage/default.nix
+index c01dcc2e6879..f9b0f411ee8a 100644
+--- a/pkgs/tools/misc/engage/default.nix
++++ b/pkgs/tools/misc/engage/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, installShellFiles
+ , rustPlatform
+ , fetchgit
+ }:
+@@ -19,6 +20,22 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-+4uqC0VoBSmkS9hYC1lzWeJmK873slZT04TljHPE+Eo=";
+ 
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = "installShellCompletion --cmd ${pname} "
++    + builtins.concatStringsSep
++      " "
++      (builtins.map
++        (shell: "--${shell} <($out/bin/${pname} self completions ${shell})")
++        [
++          "bash"
++          "fish"
++          "zsh"
++        ]
++      );
++
+   meta = {
+     description = "A task runner with DAG-based parallelism";
+     homepage = "https://or.computer.surgery/charles/engage";
