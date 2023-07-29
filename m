@@ -1,15 +1,19 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_armcord_3.2.0_=E2=86=92_3.2.1?=
-Date: Sat, 29 Jul 2023 21:59:54 +0000
-Message-ID: <246059.c1656924912@nixpkgs.nixlore.dev>
-In-Reply-To: <246059@nixpkgs.nixlore.dev>
-References: <246059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] jami: apply CVE patch
+Date: Sat, 29 Jul 2023 22:04:18 +0000
+Message-ID: <246091.r1553477889@nixpkgs.nixlore.dev>
+In-Reply-To: <246091@nixpkgs.nixlore.dev>
+References: <246091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246059#issuecomment-1656924912
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246091#pullrequestreview-1553477889
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like @antonmosich is working on it, will review the PR when they have it submitted.
+Approved.
+
+`nixpkgs-review` happy, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
