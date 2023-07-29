@@ -1,71 +1,39 @@
-From: "oluceps" <i@oluceps.uk>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddns-go: init at 5.5.1
-Date: Sat, 29 Jul 2023 14:43:22 +0000
-Message-ID: <246060.patch.ee85c7491996@nixpkgs.nixlore.dev>
-In-Reply-To: <246060@nixpkgs.nixlore.dev>
-References: <246060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maple-font: 6.3 -> 6.4
+Date: Sat, 29 Jul 2023 15:04:11 +0000
+Message-ID: <246061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246060/commits/ee85c7491996251b99461babd60008b57526139c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246061
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ddns-go/default.nix | 32 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/networking/ddns-go/default.nix
+## Description of changes
+https://github.com/subframe7536/maple-font/releases/tag/v6.4
 
-diff --git a/pkgs/tools/networking/ddns-go/default.nix b/pkgs/tools/networking/ddns-go/default.nix
-new file mode 100644
-index 000000000000..97b34f85a546
---- /dev/null
-+++ b/pkgs/tools/networking/ddns-go/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "ddns-go";
-+  version = "5.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "jeessy2";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-fjfY0QLXewbjpoTbPjSEyrTXppzZ/LjvkFjc782Scp0=";
-+  };
-+
-+  vendorHash = "sha256-azsXfWa4w3wZaiy9AKy7UPOybikubcJvLsXthYedmbY=";
-+
-+  ldflags = [
-+    "-X main.version=${version}"
-+  ];
-+
-+  # network required
-+  doCheck = false;
-+
-+  meta = with lib;{
-+    homepage = "https://github.com/jeessy2/ddns-go";
-+    description = "Simple and easy to use DDNS";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ oluceps ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c48b73f18c0..31df042ebbe9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37262,6 +37262,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa OpenGL Security;
-   };
- 
-+  ddns-go = callPackage ../tools/networking/ddns-go { };
-+
-   devilutionx = callPackage ../games/devilutionx {
-     fmt = fmt_9;
-     SDL2 = SDL2.override {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246061
+base-commit: 9664ef8cc7efadd4d21d633394562c6a22583aa1
