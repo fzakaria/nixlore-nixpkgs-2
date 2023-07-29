@@ -1,40 +1,70 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uxn: unstable-2022-10-22 -> unstable-2023-07-26
-Date: Sat, 29 Jul 2023 11:48:53 +0000
-Message-ID: <246033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uxn: unstable-2022-10-22 -> unstable-2023-07-26
+Date: Sat, 29 Jul 2023 11:48:54 +0000
+Message-ID: <246033.patch.b4f57485895f@nixpkgs.nixlore.dev>
+In-Reply-To: <246033@nixpkgs.nixlore.dev>
+References: <246033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246033/commits/b4f57485895fb784e991175bf6cac06bbb1d3163
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/245998
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246033
-base-commit: 0dddbfa67e5826d07a5e6830ab97257125359b30
+ pkgs/applications/emulators/uxn/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/emulators/uxn/default.nix b/pkgs/applications/emulators/uxn/default.nix
+index 935207321c5a..5d18fb68e4fb 100644
+--- a/pkgs/applications/emulators/uxn/default.nix
++++ b/pkgs/applications/emulators/uxn/default.nix
+@@ -2,25 +2,24 @@
+ , stdenv
+ , fetchFromSourcehut
+ , SDL2
++, unstableGitUpdater
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "uxn";
+-  version = "unstable-2022-10-22";
++  version = "unstable-2023-07-26";
+ 
+   src = fetchFromSourcehut {
+     owner = "~rabbits";
+     repo = "uxn";
+-    rev = "1b2049e238df96f32335edf1c6db35bd09f8b42d";
+-    hash = "sha256-lwms+qUelfpTC+i2m5b3dW7ww9298YMPFdPVsFrwcDQ=";
++    rev = "e2e5e8653193e2797131813938cb0d633ca3f40c";
++    hash = "sha256-VZYvpHUyNeJMsX2ccLEBRuHgdgwOVuv+iakPiHnGAfg=";
+   };
+ 
+   buildInputs = [
+     SDL2
+   ];
+ 
+-  dontConfigure = true;
+-
+   postPatch = ''
+      sed -i -e 's|UXNEMU_LDFLAGS="$(brew.*$|UXNEMU_LDFLAGS="$(sdl2-config --cflags --libs)"|' build.sh
+   '';
+@@ -44,11 +43,13 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
+     homepage = "https://wiki.xxiivv.com/site/uxn.html";
+     description = "An assembler and emulator for the Uxn stack machine";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ AndersonTorres kototama ];
+-    platforms = with platforms; unix;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ AndersonTorres kototama ];
++    inherit (SDL2.meta) platforms;
+   };
+ }
