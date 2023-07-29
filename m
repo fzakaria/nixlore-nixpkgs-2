@@ -1,15 +1,15 @@
-From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] commit-mono: init at 1.132
-Date: Sat, 29 Jul 2023 17:56:25 +0000
-Message-ID: <246078.c1656807056@nixpkgs.nixlore.dev>
+Date: Sat, 29 Jul 2023 17:57:33 +0000
+Message-ID: <246078.r1553349083@nixpkgs.nixlore.dev>
 In-Reply-To: <246078@nixpkgs.nixlore.dev>
 References: <246078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246078#issuecomment-1656807056
-X-GitHub-Login: yoav-lavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246078#pullrequestreview-1553349083
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Janik-Haag just to make sure, I'm not the maintainer of commit-mono the font, I just created the package. I'm assuming that's what the field means, please let me know if it should be changed
+And lastly please squash your commits so you just have the `commit-mono: init at 1.132` and put the changes in `maintainers/maintainer-list.nix` into it's own commit called `maintainers: add yoavlavi`
