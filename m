@@ -1,17 +1,22 @@
-From: "IanLuo" <IanLuo@users.noreply.github.com>
+From: "cueaz" <cueaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ```flutter build ios``` fails
-Date: Sat, 29 Jul 2023 15:38:51 +0000
-Message-ID: <243448.c1656760380@nixpkgs.nixlore.dev>
-In-Reply-To: <243448@nixpkgs.nixlore.dev>
-References: <243448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: fix file mime opts on darwin
+Date: Sat, 29 Jul 2023 17:11:21 +0000
+Message-ID: <243519.rc1278343031@nixpkgs.nixlore.dev>
+In-Reply-To: <243519.rc1278269138@nixpkgs.nixlore.dev>
+References: <243519@nixpkgs.nixlore.dev> <243519.rc1278269138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243448#issuecomment-1656760380
-X-GitHub-Login: IanLuo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243519#discussion_r1278343031
+X-GitHub-Login: cueaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like the folder name is mis-match, there's an extra `-`
+> diff --git a/pkgs/applications/file-managers/nnn/default.nix b/pkgs/applications/file-managers/nnn/default.nix
+> @@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    };
+>  
+>    patches = [
+> +    ./darwin-fix-file-mime-opts.patch
 
-https://github.com/NixOS/nixpkgs/assets/1792574/3447ba75-f2de-4e6b-9ffb-e64b448c0331
+I added some comments according to the guideline. This issue is Nix-specific, so there is no PR on upstream. The Nix file command has different options from the macOS-default one, which is why nnn is not working correctly.
