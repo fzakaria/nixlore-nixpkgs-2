@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.dependent-sum-template: fix
-Date: Sat, 29 Jul 2023 11:09:59 +0000
-Message-ID: <245359.closed.1690628999@nixpkgs.nixlore.dev>
-In-Reply-To: <245359@nixpkgs.nixlore.dev>
-References: <245359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onthespot: init at 0.5
+Date: Sat, 29 Jul 2023 12:45:39 +0000
+Message-ID: <245501.merged.1690634739@nixpkgs.nixlore.dev>
+In-Reply-To: <245501@nixpkgs.nixlore.dev>
+References: <245501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245359
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245501
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 52858df957d9ef6f5d2954171f403cecc02371f6.
