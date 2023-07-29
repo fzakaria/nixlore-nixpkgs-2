@@ -1,41 +1,54 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/eris-server: init
-Date: Sat, 29 Jul 2023 10:57:45 +0000
-Message-ID: <246029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eris-go: 20230202 -> 20230729
+Date: Sat, 29 Jul 2023 10:57:46 +0000
+Message-ID: <246029.patch.fb942c26f03f@nixpkgs.nixlore.dev>
+In-Reply-To: <246029@nixpkgs.nixlore.dev>
+References: <246029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246029/commits/fb942c26f03ff68d23b066473e7d225c54ab019f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- eris-go: 20230202 -> 20230729
-- nixos/eris-server: init
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246029
-base-commit: cb8e68fd59e743c8ec0ab276bfe550417bbf964f
+ pkgs/servers/eris-go/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/servers/eris-go/default.nix b/pkgs/servers/eris-go/default.nix
+index 1a25e7738805..ae9f7ac6e8ce 100644
+--- a/pkgs/servers/eris-go/default.nix
++++ b/pkgs/servers/eris-go/default.nix
+@@ -2,26 +2,23 @@
+ 
+ buildGoModule rec {
+   pname = "eris-go";
+-  version = "20230202";
++  version = "20230729";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "eris";
+-    repo = pname;
++    repo = "eris-go";
+     rev = version;
+-    hash = "sha256-o9FRlUtMk1h8sR+am2gNEQOMgAceRTdRusI4a6ikHUM=";
++    hash = "sha256-yFWmfWmlGL4fC36XsjO/ao/v8FVI20EpXSblZ0EcosI=";
+   };
+ 
+-  vendorHash = "sha256-ZDJm7ZlDBVWLnuC90pOwa608GnuEgy0N/I96vvesZPY=";
+-
+-  postInstall = "ln -s $out/bin/eris-get $out/bin/eris-put";
+-  # eris-get is a multicall binary
++  vendorHash = "sha256-Z6rirsiiBzH0herQAkxZp1Xr++489qNoiD4fqoLt9/A=";
+ 
+   meta = src.meta // {
+     description = "Implementation of ERIS for Go";
++    homepage = "https://codeberg.org/eris/eris-go";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ ehmry ];
+-    mainProgram = "eris-get";
+     broken = stdenv.isDarwin;
+   };
+ }
