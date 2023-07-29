@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update maintainer-related info for WilliButz
-Date: Sat, 29 Jul 2023 16:41:39 +0000
-Message-ID: <246052.merged.1690648899@nixpkgs.nixlore.dev>
-In-Reply-To: <246052@nixpkgs.nixlore.dev>
-References: <246052@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud occ can't find previewgenerator commands
+Date: Sat, 29 Jul 2023 16:46:21 +0000
+Message-ID: <245691.c1656787363@nixpkgs.nixlore.dev>
+In-Reply-To: <245691@nixpkgs.nixlore.dev>
+References: <245691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246052
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245691#issuecomment-1656787363
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 137375a24477f2821ac4991445cb85a599c17e19.
+damn it was disabled ! I remember disabling some default modules but not that one :s . Nextcloud could warn the user that the command is ~ disabled (I might open a ticket if none exists). Seems to work now thanks !
