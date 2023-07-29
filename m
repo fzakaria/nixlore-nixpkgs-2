@@ -1,17 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.insightface: init at 0.7.3
-Date: Sat, 29 Jul 2023 08:59:00 +0000
-Message-ID: <244655.c1656651126@nixpkgs.nixlore.dev>
-In-Reply-To: <244655@nixpkgs.nixlore.dev>
-References: <244655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: build gdk-pixbuf loader and thumbnailer
+Date: Sat, 29 Jul 2023 10:52:43 +0000
+Message-ID: <244723.merged.1690627963@nixpkgs.nixlore.dev>
+In-Reply-To: <244723@nixpkgs.nixlore.dev>
+References: <244723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244655#issuecomment-1656651126
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244723
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The necessary change is [...]
-
-Adjusted, I just can't test darwin myself unfortunately :D
+Merged into staging as 72337d103b419b4a1b0d684de5e74e403adfc963.
