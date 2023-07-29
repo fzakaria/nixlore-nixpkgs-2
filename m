@@ -1,41 +1,19 @@
-From: "Salaheldean" <Salaheldean@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Salah
-Date: Sat, 29 Jul 2023 14:13:26 +0000
-Message-ID: <246054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots_0_14: remove
+Date: Sat, 29 Jul 2023 14:13:51 +0000
+Message-ID: <246011.r1553289261@nixpkgs.nixlore.dev>
+In-Reply-To: <246011@nixpkgs.nixlore.dev>
+References: <246011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246054
-X-GitHub-Login: Salaheldean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246011#pullrequestreview-1553289261
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
+LGTM, thanks! :)
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246054
+Reviewed-by: primeos <primeos@users.noreply.github.com>
