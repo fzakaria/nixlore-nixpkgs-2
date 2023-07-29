@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "layday" <layday@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nullmailer cannot move a failed message out of the queue because of missing directory
-Date: Thu, 13 Jul 2023 08:28:58 +0000
-Message-ID: <104413.closed.1689236938@nixpkgs.nixlore.dev>
-In-Reply-To: <104413@nixpkgs.nixlore.dev>
-References: <104413@nixpkgs.nixlore.dev>
+Subject: Re: PyOxidizer
+Date: Sat, 29 Jul 2023 12:09:50 +0000
+Message-ID: <104218.c1656716595@nixpkgs.nixlore.dev>
+In-Reply-To: <104218@nixpkgs.nixlore.dev>
+References: <104218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104218#issuecomment-1656716595
+X-GitHub-Login: layday
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing this as I'm no longer interested in using PyOx with nix.
