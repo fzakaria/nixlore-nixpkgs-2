@@ -1,46 +1,78 @@
-From: "zhengpd" <zhengpd@users.noreply.github.com>
+From: "GiulioCocconi" <GiulioCocconi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: iredis builder failed
-Date: Sun, 30 Jul 2023 12:48:03 +0000
-Message-ID: <246183@nixpkgs.nixlore.dev>
+Subject: Inkscape doesn't use NixOS Latex environment
+Date: Sun, 30 Jul 2023 12:48:15 +0000
+Message-ID: <246184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246183
-X-GitHub-Login: zhengpd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246184
+X-GitHub-Login: GiulioCocconi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+Inkscape doesn't use the Latex environment defined in NixOS configuration when inserting a formula
 ### Steps To Reproduce
-
-1. add iredis in nix home-manager packages list
-
-### Build log
+Steps to reproduce the behavior:
+1. Insert this in your system packages:
 ```
-error: builder for '/nix/store/lwgmpzbz12qxwmhhlm69zggii10fpjgb-iredis-1.13.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > installing
-       > Executing pipInstallPhase
-       > /private/tmp/nix-build-iredis-1.13.0.drv-0/iredis-1.13.0/dist /private/tmp/nix-build-iredis-1.13.0.drv-0/iredis-1.13.0
-       > Processing ./iredis-1.13.0-py3-none-any.whl
-       > Requirement already satisfied: configobj<6.0,>=5.0 in /nix/store/h77y3db8693yskqjwsbbw6nbq16xp4dk-python3.10-configobj-5.0.8/lib/python3.10/site-packages (from iredis==1.13.0) (5.0.8)
-       > Requirement already satisfied: wcwidth in /nix/store/7ixgmkb355r91ljk6wy4yaacxbzqczj8-python3.10-wcwidth-0.2.6/lib/python3.10/site-packages (from iredis==1.13.0) (0.2.6)
-       > Requirement already satisfied: mistune<3.0,>=2.0 in /nix/store/a76khrqzm8fsh1n33kxmk487lf0qib5h-python3.10-mistune-2.0.5/lib/python3.10/site-packages (from iredis==1.13.0) (2.0.5)
-       > ERROR: Could not find a version that satisfies the requirement packaging<22.0,>=21.3 (from iredis) (from versions: none)
-       > ERROR: No matching distribution found for packaging<22.0,>=21.3
-       > 
+(texlive.combine {
+         inherit (texlive) scheme-medium
+         standalone amsmath;
+ })
+
 ```
+1.  Launch Inkscape and try to insert a formula using Extensions -> Render -> Formula
+
+### Expected behavior
+The formula is inserted.
+
+### Current behavior
+Error message:
+```
+An exception occurred during LaTeX compilation: 
+
+This is pdfeTeX, Version 3.141592-1.21a-2.2 (Web2C 7.5.4)
+entering extended mode
+(/tmp/inktmp91z2rtql/input.tex
+LaTeX2e <2003/12/01>
+Babel <v3.8d> and hyphenation patterns for american, french, german, ngerman, b
+ahasa, basque, bulgarian, catalan, croatian, czech, danish, dutch, esperanto, e
+stonian, finnish, greek, icelandic, irish, italian, latin, magyar, norsk, polis
+h, portuges, romanian, russian, serbian, slovak, slovene, spanish, swedish, tur
+kish, ukrainian, nohyphenation, loaded.
+
+! LaTeX Error: File `standalone.cls' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: cls)
+
+Enter file name: 
+! Emergency stop.
+<read *> 
+         
+l.3 \usepackage
+               {amsmath}\usepackage{amssymb}\usepackage{amsfonts}^^M
+No pages of output.
+Transcript written on /tmp/inktmp91z2rtql/input.log.
+```
+### Notify maintainers
+
+@jtojnar
+
 ### Metadata
-
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.5.0, macOS 13.4.1`
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.38, NixOS, 23.11 (Tapir), 23.11.20230718.684c17c`
  - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/246183
+GitHub: https://github.com/NixOS/nixpkgs/issues/246184
