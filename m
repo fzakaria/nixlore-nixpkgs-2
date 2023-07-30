@@ -1,13 +1,13 @@
-From: "koralowiec" <koralowiec@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubectl-explore: init at 0.7.1
-Date: Sun, 30 Jul 2023 19:12:04 +0000
-Message-ID: <246227.rc1278605684@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 19:16:22 +0000
+Message-ID: <246227.rc1278606072@nixpkgs.nixlore.dev>
 In-Reply-To: <246227.rc1278602609@nixpkgs.nixlore.dev>
 References: <246227@nixpkgs.nixlore.dev> <246227.rc1278602609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246227#discussion_r1278605684
-X-GitHub-Login: koralowiec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246227#discussion_r1278606072
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  vendorSha256 = "sha256-z/bPfY9UVqOnrA9jNUtM7jg53/URAMAJQAqH9D5KVPQ=";
 
-Hello, I've just pushed code with the change
+Sure!
 
-I'm not sure what's the benefit of `vendorHash` though. I only found the following sentence (in [the docs](https://nixos.wiki/wiki/Nix_Hash)): 
-
-_An alternative – and supposedly preferred – way of specifying hashes are so-called "SRI hashes"._ 
-
-Could you provide more context why it's the preferred way?
+Basically hashes can be generated from different hashing algorithms. By using `vendorHash` it means that the hash you're using must be a SRI hash, which is prefixed by the hashing algorithm in use. This change is optional, but since it's your first PR, let's use the best practice from the beginning 🤗
