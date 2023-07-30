@@ -1,40 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_gspell:_1.12.1_=E2=86=92_1.12.2?=
-Date: Sun, 30 Jul 2023 13:07:26 +0000
-Message-ID: <246189.patch.d7f26a8484ea@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_epiphany:_44.5_=E2=86=92_44.6?=
+Date: Sun, 30 Jul 2023 13:07:27 +0000
+Message-ID: <246189.patch.d02bcaf5f1c0@nixpkgs.nixlore.dev>
 In-Reply-To: <246189@nixpkgs.nixlore.dev>
 References: <246189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246189/commits/d7f26a8484ea5f59677ec1a99c1f11fbcf879a08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246189/commits/d02bcaf5f1c023b5f28156c60438f535c05979a9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gspell/-/compare/1.12.1...1.12.2
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/44.5...44.6
 ---
- pkgs/development/libraries/gspell/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/epiphany/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gspell/default.nix b/pkgs/development/libraries/gspell/default.nix
-index d3ddb25ed0e9..fa7eb93fe0c6 100644
---- a/pkgs/development/libraries/gspell/default.nix
-+++ b/pkgs/development/libraries/gspell/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
+index ee31ca4fa565..8e396cc3f95d 100644
+--- a/pkgs/desktops/gnome/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome/core/epiphany/default.nix
+@@ -36,11 +36,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gspell";
--  version = "1.12.1";
-+  version = "1.12.2";
- 
-   outputs = [ "out" "dev" ];
-   outputBin = "dev";
+   pname = "epiphany";
+-  version = "44.5";
++  version = "44.6";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "jsRPMgUuiW/N1JJuuBSjJuOaUEfiUe7HuQVvvZREsPE=";
-+    sha256 = "tOmTvYJ+TOtqdwsbXolQ/OO+nIsrDL6yL9+ZKAjdITk=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "PEdeBO0qD0EMtEuWk3VjaXB5GTrJt6UMkUhfubCDFas=";
++    sha256 = "UzXdVzWB22HhJthU3BauUZZXpbh5B4mkfSXkPhfNOkM=";
    };
  
-   patches = [
+   nativeBuildInputs = [
