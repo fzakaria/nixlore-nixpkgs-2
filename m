@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
-Date: Sun, 30 Jul 2023 15:37:18 +0000
-Message-ID: <246203.rc1278583882@nixpkgs.nixlore.dev>
-In-Reply-To: <246203.patch.242f0e9640f6@nixpkgs.nixlore.dev>
-References: <246203@nixpkgs.nixlore.dev> <246203.patch.242f0e9640f6@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 15:41:45 +0000
+Message-ID: <246203.rc1278584327@nixpkgs.nixlore.dev>
+In-Reply-To: <246203.rc1278583882@nixpkgs.nixlore.dev>
+References: <246203@nixpkgs.nixlore.dev> <246203.rc1278583882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#discussion_r1278583882
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#discussion_r1278584327
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- Emacs was upgraded from version 28 to 29. This includes many major aditiions, most notably the pgtk variant for Wayland users which is available under the attribute `emacs-pgtk`.
 
-```suggestion
-- Emacs was upgraded from version 28 to 29. This includes many major additions, most notably the pure GTK variant for Wayland users which is available under the attribute `emacs-pgtk`.
-```
+Thanks!
