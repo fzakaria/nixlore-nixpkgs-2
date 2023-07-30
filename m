@@ -1,50 +1,47 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libsmbios: Fix build
-Date: Sun, 30 Jul 2023 23:22:35 +0000
-Message-ID: <246264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsmbios: Fix build
+Date: Sun, 30 Jul 2023 23:22:36 +0000
+Message-ID: <246264.patch.63df35884daa@nixpkgs.nixlore.dev>
+In-Reply-To: <246264@nixpkgs.nixlore.dev>
+References: <246264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246264/commits/63df35884daa1e5a29b0ec9aa9692b40270f1b01
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 5093766f79b6d14a6a833de1b91f5557b4160232 TMPDIR is needed in fixupPhase
+Since 5093766f79b6d14a6a833de1b91f5557b4160232 TMPDIR is needed in
+fixupPhase
 
 RUNPATH before
 ```
 $ , objdump -x ./result/bin/smbios-sys-info-lite | grep RUNPATH
   RUNPATH              /nix/store/hn044f8g9b2dfynljlm3nsr32g3pwqr1-libsmbios-2.4.3/lib:/nix/store/1x4ijm9r1a88qk7zcmbbfza324gx1aac-glibc-2.37-8/lib
 ```
+
 RUNPATH after
 ```
 $ , objdump -x ./result/bin/smbios-sys-info-lite | grep RUNPATH
   RUNPATH              /nix/store/l3ayxdl45xs6fam6b8n0j0fs34hj7gdq-libsmbios-2.4.3/lib:/nix/store/1x4ijm9r1a88qk7zcmbbfza324gx1aac-glibc-2.37-8/lib
 ```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246264
-base-commit: 39919b8f215110c1516f5c6b300f5ee69df23fd4
+ pkgs/os-specific/linux/libsmbios/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/libsmbios/default.nix b/pkgs/os-specific/linux/libsmbios/default.nix
+index 2049b7cf0e70..d4314293ca2b 100644
+--- a/pkgs/os-specific/linux/libsmbios/default.nix
++++ b/pkgs/os-specific/linux/libsmbios/default.nix
+@@ -35,7 +35,9 @@ stdenv.mkDerivation rec {
+     cp -a out/public-include/smbios_c $out/include/
+   '';
+ 
+-  preFixup = ''rm -rf "$(pwd)" ''; # Hack to avoid TMPDIR in RPATHs
++  preFixup = ''
++    patchelf --set-rpath $out/lib:${stdenv.cc.libc}/lib "$out/sbin/smbios-sys-info-lite"
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/dell/libsmbios";
