@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upspin: init at unstable-2023-02-05
-Date: Sun, 30 Jul 2023 16:36:11 +0000
-Message-ID: <224850.r1553668034@nixpkgs.nixlore.dev>
-In-Reply-To: <224850@nixpkgs.nixlore.dev>
-References: <224850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hardening flags: enable `fortify3` by default
+Date: Sun, 30 Jul 2023 17:43:05 +0000
+Message-ID: <224822.c1657228532@nixpkgs.nixlore.dev>
+In-Reply-To: <224822@nixpkgs.nixlore.dev>
+References: <224822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224850#pullrequestreview-1553668034
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224822#issuecomment-1657228532
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks almost perfect to me.
+Have added some tests covering the flags-before/after behaviour to #217390
