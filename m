@@ -1,15 +1,15 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyalpm, namcap: init
-Date: Sun, 30 Jul 2023 14:51:10 +0000
-Message-ID: <242319.closed.1690728670@nixpkgs.nixlore.dev>
-In-Reply-To: <242319@nixpkgs.nixlore.dev>
-References: <242319@nixpkgs.nixlore.dev>
+Subject: Re: Package request: feishin
+Date: Sun, 30 Jul 2023 15:59:58 +0000
+Message-ID: <242373.c1657208142@nixpkgs.nixlore.dev>
+In-Reply-To: <242373@nixpkgs.nixlore.dev>
+References: <242373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242319
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242373#issuecomment-1657208142
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Solved with https://github.com/NixOS/nixpkgs/pull/219005 🥳
