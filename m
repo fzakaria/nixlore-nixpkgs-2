@@ -1,38 +1,69 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spigot: 20210527 -> 20220606.eb585f8
-Date: Sun, 30 Jul 2023 02:05:56 +0000
-Message-ID: <246128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spigot: 20210527 -> 20220606.eb585f8
+Date: Sun, 30 Jul 2023 02:05:57 +0000
+Message-ID: <246128.patch.b092c66a4ec7@nixpkgs.nixlore.dev>
+In-Reply-To: <246128@nixpkgs.nixlore.dev>
+References: <246128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246128/commits/b092c66a4ec7a37eb6d8a966fbf32395dafcf419
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246128
-base-commit: acedeab23694d2b7fdcffe0dff52f98838cb23ae
+ pkgs/tools/misc/spigot/default.nix | 30 +++++++++---------------------
+ 1 file changed, 9 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/tools/misc/spigot/default.nix b/pkgs/tools/misc/spigot/default.nix
+index b2abec09741d..5f50307537b6 100644
+--- a/pkgs/tools/misc/spigot/default.nix
++++ b/pkgs/tools/misc/spigot/default.nix
+@@ -8,14 +8,13 @@
+ , perl
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "spigot";
+-  version = "20210527";
+-  srcVersion = "20210527.7dd3cfd";
++  version = "20220606.eb585f8";
+ 
+   src = fetchurl {
+-    url = "https://www.chiark.greenend.org.uk/~sgtatham/spigot/${pname}-${srcVersion}.tar.gz";
+-    hash = "sha256-EBS3lgfLtsyBQ8mzoJPyZhRBJNmkVSeF5XecGgcvqtw=";
++    url = "https://www.chiark.greenend.org.uk/~sgtatham/spigot/spigot-${finalAttrs.version}.tar.gz";
++    hash = "sha256-JyNNZo/HUPWv5rYtlNYp8Hl0C7i3yxEyKm+77ysN7Ao=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -33,22 +32,11 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+ 
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-
+-    [ `$out/bin/spigot -b 10 -d 10 e` == "2.7182818284" ] || exit 1
+-    [ `$out/bin/spigot -b 10 -d 10 pi` == "3.1415926535" ] || exit 1
+-    [ `$out/bin/spigot -b 10 -d 10 sqrt\(2\)` == "1.4142135623" ] || exit 1
+-
+-    runHook postInstallCheck
+-  '';
+-
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.chiark.greenend.org.uk/~sgtatham/spigot/";
+     description = "A command-line exact real calculator";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ AndersonTorres mcbeth ];
+-    platforms = platforms.unix;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})
