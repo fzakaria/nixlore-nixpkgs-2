@@ -1,15 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [wip] create maintainers/categories-set.nix
-Date: Sat, 29 Jul 2023 03:48:01 +0000
-Message-ID: <230439.c1656542474@nixpkgs.nixlore.dev>
-In-Reply-To: <230439@nixpkgs.nixlore.dev>
-References: <230439@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 21:09:23 +0000
+Message-ID: <230439.rc1278619048@nixpkgs.nixlore.dev>
+In-Reply-To: <230439.patch.b45a1d39355e@nixpkgs.nixlore.dev>
+References: <230439@nixpkgs.nixlore.dev> <230439.patch.b45a1d39355e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439#issuecomment-1656542474
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439#discussion_r1278619048
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c can you please check this again?
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -244,6 +244,10 @@ Unfree package that cannot be redistributed. You can build it yourself, but you
+>  
+>  This package supplies unfree, redistributable firmware. This is a separate value from `unfree-redistributable` because not everybody cares whether firmware is free.
+>  
+> +## Categories {#sec-meta-categories}
+> +
+> +The categories of the package. A list of attributes from the attribute set defined in [`nixpkgs/lib/categories-set.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/categories-set.nix).
+
+```suggestion
+The `meta.categories` attribute contains the categories of the package. A list of attributes from the attribute set defined in [`nixpkgs/lib/categories-set.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/categories-set.nix).
+```
