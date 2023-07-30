@@ -1,15 +1,24 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: update payload request and URL of download
-Date: Sun, 30 Jul 2023 20:13:45 +0000
-Message-ID: <246074.c1657257061@nixpkgs.nixlore.dev>
-In-Reply-To: <246074@nixpkgs.nixlore.dev>
-References: <246074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.38.0 -> 1.0.1
+Date: Sun, 30 Jul 2023 20:17:15 +0000
+Message-ID: <246188.rc1278613835@nixpkgs.nixlore.dev>
+In-Reply-To: <246188.rc1278612026@nixpkgs.nixlore.dev>
+References: <246188@nixpkgs.nixlore.dev> <246188.rc1278612026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246074#issuecomment-1657257061
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246188#discussion_r1278613835
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same result. Seems good then.
+> diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
+> @@ -20,7 +20,7 @@ let
+>    } ''
+>      # The schema is given as yaml, we need to convert it to json
+>      python -c 'import json; import yaml; import sys; json.dump(yaml.safe_load(sys.stdin), sys.stdout)' \
+> -      < ${pkg}/lib/node_modules/matrix-appservice-irc/config.schema.yml \
+> +      < ${pkg}/config.schema.yml \
+
+I didn't want to change that code too much since I had no idea what and why it does it.
+But sure.
