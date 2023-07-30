@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "felipelalli" <felipelalli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xsimd: 9.0.1 -> 11.1.0
-Date: Sun, 30 Jul 2023 15:33:36 +0000
-Message-ID: <246200.c1657202470@nixpkgs.nixlore.dev>
-In-Reply-To: <246200@nixpkgs.nixlore.dev>
-References: <246200@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SQLite Studio
+Date: Sun, 30 Jul 2023 15:34:54 +0000
+Message-ID: <246083.c1657202773@nixpkgs.nixlore.dev>
+In-Reply-To: <246083@nixpkgs.nixlore.dev>
+References: <246083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246200#issuecomment-1657202470
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246083#issuecomment-1657202773
+X-GitHub-Login: felipelalli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build xsimd
+Duplicated with #126536 - please close it.
