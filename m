@@ -1,31 +1,27 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: immer, lager and zug
-Date: Sun, 30 Jul 2023 20:20:17 +0000
-Message-ID: <246247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numcpp: init at 2.11.0
+Date: Sun, 30 Jul 2023 20:21:00 +0000
+Message-ID: <246209.rc1278614879@nixpkgs.nixlore.dev>
+In-Reply-To: <246209.patch.83f9448e6439@nixpkgs.nixlore.dev>
+References: <246209@nixpkgs.nixlore.dev> <246209.patch.83f9448e6439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246247
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246209#discussion_r1278614879
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/libraries/numcpp/default.nix b/pkgs/development/libraries/numcpp/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [cmake];
+> +
+> +  buildInputs = [boost];
+> +
+> +  postInstall = ''
+> +    sed -i s/\$\{PACKAGE_PREFIX_DIR}// $out/share/NumCpp/cmake/NumCppConfig.cmake
 
-* [arximboldi/immer: Postmodern immutable and persistent data structures for C++ — value semantics at scale](https://github.com/arximboldi/immer)
-* [arximboldi/lager: C++ library for value-oriented design using the unidirectional data-flow architecture — Redux for C++](https://github.com/arximboldi/lager)
-* [arximboldi/zug: Transducers for C++ — Clojure style higher order push/pull sequence transformations](https://github.com/arximboldi/zug)
-
-Next krita version (5.2.0) will depend on these 3 libraries
-
-@arximboldi I wonder if you would like to maintain these 3 packages in nixpkgs? I can open PRs and be maintainer if you are not interested. Thanks for creating the libraries!
-
-**Metadata**
-
-* homepage URL:
-* source URL:
-* license: boost, mit, boost
-* platforms: all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246247
+For simple substitutions we tend to prefer `substituteInPlace` but it's not a major issue.
