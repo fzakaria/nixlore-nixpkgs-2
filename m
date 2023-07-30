@@ -1,32 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.ibis-framework: 5.1.0 -> 6.0.0
-Date: Sun, 30 Jul 2023 10:39:37 +0000
-Message-ID: <246170.c1657104413@nixpkgs.nixlore.dev>
-In-Reply-To: <246170@nixpkgs.nixlore.dev>
-References: <246170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: omit adding `-D_FORTIFY_SOURCE` if it would cause redefinition
+Date: Sun, 30 Jul 2023 10:48:52 +0000
+Message-ID: <246067.c1657106316@nixpkgs.nixlore.dev>
+In-Reply-To: <246067@nixpkgs.nixlore.dev>
+References: <246067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246170#issuecomment-1657104413
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246067#issuecomment-1657106316
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I think one of my concerns is how _few_ things cc-wrapper currently adds to the end of the command line. The general pattern is to let the command-line "win".
 
-  14 packages built:
-
-- mycli
-- mycli.dist
-- python310Packages.clickhouse-connect
-- python310Packages.clickhouse-connect.dist
-- python310Packages.ibis-framework
-- python310Packages.ibis-framework.dist
-- python310Packages.sqlglot
-- python310Packages.sqlglot.dist
-- python311Packages.clickhouse-connect
-- python311Packages.clickhouse-connect.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
+(urgh let's bring this back to #224822)
