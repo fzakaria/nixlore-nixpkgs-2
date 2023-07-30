@@ -1,22 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
-Date: Sun, 30 Jul 2023 16:38:24 +0000
-Message-ID: <246115.rc1278590108@nixpkgs.nixlore.dev>
-In-Reply-To: <246115.rc1278478351@nixpkgs.nixlore.dev>
-References: <246115@nixpkgs.nixlore.dev> <246115.rc1278478351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memray: 1.8.1 -> 1.9.0
+Date: Sun, 30 Jul 2023 16:41:42 +0000
+Message-ID: <246213.c1657216650@nixpkgs.nixlore.dev>
+In-Reply-To: <246213@nixpkgs.nixlore.dev>
+References: <246213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1278590108
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246213#issuecomment-1657216650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/tests/default.nix b/pkgs/pkgs-lib/tests/default.nix
-> @@ -17,6 +17,7 @@ let
->        jdk11 = pkgs.callPackage ../formats/java-properties/test { jdk = pkgs.jdk11_headless; };
->        jdk17 = pkgs.callPackage ../formats/java-properties/test { jdk = pkgs.jdk17_headless; };
->      };
-> +    libconfig = pkgs.callPackage ../formats/libconfig/tests.nix { };
+Result of `nixpkgs-review pr 246213` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It kinda works I think, but yeah it's not pretty.
+  2 packages built:
+
+- memray
+- memray.dist
