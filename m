@@ -1,32 +1,38 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs29: 29.1-rc1 -> 29.1
-Date: Sun, 30 Jul 2023 11:53:08 +0000
-Message-ID: <246169.c1657119530@nixpkgs.nixlore.dev>
-In-Reply-To: <246169@nixpkgs.nixlore.dev>
-References: <246169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/haproxy: allow to specify haproxy package
+Date: Sun, 30 Jul 2023 11:55:38 +0000
+Message-ID: <246181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246169#issuecomment-1657119530
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246181
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Also all-packages.nix should be change to emacs = emacs29;
-> 
-> > But only on unstable, right?
-> 
-> Should I change that?
-> 
-> Then there is no point for pkg.emacs29 (which currently exist on unstable?) Also in that case, new addition as, is also expected:
-> 
-> `emacs-pgtk = emacs29-pgtk`
+## Description of changes
 
-The problem is that the version bump should apply to both `unstable` and `release-23.05`.
-But if you add these other changes as well, then that's going to break `release-23.05`, since the release should not alter the (major) versions of the packages included.
+## Things done
 
-I would do these changes in a separate PR, pertaining only to `unstable`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-But I'm a NixOS novice, so let's hear also to more experienced people.
-
-Thanks for the PR, BTW!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246181
+base-commit: d8e769e78d2c411fcc064990172726725a6044ae
