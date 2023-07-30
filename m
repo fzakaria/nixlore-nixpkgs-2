@@ -1,25 +1,27 @@
 From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.38.0 -> 1.0.1
-Date: Sun, 30 Jul 2023 21:25:38 +0000
-Message-ID: <246188.rc1278620594@nixpkgs.nixlore.dev>
-In-Reply-To: <246188.rc1278612026@nixpkgs.nixlore.dev>
-References: <246188@nixpkgs.nixlore.dev> <246188.rc1278612026@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 21:25:57 +0000
+Message-ID: <246188.rc1278620635@nixpkgs.nixlore.dev>
+In-Reply-To: <246188.rc1278615103@nixpkgs.nixlore.dev>
+References: <246188@nixpkgs.nixlore.dev> <246188.rc1278615103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246188#discussion_r1278620594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246188#discussion_r1278620635
 X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
-> @@ -20,7 +20,7 @@ let
->    } ''
->      # The schema is given as yaml, we need to convert it to json
->      python -c 'import json; import yaml; import sys; json.dump(yaml.safe_load(sys.stdin), sys.stdout)' \
-> -      < ${pkg}/lib/node_modules/matrix-appservice-irc/config.schema.yml \
-> +      < ${pkg}/config.schema.yml \
+> diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+> @@ -1,32 +1,76 @@
+> [...]
+> +
+> +    # prune dependencies to production only
+> +    yarn install --frozen-lockfile --offline --no-progress --non-interactive --ignore-scripts --production
+> +    cp -r node_modules $out
+> +
+> +    # replace matrix-sdk-crypto-nodejs with nixos package
+> +    rm -rv $out/node_modules/@matrix-org/matrix-sdk-crypto-nodejs
+> +    ln -sv ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs $out/node_modules/@matrix-org/
 
-changed.
-
-`nixosTests.matrix-appservice-irc` did run fine, so I guess I didn't introduce more bugs :D
+fixed
