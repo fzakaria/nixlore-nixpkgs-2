@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: 1.79.0 -> 1.82.4
-Date: Sun, 30 Jul 2023 06:30:24 +0000
-Message-ID: <246148.patch.4ef447b7b264@nixpkgs.nixlore.dev>
-In-Reply-To: <246148@nixpkgs.nixlore.dev>
-References: <246148@nixpkgs.nixlore.dev>
+Subject: Re: `aarch64-linux` bootstrap failure on `patchelf`: undefined reference to `__aarch64_ldadd4_acq_rel'
+Date: Sun, 30 Jul 2023 06:30:31 +0000
+Message-ID: <246147.c1657057279@nixpkgs.nixlore.dev>
+In-Reply-To: <246147@nixpkgs.nixlore.dev>
+References: <246147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246148/commits/4ef447b7b2648e71b504f53587086805ce3bf286
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246147#issuecomment-1657057279
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/supabase-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The mysterious part is that community builders do not seem to fail to build on `staging-next` while `hydra` does fail.
 
-diff --git a/pkgs/development/tools/supabase-cli/default.nix b/pkgs/development/tools/supabase-cli/default.nix
-index ce7bc9b81a41..58eb96600107 100644
---- a/pkgs/development/tools/supabase-cli/default.nix
-+++ b/pkgs/development/tools/supabase-cli/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "supabase-cli";
--  version = "1.79.0";
-+  version = "1.82.4";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-Nw5dzWrufGqIFbonRbjWJWeaOMlq+1Fa5jY+DnE/big=";
-+    sha256 = "sha256-lxdIwLhyFDKh3Gb2hkbZcamDEf4DdGEWkaizkGod0Eo=";
-   };
- 
--  vendorSha256 = "sha256-PcuZx1xg/VyH/cBCUoM6NVph2/HI+k+GHfK5ZLhMRcQ=";
-+  vendorSha256 = "sha256-/jYZp0bZUIHUn2Tmbgrpvz3mTQt3rF14wbcvWhEUAzw=";
- 
-   ldflags = [
-     "-s"
+As if the library path lookup orders are different between the two.
+
+Could it be that `nixpkgs` (or `gcc`) is using something filesystem-dependent to construct library search order?
