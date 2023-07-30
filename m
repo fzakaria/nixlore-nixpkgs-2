@@ -1,42 +1,44 @@
-From: "Ionut Nechita" <ionut_n2001@yahoo.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yandex-browser: 23.5.4.682-1 -> 23.7.1.1148-1
-Date: Sun, 30 Jul 2023 12:51:38 +0000
-Message-ID: <246185.patch.6427a6b6228b@nixpkgs.nixlore.dev>
-In-Reply-To: <246185@nixpkgs.nixlore.dev>
-References: <246185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] woodpecker-*: 0.15.11 -> 1.0.0
+Date: Sun, 30 Jul 2023 12:53:51 +0000
+Message-ID: <246186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246185/commits/6427a6b6228b8b683531f46f6ca079b575d5bcb5
-X-GitHub-Login: ionutnechita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246186
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Description:
- - yandex-browser-beta is updated to:
-   23.7.1.1148-1
+## Description of changes
 
-Change-Id: Ib5fbb8259034143c436125c25d1c3a4fa990c6c9
-Signed-off-by: Ionut Nechita <ionut_n2001@yahoo.com>
+Closes #246104. Release note [here](https://github.com/woodpecker-ci/woodpecker/releases/tag/v1.0.0) and blog post [there](https://woodpecker-ci.org/blog/release-v1.0.0).
+
+Since #231513 has not been closed, I've decided to bump `pnpm-lock-export` to a fork which has v6 support, in order to package the front-end.
+
+This release includes a _lot_ of breaking changes.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [X] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/yandex-browser/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/yandex-browser/default.nix b/pkgs/applications/networking/browsers/yandex-browser/default.nix
-index adfb76f485e7..e7a9f8cf6804 100644
---- a/pkgs/applications/networking/browsers/yandex-browser/default.nix
-+++ b/pkgs/applications/networking/browsers/yandex-browser/default.nix
-@@ -51,11 +51,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yandex-browser";
--  version = "23.5.4.682-1";
-+  version = "23.7.1.1148-1";
- 
-   src = fetchurl {
-     url = "http://repo.yandex.ru/yandex-browser/deb/pool/main/y/${pname}-beta/${pname}-beta_${version}_amd64.deb";
--    sha256 = "sha256-ZhPX4K9huCO2uyjfUsWEkaspdvUurB7jNfUMqqIFO4U=";
-+    sha256 = "sha256-SJbuT2MnsXcqOSk4xCUokseDotjbWgAnvwnfNPF9zi4=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/246186
+base-commit: d069bd747a49a17b4575d6f811fdb18953f828aa
