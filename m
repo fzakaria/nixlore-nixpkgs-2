@@ -1,15 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dodo: init at 2022-08-13
-Date: Sun, 30 Jul 2023 11:21:11 +0000
-Message-ID: <186415.closed.1690716071@nixpkgs.nixlore.dev>
-In-Reply-To: <186415@nixpkgs.nixlore.dev>
-References: <186415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bio-bigfile: init 1.07
+Date: Sun, 30 Jul 2023 20:01:30 +0000
+Message-ID: <186462.c1657253351@nixpkgs.nixlore.dev>
+In-Reply-To: <186462@nixpkgs.nixlore.dev>
+References: <186462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186415
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#issuecomment-1657253351
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry for the late answer. I've taken into account your remarks. To make this PR compiles again, some changes have been introduced in the kent package:
+    - postPatch was running in a loop
+    - relative paths are used instead of NIX_BUILD_TOP
+    - the upstream patch is only needed for kent 335
+
+Both kent and Bio-BigFile compile.
