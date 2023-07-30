@@ -1,40 +1,50 @@
-From: "jmoggr" <jmoggr@users.noreply.github.com>
+From: "Jason Moggridge" <github_hou1@jmoggr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sabnzbd: add 'dataDir' option
-Date: Sun, 30 Jul 2023 13:54:25 +0000
-Message-ID: <246192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sabnzbd: add 'dataDir' option
+Date: Sun, 30 Jul 2023 13:54:26 +0000
+Message-ID: <246192.patch.585f57868d3e@nixpkgs.nixlore.dev>
+In-Reply-To: <246192@nixpkgs.nixlore.dev>
+References: <246192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246192/commits/585f57868d3ed237f0ae885106fce9dc974790ca
 X-GitHub-Login: jmoggr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add 'dataDir' option to control where the sabnzbd users home folder lives.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246192
-base-commit: d3a6adc9b6f11e260da168714ad8dcc938621610
+ nixos/modules/services/networking/sabnzbd.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/sabnzbd.nix b/nixos/modules/services/networking/sabnzbd.nix
+index 8f3545df8995..d947ba7d90cf 100644
+--- a/nixos/modules/services/networking/sabnzbd.nix
++++ b/nixos/modules/services/networking/sabnzbd.nix
+@@ -26,10 +26,17 @@ in
+ 
+       configFile = mkOption {
+         type = types.path;
+-        default = "/var/lib/sabnzbd/sabnzbd.ini";
++        default = "${cfg.dataDir}/sabnzbd.ini";
++        defaultText = literalExpression ''"''${dataDir}/sabnzbd.ini"'';
+         description = lib.mdDoc "Path to config file.";
+       };
+ 
++      dataDir = mkOption {
++        type = types.str;
++        default = "/var/lib/sabnzbd/";
++        description = lib.mdDoc "The directory where sabnzbd stores its data files.";
++      };
++
+       user = mkOption {
+         default = "sabnzbd";
+         type = types.str;
+@@ -53,7 +60,7 @@ in
+           uid = config.ids.uids.sabnzbd;
+           group = "sabnzbd";
+           description = "sabnzbd user";
+-          home = "/var/lib/sabnzbd/";
++          home = cfg.dataDir;
+           createHome = true;
+     };
+ 
