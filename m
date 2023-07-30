@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mounting error for HDD (ntfs)
-Date: Sun, 30 Jul 2023 12:22:44 +0000
-Message-ID: <245715.c1657126157@nixpkgs.nixlore.dev>
-In-Reply-To: <245715@nixpkgs.nixlore.dev>
-References: <245715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] nss_latest: 3.91 -> 3.92
+Date: Sun, 30 Jul 2023 14:06:42 +0000
+Message-ID: <245967.merged.1690726002@nixpkgs.nixlore.dev>
+In-Reply-To: <245967@nixpkgs.nixlore.dev>
+References: <245967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245715#issuecomment-1657126157
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245967
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #243234?
+Merged into release-23.05 as 391e8db1f06c3f74c2d313a73135515023af3993.
