@@ -1,27 +1,26 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] farge: init at 1.0.9
-Date: Sun, 30 Jul 2023 18:47:01 +0000
-Message-ID: <246010.rc1278603073@nixpkgs.nixlore.dev>
-In-Reply-To: <246010.patch.9f6754b7ae4b@nixpkgs.nixlore.dev>
-References: <246010@nixpkgs.nixlore.dev> <246010.patch.9f6754b7ae4b@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 18:48:07 +0000
+Message-ID: <246010.r1553681633@nixpkgs.nixlore.dev>
+In-Reply-To: <246010@nixpkgs.nixlore.dev>
+References: <246010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246010#discussion_r1278603073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246010#pullrequestreview-1553681633
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/farge/default.nix b/pkgs/tools/misc/farge/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +        feh
-> +        xcolor
-> +      ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    chmod +x farge
-> +    cp farge $out/bin
+Changes requested.
 
-Optional: consider using `install`. It would replace `chmod` and `cp` all at once.
+Hi !
+
+Thanks for your first contribution!
+
+I've left some comments, left me know if this is clear enough.
+
+Don't forget to split the PR in 2 commits:
+
+- 1 commit for adding you to the maintainer list: `maintainers: add jtbx`
+- 1 commit for the rest: `farge: init at 1.0.5`.
