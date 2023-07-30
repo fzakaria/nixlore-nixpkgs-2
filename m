@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.3.6 -> 2.3.7
-Date: Sun, 30 Jul 2023 21:19:45 +0000
-Message-ID: <246077.c1657269110@nixpkgs.nixlore.dev>
-In-Reply-To: <246077@nixpkgs.nixlore.dev>
-References: <246077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.38.0 -> 1.0.1
+Date: Sun, 30 Jul 2023 21:25:38 +0000
+Message-ID: <246188.rc1278620594@nixpkgs.nixlore.dev>
+In-Reply-To: <246188.rc1278612026@nixpkgs.nixlore.dev>
+References: <246188@nixpkgs.nixlore.dev> <246188.rc1278612026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246077#issuecomment-1657269110
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246188#discussion_r1278620594
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg build sbcl.pkgs.iolib sbcl.pkgs.ironclad
+> diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
+> @@ -20,7 +20,7 @@ let
+>    } ''
+>      # The schema is given as yaml, we need to convert it to json
+>      python -c 'import json; import yaml; import sys; json.dump(yaml.safe_load(sys.stdin), sys.stdout)' \
+> -      < ${pkg}/lib/node_modules/matrix-appservice-irc/config.schema.yml \
+> +      < ${pkg}/config.schema.yml \
+
+changed.
+
+`nixosTests.matrix-appservice-irc` did run fine, so I guess I didn't introduce more bugs :D
