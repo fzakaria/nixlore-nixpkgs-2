@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Make condition clearer
-Date: Sun, 30 Jul 2023 01:21:28 +0000
-Message-ID: <245807.c1656989244@nixpkgs.nixlore.dev>
-In-Reply-To: <245807@nixpkgs.nixlore.dev>
-References: <245807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tpm2-pytss: enable tests
+Date: Sun, 30 Jul 2023 03:44:29 +0000
+Message-ID: <245962.c1657032411@nixpkgs.nixlore.dev>
+In-Reply-To: <245962@nixpkgs.nixlore.dev>
+References: <245962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245807#issuecomment-1656989244
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245962#issuecomment-1657032411
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed that the pr did not cause a regression in the reason the line was added https://github.com/NixOS/nixpkgs/pull/117357
+@ofborg build python3Packages.tpm2-pytss
