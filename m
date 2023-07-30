@@ -1,129 +1,42 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sagemaker: 2.135.0 -> 2.173.0
-Date: Sun, 30 Jul 2023 03:13:48 +0000
-Message-ID: <246135.patch.686484946d52@nixpkgs.nixlore.dev>
-In-Reply-To: <246135@nixpkgs.nixlore.dev>
-References: <246135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-nextest: 0.9.54 -> 0.9.55
+Date: Sun, 30 Jul 2023 03:18:01 +0000
+Message-ID: <246136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246135/commits/686484946d52a08b2c9419bc508cbda321a018c8
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246136
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sagemaker/default.nix      | 63 ++++++++++++-------
- 1 file changed, 41 insertions(+), 22 deletions(-)
+Diff: https://github.com/nextest-rs/nextest/compare/cargo-nextest-0.9.54...cargo-nextest-0.9.55
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index 6bee251ff3dd..c45a72916467 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -1,65 +1,84 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, pythonOlder
-+, fetchFromGitHub
- , pythonRelaxDepsHook
- , attrs
- , boto3
-+, cloudpickle
- , google-pasta
--, importlib-metadata
- , numpy
- , protobuf
--, protobuf3-to-dict
- , smdebug-rulesconfig
-+, importlib-metadata
-+, packaging
- , pandas
- , pathos
--, packaging
--, pythonOlder
-+, schema
-+, pyyaml
-+, jsonschema
-+, platformdirs
-+, tblib
-+, urllib3
-+, docker
-+, scipy
- }:
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.135.0";
-+  version = "2.173.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-ypdcqEYLxHbfnq1ycq3hVLThhIIs3pq29Fv33Ly2hbE=";
-+  src = fetchFromGitHub {
-+    owner = "aws";
-+    repo = "sagemaker-python-sdk";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Fzkw37bRBbCD7VBIsN4Qkk6dI0Qh4Gvt5TJbnoUuPCs=";
-   };
- 
--  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-   pythonRelaxDeps = [
--    # FIXME: Remove when >= 2.111.0
-     "attrs"
--    "protobuf"
-+    "boto3"
-   ];
- 
-   propagatedBuildInputs = [
-     attrs
-     boto3
-+    cloudpickle
-     google-pasta
--    importlib-metadata
-     numpy
--    packaging
--    pathos
-     protobuf
--    protobuf3-to-dict
-     smdebug-rulesconfig
-+    importlib-metadata
-+    packaging
-     pandas
-+    pathos
-+    schema
-+    pyyaml
-+    jsonschema
-+    platformdirs
-+    tblib
-   ];
- 
--  postFixup = ''
--    [ "$($out/bin/sagemaker-upgrade-v2 --help 2>&1 | grep -cim1 'pandas failed to import')" -eq "0" ]
--  '';
--
--  doCheck = false;
-+  doCheck = false; # many test dependencies are not available in nixpkgs
- 
-   pythonImportsCheck = [
-     "sagemaker"
-     "sagemaker.lineage.visualizer"
-   ];
- 
-+  passthru.optional-dependencies = {
-+    local = [ urllib3 docker pyyaml ];
-+    scipy = [ scipy ];
-+    # feature-processor = [ pyspark sagemaker-feature-store-pyspark ]; # not available in nixpkgs
-+  };
-+
-   meta = with lib; {
-     description = "Library for training and deploying machine learning models on Amazon SageMaker";
-     homepage = "https://github.com/aws/sagemaker-python-sdk/";
+Changelog: https://nexte.st/CHANGELOG.html
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246136
+base-commit: 2db6614523bb383b125a17f3fdff36785e8e8c59
