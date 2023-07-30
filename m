@@ -1,51 +1,119 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eclipses: 2023-03 -> 2023-06
-Date: Sun, 30 Jul 2023 15:09:34 +0000
-Message-ID: <246202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eclipses: create minimal update.sh
+Date: Sun, 30 Jul 2023 15:09:35 +0000
+Message-ID: <246202.patch.9f7801869fa8@nixpkgs.nixlore.dev>
+In-Reply-To: <246202@nixpkgs.nixlore.dev>
+References: <246202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246202/commits/9f7801869fa86262b78fc75997b92451ac499de7
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-create and use a minimal update.sh
-
 this isn't complete enough to use as a formal updateScript yet, but
 it's definitely an improvement over the current purely-manual process.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-marking draft because:
-1. I'm unable to test on `aarch64`
-2. I won't be able to use this at work for another two weeks
-
-cc @rycee @eliasvasylenko @OPNA2608
-
-last update was #224928
-
+Co-authored-by: Robert Helgesson <robert@rycee.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246202
-base-commit: ea483ed60ad3ffd58cda8adb48a0e92c965280ae
+ pkgs/applications/editors/eclipse/default.nix |  5 +-
+ pkgs/applications/editors/eclipse/update.sh   | 72 +++++++++++++++++++
+ 2 files changed, 74 insertions(+), 3 deletions(-)
+ create mode 100755 pkgs/applications/editors/eclipse/update.sh
+
+diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
+index 686ec3681183..99ac442d5cb1 100644
+--- a/pkgs/applications/editors/eclipse/default.nix
++++ b/pkgs/applications/editors/eclipse/default.nix
+@@ -6,10 +6,9 @@
+ , callPackage
+ }:
+ 
+-# https://download.eclipse.org/eclipse/downloads/ is the main place to
+-# find the downloads needed for new versions
++# use ./update.sh to help with updating for each quarterly release
+ #
+-# to test:
++# then, to test:
+ # for e in cpp modeling platform sdk java jee committers rcp; do for s in pkgs pkgsCross.aarch64-multiplatform; do echo; echo $s $e; nix build -f default.nix ${s}.eclipses.eclipse-${e} -o eclipse-${s}-${e}; done; done
+ 
+ let
+diff --git a/pkgs/applications/editors/eclipse/update.sh b/pkgs/applications/editors/eclipse/update.sh
+new file mode 100755
+index 000000000000..7e100ccfbcd7
+--- /dev/null
++++ b/pkgs/applications/editors/eclipse/update.sh
+@@ -0,0 +1,72 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash --pure -p curl cacert libxml2 yq nix jq
++#! nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/3c7487575d9445185249a159046cc02ff364bff8.tar.gz
++#                                                                ^
++#                                                                |
++#                   nixos-unstable ~ 2023-07-06 -----------------/
++
++set -o errexit
++set -o nounset
++
++# scrape the downloads page for release info
++
++curl -s -o eclipse-dl.html https://download.eclipse.org/eclipse/downloads/
++trap "rm eclipse-dl.html" EXIT
++
++dlquery() {
++    q=$1
++    xmllint --html eclipse-dl.html --xmlout 2>/dev/null | xq -r ".html.body.main.div.table[3].tr[1].td[0].a${q}";
++}
++
++# extract release info from download page HTML
++
++platform_major=$(dlquery '."#text" | split(".") | .[0]' -r);
++platform_minor=$(dlquery '."#text" | split(".") | .[1]' -r);
++
++year=$(dlquery '."@href" | split("/") | .[] | select(. | startswith("R")) | split("-") | .[2] | .[0:4]')
++buildmonth=$(dlquery '."@href" | split("/") | .[] | select(. | startswith("R")) | split("-") | .[2] | .[4:6]')
++builddaytime=$(dlquery '."@href" | split("/") | .[] | select(. | startswith("R")) | split("-") | .[2] | .[6:12]')
++timestamp="${year}${buildmonth}${builddaytime}";
++
++# account for possible release-month vs. build-month mismatches
++
++month=$buildmonth;
++case "$buildmonth" in
++    '02'|'04') month='03' ;;
++    '05'|'07') month='06' ;;
++    '08'|'10') month='09' ;;
++    '11'|'01') month='12' ;;
++esac
++
++cat <<EOF
++
++paste the following into the 'let' block near the top of pkgs/applications/editors/eclipse/default.nix:
++
++  platform_major = "${platform_major}";
++  platform_minor = "${platform_minor}";
++  year = "${year}";
++  month = "${month}"; #release month
++  buildmonth = "${buildmonth}"; #sometimes differs from release month
++  timestamp = "\${year}\${buildmonth}${builddaytime}";
++EOF
++
++# strip existing download hashes
++
++sed -i 's/64 = ".*";$/64 = "";/g' pkgs/applications/editors/eclipse/default.nix
++
++# prefetch new download hashes
++
++echo;
++echo "paste the following url + hash blocks into pkgs/applications/editors/eclipse/default.nix:";
++
++for u in $(grep 'url = ' pkgs/applications/editors/eclipse/default.nix | grep arch | cut -d '"' -f 2 | sed 's/&/\\&/g'); do
++    echo;
++    echo "        url = \"${u}\";";
++    echo "        hash = {";
++    for arch in x86_64 aarch64; do
++        us=$(eval echo "$u");
++        h=$(nix store prefetch-file --json "$us" | jq -r .hash);
++        echo "          $arch = \"${h}\";";
++    done
++    echo '        }.${arch};';
++done
