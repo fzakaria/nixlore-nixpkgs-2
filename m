@@ -1,25 +1,34 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubectl-explore: init at 0.7.1
-Date: Sun, 30 Jul 2023 19:47:29 +0000
-Message-ID: <246227.c1657250959@nixpkgs.nixlore.dev>
-In-Reply-To: <246227@nixpkgs.nixlore.dev>
-References: <246227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
+Date: Sun, 30 Jul 2023 19:49:22 +0000
+Message-ID: <246115.rc1278609079@nixpkgs.nixlore.dev>
+In-Reply-To: <246115.rc1278589888@nixpkgs.nixlore.dev>
+References: <246115@nixpkgs.nixlore.dev> <246115.rc1278589888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246227#issuecomment-1657250959
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1278609079
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed that running the tests requires the network to be enabled.
+> diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +        valueType = (oneOf [
+> +          bool
+> +          int
+> +          float
+> +          str
+> +          path
+> +          (attrsOf valueType)
+> +          (listOf valueType)
 
-Since tests are in a sandbox, they can't access the network.
+> `.lib`
 
-Therefore, I would suggest to disable them by adding:
+Sounds good.
 
-```nix
-  doCheck = false;
-```
+> most similar to a nix list
 
-Just after the `vendorHash` attribute.
+Seems reasonable, although if applications require arrays instead of lists, such a default may be counterproductive.
+I don't think either of us knows what the default list type should be, so perhaps best to add a default later then.
