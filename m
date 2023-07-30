@@ -1,45 +1,42 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk2,gtk3: rename derivation name
-Date: Sun, 30 Jul 2023 20:21:27 +0000
-Message-ID: <246248.patch.52e979f9e637@nixpkgs.nixlore.dev>
-In-Reply-To: <246248@nixpkgs.nixlore.dev>
-References: <246248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heisenbridge: 1.14.3 -> 1.14.4
+Date: Sun, 30 Jul 2023 20:21:28 +0000
+Message-ID: <246249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246248/commits/52e979f9e63793ee9f4e1d3dc3c2ad02a83de885
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246249
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk/2.x.nix | 2 +-
- pkgs/development/libraries/gtk/3.x.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-index 539cfc37051b..015d998b3d76 100644
---- a/pkgs/development/libraries/gtk/2.x.nix
-+++ b/pkgs/development/libraries/gtk/2.x.nix
-@@ -37,7 +37,7 @@ let
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
--  pname = "gtk+";
-+  pname = "gtk2";
-   version = "2.24.33";
- 
-   src = fetchurl {
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index a527faf5a8be..dc664a961c46 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -62,7 +62,7 @@ let
- in
- 
- stdenv.mkDerivation (finalAttrs: {
--  pname = "gtk+3";
-+  pname = "gtk3";
-   version = "3.24.38";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+https://github.com/hifi/heisenbridge/releases/tag/v1.14.4
+
+Signed-off-by: Sumner Evans <me@sumnerevans.com>
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246249
+base-commit: 93d42e754621a4093187c81bfd64556c9cee39cc
