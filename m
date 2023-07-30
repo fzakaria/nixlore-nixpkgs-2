@@ -1,15 +1,15 @@
-From: "tnichols217" <tnichols217@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: update payload request and URL of download
-Date: Sun, 30 Jul 2023 15:04:49 +0000
-Message-ID: <246074.c1657196040@nixpkgs.nixlore.dev>
-In-Reply-To: <246074@nixpkgs.nixlore.dev>
-References: <246074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xsimd: 9.0.1 -> 11.1.0
+Date: Sun, 30 Jul 2023 15:05:59 +0000
+Message-ID: <246200.c1657196270@nixpkgs.nixlore.dev>
+In-Reply-To: <246200@nixpkgs.nixlore.dev>
+References: <246200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246074#issuecomment-1657196040
-X-GitHub-Login: tnichols217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246200#issuecomment-1657196270
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I run the first curl manually, it definitely gives me a sw.cloud domain instead of just the sw. Without changing the hostname the curl completely fails. Could this be a regional thing and maybe we should remove the host altogether from the curl command?
+Oh wait, the tests run was very short, now it should be good.
