@@ -1,33 +1,40 @@
-From: "puckipedia" <puckipedia@users.noreply.github.com>
+From: "perstarkse" <perstarkse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutar: disable fortify3 hardening flag
-Date: Sun, 30 Jul 2023 11:08:50 +0000
-Message-ID: <246134.c1657110446@nixpkgs.nixlore.dev>
-In-Reply-To: <246134@nixpkgs.nixlore.dev>
-References: <246134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.blinkstick: blinkstick: 1.2.0 -> unstable-2023-05-04
+Date: Sun, 30 Jul 2023 11:09:33 +0000
+Message-ID: <246177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246134#issuecomment-1657110446
-X-GitHub-Login: puckipedia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246177
+X-GitHub-Login: perstarkse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue seems to be a bug in fakechroot; its shim of `__readlinkat_chk` seems to call the next readlinkat with a buffer size of `FAKECHROOT_PATH_MAX-1`, but with the buflen equivalent to the smaller buffer.
+## Description of changes
 
-The smallest reproducer is:
-```
-#include <unistd.h>
-#include <stdlib.h>
-#include <stdio.h>
+Update to build from github source instead of pip package. This due to new community patches being merged into main repository. postPatch is no longer needed, and various other updates are merged. No new release version. See [merged pull](https://github.com/arvydas/blinkstick-python/commits/master) requests for more information
 
-int main(int argc, char **argv) {
-    char foo[4];
-    readlink("/run/current-system", foo, atoi(argv[1]));
-    return 0;
-}
-```
-Compile `cc -O1 -D_FORTIFY_SOURCE=2 -o crash crash.c`.
+## Things done
 
-Call as either `./crash 4` (should not crash), `./crash  5` (should crash!), or `FAKECHROOT_EXCLUDE_PATH=/dev:/proc:/sys:/nix/store/:/run fakechroot chroot . ./crash 4` (crashes, shouldn't.)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(Thanks @yorickvP for helping out!)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246177
+base-commit: 38aa96fc39c9719994f08100f791c27d31ee7892
