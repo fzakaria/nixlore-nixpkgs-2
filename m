@@ -1,17 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.scipy: Set HOME to a writeable directory
-Date: Sun, 30 Jul 2023 14:50:58 +0000
-Message-ID: <246152.c1657192877@nixpkgs.nixlore.dev>
-In-Reply-To: <246152@nixpkgs.nixlore.dev>
-References: <246152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs29: 29.1-rc1 -> 29.1
+Date: Sun, 30 Jul 2023 14:52:27 +0000
+Message-ID: <246169.c1657193228@nixpkgs.nixlore.dev>
+In-Reply-To: <246169@nixpkgs.nixlore.dev>
+References: <246169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246152#issuecomment-1657192877
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246169#issuecomment-1657193228
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure why you think the first commit is required.
+```
+         specified: sha256-KYy0T/wEMEE0NdiIjzVQB1vTkmtwJGdJ0w28tLyf0sw=
+            got:    sha256-3HDCwtOKvkXwSULf3W7YgTz4GV8zvYnh2RrL28qzGKg=
+```
 
-Because of [this build log](https://hydra.nixos.org/log/7bip658158274pr1flx7aq24q9m8hr76-python3.10-scipy-1.11.1.drv) (already linked in https://github.com/NixOS/nixpkgs/pull/239969#issuecomment-1657132110) from [this build](https://hydra.nixos.org/build/229863854), from [this evaluation](https://hydra.nixos.org/eval/1797964?filter=scipy&compare=1797817&full=#tabs-now-fail).
+@idlip While I appreciate your enthusiasm you need to apply a bit of testing before opening a PR.
+This is too low of an effort to meet our bar. Next time at the very least build the derivation that you want to contribute.
+
+While not all checkboxes in the PR template are mandatory you should at least check _some_ of them.
+
+I am going to close this one and open my own bump PR as you already state that you are unable to build anything.
