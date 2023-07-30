@@ -1,27 +1,30 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.38.0 -> 1.0.1
-Date: Sun, 30 Jul 2023 20:30:31 +0000
-Message-ID: <246188.rc1278615798@nixpkgs.nixlore.dev>
-In-Reply-To: <246188.rc1278615103@nixpkgs.nixlore.dev>
-References: <246188@nixpkgs.nixlore.dev> <246188.rc1278615103@nixpkgs.nixlore.dev>
+Subject: Build failure: torchWithRocm
+Date: Sun, 30 Jul 2023 20:32:10 +0000
+Message-ID: <246250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246188#discussion_r1278615798
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246250
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-> @@ -1,32 +1,76 @@
-> [...]
-> +
-> +    # prune dependencies to production only
-> +    yarn install --frozen-lockfile --offline --no-progress --non-interactive --ignore-scripts --production
-> +    cp -r node_modules $out
-> +
-> +    # replace matrix-sdk-crypto-nodejs with nixos package
-> +    rm -rv $out/node_modules/@matrix-org/matrix-sdk-crypto-nodejs
-> +    ln -sv ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs $out/node_modules/@matrix-org/
+```
+error: builder for '/nix/store/4zwj9qaidmdlfrj0s2sjg0cdw549hkka-python3.11-torch-2.0.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > /build/source/third_party/nvfuser/csrc/docs/documentation.h -> /build/source/third_party/nvfuser/csrc/docs/documentation.h [skipped, already hipified]
+       > Successfully preprocessed all matching files.
+       > no configure script, doing nothing
+       > building
+       > Executing setuptoolsBuildPhase
+       > Traceback (most recent call last):
+       >   File "/build/source/setup.py", line 224, in <module>
+       >     from setuptools import setup, Extension, find_packages
+       > ModuleNotFoundError: No module named 'setuptools'
+       > /nix/store/7aprjn0yf6p06krg4087sxvilfp4c8yy-stdenv-linux/setup: line 144: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/4zwj9qaidmdlfrj0s2sjg0cdw549hkka-python3.11-torch-2.0.1.drv'.
+```
 
-OTOH, their [Dockerfile](https://github.com/matrix-org/matrix-appservice-irc/blob/develop/Dockerfile) *does* copy `package.json` to the runtime image. Although, I don't see it imported anywhere.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246250
