@@ -1,41 +1,15 @@
-From: "Babeuh" <babeuh@rlglr.fr>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] multiviewer-for-f1: 1.24.2 -> 1.25.0
-Date: Sun, 30 Jul 2023 10:52:28 +0000
-Message-ID: <246175.patch.2a905b54726a@nixpkgs.nixlore.dev>
-In-Reply-To: <246175@nixpkgs.nixlore.dev>
-References: <246175@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_woodpecker_0.15.11_=E2=86=92_1.0.0?=
+Date: Sun, 30 Jul 2023 10:53:34 +0000
+Message-ID: <246104.c1657107311@nixpkgs.nixlore.dev>
+In-Reply-To: <246104@nixpkgs.nixlore.dev>
+References: <246104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246175/commits/2a905b54726a4d636e6cb85480f8beeee8b994af
-X-GitHub-Login: babeuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246104#issuecomment-1657107311
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/multiviewer-for-f1/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/video/multiviewer-for-f1/default.nix b/pkgs/applications/video/multiviewer-for-f1/default.nix
-index 0c6dbe8e7a95..6201166f80e7 100644
---- a/pkgs/applications/video/multiviewer-for-f1/default.nix
-+++ b/pkgs/applications/video/multiviewer-for-f1/default.nix
-@@ -24,15 +24,15 @@
- }:
- 
- let
--  id = "118976581";
-+  id = "119283326";
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "multiviewer-for-f1";
--  version = "1.24.2";
-+  version = "1.25.0";
- 
-   src = fetchurl {
-     url = "https://releases.multiviewer.dev/download/${id}/multiviewer-for-f1_${version}_amd64.deb";
--    sha256 = "sha256-zll639fQFdrNvIj/4ECqEGxQw4VgfERGlti7opSmSi0=";
-+    sha256 = "sha256-dHR6XppKndcmQKxGUg2clij8ElfccLQ6AIVtf/AF3qs=";
-   };
- 
-   nativeBuildInputs = [
+I'm in no particular rush, thanks - this is all for a side project of mine anyway, and I have many things I should be doing rather than the side project!
