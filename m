@@ -1,13 +1,13 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/emacs: start emacs service with the graphical-session
-Date: Sun, 30 Jul 2023 08:41:18 +0000
-Message-ID: <246008.rc1278532207@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 09:41:02 +0000
+Message-ID: <246008.rc1278539683@nixpkgs.nixlore.dev>
 In-Reply-To: <246008.rc1278305172@nixpkgs.nixlore.dev>
 References: <246008@nixpkgs.nixlore.dev> <246008.rc1278305172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246008#discussion_r1278532207
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246008#discussion_r1278539683
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,15 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    startWithGraphical = mkOption {
 
-or just take hm's approach and make that session configurable instead of introduce a new bool option
-https://github.com/nix-community/home-manager/pull/3010
+> I think this new option make sense and better than introducing breaking behavior. People who use terminal client won't need graphical session.
+ 
+Boolean options compose extremely poorly, in the future there might be another use case "warranting" an option and then you have two mutually exclusive options.
+If there was to be a top-level option it should absolutely not be a boolean.
+
+> People who use terminal client won't need graphical session.
+
+My suggested approach will not break anything for people who use X terminals. This change would only break things for people who:
+- Have a graphical setup
+- And try to launch emacsclient from a TTY without the graphical session running
+
+This is a very small price to pay for better long term maintainability and simplicity, people who need a graphical setup & start emacsclient from a tty are the only ones who will have to override the systemd unit's `wantedBy`.
