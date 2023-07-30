@@ -1,40 +1,110 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccache: fix tests for cross compile targets
-Date: Sun, 30 Jul 2023 11:06:25 +0000
-Message-ID: <246176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccache: fix tests for cross compile targets
+Date: Sun, 30 Jul 2023 11:06:26 +0000
+Message-ID: <246176.patch.71d9bb7cc68d@nixpkgs.nixlore.dev>
+In-Reply-To: <246176@nixpkgs.nixlore.dev>
+References: <246176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246176/commits/71d9bb7cc68d320d10b72470ff425356aa18f456
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This makes `pkgsCross.aarch64-multiplatform.buildPackages.ccache` build and fixes #149880. No further tests have been performed yet.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246176
-base-commit: e2022dbe6f691e98396ea5fdbacd6ad3be130ba5
+ .../development/tools/misc/ccache/default.nix |  6 ++--
+ .../tools/misc/ccache/fix-objdump-path.patch  | 29 +++++++++++++++++++
+ .../misc/ccache/force-objdump-on-darwin.patch | 29 -------------------
+ 3 files changed, 33 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/development/tools/misc/ccache/fix-objdump-path.patch
+ delete mode 100644 pkgs/development/tools/misc/ccache/force-objdump-on-darwin.patch
+
+diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
+index e40ded4042d9..443f1b2c4570 100644
+--- a/pkgs/development/tools/misc/ccache/default.nix
++++ b/pkgs/development/tools/misc/ccache/default.nix
+@@ -31,9 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # Linux it uses objdump. We don't have dwarfdump packaged for
+     # Darwin, so this patch updates the test to also use objdump on
+     # Darwin.
++    # Additionally, when cross compiling, the correct target prefix
++    # needs to be set.
+     (substituteAll {
+-      src = ./force-objdump-on-darwin.patch;
+-      objdump = "${binutils.bintools}/bin/objdump";
++      src = ./fix-objdump-path.patch;
++      objdump = "${binutils.bintools}/bin/${binutils.targetPrefix}objdump";
+     })
+   ];
+ 
+diff --git a/pkgs/development/tools/misc/ccache/fix-objdump-path.patch b/pkgs/development/tools/misc/ccache/fix-objdump-path.patch
+new file mode 100644
+index 000000000000..04c431aafb74
+--- /dev/null
++++ b/pkgs/development/tools/misc/ccache/fix-objdump-path.patch
+@@ -0,0 +1,29 @@
++diff --git a/test/run b/test/run
++index 43a57312..398be8d8 100755
++--- a/test/run
+++++ b/test/run
++@@ -148,21 +148,17 @@ file_size() {
++ objdump_cmd() {
++     local file="$1"
++ 
++-    if $HOST_OS_APPLE; then
++-        xcrun dwarfdump -r 0 "$file"
++-    elif $HOST_OS_WINDOWS || $HOST_OS_CYGWIN; then
+++    if $HOST_OS_WINDOWS || $HOST_OS_CYGWIN; then
++         # For some reason objdump only shows the basename of the file, so fall
++         # back to brute force and ignorance.
++         strings "$1"
++     else
++-        objdump -W "$file"
+++        @objdump@ -W "$file"
++     fi
++ }
++ 
++ objdump_grep_cmd() {
++-    if $HOST_OS_APPLE; then
++-        grep -Fq "\"$1\""
++-    elif $HOST_OS_WINDOWS || $HOST_OS_CYGWIN; then
+++    if $HOST_OS_WINDOWS || $HOST_OS_CYGWIN; then
++         grep -Fq "$1"
++     else
++         grep -Fq ": $1"
+diff --git a/pkgs/development/tools/misc/ccache/force-objdump-on-darwin.patch b/pkgs/development/tools/misc/ccache/force-objdump-on-darwin.patch
+deleted file mode 100644
+index 04c431aafb74..000000000000
+--- a/pkgs/development/tools/misc/ccache/force-objdump-on-darwin.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-diff --git a/test/run b/test/run
+-index 43a57312..398be8d8 100755
+---- a/test/run
+-+++ b/test/run
+-@@ -148,21 +148,17 @@ file_size() {
+- objdump_cmd() {
+-     local file="$1"
+- 
+--    if $HOST_OS_APPLE; then
+--        xcrun dwarfdump -r 0 "$file"
+--    elif $HOST_OS_WINDOWS || $HOST_OS_CYGWIN; then
+-+    if $HOST_OS_WINDOWS || $HOST_OS_CYGWIN; then
+-         # For some reason objdump only shows the basename of the file, so fall
+-         # back to brute force and ignorance.
+-         strings "$1"
+-     else
+--        objdump -W "$file"
+-+        @objdump@ -W "$file"
+-     fi
+- }
+- 
+- objdump_grep_cmd() {
+--    if $HOST_OS_APPLE; then
+--        grep -Fq "\"$1\""
+--    elif $HOST_OS_WINDOWS || $HOST_OS_CYGWIN; then
+-+    if $HOST_OS_WINDOWS || $HOST_OS_CYGWIN; then
+-         grep -Fq "$1"
+-     else
+-         grep -Fq ": $1"
