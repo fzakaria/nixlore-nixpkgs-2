@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipe: 7.2.26 -> 7.2.27
-Date: Sun, 30 Jul 2023 11:11:31 +0000
-Message-ID: <243030.merged.1690715491@nixpkgs.nixlore.dev>
-In-Reply-To: <243030@nixpkgs.nixlore.dev>
-References: <243030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: resolving payload request error
+Date: Sun, 30 Jul 2023 14:35:46 +0000
+Message-ID: <242751.c1657189615@nixpkgs.nixlore.dev>
+In-Reply-To: <242751@nixpkgs.nixlore.dev>
+References: <242751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243030
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242751#issuecomment-1657189615
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 424ed972a4149f117598c8c0233d1d38478c8ce6.
+>I chose the Chamber of Commerce in Utrecht as the street address since the [NixOS Foundation is registered as a non-profit org there](https://github.com/NixOS/foundation#about-the-foundation).
+
+The foundation has an address. Any reason not to use that? Could they get into trouble?
+
+https://github.com/NixOS/foundation/blob/master/impressum.md
