@@ -1,42 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] forgejo: 1.20.1-0 -> 1.20.2-0
-Date: Sun, 30 Jul 2023 17:00:20 +0000
-Message-ID: <246218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] forgejo: add adamcstephens as maintainer
+Date: Sun, 30 Jul 2023 17:00:21 +0000
+Message-ID: <246218.patch.b4fc86847e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <246218@nixpkgs.nixlore.dev>
+References: <246218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246218/commits/b4fc86847e8a4546235f8eec591b04cb147bf753
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-20-2-0
-
-Added self as maintainer and added update script for handling npm dependencies (though they did not change in this tag).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246218
-base-commit: e86120df5ca5ae75a94e8ce5b74bfdf89b1bc1e7
+ pkgs/applications/version-management/forgejo/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+index 566d99e7457d..be74b509c15e 100644
+--- a/pkgs/applications/version-management/forgejo/default.nix
++++ b/pkgs/applications/version-management/forgejo/default.nix
+@@ -115,7 +115,7 @@ buildGoModule rec {
+     homepage = "https://forgejo.org";
+     changelog = "https://codeberg.org/forgejo/forgejo/releases/tag/${src.rev}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ emilylange urandom bendlas ];
++    maintainers = with lib.maintainers; [ emilylange urandom bendlas adamcstephens ];
+     broken = stdenv.isDarwin;
+     mainProgram = "gitea";
+   };
