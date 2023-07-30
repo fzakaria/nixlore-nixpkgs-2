@@ -1,68 +1,39 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proxysql: use `finalAttrs` pattern
-Date: Sun, 30 Jul 2023 06:57:31 +0000
-Message-ID: <246154.patch.403f35e92ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <246154@nixpkgs.nixlore.dev>
-References: <246154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] markdownlint-cli: use buildNpmPackage
+Date: Sun, 30 Jul 2023 06:59:31 +0000
+Message-ID: <246155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246154/commits/403f35e92ff9bd82be6f23b82dcbeccb6e8f14d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246155
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/proxysql/default.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## Description of changes
+See https://github.com/NixOS/nixpkgs/issues/229475.
 
-diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
-index 8a725ccfe1ae..c489e181cb34 100644
---- a/pkgs/servers/sql/proxysql/default.nix
-+++ b/pkgs/servers/sql/proxysql/default.nix
-@@ -31,14 +31,14 @@
- , texinfo
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "proxysql";
-   version = "2.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "sysown";
--    repo = pname;
--    rev = version;
-+    repo = "proxysql";
-+    rev = finalAttrs.version;
-     hash = "sha256-HFhfAWyDB20t+c4s9NlVwdANrFobVyr+vnmZqx+X20Q=";
-   };
- 
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  GIT_VERSION = version;
-+  GIT_VERSION = finalAttrs.version;
- 
-   dontConfigure = true;
- 
-@@ -165,12 +165,12 @@ stdenv.mkDerivation rec {
-     sed -i s_/usr/bin/proxysql_$out/bin/proxysql_ $out/lib/systemd/system/*.service
-   '';
- 
--  meta = with lib; {
--    homepage = "https://proxysql.com/";
-+  meta = {
-     broken = stdenv.isDarwin;
-     description = "High-performance MySQL proxy";
--    license = with licenses; [ gpl3Only ];
--    maintainers = with maintainers; [ ajs124 ];
--    platforms = platforms.unix;
-+    homepage = "https://proxysql.com/";
-+    license = with lib.licenses; [ gpl3Only ];
-+    maintainers = with lib.maintainers; [ ajs124 ];
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246155
+base-commit: 7231d2d52c83fcfd386357f475d1839d13a3e2b5
