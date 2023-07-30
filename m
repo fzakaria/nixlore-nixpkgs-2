@@ -1,104 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xsimd: 9.0.1 -> 11.1.0
-Date: Sun, 30 Jul 2023 15:37:12 +0000
-Message-ID: <246200.c1657203346@nixpkgs.nixlore.dev>
-In-Reply-To: <246200@nixpkgs.nixlore.dev>
-References: <246200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
+Date: Sun, 30 Jul 2023 15:37:18 +0000
+Message-ID: <246203.rc1278583882@nixpkgs.nixlore.dev>
+In-Reply-To: <246203.patch.242f0e9640f6@nixpkgs.nixlore.dev>
+References: <246203@nixpkgs.nixlore.dev> <246203.patch.242f0e9640f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246200#issuecomment-1657203346
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#discussion_r1278583882
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -100,6 +100,8 @@
+>  
+>  - The binary of the package `cloud-sql-proxy` has changed from `cloud_sql_proxy` to `cloud-sql-proxy`.
+>  
+> +- Emacs was upgraded from version 28 to 29. This includes many major aditiions, most notably the pgtk variant for Wayland users which is available under the attribute `emacs-pgtk`.
+
+```suggestion
+- Emacs was upgraded from version 28 to 29. This includes many major additions, most notably the pure GTK variant for Wayland users which is available under the attribute `emacs-pgtk`.
 ```
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/xsimd.hpp:55:
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:483:16: error: use of undeclared identifier '__exp10f'
-xsimd-x86_64-darwin>         return __exp10f(x);
-xsimd-x86_64-darwin>                ^
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:487:16: error: use of undeclared identifier '__exp10'; did you mean 'exp10'?
-xsimd-x86_64-darwin>         return __exp10(x);
-xsimd-x86_64-darwin>                ^~~~~~~
-xsimd-x86_64-darwin>                exp10
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:485:19: note: 'exp10' declared here
-xsimd-x86_64-darwin>     inline double exp10(const double& x) noexcept
-xsimd-x86_64-darwin>                   ^
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/test/test_basic_math.cpp:12:
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/xsimd.hpp:55:
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:483:16: error: use of undeclared identifier '__exp10f'
-xsimd-x86_64-darwin>         return __exp10f(x);
-xsimd-x86_64-darwin>                ^
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:487:16: error: use of undeclared identifier '__exp10'; did you mean 'exp10'?
-xsimd-x86_64-darwin>         return __exp10(x);
-xsimd-x86_64-darwin>                ^~~~~~~
-xsimd-x86_64-darwin>                exp10
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:485:19: note: 'exp10' declared here
-xsimd-x86_64-darwin>     inline double exp10(const double& x) noexcept
-xsimd-x86_64-darwin>                   ^
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/test/doc/explicit_use_of_an_instruction_set_mean_tag_dispatch.cpp:1:
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/xsimd.hpp:55:
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:483:16: error: use of undeclared identifier '__exp10f'
-xsimd-x86_64-darwin>         return __exp10f(x);
-xsimd-x86_64-darwin>                ^
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:487:16: error: use of undeclared identifier '__exp10'; did you mean 'exp10'?
-xsimd-x86_64-darwin>         return __exp10(x);
-xsimd-x86_64-darwin>                ^~~~~~~
-xsimd-x86_64-darwin>                exp10
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:485:19: note: 'exp10' declared here
-xsimd-x86_64-darwin>     inline double exp10(const double& x) noexcept
-xsimd-x86_64-darwin>                   ^
-xsimd-x86_64-darwin> 2 errors generated.
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/test/test_batch.cpp:12:
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/xsimd.hpp:55:
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:483:16: error: use of undeclared identifier '__exp10f'
-xsimd-x86_64-darwin>         return __exp10f(x);
-xsimd-x86_64-darwin>                ^
-xsimd-x86_64-darwin> make[2]: *** [test/CMakeFiles/test_xsimd.dir/build.make:104: test/CMakeFiles/test_xsimd.dir/test_arch.cpp.o] Error 1
-xsimd-x86_64-darwin> make[2]: *** Waiting for unfinished jobs....
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:487:16: error: use of undeclared identifier '__exp10'; did you mean 'exp10'?
-xsimd-x86_64-darwin>         return __exp10(x);
-xsimd-x86_64-darwin>                ^~~~~~~
-xsimd-x86_64-darwin>                exp10
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:485:19: note: 'exp10' declared here
-xsimd-x86_64-darwin>     inline double exp10(const double& x) noexcept
-xsimd-x86_64-darwin>                   ^
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/test/test_batch_bool.cpp:12:
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/xsimd.hpp:55:
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:483:16: error: use of undeclared identifier '__exp10f'
-xsimd-x86_64-darwin>         return __exp10f(x);
-xsimd-x86_64-darwin>                ^
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:487:16: error: use of undeclared identifier '__exp10'; did you mean 'exp10'?
-xsimd-x86_64-darwin>         return __exp10(x);
-xsimd-x86_64-darwin>                ^~~~~~~
-xsimd-x86_64-darwin>                exp10
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:485:19: note: 'exp10' declared here
-xsimd-x86_64-darwin>     inline double exp10(const double& x) noexcept
-xsimd-x86_64-darwin>                   ^
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/test/test_batch_cast.cpp:12:
-xsimd-x86_64-darwin> In file included from /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/xsimd.hpp:55:
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:483:16: error: use of undeclared identifier '__exp10f'
-xsimd-x86_64-darwin>         return __exp10f(x);
-xsimd-x86_64-darwin>                ^
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:487:16: error: use of undeclared identifier '__exp10'; did you mean 'exp10'?
-xsimd-x86_64-darwin>         return __exp10(x);
-xsimd-x86_64-darwin>                ^~~~~~~
-xsimd-x86_64-darwin>                exp10
-xsimd-x86_64-darwin> /tmp/nix-build-xsimd-11.1.0.drv-0/source/include/xsimd/arch/xsimd_scalar.hpp:485:19: note: 'exp10' declared here
-xsimd-x86_64-darwin>     inline double exp10(const double& x) noexcept
-xsimd-x86_64-darwin>                   ^
-xsimd-x86_64-darwin> 2 errors generated.
-xsimd-x86_64-darwin> make[2]: *** [test/CMakeFiles/test_xsimd.dir/build.make:90: test/CMakeFiles/test_xsimd.dir/test_api.cpp.o] Error 1
-xsimd-x86_64-darwin> 2 errors generated.
-xsimd-x86_64-darwin> make[2]: *** [test/CMakeFiles/test_xsimd.dir/build.make:118: test/CMakeFiles/test_xsimd.dir/test_basic_math.cpp.o] Error 1
-xsimd-x86_64-darwin> 2 errors generated.
-xsimd-x86_64-darwin> make[2]: *** [test/CMakeFiles/test_xsimd.dir/build.make:160: test/CMakeFiles/test_xsimd.dir/test_batch_cast.cpp.o] Error 1
-xsimd-x86_64-darwin> 2 errors generated.
-xsimd-x86_64-darwin> make[2]: *** [test/doc/CMakeFiles/test_doc_any_arch.dir/build.make:118: test/doc/CMakeFiles/test_doc_any_arch.dir/explicit_use_of_an_instruction_set_mean_tag_dispatch.cpp.o] Error 1
-xsimd-x86_64-darwin> make[1]: *** [CMakeFiles/Makefile2:175: test/doc/CMakeFiles/test_doc_any_arch.dir/all] Error 2
-xsimd-x86_64-darwin> 2 errors generated.
-xsimd-x86_64-darwin> make[2]: *** [test/CMakeFiles/test_xsimd.dir/build.make:146: test/CMakeFiles/test_xsimd.dir/test_batch_bool.cpp.o] Error 1
-xsimd-x86_64-darwin> 2 errors generated.
-xsimd-x86_64-darwin> make[2]: *** [test/CMakeFiles/test_xsimd.dir/build.make:132: test/CMakeFiles/test_xsimd.dir/test_batch.cpp.o] Error 1
-xsimd-x86_64-darwin> make[1]: *** [CMakeFiles/Makefile2:120: test/CMakeFiles/test_xsimd.dir/all] Error 2
-xsimd-x86_64-darwin> make: *** [Makefile:146: all] Error 2
