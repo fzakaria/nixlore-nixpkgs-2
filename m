@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddns-go: init at 5.5.1
-Date: Sun, 30 Jul 2023 04:41:55 +0000
-Message-ID: <246060.merged.1690692115@nixpkgs.nixlore.dev>
-In-Reply-To: <246060@nixpkgs.nixlore.dev>
-References: <246060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.54 -> 0.9.55
+Date: Sun, 30 Jul 2023 04:42:15 +0000
+Message-ID: <246136.r1553577070@nixpkgs.nixlore.dev>
+In-Reply-To: <246136@nixpkgs.nixlore.dev>
+References: <246136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246136#pullrequestreview-1553577070
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a4d938967fb1e4530bc5c4a7dcbbe75ce3452de.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
