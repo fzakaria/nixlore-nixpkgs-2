@@ -1,13 +1,13 @@
-From: "RikudouSage" <RikudouSage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gog-downloader: init at 1.2.3
-Date: Sun, 30 Jul 2023 21:39:45 +0000
-Message-ID: <245971.rc1278621853@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 21:41:47 +0000
+Message-ID: <245971.rc1278622061@nixpkgs.nixlore.dev>
 In-Reply-To: <245971.rc1278619095@nixpkgs.nixlore.dev>
 References: <245971@nixpkgs.nixlore.dev> <245971.rc1278619095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245971#discussion_r1278621853
-X-GitHub-Login: RikudouSage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245971#discussion_r1278622061
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    url = "https://github.com/RikudouSage/GogDownloader/releases/download/v${version}/gog-downloader";
 > +    sha256 = hash;
 
-Yeah, consistency, sure. Side note, "do as I say because I said so" doesn't really help people understand your point.
+I'm voluntarily dedicating my time to numerous projects, this one included.
+
+Please don't hesitate to suggest improved phrasing where you see fit. English is not my first language, so there may be occasions when I don't communicate as effectively as I'd like. Constructive feedback on my communication style is always welcome.
+
+Lastly, remember that each project you contribute to through a PR will have its own set of rules and best practices. If you're not prepared to adhere to them, I kindly ask that you refrain from contributing to prevent any unnecessary explanations of fundamental principles.
+
+Thank you.
