@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npm: add top-level attribute
-Date: Sun, 30 Jul 2023 10:35:50 +0000
-Message-ID: <245993.r1553619142@nixpkgs.nixlore.dev>
-In-Reply-To: <245993@nixpkgs.nixlore.dev>
-References: <245993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver: add persistent history
+Date: Sun, 30 Jul 2023 11:25:19 +0000
+Message-ID: <245879.c1657114042@nixpkgs.nixlore.dev>
+In-Reply-To: <245879@nixpkgs.nixlore.dev>
+References: <245879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245993#pullrequestreview-1553619142
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245879#issuecomment-1657114042
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes LGTM but I might not be the best person to review NodeJS stuff.
+@ofborg test nat.firewall networking.scripted.link installer.simpleProvided installer.separateBootFat networking.scripted.virtual printing keymap.azerty keymap.dvorak-programmer boot-stage1 installer.swraid keymap.neo nfs4.simple i3wm udisks2 networking.networkd.loopback containers-ip ecryptfs login installer.simpleLabels php.httpd zfs.installer predictable-interface-names.unpredictable predictable-interface-names.unpredictableNetworkd mutableUsers
