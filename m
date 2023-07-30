@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] github-runner: 2.306.0 -> 2.307.1
-Date: Sun, 30 Jul 2023 23:09:36 +0000
-Message-ID: <246262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-runner: 2.306.0 -> 2.307.1
+Date: Sun, 30 Jul 2023 23:09:37 +0000
+Message-ID: <246262.patch.972fce797ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <246262@nixpkgs.nixlore.dev>
+References: <246262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246262/commits/972fce797ef67b10929b28b98ea4b4d8c877dadc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #245410.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 99f62c7f647f8d0193eef63c402a5632c94a2a29)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246262
-base-commit: 44f2f8d8c4db45d7ae1b0a367c4720d5eb58b1cf
+ .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index bf45ca1eec5b..6ccc923ec30d 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -17,13 +17,13 @@
+ }:
+ buildDotnetModule rec {
+   pname = "github-runner";
+-  version = "2.306.0";
++  version = "2.307.1";
+ 
+   src = fetchFromGitHub {
+     owner = "actions";
+     repo = "runner";
+     rev = "v${version}";
+-    hash = "sha256-wffHekmyMIGTpUHBPgcxAOPRoTDuuWJZh9pJly3I2eQ=";
++    hash = "sha256-h/JcOw7p/loBD6aj7NeZyqK3GtapNkjWTYw0G6OCmVQ=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse --short HEAD > $out/.git-revision
