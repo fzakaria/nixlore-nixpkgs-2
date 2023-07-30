@@ -1,12 +1,12 @@
 From: "Yoav Lavi" <yoav@yoavlavi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vscode-extensions.unifiedjs.vscode-mdx: init at 1.4.0
-Date: Sun, 30 Jul 2023 14:13:13 +0000
-Message-ID: <246196.patch.fb22f5b887f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vscode-extensions.enkia.tokyo-night: init at 1.0.0
+Date: Sun, 30 Jul 2023 14:13:14 +0000
+Message-ID: <246196.patch.3f525f2cb90e@nixpkgs.nixlore.dev>
 In-Reply-To: <246196@nixpkgs.nixlore.dev>
 References: <246196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246196/commits/fb22f5b887f82604ed0536d268e655e4b3435eee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246196/commits/3f525f2cb90e972e0c0492ec1e429ffb8e3f16f6
 X-GitHub-Login: yoav-lavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 183687d4aa08..44e125209f08 100644
+index 44e125209f08..792c47222213 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3410,6 +3410,22 @@ let
+@@ -1266,6 +1266,22 @@ let
          };
        };
  
-+      unifiedjs.vscode-mdx = buildVscodeMarketplaceExtension {
++      enkia.tokyo-night = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "vscode-mdx";
-+          publisher = "unifiedjs";
-+          version = "1.4.0";
-+          sha256 = "sha256-qqqq0QKTR0ZCLdPltsnQh5eTqGOh9fV1OSOZMjj4xXg=";
++          name = "tokyo-night";
++          publisher = "enkia";
++          version = "1.0.0";
++          sha256 = "sha256-/fM+aUDUzVJ6P38i+GrxhLv2eLJNa8OFkKsM4yPBy4c=";
 +        };
 +        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/unifiedjs.vscode-mdx/changelog";
-+          description = "VSCode language support for MDX";
-+          downloadPage = "https://github.com/mdx-js/mdx-analyzer";
-+          homepage = "https://github.com/mdx-js/mdx-analyzer#readme";
++          changelog = "https://marketplace.visualstudio.com/items/enkia.tokyo-night/changelog";
++          description = "A clean Visual Studio Code theme that celebrates the lights of Downtown Tokyo at night";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=enkia.tokyo-night";
++          homepage = "https://github.com/enkia/tokyo-night-vscode-theme";
 +          license = lib.licenses.mit;
 +        };
 +      };
 +
-       usernamehw.errorlens = buildVscodeMarketplaceExtension {
+       equinusocio.vsc-material-theme = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "errorlens";
+           name = "vsc-material-theme";
