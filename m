@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-rs: 0.10.10 -> 0.10.11
-Date: Sun, 30 Jul 2023 20:14:25 +0000
-Message-ID: <245743.merged.1690748065@nixpkgs.nixlore.dev>
-In-Reply-To: <245743@nixpkgs.nixlore.dev>
-References: <245743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_semgrep_1.27.0_=E2=86=92_1.34.0?=
+Date: Sun, 30 Jul 2023 20:22:53 +0000
+Message-ID: <245961.c1657259469@nixpkgs.nixlore.dev>
+In-Reply-To: <245961@nixpkgs.nixlore.dev>
+References: <245961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245743
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245961#issuecomment-1657259469
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93d42e754621a4093187c81bfd64556c9cee39cc.
+Ill take a look tomorrow :)
