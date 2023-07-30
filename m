@@ -1,38 +1,41 @@
-From: "babeuh" <babeuh@users.noreply.github.com>
+From: "Babeuh" <babeuh@rlglr.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multiviewer-for-f1: 1.24.2 -> 1.25.0
-Date: Sun, 30 Jul 2023 10:52:27 +0000
-Message-ID: <246175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multiviewer-for-f1: 1.24.2 -> 1.25.0
+Date: Sun, 30 Jul 2023 10:52:28 +0000
+Message-ID: <246175.patch.2a905b54726a@nixpkgs.nixlore.dev>
+In-Reply-To: <246175@nixpkgs.nixlore.dev>
+References: <246175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246175/commits/2a905b54726a4d636e6cb85480f8beeee8b994af
 X-GitHub-Login: babeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246175
-base-commit: e2022dbe6f691e98396ea5fdbacd6ad3be130ba5
+ pkgs/applications/video/multiviewer-for-f1/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/multiviewer-for-f1/default.nix b/pkgs/applications/video/multiviewer-for-f1/default.nix
+index 0c6dbe8e7a95..6201166f80e7 100644
+--- a/pkgs/applications/video/multiviewer-for-f1/default.nix
++++ b/pkgs/applications/video/multiviewer-for-f1/default.nix
+@@ -24,15 +24,15 @@
+ }:
+ 
+ let
+-  id = "118976581";
++  id = "119283326";
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "multiviewer-for-f1";
+-  version = "1.24.2";
++  version = "1.25.0";
+ 
+   src = fetchurl {
+     url = "https://releases.multiviewer.dev/download/${id}/multiviewer-for-f1_${version}_amd64.deb";
+-    sha256 = "sha256-zll639fQFdrNvIj/4ECqEGxQw4VgfERGlti7opSmSi0=";
++    sha256 = "sha256-dHR6XppKndcmQKxGUg2clij8ElfccLQ6AIVtf/AF3qs=";
+   };
+ 
+   nativeBuildInputs = [
