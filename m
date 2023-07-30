@@ -1,78 +1,45 @@
-From: "GiulioCocconi" <GiulioCocconi@users.noreply.github.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Inkscape doesn't use NixOS Latex environment
-Date: Sun, 30 Jul 2023 12:48:15 +0000
-Message-ID: <246184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yandex-browser: 23.5.4.682-1 -> 23.7.1.1148-1
+Date: Sun, 30 Jul 2023 12:51:37 +0000
+Message-ID: <246185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246184
-X-GitHub-Login: GiulioCocconi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246185
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Inkscape doesn't use the Latex environment defined in NixOS configuration when inserting a formula
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Insert this in your system packages:
-```
-(texlive.combine {
-         inherit (texlive) scheme-medium
-         standalone amsmath;
- })
+Description:
+ - yandex-browser-beta is updated to: 23.7.1.1148-1
 
-```
-1.  Launch Inkscape and try to insert a formula using Extensions -> Render -> Formula
+Signed-off-by: Ionut Nechita <ionut_n2001@yahoo.com>
 
-### Expected behavior
-The formula is inserted.
+## Description of changes
 
-### Current behavior
-Error message:
-```
-An exception occurred during LaTeX compilation: 
+yandex-browser: 23.5.4.682-1 -> 23.7.1.1148-1
 
-This is pdfeTeX, Version 3.141592-1.21a-2.2 (Web2C 7.5.4)
-entering extended mode
-(/tmp/inktmp91z2rtql/input.tex
-LaTeX2e <2003/12/01>
-Babel <v3.8d> and hyphenation patterns for american, french, german, ngerman, b
-ahasa, basque, bulgarian, catalan, croatian, czech, danish, dutch, esperanto, e
-stonian, finnish, greek, icelandic, irish, italian, latin, magyar, norsk, polis
-h, portuges, romanian, russian, serbian, slovak, slovene, spanish, swedish, tur
-kish, ukrainian, nohyphenation, loaded.
+## Things done
 
-! LaTeX Error: File `standalone.cls' not found.
-
-Type X to quit or <RETURN> to proceed,
-or enter new name. (Default extension: cls)
-
-Enter file name: 
-! Emergency stop.
-<read *> 
-         
-l.3 \usepackage
-               {amsmath}\usepackage{amssymb}\usepackage{amsfonts}^^M
-No pages of output.
-Transcript written on /tmp/inktmp91z2rtql/input.log.
-```
-### Notify maintainers
-
-@jtojnar
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.38, NixOS, 23.11 (Tapir), 23.11.20230718.684c17c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.16.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/246184
+GitHub: https://github.com/NixOS/nixpkgs/pull/246185
+base-commit: 3acb5c4264c490e7714d503c7166a3fde0c51324
