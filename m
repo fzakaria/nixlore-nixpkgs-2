@@ -1,39 +1,34 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "Ember Keske" <git@n0emis.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zigbee2mqtt: persist groups set via ui
-Date: Sun, 30 Jul 2023 14:55:07 +0000
-Message-ID: <246201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zigbee2mqtt: persist groups set via ui
+Date: Sun, 30 Jul 2023 14:55:08 +0000
+Message-ID: <246201.patch.ba2f38d684cf@nixpkgs.nixlore.dev>
+In-Reply-To: <246201@nixpkgs.nixlore.dev>
+References: <246201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246201/commits/ba2f38d684cf0267bee46135cfd5b4794b6103b6
 X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-set a groups.yaml file per default to allow persisting user-configured groups across restarts
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246201
-base-commit: a865d875b8fb981b56b8d4ac533a1dcb700d1a4d
+ nixos/modules/services/home-automation/zigbee2mqtt.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+index 796de3a491e4..6b5bd8a0d9bb 100644
+--- a/nixos/modules/services/home-automation/zigbee2mqtt.nix
++++ b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+@@ -66,9 +66,10 @@ in
+         server = mkDefault "mqtt://localhost:1883";
+       };
+       serial.port = mkDefault "/dev/ttyACM0";
+-      # reference device configuration, that is kept in a separate file
++      # reference device/group configuration, that is kept in a separate file
+       # to prevent it being overwritten in the units ExecStartPre script
+       devices = mkDefault "devices.yaml";
++      groups = mkDefault "groups.yaml";
+     };
+ 
+     systemd.services.zigbee2mqtt = {
