@@ -1,40 +1,35 @@
-From: "perstarkse" <perstarkse@users.noreply.github.com>
+From: "Per Stark" <perstark.se@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.blinkstick: blinkstick: 1.2.0 -> unstable-2023-05-04
-Date: Sun, 30 Jul 2023 11:09:33 +0000
-Message-ID: <246177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add perstark
+Date: Sun, 30 Jul 2023 11:09:34 +0000
+Message-ID: <246177.patch.e5415d50184f@nixpkgs.nixlore.dev>
+In-Reply-To: <246177@nixpkgs.nixlore.dev>
+References: <246177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246177/commits/e5415d50184fe1c609c85fec82286b9acc77b5ac
 X-GitHub-Login: perstarkse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to build from github source instead of pip package. This due to new community patches being merged into main repository. postPatch is no longer needed, and various other updates are merged. No new release version. See [merged pull](https://github.com/arvydas/blinkstick-python/commits/master) requests for more information
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246177
-base-commit: 38aa96fc39c9719994f08100f791c27d31ee7892
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f8b83f13e89f..58138d236a45 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12992,6 +12992,12 @@
+     githubId = 152312;
+     name = "Periklis Tsirakidis";
+   };
++  perstark = {
++    email = "perstark.se@gmail.com";
++    github = "perstarkse";
++    githubId = 63069986;
++    name = "Per Stark";
++  };
+   petercommand = {
+     email = "petercommand@gmail.com";
+     github = "petercommand";
