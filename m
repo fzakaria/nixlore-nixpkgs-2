@@ -1,15 +1,17 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Calckey
-Date: Thu, 27 Jul 2023 15:12:58 +0000
-Message-ID: <217248.c1653825650@nixpkgs.nixlore.dev>
-In-Reply-To: <217248@nixpkgs.nixlore.dev>
-References: <217248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper, binutils-wrapper: add tests for hardening-flags-handling
+Date: Sun, 30 Jul 2023 21:17:22 +0000
+Message-ID: <217390.r1553707662@nixpkgs.nixlore.dev>
+In-Reply-To: <217390@nixpkgs.nixlore.dev>
+References: <217390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217248#issuecomment-1653825650
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217390#pullrequestreview-1553707662
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can work on packaging Firefish once there is a upstreamed pnpm2nix in nixpkgs, but I would wait for that. I am up to packaging Firefish myself once there is a pnpm2nix
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
