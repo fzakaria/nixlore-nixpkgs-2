@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensorflow: mark as broken
-Date: Sun, 30 Jul 2023 17:13:29 +0000
-Message-ID: <244660.r1553671876@nixpkgs.nixlore.dev>
-In-Reply-To: <244660@nixpkgs.nixlore.dev>
-References: <244660@nixpkgs.nixlore.dev>
+Subject: Re: clickhouse: errors while starting up on aarch64
+Date: Sun, 30 Jul 2023 18:19:20 +0000
+Message-ID: <245024.c1657235398@nixpkgs.nixlore.dev>
+In-Reply-To: <245024@nixpkgs.nixlore.dev>
+References: <245024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244660#pullrequestreview-1553671876
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245024#issuecomment-1657235398
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Hi, I tried reproducing this with the exact same version of clickhouse (`/nix/store/pzniwawqr4hhw5ia155zhbniq18kkjfl-clickhouse-23.3.5.9` from nixpkgs commit af8279f65fe) also on aarch64-linux, but I was able to start up a server, create a MergeTree table, insert some data and query it.
