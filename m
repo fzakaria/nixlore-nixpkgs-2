@@ -1,26 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "koralowiec" <koralowiec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update spotifyd.nix
-Date: Sun, 30 Jul 2023 17:54:16 +0000
-Message-ID: <246174.r1553676967@nixpkgs.nixlore.dev>
-In-Reply-To: <246174@nixpkgs.nixlore.dev>
-References: <246174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-explore: init at 0.7.1
+Date: Sun, 30 Jul 2023 17:55:11 +0000
+Message-ID: <246227.c1657230625@nixpkgs.nixlore.dev>
+In-Reply-To: <246227@nixpkgs.nixlore.dev>
+References: <246227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246174#pullrequestreview-1553676967
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246227#issuecomment-1657230625
+X-GitHub-Login: koralowiec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+When I tried to run `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` from the "Things done", I got the error during "running tests" phase:
 
-Hi !
+![image](https://github.com/NixOS/nixpkgs/assets/36413794/2f6a754b-c4fe-4e3f-9169-2c59d700429f)
 
-Thanks for your first contribution to NixOS !
+I was getting the same error on my machine (when I was testing build with `nix-build -E 'with import <nixpkgs> { }; callPackage ./default.nix { }'`). But I fixed that by adding my user to `trusted-users` in `/etc/nix/nix.conf` (through `nix.settings.trusted-users` in `/etc/nixos/configuration.nix`)
 
-There's a couple things to change before seeing this merged:
-
-1. Change the PR title to: `nixos/modules/spotifyd: <whatever-your-change-is-doing>`
-2. Change the commit too, here it can be the same as the PR title
-
-Let me know if you need some assistance.
+Should I be worried about the error?
