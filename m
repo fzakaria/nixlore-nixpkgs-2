@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] farge: init at 1.0.9
-Date: Sun, 30 Jul 2023 22:59:38 +0000
-Message-ID: <246010.rc1278631301@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 23:03:32 +0000
+Message-ID: <246010.rc1278632312@nixpkgs.nixlore.dev>
 In-Reply-To: <246010.rc1278630796@nixpkgs.nixlore.dev>
 References: <246010@nixpkgs.nixlore.dev> <246010.rc1278630796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246010#discussion_r1278631301
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246010#discussion_r1278632312
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 
-Don't forget to squash your commits, there should only be 2 of them.
+Yep, done
