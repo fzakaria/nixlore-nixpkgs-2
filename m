@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3d: 5.4.4 -> 5.5.1
-Date: Sun, 30 Jul 2023 02:41:53 +0000
-Message-ID: <246131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3d: 5.4.4 -> 5.5.1
+Date: Sun, 30 Jul 2023 02:41:54 +0000
+Message-ID: <246131.patch.21f8c5549ba8@nixpkgs.nixlore.dev>
+In-Reply-To: <246131@nixpkgs.nixlore.dev>
+References: <246131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246131/commits/21f8c5549ba880ed447b4d7ca9c02c3006e1a656
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,57 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/k3d-io/k3d/compare/v5.4.4...v5.5.1
 
 Changelog: https://github.com/k3d-io/k3d/blob/v5.5.1/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246131
-base-commit: ec334873be62396cb7f128bf335761d9f7f3fd81
+ pkgs/applications/networking/cluster/k3d/default.nix | 11 +++++++----
+ pkgs/top-level/all-packages.nix                      |  4 +---
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/k3d/default.nix b/pkgs/applications/networking/cluster/k3d/default.nix
+index 473a12c4de00..7c60f7f783ee 100644
+--- a/pkgs/applications/networking/cluster/k3d/default.nix
++++ b/pkgs/applications/networking/cluster/k3d/default.nix
+@@ -15,15 +15,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "k3d";
+-  version = "5.4.4";
++  version = "5.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "k3d-io";
+     repo = "k3d";
+-    rev = "v${version}";
+-    sha256 = "sha256-3J25Aj/otKDCWJ+YqAsoJogU2vckZMy7fsS8XR2EMgE=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cXUuWR5ALgCgr1bK/Qpdpo978p3PRL3/H6j1T7DKrT4=";
+   };
+-  vendorSha256 = null;
++
++  vendorHash = null;
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -54,6 +55,8 @@ buildGoModule rec {
+     runHook postInstallCheck
+   '';
+ 
++  env.GOWORK = "off";
++
+   meta = with lib; {
+     homepage = "https://github.com/k3d-io/k3d/";
+     changelog = "https://github.com/k3d-io/k3d/blob/v${version}/CHANGELOG.md";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index faec8b71c97f..4f7438281c48 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41329,9 +41329,7 @@ with pkgs;
+ 
+   dapper = callPackage ../development/tools/dapper { };
+ 
+-  k3d = callPackage ../applications/networking/cluster/k3d {
+-    buildGoModule = buildGo118Module; # tests fail with 1.19
+-  };
++  k3d = callPackage ../applications/networking/cluster/k3d { };
+ 
+   zfs-prune-snapshots = callPackage ../tools/backup/zfs-prune-snapshots { };
+ 
