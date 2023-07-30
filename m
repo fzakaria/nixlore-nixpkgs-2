@@ -1,40 +1,33 @@
-From: "j-baker" <j-baker@users.noreply.github.com>
+From: "James Baker" <j.baker@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/virtualisation.docker: Do not assert 32 bit libraries available on ARM
-Date: Sun, 30 Jul 2023 11:30:07 +0000
-Message-ID: <246179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Do not assert 32 bit libraries available on ARM
+Date: Sun, 30 Jul 2023 11:30:08 +0000
+Message-ID: <246179.patch.1a091bd60d90@nixpkgs.nixlore.dev>
+In-Reply-To: <246179@nixpkgs.nixlore.dev>
+References: <246179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246179/commits/1a091bd60d903421a923261532d8011a8b4eb52d
 X-GitHub-Login: j-baker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When `enableNvidia` set in docker nixos module, it's asserted that 32 bit support libraries are present. This makes sense on x64, but not when using an nVidia Jetson. Therefore, assert that either 32 bit support libraries are present, or we are on an aarch64 architecture.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246179
-base-commit: e8fb7eec13089795f60c6a1b2a6afeb52a755570
+ nixos/modules/virtualisation/docker.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index 20f47a76c87b..bef6038c8efe 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -236,8 +236,8 @@ in
+       };
+ 
+       assertions = [
+-        { assertion = cfg.enableNvidia -> config.hardware.opengl.driSupport32Bit or false;
+-          message = "Option enableNvidia requires 32bit support libraries";
++        { assertion = cfg.enableNvidia -> config.hardware.opengl.driSupport32Bit or pkgs.stdenv.system == "aarch64-linux";
++          message = "Option enableNvidia on x86_64 requires 32bit support libraries";
+         }];
+ 
+       virtualisation.docker.daemon.settings = {
