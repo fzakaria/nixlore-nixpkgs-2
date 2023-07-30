@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flood: repackage using buildNpmPackage; flood: 4.7.0 -> unstable-2023-06-03
-Date: Sun, 30 Jul 2023 09:29:05 +0000
-Message-ID: <245435.c1657090473@nixpkgs.nixlore.dev>
-In-Reply-To: <245435@nixpkgs.nixlore.dev>
-References: <245435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: ensure service started again after dependency restarts
+Date: Sun, 30 Jul 2023 10:29:06 +0000
+Message-ID: <245240.r1553618296@nixpkgs.nixlore.dev>
+In-Reply-To: <245240@nixpkgs.nixlore.dev>
+References: <245240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245435#issuecomment-1657090473
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245240#pullrequestreview-1553618296
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @winterqt.
+Approved.
+
+Change looks good to me. Thank you for figuring it out :heart:
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
