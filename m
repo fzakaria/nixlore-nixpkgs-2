@@ -1,22 +1,21 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] proxmox-image: add additionalDiskSpace parameter as input to make-disk-image.nix
-Date: Sun, 30 Jul 2023 08:35:06 +0000
-Message-ID: <246120.rc1278531380@nixpkgs.nixlore.dev>
-In-Reply-To: <246120.patch.a4797351620f@nixpkgs.nixlore.dev>
-References: <246120@nixpkgs.nixlore.dev> <246120.patch.a4797351620f@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 08:35:41 +0000
+Message-ID: <246120.r1553603234@nixpkgs.nixlore.dev>
+In-Reply-To: <246120@nixpkgs.nixlore.dev>
+References: <246120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246120#discussion_r1278531380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246120#pullrequestreview-1553603234
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
-> @@ -168,6 +185,7 @@ with lib;
->      system.build.VMA = import ../../lib/make-disk-image.nix {
->        name = "proxmox-${cfg.filenameSuffix}";
->        inherit partitionTableType;
-> +      additionalSpace = config.proxmox.additionalDiskSpace;
+Hi ! 
 
-How about naming the configuration option `additionalSpace` and then do `inherit partitionTableType additionalSpace;` ?
+Thanks for your first contribution to NixOS.
+
+I've left a few comments, let me know if it's ok for you to process them.
+
+Thanks!
