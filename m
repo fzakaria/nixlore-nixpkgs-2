@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.{rtl8812au,rtl88x2bu}: update to latest
-Date: Sun, 30 Jul 2023 23:06:03 +0000
-Message-ID: <246260.c1657287902@nixpkgs.nixlore.dev>
-In-Reply-To: <246260@nixpkgs.nixlore.dev>
-References: <246260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] github-runner: 2.306.0 -> 2.307.1
+Date: Sun, 30 Jul 2023 23:09:36 +0000
+Message-ID: <246262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246260#issuecomment-1657287902
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246262
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-23.05`, triggered by a label in #245410.
 
-https://discourse.nixos.org/t/error-compiling-linux-when-rebuilding-system/31104/2
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246262
+base-commit: 44f2f8d8c4db45d7ae1b0a367c4720d5eb58b1cf
