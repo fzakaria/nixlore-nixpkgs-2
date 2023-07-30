@@ -1,22 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
-Date: Sun, 30 Jul 2023 15:41:45 +0000
-Message-ID: <246203.rc1278584327@nixpkgs.nixlore.dev>
-In-Reply-To: <246203.rc1278583882@nixpkgs.nixlore.dev>
-References: <246203@nixpkgs.nixlore.dev> <246203.rc1278583882@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SQLite Studio
+Date: Sun, 30 Jul 2023 15:42:06 +0000
+Message-ID: <246083.c1657204431@nixpkgs.nixlore.dev>
+In-Reply-To: <246083@nixpkgs.nixlore.dev>
+References: <246083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#discussion_r1278584327
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246083#issuecomment-1657204431
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -100,6 +100,8 @@
->  
->  - The binary of the package `cloud-sql-proxy` has changed from `cloud_sql_proxy` to `cloud-sql-proxy`.
->  
-> +- Emacs was upgraded from version 28 to 29. This includes many major aditiions, most notably the pgtk variant for Wayland users which is available under the attribute `emacs-pgtk`.
-
-Thanks!
+Duplicate of #126536. Please be more careful when opening issues in the future, a simple search would have avoided this.
