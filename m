@@ -1,15 +1,48 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solo2-cli: fix zsh completion
-Date: Sun, 30 Jul 2023 00:00:46 +0000
-Message-ID: <246113.c1656969948@nixpkgs.nixlore.dev>
-In-Reply-To: <246113@nixpkgs.nixlore.dev>
-References: <246113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pkgs.formats: Add libconfig format generator
+Date: Sun, 30 Jul 2023 00:09:39 +0000
+Message-ID: <246115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246113#issuecomment-1656969948
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch, I had missed the warning
+## Description of changes
+
+This is a new attempt at #208747, with the wider goal of solving the obstruction of #167388.
+
+I've addressed some of the comments in the earlier PR, specifically the ones about not generating it in nix, and about the number formats. This implementation exports the attrset as JSON, and converts it using a relatively small rust program. It supports include directives, and special types like hex, octal and scientific notation floats. I've (ab)used the fact that [libconfig doesn't allow their setting names to start with `_` (see `<name>`)](https://hyperrealm.github.io/libconfig/libconfig_manual.html#Configuration-File-Grammar), to ensure the expressiveness stays the same.
+
+<del>One point that might be a bit iffy, is the way the generator automatically determines whether something should be a list or an array. It reduces the expressive power a little bit, as it's now impossible to create lists of equal-typed values. I do not think it should be a problem, but it should probably be discussed.</del>
+
+There exists a test here:
+```console
+nix-build -A pkgs.tests.pkgs-lib.libconfig.comprehensive
+```
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246115
+base-commit: df67798db1bd148f44efcb47ee3da094ba4f2fcc
