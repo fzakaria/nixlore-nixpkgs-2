@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] alt-server: init at 0.0.5
-Date: Sun, 30 Jul 2023 19:49:31 +0000
-Message-ID: <246161.c1657251261@nixpkgs.nixlore.dev>
-In-Reply-To: <246161@nixpkgs.nixlore.dev>
-References: <246161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.9.1 -> 0.9.2
+Date: Sun, 30 Jul 2023 19:49:49 +0000
+Message-ID: <246226.r1553687851@nixpkgs.nixlore.dev>
+In-Reply-To: <246226@nixpkgs.nixlore.dev>
+References: <246226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246161#issuecomment-1657251261
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246226#pullrequestreview-1553687851
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yu-re-ka What happened here?
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
