@@ -1,8 +1,8 @@
 From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audiobookshelf: 2.2.23 -> 2.3.3
-Date: Sun, 30 Jul 2023 11:45:05 +0000
-Message-ID: <243489.closed.1690717505@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 11:45:07 +0000
+Message-ID: <243489.reopened.1690717507@nixpkgs.nixlore.dev>
 In-Reply-To: <243489@nixpkgs.nixlore.dev>
 References: <243489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
