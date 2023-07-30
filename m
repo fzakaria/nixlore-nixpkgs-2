@@ -1,33 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tnichols217" <tnichols217@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] alt-server: init at 0.0.5
-Date: Sun, 30 Jul 2023 18:34:56 +0000
-Message-ID: <246161.rc1278601861@nixpkgs.nixlore.dev>
-In-Reply-To: <246161.r1553680779@nixpkgs.nixlore.dev>
-References: <246161@nixpkgs.nixlore.dev> <246161.r1553680779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: update payload request and URL of download
+Date: Sun, 30 Jul 2023 18:35:20 +0000
+Message-ID: <246074.c1657238147@nixpkgs.nixlore.dev>
+In-Reply-To: <246074@nixpkgs.nixlore.dev>
+References: <246074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246161#discussion_r1278601861
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246074#issuecomment-1657238147
+X-GitHub-Login: tnichols217
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/alt-server/default.nix b/pkgs/tools/misc/alt-server/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "AltServer-Linux";
-> +  version = "0.0.5";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/NyaMisty/AltServer-Linux/releases/download/v${version}/AltServer-x86_64";
-> +    sha256 = "sha256-C+fDrcaewRd6FQMrO443xdDk/vtHycQ5zWLCOLPqF/s=";
-
-I think you should use `hash` in place of `sha256`.
-
-This is optional since it could be automatized treewide at some point.
-
-The idea is to avoid using `sha256` as attribute and use `hash` everywhere.
-
-Since there could be different hashing algorithms in use, this make sense.
+Running the first curl without downloading the actual file gave me this address: `https://sw.cloud.blackmagicdesign.com/DaVinciResolve/v18.1.4/DaVinci_Resolve_18.1.4_Linux.zip?verify=1690742073-IeBxtKr3KIrgpR0xZZKpCjCvdN%2F06GFNnEJGd2gJBA8%3D` (sw.cloud.blackmagicdesign.com) domain
