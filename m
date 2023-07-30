@@ -1,27 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.flax: fix build
-Date: Sun, 30 Jul 2023 23:15:54 +0000
-Message-ID: <245792.rc1278635254@nixpkgs.nixlore.dev>
-In-Reply-To: <245792.patch.ef573449913f@nixpkgs.nixlore.dev>
-References: <245792@nixpkgs.nixlore.dev> <245792.patch.ef573449913f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sketchybar: 2.15.1 -> 2.15.2
+Date: Sun, 30 Jul 2023 23:55:26 +0000
+Message-ID: <245658.rc1278640485@nixpkgs.nixlore.dev>
+In-Reply-To: <245658.patch.c1d8ad53ece0@nixpkgs.nixlore.dev>
+References: <245658@nixpkgs.nixlore.dev> <245658.patch.c1d8ad53ece0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245792#discussion_r1278635254
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245658#discussion_r1278640485
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorstore/default.nix b/pkgs/development/python-modules/tensorstore/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    "x86_64-linux" = "manylinux_2_17_x86_64.manylinux2014_x86_64";
-> +    "aarch64-darwin" = "macosx_11_0_arm64";
-> +  };
-> +  hashes = {
-> +    "310-x86_64-linux" = "sha256-Zuy2zBLV950CMbdtpLNpIWqnXHw2jkjrZG48eGtm42w=";
-> +    "311-x86_64-linux" = "sha256-Bg5j8QB5z8Ju4bEQsZDojJHTJ4UoQF1pkd4ma83Sc/s=";
-> +    "310-aarch64-darwin" = "sha256-6Tta4ru1TnobFa4FXWz8fm9rAxF0G09Y2Pj/KaQPVnE=";
-> +    "311-aarch64-darwin" = "sha256-Sb0tv9ZPQJ4n9b0ybpjJWpreQPZvSC5Sd7CXuUwHCn0=";
+> diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
+> @@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
+>      description = "A highly customizable macOS status bar replacement";
+>      homepage = "https://github.com/FelixKratz/SketchyBar";
+>      platforms = platforms.darwin;
+> -    maintainers = [ maintainers.azuwis ];
+> +    maintainers = with maintainers; [ azuwis khaneliman ];
 
-Upstream also appear to provide x86_64 darwin binaries.
+Please split this change into a separate commit, `sketchybar: add khaneliman as maintainer`.
