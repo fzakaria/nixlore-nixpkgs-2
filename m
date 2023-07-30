@@ -1,29 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
-Date: Sun, 30 Jul 2023 15:26:41 +0000
-Message-ID: <246203.rc1278582178@nixpkgs.nixlore.dev>
-In-Reply-To: <246203.patch.45fac8552d98@nixpkgs.nixlore.dev>
-References: <246203@nixpkgs.nixlore.dev> <246203.patch.45fac8552d98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip: resolve/uniq symlinks before stripping
+Date: Sun, 30 Jul 2023 15:30:59 +0000
+Message-ID: <246164.rc1278583140@nixpkgs.nixlore.dev>
+In-Reply-To: <246164.rc1278581566@nixpkgs.nixlore.dev>
+References: <246164@nixpkgs.nixlore.dev> <246164.rc1278581566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#discussion_r1278582178
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246164#discussion_r1278583140
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -50,12 +50,12 @@ in
-> [...]
-> +    version = "29.1";
->      variant = "mainline";
->      src = fetchFromSavannah {
->        repo = "emacs";
-> -      rev = "29.1-rc1";
-> -      hash = "sha256-p0lBSKsHrFwYTqO5UVIF/PgiqwdhYQE4oUVcPtd+gsU=";
-> +      rev = "29.1";
-> +      sha256 = "sha256-3HDCwtOKvkXwSULf3W7YgTz4GV8zvYnh2RrL28qzGKg=";
+> diff --git a/pkgs/build-support/setup-hooks/strip.sh b/pkgs/build-support/setup-hooks/strip.sh
+> @@ -68,6 +68,11 @@ stripDirs() {
+>          striperr="$(mktemp 'striperr.XXXXXX')"
+>          # Do not strip lib/debug. This is a directory used by setup-hooks/separate-debug-info.sh.
+>          find $paths -type f -a '!' -path "$prefix/lib/debug/*" -print0 |
+> +            # Make sure we process files under symlinks only once. Otherwise
+> +            # 'strip` can corrupt files when writes to them in parallel:
+> +            #   https://github.com/NixOS/nixpkgs/issues/246147#issuecomment-1657072039
+> +            xargs -r -0 -n1 -- realpath -z | uniq -z |
 
-```suggestion
-      hash = "sha256-3HDCwtOKvkXwSULf3W7YgTz4GV8zvYnh2RrL28qzGKg=";
-```
+Oh, great catch! I mainly tested on the libraries, which usually go woth `.so / so.1.2.3` in succession.
+
+Changed to `sort -u -z`.
+
+Thank you!
