@@ -1,42 +1,77 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] globalping-cli: init at 1.1.0
-Date: Sun, 30 Jul 2023 15:47:59 +0000
-Message-ID: <246208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] globalping-cli: init at 1.1.0
+Date: Sun, 30 Jul 2023 15:48:00 +0000
+Message-ID: <246208.patch.96672039104b@nixpkgs.nixlore.dev>
+In-Reply-To: <246208@nixpkgs.nixlore.dev>
+References: <246208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246208/commits/96672039104b1fe06b6cd0573b32e531d62bd2ef
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the package [globalping-cli](https://www.jsdelivr.com/globalping/cli)
-
-https://github.com/jsdelivr/globalping-cli
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246208
-base-commit: 195110917ecbeebf27946990cf0a260b99178ded
+ .../networking/globalping-cli/default.nix     | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/networking/globalping-cli/default.nix
+
+diff --git a/pkgs/tools/networking/globalping-cli/default.nix b/pkgs/tools/networking/globalping-cli/default.nix
+new file mode 100644
+index 000000000000..bc07f20a5b11
+--- /dev/null
++++ b/pkgs/tools/networking/globalping-cli/default.nix
+@@ -0,0 +1,38 @@
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, nix-update-script }:
++
++buildGoModule rec {
++  pname = "globalping-cli";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "jsdelivr";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-UY+SAmkE8h/K92Em5iikcMiNixkqnDVkhlrKVq1ZkVM=";
++  };
++
++  vendorHash = "sha256-fUB7WIEAPBot8A2f7WQ5wUDtCrOydZd4nd4qDuy1vzg=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  CGO_ENABLED = 0;
++  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
++
++  postInstall = ''
++    mv $out/bin/${pname} $out/bin/globalping
++    installShellCompletion --cmd globalping \
++      --bash <($out/bin/globalping completion bash) \
++      --fish <($out/bin/globalping completion fish) \
++      --zsh <($out/bin/globalping completion zsh)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "A simple CLI tool to run networking commands remotely from hundreds of globally distributed servers";
++    homepage = "https://www.jsdelivr.com/globalping/cli";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ xyenon ];
++    mainProgram = "globalping";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afdd88e13b17..246808de4913 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2331,6 +2331,8 @@ with pkgs;
+ 
+   glitter = callPackage ../applications/version-management/glitter { };
+ 
++  globalping-cli = callPackage ../tools/networking/globalping-cli { };
++
+   gst = callPackage ../applications/version-management/gst { };
+ 
+   gut = callPackage ../applications/version-management/gut { };
