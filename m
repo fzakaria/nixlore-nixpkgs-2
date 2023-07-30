@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.sure: 2.0.0 -> 2.0.1
-Date: Sun, 30 Jul 2023 07:14:32 +0000
-Message-ID: <246157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.sure: 2.0.0 -> 2.0.1
+Date: Sun, 30 Jul 2023 07:14:33 +0000
+Message-ID: <246157.patch.be8d600da9ae@nixpkgs.nixlore.dev>
+In-Reply-To: <246157@nixpkgs.nixlore.dev>
+References: <246157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246157/commits/be8d600da9aeffc902550eab23b74280a798f8f0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,62 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/gabrielfalcao/sure/compare/2.0.0...v2.0.1
 
 Changelog: https://github.com/gabrielfalcao/sure/blob/v2.0.1/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246157
-base-commit: 8343c48f76aec13dea21c20a4f161a96f485bd4d
+ .../python-modules/sure/default.nix            | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sure/default.nix b/pkgs/development/python-modules/sure/default.nix
+index 3252011450d3..991c88102056 100644
+--- a/pkgs/development/python-modules/sure/default.nix
++++ b/pkgs/development/python-modules/sure/default.nix
+@@ -5,30 +5,20 @@
+ , six
+ , mock
+ , isPyPy
+-, pythonOlder
+-, fetchpatch
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sure";
+-  version = "2.0.0";
++  version = "2.0.1";
+   format = "setuptools";
+ 
+   disabled = isPyPy;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "34ae88c846046742ef074036bf311dc90ab152b7bc09c342b281cebf676727a2";
++    sha256 = "sha256-yPxvq8Dn9phO6ruUJUDkVkblvvC7mf5Z4C2mNOTUuco=";
+   };
+ 
+-  patches = [
+-    # https://github.com/gabrielfalcao/sure/issues/169
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/055baa81cd987e566de62a5657513937521a90d4/trunk/python310.diff";
+-      hash = "sha256-BKylV8xpTOuO/X4hzZKpoIcAQcdAK0kXYENRad7AGPc=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     six
+     mock
+@@ -38,8 +28,6 @@ buildPythonPackage rec {
+     rednose
+   ];
+ 
+-  doCheck = pythonOlder "3.11";
+-
+   pythonImportsCheck = [
+     "sure"
+   ];
+@@ -47,7 +35,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Utility belt for automated testing";
+     homepage = "https://sure.readthedocs.io/";
+-    changelog = "https://github.com/gabrielfalcao/sure/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/gabrielfalcao/sure/blob/v${version}/CHANGELOG.md";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ ];
+   };
