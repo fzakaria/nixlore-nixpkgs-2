@@ -1,81 +1,119 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.gptcache: init at 0.1.37
-Date: Sun, 30 Jul 2023 02:00:21 +0000
-Message-ID: <246127.patch.531c8ffae2eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.guidance: init at 0.0.64
+Date: Sun, 30 Jul 2023 02:00:22 +0000
+Message-ID: <246127.patch.50f7f63ffe7c@nixpkgs.nixlore.dev>
 In-Reply-To: <246127@nixpkgs.nixlore.dev>
 References: <246127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246127/commits/531c8ffae2eb0dd02deb23a03384220083a316fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246127/commits/50f7f63ffe7c1fc37c6cfea5852156cc1d947efa
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gptcache/default.nix       | 42 +++++++++++++++++++
+ .../python-modules/guidance/default.nix       | 80 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/gptcache/default.nix
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/python-modules/guidance/default.nix
 
-diff --git a/pkgs/development/python-modules/gptcache/default.nix b/pkgs/development/python-modules/gptcache/default.nix
+diff --git a/pkgs/development/python-modules/guidance/default.nix b/pkgs/development/python-modules/guidance/default.nix
 new file mode 100644
-index 000000000000..9fd2c80c3c49
+index 000000000000..7cd557d394ef
 --- /dev/null
-+++ b/pkgs/development/python-modules/gptcache/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/guidance/default.nix
+@@ -0,0 +1,80 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, cachetools
++, pytestCheckHook
++, aiohttp
++, diskcache
++, gptcache
++, msal
++, nest-asyncio
 +, numpy
-+, pythonOlder
++, openai
++, platformdirs
++, pygtrie
++, pyparsing
 +, requests
++, tiktoken
++, torch
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "gptcache";
-+  version = "0.1.37";
++  pname = "guidance";
++  version = "0.0.64";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.8.1";
-+
 +  src = fetchFromGitHub {
-+    owner = "zilliztech";
-+    repo = "GPTCache";
++    owner = "microsoft";
++    repo = "guidance";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-eQu3O6jPL1BRObA99XA2EOznn9NaArVRouqD1Ypz/4w=";
++    hash = "sha256-tQpDJprxctKI88F+CZ9aSJbVo7tjmI4+VrI+WO4QlxE=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    cachetools
++    aiohttp
++    diskcache
++    gptcache
++    msal
++    nest-asyncio
 +    numpy
++    openai
++    platformdirs
++    pygtrie
++    pyparsing
 +    requests
++    tiktoken
 +  ];
 +
-+  # many tests require network access and complicated dependencies
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++    torch
++  ];
 +
-+  pythonImportsCheck = [ "gptcache" ];
++  disabledTests = [
++    # require network access
++    "test_each_parallel_with_gen_openai"
++  ];
++
++  disabledTestPaths = [
++    # require network access
++    "tests/library/test_gen.py"
++    "tests/library/test_include.py"
++    "tests/library/test_select.py"
++    "tests/llms/test_openai.py"
++    "tests/llms/test_transformers.py"
++    "tests/test_program.py"
++  ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
++  pythonImportsCheck = [ "guidance" ];
 +
 +  meta = with lib; {
-+    description = "Semantic cache for LLMs and fully integrated with LangChain and llama_index";
-+    homepage = "https://github.com/zilliztech/GPTCache";
-+    changelog = "https://github.com/zilliztech/GPTCache/releases/tag/${src.rev}";
++    description = "A guidance language for controlling large language models";
++    homepage = "https://github.com/microsoft/guidance";
++    changelog = "https://github.com/microsoft/guidance/releases/tag/${src.rev}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4b058cd18b8..c6f35a46b6b6 100644
+index c6f35a46b6b6..292c65543f62 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4456,6 +4456,8 @@ self: super: with self; {
+@@ -4583,6 +4583,8 @@ self: super: with self; {
  
-   gpt-2-simple = callPackage ../development/python-modules/gpt-2-simple { };
+   gudhi = callPackage ../development/python-modules/gudhi { };
  
-+  gptcache = callPackage ../development/python-modules/gptcache { };
++  guidance = callPackage ../development/python-modules/guidance { };
 +
-   gql = callPackage ../development/python-modules/gql { };
+   gumath = callPackage ../development/python-modules/gumath { };
  
-   grad-cam = callPackage ../development/python-modules/grad-cam { };
+   gunicorn = callPackage ../development/python-modules/gunicorn { };
