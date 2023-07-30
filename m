@@ -1,15 +1,26 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver: add persistent history
-Date: Sun, 30 Jul 2023 11:25:19 +0000
-Message-ID: <245879.c1657114042@nixpkgs.nixlore.dev>
-In-Reply-To: <245879@nixpkgs.nixlore.dev>
-References: <245879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/emacs: start emacs service with the graphical-session
+Date: Sun, 30 Jul 2023 11:40:07 +0000
+Message-ID: <246008.rc1278554513@nixpkgs.nixlore.dev>
+In-Reply-To: <246008.rc1278305172@nixpkgs.nixlore.dev>
+References: <246008@nixpkgs.nixlore.dev> <246008.rc1278305172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245879#issuecomment-1657114042
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246008#discussion_r1278554513
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nat.firewall networking.scripted.link installer.simpleProvided installer.separateBootFat networking.scripted.virtual printing keymap.azerty keymap.dvorak-programmer boot-stage1 installer.swraid keymap.neo nfs4.simple i3wm udisks2 networking.networkd.loopback containers-ip ecryptfs login installer.simpleLabels php.httpd zfs.installer predictable-interface-names.unpredictable predictable-interface-names.unpredictableNetworkd mutableUsers
+> diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
+> @@ -80,6 +80,15 @@ in
+>          using the EDITOR environment variable.
+>        '';
+>      };
+> +
+> +    startWithGraphical = mkOption {
+
+Guarding this behind stateVersion seems odd to me. It has nothing to do with on-disk state.
+
+This option does not need to compose. You can't both want it and not want it.  
+You either get a sensible default for common use-cases or set it on your own terms.
