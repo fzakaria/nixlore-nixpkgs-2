@@ -1,17 +1,22 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "max-amb" <max-amb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 1.20.1-0 -> 1.20.2-0
-Date: Sun, 30 Jul 2023 19:06:43 +0000
-Message-ID: <246218.r1553683864@nixpkgs.nixlore.dev>
-In-Reply-To: <246218@nixpkgs.nixlore.dev>
-References: <246218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] alt-server: init at 0.0.5
+Date: Sun, 30 Jul 2023 19:10:33 +0000
+Message-ID: <246161.rc1278605543@nixpkgs.nixlore.dev>
+In-Reply-To: <246161.rc1278604759@nixpkgs.nixlore.dev>
+References: <246161@nixpkgs.nixlore.dev> <246161.rc1278604759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246218#pullrequestreview-1553683864
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246161#discussion_r1278605543
+X-GitHub-Login: max-amb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -272,6 +274,7 @@ with pkgs;
+>  
+>    ast-grep = callPackage ../development/tools/misc/ast-grep { };
+>  
+> +
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+Never mind, my mistake
