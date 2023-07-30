@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: stable supports up to Linux 6.4
-Date: Sun, 30 Jul 2023 08:23:31 +0000
-Message-ID: <245561.c1657077208@nixpkgs.nixlore.dev>
-In-Reply-To: <245561@nixpkgs.nixlore.dev>
-References: <245561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/emacs: start emacs service with the graphical-session
+Date: Sun, 30 Jul 2023 08:33:42 +0000
+Message-ID: <246008.rc1278531208@nixpkgs.nixlore.dev>
+In-Reply-To: <246008.rc1278305172@nixpkgs.nixlore.dev>
+References: <246008@nixpkgs.nixlore.dev> <246008.rc1278305172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245561#issuecomment-1657077208
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246008#discussion_r1278531208
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bump zfs unstable here: https://github.com/NixOS/nixpkgs/pull/246163
+> diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
+> @@ -80,6 +80,15 @@ in
+>          using the EDITOR environment variable.
+>        '';
+>      };
+> +
+> +    startWithGraphical = mkOption {
+
+I think this new option make sense and better than introducing breaking behavior. People who use terminal client won't need graphical session.
