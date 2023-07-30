@@ -1,17 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numcpp: init at 2.11.0
-Date: Sun, 30 Jul 2023 20:22:50 +0000
-Message-ID: <246209.c1657259457@nixpkgs.nixlore.dev>
-In-Reply-To: <246209@nixpkgs.nixlore.dev>
-References: <246209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: update payload request and URL of download
+Date: Sun, 30 Jul 2023 20:22:57 +0000
+Message-ID: <246074.r1553702739@nixpkgs.nixlore.dev>
+In-Reply-To: <246074@nixpkgs.nixlore.dev>
+References: <246074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246209#issuecomment-1657259457
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246074#pullrequestreview-1553702739
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you try getting the tests running? Otherwise installation of a header-only library is little more than moving some files around and doesn't give us a great idea of whether it's broken.
+Changes requested.
 
-(also where has this library been all my life?)
+Can you please set the commit message to follow the [CONTRIBUTING](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) policy?
+
+Like
+
+> davinci-resolve: update payload request and URL of download
