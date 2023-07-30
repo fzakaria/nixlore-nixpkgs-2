@@ -1,38 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hedgedoc: 1.9.8 -> 1.9.9
-Date: Sun, 30 Jul 2023 22:33:20 +0000
-Message-ID: <246259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hedgedoc: 1.9.8 -> 1.9.9
+Date: Sun, 30 Jul 2023 22:33:21 +0000
+Message-ID: <246259.patch.8fdf10f77719@nixpkgs.nixlore.dev>
+In-Reply-To: <246259@nixpkgs.nixlore.dev>
+References: <246259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246259/commits/8fdf10f7771998ee89a60f793b4d3995b553bd73
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246259
-base-commit: 3f9fd9a39aa926c3622b3e5bb1f7b4885d5c117d
+ pkgs/servers/web-apps/hedgedoc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
+index a65243cee534..db2af919a02b 100644
+--- a/pkgs/servers/web-apps/hedgedoc/default.nix
++++ b/pkgs/servers/web-apps/hedgedoc/default.nix
+@@ -11,13 +11,13 @@
+ }:
+ 
+ let
+-  version = "1.9.8";
++  version = "1.9.9";
+ 
+   src = fetchFromGitHub {
+     owner = "hedgedoc";
+     repo = "hedgedoc";
+     rev = version;
+-    hash = "sha256-gp1TeYHwH7ffaSMifdURb2p+U8u6Xs4JU4b4qACEIDw=";
++    hash = "sha256-6eKTgEZ+YLoSmPQWBS95fJ+ioIxeTVlT+moqslByPPw=";
+   };
+ 
+   # we cannot use fetchYarnDeps because that doesn't support yarn 2/berry lockfiles
+@@ -42,7 +42,7 @@ let
+     '';
+ 
+     outputHashMode = "recursive";
+-    outputHash = "sha256-/jsBFGH/rYSovidmvIf7xpuHpxdW8QFYC08PNi38LH8=";
++    outputHash = "sha256-Ga+tl4oZlum43tdfez1oWGMHZAfyePGl47S+9NRRvW8=";
+   };
+ 
+ in stdenv.mkDerivation {
