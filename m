@@ -1,29 +1,40 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "j-baker" <j-baker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs29: 29.1-rc1 -> 29.1
-Date: Sun, 30 Jul 2023 11:27:00 +0000
-Message-ID: <246169.rc1278552935@nixpkgs.nixlore.dev>
-In-Reply-To: <246169.rc1278551800@nixpkgs.nixlore.dev>
-References: <246169@nixpkgs.nixlore.dev> <246169.rc1278551800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/virtualisation.docker: Do not assert 32 bit libraries available on ARM
+Date: Sun, 30 Jul 2023 11:30:07 +0000
+Message-ID: <246179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246169#discussion_r1278552935
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246179
+X-GitHub-Login: j-baker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -50,12 +50,12 @@ in
-> [...]
-> +    version = "29.1";
->      variant = "mainline";
->      src = fetchFromSavannah {
->        repo = "emacs";
-> -      rev = "29.1-rc1";
-> -      hash = "sha256-p0lBSKsHrFwYTqO5UVIF/PgiqwdhYQE4oUVcPtd+gsU=";
-> +      rev = "29.1";
-> +      hash = "1k6jkyyb9g0dsd4nf93hdf9d6nq7a0sqz26q6ls42c04zi7v9319";
+## Description of changes
 
-Or:
-`nix store prefetch-file "https://git.savannah.gnu.org/cgit/emacs.git/snapshot/emacs-29.1.tar.gz"`
-Downloaded 'https://git.savannah.gnu.org/cgit/emacs.git/snapshot/emacs-29.1.tar.gz' to '/nix/store/3j07pifs2kh5yap9vky4vk3z4hfhcxc1-emacs-29.1.tar.gz' (hash '`sha256-KYy0T/wEMEE0NdiIjzVQB1vTkmtwJGdJ0w28tLyf0sw=`').
+When `enableNvidia` set in docker nixos module, it's asserted that 32 bit support libraries are present. This makes sense on x64, but not when using an nVidia Jetson. Therefore, assert that either 32 bit support libraries are present, or we are on an aarch64 architecture.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246179
+base-commit: e8fb7eec13089795f60c6a1b2a6afeb52a755570
