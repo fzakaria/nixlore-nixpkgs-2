@@ -1,26 +1,27 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [wip] create maintainers/categories-set.nix
-Date: Sun, 30 Jul 2023 21:09:23 +0000
-Message-ID: <230439.rc1278619048@nixpkgs.nixlore.dev>
-In-Reply-To: <230439.patch.b45a1d39355e@nixpkgs.nixlore.dev>
-References: <230439@nixpkgs.nixlore.dev> <230439.patch.b45a1d39355e@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 21:11:18 +0000
+Message-ID: <230439.rc1278619246@nixpkgs.nixlore.dev>
+In-Reply-To: <230439.patch.28f6c0b21a71@nixpkgs.nixlore.dev>
+References: <230439@nixpkgs.nixlore.dev> <230439.patch.28f6c0b21a71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439#discussion_r1278619048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439#discussion_r1278619246
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -244,6 +244,10 @@ Unfree package that cannot be redistributed. You can build it yourself, but you
->  
->  This package supplies unfree, redistributable firmware. This is a separate value from `unfree-redistributable` because not everybody cares whether firmware is free.
->  
-> +## Categories {#sec-meta-categories}
+> diff --git a/maintainers/categories-set.nix b/maintainers/categories-set.nix
+> @@ -0,0 +1,766 @@
+> [...]
 > +
-> +The categories of the package. A list of attributes from the attribute set defined in [`nixpkgs/lib/categories-set.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/categories-set.nix).
+> +    where
+> +
+> +    - `handle` is the handle you are going to use in nixpkgs expressions;
+> +       usually the same as the name but in camelCase
+> +    - `name` is the category name
+> +    - `description` is a description of the category
+> +    - `relatedCategories` is a list of related categories
 
-```suggestion
-The `meta.categories` attribute contains the categories of the package. A list of attributes from the attribute set defined in [`nixpkgs/lib/categories-set.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/categories-set.nix).
-```
+As names or as attribute set references?
