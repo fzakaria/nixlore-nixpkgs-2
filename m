@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] farge: init at 1.0.9
-Date: Sun, 30 Jul 2023 22:38:25 +0000
-Message-ID: <246010.rc1278629084@nixpkgs.nixlore.dev>
-In-Reply-To: <246010.patch.9f6754b7ae4b@nixpkgs.nixlore.dev>
-References: <246010@nixpkgs.nixlore.dev> <246010.patch.9f6754b7ae4b@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 22:51:04 +0000
+Message-ID: <246010.rc1278630513@nixpkgs.nixlore.dev>
+In-Reply-To: <246010.rc1278629084@nixpkgs.nixlore.dev>
+References: <246010@nixpkgs.nixlore.dev> <246010.rc1278629084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246010#discussion_r1278629084
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246010#discussion_r1278630513
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installPhase = ''
 > +    mkdir -p $out/bin
 
-I think (please verify if I'm wrong), that you can get rid of mkdir, the next line will create it.
+Ah that's interesting, thanks :+1:
