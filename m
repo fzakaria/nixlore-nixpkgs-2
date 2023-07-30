@@ -1,10 +1,12 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] matrix-appservice-irc: 0.38.0 -> 1.0.0
-Date: Sun, 30 Jul 2023 00:10:46 +0000
-Message-ID: <246116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] matrix-appservice-irc: 0.38.0 -> 1.0.0
+Date: Sun, 30 Jul 2023 00:10:47 +0000
+Message-ID: <246116.patch.506bccd40752@nixpkgs.nixlore.dev>
+In-Reply-To: <246116@nixpkgs.nixlore.dev>
+References: <246116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246116/commits/506bccd407525fbeff7fd8d2fe2d15886e5dded0
 X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +16,63 @@ Content-Transfer-Encoding: 8bit
 * Moved from NPM to Yarn
 
 https://github.com/matrix-org/matrix-appservice-irc/releases/tag/1.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246116
-base-commit: 4779ff363456490ab054e68388b0e09b2e24f6d1
+ .../matrix-appservice-irc/default.nix         | 32 +++++++++++--------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+index 69696cbf9195..8c32473a4bf4 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+@@ -1,32 +1,38 @@
+ { lib
+-, buildNpmPackage
++, mkYarnPackage
++, fetchYarnDeps
+ , fetchFromGitHub
+-, python3
+ , matrix-sdk-crypto-nodejs
+ , nixosTests
+ , nix-update-script
+ }:
+ 
+-buildNpmPackage rec {
++mkYarnPackage rec {
+   pname = "matrix-appservice-irc";
+-  version = "0.38.0";
++  version = "1.0.0";
++  distPhase = "true";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+-    repo = "matrix-appservice-irc";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-rV4B9OQl1Ht26X4e7sqCe1PR5RpzIcjj4OvWG6udJWo=";
++    repo = pname;
++    rev = version;
++    hash = "sha256-IlTW9OK9E7HZJVO+z2aG1z8wipwJ/FJrvmRbg2UNYX0=";
+   };
+ 
+-  npmDepsHash = "sha256-iZuPr3a1BPtRfkEoxOs4oRL/nCfy3PLx5T9dX49/B0s=";
++  offlineCache = fetchYarnDeps {
++    name = "${pname}-${version}-offline-cache";
++    yarnLock = src + "/yarn.lock";
++    hash = "sha256-pPZA0ckkHlbkCtgJtPgHce96nJ4PlPMLncdyNLa0ess=";
++  };
+ 
+-  nativeBuildInputs = [
+-    python3
+-  ];
++  buildPhase = ''
++    export HOME=$(mktemp -d)
++    yarn --offline build
++  '';
+ 
+   postInstall = ''
+-    rm -rv $out/lib/node_modules/matrix-appservice-irc/node_modules/@matrix-org/matrix-sdk-crypto-nodejs
+-    ln -sv ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs $out/lib/node_modules/matrix-appservice-irc/node_modules/@matrix-org/
++    rm -rv $out/libexec/matrix-appservice-irc/node_modules/@matrix-org/matrix-sdk-crypto-nodejs
++    ln -sv ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs $out/libexec/matrix-appservice-irc/node_modules/@matrix-org/
+   '';
+ 
+   passthru.tests.matrix-appservice-irc = nixosTests.matrix-appservice-irc;
