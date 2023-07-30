@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
-Date: Sun, 30 Jul 2023 16:55:04 +0000
-Message-ID: <246115.rc1278591789@nixpkgs.nixlore.dev>
-In-Reply-To: <246115.rc1278589888@nixpkgs.nixlore.dev>
-References: <246115@nixpkgs.nixlore.dev> <246115.rc1278589888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xsimd: 9.0.1 -> 11.1.0
+Date: Sun, 30 Jul 2023 16:57:49 +0000
+Message-ID: <246200.c1657219650@nixpkgs.nixlore.dev>
+In-Reply-To: <246200@nixpkgs.nixlore.dev>
+References: <246200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1278591789
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246200#issuecomment-1657219650
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +        valueType = (oneOf [
-> +          bool
-> +          int
-> +          float
-> +          str
-> +          path
-> +          (attrsOf valueType)
-> +          (listOf valueType)
-
-Do you mind if we at least keep one of them default, so we could reuse the default list without having to add special types in it? How about making `array` the only special type, and everything else is a list by default, in a similar fashion to how it's already done with hex and oct?
+I'm pretty sure this should be good, but Darwin CI seems stuck now from some reason, so I'll revisit this in ~12 hours from now (tomorrow in my time zone).
