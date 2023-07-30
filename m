@@ -1,17 +1,22 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] java-language-server: 0.2.38 -> 0.2.46
-Date: Sun, 30 Jul 2023 21:15:13 +0000
-Message-ID: <246040.r1553707444@nixpkgs.nixlore.dev>
-In-Reply-To: <246040@nixpkgs.nixlore.dev>
-References: <246040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gog-downloader: init at 1.2.3
+Date: Sun, 30 Jul 2023 21:17:05 +0000
+Message-ID: <245971.rc1278619667@nixpkgs.nixlore.dev>
+In-Reply-To: <245971.rc1278619163@nixpkgs.nixlore.dev>
+References: <245971@nixpkgs.nixlore.dev> <245971.rc1278619163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246040#pullrequestreview-1553707444
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245971#discussion_r1278619667
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -41527,4 +41527,6 @@ with pkgs;
+>  
+>    wttrbar = callPackage ../applications/misc/wttrbar { };
+>  
+> +  gog-downloader = callPackage ../tools/games/gog-downloader { };
 
-Reviewed-by: hqurve <hqurve@users.noreply.github.com>
+Ok fair enough, let's leave it like that.
