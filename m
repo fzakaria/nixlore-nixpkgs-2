@@ -1,15 +1,23 @@
-From: "NotEvenANeko" <NotEvenANeko@users.noreply.github.com>
+From: "jeffguorg" <jeffguorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: atlas - A database toolkit
-Date: Wed, 26 Jul 2023 10:00:38 +0000
-Message-ID: <197774.c1651430731@nixpkgs.nixlore.dev>
-In-Reply-To: <197774@nixpkgs.nixlore.dev>
-References: <197774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Allow override allowGoReference for gophernotes
+Date: Sun, 30 Jul 2023 03:31:50 +0000
+Message-ID: <197582.c1657007254@nixpkgs.nixlore.dev>
+In-Reply-To: <197582@nixpkgs.nixlore.dev>
+References: <197582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197774#issuecomment-1651430731
-X-GitHub-Login: NotEvenANeko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197582#issuecomment-1657007254
+X-GitHub-Login: jeffguorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `"Atlas CLI - development"` string can also be replaced with `"Atlas CLI v${version}"` using sed or something else to pass the tests.
+oh, when i came back to this pr, i find that one can override it like
+
+```nix
+    gophernotes.overrideAttrs (finalAttrs: prevAttrs: {
+      allowGoReference = true;
+    })
+```
+
+i didn't know how to override a derivation at that time.
