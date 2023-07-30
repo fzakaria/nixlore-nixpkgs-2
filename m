@@ -1,46 +1,124 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.ibis-framework: 5.1.0 -> 6.0.0
-Date: Sun, 30 Jul 2023 10:10:28 +0000
-Message-ID: <246170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.clickhouse-connect: init at 0.6.8
+Date: Sun, 30 Jul 2023 10:10:29 +0000
+Message-ID: <246170.patch.eaf3b3deb327@nixpkgs.nixlore.dev>
+In-Reply-To: <246170@nixpkgs.nixlore.dev>
+References: <246170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246170/commits/eaf3b3deb32769a5c61b3ffc38b7cd2ab6e6f4f9
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- ibis changelog: https://ibis-project.org/release_notes/#600-2023-07-05
-- sqlglot commit compare: https://github.com/tobymao/sqlglot/compare/v16.3.1...v17.8.6
-- clickhouse-connect page: https://clickhouse.com/docs/en/integrations/python
-
-## Things done
-
-~Still debugging a couple of ibis-framework test failures, but otherwise things are working.~
-
-Failing tests are an upstream bug. Deselecting tests for now, will fix upstream.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246170
-base-commit: f036bc3fcca46ec3294b461f77c67997c485bca0
+ .../clickhouse-connect/default.nix            | 85 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clickhouse-connect/default.nix
+
+diff --git a/pkgs/development/python-modules/clickhouse-connect/default.nix b/pkgs/development/python-modules/clickhouse-connect/default.nix
+new file mode 100644
+index 000000000000..1a99fae75076
+--- /dev/null
++++ b/pkgs/development/python-modules/clickhouse-connect/default.nix
+@@ -0,0 +1,85 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++  ### build_requires
++, cython_3
++  ### install_requires
++, certifi
++, importlib-metadata
++, urllib3
++, pytz
++, zstandard
++, lz4
++  ### extras_require
++, sqlalchemy
++, numpy
++, pandas
++, pyarrow
++, orjson
++  ### not in tests_require, but should be
++, pytest-dotenv
++}:
++buildPythonPackage rec {
++  pname = "clickhouse-connect";
++  version = "0.6.8";
++
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    repo = "clickhouse-connect";
++    owner = "ClickHouse";
++    rev = "v${version}";
++    hash = "sha256-T1vUXhOngPvA4wrg5jVzIiqj0B0gEnk/BS5OdopHgkA=";
++  };
++
++  nativeBuildInputs = [ cython_3 ];
++  setupPyBuildFlags = [ "--inplace" ];
++  enableParallelBuilding = true;
++
++  propagatedBuildInputs = [
++    certifi
++    importlib-metadata
++    urllib3
++    pytz
++    zstandard
++    lz4
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook pytest-dotenv ]
++    ++ passthru.optional-dependencies.sqlalchemy
++    ++ passthru.optional-dependencies.numpy;
++
++  # these tests require a running clickhouse instance
++  pytestFlagsArray = [
++    "--deselect=tests/integration_tests"
++    "--deselect=tests/tls"
++  ];
++
++  pythonImportsCheck = [
++    "clickhouse_connect"
++    "clickhouse_connect.driverc.buffer"
++    "clickhouse_connect.driverc.dataconv"
++    "clickhouse_connect.driverc.npconv"
++  ];
++
++  passthru = {
++    optional-dependencies = {
++      sqlalchemy = [ sqlalchemy ];
++      numpy = [ numpy ];
++      pandas = [ pandas ];
++      arrow = [ pyarrow ];
++      orjson = [ orjson ];
++    };
++  };
++
++  meta = with lib; {
++    description = "ClickHouse Database Core Driver for Python, Pandas, and Superset";
++    homepage = "https://github.com/ClickHouse/clickhouse-connect";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ cpcloud ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 55f459eba8a4..6a847b93afe0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1993,6 +1993,8 @@ self: super: with self; {
+ 
+   clickhouse-cli = callPackage ../development/python-modules/clickhouse-cli { };
+ 
++  clickhouse-connect = callPackage ../development/python-modules/clickhouse-connect { };
++
+   clickhouse-driver = callPackage ../development/python-modules/clickhouse-driver { };
+ 
+   cliff = callPackage ../development/python-modules/cliff { };
