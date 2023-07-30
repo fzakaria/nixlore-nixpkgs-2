@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.potentials: 0.3.6 -> 0.3.7, python311Packages.yabadaba: 0.2.0 -> 0.2.1
-Date: Sun, 30 Jul 2023 16:21:21 +0000
-Message-ID: <245936.merged.1690734081@nixpkgs.nixlore.dev>
-In-Reply-To: <245936@nixpkgs.nixlore.dev>
-References: <245936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.lektor: 3.4.0b4 -> 3.4.0b8
+Date: Sun, 30 Jul 2023 17:06:35 +0000
+Message-ID: <245908.c1657221623@nixpkgs.nixlore.dev>
+In-Reply-To: <245908@nixpkgs.nixlore.dev>
+References: <245908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245936
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245908#issuecomment-1657221623
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 523636ff826e3ba2ba52183cf0875402ec558657.
+Result of `nixpkgs-review pr 245908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.lektor
+- python310Packages.lektor.dist
+- python311Packages.lektor
+- python311Packages.lektor.dist
