@@ -1,81 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: 0.64.0 -> 0.64.2
-Date: Sun, 30 Jul 2023 20:11:06 +0000
-Message-ID: <246245.patch.c3591639b0b3@nixpkgs.nixlore.dev>
-In-Reply-To: <246245@nixpkgs.nixlore.dev>
-References: <246245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.38.0 -> 1.0.1
+Date: Sun, 30 Jul 2023 20:13:01 +0000
+Message-ID: <246188.rc1278612026@nixpkgs.nixlore.dev>
+In-Reply-To: <246188.patch.69bc2ad72fb7@nixpkgs.nixlore.dev>
+References: <246188@nixpkgs.nixlore.dev> <246188.patch.69bc2ad72fb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246245/commits/c3591639b0b3377158e5b0806041c943d53bbfa0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246188#discussion_r1278612026
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anchore/grype/compare/refs/tags/v0.64.0...v0.64.2
+> diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
+> @@ -20,7 +20,7 @@ let
+>    } ''
+>      # The schema is given as yaml, we need to convert it to json
+>      python -c 'import json; import yaml; import sys; json.dump(yaml.safe_load(sys.stdin), sys.stdout)' \
+> -      < ${pkg}/lib/node_modules/matrix-appservice-irc/config.schema.yml \
+> +      < ${pkg}/config.schema.yml \
 
-Changelog: https://github.com/anchore/grype/releases/tag/v0.64.2
----
- pkgs/tools/security/grype/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+Would be simpler to use `remarshal`, which is also widely used throughout `pkgs.formats`.
 
-diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
-index a0be8c3319eb..e301d1467f27 100644
---- a/pkgs/tools/security/grype/default.nix
-+++ b/pkgs/tools/security/grype/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "grype";
--  version = "0.64.0";
-+  version = "0.64.2";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Cq7Swgwbtfku+ZvoMeXmLpTbic6Fm/EdGi8C9R2J+X0=";
-+    hash = "sha256-jCGeSAG97RojLidxJK8yCN1ldStpG9b57rUR5JkQGuE=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildGoModule rec {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-txC+2I50Zf0xP/FGFoCLNLVVaXg/MfQKMgDSFTNg0eU=";
-+  vendorHash = "sha256-X3AqiW8wHGBkl/xlh1pPiDfQkZ9lDRyv0FTxWy2hT8E=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -38,16 +38,16 @@ buildGoModule rec {
-     openssl
-   ];
- 
--  subPackages = [ "." ];
-+  subPackages = [ "cmd/grype" ];
- 
-   excludedPackages = "test/integration";
- 
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/anchore/grype/internal/version.version=${version}"
--    "-X github.com/anchore/grype/internal/version.gitDescription=v${version}"
--    "-X github.com/anchore/grype/internal/version.gitTreeState=clean"
-+    "-X=github.com/anchore/grype/internal/version.version=${version}"
-+    "-X=github.com/anchore/grype/internal/version.gitDescription=v${version}"
-+    "-X=github.com/anchore/grype/internal/version.gitTreeState=clean"
-   ];
- 
-   preBuild = ''
-@@ -80,8 +80,7 @@ buildGoModule rec {
-       --replace "TestRegistryAuth" "SkipRegistryAuth"
-     substituteInPlace test/cli/sbom_input_test.go \
-       --replace "TestSBOMInput_FromStdin" "SkipSBOMInput_FromStdin" \
--      --replace "TestSBOMInput_AsArgument" "SkipSBOMInput_AsArgument" \
--      --replace "TestAttestationInput_AsArgument" "SkipAttestationInput_AsArgument"
-+      --replace "TestSBOMInput_AsArgument" "SkipSBOMInput_AsArgument"
-     substituteInPlace test/cli/subprocess_test.go \
-       --replace "TestSubprocessStdin" "SkipSubprocessStdin"
- 
+```
+remarshal --if yaml --of json -i ${pkg}/config.schema.yml -o config.schema.json
+```
