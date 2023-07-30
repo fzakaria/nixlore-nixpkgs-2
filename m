@@ -1,27 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw: 0.47.0 -> 0.48.0
-Date: Sun, 30 Jul 2023 22:03:09 +0000
-Message-ID: <245433.rc1278623954@nixpkgs.nixlore.dev>
-In-Reply-To: <245433.rc1275677676@nixpkgs.nixlore.dev>
-References: <245433@nixpkgs.nixlore.dev> <245433.rc1275677676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.306.0 -> 2.307.1
+Date: Sun, 30 Jul 2023 23:08:19 +0000
+Message-ID: <245410.c1657288343@nixpkgs.nixlore.dev>
+In-Reply-To: <245410@nixpkgs.nixlore.dev>
+References: <245410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#discussion_r1278623954
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245410#issuecomment-1657288343
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
-> @@ -18,37 +18,14 @@
-> [...]
-> -          # For Darwin, OSG doesn't build some plugins as they're redundant with QuickTime.
-> -          # OpenMW doesn't like this, and expects them to be there. Apply their patch for it.
-> -          name = "darwin-osg-plugins-fix.patch";
-> -          url = "https://gitlab.com/OpenMW/openmw-dep/-/raw/0abe3c9c3858211028d881d7706813d606335f72/macos/osg.patch";
-> -          sha256 = "sha256-/CLRZofZHot8juH78VG1/qhTHPhy5DoPMN+oH8hC58U=";
-> -        })
-> -      ];
-> -    });
-
-Yes, it is [recommended](https://wiki.openmw.org/index.php?title=Development_Environment_Setup#OpenSceneGraph) and we should keep using it.
+As always, thank you @newAM!
