@@ -1,19 +1,26 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chrysalis: 0.12.0 -> 0.13.2
-Date: Sat, 29 Jul 2023 19:24:55 +0000
-Message-ID: <244273.r1553379408@nixpkgs.nixlore.dev>
-In-Reply-To: <244273@nixpkgs.nixlore.dev>
-References: <244273@nixpkgs.nixlore.dev>
+Date: Sun, 30 Jul 2023 00:04:14 +0000
+Message-ID: <244273.rc1278469646@nixpkgs.nixlore.dev>
+In-Reply-To: <244273.rc1278370836@nixpkgs.nixlore.dev>
+References: <244273@nixpkgs.nixlore.dev> <244273.rc1278370836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244273#pullrequestreview-1553379408
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244273#discussion_r1278469646
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4574,6 +4574,11 @@
+>      githubId = 7875;
+>      name = "Rommel Martinez";
+>    };
+> +  eclairevoyant = {
+> +    github = "eclairevoyant";
+> +    githubId = 848000;
+> +    name = "éclairevoyant";
+> +  };
 
-LGTM; will merge once you answered the question :D
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+I am currently in the process of figuring out self-hosting email, due to some issues with my current provider. Will add an email in a future PR once that's sorted.
