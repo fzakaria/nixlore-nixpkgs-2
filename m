@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Netruk44" <Netruk44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briar-desktop: use tor binary shipped by upstream
-Date: Sun, 30 Jul 2023 16:04:26 +0000
-Message-ID: <245398.c1657209062@nixpkgs.nixlore.dev>
-In-Reply-To: <245398@nixpkgs.nixlore.dev>
-References: <245398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmw: 0.47.0 -> 0.48.0
+Date: Sun, 30 Jul 2023 16:16:25 +0000
+Message-ID: <245433.c1657211606@nixpkgs.nixlore.dev>
+In-Reply-To: <245433@nixpkgs.nixlore.dev>
+References: <245433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245398#issuecomment-1657209062
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#issuecomment-1657211606
+X-GitHub-Login: Netruk44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could check on how to patch the binary properly, should be possible to solve with tools in nixpkgs
+> That also works, but I wonder if it would lead to the same maybe-works-but-only-incidentally problem happening on Darwin
+
+I'm attempting to checking this now, but openmw won't build on darwin due to broken dependency.
+
+`error: Package ‘mesa-23.1.3’ in /Users/danielperry/Developer/nixpkgs/pkgs/development/libraries/mesa/default.nix:362 is marked as broken, refusing to evaluate.`
