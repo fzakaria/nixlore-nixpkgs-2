@@ -1,17 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "felipelalli" <felipelalli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xsimd: 9.0.1 -> 11.1.0
-Date: Sun, 30 Jul 2023 15:32:16 +0000
-Message-ID: <246200.c1657202182@nixpkgs.nixlore.dev>
-In-Reply-To: <246200@nixpkgs.nixlore.dev>
-References: <246200@nixpkgs.nixlore.dev>
+Subject: Package request: sqlitestudio [DUPLICATED]
+Date: Sun, 30 Jul 2023 15:33:26 +0000
+Message-ID: <246206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246200#issuecomment-1657202182
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246206
+X-GitHub-Login: felipelalli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But now xsimd tests fail (on darwin only) :(. Now testing a patch.
+**SQLiteStudio**
 
-@ofborg build xsimd
+A free, open source, multi-platform SQLite database manager written in C++, with use of Qt framework.
+
+**Metadata**
+
+* homepage URL: https://sqlitestudio.pl/
+* source URL: https://github.com/pawelsalawa/sqlitestudio
+* More info about running on NixOS: [Not able to run the portable version on NixOS #4838](https://github.com/pawelsalawa/sqlitestudio/discussions/4838)
+* license: GPL v3
+* platforms: Windows x64, Windows i386, MacOS X x64, Linux x64
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246206
