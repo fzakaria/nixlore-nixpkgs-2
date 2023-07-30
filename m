@@ -1,45 +1,64 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: 3.45.1 -> 3.45.3
-Date: Sun, 30 Jul 2023 16:31:19 +0000
-Message-ID: <246215.patch.eddea44e43d6@nixpkgs.nixlore.dev>
-In-Reply-To: <246215@nixpkgs.nixlore.dev>
-References: <246215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
+Date: Sun, 30 Jul 2023 16:36:13 +0000
+Message-ID: <246115.rc1278589888@nixpkgs.nixlore.dev>
+In-Reply-To: <246115.patch.3530342dccf3@nixpkgs.nixlore.dev>
+References: <246115@nixpkgs.nixlore.dev> <246115.patch.3530342dccf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246215/commits/eddea44e43d689a1583cc181f192d3aebdf80957
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1278589888
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trufflesecurity/trufflehog/compare/refs/tags/v3.45.1...v3.45.3
+> diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +        valueType = (oneOf [
+> +          bool
+> +          int
+> +          float
+> +          str
+> +          path
+> +          (attrsOf valueType)
+> +          (listOf valueType)
 
-Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.45.3
----
- pkgs/tools/security/trufflehog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I find the ambiguity in how to represent a Nix list very concerning.
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index da9a7334396e..2067a358cfcc 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.45.1";
-+  version = "3.45.3";
- 
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-kWEDeFx3ngpL6ySCD5GsJbmtbhv1qCMt9yjrskLmbbg=";
-+    hash = "sha256-ZjoX1E9zusni8ZRaTiaj41wpVP+f7r5PcsgPAnzZF/s=";
-   };
- 
--  vendorHash = "sha256-dg29rK5/se2DVhc+GLFeFzh3bqJl3dfC2zjGLX7utDs=";
-+  vendorHash = "sha256-VaNNfdY2CXR0sJb9efxTwkm12l20SbO5Q3OvcBs4cKA=";
- 
-   ldflags = [
-     "-s"
+Suppose I have a list with multiple types in it, and then I remove one. How should I know that I've just changed from a list to an array?
+
+That's the best we can do with a generic type. If module authors want a better user experience, they should write out the options so that the code knows the relevant parts of the schema. (using freeformType)
+
+If the generic type only accepts explicitly tagged lists, such as
+
+```nix
+{ _type = "libconfigList"; list = [ "a" 1 ]; }
+# and
+{ _type = "libconfigArray"; array = [ "a" "b" ]; }
+```
+
+... then we can recover the intended user experience by declaring options. Here's an example settings module:
+
+```nix
+submodule {
+  freeformType = format.type;
+  options = {
+    foo = mkOption {
+      description = "A list of foo";
+      type = listOf format.type;   # or something more specific
+      apply = x: { _type = "libconfigList"; list = x; };
+    };
+  };
+}
+```
+
+This module would support a configuration like the following
+
+```nix
+{
+  foo = [ 1 2 ];
+}
+```
+
+and this would reliably produce a list, and never an array.
