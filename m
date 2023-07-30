@@ -1,31 +1,41 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "Mephistophiles" <Mephistophiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl88x2bu: remove myself from maintainers
-Date: Sun, 30 Jul 2023 18:28:54 +0000
-Message-ID: <246231.patch.3e61801f5df7@nixpkgs.nixlore.dev>
-In-Reply-To: <246231@nixpkgs.nixlore.dev>
-References: <246231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chezmoi: 2.35.2 -> 2.36.1
+Date: Sun, 30 Jul 2023 18:29:30 +0000
+Message-ID: <246232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246231/commits/3e61801f5df74852465cd6f92c862eb6c3da761d
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246232
+X-GitHub-Login: Mephistophiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer have one of these.
----
- pkgs/os-specific/linux/rtl88x2bu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/twpayne/chezmoi/compare/v2.35.2...v2.36.1
+Changelog: https://github.com/twpayne/chezmoi/releases/tag/v2.36.1
 
-diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-index 5c2aa97048dd..ba3e09050b59 100644
---- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
-+++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-@@ -34,6 +34,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/morrownr/88x2bu-20210702";
-     license = licenses.gpl2Only;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ otavio ralith ];
-+    maintainers = with maintainers; [ otavio ];
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246232
+base-commit: 8e2fc8a27d41e3235fe66f744e0ae25f98eed42f
