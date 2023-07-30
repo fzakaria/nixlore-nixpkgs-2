@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amass: 4.0.4 -> 4.1.0
-Date: Sun, 30 Jul 2023 17:16:39 +0000
-Message-ID: <246211.merged.1690737399@nixpkgs.nixlore.dev>
-In-Reply-To: <246211@nixpkgs.nixlore.dev>
-References: <246211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 1.20.1-0 -> 1.20.2-0
+Date: Sun, 30 Jul 2023 17:19:48 +0000
+Message-ID: <246218.c1657224171@nixpkgs.nixlore.dev>
+In-Reply-To: <246218@nixpkgs.nixlore.dev>
+References: <246218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246211
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246218#issuecomment-1657224171
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8f35aed0b413588dd80868236bdaec687114950.
+[nix-update](https://github.com/Mic92/nix-update) can theoretically update the npm deps hash as well. Can you try to make that work instead?
