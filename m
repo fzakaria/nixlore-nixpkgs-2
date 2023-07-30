@@ -1,48 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.flake8: 6.0.0 -> 6.1.0
-Date: Sun, 30 Jul 2023 16:52:07 +0000
-Message-ID: <246217.patch.10a574bea710@nixpkgs.nixlore.dev>
-In-Reply-To: <246217@nixpkgs.nixlore.dev>
-References: <246217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
+Date: Sun, 30 Jul 2023 16:55:04 +0000
+Message-ID: <246115.rc1278591789@nixpkgs.nixlore.dev>
+In-Reply-To: <246115.rc1278589888@nixpkgs.nixlore.dev>
+References: <246115@nixpkgs.nixlore.dev> <246115.rc1278589888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246217/commits/10a574bea710fd2078af6a3b42973bffb55f967d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1278591789
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/flake8/compare/6.0.0...6.1.0
+> diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +        valueType = (oneOf [
+> +          bool
+> +          int
+> +          float
+> +          str
+> +          path
+> +          (attrsOf valueType)
+> +          (listOf valueType)
 
-Changelog: https://github.com/PyCQA/flake8/blob/main/docs/source/release-notes/6.1.0.rst
----
- pkgs/development/python-modules/flake8/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
-index 4a05efc146ba..7a3bd82a5145 100644
---- a/pkgs/development/python-modules/flake8/default.nix
-+++ b/pkgs/development/python-modules/flake8/default.nix
-@@ -5,8 +5,6 @@
- , mccabe
- , pycodestyle
- , pyflakes
--, importlib-metadata
--, pythonAtLeast
- , pytestCheckHook
- }:
- 
-@@ -29,13 +27,8 @@ buildPythonPackage rec {
-     mccabe
-     pycodestyle
-     pyflakes
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    importlib-metadata
-   ];
- 
--  # Tests fail on Python 3.7 due to importlib using a deprecated interface
--  doCheck = pythonAtLeast "3.7";
--
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+Do you mind if we at least keep one of them default, so we could reuse the default list without having to add special types in it? How about making `array` the only special type, and everything else is a list by default, in a similar fashion to how it's already done with hex and oct?
