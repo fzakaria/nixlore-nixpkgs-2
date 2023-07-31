@@ -1,37 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] firefox-esr-102-unwrapped: 102.13.0esr -> 102.14.0esr
-Date: Mon, 31 Jul 2023 23:45:13 +0000
-Message-ID: <246454.patch.88e23bcaf717@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] firefox-esr-unwrapped: migrate to 115 ESR series
+Date: Mon, 31 Jul 2023 23:45:14 +0000
+Message-ID: <246454.patch.ea0e99fa2681@nixpkgs.nixlore.dev>
 In-Reply-To: <246454@nixpkgs.nixlore.dev>
 References: <246454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246454/commits/88e23bcaf717612f400b1951be115443c6b656cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246454/commits/ea0e99fa2681d9fb2a4d4d6b42ba16fe630e5125
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/102.14.0/releasenotes/
+Support for the 102 ESR series is running out after 2023-08-29.
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ pkgs/top-level/all-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 81d51c8f41cf..13bbf7da085d 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -87,11 +87,11 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44bb890d00e8..42de6b09dbea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31512,7 +31512,7 @@ with pkgs;
+   firefox-devedition-unwrapped = firefoxPackages.firefox-devedition;
+   firefox-esr-102-unwrapped = firefoxPackages.firefox-esr-102;
+   firefox-esr-115-unwrapped = firefoxPackages.firefox-esr-115;
+-  firefox-esr-unwrapped = firefoxPackages.firefox-esr-102;
++  firefox-esr-unwrapped = firefoxPackages.firefox-esr-115;
  
-   firefox-esr-102 = buildMozillaMach rec {
-     pname = "firefox-esr-102";
--    version = "102.13.0esr";
-+    version = "102.14.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "745f4a77e4c898313f11118274d27513f4baa16bb42d5b71d9bd0dbe8957dbf39a5f7ae8442cd711aca9b597bc909c04b44cb8d9094c57aa34e285e64f834fde";
-+      sha512 = "6cabd474d0f3a768a0f12fa5c9984ed193906b503202010fd1da0e2affa091fcc5c165e6b9c4152d286410d46b72b2ddbf52d323bf5ea542f29e5267a94dfdcd";
-     };
+   firefox = wrapFirefox firefox-unwrapped { };
+   firefox-beta = wrapFirefox firefox-beta-unwrapped { };
+@@ -31520,7 +31520,7 @@ with pkgs;
  
-     meta = {
+   firefox-mobile = callPackage ../applications/networking/browsers/firefox/mobile-config.nix { };
+ 
+-  firefox-esr = firefox-esr-102;
++  firefox-esr = firefox-esr-115;
+   firefox-esr-102 = wrapFirefox firefox-esr-102-unwrapped { };
+   firefox-esr-115 = wrapFirefox firefox-esr-115-unwrapped { };
+ 
