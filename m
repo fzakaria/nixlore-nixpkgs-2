@@ -1,20 +1,17 @@
-From: "talksik" <talksik@users.noreply.github.com>
+From: "aqxa1" <aqxa1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] gst_all_1.gst-plugins-good: add missing deps for qt5Support
-Date: Sat, 29 Jul 2023 21:00:54 +0000
-Message-ID: <176354.c1656892891@nixpkgs.nixlore.dev>
-In-Reply-To: <176354@nixpkgs.nixlore.dev>
-References: <176354@nixpkgs.nixlore.dev>
+Subject: Re: CPU frequency governor selection in nixos-generate-config.pl is flawed.
+Date: Mon, 31 Jul 2023 00:50:21 +0000
+Message-ID: <176073.c1657336190@nixpkgs.nixlore.dev>
+In-Reply-To: <176073@nixpkgs.nixlore.dev>
+References: <176073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176354#issuecomment-1656892891
-X-GitHub-Login: talksik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176073#issuecomment-1657336190
+X-GitHub-Login: aqxa1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPDATE: got it, wowza, nix is powerful. need to read on it from the ground up: 
+`powersave` actually supports turbo boost with `amd_pstate` and `intel_pstate` so even that assumption of it being more secure won't hold in those cases.
 
-[See example here.](https://github.com/NixOS/nixpkgs/blob/73f4e9202c3f69fcfa46beaed39b060e1b9d897c/pkgs/applications/science/robotics/qgroundcontrol/default.nix#L17C5-L17C55)
-```
-    (gst-plugins-good.override { qt5Support = true; })
-```
+~I'll add that I think `schedutil` makes sense, perhaps even as default. It's not really a perfect governor but at least it mostly behaves the same with all `cpufreq` drivers (unlike `performance` and `powersave`).~ My bad, forgot schedutil is not supported with all `intel_pstate`/`amd_pstate` configs.
