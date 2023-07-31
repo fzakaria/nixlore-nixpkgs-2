@@ -1,139 +1,91 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.requests-cache: 0.9.8 -> 1.1.0
-Date: Mon, 31 Jul 2023 01:31:49 +0000
-Message-ID: <246279.patch.fa74e63ca0f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.timple: init at 0.1.6
+Date: Mon, 31 Jul 2023 01:31:50 +0000
+Message-ID: <246279.patch.c98fae01811b@nixpkgs.nixlore.dev>
 In-Reply-To: <246279@nixpkgs.nixlore.dev>
 References: <246279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246279/commits/fa74e63ca0f802a4dd793f16980fd2a2bed5affb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246279/commits/c98fae01811b467cc244a9fe406297697a98880d
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/requests-cache/default.nix | 50 +++++++++++--------
- 1 file changed, 29 insertions(+), 21 deletions(-)
+ .../python-modules/timple/default.nix         | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/timple/default.nix
 
-diff --git a/pkgs/development/python-modules/requests-cache/default.nix b/pkgs/development/python-modules/requests-cache/default.nix
-index f85d2b2debe8..1ec18093cfa6 100644
---- a/pkgs/development/python-modules/requests-cache/default.nix
-+++ b/pkgs/development/python-modules/requests-cache/default.nix
-@@ -1,32 +1,34 @@
- { lib
--, appdirs
- , attrs
--, buildPythonPackage
--, bson
- , boto3
- , botocore
-+, bson
+diff --git a/pkgs/development/python-modules/timple/default.nix b/pkgs/development/python-modules/timple/default.nix
+new file mode 100644
+index 000000000000..19a3d0c40bd8
+--- /dev/null
++++ b/pkgs/development/python-modules/timple/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
 +, buildPythonPackage
- , cattrs
--, exceptiongroup
- , fetchFromGitHub
- , itsdangerous
-+, platformdirs
- , poetry-core
- , pymongo
-+, pytest-httpbin
- , pytestCheckHook
- , pythonOlder
- , pyyaml
- , redis
- , requests
- , requests-mock
-+, responses
- , rich
-+, time-machine
- , timeout-decorator
- , ujson
--, urllib3
- , url-normalize
-+, urllib3
- }:
- 
- buildPythonPackage rec {
-   pname = "requests-cache";
--  version = "0.9.8";
-+  version = "1.1.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -35,7 +37,7 @@ buildPythonPackage rec {
-     owner = "requests-cache";
-     repo = "requests-cache";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Xbzbwz80xY8IDPDhZEUhmmiCFJZvSQMQ6EmE4EL7QGo=";
-+    hash = "sha256-kJqy7aK67JFtmsrwMtze/wTM9qch9YYj2eUzGJRJreQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,10 +45,9 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    appdirs
-     attrs
-     cattrs
--    exceptiongroup
-+    platformdirs
-     requests
-     urllib3
-     url-normalize
-@@ -57,7 +58,7 @@ buildPythonPackage rec {
-       boto3
-       botocore
-     ];
--    mongodbo = [
-+    mongodb = [
-       pymongo
-     ];
-     redis = [
-@@ -77,27 +78,34 @@ buildPythonPackage rec {
-     ];
-   };
- 
--  nativeCheckInputs = [
--    pytestCheckHook
++, fetchFromGitHub
++, pythonOlder
++, matplotlib
++, numpy
++, pytestCheckHook
++, pandas
++}:
++
++buildPythonPackage rec {
++  pname = "timple";
++  version = "0.1.6";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "theOehrly";
++    repo = "Timple";
++    rev = "v${version}";
++    hash = "sha256-9JcbxCl/N4Ak9gaB/YNleP01ayXcrmk8jy36IzqP9+E=";
++  };
++
++  propagatedBuildInputs = [ matplotlib numpy ];
++
++  pythonImportsCheck = [ "timple" ];
++
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  checkInputs = [
-+    # https://requests-cache.readthedocs.io/en/stable/project_info/contributing.html#integration-test-alternatives
-+    pytest-httpbin
-     requests-mock
-+    responses
-     rich
-     timeout-decorator
--  ]
--  ++ passthru.optional-dependencies.json
--  ++ passthru.optional-dependencies.security;
-+    time-machine
-+  ];
- 
-   preCheck = ''
-     export HOME=$(mktemp -d);
-+    # https://requests-cache.readthedocs.io/en/stable/project_info/contributing.html#integration-test-alternatives
-+    export USE_PYTEST_HTTPBIN=true;
-   '';
- 
--  pytestFlagsArray = [
--    # Integration tests require local DBs
--    "tests/unit"
++  checkInputs = [ pandas ];
++
 +  disabledTests = [
-+    "test_use_temp"
-   ];
++    # `baseline_images` directory for tests not included with `matplotlib` install.
++    "test_mpl_default_functionality"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # "91889 Trace/BPT trap: 5" on `aarch64-darwin`
++    # "92311 Illegal instruction: 4" on `x86_64-darwin`.
++    "test_auto_timedelta_formatter"
++    "test_concise_timedelta_formatter"
++    "test_plot_pandas_nat"
++    "test_timdelta_formatter"
++  ];
++
++
++  meta = with lib; {
++    description = "Extended functionality for plotting timedelta-like values with Matplotlib";
++    homepage = "https://github.com/theOehrly/Timple";
++    license = licenses.mit;
++    maintainers = [ maintainers.malo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 292c65543f62..8f04817bebe3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12562,6 +12562,8 @@ self: super: with self; {
  
--  disabledTests = [
--    # Tests are flaky in the sandbox
--    "test_remove_expired_responses"
-+  disabledTestPaths = [
-+    # Integration tests require local DBs
-+    "tests/integration/test_dynamodb.py"
-+    "tests/integration/test_mongodb.py"
-+    "tests/integration/test_redis.py"
-+    "tests/integration/test_upgrade.py"
-   ];
+   thumborPexif = callPackage ../development/python-modules/thumborpexif { };
  
-   pythonImportsCheck = [
++  timple = callPackage ../development/python-modules/timple { };
++
+   tkinter = callPackage ../development/python-modules/tkinter {
+     py = python.override { x11Support=true; };
+   };
