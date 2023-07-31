@@ -1,23 +1,21 @@
-From: "Irate-Walrus" <Irate-Walrus@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing to start xdg-desktop-portal-gnome after logging on Gnome
-Date: Tue, 04 Jul 2023 05:33:06 +0000
-Message-ID: <206630.c1619521793@nixpkgs.nixlore.dev>
-In-Reply-To: <206630@nixpkgs.nixlore.dev>
-References: <206630@nixpkgs.nixlore.dev>
+Subject: Re: Neovim uv_dlopen cannot open libstdc++
+Date: Mon, 31 Jul 2023 10:18:19 +0000
+Message-ID: <207003.c1658084049@nixpkgs.nixlore.dev>
+In-Reply-To: <207003@nixpkgs.nixlore.dev>
+References: <207003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206630#issuecomment-1619521793
-X-GitHub-Login: Irate-Walrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207003#issuecomment-1658084049
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmmm. The work around to run:
-> 
-> ```
-> systemctl --user mask xdg-desktop-portal-gnome
-> ```
-> 
-> While not particularly great, it does at least seem to solve the immediate problem for me for now.
+The solution seems to have been found on [this issue](https://github.com/NixOS/nixpkgs/issues/130152#issue-944062384).
 
-This worked for me, I've been having this issue using sway with gnome installed.
+Solution:
+
+``` sh
+nix-shell -p gcc --run "nvim -c 'TSUpdate all'"
+```
