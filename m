@@ -1,15 +1,27 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "h-tko" <h-tko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa: 0.10.1 -> unstable-2023-03-01
-Date: Sun, 30 Jul 2023 14:54:54 +0000
-Message-ID: <240490.c1657193753@nixpkgs.nixlore.dev>
-In-Reply-To: <240490@nixpkgs.nixlore.dev>
-References: <240490@nixpkgs.nixlore.dev>
+Subject: Re: Docker image scanning issue
+Date: Mon, 31 Jul 2023 07:18:09 +0000
+Message-ID: <240509.c1657804944@nixpkgs.nixlore.dev>
+In-Reply-To: <240509@nixpkgs.nixlore.dev>
+References: <240509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240490#issuecomment-1657193753
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240509#issuecomment-1657804944
+X-GitHub-Login: h-tko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lsd looks interesting, but given exa still basically works I think removing it would be disruptive for no real reason. (if it were a real drop-in replacement I could see the argument, but it looks like the default lsd colour scheme is unreadable in my terminal.)
+It worked fine by doing the following:
+
+---
+
+CASA
+ㄴ repo
+　　  ㄴ config.yaml
+
+pwd:
+/Users/myuser/scan/repo
+
+command I am running:
+docker run -v /Users/myuser/scan/repo:/working-dir ghcr.io/fluidattacks/makes/arm64 m gitlab:fluidattacks/universe@trunk /skims scan config.yaml
