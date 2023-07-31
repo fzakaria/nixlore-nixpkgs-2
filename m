@@ -1,29 +1,25 @@
-From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vscode-extensions.esbenp.prettier-vscode_9.19.0?= =?utf-8?q?_=E2=86=92_10.1.0?=
-Date: Mon, 31 Jul 2023 20:30:35 +0000
-Message-ID: <246424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMavenPackage: refactor
+Date: Mon, 31 Jul 2023 20:30:44 +0000
+Message-ID: <246393.rc1279850128@nixpkgs.nixlore.dev>
+In-Reply-To: <246393.rc1279847322@nixpkgs.nixlore.dev>
+References: <246393@nixpkgs.nixlore.dev> <246393.rc1279847322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246424
-X-GitHub-Login: yoav-lavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246393#discussion_r1279850128
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: vscode-extensions.esbenp.prettier-vscode
-- Latest released version: 10.1.0
-- Current version on the unstable channel: 9.19.0
-- Current version on the stable/release channel: 9.19.0
+> diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+> @@ -53,4 +60,8 @@ stdenv.mkDerivation (rec {
+>  
+>      runHook postBuild
+>    '';
+> -} // builtins.removeAttrs args [ "mvnFetchExtraArgs" ])
+> +
+> +  meta = args.meta or { } // {
+> +    platforms = args.meta.platforms or maven.meta.platforms;
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@datafoo
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246424
+Yeah, `maven` should probably have `platforms = jdk.meta.platforms;` instead.
