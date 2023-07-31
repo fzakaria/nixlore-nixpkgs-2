@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb-zed: 0.10.2 -> 0.12.1
-Date: Mon, 31 Jul 2023 08:27:40 +0000
-Message-ID: <246144.merged.1690792060@nixpkgs.nixlore.dev>
-In-Reply-To: <246144@nixpkgs.nixlore.dev>
-References: <246144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grcov: 0.8.18 -> 0.8.19
+Date: Mon, 31 Jul 2023 08:27:55 +0000
+Message-ID: <246305.merged.1690792075@nixpkgs.nixlore.dev>
+In-Reply-To: <246305@nixpkgs.nixlore.dev>
+References: <246305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246305
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0b9e3eb293715426d5acb5d55f5a486a2f73a89.
+Merged into master as 380108e98f88eb983f8d8090a3f520984e785cf3.
