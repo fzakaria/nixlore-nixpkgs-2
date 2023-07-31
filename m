@@ -1,32 +1,42 @@
-From: "OTABI Tomoya" <tomoya.otabi@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.liquidctl: update disabled python version
-Date: Mon, 31 Jul 2023 10:57:00 +0000
-Message-ID: <246334.patch.1dab0a05987f@nixpkgs.nixlore.dev>
-In-Reply-To: <246334@nixpkgs.nixlore.dev>
-References: <246334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.38.0 -> 1.0.1
+Date: Mon, 31 Jul 2023 11:05:15 +0000
+Message-ID: <246188.c1658151402@nixpkgs.nixlore.dev>
+In-Reply-To: <246188@nixpkgs.nixlore.dev>
+References: <246188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246334/commits/1dab0a05987f7dabd4f2671959a2ede789008bff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246188#issuecomment-1658151402
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Nick Cao <nickcao@nichi.co>
----
- pkgs/development/python-modules/liquidctl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+That was the same with the buildNpmPackage build.
 
-diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
-index c23a25adf204..cf02b715f975 100644
---- a/pkgs/development/python-modules/liquidctl/default.nix
-+++ b/pkgs/development/python-modules/liquidctl/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   version = "1.13.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = pname;
+```
+/nix/store/dz5fsk46vdbydbrdp5x5gshkfkj1irbr-matrix-appservice-irc-0.38.0
+❯ ./result/bin/matrix-appservice-irc --help
+Usage:
+
+Generating an application service registration file:
+/nix/store/y85811fai07h16xqwh99wnql0cwgb17c-nodejs-18.16.1/bin/node -r [-f /path/to/save/registration.yaml] -u 'http://localhost:6789' -c CONFIG_FILE [-l my-app-service]
+
+Running an application service with an existing registration file:
+/nix/store/y85811fai07h16xqwh99wnql0cwgb17c-nodejs-18.16.1/bin/node -c CONFIG_FILE [-f /path/to/load/registration.yaml] [-p NUMBER]
+
+Options:
+  --help -h
+      Display this help message
+  --file -f
+      The registration file to load or save to.
+  --generate-registration -r
+      Create a registration YAML file for this application service
+  --url -u
+      Registration Option. Required if -r is set. The URL where the application service is listening for HS requests
+  --localpart -l
+      Registration Option. Valid if -r is set. The user_id localpart to assign to the AS.
+  --config -c
+      The config file to load
+  --port -p
+      The port to listen on for HS requests
