@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] linux_6_3: drop as EOL
-Date: Mon, 31 Jul 2023 13:19:04 +0000
-Message-ID: <246097.merged.1690809544@nixpkgs.nixlore.dev>
-In-Reply-To: <246097@nixpkgs.nixlore.dev>
-References: <246097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
+Date: Mon, 31 Jul 2023 13:20:34 +0000
+Message-ID: <246203.rc1279287148@nixpkgs.nixlore.dev>
+In-Reply-To: <246203.rc1279200663@nixpkgs.nixlore.dev>
+References: <246203@nixpkgs.nixlore.dev> <246203.rc1279200663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246097
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#discussion_r1279287148
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 1b1ba69f7d2f8685513be08af64d274778003d1d.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -100,6 +100,8 @@
+>  
+>  - The binary of the package `cloud-sql-proxy` has changed from `cloud_sql_proxy` to `cloud-sql-proxy`.
+>  
+> +- Emacs was upgraded from version 28 to 29. This includes many major aditiions, most notably the pgtk variant for Wayland users which is available under the attribute `emacs-pgtk`.
+
+Correct me if I'm wrong, but pgtk is not restricted to Wayland users (although it is very useful for them).
