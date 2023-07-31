@@ -1,15 +1,15 @@
-From: "psi4j" <psi4j@users.noreply.github.com>
+From: "lfdominguez-servinfo" <lfdominguez-servinfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: CoolerControl
-Date: Mon, 31 Jul 2023 14:47:30 +0000
-Message-ID: <245746.c1658523236@nixpkgs.nixlore.dev>
-In-Reply-To: <245746@nixpkgs.nixlore.dev>
-References: <245746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Vulkan 1.3.259 bullshittery
+Date: Mon, 31 Jul 2023 14:48:12 +0000
+Message-ID: <245954.c1658524673@nixpkgs.nixlore.dev>
+In-Reply-To: <245954@nixpkgs.nixlore.dev>
+References: <245954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245746#issuecomment-1658523236
-X-GitHub-Login: psi4j
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245954#issuecomment-1658524673
+X-GitHub-Login: lfdominguez-servinfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, somebody beat me to it 4 days ago. I'm still learning NixOS and Nix all around, otherwise I'd try to do it myself. Thank you for reading these requests and helping us out where we're not yet able.
+I really don't even understand why you even discuss putting something unstable, that's a no-go on every system that merely respects its stability. If required, I propose a name like `*-edge` or something similar, that does not interfere with all the other packages in the repository. The user when looking for a package expects it to be based on releases and not on a hash of a commit from the development branch, it's pitiful.
