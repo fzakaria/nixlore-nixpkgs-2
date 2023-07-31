@@ -1,21 +1,15 @@
-From: "frobware" <frobware@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
-Date: Mon, 31 Jul 2023 14:45:40 +0000
-Message-ID: <246203.c1658518829@nixpkgs.nixlore.dev>
-In-Reply-To: <246203@nixpkgs.nixlore.dev>
-References: <246203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] vengi-tools: 0.0.24 -> 0.0.25
+Date: Mon, 31 Jul 2023 14:46:44 +0000
+Message-ID: <246332.merged.1690814804@nixpkgs.nixlore.dev>
+In-Reply-To: <246332@nixpkgs.nixlore.dev>
+References: <246332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#issuecomment-1658518829
-X-GitHub-Login: frobware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246332
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > How to fix the miscompilations on Darwin?
-> 
-> Afaik this only happens on aarch64-darwin? I think we should disable native compilation for aarch64-darwin for the time being.
-> 
-> This should "only" result in a performance regression for users, not a functional regression.
-
-Do we know if this was failing on Darwin for 29.1-rc1?
+Merged into release-23.05 as 3868dce345c3ce34b1f623fd09f8d4c612197599.
