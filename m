@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OTABI Tomoya" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.liquidctl: 1.12.1 -> 1.13.0
-Date: Mon, 31 Jul 2023 10:56:59 +0000
-Message-ID: <246334.patch.5465c92c112d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.liquidctl: update disabled python version
+Date: Mon, 31 Jul 2023 10:57:00 +0000
+Message-ID: <246334.patch.1dab0a05987f@nixpkgs.nixlore.dev>
 In-Reply-To: <246334@nixpkgs.nixlore.dev>
 References: <246334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246334/commits/5465c92c112def29ff20ee9e42555ff6ee3f7523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246334/commits/1dab0a05987f7dabd4f2671959a2ede789008bff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- pkgs/development/python-modules/liquidctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/liquidctl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
-index 6739d2ed13c1..c23a25adf204 100644
+index c23a25adf204..cf02b715f975 100644
 --- a/pkgs/development/python-modules/liquidctl/default.nix
 +++ b/pkgs/development/python-modules/liquidctl/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "liquidctl";
--  version = "1.12.1";
-+  version = "1.13.0";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   version = "1.13.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0QjgnTxqB50JNjSUAgBrGyhN2XC/TDYiC1tvhw1Bl1M=";
-+    hash = "sha256-LU8rQmXrEIoOBTTFotGvMeHqksYGrtNo2YSl2l2e/UI=";
-   };
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = pname;
