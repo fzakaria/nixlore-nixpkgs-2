@@ -1,19 +1,17 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] farge: fix dependencies & font issue
-Date: Mon, 31 Jul 2023 22:31:48 +0000
-Message-ID: <246444.r1555898182@nixpkgs.nixlore.dev>
-In-Reply-To: <246444@nixpkgs.nixlore.dev>
-References: <246444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xsimd: 9.0.1 -> 11.1.0
+Date: Mon, 31 Jul 2023 22:32:32 +0000
+Message-ID: <246200.r1555898733@nixpkgs.nixlore.dev>
+In-Reply-To: <246200@nixpkgs.nixlore.dev>
+References: <246200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246444#pullrequestreview-1555898182
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246200#pullrequestreview-1555898733
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
