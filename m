@@ -1,38 +1,61 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helvum: fix cross
-Date: Mon, 31 Jul 2023 16:05:16 +0000
-Message-ID: <246376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helvum: fix cross
+Date: Mon, 31 Jul 2023 16:05:17 +0000
+Message-ID: <246376.patch.a7cd1508443d@nixpkgs.nixlore.dev>
+In-Reply-To: <246376@nixpkgs.nixlore.dev>
+References: <246376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246376/commits/a7cd1508443d6275e7b0de7a37976d595023f774
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246376
-base-commit: 39ae486d8caecdf1a057ae334381e477b93ebde9
+ pkgs/applications/audio/helvum/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
+index c293c3384d57..72f91b9031ae 100644
+--- a/pkgs/applications/audio/helvum/default.nix
++++ b/pkgs/applications/audio/helvum/default.nix
+@@ -12,8 +12,10 @@
+ , pipewire
+ , pkg-config
+ , rustPlatform
++, rust
+ , rustc
+ , stdenv
++, writeText
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -43,15 +45,26 @@ stdenv.mkDerivation rec {
+     cargo
+     rustc
+     rustPlatform.bindgenHook
++    gtk4 # for native gtk-update-icon-cache
++    desktop-file-utils # update-desktop-database
+   ];
+ 
+   buildInputs = [
+-    desktop-file-utils
+     glib
+     gtk4
+     pipewire
+   ];
+ 
++  mesonFlags =
++    let
++      # ERROR: 'rust' compiler binary not defined in cross or native file
++      crossFile = writeText "cross-file.conf" ''
++        [binaries]
++        rust = [ 'rustc', '--target', '${rust.toRustTargetSpec stdenv.hostPlatform}' ]
++      '';
++    in
++    lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "--cross-file=${crossFile}" ];
++
+   meta = with lib; {
+     description = "A GTK patchbay for pipewire";
+     homepage = "https://gitlab.freedesktop.org/pipewire/helvum";
