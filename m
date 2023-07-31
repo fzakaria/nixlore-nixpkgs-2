@@ -1,40 +1,68 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm2-tss: allow disabling of tests
-Date: Mon, 31 Jul 2023 20:05:03 +0000
-Message-ID: <246408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-tss: allow disabling of tests
+Date: Mon, 31 Jul 2023 20:05:04 +0000
+Message-ID: <246408.patch.7ba92a432187@nixpkgs.nixlore.dev>
+In-Reply-To: <246408@nixpkgs.nixlore.dev>
+References: <246408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246408/commits/7ba92a4321876787a14950748516c0fac97bd269
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 supersedes #245332
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246408
-base-commit: 4590c95a092e126bedad895c0c2694ac3dc68a78
+ pkgs/development/libraries/tpm2-tss/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index 9d7cb73cc539..bbb1dae4e9cc 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -11,6 +11,8 @@ let
+   # might not support the withSystemd option.
+   procpsWithoutSystemd = procps.override { withSystemd = false; };
+   procps_pkg = if stdenv.isLinux then procpsWithoutSystemd else procps;
++
++  runTests = (stdenv.buildPlatform == stdenv.hostPlatform);
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -29,6 +31,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoreconfHook autoconf-archive pkg-config doxygen perl
+     shadow
++  ] ++ lib.optionals runTests [
++    # Technically check inputs, but would be required even if doCheck is disabled
++    iproute2 ibm-sw-tpm2
+   ];
+ 
+   # cmocka is checked / used(?) in the configure script
+@@ -36,12 +41,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [ openssl json_c curl libgcrypt uthash libuuid ]
+     # cmocka doesn't build with pkgsStatic, and we don't need it anyway
+     # when tests are not run
+-    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
++    ++ lib.optionals runTests [
+     cmocka
+   ];
+ 
+   nativeCheckInputs = [
+-    cmocka which openssl procps_pkg iproute2 ibm-sw-tpm2
++    cmocka which openssl procps_pkg
+   ];
+ 
+   strictDeps = true;
+@@ -70,7 +75,7 @@ stdenv.mkDerivation rec {
+       --replace 'git describe --tags --always --dirty' 'echo "${version}"'
+   '';
+ 
+-  configureFlags = lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
++  configureFlags = lib.optionals runTests [
+     "--enable-unit"
+     "--enable-integration"
+   ];
