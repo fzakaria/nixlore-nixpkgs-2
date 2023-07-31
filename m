@@ -1,61 +1,41 @@
-From: "alyaeanyx" <alyaeanyx@mailbox.org>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xournalpp: 1.1.3 -> 1.2.0
-Date: Mon, 31 Jul 2023 01:43:20 +0000
-Message-ID: <246281.patch.8aa5c814085b@nixpkgs.nixlore.dev>
-In-Reply-To: <246281@nixpkgs.nixlore.dev>
-References: <246281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dtrx: 8.5.1 -> 8.5.3
+Date: Mon, 31 Jul 2023 01:44:56 +0000
+Message-ID: <246282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246281/commits/8aa5c814085bc5b75632154eec4121b45c4d5c05
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246282
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/xournalpp/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
-index b36ac5968b38..cd3b73b6b482 100644
---- a/pkgs/applications/graphics/xournalpp/default.nix
-+++ b/pkgs/applications/graphics/xournalpp/default.nix
-@@ -6,9 +6,11 @@
- , wrapGAppsHook
- , pkg-config
- 
-+, alsa-lib
- , glib
- , gsettings-desktop-schemas
- , gtk3
-+, gtksourceview4
- , librsvg
- , libsndfile
- , libxml2
-@@ -23,20 +25,23 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xournalpp";
--  version = "1.1.3";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "xournalpp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Hn7IDnbrmK3V+iz8UqdmHRV2TS4MwYSgYtnH6igbGJ8=";
-+    sha256 = "sha256-0xsNfnKdGl34qeN0KZbII9w6PzC1HvvO7mtlNlRvUqQ=";
-   };
- 
-   nativeBuildInputs = [ cmake gettext pkg-config wrapGAppsHook ];
-   buildInputs =
--    [ glib
-+    [
-+      alsa-lib
-+      glib
-       gsettings-desktop-schemas
-       gtk3
-+      gtksourceview4
-       librsvg
-       libsndfile
-       libxml2
+upstream changelog: <https://github.com/dtrx-py/dtrx/compare/8.5.1...8.5.3>
+- Send stdout to /dev/null unless it is needed (issue 43)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246282
+base-commit: b7b9f11c8985628c7bd5d04b70b864b9ce99507f
