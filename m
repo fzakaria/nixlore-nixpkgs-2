@@ -1,44 +1,33 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "lib/tests: Add cacert"
-Date: Mon, 31 Jul 2023 21:00:38 +0000
-Message-ID: <246438.patch.e0a2e64245c0@nixpkgs.nixlore.dev>
-In-Reply-To: <246438@nixpkgs.nixlore.dev>
-References: <246438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMavenPackage: refactor
+Date: Mon, 31 Jul 2023 21:04:20 +0000
+Message-ID: <246393.rc1279877150@nixpkgs.nixlore.dev>
+In-Reply-To: <246393.rc1279847322@nixpkgs.nixlore.dev>
+References: <246393@nixpkgs.nixlore.dev> <246393.rc1279847322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246438/commits/e0a2e64245c0d64a2298a6d07ef851aca682749a
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246393#discussion_r1279877150
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 63f53c951fbc7110b6d6e918a649a54531f03d4c.
----
- lib/path/tests/default.nix | 1 -
- lib/tests/release.nix      | 1 -
- 2 files changed, 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+> @@ -53,4 +60,8 @@ stdenv.mkDerivation (rec {
+>  
+>      runHook postBuild
+>    '';
+> -} // builtins.removeAttrs args [ "mvnFetchExtraArgs" ])
+> +
+> +  meta = args.meta or { } // {
+> +    platforms = args.meta.platforms or maven.meta.platforms;
 
-diff --git a/lib/path/tests/default.nix b/lib/path/tests/default.nix
-index f137c8e3248f..50d40cdfa476 100644
---- a/lib/path/tests/default.nix
-+++ b/lib/path/tests/default.nix
-@@ -15,7 +15,6 @@ pkgs.runCommand "lib-path-tests" {
-     nix
-     jq
-     bc
--    pkgs.cacert
-   ];
- } ''
-   # Needed to make Nix evaluation work
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index 460c7a7dc8fe..531986025083 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -23,7 +23,6 @@ let
-         })
-       ];
-       nativeBuildInputs = [
--        pkgs.cacert
-         nix
-       ];
-       strictDeps = true;
+> Yes. That list actually only applies to the Linux derivations, while the darwin ones reside in `pkgs/development/compilers/openjdk/darwin`.
+
+Taking a peek at the toplevel, it does do this switching, so you are entirely correct.
+
+https://github.com/NixOS/nixpkgs/blob/e6027c265a563009d536a4e36228eee179f27505/pkgs/top-level/java-packages.nix#L54-L59
+
+Which would explain why only a certain set of supported platforms shows up when you evaluate it. But this seems flawed to base the default on as well, as it is not clear that a package you package will also be automatically supporting Darwin systems as well.
+
+This should likely be moved to a separate issue, as it is certainly diverging from `buildMavenPackage` relevancy.
