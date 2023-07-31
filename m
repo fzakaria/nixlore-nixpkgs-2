@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 1.4.0 -> 1.5.0
-Date: Mon, 31 Jul 2023 20:01:37 +0000
-Message-ID: <246391.merged.1690833697@nixpkgs.nixlore.dev>
-In-Reply-To: <246391@nixpkgs.nixlore.dev>
-References: <246391@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_vscode-extensions.serayuzgur.crates_0.5.10_?= =?utf-8?q?=E2=86=92_0.6.0?=
+Date: Mon, 31 Jul 2023 20:01:51 +0000
+Message-ID: <246407.closed.1690833711@nixpkgs.nixlore.dev>
+In-Reply-To: <246407@nixpkgs.nixlore.dev>
+References: <246407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246391
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246407
+X-GitHub-Login: yoav-lavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4ea61786145b0efc3d20d23e664a322c5bd74c6.
+Closed.
