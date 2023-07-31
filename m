@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sketchybar: 2.15.1 -> 2.15.2
-Date: Mon, 31 Jul 2023 01:04:49 +0000
-Message-ID: <245658.c1657345012@nixpkgs.nixlore.dev>
-In-Reply-To: <245658@nixpkgs.nixlore.dev>
-References: <245658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: Added aarch64-darwin support
+Date: Mon, 31 Jul 2023 01:51:08 +0000
+Message-ID: <245928.merged.1690768268@nixpkgs.nixlore.dev>
+In-Reply-To: <245928@nixpkgs.nixlore.dev>
+References: <245928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245658#issuecomment-1657345012
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245928
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium Sorry, forgot about splitting that out, too. Updated.
+Merged into master as b8b7113eb60d811cde82590be4bf26c29b99ef48.
