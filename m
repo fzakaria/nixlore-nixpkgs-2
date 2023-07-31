@@ -1,29 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-gpib: init at 4.3.6
-Date: Mon, 31 Jul 2023 18:30:44 +0000
-Message-ID: <245677.rc1279721953@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jul 2023 18:31:29 +0000
+Message-ID: <245677.rc1279722860@nixpkgs.nixlore.dev>
 In-Reply-To: <245677.patch.1d410781774c@nixpkgs.nixlore.dev>
 References: <245677@nixpkgs.nixlore.dev> <245677.patch.1d410781774c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245677#discussion_r1279721953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245677#discussion_r1279722860
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10259,6 +10259,8 @@ with pkgs;
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -380,6 +380,8 @@ in {
 >  
->    linux-exploit-suggester = callPackage ../tools/security/linux-exploit-suggester { };
+>      lenovo-legion-module = callPackage ../os-specific/linux/lenovo-legion { };
 >  
-> +  linux-gpib = callPackage ../applications/science/electronics/linux-gpib/linux-gpib-user { };
+> +    linux-gpib = callPackage ../applications/science/electronics/linux-gpib/linux-gpib-kernel { };
 
 ```suggestion
-  linux-gpib = callPackage ../applications/science/electronics/linux-gpib/user.nix { };
+    linux-gpib = callPackage ../applications/science/electronics/linux-gpib/kernel.nix { };
 ```
-we could shorten this to this or like this but adding another directory is not necessary here
 
 ```suggestion
-  linux-gpib = callPackage ../applications/science/electronics/linux-gpib/linux-gpib-user.nix { };
+    linux-gpib = callPackage ../applications/science/electronics/linux-gpib/linux-gpib-kernel.nix { };
 ```
