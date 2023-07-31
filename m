@@ -1,29 +1,29 @@
-From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vscode-extensions.gruntfuggly.todo-tree_0.0.224?= =?utf-8?q?_=E2=86=92_0.0.226?=
-Date: Mon, 31 Jul 2023 20:38:18 +0000
-Message-ID: <246430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMavenPackage: refactor
+Date: Mon, 31 Jul 2023 20:38:48 +0000
+Message-ID: <246393.rc1279856810@nixpkgs.nixlore.dev>
+In-Reply-To: <246393.rc1279847322@nixpkgs.nixlore.dev>
+References: <246393@nixpkgs.nixlore.dev> <246393.rc1279847322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246430
-X-GitHub-Login: yoav-lavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246393#discussion_r1279856810
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: vscode-extensions.gruntfuggly.todo-tree
-- Latest released version: 0.0.226
-- Current version on the unstable channel: 0.0.224
-- Current version on the stable/release channel: 0.0.224
+> diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+> @@ -53,4 +60,8 @@ stdenv.mkDerivation (rec {
+>  
+>      runHook postBuild
+>    '';
+> -} // builtins.removeAttrs args [ "mvnFetchExtraArgs" ])
+> +
+> +  meta = args.meta or { } // {
+> +    platforms = args.meta.platforms or maven.meta.platforms;
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+As i see you successfully built packages with maven on `aarch64-darwin`, which we wrap with `jdk` and is itself a java application. Could you see if you can run any of these built packages on `aarch64-darwin`? As it seems strange they would even be built with how `meta.platforms` is set in `openjdk`.
 
-**Notify maintainers**
+https://github.com/NixOS/nixpkgs/blob/30464bb5c54d8c706443f433db6777284b8a99d2/pkgs/development/tools/build-managers/apache-maven/default.nix#L30-L31
 
-@rhoriguchi 
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246430
+Might be sandbox related? I am not sure how nix works on darwin.
