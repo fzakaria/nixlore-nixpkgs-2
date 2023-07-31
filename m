@@ -1,60 +1,76 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] skhd: 0.3.5 -> 0.3.9
-Date: Mon, 31 Jul 2023 02:37:14 +0000
-Message-ID: <246285.patch.a8b5053805b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] skhd: use `finalAttrs` pattern
+Date: Mon, 31 Jul 2023 02:37:15 +0000
+Message-ID: <246285.patch.684f3c72b469@nixpkgs.nixlore.dev>
 In-Reply-To: <246285@nixpkgs.nixlore.dev>
 References: <246285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246285/commits/a8b5053805b3a9734000c20475d5eeb2eafb0fd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246285/commits/684f3c72b469c359dc5057c2468c4ebc5971c138
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/skhd/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix          | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/os-specific/darwin/skhd/default.nix | 34 +++++++++++++++---------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/skhd/default.nix b/pkgs/os-specific/darwin/skhd/default.nix
-index bfd1e5d80477..05142d11f360 100644
+index 05142d11f360..2de0a8d4d510 100644
 --- a/pkgs/os-specific/darwin/skhd/default.nix
 +++ b/pkgs/os-specific/darwin/skhd/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, fetchFromGitHub, Carbon }:
-+{ lib, stdenv, fetchFromGitHub, Carbon, Cocoa }:
+@@ -1,19 +1,29 @@
+-{ lib, stdenv, fetchFromGitHub, Carbon, Cocoa }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, Carbon
++, Cocoa
++}:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "skhd";
--  version = "0.3.5";
-+  version = "0.3.9";
+   version = "0.3.9";
  
    src = fetchFromGitHub {
      owner = "koekeishiya";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0x099979kgpim18r0vi9vd821qnv0rl3rkj0nd1nx3wljxgf7mrg";
-+    sha256 = "fnkWws/g4BdHKDRhqoCpdPFUavOHdk8R7h7H1dAdAYI=";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "fnkWws/g4BdHKDRhqoCpdPFUavOHdk8R7h7H1dAdAYI=";
++    repo = "skhd";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-fnkWws/g4BdHKDRhqoCpdPFUavOHdk8R7h7H1dAdAYI=";
    };
  
--  buildInputs = [ Carbon ];
-+  buildInputs = [ Carbon Cocoa ];
+-  buildInputs = [ Carbon Cocoa ];
++  buildInputs = [
++    Carbon
++    Cocoa
++  ];
  
-   makeFlags = [ "BUILD_PATH=$(out)/bin" ];
+-  makeFlags = [ "BUILD_PATH=$(out)/bin" ];
++  makeFlags = [
++    "BUILD_PATH=$(out)/bin"
++  ];
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 877a88a0ff10..3d30a03dfa3b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3940,8 +3940,8 @@ with pkgs;
+   postInstall = ''
+     mkdir -p $out/Library/LaunchDaemons
+@@ -21,11 +31,11 @@ stdenv.mkDerivation rec {
+     substituteInPlace $out/Library/LaunchDaemons/org.nixos.skhd.plist --subst-var out
+   '';
  
-   reattach-to-user-namespace = callPackage ../os-specific/darwin/reattach-to-user-namespace { };
- 
--  skhd = callPackage ../os-specific/darwin/skhd {
--    inherit (darwin.apple_sdk.frameworks) Carbon;
-+  skhd = darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/skhd {
-+    inherit (darwin.apple_sdk_11_0.frameworks) Carbon Cocoa;
+-  meta = with lib; {
++  meta = {
+     description = "Simple hotkey daemon for macOS";
+     homepage = "https://github.com/koekeishiya/skhd";
+-    platforms = platforms.darwin;
+-    maintainers = with maintainers; [ cmacrae lnl7 periklis khaneliman];
+-    license = licenses.mit;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ cmacrae lnl7 periklis khaneliman];
++    platforms = lib.platforms.darwin;
    };
- 
-   qes = callPackage ../os-specific/darwin/qes {
+-}
++})
