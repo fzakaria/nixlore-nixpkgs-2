@@ -1,29 +1,22 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: 1.1.3 -> 1.2.0
-Date: Mon, 31 Jul 2023 07:58:15 +0000
-Message-ID: <246281.rc1278921198@nixpkgs.nixlore.dev>
-In-Reply-To: <246281.patch.8aa5c814085b@nixpkgs.nixlore.dev>
-References: <246281@nixpkgs.nixlore.dev> <246281.patch.8aa5c814085b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lemurs: init at 0.3.1
+Date: Mon, 31 Jul 2023 07:58:31 +0000
+Message-ID: <246287.rc1278921499@nixpkgs.nixlore.dev>
+In-Reply-To: <246287.patch.26a11bdc9056@nixpkgs.nixlore.dev>
+References: <246287@nixpkgs.nixlore.dev> <246287.patch.26a11bdc9056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246281#discussion_r1278921198
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246287#discussion_r1278921499
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
-> @@ -23,18 +24,20 @@
-> [...]
-> +    sha256 = "sha256-0xsNfnKdGl34qeN0KZbII9w6PzC1HvvO7mtlNlRvUqQ=";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7724,6 +7724,13 @@
+>      githubId = 1608697;
+>      name = "Jens Binkert";
 >    };
->  
->    nativeBuildInputs = [ cmake gettext pkg-config wrapGAppsHook ];
->    buildInputs =
-> -    [ glib
-> +    [
-> +      alsaLib
+> +  jeremiahs = {
 
-```suggestion
-      alsa-lib
-```
+Keep attributes sorted alphabetically.
