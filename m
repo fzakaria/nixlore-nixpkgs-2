@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] libhwy: fix build on aarch64
-Date: Mon, 31 Jul 2023 14:54:25 +0000
-Message-ID: <246333.c1658535522@nixpkgs.nixlore.dev>
-In-Reply-To: <246333@nixpkgs.nixlore.dev>
-References: <246333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
+Date: Mon, 31 Jul 2023 14:55:09 +0000
+Message-ID: <246203.c1658536821@nixpkgs.nixlore.dev>
+In-Reply-To: <246203@nixpkgs.nixlore.dev>
+References: <246203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246333#issuecomment-1658535522
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#issuecomment-1658536821
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed to the upstream fix, and added a comment
+FWIW, `nix build 'github:adisbladis/nixpkgs/emacs29#emacs'` succeeds for me on `aarch64-darwin`, including normal startup afterwards. So not sure where the reference above about failures on this arch came from.
