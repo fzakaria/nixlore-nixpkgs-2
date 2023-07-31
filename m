@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jsirois" <jsirois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] github-runner: 2.306.0 -> 2.307.1
-Date: Mon, 31 Jul 2023 22:34:20 +0000
-Message-ID: <246262.merged.1690842860@nixpkgs.nixlore.dev>
-In-Reply-To: <246262@nixpkgs.nixlore.dev>
-References: <246262@nixpkgs.nixlore.dev>
+Subject: Re: python3.pkgs.pex vendoring fails
+Date: Mon, 31 Jul 2023 22:37:23 +0000
+Message-ID: <246448.c1659284891@nixpkgs.nixlore.dev>
+In-Reply-To: <246448@nixpkgs.nixlore.dev>
+References: <246448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246262
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246448#issuecomment-1659284891
+X-GitHub-Login: jsirois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as c5cdd7eec82ca13d0fc68a523fb3d3060c0f0e07.
+@phaer NixOS is pretty exotic in my world. Can you confirm that I can use a container to emulate this? I assume I can, but just to check. I'll be back at a keyboard August 3rd to repro, but I expect the workaround for now is to set PEX_ROOT somewhere writable. Pex does try to detect the default `~/.pex` is unwritable and fall back to tmp, but perhaps all these measures are foiled in this environment.
