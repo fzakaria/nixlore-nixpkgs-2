@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdgpu_top: 0.1.9 -> 0.1.11
-Date: Mon, 31 Jul 2023 13:44:26 +0000
-Message-ID: <246028.merged.1690811066@nixpkgs.nixlore.dev>
-In-Reply-To: <246028@nixpkgs.nixlore.dev>
-References: <246028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: stable supports up to Linux 6.4
+Date: Mon, 31 Jul 2023 14:10:22 +0000
+Message-ID: <245561.c1658450261@nixpkgs.nixlore.dev>
+In-Reply-To: <245561@nixpkgs.nixlore.dev>
+References: <245561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246028
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245561#issuecomment-1658450261
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed92e2eb043d75e0417199d9650d5849527dd404.
+> I know that this is a debate we had in the past already
+
+Sorry if this feels like a rehash of previous discussions. To be clear, I completely respect your stance. 
+
+Unfortunately, I suspect this will keep coming up without some change to the status quo. This PR seems to be yet another example of the discord caused by the available `latestCompatibleLinuxPackages` option and the lifecycle of the available kernel.
