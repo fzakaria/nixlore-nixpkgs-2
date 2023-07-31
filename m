@@ -1,27 +1,27 @@
 From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/{dcgm,prometheus.exporters.dcgm}: init
-Date: Mon, 31 Jul 2023 01:00:58 +0000
-Message-ID: <246253.rc1278654449@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jul 2023 01:01:26 +0000
+Message-ID: <246253.rc1278655091@nixpkgs.nixlore.dev>
 In-Reply-To: <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
 References: <246253@nixpkgs.nixlore.dev> <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246253#discussion_r1278654449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246253#discussion_r1278655091
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/dcgm.nix b/nixos/modules/services/monitoring/dcgm.nix
-> @@ -0,0 +1,208 @@
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/dcgm.nix b/nixos/modules/services/monitoring/prometheus/exporters/dcgm.nix
+> @@ -0,0 +1,175 @@
 > [...]
-> +
-> +          # Restart = "always";
-> +          # RestartSec = "5s";
-> +          # TODO(@connorbaker): What is DynamicUser?
-> +          # DynamicUser = true;
-> +          ExecStart = lib.concatStringsSep " \\\n  " (
-> +            [
-> +              "${lib.getBin pkgs.dcgm}/bin/nv-hostengine"
+> +      default = "none";
+> +      description = lib.mdDoc ''
+> +        ConfigMap namespace and name containing DCGM fields to collect.
+> +      '';
+> +    };
+> +    remoteHostengineInfo = mkOption {
+> +      type = types.str;
+> +      default = "${config.services.dcgm.bindInterface}:${toString config.services.dcgm.port}";
 
-Perhaps the `cfg.package` (which defaults to `pkgs.dcgm`) would be better? No strong opinion from me.
+I think this breaks when `bindInterface == "ALL"`. Is there a way we can make it have a sane value in that case?
