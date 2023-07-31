@@ -1,15 +1,16 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-ipmi-exporter: allow AF_UNIX address family
-Date: Mon, 31 Jul 2023 11:57:15 +0000
-Message-ID: <233659.merged.1690804635@nixpkgs.nixlore.dev>
-In-Reply-To: <233659@nixpkgs.nixlore.dev>
-References: <233659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: 0.5.4 -> 0.5.5
+Date: Mon, 31 Jul 2023 16:56:02 +0000
+Message-ID: <233637.c1658770387@nixpkgs.nixlore.dev>
+In-Reply-To: <233637@nixpkgs.nixlore.dev>
+References: <233637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233659
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233637#issuecomment-1658770387
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf48dde359fb8cbc620594ab6bf63a4b1ad8bfd7.
+Successfully created backport PR for `release-23.05`:
+- #246384
