@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-mgmt-network: 23.1.0 -> 24.0.0
-Date: Mon, 31 Jul 2023 13:03:30 +0000
-Message-ID: <246349.patch.25dc50e6df48@nixpkgs.nixlore.dev>
-In-Reply-To: <246349@nixpkgs.nixlore.dev>
-References: <246349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ogre_14: init at 14.0.1
+Date: Mon, 31 Jul 2023 13:11:08 +0000
+Message-ID: <246316.merged.1690809068@nixpkgs.nixlore.dev>
+In-Reply-To: <246316@nixpkgs.nixlore.dev>
+References: <246316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246349/commits/25dc50e6df4818aea2001f604dc8d2e87d949f09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246316
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-network/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/azure-mgmt-network/default.nix b/pkgs/development/python-modules/azure-mgmt-network/default.nix
-index aacdf91ded3a..b0bdd1c086bb 100644
---- a/pkgs/development/python-modules/azure-mgmt-network/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-network/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "23.1.0";
-+  version = "24.0.0";
-   pname = "azure-mgmt-network";
-   format = "setuptools";
- 
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-NxcmmRE4MdfOG7naNcY1AHxzz/xUmoWlj1VUK1SxK/M=";
-+    hash = "sha256-LtahQ2PnJC2jlD3pHp+IBLaUaNXTamZqdFdE/iJ4840=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 380f998fe832752b9514b7227faee5e6c69211ed.
