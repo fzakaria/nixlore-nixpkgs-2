@@ -1,99 +1,74 @@
 From: "Jennifer Graul" <jennifer.graul@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.coredis: init at 4.14.0
-Date: Mon, 31 Jul 2023 01:34:32 +0000
-Message-ID: <246280.patch.c9e73df5e5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.py-radix-sr: init at 1.0.0.post1
+Date: Mon, 31 Jul 2023 01:34:33 +0000
+Message-ID: <246280.patch.feb74fa12dec@nixpkgs.nixlore.dev>
 In-Reply-To: <246280@nixpkgs.nixlore.dev>
 References: <246280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246280/commits/c9e73df5e5ea609800ae58517854cb8d64f3f9e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246280/commits/feb74fa12decfd0e44c69679018adce62be3ca6a
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 513dbe59bef4ab62d0ea1355f75cb1baf6c0e0b8)
+(cherry picked from commit f7b797b4e73a70a4bf99d5732a3223472a94a0ca)
 ---
- .../python-modules/coredis/default.nix        | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/coredis/default.nix
+ .../python-modules/py-radix-sr/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-radix-sr/default.nix
 
-diff --git a/pkgs/development/python-modules/coredis/default.nix b/pkgs/development/python-modules/coredis/default.nix
+diff --git a/pkgs/development/python-modules/py-radix-sr/default.nix b/pkgs/development/python-modules/py-radix-sr/default.nix
 new file mode 100644
-index 000000000000..1e3375b28bd1
+index 000000000000..f76f12708f83
 --- /dev/null
-+++ b/pkgs/development/python-modules/coredis/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/py-radix-sr/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
-+, fetchFromGitHub
 +, buildPythonPackage
-+, async-timeout
-+, deprecated
-+, pympler
-+, wrapt
++, fetchFromGitHub
 +, pytestCheckHook
-+, redis
-+, pytest-asyncio
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "coredis";
-+  version = "4.14.0";
++  pname = "py-radix-sr";
++  version = "1.0.1";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "alisaifee";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-pHCQ5dePk2VhYNf/Ka+sovIn2OAVYHnLQhPFVjKmgb4=";
++    owner = "SEKOIA-IO";
++    repo = "py-radix";
++    rev = "v${version}";
++    hash = "sha256-aHV+NvPR4Gyk6bEpCftgBylis9rU7BWLpBMatjP4QmE=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace pytest.ini --replace "-K" ""
++    substituteInPlace setup.py \
++      --replace "name='py-radix'" "name='py-radix-sr'"
 +  '';
 +
-+  propagatedBuildInputs = [
-+    async-timeout
-+    deprecated
-+    pympler
-+    wrapt
-+  ];
++  pythonImportsCheck = [ "radix" ];
 +
-+  pythonImportsCheck = [ "coredis" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    redis
-+    pytest-asyncio
-+  ];
-+
-+  # all other tests require docker
-+  pytestFlagsArray = [
-+    "tests/test_lru_cache.py"
-+    "tests/test_parsers.py"
-+    "tests/test_retry.py"
-+    "tests/test_utils.py"
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/alisaifee/coredis/blob/${src.rev}/HISTORY.rst";
-+    homepage = "https://github.com/alisaifee/coredis";
-+    description = "An async redis client with support for redis server, cluster & sentinel";
-+    license = licenses.mit;
++    description = "Python radix tree for IPv4 and IPv6 prefix matching";
++    homepage = "https://github.com/SEKOIA-IO/py-radix";
++    license = with licenses; [ isc bsdOriginal ];
 +    maintainers = with maintainers; [ netali ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a4dfd6670f1c..f589ad837c8f 100644
+index f589ad837c8f..31677f1e3a97 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2087,6 +2087,8 @@ self: super: with self; {
+@@ -6902,6 +6902,8 @@ self: super: with self; {
  
-   coreapi = callPackage ../development/python-modules/coreapi { };
+   py-eth-sig-utils = callPackage ../development/python-modules/py-eth-sig-utils { };
  
-+  coredis = callPackage ../development/python-modules/coredis { };
++  py-radix-sr = callPackage ../development/python-modules/py-radix-sr { };
 +
-   coreschema = callPackage ../development/python-modules/coreschema { };
+   nwdiag = callPackage ../development/python-modules/nwdiag { };
  
-   cornice = callPackage ../development/python-modules/cornice { };
+   oasatelematics = callPackage ../development/python-modules/oasatelematics { };
