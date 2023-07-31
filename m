@@ -1,40 +1,42 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uwsgi: 2.0.21 -> 2.0.22
-Date: Mon, 31 Jul 2023 10:16:02 +0000
-Message-ID: <246329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uwsgi: 2.0.21 -> 2.0.22
+Date: Mon, 31 Jul 2023 10:16:03 +0000
+Message-ID: <246329.patch.80b45192a4ec@nixpkgs.nixlore.dev>
+In-Reply-To: <246329@nixpkgs.nixlore.dev>
+References: <246329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246329/commits/80b45192a4ec0d604ac540dc14d2c9527da1a31d
 X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://uwsgi-docs.readthedocs.io/en/latest/Changelog-2.0.22.html
+
 * plugins/php: Fix PHP 8.2 compilation
 * plugins/rack: fix compilation with Ruby 3.1, this breaks compilation for Ruby < 2.x
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246329
-base-commit: 6fb451c36a822d94aa9d2a7a5a991c92d225b84e
+ pkgs/servers/uwsgi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+index 0a9ff0bcc1a2..7dcdfbdbfd09 100644
+--- a/pkgs/servers/uwsgi/default.nix
++++ b/pkgs/servers/uwsgi/default.nix
+@@ -61,13 +61,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "uwsgi";
+-  version = "2.0.21";
++  version = "2.0.22";
+ 
+   src = fetchFromGitHub {
+     owner = "unbit";
+     repo = "uwsgi";
+     rev = version;
+-    sha256 = "sha256-TUASYDyG+p1tlhmqi+ivaC7aW6UZBrPTFQUTYys5ICE=";
++    sha256 = "sha256-pfy3EDXq3KVY2mC3BMAp/87IUiP4NhdTWZo+zVBJ+Pc=";
+   };
+ 
+   patches = [
