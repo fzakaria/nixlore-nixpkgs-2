@@ -1,38 +1,31 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.systemdMinimal: fix build
-Date: Mon, 31 Jul 2023 01:09:51 +0000
-Message-ID: <246277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.systemdMinimal: fix build
+Date: Mon, 31 Jul 2023 01:09:52 +0000
+Message-ID: <246277.patch.85bd250fffd4@nixpkgs.nixlore.dev>
+In-Reply-To: <246277@nixpkgs.nixlore.dev>
+References: <246277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246277/commits/85bd250fffd410880a8fc02b253c82cbc614e2af
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+remove patch that has been applied in systemd 253.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246277
-base-commit: 7efa5777e2924792bac419dd6d6960d924925c3c
+ pkgs/os-specific/linux/systemd/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 3a71616a3133..ed4204b9d11a 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -212,7 +212,6 @@ stdenv.mkDerivation (finalAttrs: {
+       (musl-patches + "/0012-don-t-fail-if-GLOB_BRACE-and-GLOB_ALTDIRFUNC-is-not-.patch")
+       (musl-patches + "/0013-add-missing-FTW_-macros-for-musl.patch")
+       (musl-patches + "/0014-Use-uintmax_t-for-handling-rlim_t.patch")
+-      (musl-patches + "/0015-test-sizeof.c-Disable-tests-for-missing-typedefs-in-.patch")
+       (musl-patches + "/0016-don-t-pass-AT_SYMLINK_NOFOLLOW-flag-to-faccessat.patch")
+       (musl-patches + "/0017-Define-glibc-compatible-basename-for-non-glibc-syste.patch")
+       (musl-patches + "/0018-Do-not-disable-buffering-when-writing-to-oom_score_a.patch")
