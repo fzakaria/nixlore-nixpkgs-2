@@ -1,107 +1,28 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-cinnabar: use `finalAttrs` pattern
-Date: Mon, 31 Jul 2023 10:32:56 +0000
-Message-ID: <246330.patch.57f4bdf484c4@nixpkgs.nixlore.dev>
-In-Reply-To: <246330@nixpkgs.nixlore.dev>
-References: <246330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxysql: 2.5.3 -> 2.5.4
+Date: Mon, 31 Jul 2023 10:35:04 +0000
+Message-ID: <246154.rc1279108920@nixpkgs.nixlore.dev>
+In-Reply-To: <246154.rc1278971155@nixpkgs.nixlore.dev>
+References: <246154@nixpkgs.nixlore.dev> <246154.rc1278971155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246330/commits/57f4bdf484c4d5d64c3ea5576ebbc85dd635afc4
-X-GitHub-Login: badboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246154#discussion_r1279108920
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-cinnabar/default.nix                  | 53 +++++++++++++------
- 1 file changed, 37 insertions(+), 16 deletions(-)
+> diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
+> @@ -67,9 +67,7 @@ stdenv.mkDerivation rec {
+>      zlib
+>    ];
+>  
+> -  enableParallelBuilding = true;
 
-diff --git a/pkgs/applications/version-management/git-cinnabar/default.nix b/pkgs/applications/version-management/git-cinnabar/default.nix
-index 92ba4bd81d1c..ca6a0165f1d0 100644
---- a/pkgs/applications/version-management/git-cinnabar/default.nix
-+++ b/pkgs/applications/version-management/git-cinnabar/default.nix
-@@ -1,29 +1,48 @@
--{ stdenv, lib, fetchFromGitHub, cargo, pkg-config, rustPlatform
--, bzip2, curl, zlib, zstd, libiconv, CoreServices
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cargo
-+, pkg-config
-+, rustPlatform
-+, bzip2
-+, curl
-+, zlib
-+, zstd
-+, libiconv
-+, CoreServices
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "git-cinnabar";
-   version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "glandium";
-     repo = "git-cinnabar";
--    rev = version;
--    sha256 = "1Y4zd4rYNRatemDXRMkQQwBJdkfOGfDWk9QBvJOgi7s=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-1Y4zd4rYNRatemDXRMkQQwBJdkfOGfDWk9QBvJOgi7s=";
-     fetchSubmodules = true;
-   };
- 
-   nativeBuildInputs = [
--    pkg-config rustPlatform.cargoSetupHook cargo
-+    cargo
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-   ];
- 
--  buildInputs = [ bzip2 curl zlib zstd ]
--    ++ lib.optionals stdenv.isDarwin [ libiconv CoreServices ];
-+  buildInputs = [
-+    bzip2
-+    curl
-+    zlib
-+    zstd
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    libiconv
-+    CoreServices
-+  ];
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit src;
--    sha256 = "p85AS2DukUzEbW9UGYmiF3hpnZvPrZ2sRaeA9dU8j/8=";
-+    inherit (finalAttrs) src;
-+    hash = "sha256-p85AS2DukUzEbW9UGYmiF3hpnZvPrZ2sRaeA9dU8j/8=";
-   };
- 
-   ZSTD_SYS_USE_PKG_CONFIG = true;
-@@ -32,17 +51,19 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     runHook preInstall
-+
-     mkdir -p $out/bin
-     install -v target/release/git-cinnabar $out/bin
-     ln -sv git-cinnabar $out/bin/git-remote-hg
-+
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
--    homepage = "https://github.com/glandium/git-cinnabar";
-+  meta = {
-     description = "git remote helper to interact with mercurial repositories";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ qyliss ];
--    platforms = platforms.all;
-+    homepage = "https://github.com/glandium/git-cinnabar";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ qyliss ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+Yes, but this project isn't built with it :D
+
+It's built with a regular `Makefile`. 
+
+And the setup hook linked in your explanation doesn't (or shouldn't) get run, because of https://github.com/NixOS/nixpkgs/blob/ba8786625857cee5d4d1b4b7baed5cf42708b789/pkgs/servers/sql/proxysql/default.nix#L72
+
+This package is… bad, but I blame upstream.
