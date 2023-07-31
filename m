@@ -1,44 +1,35 @@
-From: "justinlime" <justinlime@users.noreply.github.com>
+From: "justinlime" <justinlime1999@gmail.coim>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] farge: fix dependencies & font issue
-Date: Mon, 31 Jul 2023 22:09:43 +0000
-Message-ID: <246444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add justinlime
+Date: Mon, 31 Jul 2023 22:09:44 +0000
+Message-ID: <246444.patch.9f51c70b4f37@nixpkgs.nixlore.dev>
+In-Reply-To: <246444@nixpkgs.nixlore.dev>
+References: <246444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246444/commits/9f51c70b4f37cb70d918dfd566184f04c8bc7615
 X-GitHub-Login: justinlime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When trying to install/run the program before, the `buildInputs` were not added to `$PATH`, therefore the program would not function unless manually installing the dependencies.
-This adds a wrapper to ensure the binaries are found in `$PATH`. Also, fixed a runtime error ```convert: unable to read font `(null)' @ error/annotate.c/RenderFreetype```
-that would occur when trying to run the script, solved with an override of the `imagemagick` package.
-
-## Things done
-
-Tested by installing the package without any previous dependencies installed, and running through all available CMD arguments for the script
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246444
-base-commit: de72df367566658cef90fecade0255e5259ad740
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a195a2af0f9e..3ed8ce9ece85 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8457,6 +8457,12 @@
+     githubId = 662666;
+     name = "Justinas Stankevičius";
+   };
++  justinlime = {
++    email = "justinlime1999@gmail.com";
++    github = "justinlime";
++    githubId = 119710965;
++    name = "Justin Fields";
++  };
+   justinlovinger = {
+     email = "git@justinlovinger.com";
+     github = "JustinLovinger";
