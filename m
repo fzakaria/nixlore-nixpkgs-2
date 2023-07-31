@@ -1,28 +1,40 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxysql: 2.5.3 -> 2.5.4
-Date: Mon, 31 Jul 2023 10:35:04 +0000
-Message-ID: <246154.rc1279108920@nixpkgs.nixlore.dev>
-In-Reply-To: <246154.rc1278971155@nixpkgs.nixlore.dev>
-References: <246154@nixpkgs.nixlore.dev> <246154.rc1278971155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cp2k: 2023.1 -> 2023.2
+Date: Mon, 31 Jul 2023 10:38:31 +0000
+Message-ID: <246331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246154#discussion_r1279108920
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246331
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
-> @@ -67,9 +67,7 @@ stdenv.mkDerivation rec {
->      zlib
->    ];
->  
-> -  enableParallelBuilding = true;
+## Description of changes
 
-Yes, but this project isn't built with it :D
+https://github.com/cp2k/cp2k/releases/tag/v2023.2
 
-It's built with a regular `Makefile`. 
+## Things done
 
-And the setup hook linked in your explanation doesn't (or shouldn't) get run, because of https://github.com/NixOS/nixpkgs/blob/ba8786625857cee5d4d1b4b7baed5cf42708b789/pkgs/servers/sql/proxysql/default.nix#L72
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This package is… bad, but I blame upstream.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246331
+base-commit: c4147cd27248a85624f238413818c05c25ff3c0b
