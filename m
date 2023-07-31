@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhwy: 1.0.4 -> 1.0.5
-Date: Mon, 31 Jul 2023 08:32:26 +0000
-Message-ID: <244577.c1657914962@nixpkgs.nixlore.dev>
-In-Reply-To: <244577@nixpkgs.nixlore.dev>
-References: <244577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
+Date: Mon, 31 Jul 2023 08:36:16 +0000
+Message-ID: <244941.c1657920241@nixpkgs.nixlore.dev>
+In-Reply-To: <244941@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244577#issuecomment-1657914962
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#issuecomment-1657920241
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed upstream issue: https://github.com/google/highway/issues/1613 . Will think a bit about possible workaround. Worst case we could hold `1.0.4` back just for `stdenv.isAarch64` as failure looks SVE-specific.
+Reopening in light of #246259
