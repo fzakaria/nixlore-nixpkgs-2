@@ -1,21 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "h4rldev" <h4rldev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lemurs: init at 0.3.1
-Date: Mon, 31 Jul 2023 08:00:16 +0000
-Message-ID: <246287.r1554170137@nixpkgs.nixlore.dev>
-In-Reply-To: <246287@nixpkgs.nixlore.dev>
-References: <246287@nixpkgs.nixlore.dev>
+Subject: Package request: nwg-look
+Date: Mon, 31 Jul 2023 08:07:48 +0000
+Message-ID: <246315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246287#pullrequestreview-1554170137
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246315
+X-GitHub-Login: h4rldev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
+A GTK3 settings editor adapted to work in the wlroots environment, a part of the nwg-shell project.
 
-Hi !
+**Metadata**
 
-Thanks for your contribution.
+* homepage URL: https://nwg-piotr.github.io/nwg-shell/
+* source URL: https://github.com/nwg-piotr/nwg-look
+* license: MIT
+* platforms: Linux
 
-I've left some comments, left me know if this is clear enough.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246315
