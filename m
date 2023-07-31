@@ -1,49 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.scikit-build-core: 0.2.0 -> 0.4.8
-Date: Mon, 31 Jul 2023 10:32:17 +0000
-Message-ID: <246143.c1658103297@nixpkgs.nixlore.dev>
-In-Reply-To: <246143@nixpkgs.nixlore.dev>
-References: <246143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{dcgm,prometheus.exporters.dcgm}: init
+Date: Mon, 31 Jul 2023 10:32:22 +0000
+Message-ID: <246253.rc1279106485@nixpkgs.nixlore.dev>
+In-Reply-To: <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
+References: <246253@nixpkgs.nixlore.dev> <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246143#issuecomment-1658103297
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246253#discussion_r1279106485
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -118,6 +121,27 @@ let
+> [...]
+> +        }
+> +        else throw "libnvidia_nscq is not supported on ${stdenv.hostPlatform.system}";
+> +      src = fetchzip {
+> +        inherit (args) hash;
+> +        url = "https://developer.download.nvidia.com/compute/nvidia-driver/redist/libnvidia_nscq/linux-${args.arch}/libnvidia_nscq-linux-${args.arch}-${nscqVersion}-archive.tar.xz";
+> +      };
+> +    in
+> +      lib.optionalString isLinux "${src}";
 
-  2 packages failed to build:
-
-- python310Packages.coffea
-- python310Packages.coffea.dist
-
-  26 packages built:
-
-- python310Packages.awkward
-- python310Packages.awkward-cpp
-- python310Packages.awkward-cpp.dist
-- python310Packages.awkward.dist
-- python310Packages.dask-awkward
-- python310Packages.dask-awkward.dist
-- python310Packages.laspy
-- python310Packages.laspy.dist
-- python310Packages.laszip
-- python310Packages.laszip.dist
-- python310Packages.mplhep
-- python310Packages.mplhep.dist
-- python310Packages.scikit-build-core
-- python310Packages.scikit-build-core.dist
-- python310Packages.uproot
-- python310Packages.uproot.dist
-- python310Packages.vector
-- python310Packages.vector.dist
-- python311Packages.awkward-cpp
-- python311Packages.awkward-cpp.dist
-- python311Packages.laspy
-- python311Packages.laspy.dist
-- python311Packages.laszip
-- python311Packages.laszip.dist
-- python311Packages.scikit-build-core
-- python311Packages.scikit-build-core.dist
+I believe this will break the `i686-linux` `legacy_390` driver, since it will throw an error for that architecture
