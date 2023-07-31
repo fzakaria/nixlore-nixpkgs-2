@@ -1,19 +1,48 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] woodpecker-*: 0.15.11 -> 1.0.0
-Date: Mon, 31 Jul 2023 14:34:42 +0000
-Message-ID: <246186.c1658492921@nixpkgs.nixlore.dev>
-In-Reply-To: <246186@nixpkgs.nixlore.dev>
-References: <246186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{dcgm,prometheus.exporters.dcgm}: init
+Date: Mon, 31 Jul 2023 14:36:57 +0000
+Message-ID: <246253.rc1279398931@nixpkgs.nixlore.dev>
+In-Reply-To: <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
+References: <246253@nixpkgs.nixlore.dev> <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246186#issuecomment-1658492921
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246253#discussion_r1279398931
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we configure the module to add this to the service path by default?
+> diff --git a/nixos/modules/services/monitoring/dcgm.nix b/nixos/modules/services/monitoring/dcgm.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +      default = false;
+> +      description = lib.mdDoc ''
+> +        Open the firewall for the port.
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkMerge [
 
-I think it's best not to bloat the closure of a service if it is not needed. As a middle-ground, I think we might be able to add a `path` option to the `services.woodpecker-agents.agents.<name>` attribute set (and make use of it in the example configuration).
+I think these should be functionally the same:
 
-EDIT: this can be done in a parallel PR, let's keep this one focused on updating the package.
+```nix
+config = mkMerge [
+  (mkIf cfg.enable {
+    ...
+  })
+  (mkIf (cfg.enable && cfg.openFirewall) {
+    networking.firewall.allowedTCPPorts = [cfg.port];
+  })
+];
+```
+
+and
+
+```nix
+config = mkIf cfg.enable {
+  ...
+  
+  networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
+};
+```
