@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.64.0 -> 0.64.2
-Date: Mon, 31 Jul 2023 18:29:27 +0000
-Message-ID: <246228.closed.1690828167@nixpkgs.nixlore.dev>
-In-Reply-To: <246228@nixpkgs.nixlore.dev>
-References: <246228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mitm6: init at 0.3.0
+Date: Mon, 31 Jul 2023 18:29:30 +0000
+Message-ID: <246382.c1658932426@nixpkgs.nixlore.dev>
+In-Reply-To: <246382@nixpkgs.nixlore.dev>
+References: <246382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246228
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246382#issuecomment-1658932426
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That is right. Just add yourself in a second commit.
