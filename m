@@ -1,38 +1,62 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keycloak.plugins.keycloak-metrics-spi: build from source
-Date: Mon, 31 Jul 2023 06:36:37 +0000
-Message-ID: <246310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keycloak.plugins.keycloak-metrics-spi: build from source
+Date: Mon, 31 Jul 2023 06:36:38 +0000
+Message-ID: <246310.patch.012ff4f8b039@nixpkgs.nixlore.dev>
+In-Reply-To: <246310@nixpkgs.nixlore.dev>
+References: <246310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246310/commits/012ff4f8b039d5f78a1b4e38a4b1c0261e5b1efd
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246310
-base-commit: 6ea628b5c55c431ed54705d904f0a448ae69385d
+ .../keycloak/keycloak-metrics-spi/default.nix | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
+index 65fd0934baec..af43f0914f66 100644
+--- a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
++++ b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
+@@ -1,26 +1,29 @@
+-{ stdenv, lib, fetchurl }:
++{ maven, lib, fetchFromGitHub }:
+ 
+-stdenv.mkDerivation rec {
++maven.buildMavenPackage rec {
+   pname = "keycloak-metrics-spi";
+   version = "4.0.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/aerogear/keycloak-metrics-spi/releases/download/${version}/keycloak-metrics-spi-${version}.jar";
+-    sha256 = "sha256-D0NNBuc9YBiywGoq5hG4dcoiunyG/C2ZX73p4lS5v4s=";
++  src = fetchFromGitHub {
++    owner = "aerogear";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-pacmx5w1VVWz3HmHO6sc2friNUpzo4zyJI1/TQgCXlc=";
+   };
+ 
+-  dontUnpack = true;
+-  dontBuild = true;
++  mvnHash = "sha256-rwAc2KtKo4vJ0JWwPquMyt+FHVNTmMpzBPbo8lWDN/A=";
++
++  nativeBuildInputs = [ maven ];
+ 
+   installPhase = ''
+-    mkdir -p $out
+-    install "$src" "$out"
++    runHook preInstall
++    install -Dm444 -t "$out" target/keycloak-metrics-spi-*.jar
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/aerogear/keycloak-metrics-spi";
+     description = "Keycloak Service Provider that adds a metrics endpoint";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+     license = licenses.asl20;
+     maintainers = with maintainers; [ benley ];
+   };
