@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mwdblib: 4.4.0 -> 4.5.0
-Date: Mon, 31 Jul 2023 13:35:47 +0000
-Message-ID: <246353.patch.a72614f09300@nixpkgs.nixlore.dev>
-In-Reply-To: <246353@nixpkgs.nixlore.dev>
-References: <246353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] netbox: 3.5.6 -> 3.5.7 + migration fixes + upgrade NixOS test
+Date: Mon, 31 Jul 2023 13:38:39 +0000
+Message-ID: <246354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246353/commits/a72614f09300b02e79bef0193fe2d0a579a5aa9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246354
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mwdblib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mwdblib/default.nix b/pkgs/development/python-modules/mwdblib/default.nix
-index 738e36dfe3e5..28e7f8c89f8a 100644
---- a/pkgs/development/python-modules/mwdblib/default.nix
-+++ b/pkgs/development/python-modules/mwdblib/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "mwdblib";
--  version = "4.4.0";
-+  version = "4.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "CERT-Polska";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-WwSKWfnSDJT8kIAk4e8caeL2UztFaIpNCDy1j46IbzM=";
-+    hash = "sha256-+hh7SJFITpLumIuzNgBbXtFh+26tUG66UFv6DLDk5ag=";
-   };
- 
-   propagatedBuildInputs = [
+Changelog: https://github.com/netbox-community/netbox/releases/tag/v3.5.7
+
+Some other fixes:
+
+Move migrations into the `preStart` of `netbox.service`, and run the `reindex` command, to allow searches. These migrations are now only run on upgrade/downgrade, or on first run since application of this PR.
+
+Add a `netbox-upgrade` test to test that the upgrade from NetBox 3.3 -> netbox 3.5 works fine. This test can be reused later for other major upgrades.
+
+## Things done
+
+All NetBox-related tests pass (`netbox`, `netbox_3_3`, `netbox-upgrade`)
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  1 package built:
+
+- netbox
+
+---
+
+cc @RaitoBezarius & @n0emis
+
+Let me know if either of you want to be added as maintainer of the `netbox-upgrade` test.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246354
+base-commit: e0e6b6909977de63dab514efbf5470bc31e7055e
