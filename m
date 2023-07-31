@@ -1,27 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "randymarsh77" <randymarsh77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/meta: add getExe to get the main program of a drv
-Date: Mon, 31 Jul 2023 17:08:18 +0000
-Message-ID: <167247.rc1279637689@nixpkgs.nixlore.dev>
-In-Reply-To: <167247.rc1279561455@nixpkgs.nixlore.dev>
-References: <167247@nixpkgs.nixlore.dev> <167247.rc1279561455@nixpkgs.nixlore.dev>
+Subject: Re: azure-cli: No module named 'azure.keyvault.keys'
+Date: Mon, 31 Jul 2023 23:29:45 +0000
+Message-ID: <167177.c1659345139@nixpkgs.nixlore.dev>
+In-Reply-To: <167177@nixpkgs.nixlore.dev>
+References: <167177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167247#discussion_r1279637689
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167177#issuecomment-1659345139
+X-GitHub-Login: randymarsh77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/meta.nix b/lib/meta.nix
-> @@ -126,4 +126,18 @@ rec {
-> [...]
-> +     Example:
-> +       getExe pkgs.hello
-> +       => "/nix/store/g124820p9hlv4lj8qplzxw1c44dxaw1k-hello-2.12/bin/hello"
-> +       getExe pkgs.mustache-go
-> +       => "/nix/store/am9ml4f4ywvivxnkiaqwr0hyxka1xjsf-mustache-go-1.3.0/bin/mustache"
-> +  */
-> +  getExe = x:
-> +    "${lib.getBin x}/bin/${x.meta.mainProgram or (lib.getName x)}";
+Any updates on this? I applied the [linked PR](https://github.com/NixOS/nixpkgs/pull/167248) to my local copy of nixpkgs, resolved a trivial conflict, and `az keyvault X` is working again. The PR seems to have stagnated, but this is still an issue AFAICT.
 
-- Wrote https://github.com/NixOS/nixpkgs/pull/246386
+My repro:
+
+```
+$ az keyvault secret --help
+The command failed with an unexpected error. Here is the traceback:
+No module named 'azure.keyvault.secrets'
+[truncated]
+```
+
+Local copy of nixpkgs was updated to then latest on master (today): [de72df367566658cef90fecade0255e5259ad740](https://github.com/NixOS/nixpkgs/commit/de72df367566658cef90fecade0255e5259ad740) 
+
+System info:
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 12.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixpkgs"`
+ - channels(matt.preucil): `"darwin"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
