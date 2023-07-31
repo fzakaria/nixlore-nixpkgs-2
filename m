@@ -1,40 +1,45 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nushell: 0.83.0 -> 0.83.1
-Date: Mon, 31 Jul 2023 03:34:43 +0000
-Message-ID: <246291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nushell: 0.83.0 -> 0.83.1
+Date: Mon, 31 Jul 2023 03:34:44 +0000
+Message-ID: <246291.patch.2c65eebba2d4@nixpkgs.nixlore.dev>
+In-Reply-To: <246291@nixpkgs.nixlore.dev>
+References: <246291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246291/commits/2c65eebba2d457b439fe1d3d56b790aa2109b67e
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://www.nushell.sh/blog/2023-07-30-nushell_0_83_1.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/nushell/nushell/compare/0.83.0...0.83.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246291
-base-commit: 767ae6414e9c38585c5eeb746d3c6eb02601543b
+ pkgs/shells/nushell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 291dfa2a7a19..b76b63167e2b 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -22,7 +22,7 @@
+ }:
+ 
+ let
+-  version = "0.83.0";
++  version = "0.83.1";
+ in
+ 
+ rustPlatform.buildRustPackage {
+@@ -33,10 +33,10 @@ rustPlatform.buildRustPackage {
+     owner = "nushell";
+     repo = "nushell";
+     rev = version;
+-    hash = "sha256-+/y4gtcrn6pM+LrzRQuHPACszZpYHCXMLbPlaIi4SAY=";
++    hash = "sha256-WMMGsJFgUkascCja7v0VA3spaOb5QmMFXQ2JOT9beO4=";
+   };
+ 
+-  cargoHash = "sha256-amDSzsDeG4ABlFLlytcfJV0xA9Rl7Udb/nWEz64pWi0=";
++  cargoHash = "sha256-/0+k3qOM9/rY6XmeVjqQWkjv19yZTkmfMK51z4+ppJU=";
+ 
+   nativeBuildInputs = [ pkg-config ]
+     ++ lib.optionals (withDefaultFeatures && stdenv.isLinux) [ python3 ]
