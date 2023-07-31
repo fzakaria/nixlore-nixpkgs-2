@@ -1,42 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnsrecon: 1.1.4 -> 1.1.5
-Date: Mon, 31 Jul 2023 19:48:19 +0000
-Message-ID: <246405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnsrecon: 1.1.4 -> 1.1.5
+Date: Mon, 31 Jul 2023 19:48:20 +0000
+Message-ID: <246405.patch.0700a52ae228@nixpkgs.nixlore.dev>
+In-Reply-To: <246405@nixpkgs.nixlore.dev>
+References: <246405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246405/commits/0700a52ae2285a74d3d916538570811ce2a6d61e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/darkoperator/dnsrecon/releases/tag/1.1.5
-
-## Description of changes
-
-Successor of #245348
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246405
-base-commit: 9418167277f665de6f4a29f414d438cf39c55b9e
+ pkgs/tools/security/dnsrecon/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/dnsrecon/default.nix b/pkgs/tools/security/dnsrecon/default.nix
+index a63205d9ba06..65fae4928c6f 100644
+--- a/pkgs/tools/security/dnsrecon/default.nix
++++ b/pkgs/tools/security/dnsrecon/default.nix
+@@ -5,16 +5,22 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dnsrecon";
+-  version = "1.1.4";
++  version = "1.1.5";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "darkoperator";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-DtyYYNtv0Zk8103NN+vlnr3Etv0bAZ6+A2CXeZZgiUg=";
++    hash = "sha256-W7ZFc+kF00ANoYVTlsY+lJ9FjMEGbqYfNojoZFiRHU8=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "flake8" "" \
++      --replace "pytest" ""
++  '';
++
+   propagatedBuildInputs = with python3.pkgs; [
+     dnspython
+     netaddr
