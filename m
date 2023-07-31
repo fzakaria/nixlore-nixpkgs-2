@@ -1,20 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offpunk: 1.9.2 -> 1.10
-Date: Mon, 31 Jul 2023 12:56:01 +0000
-Message-ID: <246347.c1658322129@nixpkgs.nixlore.dev>
-In-Reply-To: <246347@nixpkgs.nixlore.dev>
-References: <246347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.1.5 -> 4.1.6
+Date: Mon, 31 Jul 2023 13:00:24 +0000
+Message-ID: <246348.r1554720172@nixpkgs.nixlore.dev>
+In-Reply-To: <246348@nixpkgs.nixlore.dev>
+References: <246348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246347#issuecomment-1658322129
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246348#pullrequestreview-1554720172
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- offpunk
-- offpunk.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
