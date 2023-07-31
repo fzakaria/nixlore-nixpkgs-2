@@ -1,44 +1,50 @@
-From: "dje4321" <dje4321@users.noreply.github.com>
+From: "dje4321" <dje4321@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/kernel: Added optional support for consoleLogLevel
-Date: Mon, 31 Jul 2023 11:47:53 +0000
-Message-ID: <246342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/kernel: Added optional support for consoleLogLevel
+Date: Mon, 31 Jul 2023 11:47:54 +0000
+Message-ID: <246342.patch.7f89375d2db9@nixpkgs.nixlore.dev>
+In-Reply-To: <246342@nixpkgs.nixlore.dev>
+References: <246342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246342/commits/7f89375d2db91069d050ad759a55587edca41176
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Ran into an issue on my device where specifying a loglevel in the kernel parameters prevents it from entering a multi-user session properly. This change allows the loglevel parameter to be omitted from the options list.
 
 Tested against version 23.05.git.48e82fe1b1cM (Stoat) and verified the option is removed when null is specified. Very rusty to nix so my patch may not be the most ideal. Contributions are encouraged.
-
-Rebased patch against Nixos/nixpkgs:master branch as requested
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246342
-base-commit: 64b7de15d30e8f88de4cee0db401c6a0098b92f4
+ nixos/modules/system/boot/kernel.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index 0298e28f3289..33aa52a13ad1 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -138,11 +138,13 @@ in
+     };
+ 
+     boot.consoleLogLevel = mkOption {
+-      type = types.int;
++      type = types.nullOr types.int;
+       default = 4;
+       description = lib.mdDoc ''
+-        The kernel console `loglevel`. All Kernel Messages with a log level smaller
++        The kernel console `loglevel` parameter. All Kernel Messages with a log level smaller
+         than this setting will be printed to the console.
++
++        Setting a value of 'null' will omit the `loglevel` parameter
+       '';
+     };
+ 
+@@ -312,7 +314,7 @@ in
+         # Implement consoleLogLevel both in early boot and using sysctl
+         # (so you don't need to reboot to have changes take effect).
+         boot.kernelParams =
+-          [ "loglevel=${toString config.boot.consoleLogLevel}" ] ++
++          optionals (config.boot.consoleLogLevel != null) [ "loglevel=${toString config.boot.consoleLogLevel}" ] ++
+           optionals config.boot.vesa [ "vga=0x317" "nomodeset" ];
+ 
+         boot.kernel.sysctl."kernel.printk" = mkDefault config.boot.consoleLogLevel;
