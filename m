@@ -1,35 +1,21 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "psi4j" <psi4j@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarto: 1.2.475 -> 1.3.433
-Date: Mon, 31 Jul 2023 14:49:52 +0000
-Message-ID: <246365.patch.08376c044637@nixpkgs.nixlore.dev>
-In-Reply-To: <246365@nixpkgs.nixlore.dev>
-References: <246365@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Coolero
+Date: Mon, 31 Jul 2023 14:50:28 +0000
+Message-ID: <246308.c1658528965@nixpkgs.nixlore.dev>
+In-Reply-To: <246308@nixpkgs.nixlore.dev>
+References: <246308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246365/commits/08376c044637d571275f4f5fd02993fcc057ac3e
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246308#issuecomment-1658528965
+X-GitHub-Login: psi4j
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/quarto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The original project - [CoolerControl](https://gitlab.com/coolercontrol/coolercontrol) - is in gitlab. Coolero is not receiving updates anymore.
+> 
+> > The Project has undergone a name and implementation change. Please check out CoolerControl for new developments.
+> 
+> And we already have an open issue requesting CoolerControl package in #245746
 
-diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-index 4d24206b43ee..bd73e968f674 100644
---- a/pkgs/development/libraries/quarto/default.nix
-+++ b/pkgs/development/libraries/quarto/default.nix
-@@ -15,10 +15,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "quarto";
--  version = "1.2.475";
-+  version = "1.3.433";
-   src = fetchurl {
-     url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${version}/quarto-${version}-linux-amd64.tar.gz";
--    sha256 = "sha256-oyKjDlTKt2fIzirOqgNRrpuM7buNCG5mmgIztPa28rY=";
-+    sha256 = "sha256-Wyt5Cm0Ddn/0fSqHx7mfLhVqJICu+6/gLb6y4lQ+WgA=";
-   };
- 
-   nativeBuildInputs = [
+Thank you for your quick response. Hopefully I'll be able to help out once I learn how to us Nix and NixOS much better. I know this is a lot of work and open source is really a labor of love and not one that often pays, so thank you.
