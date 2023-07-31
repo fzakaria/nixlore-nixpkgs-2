@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offpunk: 1.9.2 -> 1.10
-Date: Mon, 31 Jul 2023 14:24:09 +0000
-Message-ID: <246347.r1554905507@nixpkgs.nixlore.dev>
-In-Reply-To: <246347@nixpkgs.nixlore.dev>
-References: <246347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backintime-common: add missing dependency 'packaging'
+Date: Mon, 31 Jul 2023 14:24:33 +0000
+Message-ID: <246095.merged.1690813473@nixpkgs.nixlore.dev>
+In-Reply-To: <246095@nixpkgs.nixlore.dev>
+References: <246095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246347#pullrequestreview-1554905507
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246095
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi !
-
-Thanks for your contribution.
-
-I've left some comments, left me know if this is clear enough.
-
-Also, you'll need to properly rewrite your commit message, there are spaces missings (I already fixed it in the PR title).
+Merged into master as 9ea70cf76f37f31c63626ef47bdf5e3727633184.
