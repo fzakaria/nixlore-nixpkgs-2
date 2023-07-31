@@ -1,20 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.scikit-build-core: 0.2.0 -> 0.4.8
-Date: Mon, 31 Jul 2023 10:42:32 +0000
-Message-ID: <246143.c1658117066@nixpkgs.nixlore.dev>
-In-Reply-To: <246143@nixpkgs.nixlore.dev>
-References: <246143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{dcgm,prometheus.exporters.dcgm}: init
+Date: Mon, 31 Jul 2023 10:46:20 +0000
+Message-ID: <246253.r1554448325@nixpkgs.nixlore.dev>
+In-Reply-To: <246253@nixpkgs.nixlore.dev>
+References: <246253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246143#issuecomment-1658117066
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246253#pullrequestreview-1554448325
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disabled some tests because the build failure on linux was caused by network access using pip.
-
-coffea, laszip and laspy seem to be broken regardless of this update.
-https://hydra.nixos.org/eval/1798015?filter=coffea&compare=1798007&full=#tabs-still-fail
-https://hydra.nixos.org/eval/1798015?filter=laszip&compare=1798007&full=#tabs-still-fail
-https://hydra.nixos.org/eval/1798015?filter=laspy&compare=1798007&full=#tabs-still-fail
+I'm not entirely convinced that `nscq` is so tightly integrated that it needs to be bundled into the driver directly, especially since it seems to mostly be a normal library that uses private apis like `nvidia-persistenced` does.
