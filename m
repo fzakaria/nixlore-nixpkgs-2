@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.knack: 0.10.1 -> 0.11.0
-Date: Mon, 31 Jul 2023 14:58:59 +0000
-Message-ID: <246367.patch.af1383d24979@nixpkgs.nixlore.dev>
-In-Reply-To: <246367@nixpkgs.nixlore.dev>
-References: <246367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{dcgm,prometheus.exporters.dcgm}: init
+Date: Mon, 31 Jul 2023 15:00:14 +0000
+Message-ID: <246253.rc1279437316@nixpkgs.nixlore.dev>
+In-Reply-To: <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
+References: <246253@nixpkgs.nixlore.dev> <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246367/commits/af1383d24979ee9c2dd51d5ecf6efa450e9b1583
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246253#discussion_r1279437316
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/knack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/dcgm.nix b/nixos/modules/services/monitoring/dcgm.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +      type = types.str;
+> +      default = "127.0.0.1";
+> +      description = lib.mdDoc ''
+> +        Specify the IP address of the network interface that the host engine should listen on.
+> +
+> +        ALL = bind to all interfaces.
+> +
+> +        NOTE: This must be an IP address. Do not use a hostname.
 
-diff --git a/pkgs/development/python-modules/knack/default.nix b/pkgs/development/python-modules/knack/default.nix
-index 0c2dae23b11d..7932b4953991 100644
---- a/pkgs/development/python-modules/knack/default.nix
-+++ b/pkgs/development/python-modules/knack/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "knack";
--  version = "0.10.1";
-+  version = "0.11.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-xXKBKCl+bSaXkQhc+Wwv/fzvWM+DxjSly5LrA7KSmDg=";
-+    hash = "sha256-62VoAB6RELGzIJQUMcUQM9EEzJjNoiVKXCsJulaf1JQ=";
-   };
- 
-   propagatedBuildInputs = [
+There's a special syntax for notes that will be picked up by the documentation
+
+```
+::: {.note}
+  This is a note
+:::
+```
+
+See more here: https://nixos.org/manual/nixpkgs/stable/#sec-contributing-markup
