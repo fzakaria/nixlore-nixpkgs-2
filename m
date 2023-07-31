@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [wip] create maintainers/categories-set.nix
-Date: Mon, 31 Jul 2023 13:09:24 +0000
-Message-ID: <230439.rc1279271781@nixpkgs.nixlore.dev>
-In-Reply-To: <230439.rc1278619246@nixpkgs.nixlore.dev>
-References: <230439@nixpkgs.nixlore.dev> <230439.rc1278619246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] OrangePi r1 plus lts
+Date: Mon, 31 Jul 2023 14:01:29 +0000
+Message-ID: <230452.c1658434123@nixpkgs.nixlore.dev>
+In-Reply-To: <230452@nixpkgs.nixlore.dev>
+References: <230452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439#discussion_r1279271781
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230452#issuecomment-1658434123
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/categories-set.nix b/maintainers/categories-set.nix
-> @@ -0,0 +1,766 @@
-> [...]
-> +
-> +    where
-> +
-> +    - `handle` is the handle you are going to use in nixpkgs expressions;
-> +       usually the same as the name but in camelCase
-> +    - `name` is the category name
-> +    - `description` is a description of the category
-> +    - `relatedCategories` is a list of related categories
-
-That I understand — I mean that either the code should have this, or the description should be more specific. Of course, both is even better, but I am not against having a description from the beginning and then discussing category interconnections as a separate PR
+U-Boot upstream have just added support for the R1 Plus LTS via https://github.com/u-boot/u-boot/commit/012174e8c1a4cbc2162c2dafe26ef791356b6944 which likely means you can just do a normal U-Boot build with armTrustedFirmwareRK3399 and binman will assemble everything without all the vendor processes required, flashing the resulting `u-boot-rockchip.bin` with `dd ... seek=64`. Though as I've found with my testing on the Rock 4C+, an external TPL (DDR Blob) may still be required to be set via `ROCKCHIP_TPL` and `CONFIG_ROCKCHIP_EXTERNAL_TPL=y`
