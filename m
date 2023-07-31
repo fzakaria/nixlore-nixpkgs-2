@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oci: 2.107.0 -> 2.109.0
-Date: Mon, 31 Jul 2023 22:17:29 +0000
-Message-ID: <246445.patch.f67cdd99ca2c@nixpkgs.nixlore.dev>
-In-Reply-To: <246445@nixpkgs.nixlore.dev>
-References: <246445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers.anselmschueler: add pgp key
+Date: Mon, 31 Jul 2023 22:20:28 +0000
+Message-ID: <246446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246445/commits/f67cdd99ca2cf3cb5d9042edf0b796aa99c18e4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246446
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oci/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
-index 611d89b43442..7e78e583ce5a 100644
---- a/pkgs/development/python-modules/oci/default.nix
-+++ b/pkgs/development/python-modules/oci/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "oci";
--  version = "2.107.0";
-+  version = "2.109.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "oracle";
-     repo = "oci-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GeZCA5Bg3qSL3VRWh3Dvh9+4+3RgwuRVXR8LM/eKed4=";
-+    hash = "sha256-vG3ICLvLGu6Lu3Sxd7zmzSy2IhPTu9S0GnR5NxlAklQ=";
-   };
- 
-   pythonRelaxDeps = [
+Added my PGP key to the maintainers list
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246446
+base-commit: de72df367566658cef90fecade0255e5259ad740
