@@ -1,40 +1,41 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: 4.1.5 -> 4.1.6
-Date: Mon, 31 Jul 2023 12:46:18 +0000
-Message-ID: <246348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: 4.1.5 -> 4.1.6
+Date: Mon, 31 Jul 2023 12:46:19 +0000
+Message-ID: <246348.patch.4fcec4e0769c@nixpkgs.nixlore.dev>
+In-Reply-To: <246348@nixpkgs.nixlore.dev>
+References: <246348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246348/commits/4fcec4e0769c2f5845ef43e0fd4baaa5f2357538
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://github.com/mastodon/mastodon/releases/tag/v4.1.6)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246348
-base-commit: dd1ec9047aaf2fb91fb78556eb689658ce1b3f25
+ pkgs/servers/mastodon/source.nix  | 4 ++--
+ pkgs/servers/mastodon/version.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+index 0d0656c3a39a..4456dff25bbe 100644
+--- a/pkgs/servers/mastodon/source.nix
++++ b/pkgs/servers/mastodon/source.nix
+@@ -3,8 +3,8 @@
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+-    rev = "v4.1.5";
+-    hash = "sha256-1bWrKcw+EQyu7WBujR5sptiUOjbhJvIM76h9jcX24jw=";
++    rev = "v4.1.6";
++    hash = "sha256-UjTN9vEuZX9tDeHnW41TEZtnchNu2IOleHPisrv18Qk=";
+   };
+ in applyPatches {
+   inherit src;
+diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
+index 6240cd822c75..9b1e0114f7ed 100644
+--- a/pkgs/servers/mastodon/version.nix
++++ b/pkgs/servers/mastodon/version.nix
+@@ -1 +1 @@
+-"4.1.5"
++"4.1.6"
