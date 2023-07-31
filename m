@@ -1,40 +1,99 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Jennifer Graul" <jennifer.graul@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [23.05] irrd: init at 4.3.0.post1
-Date: Mon, 31 Jul 2023 01:34:31 +0000
-Message-ID: <246280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.coredis: init at 4.14.0
+Date: Mon, 31 Jul 2023 01:34:32 +0000
+Message-ID: <246280.patch.c9e73df5e5ea@nixpkgs.nixlore.dev>
+In-Reply-To: <246280@nixpkgs.nixlore.dev>
+References: <246280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246280/commits/c9e73df5e5ea609800ae58517854cb8d64f3f9e7
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#243459
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 513dbe59bef4ab62d0ea1355f75cb1baf6c0e0b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246280
-base-commit: c5cdd7eec82ca13d0fc68a523fb3d3060c0f0e07
+ .../python-modules/coredis/default.nix        | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coredis/default.nix
+
+diff --git a/pkgs/development/python-modules/coredis/default.nix b/pkgs/development/python-modules/coredis/default.nix
+new file mode 100644
+index 000000000000..1e3375b28bd1
+--- /dev/null
++++ b/pkgs/development/python-modules/coredis/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, async-timeout
++, deprecated
++, pympler
++, wrapt
++, pytestCheckHook
++, redis
++, pytest-asyncio
++}:
++
++buildPythonPackage rec {
++  pname = "coredis";
++  version = "4.14.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "alisaifee";
++    repo = pname;
++    rev = version;
++    hash = "sha256-pHCQ5dePk2VhYNf/Ka+sovIn2OAVYHnLQhPFVjKmgb4=";
++  };
++
++  postPatch = ''
++    substituteInPlace pytest.ini --replace "-K" ""
++  '';
++
++  propagatedBuildInputs = [
++    async-timeout
++    deprecated
++    pympler
++    wrapt
++  ];
++
++  pythonImportsCheck = [ "coredis" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    redis
++    pytest-asyncio
++  ];
++
++  # all other tests require docker
++  pytestFlagsArray = [
++    "tests/test_lru_cache.py"
++    "tests/test_parsers.py"
++    "tests/test_retry.py"
++    "tests/test_utils.py"
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/alisaifee/coredis/blob/${src.rev}/HISTORY.rst";
++    homepage = "https://github.com/alisaifee/coredis";
++    description = "An async redis client with support for redis server, cluster & sentinel";
++    license = licenses.mit;
++    maintainers = with maintainers; [ netali ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a4dfd6670f1c..f589ad837c8f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2087,6 +2087,8 @@ self: super: with self; {
+ 
+   coreapi = callPackage ../development/python-modules/coreapi { };
+ 
++  coredis = callPackage ../development/python-modules/coredis { };
++
+   coreschema = callPackage ../development/python-modules/coreschema { };
+ 
+   cornice = callPackage ../development/python-modules/cornice { };
