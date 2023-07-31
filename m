@@ -1,25 +1,15 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMavenPackage: refactor
-Date: Mon, 31 Jul 2023 20:44:36 +0000
-Message-ID: <246393.rc1279861395@nixpkgs.nixlore.dev>
-In-Reply-To: <246393.rc1279847322@nixpkgs.nixlore.dev>
-References: <246393@nixpkgs.nixlore.dev> <246393.rc1279847322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] skhd: 0.3.5 -> 0.3.9
+Date: Mon, 31 Jul 2023 20:46:13 +0000
+Message-ID: <246285.c1659137684@nixpkgs.nixlore.dev>
+In-Reply-To: <246285@nixpkgs.nixlore.dev>
+References: <246285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246393#discussion_r1279861395
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246285#issuecomment-1659137684
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-> @@ -53,4 +60,8 @@ stdenv.mkDerivation (rec {
->  
->      runHook postBuild
->    '';
-> -} // builtins.removeAttrs args [ "mvnFetchExtraArgs" ])
-> +
-> +  meta = args.meta or { } // {
-> +    platforms = args.meta.platforms or maven.meta.platforms;
-
-I was also thinking it might be CI load? I thought nix would just outright refuse to build if your platform wasn't inside of `meta.platforms`... If that is not so, I am certainly learning new things. :sweat_smile:
+This is the diff from 0.3.5 -> 0.3.9 https://github.com/koekeishiya/skhd/compare/v0.3.5...v0.3.9
