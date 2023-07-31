@@ -1,15 +1,17 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: immer, lager and zug
-Date: Mon, 31 Jul 2023 09:31:34 +0000
-Message-ID: <246247.c1658007876@nixpkgs.nixlore.dev>
-In-Reply-To: <246247@nixpkgs.nixlore.dev>
-References: <246247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speedtest-exporter: Remove
+Date: Mon, 31 Jul 2023 09:32:06 +0000
+Message-ID: <246320.r1554354872@nixpkgs.nixlore.dev>
+In-Reply-To: <246320@nixpkgs.nixlore.dev>
+References: <246320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246247#issuecomment-1658007876
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246320#pullrequestreview-1554354872
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @sifmelcara for this. I would be very happy for you to maintain this, as I do not have a lot of time nor experience maintaining packages in `nixpkgs`, but feel free to add me as co-maintainer so I can chim in when you're not available or help with stuff when I can.
+(Oh, it was packaged twice?)
+
+I think we should add an entry in aliases.nix.
