@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: 2.64.1 -> 2.64.2
-Date: Mon, 31 Jul 2023 05:52:40 +0000
-Message-ID: <246304.patch.7e54422bf9c3@nixpkgs.nixlore.dev>
-In-Reply-To: <246304@nixpkgs.nixlore.dev>
-References: <246304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdocker: init at 5.4
+Date: Mon, 31 Jul 2023 05:56:26 +0000
+Message-ID: <246238.rc1278820903@nixpkgs.nixlore.dev>
+In-Reply-To: <246238.rc1278813289@nixpkgs.nixlore.dev>
+References: <246238@nixpkgs.nixlore.dev> <246238.rc1278813289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246304/commits/7e54422bf9c323ce1aef3063dcd1108910b2b4c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246238#discussion_r1278820903
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/X11/kdocker/default.nix b/pkgs/tools/X11/kdocker/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    done
+> +    for t in target icons desktop appdata; do
+> +      sed -i "s|$t.path = /usr|$t.path = $out|" kdocker.pro
+> +    done
+> +    sed -i "s|/etc/bash_completion.d|$out/share/bash-completion/completions|" kdocker.pro
+> +  '';
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index ce51c4284b3f..bf84ab1ba45e 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -2,11 +2,11 @@
- 
- let
-   pname = "ledger-live-desktop";
--  version = "2.64.1";
-+  version = "2.64.2";
- 
-   src = fetchurl {
-     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
--    hash = "sha256-EdrJcu3xv+Q31ps3pcjfQh+Kf6C/sidGpk2XM8qBEr0=";
-+    hash = "sha256-8cb5FA/Ogd6GI0AclxHicZGV3K5bVsZuIl/3A03r5qQ=";
-   };
- 
- 
+Oops my bad. Sorry !
+
+Could you please sort alphabetically the meta attributes?
