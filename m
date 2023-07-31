@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.2.23 -> 2.3.3
-Date: Sun, 30 Jul 2023 12:29:33 +0000
-Message-ID: <243489.c1657127573@nixpkgs.nixlore.dev>
-In-Reply-To: <243489@nixpkgs.nixlore.dev>
-References: <243489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: init at 4.3.0.post1
+Date: Mon, 31 Jul 2023 01:29:44 +0000
+Message-ID: <243459.merged.1690766984@nixpkgs.nixlore.dev>
+In-Reply-To: <243459@nixpkgs.nixlore.dev>
+References: <243459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243489#issuecomment-1657127573
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243459
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as b7b9f11c8985628c7bd5d04b70b864b9ce99507f.
