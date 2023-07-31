@@ -1,76 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] espup: init at 0.4.1
-Date: Mon, 31 Jul 2023 09:58:13 +0000
-Message-ID: <246087.r1554406669@nixpkgs.nixlore.dev>
-In-Reply-To: <246087@nixpkgs.nixlore.dev>
-References: <246087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] hedgedoc: apply patch for CVE-2023-38487
+Date: Mon, 31 Jul 2023 09:58:49 +0000
+Message-ID: <246274.c1658056430@nixpkgs.nixlore.dev>
+In-Reply-To: <246274@nixpkgs.nixlore.dev>
+References: <246274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246087#pullrequestreview-1554406669
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246274#issuecomment-1658056430
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> and changes to the user interface
 
-Hi !
+I am not sure to which change you are referring.
 
-Thanks for your first contribution to the Nix project!
+> removing support for certain nodejs and yarn versions,
 
-I used a tool to generate the nix file for the `espup` project and there are differences, could you please check it out and do the necessary changes?
+Yeah, because it was necessary to fix bugs in dependency resolution. I am sure they didn't take that decision lightly. 23.05 is on nodejs_18 and I already tested the update on a real deployment and it went smooth as butter.
 
-Here's the file:
-```nix
-{ lib
-, rustPlatform
-, fetchFromGitHub
-, pkg-config
-, bzip2
-, openssl
-, xz
-, zstd
-, stdenv
-, darwin
-}:
+I am the maintainer of hedgedoc and I am against doing such patchery since I can't test it and I don't expect upstream to provide any kind of help in case anything doesn't work.
 
-rustPlatform.buildRustPackage rec {
-  pname = "espup";
-  version = "0.4.1";
-
-  src = fetchFromGitHub {
-    owner = "esp-rs";
-    repo = "espup";
-    rev = "v${version}";
-    hash = "sha256-gzM+RT4Rt+LaYk7CwYUTIMci8DDI0y3+7y+N2yKRDOc=";
-  };
-
-  cargoHash = "sha256-GYhF6VDBAieZbu4x9EiQVVJkmx0aRYK0xwGGP0nuVGc=";
-
-  nativeBuildInputs = [
-    pkg-config
-  ];
-
-  buildInputs = [
-    bzip2
-    openssl
-    xz
-    zstd
-  ] ++ lib.optionals stdenv.isDarwin [
-    darwin.apple_sdk.frameworks.Security
-  ];
-
-  env = {
-    OPENSSL_NO_VENDOR = true;
-    ZSTD_SYS_USE_PKG_CONFIG = true;
-  };
-
-  meta = with lib; {
-    description = "Tool for installing and maintaining Espressif Rust ecosystem";
-    homepage = "https://github.com/esp-rs/espup/";
-    license = with licenses; [ asl20 mit ];
-    maintainers = with maintainers; [ ];
-  };
-}
-```
-To generate the file on your computer, run: `nix run nixpkgs#nix-init -- -u https://github.com/esp-rs/espup/`
+I have created #246327 as an alternative to this and I kindly asking to not merge this PR.
