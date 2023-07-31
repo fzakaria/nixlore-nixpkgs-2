@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/meta: add getExe to get the main program of a drv
-Date: Mon, 31 Jul 2023 16:35:43 +0000
-Message-ID: <167247.rc1279588694@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jul 2023 17:08:18 +0000
+Message-ID: <167247.rc1279637689@nixpkgs.nixlore.dev>
 In-Reply-To: <167247.rc1279561455@nixpkgs.nixlore.dev>
 References: <167247@nixpkgs.nixlore.dev> <167247.rc1279561455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167247#discussion_r1279588694
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167247#discussion_r1279637689
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  getExe = x:
 > +    "${lib.getBin x}/bin/${x.meta.mainProgram or (lib.getName x)}";
 
-It'll have to be a warning for at least a release as this is already used widely outside of nixpkgs
+- Wrote https://github.com/NixOS/nixpkgs/pull/246386
