@@ -1,46 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 0.61.0 -> 0.63.0
-Date: Mon, 31 Jul 2023 19:12:46 +0000
-Message-ID: <246398.patch.bf67dadda4e8@nixpkgs.nixlore.dev>
-In-Reply-To: <246398@nixpkgs.nixlore.dev>
-References: <246398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terrascan: 1.18.1 -> 1.18.2
+Date: Mon, 31 Jul 2023 19:13:53 +0000
+Message-ID: <246399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246398/commits/bf67dadda4e8b52878bb6d6fb72b49b8a68883bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246399
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Qovery/qovery-cli/compare/refs/tagsv0.61.0...v0.63.0
+Diff: https://github.com/accurics/terrascan/compare/refs/tags/v1.18.1...v1.18.2
 
-Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v0.63.0
+Changelog: https://github.com/tenable/terrascan/blob/v1.18.2/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/admin/qovery-cli/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
-index 5b385caae149..9d072d728fe0 100644
---- a/pkgs/tools/admin/qovery-cli/default.nix
-+++ b/pkgs/tools/admin/qovery-cli/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "qovery-cli";
--  version = "0.61.0";
-+  version = "0.63.0";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-V3tKUIpSO1oGpkHjkFWAtBoe91va6q2HInZsHrjWhQ0=";
-+    rev = "refs/tagsv${version}";
-+    hash = "sha256-2w8z6/piPXJ4tGdO1IrzjLcCDGF/C8/Mln+XWu4U2+0=";
-   };
- 
--  vendorHash = "sha256-5ikOmjJ2E+Kk8FAl6/Jm+k5HKlZJ1Ik3uZ/2sD5Eqok=";
-+  vendorHash = "sha256-UicCXaKA2xmkcYCz4RNN4kG2Rj0OIrN+IL3UJF97oIo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/246399
+base-commit: 1e186dd0c3baa34d59ef74156fc0a554e21e4320
