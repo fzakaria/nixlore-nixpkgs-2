@@ -1,21 +1,40 @@
-From: "psi4j" <psi4j@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Coolero
-Date: Mon, 31 Jul 2023 14:50:28 +0000
-Message-ID: <246308.c1658528965@nixpkgs.nixlore.dev>
-In-Reply-To: <246308@nixpkgs.nixlore.dev>
-References: <246308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopls: 0.12.4 -> 0.13.0
+Date: Mon, 31 Jul 2023 14:50:58 +0000
+Message-ID: <246366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246308#issuecomment-1658528965
-X-GitHub-Login: psi4j
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246366
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The original project - [CoolerControl](https://gitlab.com/coolercontrol/coolercontrol) - is in gitlab. Coolero is not receiving updates anymore.
-> 
-> > The Project has undergone a name and implementation change. Please check out CoolerControl for new developments.
-> 
-> And we already have an open issue requesting CoolerControl package in #245746
+Diff: https://github.com/golang/tools/compare/gopls/v0.12.4...gopls%2Fv0.13.0
 
-Thank you for your quick response. Hopefully I'll be able to help out once I learn how to us Nix and NixOS much better. I know this is a lot of work and open source is really a labor of love and not one that often pays, so thank you.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246366
+base-commit: 7fa92912fd3550740481f01802f619ba4146c007
