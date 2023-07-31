@@ -1,19 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "TheRealKeto" <TheRealKeto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: revert "do not install sys-include headers for cross-compilers."
-Date: Mon, 31 Jul 2023 21:31:24 +0000
-Message-ID: <245550.c1659194667@nixpkgs.nixlore.dev>
-In-Reply-To: <245550@nixpkgs.nixlore.dev>
-References: <245550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldid-procursus: init at 2.1.5-procursus7
+Date: Mon, 31 Jul 2023 21:51:02 +0000
+Message-ID: <245131.rc1279919415@nixpkgs.nixlore.dev>
+In-Reply-To: <245131.rc1278356132@nixpkgs.nixlore.dev>
+References: <245131@nixpkgs.nixlore.dev> <245131.rc1278356132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245550#issuecomment-1659194667
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245131#discussion_r1279919415
+X-GitHub-Login: TheRealKeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Caused bootstrap failure on `aarch64-linux`: #246147 .Looks like it exposed use of old `libgcc` against new `libstdc++` headers.
+> diff --git a/pkgs/development/tools/ldid-procursus/default.nix b/pkgs/development/tools/ldid-procursus/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +, stdenv
+> +, fetchFromGitHub
+> +, pkg-config
+> +, libplist
+> +, openssl
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-This turned out to be due to parallel stripping, rather than `libgcc`:
+Thanks for the review!
 
-- https://github.com/NixOS/nixpkgs/pull/246164
+I've looked at all documentation and other linked information and all requested changes have been implemented :)
