@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Gecked-Deck" <Gecked-Deck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootTools: add man pages
-Date: Mon, 31 Jul 2023 08:17:07 +0000
-Message-ID: <218561.c1657892222@nixpkgs.nixlore.dev>
-In-Reply-To: <218561@nixpkgs.nixlore.dev>
-References: <218561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: init at 0.2.0
+Date: Mon, 31 Jul 2023 20:16:22 +0000
+Message-ID: <219005.c1659068684@nixpkgs.nixlore.dev>
+In-Reply-To: <219005@nixpkgs.nixlore.dev>
+References: <219005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218561#issuecomment-1657892222
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219005#issuecomment-1659068684
+X-GitHub-Login: Gecked-Deck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should target `staging`, per the number of Linux rebuilds. Other then that I tested some rebuilds and it seems good and I tested the output structure and it seems good.
+Anyone else having issues with Feishin in the system tray?
