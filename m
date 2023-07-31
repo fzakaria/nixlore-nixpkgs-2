@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 1.20.1-0 -> 1.20.2-0
-Date: Mon, 31 Jul 2023 15:18:53 +0000
-Message-ID: <246218.merged.1690816733@nixpkgs.nixlore.dev>
-In-Reply-To: <246218@nixpkgs.nixlore.dev>
-References: <246218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: 0.12.4 -> 0.13.0
+Date: Mon, 31 Jul 2023 15:26:43 +0000
+Message-ID: <246366.r1555084112@nixpkgs.nixlore.dev>
+In-Reply-To: <246366@nixpkgs.nixlore.dev>
+References: <246366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246218
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246366#pullrequestreview-1555084112
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d069bd747a49a17b4575d6f811fdb18953f828aa.
+Approved.
+
+nice, thank you. lgtm
+
+Reviewed-by: rski <rski@users.noreply.github.com>
