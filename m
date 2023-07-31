@@ -1,38 +1,43 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] libhwy: fix build on aarch64
-Date: Mon, 31 Jul 2023 10:51:18 +0000
-Message-ID: <246333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libhwy: fix build on aarch64
+Date: Mon, 31 Jul 2023 10:51:19 +0000
+Message-ID: <246333.patch.e6133a81c818@nixpkgs.nixlore.dev>
+In-Reply-To: <246333@nixpkgs.nixlore.dev>
+References: <246333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246333/commits/e6133a81c8189d79276e82db87d50af795899497
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246333
-base-commit: 050b858d31d86ba68754860366d61490b728123e
+ pkgs/development/libraries/libhwy/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libhwy/default.nix b/pkgs/development/libraries/libhwy/default.nix
+index 412e8b528c9c..4373f7474339 100644
+--- a/pkgs/development/libraries/libhwy/default.nix
++++ b/pkgs/development/libraries/libhwy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, cmake, ninja, gtest, fetchFromGitHub }:
++{ lib, stdenv, cmake, ninja, gtest, fetchFromGitHub, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libhwy";
+@@ -10,6 +10,14 @@ stdenv.mkDerivation rec {
+     rev = version;
+     hash = "sha256-Gym2iHq5ws9kuG4HWSQndD8hVugV4USZt6dUFnEkLwY=";
+   };
++  patches = [
++    # backport for compilation issue on aarch64
++    # https://github.com/google/highway/issues/1613
++    (fetchpatch {
++      url = "https://github.com/google/highway/commit/7ad89efa911cb906ccf3f78fe510db415e921801.diff";
++      hash = "sha256-hTSkeCh2QLMqeIKG/CAqJXaPqD/66Z02gjGXk591f+U=";
++    })
++  ];
+ 
+   nativeBuildInputs = [ cmake ninja ];
+ 
