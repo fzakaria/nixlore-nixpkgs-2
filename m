@@ -1,17 +1,25 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: add a patch to fix emacs easypg
-Date: Mon, 31 Jul 2023 07:46:55 +0000
-Message-ID: <245479.c1657847972@nixpkgs.nixlore.dev>
-In-Reply-To: <245479@nixpkgs.nixlore.dev>
-References: <245479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alsa-scarlett-gui: fixed desktop entry
+Date: Mon, 31 Jul 2023 08:17:12 +0000
+Message-ID: <245260.rc1278941902@nixpkgs.nixlore.dev>
+In-Reply-To: <245260.patch.6966289136de@nixpkgs.nixlore.dev>
+References: <245260@nixpkgs.nixlore.dev> <245260.patch.6966289136de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245479#issuecomment-1657847972
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245260#discussion_r1278941902
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this can and should be merged.
+> diff --git a/pkgs/applications/audio/alsa-scarlett-gui/default.nix b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
+> @@ -24,6 +24,11 @@ stdenv.mkDerivation rec {
+>    sourceRoot = "source/src";
+>    nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
+>    buildInputs = [ gtk4 alsa-lib ];
+> +  postInstall = ''
+> +      substituteInPlace $out/share/applications/vu.b4.${pname}.desktop \
+> +        --replace "Exec=/bin/alsa-scarlett-gui" "Exec=$out/bin/${pname}" \
+> +        --replace "Icon=alsa-scarlett-gui" "Icon=${pname}"
 
-How do we ensure that the patch is going to be removed after the next gnupg major release? Will the Nixpkgs gnupg build fail, because the patch fails; and so, we have to intervene manually and remove the patch?
+This replaces "alsa-scarlett-gui" with "alsa-scarlett-gui"?
