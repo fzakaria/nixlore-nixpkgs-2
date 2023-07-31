@@ -1,29 +1,21 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "frobware" <frobware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/{dcgm,prometheus.exporters.dcgm}: init
-Date: Mon, 31 Jul 2023 14:39:36 +0000
-Message-ID: <246253.rc1279402800@nixpkgs.nixlore.dev>
-In-Reply-To: <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
-References: <246253@nixpkgs.nixlore.dev> <246253.patch.7e79ed2fed6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
+Date: Mon, 31 Jul 2023 14:45:40 +0000
+Message-ID: <246203.c1658518829@nixpkgs.nixlore.dev>
+In-Reply-To: <246203@nixpkgs.nixlore.dev>
+References: <246203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246253#discussion_r1279402800
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#issuecomment-1658518829
+X-GitHub-Login: frobware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/dcgm.nix b/nixos/modules/services/monitoring/dcgm.nix
-> @@ -0,0 +1,208 @@
-> +{
-> +  config,
-> +  pkgs,
-> +  lib,
-> +  ...
-> +}:
-> +with lib; let
+> > How to fix the miscompilations on Darwin?
+> 
+> Afaik this only happens on aarch64-darwin? I think we should disable native compilation for aarch64-darwin for the time being.
+> 
+> This should "only" result in a performance regression for users, not a functional regression.
 
-Please avoid `with lib;`.
-
-There's an ongoing effort to get rid of this pattern.
-
-Instead, you can do a toplevel `inherit (lib) mkOption types mdDoc ...` for the most commonly used functions, and prefix the functions you only use once or twice with `lib.`
+Do we know if this was failing on Darwin for 29.1-rc1?
