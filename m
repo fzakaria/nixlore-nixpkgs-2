@@ -1,42 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.xenstore-tool:_fix_for_OCaml_?= =?utf-8?q?=E2=89=A5_5.0?=
-Date: Mon, 31 Jul 2023 04:28:08 +0000
-Message-ID: <246292.patch.1bcda85ef5dd@nixpkgs.nixlore.dev>
-In-Reply-To: <246292@nixpkgs.nixlore.dev>
-References: <246292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsmbios: future proof RPATH fix
+Date: Mon, 31 Jul 2023 04:33:33 +0000
+Message-ID: <246293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246292/commits/1bcda85ef5dd84a6d082224451522f1caad33456
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246293
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bec97a4401e179358f875e1d3593d0b64aeb7853)
----
- pkgs/development/ocaml-modules/xenstore-tool/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/xenstore-tool/default.nix b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-index b3c8c241ae41..e75a2036642f 100644
---- a/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-@@ -1,13 +1,15 @@
--{ buildDunePackage, xenstore_transport, xenstore, lwt }:
-+{ buildDunePackage, camlp-streams, xenstore_transport, xenstore, lwt }:
- 
- buildDunePackage {
-   pname = "xenstore-tool";
- 
-   inherit (xenstore_transport) src version;
- 
--  duneVersion = "3";
-+  postPatch = ''
-+    substituteInPlace cli/dune --replace 'libraries ' 'libraries camlp-streams '
-+  '';
- 
--  buildInputs = [ xenstore_transport xenstore lwt ];
-+  buildInputs = [ camlp-streams xenstore_transport xenstore lwt ];
- 
-   meta = xenstore_transport.meta // {
-     description = "Command line tool for interfacing with xenstore";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246293
+base-commit: f1d5f9766ee821b812045922816a4a670e0d57fa
