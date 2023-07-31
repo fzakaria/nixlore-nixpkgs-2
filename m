@@ -1,31 +1,17 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.pygit2: remove patches from libgit2 pin
-Date: Mon, 31 Jul 2023 00:17:52 +0000
-Message-ID: <246272.patch.24d382d2c121@nixpkgs.nixlore.dev>
-In-Reply-To: <246272@nixpkgs.nixlore.dev>
-References: <246272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowenv: 2.1.0 -> 2.1.1
+Date: Mon, 31 Jul 2023 00:17:56 +0000
+Message-ID: <246158.r1553738100@nixpkgs.nixlore.dev>
+In-Reply-To: <246158@nixpkgs.nixlore.dev>
+References: <246158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246272/commits/24d382d2c121b67d0492c9e847620e8a87f896f4
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246158#pullrequestreview-1553738100
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygit2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
-index e7360816691d..b92e9a1cd6c1 100644
---- a/pkgs/development/python-modules/pygit2/default.nix
-+++ b/pkgs/development/python-modules/pygit2/default.nix
-@@ -23,6 +23,8 @@ let
-       rev = "v${version}";
-       hash = "sha256-lW3mokVKsbknVj2xsxEbeZH4IdKZ0aIgGutzenS0Eh0=";
-     };
-+
-+    patches = [];
-   });
- in
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
