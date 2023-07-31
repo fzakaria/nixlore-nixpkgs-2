@@ -1,29 +1,24 @@
-From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vscode-extensions.bmalehorn.vscode-fish_1.0.33_?= =?utf-8?q?=E2=86=92_1.0.35?=
-Date: Mon, 31 Jul 2023 20:22:41 +0000
-Message-ID: <246418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMavenPackage: refactor
+Date: Mon, 31 Jul 2023 20:23:45 +0000
+Message-ID: <246393.c1659093755@nixpkgs.nixlore.dev>
+In-Reply-To: <246393@nixpkgs.nixlore.dev>
+References: <246393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246418
-X-GitHub-Login: yoav-lavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246393#issuecomment-1659093755
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: 1.0.35
-- Latest released version: 1.0.33
-- Current version on the unstable channel: 1.0.33
-- Current version on the stable/release channel: 1.0.33
+Result of `nixpkgs-review pr 246393` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+  6 packages built:
 
-**Notify maintainers**
-
-@Garmelon
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246418
+- forge-mtg
+- global-platform-pro
+- java-language-server
+- jd-cli
+- schemaspy
+- slipstream
