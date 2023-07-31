@@ -1,91 +1,82 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.timple: init at 0.1.6
-Date: Mon, 31 Jul 2023 01:31:50 +0000
-Message-ID: <246279.patch.c98fae01811b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.xdoctest: init at 1.1.1
+Date: Mon, 31 Jul 2023 01:31:51 +0000
+Message-ID: <246279.patch.04e63c56ae31@nixpkgs.nixlore.dev>
 In-Reply-To: <246279@nixpkgs.nixlore.dev>
 References: <246279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246279/commits/c98fae01811b467cc244a9fe406297697a98880d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246279/commits/04e63c56ae318469329f4316dc8d7c1376f25643
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/timple/default.nix         | 52 +++++++++++++++++++
+ .../python-modules/xdoctest/default.nix       | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/timple/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xdoctest/default.nix
 
-diff --git a/pkgs/development/python-modules/timple/default.nix b/pkgs/development/python-modules/timple/default.nix
+diff --git a/pkgs/development/python-modules/xdoctest/default.nix b/pkgs/development/python-modules/xdoctest/default.nix
 new file mode 100644
-index 000000000000..19a3d0c40bd8
+index 000000000000..4e3beff84d20
 --- /dev/null
-+++ b/pkgs/development/python-modules/timple/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/xdoctest/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
-+, stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
 +, pythonOlder
-+, matplotlib
-+, numpy
++, six
 +, pytestCheckHook
-+, pandas
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "timple";
-+  version = "0.1.6";
++  pname = "xdoctest";
++  version = "1.1.1";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
 +
-+  src = fetchFromGitHub {
-+    owner = "theOehrly";
-+    repo = "Timple";
-+    rev = "v${version}";
-+    hash = "sha256-9JcbxCl/N4Ak9gaB/YNleP01ayXcrmk8jy36IzqP9+E=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "2eac8131bdcdf2781b4e5a62d6de87f044b730cc8db8af142a51bb29c245e779";
 +  };
 +
-+  propagatedBuildInputs = [ matplotlib numpy ];
++  propagatedBuildInputs = [
++    six
++  ];
 +
-+  pythonImportsCheck = [ "timple" ];
++  pythonImportCheck = [ "xdoctest" ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  checkInputs = [ pandas ];
++  preCheck = ''
++    export HOME=$(mktemp -d);
++  '';
 +
 +  disabledTests = [
-+    # `baseline_images` directory for tests not included with `matplotlib` install.
-+    "test_mpl_default_functionality"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # "91889 Trace/BPT trap: 5" on `aarch64-darwin`
-+    # "92311 Illegal instruction: 4" on `x86_64-darwin`.
-+    "test_auto_timedelta_formatter"
-+    "test_concise_timedelta_formatter"
-+    "test_plot_pandas_nat"
-+    "test_timdelta_formatter"
++    # `xdoctest` executable is not found
++    "test_xdoc_console_script"
 +  ];
 +
-+
 +  meta = with lib; {
-+    description = "Extended functionality for plotting timedelta-like values with Matplotlib";
-+    homepage = "https://github.com/theOehrly/Timple";
-+    license = licenses.mit;
++    description = "A rewrite of the builtin doctest module";
++    homepage = "https://github.com/Erotemic/xdoctest";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.malo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 292c65543f62..8f04817bebe3 100644
+index 8f04817bebe3..df0ecd42b08b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12562,6 +12562,8 @@ self: super: with self; {
+@@ -13639,6 +13639,8 @@ self: super: with self; {
  
-   thumborPexif = callPackage ../development/python-modules/thumborpexif { };
+   xdis = callPackage ../development/python-modules/xdis { };
  
-+  timple = callPackage ../development/python-modules/timple { };
++  xdoctest = callPackage ../development/python-modules/xdoctest { };
 +
-   tkinter = callPackage ../development/python-modules/tkinter {
-     py = python.override { x11Support=true; };
+   xdot = callPackage ../development/python-modules/xdot {
+     inherit (pkgs) graphviz;
    };
