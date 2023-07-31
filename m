@@ -1,39 +1,61 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "alyaeanyx" <alyaeanyx@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xournalpp: 1.1.3 -> 1.2.0
-Date: Mon, 31 Jul 2023 01:43:19 +0000
-Message-ID: <246281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xournalpp: 1.1.3 -> 1.2.0
+Date: Mon, 31 Jul 2023 01:43:20 +0000
+Message-ID: <246281.patch.8aa5c814085b@nixpkgs.nixlore.dev>
+In-Reply-To: <246281@nixpkgs.nixlore.dev>
+References: <246281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246281/commits/8aa5c814085bc5b75632154eec4121b45c4d5c05
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added alsaLib because of missing libasound.so
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246281
-base-commit: 21ad1050bf67f6a31acc38d41b7999e1a0bd0ca0
+ pkgs/applications/graphics/xournalpp/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+index b36ac5968b38..cd3b73b6b482 100644
+--- a/pkgs/applications/graphics/xournalpp/default.nix
++++ b/pkgs/applications/graphics/xournalpp/default.nix
+@@ -6,9 +6,11 @@
+ , wrapGAppsHook
+ , pkg-config
+ 
++, alsa-lib
+ , glib
+ , gsettings-desktop-schemas
+ , gtk3
++, gtksourceview4
+ , librsvg
+ , libsndfile
+ , libxml2
+@@ -23,20 +25,23 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xournalpp";
+-  version = "1.1.3";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xournalpp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Hn7IDnbrmK3V+iz8UqdmHRV2TS4MwYSgYtnH6igbGJ8=";
++    sha256 = "sha256-0xsNfnKdGl34qeN0KZbII9w6PzC1HvvO7mtlNlRvUqQ=";
+   };
+ 
+   nativeBuildInputs = [ cmake gettext pkg-config wrapGAppsHook ];
+   buildInputs =
+-    [ glib
++    [
++      alsa-lib
++      glib
+       gsettings-desktop-schemas
+       gtk3
++      gtksourceview4
+       librsvg
+       libsndfile
+       libxml2
