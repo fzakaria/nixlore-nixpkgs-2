@@ -1,35 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-unwrapped: 115.0.2 -> 115.0.3
-Date: Mon, 31 Jul 2023 09:45:01 +0000
-Message-ID: <246324.patch.a1c6d3b0c4b7@nixpkgs.nixlore.dev>
-In-Reply-To: <246324@nixpkgs.nixlore.dev>
-References: <246324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] espup: init at 0.4.1
+Date: Mon, 31 Jul 2023 09:47:04 +0000
+Message-ID: <246087.rc1279058929@nixpkgs.nixlore.dev>
+In-Reply-To: <246087.rc1278617908@nixpkgs.nixlore.dev>
+References: <246087@nixpkgs.nixlore.dev> <246087.rc1278617908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246324/commits/a1c6d3b0c4b7070ec01b9219a6fbaaec49f7e51f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246087#discussion_r1279058929
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -41544,4 +41544,5 @@ with pkgs;
+>  
+>    wttrbar = callPackage ../applications/misc/wttrbar { };
+>  
+> +  espup = callPackage ../development/tools/espup { };
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index d8b263a55c97..7a998fc4875c 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -3,10 +3,10 @@
- {
-   firefox = buildMozillaMach rec {
-     pname = "firefox";
--    version = "115.0.2";
-+    version = "115.0.3";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "de6ce8a2512e862c69a7d5c557d6168498d0d40e9c4b54b775f81c444e863a64c43130d57b51b360db4224c34b64a93f3ad263441caee713243b97750ec1eb4b";
-+      sha512 = "d42d522e4c2160824c74d94c90b9d61ff7fd0515cddc9e4d544003ddf975fe975aa517493dc28bad31c67915a22477b2fbb42266dc3bda87a2555b7f57a6f5a2";
-     };
- 
-     meta = {
+Sorry, I didn't see categories prefixed with `###`. Fixed.
