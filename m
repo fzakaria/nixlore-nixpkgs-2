@@ -1,38 +1,80 @@
-From: "Piturnah" <Piturnah@users.noreply.github.com>
+From: "Peter Hebden" <peterhebden6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heh: init at 0.4.1
-Date: Mon, 31 Jul 2023 19:43:24 +0000
-Message-ID: <246402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heh: init at 0.4.1
+Date: Mon, 31 Jul 2023 19:43:25 +0000
+Message-ID: <246402.patch.231f561d78ad@nixpkgs.nixlore.dev>
+In-Reply-To: <246402@nixpkgs.nixlore.dev>
+References: <246402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246402/commits/231f561d78adc9a0e9223255acc7b240aaf419ee
 X-GitHub-Login: Piturnah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246402
-base-commit: 5a9f1ad3ccdd43cc6832b20697f24f03690cf06d
+ maintainers/maintainer-list.nix           |  2 +-
+ pkgs/applications/editors/heh/default.nix | 27 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 3 files changed, 30 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/editors/heh/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 47b058227977..8e9c360d2e9c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13233,7 +13233,7 @@
+   };
+   piturnah = {
+     email = "peterhebden6@gmail.com";
+-    github = "piturnah";
++    github = "Piturnah";
+     githubId = 20472367;
+     name = "Peter Hebden";
+   };
+diff --git a/pkgs/applications/editors/heh/default.nix b/pkgs/applications/editors/heh/default.nix
+new file mode 100644
+index 000000000000..ca044168b845
+--- /dev/null
++++ b/pkgs/applications/editors/heh/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "heh";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "ndd7xv";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-IIF/bkTLwR8pCs/hJ625T3NsiKf/6Zf1cW2i4lsiK4U=";
++  };
++
++  cargoHash = "sha256-tDvqaNVuzv1BlS/oNI1D/WV1b5uHreT3Ak/6ruqKXQc=";
++
++  meta = with lib; {
++    description = "A cross-platform terminal UI used for modifying file data in hex or ASCII.";
++    homepage = "https://github.com/ndd7xv/heh";
++    changelog = "https://github.com/ndd7xv/heh/releases/tag/${src.rev}";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ piturnah ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 71f9777d9ac0..d89cd8ce4077 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1764,6 +1764,8 @@ with pkgs;
+ 
+   headset-charge-indicator = callPackage ../tools/audio/headset-charge-indicator { };
+ 
++  heh = callPackage ../applications/editors/heh { };
++
+   hexdiff = callPackage ../tools/misc/hexdiff { };
+ 
+   httm = darwin.apple_sdk_11_0.callPackage ../tools/filesystems/httm { };
