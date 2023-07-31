@@ -1,21 +1,19 @@
-From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vscode-extensions.tyriar.sort-lines_1.9.1_?= =?utf-8?q?=E2=86=92_1.10.2?=
-Date: Mon, 31 Jul 2023 20:36:02 +0000
-Message-ID: <246428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] skhd: 0.3.5 -> 0.3.9
+Date: Mon, 31 Jul 2023 20:36:39 +0000
+Message-ID: <246285.c1659126585@nixpkgs.nixlore.dev>
+In-Reply-To: <246285@nixpkgs.nixlore.dev>
+References: <246285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246428
-X-GitHub-Login: yoav-lavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246285#issuecomment-1659126585
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: vscode-extensions.tyriar.sort-lines
-- Latest released version: 1.10.2
-- Current version on the unstable channel: 1.9.1
-- Current version on the stable/release channel: 1.9.1
+> Looks like the build on `x86_64-darwin` is failing. Could it be a missing `libiconv` in `nativeBuildInputs` ?
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Spun up a `x86_64-darwin` vm and this is what I get. 
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246428
+![image](https://github.com/NixOS/nixpkgs/assets/1778670/b5141a43-013c-41b4-8754-3e3df3c2b01c)
