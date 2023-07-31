@@ -1,23 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "PoisonPhang" <PoisonPhang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Various VSCode / VSCodium extension additions
-Date: Mon, 31 Jul 2023 19:03:11 +0000
-Message-ID: <246196.r1555563549@nixpkgs.nixlore.dev>
-In-Reply-To: <246196@nixpkgs.nixlore.dev>
-References: <246196@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia Drivers 530.41.03 Legacy Support
+Date: Mon, 31 Jul 2023 19:03:36 +0000
+Message-ID: <246396.c1658975243@nixpkgs.nixlore.dev>
+In-Reply-To: <246396@nixpkgs.nixlore.dev>
+References: <246396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246196#pullrequestreview-1555563549
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246396#issuecomment-1658975243
+X-GitHub-Login: PoisonPhang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi!
-
-Thanks for your contribution.
-
-Please add a `meta.description` to each extension, take some inspiration from existing extension.
-
-Thanks!
+I've opened a discussion on the Nvidia forums in hopes of having this addressed:
+[Screen Flickering on 535.86.05 x86_64-linux](https://forums.developer.nvidia.com/t/screen-flickering-on-535-86-05-x86-64-linux/261609)
