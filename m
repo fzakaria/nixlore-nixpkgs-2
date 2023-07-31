@@ -1,77 +1,42 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "dje4321" <dje4321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: Fix icon name
-Date: Mon, 31 Jul 2023 03:29:18 +0000
-Message-ID: <246289.patch.2c38aefa2b77@nixpkgs.nixlore.dev>
-In-Reply-To: <246289@nixpkgs.nixlore.dev>
-References: <246289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] nixos/kernel: Added optional support for consoleLogLevel
+Date: Mon, 31 Jul 2023 03:33:44 +0000
+Message-ID: <246290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246289/commits/2c38aefa2b773a990f582e63aa9cf623783707b0
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246290
+X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at official vscode *.deb packages, the icon are named as
-vscde, vscode-insiders, etc. Let's follow that to make third-
-party icon theme users happy.
----
- pkgs/applications/editors/vscode/generic.nix         | 9 +++++----
- pkgs/applications/editors/vscode/with-extensions.nix | 2 +-
- 2 files changed, 6 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index e87179202067..22a40259424d 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -43,7 +43,7 @@ let
-       comment = "Code Editing. Redefined.";
-       genericName = "Text Editor";
-       exec = "${executableName} %F";
--      icon = "code";
-+      icon = "vs${executableName}";
-       startupNotify = true;
-       startupWMClass = shortName;
-       categories = [ "Utility" "TextEditor" "Development" "IDE" ];
-@@ -52,7 +52,7 @@ let
-       actions.new-empty-window = {
-         name = "New Empty Window";
-         exec = "${executableName} --new-window %F";
--        icon = "code";
-+        icon = "vs${executableName}";
-       };
-     };
- 
-@@ -62,7 +62,7 @@ let
-       comment = "Code Editing. Redefined.";
-       genericName = "Text Editor";
-       exec = executableName + " --open-url %U";
--      icon = "code";
-+      icon = "vs${executableName}";
-       startupNotify = true;
-       categories = [ "Utility" "TextEditor" "Development" "IDE" ];
-       mimeTypes = [ "x-scheme-handler/vscode" ];
-@@ -103,8 +103,9 @@ let
-       ln -s "$desktopItem/share/applications/${executableName}.desktop" "$out/share/applications/${executableName}.desktop"
-       ln -s "$urlHandlerDesktopItem/share/applications/${executableName}-url-handler.desktop" "$out/share/applications/${executableName}-url-handler.desktop"
- 
-+      # These are named vscode.png, vscode-insiders.png, etc to match the name in upstream *.deb packages.
-       mkdir -p "$out/share/pixmaps"
--      cp "$out/lib/vscode/resources/app/resources/linux/code.png" "$out/share/pixmaps/code.png"
-+      cp "$out/lib/vscode/resources/app/resources/linux/code.png" "$out/share/pixmaps/vs${executableName}.png"
- 
-       # Override the previously determined VSCODE_PATH with the one we know to be correct
-       sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" "$out/bin/${executableName}"
-diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
-index 7cd5b4e267d6..bbe5fec19d91 100644
---- a/pkgs/applications/editors/vscode/with-extensions.nix
-+++ b/pkgs/applications/editors/vscode/with-extensions.nix
-@@ -83,7 +83,7 @@ runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
-   mkdir -p "$out/share/applications"
-   mkdir -p "$out/share/pixmaps"
- 
--  ln -sT "${vscode}/share/pixmaps/code.png" "$out/share/pixmaps/code.png"
-+  ln -sT "${vscode}/share/pixmaps/vs${executableName}.png" "$out/share/pixmaps/vs${executableName}.png"
-   ln -sT "${vscode}/share/applications/${executableName}.desktop" "$out/share/applications/${executableName}.desktop"
-   ln -sT "${vscode}/share/applications/${executableName}-url-handler.desktop" "$out/share/applications/${executableName}-url-handler.desktop"
-   makeWrapper "${vscode}/bin/${executableName}" "$out/bin/${executableName}" ${extensionsFlag}
+Reworked Kernel.nix to allow the 'logLevel' kernel parameter to be optional. My device does not like to enter a multi-user session when this parameter is specified for whatever reason.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Tested against version 23.05.git.48e82fe1b1cM (Stoat) and verified the option is removed when null is specified. Very rusty to nix so my patch may not be the most ideal. Contributions are encouraged.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246290
+base-commit: 0d117d7ad5d590991d23ccc7bd88c4e627cccf17
