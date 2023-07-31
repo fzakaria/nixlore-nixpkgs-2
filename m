@@ -1,47 +1,54 @@
-From: "linsui" <linsui555@gmail.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fcitx5: use makeBinaryWrapper
-Date: Mon, 31 Jul 2023 08:16:35 +0000
-Message-ID: <246319.patch.f38a3fd6bd6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fcitx5-with-addons: add withConfigtool option
+Date: Mon, 31 Jul 2023 08:16:36 +0000
+Message-ID: <246319.patch.6750d3cbdd59@nixpkgs.nixlore.dev>
 In-Reply-To: <246319@nixpkgs.nixlore.dev>
 References: <246319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246319/commits/f38a3fd6bd6a017b3ecfcd6b58bbf3b92dd9fbf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246319/commits/6750d3cbdd596505c54ffda9da634f0b39b1f0e0
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/with-addons.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/inputmethods/fcitx5/with-addons.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-index cf8e72f1f70d..9268147b96be 100644
+index 9268147b96be..e2870dc1f561 100644
 --- a/pkgs/tools/inputmethods/fcitx5/with-addons.nix
 +++ b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-@@ -1,6 +1,6 @@
- { lib
+@@ -2,6 +2,7 @@
  , symlinkJoin
--, makeWrapper
-+, makeBinaryWrapper
+ , makeBinaryWrapper
  , fcitx5
++, withConfigtool ? true
  , fcitx5-configtool
  , fcitx5-qt
-@@ -13,14 +13,14 @@ symlinkJoin {
+ , fcitx5-gtk
+@@ -11,7 +12,13 @@
+ symlinkJoin {
+   name = "fcitx5-with-addons-${fcitx5.version}";
  
-   paths = [ fcitx5 fcitx5-configtool fcitx5-qt fcitx5-gtk ] ++ addons;
+-  paths = [ fcitx5 fcitx5-configtool fcitx5-qt fcitx5-gtk ] ++ addons;
++  paths = [
++    fcitx5
++    fcitx5-qt
++    fcitx5-gtk
++  ] ++ lib.optionals withConfigtool [
++    fcitx5-configtool
++  ] ++ addons;
  
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeBinaryWrapper ];
+   nativeBuildInputs = [ makeBinaryWrapper ];
  
-   postBuild = ''
-     wrapProgram $out/bin/fcitx5 \
-       --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
-       --suffix XDG_DATA_DIRS : "$out/share" \
+@@ -22,7 +29,7 @@ symlinkJoin {
        --suffix PATH : "$out/bin" \
--      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}
-+      --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}"
+       --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}"
  
-     ${lib.optionalString (fcitx5-configtool != null)''
+-    ${lib.optionalString (fcitx5-configtool != null)''
++    ${lib.optionals withConfigtool ''
        # Configtool call libexec/fcitx5-qt5-gui-wrapper for gui addons in FCITX_ADDON_DIRS
+       wrapProgram $out/bin/fcitx5-config-qt --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5"
+     ''}
