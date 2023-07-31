@@ -1,17 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.xcode: add automated download helper
-Date: Mon, 31 Jul 2023 07:52:29 +0000
-Message-ID: <245826.c1657856264@nixpkgs.nixlore.dev>
-In-Reply-To: <245826@nixpkgs.nixlore.dev>
-References: <245826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sketchybar: 2.15.1 -> 2.15.2
+Date: Mon, 31 Jul 2023 08:27:00 +0000
+Message-ID: <245658.merged.1690792020@nixpkgs.nixlore.dev>
+In-Reply-To: <245658@nixpkgs.nixlore.dev>
+References: <245658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245826#issuecomment-1657856264
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245658
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having `xcodebuild` available as a sort of escape-hatch would be nice, maybe it should be an external (to Nixpkgs) project first?
-
-Are there any lessons we can take from Firefox and Chrome's build systems? I assume they're very tailored to their respective codebases and not using an xcbuild-replacement utility of sorts?
+Merged into master as 4790d3f9892978624a0543c881182a7d664f03c0.
