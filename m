@@ -1,32 +1,26 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "denisrosca" <denisrosca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.33.1 -> 0.33.3
-Date: Mon, 31 Jul 2023 18:16:09 +0000
-Message-ID: <245919.rc1279707932@nixpkgs.nixlore.dev>
-In-Reply-To: <245919.patch.e84e4e46d5fb@nixpkgs.nixlore.dev>
-References: <245919@nixpkgs.nixlore.dev> <245919.patch.e84e4e46d5fb@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: man-pages (options-docbook tag mismatch)
+Date: Mon, 31 Jul 2023 18:30:29 +0000
+Message-ID: <245772.c1658933609@nixpkgs.nixlore.dev>
+In-Reply-To: <245772@nixpkgs.nixlore.dev>
+References: <245772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245919#discussion_r1279707932
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245772#issuecomment-1658933609
+X-GitHub-Login: denisrosca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-> @@ -5,13 +5,13 @@ buildGoModule rec {
-> [...]
-> -    owner  = "tilt-dev";
-> -    repo   = pname;
-> -    rev    = "v${version}";
-> -    sha256 = "sha256-3CRE+gpifV3MHyKdiiHmGwGre0ne3IjheYH0r6NMKY8=";
-> +    owner = "tilt-dev";
-> +    repo  = pname;
-> +    rev   = "v${version}";
-> +    hash  = "sha256-TNZE335tH50E96yJzD26U+JbVxjU746Wa/8YDGHFeto=";
+Same issue here.
 
-```suggestion
-    owner = "tilt-dev";
-    repo = pname;
-    rev = "v${version}";
-    hash = "sha256-TNZE335tH50E96yJzD26U+JbVxjU746Wa/8YDGHFeto=";
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.1.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 ```
