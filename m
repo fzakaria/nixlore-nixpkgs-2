@@ -1,15 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update nodePackages.vscode-*-languageserver
-Date: Wed, 05 Jul 2023 01:23:37 +0000
-Message-ID: <138301.closed.1688520217@nixpkgs.nixlore.dev>
-In-Reply-To: <138301@nixpkgs.nixlore.dev>
-References: <138301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: make configuration composable
+Date: Mon, 31 Jul 2023 04:15:19 +0000
+Message-ID: <138086.closed.1690776919@nixpkgs.nixlore.dev>
+In-Reply-To: <138086@nixpkgs.nixlore.dev>
+References: <138086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138301
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138086
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
