@@ -1,37 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't set multiple targets with Btrbk
-Date: Mon, 31 Jul 2023 09:57:34 +0000
-Message-ID: <241662.c1658054519@nixpkgs.nixlore.dev>
-In-Reply-To: <241662@nixpkgs.nixlore.dev>
-References: <241662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix outdated contributing to documentation
+Date: Mon, 31 Jul 2023 13:58:27 +0000
+Message-ID: <241656.c1658428860@nixpkgs.nixlore.dev>
+In-Reply-To: <241656@nixpkgs.nixlore.dev>
+References: <241656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241662#issuecomment-1658054519
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241656#issuecomment-1658428860
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to reemphasize that `volume`, `subvolume` and `target` are subsections, "eating" multiple options below as its own children, instead of an option in the raw config file. This is explicitly mentioned in [`btrbk.conf(5)`](https://digint.ch/btrbk/doc/btrbk.conf.5.html). But in Nix, defs in attrsets are position-independent, so we define this sections-subsection-option relationship as nested ones to match its logical meaning.
+@jtojnar and @pennae: Thank you for your comments! I created a tracking issue (https://github.com/NixOS/nixpkgs/issues/246357) to have a better overview of what would be required to properly reference the syntax supported by `nixos-render-docs`.
 
-Probably you want:
+I had in mind both keeping your feedback and preventing this PR from staying open for too long. Taking smaller steps already improves the situation we are currently in.
 
-```nix
-{
-  onCalendar = "hourly";
-  settings = {
-    snapshot_create       = "onchange";
-    snapshot_preserve     = "24h 14d 12w *m";
-    snapshot_preserve_min = "1h";
-    target_preserve       = "24h 14d 12w *m";
-    target_preserve_min   = "1h";
-    subvolume."/mnt/btrbk-d/d" = {
-      snapshot_dir = "/mnt/btrbk-d/snaps";
-      target."/mnt/back1/snaps" = {}; # In case of no sub-options.
-      target."/mnt/back2/snaps" = {};
-    };
-  };
-}
-```
-
-Typically btrbk also need a top-level `volume` including every subvolumes inside. But I guess you do not have a btrfs root and only mount them in `/mnt`. Probably omitting `volume` also works but I'm not sure.
+Please add further comments as you see fit in the issue. Without going too deep yet into what's supported, it was not obvious how the list of currently documented features maps into `nixos-render-docs` source code. I'll deal with it as I document syntax features.
