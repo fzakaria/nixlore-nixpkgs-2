@@ -1,29 +1,32 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMavenPackage: refactor
-Date: Mon, 31 Jul 2023 20:38:48 +0000
-Message-ID: <246393.rc1279856810@nixpkgs.nixlore.dev>
-In-Reply-To: <246393.rc1279847322@nixpkgs.nixlore.dev>
-References: <246393@nixpkgs.nixlore.dev> <246393.rc1279847322@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_threema-desktop_1.2.27=E2=86=92_1.2.31?=
+Date: Mon, 31 Jul 2023 20:40:05 +0000
+Message-ID: <246431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246393#discussion_r1279856810
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246431
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-> @@ -53,4 +60,8 @@ stdenv.mkDerivation (rec {
->  
->      runHook postBuild
->    '';
-> -} // builtins.removeAttrs args [ "mvnFetchExtraArgs" ])
-> +
-> +  meta = args.meta or { } // {
-> +    platforms = args.meta.platforms or maven.meta.platforms;
+- Package name: threema-desktop
+- Latest released version: 1.2.31
 
-As i see you successfully built packages with maven on `aarch64-darwin`, which we wrap with `jdk` and is itself a java application. Could you see if you can run any of these built packages on `aarch64-darwin`? As it seems strange they would even be built with how `meta.platforms` is set in `openjdk`.
+- Current version on the unstable channel: 1.2.27
+- Current version on the stable/release channel: 1.2.27
 
-https://github.com/NixOS/nixpkgs/blob/30464bb5c54d8c706443f433db6777284b8a99d2/pkgs/development/tools/build-managers/apache-maven/default.nix#L30-L31
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Might be sandbox related? I am not sure how nix works on darwin.
+**Notify maintainers**
+
+@WolfangAukang  @saltrocks You commented [here](https://github.com/NixOS/nixpkgs/blob/391e8db1f06c3f74c2d313a73135515023af3993/pkgs/applications/networking/instant-messengers/threema-desktop/default.nix#L9C1-L10) that you are waiting for threema to populate their releases on GitHub with the current workaround being to upload the binaries to web.archive.org.
+
+Their releases seem to be there now, at least here are all the versions listed under `tags`: https://github.com/threema-ch/threema-web-electron/tags
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246431
