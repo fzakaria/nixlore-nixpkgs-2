@@ -1,27 +1,19 @@
-From: "justinlime" <justinlime@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] farge: fix dependencies & font issue
-Date: Mon, 31 Jul 2023 22:30:18 +0000
-Message-ID: <246444.rc1279946345@nixpkgs.nixlore.dev>
-In-Reply-To: <246444.rc1279941222@nixpkgs.nixlore.dev>
-References: <246444@nixpkgs.nixlore.dev> <246444.rc1279941222@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jul 2023 22:31:48 +0000
+Message-ID: <246444.r1555898182@nixpkgs.nixlore.dev>
+In-Reply-To: <246444@nixpkgs.nixlore.dev>
+References: <246444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246444#discussion_r1279946345
-X-GitHub-Login: justinlime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246444#pullrequestreview-1555898182
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/farge/default.nix b/pkgs/tools/misc/farge/default.nix
-> @@ -24,14 +25,24 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  # Ensure the following programs are found within $PATH
-> +  wrapperPath = with lib; makeBinPath ([
-> +    bc
-> +    feh
-> +    #Needed to fix convert: unable to read font `(null)' @ error/annotate.c/RenderFreetype issue
-> +    (imagemagick.override { ghostscriptSupport = true;})
-> +    libnotify #Needed for the notify-send function call from the script
-> +  ]++ lib.optionals waylandSupport [ grim slurp wl-clipboard ]
+Approved.
 
-Done
+LGTM
+
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>
