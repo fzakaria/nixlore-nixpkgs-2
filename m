@@ -1,51 +1,76 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hedgedoc: 1.9.8 -> 1.9.9 (#246259)
-Date: Mon, 31 Jul 2023 09:58:06 +0000
-Message-ID: <246327.patch.2c5e0e57c265@nixpkgs.nixlore.dev>
-In-Reply-To: <246327@nixpkgs.nixlore.dev>
-References: <246327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] espup: init at 0.4.1
+Date: Mon, 31 Jul 2023 09:58:13 +0000
+Message-ID: <246087.r1554406669@nixpkgs.nixlore.dev>
+In-Reply-To: <246087@nixpkgs.nixlore.dev>
+References: <246087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246327/commits/2c5e0e57c2651c40d8fb8e446894382f5948c2ea
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246087#pullrequestreview-1554406669
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hedgedoc.org/releases/1.9.9/
-https://github.com/hedgedoc/hedgedoc/security/advisories/GHSA-7494-7hcf-vxpg
+Changes requested.
 
-Fixes: CVE-2023-38487
----
- pkgs/servers/web-apps/hedgedoc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi !
 
-diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-index a65243cee534..db2af919a02b 100644
---- a/pkgs/servers/web-apps/hedgedoc/default.nix
-+++ b/pkgs/servers/web-apps/hedgedoc/default.nix
-@@ -11,13 +11,13 @@
- }:
- 
- let
--  version = "1.9.8";
-+  version = "1.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "hedgedoc";
-     repo = "hedgedoc";
-     rev = version;
--    hash = "sha256-gp1TeYHwH7ffaSMifdURb2p+U8u6Xs4JU4b4qACEIDw=";
-+    hash = "sha256-6eKTgEZ+YLoSmPQWBS95fJ+ioIxeTVlT+moqslByPPw=";
-   };
- 
-   # we cannot use fetchYarnDeps because that doesn't support yarn 2/berry lockfiles
-@@ -42,7 +42,7 @@ let
-     '';
- 
-     outputHashMode = "recursive";
--    outputHash = "sha256-/jsBFGH/rYSovidmvIf7xpuHpxdW8QFYC08PNi38LH8=";
-+    outputHash = "sha256-Ga+tl4oZlum43tdfez1oWGMHZAfyePGl47S+9NRRvW8=";
-   };
- 
- in stdenv.mkDerivation {
+Thanks for your first contribution to the Nix project!
+
+I used a tool to generate the nix file for the `espup` project and there are differences, could you please check it out and do the necessary changes?
+
+Here's the file:
+```nix
+{ lib
+, rustPlatform
+, fetchFromGitHub
+, pkg-config
+, bzip2
+, openssl
+, xz
+, zstd
+, stdenv
+, darwin
+}:
+
+rustPlatform.buildRustPackage rec {
+  pname = "espup";
+  version = "0.4.1";
+
+  src = fetchFromGitHub {
+    owner = "esp-rs";
+    repo = "espup";
+    rev = "v${version}";
+    hash = "sha256-gzM+RT4Rt+LaYk7CwYUTIMci8DDI0y3+7y+N2yKRDOc=";
+  };
+
+  cargoHash = "sha256-GYhF6VDBAieZbu4x9EiQVVJkmx0aRYK0xwGGP0nuVGc=";
+
+  nativeBuildInputs = [
+    pkg-config
+  ];
+
+  buildInputs = [
+    bzip2
+    openssl
+    xz
+    zstd
+  ] ++ lib.optionals stdenv.isDarwin [
+    darwin.apple_sdk.frameworks.Security
+  ];
+
+  env = {
+    OPENSSL_NO_VENDOR = true;
+    ZSTD_SYS_USE_PKG_CONFIG = true;
+  };
+
+  meta = with lib; {
+    description = "Tool for installing and maintaining Espressif Rust ecosystem";
+    homepage = "https://github.com/esp-rs/espup/";
+    license = with licenses; [ asl20 mit ];
+    maintainers = with maintainers; [ ];
+  };
+}
+```
+To generate the file on your computer, run: `nix run nixpkgs#nix-init -- -u https://github.com/esp-rs/espup/`
