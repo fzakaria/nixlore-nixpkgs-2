@@ -1,41 +1,55 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dtrx: 8.5.1 -> 8.5.3
-Date: Mon, 31 Jul 2023 01:44:56 +0000
-Message-ID: <246282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dtrx: 8.5.1 -> 8.5.3
+Date: Mon, 31 Jul 2023 01:44:57 +0000
+Message-ID: <246282.patch.eba9bbc251db@nixpkgs.nixlore.dev>
+In-Reply-To: <246282@nixpkgs.nixlore.dev>
+References: <246282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246282/commits/eba9bbc251db942ae27f87824cae643b5f3198c2
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-upstream changelog: <https://github.com/dtrx-py/dtrx/compare/8.5.1...8.5.3>
-- Send stdout to /dev/null unless it is needed (issue 43)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246282
-base-commit: b7b9f11c8985628c7bd5d04b70b864b9ce99507f
+ pkgs/tools/compression/dtrx/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/compression/dtrx/default.nix b/pkgs/tools/compression/dtrx/default.nix
+index ae736f18026d..83035fe26e20 100644
+--- a/pkgs/tools/compression/dtrx/default.nix
++++ b/pkgs/tools/compression/dtrx/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, gitUpdater
+ , python3Packages
+ , gnutar
+ , unzip
+@@ -21,13 +22,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "dtrx";
+-  version = "8.5.1";
++  version = "8.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "dtrx-py";
+     repo = "dtrx";
+-    rev = "refs/tags/${version}";
+-    sha256 = "sha256-KOHafmvl17IABlcBuE7isHVCIYRbA68Dna6rgiiWlkQ=";
++    rev = version;
++    sha256 = "sha256-LB3F6jcqQPRsjFO4L2fPAPnacDAdtcaadgGbwXA9LAw=";
+   };
+ 
+   postInstall =
+@@ -43,6 +44,8 @@ python3Packages.buildPythonApplication rec {
+ 
+   nativeBuildInputs = [ python3Packages.invoke ];
+ 
++  passthru.updateScript = gitUpdater { };
++
+   meta = with lib; {
+     description = "Do The Right Extraction: A tool for taking the hassle out of extracting archives";
+     homepage = "https://github.com/dtrx-py/dtrx";
