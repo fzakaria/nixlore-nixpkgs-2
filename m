@@ -1,27 +1,21 @@
-From: "jammus" <jammus@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jellyfin: add data dir options
-Date: Sun, 30 Jul 2023 09:13:48 +0000
-Message-ID: <233617.rc1278536483@nixpkgs.nixlore.dev>
-In-Reply-To: <233617.rc1262186644@nixpkgs.nixlore.dev>
-References: <233617@nixpkgs.nixlore.dev> <233617.rc1262186644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-ipmi-exporter: allow AF_UNIX address family
+Date: Mon, 31 Jul 2023 11:56:48 +0000
+Message-ID: <233659.r1554598595@nixpkgs.nixlore.dev>
+In-Reply-To: <233659@nixpkgs.nixlore.dev>
+References: <233659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233617#discussion_r1278536483
-X-GitHub-Login: jammus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233659#pullrequestreview-1554598595
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-> @@ -31,6 +31,22 @@ in
-> [...]
-> +        '';
-> +      };
-> +
-> +      cacheDir = mkOption {
-> +        type = types.path;
-> +        default = "/var/cache/jellyfin";
-> +        description = lib.mdDoc ''
-> +          Jellyfin cache data directory.
+Approved.
 
-I think it's ok to keep these explicitly set here with the hardcoded 'jellyfin' in the name. We don't want the defaults to accidentally change as that will break existing setups. Most other services I see (eg postgresql) use the repeated names rather than abstracting it out to another variable
+Just to have this documented: even though the address families `AF_INET*` are duplicated by this in the resulting service section, I think this is fine because it doesn't cause any issues. However, if anywhere I think it should be fixed at the exporter module level where the default families are added, which is definitely out of scope here.
+
+Thanks for the fix :+1:
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
