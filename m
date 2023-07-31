@@ -1,45 +1,29 @@
-From: "figsoda" <figsoda@pm.me>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sagoin: 0.2.2 -> 0.2.3
-Date: Mon, 31 Jul 2023 20:53:37 +0000
-Message-ID: <246437.patch.062b74570409@nixpkgs.nixlore.dev>
-In-Reply-To: <246437@nixpkgs.nixlore.dev>
-References: <246437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMavenPackage: refactor
+Date: Mon, 31 Jul 2023 20:54:58 +0000
+Message-ID: <246393.rc1279869750@nixpkgs.nixlore.dev>
+In-Reply-To: <246393.rc1279847322@nixpkgs.nixlore.dev>
+References: <246393@nixpkgs.nixlore.dev> <246393.rc1279847322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246437/commits/062b745704093f27ec938c8df6dc9c7f00ae8034
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246393#discussion_r1279869750
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/figsoda/sagoin/compare/v0.2.2...v0.2.3
+> diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+> @@ -53,4 +60,8 @@ stdenv.mkDerivation (rec {
+>  
+>      runHook postBuild
+>    '';
+> -} // builtins.removeAttrs args [ "mvnFetchExtraArgs" ])
+> +
+> +  meta = args.meta or { } // {
+> +    platforms = args.meta.platforms or maven.meta.platforms;
 
-Changelog: https://github.com/figsoda/sagoin/blob/v0.2.3/CHANGELOG.md
----
- pkgs/tools/misc/sagoin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+But then, any tool like `maven` being set to `lib.platforms.unix` will still build `jdk` for all `.unix` platforms inside hydra that it supports (from my understanding) as part of its build step...
 
-diff --git a/pkgs/tools/misc/sagoin/default.nix b/pkgs/tools/misc/sagoin/default.nix
-index 682b2cbb56f5..7e6d3e26bd03 100644
---- a/pkgs/tools/misc/sagoin/default.nix
-+++ b/pkgs/tools/misc/sagoin/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sagoin";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "figsoda";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-bhBC7Cblw8vmP4BalYv2DMRQWPK2AELb8Ia9PSeWcXE=";
-+    hash = "sha256-/WNUDlJxxUGAtykX44A9EqMdBNwVKsGkPnq9pATmLEQ=";
-   };
- 
--  cargoHash = "sha256-1XcI2LUo6xOs6bJDXKVDqMangH2dq2E6fNokuSDzpK0=";
-+  cargoHash = "sha256-YGQZR5n71srD/8QrBUOoEe72nPm0cwgk5zrzoXy2Hx0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I am not really sure what is going on there. Seeing as @edwtjo is the only maintainer listed for `openjdk` now, and [they have not commited to openjdk inside nixpkgs since 2016](https://github.com/NixOS/nixpkgs/commits/8c588942d0017a86a4b162c9681d2194248b322b/pkgs/development/compilers/openjdk?author=edwtjo), there might not be a good straight answer to find without some digging.
+
+But if you (@edwtjo) know anything, please do feel free to share wisdom.
