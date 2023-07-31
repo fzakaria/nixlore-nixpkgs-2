@@ -1,15 +1,27 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-software-center: init at 0.1.2
-Date: Mon, 31 Jul 2023 15:38:56 +0000
-Message-ID: <246216.closed.1690817936@nixpkgs.nixlore.dev>
-In-Reply-To: <246216@nixpkgs.nixlore.dev>
-References: <246216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournalpp: 1.1.3 -> 1.2.0
+Date: Mon, 31 Jul 2023 15:41:40 +0000
+Message-ID: <246281.rc1279502179@nixpkgs.nixlore.dev>
+In-Reply-To: <246281.rc1278921198@nixpkgs.nixlore.dev>
+References: <246281@nixpkgs.nixlore.dev> <246281.rc1278921198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246216
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246281#discussion_r1279502179
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+> @@ -23,18 +24,20 @@
+> [...]
+> +    sha256 = "sha256-0xsNfnKdGl34qeN0KZbII9w6PzC1HvvO7mtlNlRvUqQ=";
+>    };
+>  
+>    nativeBuildInputs = [ cmake gettext pkg-config wrapGAppsHook ];
+>    buildInputs =
+> -    [ glib
+> +    [
+> +      alsaLib
+
+Ofborg complains if you don't change this
