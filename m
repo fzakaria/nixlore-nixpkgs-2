@@ -1,40 +1,36 @@
-From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
+From: "Jeremiah S" <owner@arouzing.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lemurs: init at 0.3.1
-Date: Mon, 31 Jul 2023 03:13:51 +0000
-Message-ID: <246287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jeremiahs
+Date: Mon, 31 Jul 2023 03:13:52 +0000
+Message-ID: <246287.patch.26a11bdc9056@nixpkgs.nixlore.dev>
+In-Reply-To: <246287@nixpkgs.nixlore.dev>
+References: <246287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246287/commits/26a11bdc905685fcbfb526965a67a70ac6e15809
 X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds lemurs, a tty based display manager. I have tested it runs and accepts inputs.
-This resolves #246035
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246287
-base-commit: 1d11f5e3da00c2079ce3736dc5dd590528e51a03
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f76eba52da23..2db15558de53 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7724,6 +7724,13 @@
+     githubId = 1608697;
+     name = "Jens Binkert";
+   };
++  jeremiahs = {
++    email = "jeremiah@secrist.xyz";
++    github = "JeremiahSecrist";
++    githubId = 26032621;
++    matrix = "@jeremiahs:matrix.org";
++    name = "Jeremiah Secrist";
++  };
+   jeremyschlatter = {
+     email = "github@jeremyschlatter.com";
+     github = "jeremyschlatter";
