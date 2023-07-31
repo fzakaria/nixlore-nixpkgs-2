@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dje4321" <dje4321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.38.0 -> 1.0.1
-Date: Mon, 31 Jul 2023 11:38:09 +0000
-Message-ID: <246188.merged.1690803489@nixpkgs.nixlore.dev>
-In-Reply-To: <246188@nixpkgs.nixlore.dev>
-References: <246188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/kernel: Added optional support for consoleLogLevel
+Date: Mon, 31 Jul 2023 11:39:15 +0000
+Message-ID: <246290.closed.1690803555@nixpkgs.nixlore.dev>
+In-Reply-To: <246290@nixpkgs.nixlore.dev>
+References: <246290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246188
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246290
+X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d117d7ad5d590991d23ccc7bd88c4e627cccf17.
+Closed without merging.
