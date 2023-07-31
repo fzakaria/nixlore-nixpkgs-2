@@ -1,54 +1,41 @@
-From: "frobware" <frobware@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
-Date: Mon, 31 Jul 2023 20:30:05 +0000
-Message-ID: <246203.c1659118732@nixpkgs.nixlore.dev>
-In-Reply-To: <246203@nixpkgs.nixlore.dev>
-References: <246203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zx: use buildNpmPackage
+Date: Mon, 31 Jul 2023 20:30:21 +0000
+Message-ID: <246423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#issuecomment-1659118732
-X-GitHub-Login: frobware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246423
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW, `nix build 'github:adisbladis/nixpkgs/emacs29#emacs'` succeeds for me on `aarch64-darwin`, including normal startup afterwards. So not sure where the reference above about failures on this arch came from.
+## Description of changes
+See https://github.com/NixOS/nixpkgs/issues/229475
 
-Built first time for me on `aarch64-darwin` too:
+## Things done
 
-```
-% uname -a
-Darwin mba 22.6.0 Darwin Kernel Version 22.6.0: Wed Jul  5 22:22:52 PDT 2023; root:xnu-8796.141.3~6/RELEASE_ARM64_T8103 arm64 arm Darwin
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-% nix build 'github:adisbladis/nixpkgs/emacs29#emacs' |& nom
+cc @hlolli who originally packaged it in https://github.com/NixOS/nixpkgs/pull/127787
 
-% ./result/bin/emacs-29.1 --batch --eval '(progn (princ system-configuration-options) (kill-emacs))'
-
---prefix=/nix/store/vasvsppn4zsziwr4hfmpnsajjck8sgms-emacs-29.1 --disable-build-details --with-modules --disable-ns-self-contained --with-ns --with-native-compilation --with-tree-sitter
-```
-
-I also rebuilt all my packages via:
-
-```elisp
-(defun aim/elpaca-native-comp-rebuild ()
-  "native-compile ~/.emacs/elpaca/builds"
-  (interactive)
-  (setq native-comp-async-jobs-number 8)
-  (native-compile-async (expand-file-name "elpaca/builds" user-emacs-directory) 'recursively))
-```
-
-```console
-% ls -trl ~/.emacs.d/eln-cache
-total 0
-drwxr-xr-x 292 aim staff  9344 May  7 23:55 28.2-3de7ef76
-drwxr-xr-x 292 aim staff  9344 May 15 11:08 28.2-40f6d145
-drwxr-xr-x   5 aim staff   160 Jun  3 22:25 28.2-7ae05b16
-drwxr-xr-x 298 aim staff  9536 Jun  3 23:03 28_3-881844cb
-drwxr-xr-x  14 aim staff   448 Jun 19 18:16 28.2-6b9b9b29
-drwxr-xr-x 305 aim staff  9760 Jul 25 20:34 29_0_91-4e517c6d
-drwxr-xr-x 389 aim staff 12448 Jul 29 10:52 29_1-419c4759
-drwxr-xr-x 456 aim staff 14592 Jul 30 18:50 29.0.92-9315583a
-drwxr-xr-x 265 aim staff  8480 Jul 31 21:24 29.1-736645da
-```
-
-and running the newly built emacs-29.1 for 10 minutes or so seems fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246423
+base-commit: 1da4ff5585c5c2d64ae3f8561486ec8c405dfd9e
