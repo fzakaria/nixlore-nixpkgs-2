@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiopvpc: 4.2.1 -> 4.2.2
-Date: Mon, 31 Jul 2023 16:15:00 +0000
-Message-ID: <246378.patch.930080b04ece@nixpkgs.nixlore.dev>
-In-Reply-To: <246378@nixpkgs.nixlore.dev>
-References: <246378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xsimd: 9.0.1 -> 11.1.0
+Date: Mon, 31 Jul 2023 16:16:29 +0000
+Message-ID: <246200.c1658709839@nixpkgs.nixlore.dev>
+In-Reply-To: <246200@nixpkgs.nixlore.dev>
+References: <246200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246378/commits/930080b04eceda49805a9250dfc66169d8cb9bda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246200#issuecomment-1658709839
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiopvpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> If you upgrade `xsimd` to 11.0 the problem should disappear.
 
-diff --git a/pkgs/development/python-modules/aiopvpc/default.nix b/pkgs/development/python-modules/aiopvpc/default.nix
-index e4afdbadbfa5..602128265fdc 100644
---- a/pkgs/development/python-modules/aiopvpc/default.nix
-+++ b/pkgs/development/python-modules/aiopvpc/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiopvpc";
--  version = "4.2.1";
-+  version = "4.2.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "azogue";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gfF/SFfiZgkWH0cQZF3hxEp6xxRi46nfDBB23Gerv5g=";
-+    hash = "sha256-k02lNjFjOcMfHa1jLJlMFUOOVrdTrACNoEXDSZ693K8=";
-   };
- 
-   postPatch = ''
+@rgommers: unfortunately this PR did not make the scipy error go away for me on x86 (lines with `exp10`).
+
+We could try with CI as well
+@ofBorg build python3.pkgs.scipy
