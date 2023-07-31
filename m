@@ -1,23 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-roborock: 0.30.2 -> 0.30.3
-Date: Mon, 31 Jul 2023 20:15:02 +0000
-Message-ID: <246411.c1659067104@nixpkgs.nixlore.dev>
-In-Reply-To: <246411@nixpkgs.nixlore.dev>
-References: <246411@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_vscode-extensions.usernamehw.errorlens_3.8.0_?= =?utf-8?q?=E2=86=92_3.12.0?=
+Date: Mon, 31 Jul 2023 20:16:02 +0000
+Message-ID: <246415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246411#issuecomment-1659067104
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246415
+X-GitHub-Login: yoav-lavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246411` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: vscode-extensions.usernamehw.errorlens
+- Latest released version: 3.12.0
+- Current version on the unstable channel: 3.8.0
+- Current version on the stable/release channel: 3.8.0
 
-  5 packages built:
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-- home-assistant-component-tests.roborock
-- python310Packages.python-roborock
-- python310Packages.python-roborock.dist
-- python311Packages.python-roborock
-- python311Packages.python-roborock.dist
+**Notify maintainers**
+
+@ImGabe
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246415
