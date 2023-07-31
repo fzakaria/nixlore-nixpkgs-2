@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: 1.9.8 -> 1.9.9
-Date: Mon, 31 Jul 2023 09:48:58 +0000
-Message-ID: <246259.c1658042231@nixpkgs.nixlore.dev>
-In-Reply-To: <246259@nixpkgs.nixlore.dev>
-References: <246259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.64.0 -> 0.64.2
+Date: Mon, 31 Jul 2023 09:51:03 +0000
+Message-ID: <246245.r1554392313@nixpkgs.nixlore.dev>
+In-Reply-To: <246245@nixpkgs.nixlore.dev>
+References: <246245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246259#issuecomment-1658042231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246245#pullrequestreview-1554392313
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Proposal for a better commit message:
+Approved.
 
-I try to remember that for the next time.
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
