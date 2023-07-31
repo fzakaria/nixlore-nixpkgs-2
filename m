@@ -1,82 +1,125 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.xdoctest: init at 1.1.1
-Date: Mon, 31 Jul 2023 01:31:51 +0000
-Message-ID: <246279.patch.04e63c56ae31@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.fastf1: init at 3.0.7
+Date: Mon, 31 Jul 2023 01:31:52 +0000
+Message-ID: <246279.patch.a48dc43113c8@nixpkgs.nixlore.dev>
 In-Reply-To: <246279@nixpkgs.nixlore.dev>
 References: <246279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246279/commits/04e63c56ae318469329f4316dc8d7c1376f25643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246279/commits/a48dc43113c8841fe77768980ba70db413edfe63
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xdoctest/default.nix       | 43 +++++++++++++++++++
+ .../python-modules/fastf1/default.nix         | 86 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/xdoctest/default.nix
+ 2 files changed, 88 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastf1/default.nix
 
-diff --git a/pkgs/development/python-modules/xdoctest/default.nix b/pkgs/development/python-modules/xdoctest/default.nix
+diff --git a/pkgs/development/python-modules/fastf1/default.nix b/pkgs/development/python-modules/fastf1/default.nix
 new file mode 100644
-index 000000000000..4e3beff84d20
+index 000000000000..1bd097fd9cd2
 --- /dev/null
-+++ b/pkgs/development/python-modules/xdoctest/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/fastf1/default.nix
+@@ -0,0 +1,86 @@
 +{ lib
++, stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, pythonOlder
-+, six
++, matplotlib
++, numpy
++, pandas
++, python-dateutil
++, requests
++, requests-cache
++, scipy
++, thefuzz
++, timple
++, websockets
 +, pytestCheckHook
++, pytest-mpl
++, pytest-xdist
++, requests-mock
++, xdoctest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xdoctest";
-+  version = "1.1.1";
++  pname = "fastf1";
++  version = "3.0.7";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "2eac8131bdcdf2781b4e5a62d6de87f044b730cc8db8af142a51bb29c245e779";
++  src = fetchFromGitHub {
++    owner = "theOehrly";
++    repo = "Fast-F1";
++    rev = "v${version}";
++    hash = "sha256-DsGhbCi5H3Z/SX6JBxLzrXP53IUqM2fxZTguWdrjVCA=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    six
++    matplotlib
++    numpy
++    pandas
++    python-dateutil
++    requests
++    requests-cache
++    scipy
++    thefuzz
++    timple
++    websockets
 +  ];
 +
-+  pythonImportCheck = [ "xdoctest" ];
++  pythonImportsCheck = [
++  "fastf1"
++  "fastf1.ergast"
++  "fastf1.livetiming"
++  "fastf1.signalr_aio"
++  "fastf1.signalr_aio.events"
++  "fastf1.signalr_aio.hubs"
++  "fastf1.signalr_aio.transports"
++  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
++  checkInputs = [
++    pytest-mpl
++    pytest-xdist
++    requests-mock
++    xdoctest
++  ];
++
 +  preCheck = ''
 +    export HOME=$(mktemp -d);
++    mkdir test_cache
++    # Needed for doctests
++    mkdir -p $HOME/${if stdenv.isDarwin then "Library/Caches" else ".cache/fastf1"}/fastf1;
 +  '';
 +
-+  disabledTests = [
-+    # `xdoctest` executable is not found
-+    "test_xdoc_console_script"
++  disabledTestPaths = [
++    # Tests fail due to small differences in font rendering in images
++    "fastf1/tests/test_example_plots.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A rewrite of the builtin doctest module";
-+    homepage = "https://github.com/Erotemic/xdoctest";
-+    license = licenses.asl20;
++    description = "Wrapper library for F1 data and telemetry API with additional data processing capabilities";
++    homepage = "https://github.com/theOehrly/Fast-F1";
++    license = licenses.mit;
 +    maintainers = [ maintainers.malo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f04817bebe3..df0ecd42b08b 100644
+index df0ecd42b08b..029675349a19 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13639,6 +13639,8 @@ self: super: with self; {
+@@ -3614,6 +3614,8 @@ self: super: with self; {
  
-   xdis = callPackage ../development/python-modules/xdis { };
+   faster-whisper = callPackage ../development/python-modules/faster-whisper { };
  
-+  xdoctest = callPackage ../development/python-modules/xdoctest { };
++  fastf1 = callPackage ../development/python-modules/fastf1 { };
 +
-   xdot = callPackage ../development/python-modules/xdot {
-     inherit (pkgs) graphviz;
-   };
+   fastimport = callPackage ../development/python-modules/fastimport { };
+ 
+   fastjet = toPythonModule (pkgs.fastjet.override {
