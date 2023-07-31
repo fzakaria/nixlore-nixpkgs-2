@@ -1,41 +1,20 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 4.1.5 -> 4.1.6
-Date: Mon, 31 Jul 2023 12:46:19 +0000
-Message-ID: <246348.patch.4fcec4e0769c@nixpkgs.nixlore.dev>
-In-Reply-To: <246348@nixpkgs.nixlore.dev>
-References: <246348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offpunk: 1.9.2 -> 1.10
+Date: Mon, 31 Jul 2023 12:56:01 +0000
+Message-ID: <246347.c1658322129@nixpkgs.nixlore.dev>
+In-Reply-To: <246347@nixpkgs.nixlore.dev>
+References: <246347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246348/commits/4fcec4e0769c2f5845ef43e0fd4baaa5f2357538
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246347#issuecomment-1658322129
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mastodon/source.nix  | 4 ++--
- pkgs/servers/mastodon/version.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 246347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 0d0656c3a39a..4456dff25bbe 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -3,8 +3,8 @@
-   src = fetchFromGitHub {
-     owner = "mastodon";
-     repo = "mastodon";
--    rev = "v4.1.5";
--    hash = "sha256-1bWrKcw+EQyu7WBujR5sptiUOjbhJvIM76h9jcX24jw=";
-+    rev = "v4.1.6";
-+    hash = "sha256-UjTN9vEuZX9tDeHnW41TEZtnchNu2IOleHPisrv18Qk=";
-   };
- in applyPatches {
-   inherit src;
-diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
-index 6240cd822c75..9b1e0114f7ed 100644
---- a/pkgs/servers/mastodon/version.nix
-+++ b/pkgs/servers/mastodon/version.nix
-@@ -1 +1 @@
--"4.1.5"
-+"4.1.6"
+  2 packages built:
+
+- offpunk
+- offpunk.dist
