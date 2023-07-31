@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iio-sensor-proxy: 3.0 -> 3.5, cleanup
-Date: Mon, 31 Jul 2023 19:01:13 +0000
-Message-ID: <245773.merged.1690830073@nixpkgs.nixlore.dev>
-In-Reply-To: <245773@nixpkgs.nixlore.dev>
-References: <245773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] farge: init at 1.0.9
+Date: Mon, 31 Jul 2023 19:03:36 +0000
+Message-ID: <246010.merged.1690830216@nixpkgs.nixlore.dev>
+In-Reply-To: <246010@nixpkgs.nixlore.dev>
+References: <246010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245773
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246010
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7cff68f65c6f8fe79b1ffc162ec0945e5230981.
+Merged into master as 0decdf318dd53790a3850279ca074cfa6d8c3454.
