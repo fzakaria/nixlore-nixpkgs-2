@@ -1,17 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3d: 5.4.4 -> 5.5.1
-Date: Mon, 31 Jul 2023 09:54:50 +0000
-Message-ID: <246131.r1554399163@nixpkgs.nixlore.dev>
-In-Reply-To: <246131@nixpkgs.nixlore.dev>
-References: <246131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speedtest-exporter: Remove
+Date: Mon, 31 Jul 2023 09:56:10 +0000
+Message-ID: <246320.c1658052456@nixpkgs.nixlore.dev>
+In-Reply-To: <246320@nixpkgs.nixlore.dev>
+References: <246320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246131#pullrequestreview-1554399163
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246320#issuecomment-1658052456
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Closes #233062
+> 
+> I disagree. That issue is about having a better/maintained exporter, this PR doesn't do that. I guess you can say "Ref #ISSUE" instead?
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+agreed. Fixed.
