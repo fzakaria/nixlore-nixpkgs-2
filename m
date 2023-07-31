@@ -1,39 +1,76 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trzsz-go: init at 1.1.5
-Date: Mon, 31 Jul 2023 13:39:44 +0000
-Message-ID: <246356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trzsz-go: init at 1.1.5
+Date: Mon, 31 Jul 2023 13:39:45 +0000
+Message-ID: <246356.patch.0203b73fdc54@nixpkgs.nixlore.dev>
+In-Reply-To: <246356@nixpkgs.nixlore.dev>
+References: <246356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246356/commits/0203b73fdc542f3c9d117f65ed37cb95a3842dfb
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-https://trzsz.github.io/go
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246356
-base-commit: 380f998fe832752b9514b7227faee5e6c69211ed
+ pkgs/tools/networking/trzsz-go/default.nix | 37 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/networking/trzsz-go/default.nix
+
+diff --git a/pkgs/tools/networking/trzsz-go/default.nix b/pkgs/tools/networking/trzsz-go/default.nix
+new file mode 100644
+index 000000000000..b79d298e1fad
+--- /dev/null
++++ b/pkgs/tools/networking/trzsz-go/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, makeWrapper
++, gnome
++}:
++
++buildGoModule rec {
++  pname = "trzsz-go";
++  version = "1.1.5";
++
++  src = fetchFromGitHub {
++    owner = "trzsz";
++    repo = "trzsz-go";
++    rev = "v${version}";
++    hash = "sha256-Uivb8tGiQ+5RUrx1pVefZSl8EKybGLqZR+DhZp+8B7M=";
++  };
++
++  vendorHash = "sha256-kZu0q/E3NWcYGRBQNoScBm3dXLcmVNtgrZFrhvA2wps=";
++
++  ldflags = [ "-s" "-w" ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  preFixup = ''
++    wrapProgram $out/bin/trzsz \
++      --prefix PATH ":" "${lib.makeBinPath [ gnome.zenity ]}";
++  '';
++
++  meta = with lib; {
++    description = "A simple SSH file transfer tools similar to lrzsz written in Go";
++    homepage = "https://github.com/trzsz/trzsz-go";
++    mainProgram = "trzsz";
++    license = licenses.mit;
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 780b655cd1fa..deb533e3c4d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35530,6 +35530,8 @@ with pkgs;
+ 
+   trojita = libsForQt5.callPackage ../applications/networking/mailreaders/trojita { };
+ 
++  trzsz-go = callPackage ../tools/networking/trzsz-go { };
++
+   ttyper = callPackage ../applications/misc/ttyper { };
+ 
+   tuba = callPackage ../applications/misc/tuba { };
