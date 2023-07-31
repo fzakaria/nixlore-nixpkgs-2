@@ -1,110 +1,124 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/netbox: move migration into the preStart netbox.service, reindex
-Date: Mon, 31 Jul 2023 13:38:42 +0000
-Message-ID: <246354.patch.d1b0a9543db7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/tests/netbox-upgrade: init
+Date: Mon, 31 Jul 2023 13:38:43 +0000
+Message-ID: <246354.patch.de8086be4f91@nixpkgs.nixlore.dev>
 In-Reply-To: <246354@nixpkgs.nixlore.dev>
 References: <246354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246354/commits/d1b0a9543db7f64f6d443a0e8629e86ad8d68e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246354/commits/de8086be4f91bb6e6aa5be83fa3adb5a3b45fd79
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now migrations are run only on upgrade / downgrade and first start,
-which makes netbox much faster on a normal start.
-
-add the reindex for NetBox > 3.5.0, to populate the index, preventing
-empty search results.
-
-Migrations were moved out of netbox-migration.service into
-netbox.service, to prevent service dependency issues when upgrading
-NixOS.
+Test that the upgrade from NetBox 3.3 to NetBox 3.5 runs fine
 ---
- nixos/modules/services/web-apps/netbox.nix | 44 +++++++++++-----------
- 1 file changed, 22 insertions(+), 22 deletions(-)
+ nixos/tests/all-tests.nix               |  1 +
+ nixos/tests/web-apps/netbox-upgrade.nix | 85 +++++++++++++++++++++++++
+ 2 files changed, 86 insertions(+)
+ create mode 100644 nixos/tests/web-apps/netbox-upgrade.nix
 
-diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-index 67bbf1073423..5f42f42a9af9 100644
---- a/nixos/modules/services/web-apps/netbox.nix
-+++ b/nixos/modules/services/web-apps/netbox.nix
-@@ -264,40 +264,40 @@ in {
-         RestartSec = 30;
-       };
-     in {
--      netbox-migration = {
--        description = "NetBox migrations";
--        wantedBy = [ "netbox.target" ];
--
--        environment = {
--          PYTHONPATH = pkg.pythonPath;
--        };
--
--        serviceConfig = defaultServiceConfig // {
--          Type = "oneshot";
--          ExecStart = ''
--            ${pkg}/bin/netbox migrate
--          '';
--          PrivateTmp = true;
--        };
--      };
--
-       netbox = {
-         description = "NetBox WSGI Service";
-         documentation = [ "https://docs.netbox.dev/" ];
- 
-         wantedBy = [ "netbox.target" ];
- 
--        after = [ "network-online.target" "netbox-migration.service" ];
-+        after = [ "network-online.target" ];
-         wants = [ "network-online.target" ];
- 
-+        environment.PYTHONPATH = pkg.pythonPath;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9ab0bfb21f4a..b4a2512bfa1c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -519,6 +519,7 @@ in {
+   networking.scripted = handleTest ./networking.nix { networkd = false; };
+   netbox = handleTest ./web-apps/netbox.nix { inherit (pkgs) netbox; };
+   netbox_3_3 = handleTest ./web-apps/netbox.nix { netbox = pkgs.netbox_3_3; };
++  netbox-upgrade = handleTest ./web-apps/netbox-upgrade.nix {};
+   # TODO: put in networking.nix after the test becomes more complete
+   networkingProxy = handleTest ./networking-proxy.nix {};
+   nextcloud = handleTest ./nextcloud {};
+diff --git a/nixos/tests/web-apps/netbox-upgrade.nix b/nixos/tests/web-apps/netbox-upgrade.nix
+new file mode 100644
+index 000000000000..602cf8d889d4
+--- /dev/null
++++ b/nixos/tests/web-apps/netbox-upgrade.nix
+@@ -0,0 +1,85 @@
++import ../make-test-python.nix ({ lib, pkgs, ... }: let
++  oldNetbox = pkgs.netbox_3_3;
++in {
++  name = "netbox-upgrade";
 +
-         preStart = ''
-+          # On the first run, or on upgrade / downgrade, run migrations and related.
-+          # This mostly correspond to upstream NetBox's 'upgrade.sh' script.
-+          versionFile="${cfg.dataDir}/version"
++  meta = with lib.maintainers; {
++    maintainers = [ minijackson ];
++  };
 +
-+          if [[ -e "$versionFile" && "$(cat "$versionFile")" == "${cfg.package.version}" ]]; then
-+            exit 0
-+          fi
++  nodes.machine = { config, ... }: {
++    services.netbox = {
++      enable = true;
++      package = oldNetbox;
++      secretKeyFile = pkgs.writeText "secret" ''
++        abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
++      '';
++    };
 +
-+          ${pkg}/bin/netbox migrate
-           ${pkg}/bin/netbox trace_paths --no-input
-           ${pkg}/bin/netbox collectstatic --no-input
-           ${pkg}/bin/netbox remove_stale_contenttypes --no-input
-+          # TODO: remove the condition when we remove netbox_3_3
-+          ${lib.optionalString
-+            (lib.versionAtLeast cfg.package.version "3.5.0")
-+            "${pkg}/bin/netbox reindex --lazy"}
-+          ${pkg}/bin/netbox clearsessions
-+          ${pkg}/bin/netbox clearcache
++    services.nginx = {
++      enable = true;
 +
-+          echo "${cfg.package.version}" > "$versionFile"
-         '';
- 
--        environment.PYTHONPATH = pkg.pythonPath;
--
-         serviceConfig = defaultServiceConfig // {
-           ExecStart = ''
-             ${pkgs.python3Packages.gunicorn}/bin/gunicorn netbox.wsgi \
-@@ -331,7 +331,7 @@ in {
- 
-         wantedBy = [ "multi-user.target" ];
- 
--        after = [ "network-online.target" ];
-+        after = [ "network-online.target" "netbox.service" ];
-         wants = [ "network-online.target" ];
- 
-         environment.PYTHONPATH = pkg.pythonPath;
-@@ -351,7 +351,7 @@ in {
- 
-       wantedBy = [ "multi-user.target" ];
- 
--      after = [ "network-online.target" ];
-+      after = [ "network-online.target" "netbox.service" ];
-       wants = [ "network-online.target" ];
- 
-       timerConfig = {
++      recommendedProxySettings = true;
++
++      virtualHosts.netbox = {
++        default = true;
++        locations."/".proxyPass = "http://localhost:${toString config.services.netbox.port}";
++        locations."/static/".alias = "/var/lib/netbox/static/";
++      };
++    };
++
++    users.users.nginx.extraGroups = [ "netbox" ];
++
++    networking.firewall.allowedTCPPorts = [ 80 ];
++
++    specialisation.upgrade.configuration.services.netbox.package = lib.mkForce pkgs.netbox;
++  };
++
++  testScript = { nodes, ... }:
++    let
++      apiVersion = version: lib.pipe version [
++        (lib.splitString ".")
++        (lib.take 2)
++        (lib.concatStringsSep ".")
++      ];
++      oldApiVersion = apiVersion oldNetbox.version;
++      newApiVersion = apiVersion pkgs.netbox.version;
++    in
++    ''
++      start_all()
++      machine.wait_for_unit("netbox.target")
++      machine.wait_for_unit("nginx.service")
++      machine.wait_until_succeeds("journalctl --since -1m --unit netbox --grep Listening")
++
++      def api_version(headers):
++          header = [header for header in headers.splitlines() if header.startswith("API-Version:")][0]
++          return header.split()[1]
++
++      def check_api_version(version):
++          headers = machine.succeed(
++            "curl -sSfL http://localhost/api/ --head -H 'Content-Type: application/json'"
++          )
++          assert api_version(headers) == version
++
++      with subtest("NetBox version is the old one"):
++          check_api_version("${oldApiVersion}")
++
++      # Somehow, even though netbox-housekeeping.service has After=netbox.service,
++      # netbox-housekeeping.service and netbox.service still get started at the
++      # same time, making netbox-housekeeping fail (can't really do some house
++      # keeping job if the database is not correctly formed).
++      #
++      # So we don't check that the upgrade went well, we just check that
++      # netbox.service is active, and that netbox-housekeeping can be run
++      # successfully afterwards.
++      #
++      # This is not good UX, but the system should be working nonetheless.
++      machine.execute("${nodes.machine.system.build.toplevel}/specialisation/upgrade/bin/switch-to-configuration test >&2")
++
++      machine.wait_for_unit("netbox.service")
++      machine.succeed("systemctl start netbox-housekeeping.service")
++
++      with subtest("NetBox version is the new one"):
++          check_api_version("${newApiVersion}")
++    '';
++})
