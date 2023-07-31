@@ -1,19 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxysql: 2.5.3 -> 2.5.4
-Date: Mon, 31 Jul 2023 12:12:36 +0000
-Message-ID: <246154.r1554624660@nixpkgs.nixlore.dev>
-In-Reply-To: <246154@nixpkgs.nixlore.dev>
-References: <246154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.115.4 -> 0.116.0
+Date: Mon, 31 Jul 2023 12:18:27 +0000
+Message-ID: <246338.merged.1690805907@nixpkgs.nixlore.dev>
+In-Reply-To: <246338@nixpkgs.nixlore.dev>
+References: <246338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246154#pullrequestreview-1554624660
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246338
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. waiting for ofborg, but should be fine.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Merged into master as 3e730502bb46305990d7f5474dd0362ab8d834ff.
