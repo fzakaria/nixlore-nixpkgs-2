@@ -1,15 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.2.475 -> 1.3.433
-Date: Mon, 31 Jul 2023 15:59:50 +0000
-Message-ID: <246365.closed.1690819190@nixpkgs.nixlore.dev>
-In-Reply-To: <246365@nixpkgs.nixlore.dev>
-References: <246365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] libhwy: fix build on aarch64
+Date: Mon, 31 Jul 2023 16:02:26 +0000
+Message-ID: <246333.r1555204733@nixpkgs.nixlore.dev>
+In-Reply-To: <246333@nixpkgs.nixlore.dev>
+References: <246333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246365
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246333#pullrequestreview-1555204733
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
