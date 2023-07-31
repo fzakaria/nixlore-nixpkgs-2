@@ -1,125 +1,40 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.fastf1: init at 3.0.7
-Date: Mon, 31 Jul 2023 01:31:52 +0000
-Message-ID: <246279.patch.a48dc43113c8@nixpkgs.nixlore.dev>
-In-Reply-To: <246279@nixpkgs.nixlore.dev>
-References: <246279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [23.05] irrd: init at 4.3.0.post1
+Date: Mon, 31 Jul 2023 01:34:31 +0000
+Message-ID: <246280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246279/commits/a48dc43113c8841fe77768980ba70db413edfe63
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246280
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fastf1/default.nix         | 86 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 88 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastf1/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/fastf1/default.nix b/pkgs/development/python-modules/fastf1/default.nix
-new file mode 100644
-index 000000000000..1bd097fd9cd2
---- /dev/null
-+++ b/pkgs/development/python-modules/fastf1/default.nix
-@@ -0,0 +1,86 @@
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, matplotlib
-+, numpy
-+, pandas
-+, python-dateutil
-+, requests
-+, requests-cache
-+, scipy
-+, thefuzz
-+, timple
-+, websockets
-+, pytestCheckHook
-+, pytest-mpl
-+, pytest-xdist
-+, requests-mock
-+, xdoctest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fastf1";
-+  version = "3.0.7";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "theOehrly";
-+    repo = "Fast-F1";
-+    rev = "v${version}";
-+    hash = "sha256-DsGhbCi5H3Z/SX6JBxLzrXP53IUqM2fxZTguWdrjVCA=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    matplotlib
-+    numpy
-+    pandas
-+    python-dateutil
-+    requests
-+    requests-cache
-+    scipy
-+    thefuzz
-+    timple
-+    websockets
-+  ];
-+
-+  pythonImportsCheck = [
-+  "fastf1"
-+  "fastf1.ergast"
-+  "fastf1.livetiming"
-+  "fastf1.signalr_aio"
-+  "fastf1.signalr_aio.events"
-+  "fastf1.signalr_aio.hubs"
-+  "fastf1.signalr_aio.transports"
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  checkInputs = [
-+    pytest-mpl
-+    pytest-xdist
-+    requests-mock
-+    xdoctest
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d);
-+    mkdir test_cache
-+    # Needed for doctests
-+    mkdir -p $HOME/${if stdenv.isDarwin then "Library/Caches" else ".cache/fastf1"}/fastf1;
-+  '';
-+
-+  disabledTestPaths = [
-+    # Tests fail due to small differences in font rendering in images
-+    "fastf1/tests/test_example_plots.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Wrapper library for F1 data and telemetry API with additional data processing capabilities";
-+    homepage = "https://github.com/theOehrly/Fast-F1";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.malo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df0ecd42b08b..029675349a19 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3614,6 +3614,8 @@ self: super: with self; {
- 
-   faster-whisper = callPackage ../development/python-modules/faster-whisper { };
- 
-+  fastf1 = callPackage ../development/python-modules/fastf1 { };
-+
-   fastimport = callPackage ../development/python-modules/fastimport { };
- 
-   fastjet = toPythonModule (pkgs.fastjet.override {
+#243459
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246280
+base-commit: c5cdd7eec82ca13d0fc68a523fb3d3060c0f0e07
