@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] to-html: init at 0.1.4
-Date: Sun, 30 Jul 2023 16:43:48 +0000
-Message-ID: <221364.merged.1690735428@nixpkgs.nixlore.dev>
-In-Reply-To: <221364@nixpkgs.nixlore.dev>
-References: <221364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
+Date: Mon, 31 Jul 2023 17:34:49 +0000
+Message-ID: <221318.c1658850403@nixpkgs.nixlore.dev>
+In-Reply-To: <221318@nixpkgs.nixlore.dev>
+References: <221318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221364
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#issuecomment-1658850403
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fab052af457e2607995cf0ca850d1412d0cc752.
+also cc @sumnerevans @dali99 @mguentner @Ralith @fadenb any final words for that?
