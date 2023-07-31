@@ -1,16 +1,19 @@
-From: "PoisonPhang" <PoisonPhang@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia Drivers 530.41.03 Legacy Support
-Date: Mon, 31 Jul 2023 19:03:36 +0000
-Message-ID: <246396.c1658975243@nixpkgs.nixlore.dev>
-In-Reply-To: <246396@nixpkgs.nixlore.dev>
-References: <246396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mwdblib: 4.4.0 -> 4.5.0
+Date: Mon, 31 Jul 2023 19:05:39 +0000
+Message-ID: <246353.r1555567056@nixpkgs.nixlore.dev>
+In-Reply-To: <246353@nixpkgs.nixlore.dev>
+References: <246353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246396#issuecomment-1658975243
-X-GitHub-Login: PoisonPhang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246353#pullrequestreview-1555567056
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened a discussion on the Nvidia forums in hopes of having this addressed:
-[Screen Flickering on 535.86.05 x86_64-linux](https://forums.developer.nvidia.com/t/screen-flickering-on-535-86-05-x86-64-linux/261609)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
