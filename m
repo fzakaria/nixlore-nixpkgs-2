@@ -1,52 +1,17 @@
-From: "Aidan Gauland" <aidalgol@fastmail.net>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] heroic: apply patch to fix Steam shortcuts
-Date: Mon, 31 Jul 2023 03:14:26 +0000
-Message-ID: <246288.patch.f8fa19a5da5f@nixpkgs.nixlore.dev>
-In-Reply-To: <246288@nixpkgs.nixlore.dev>
-References: <246288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] github-runner: 2.306.0 -> 2.307.1
+Date: Mon, 31 Jul 2023 03:17:05 +0000
+Message-ID: <246262.r1553896223@nixpkgs.nixlore.dev>
+In-Reply-To: <246262@nixpkgs.nixlore.dev>
+References: <246262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246288/commits/f8fa19a5da5f1f761c4ac924bfde796af990f9da
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246262#pullrequestreview-1553896223
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/heroic/default.nix                   |  2 ++
- pkgs/games/heroic/fix-non-steam-shortcuts.patch | 13 +++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/games/heroic/fix-non-steam-shortcuts.patch
+Approved.
 
-diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
-index 6ebd911ccdc3..05455ae7c7d6 100644
---- a/pkgs/games/heroic/default.nix
-+++ b/pkgs/games/heroic/default.nix
-@@ -42,6 +42,8 @@ in stdenv.mkDerivation rec {
-     # Reverts part of upstream PR 2761 so that we don't have to use a non-free Electron fork.
-     # https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/pull/2761
-     ./remove-drm-support.patch
-+    # Make Heroic create Steam shortcuts (to non-steam games) with the correct path to heroic.
-+    ./fix-non-steam-shortcuts.patch
-   ];
- 
-   configurePhase = ''
-diff --git a/pkgs/games/heroic/fix-non-steam-shortcuts.patch b/pkgs/games/heroic/fix-non-steam-shortcuts.patch
-new file mode 100644
-index 000000000000..7b46473245f7
---- /dev/null
-+++ b/pkgs/games/heroic/fix-non-steam-shortcuts.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/backend/shortcuts/nonesteamgame/nonesteamgame.ts b/src/backend/shortcuts/nonesteamgame/nonesteamgame.ts
-+index ebef6aa4..c8bd853d 100644
-+--- a/src/backend/shortcuts/nonesteamgame/nonesteamgame.ts
-++++ b/src/backend/shortcuts/nonesteamgame/nonesteamgame.ts
-+@@ -252,7 +252,7 @@ async function addNonSteamGame(props: {
-+     // add new Entry
-+     const newEntry = {} as ShortcutEntry
-+     newEntry.AppName = props.gameInfo.title
-+-    newEntry.Exe = `"${app.getPath('exe')}"`
-++    newEntry.Exe = `"heroic"`
-+     newEntry.StartDir = `"${process.cwd()}"`
-+ 
-+     if (isFlatpak) {
+Reviewed-by: newAM <newAM@users.noreply.github.com>
