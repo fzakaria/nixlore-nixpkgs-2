@@ -1,16 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.accelerate: 0.19.0 -> 0.21.0
-Date: Mon, 31 Jul 2023 03:58:47 +0000
-Message-ID: <245802.c1657494928@nixpkgs.nixlore.dev>
-In-Reply-To: <245802@nixpkgs.nixlore.dev>
-References: <245802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyemd: 0.5.1 -> 1.0.0
+Date: Mon, 31 Jul 2023 04:17:56 +0000
+Message-ID: <245917.c1657524777@nixpkgs.nixlore.dev>
+In-Reply-To: <245917@nixpkgs.nixlore.dev>
+References: <245917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245802#issuecomment-1657494928
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245917#issuecomment-1657524777
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium the PR you referenced has been approved, I think it's just a matter of time before it gets merged.
-Should we merge this and make an update of langchain and k-diffusion in a separate PR ?
+Result of `nixpkgs-review pr 245917` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.textacy
+- python311Packages.textacy.dist
+
+  6 packages built:
+
+- python310Packages.pyemd
+- python310Packages.pyemd.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python311Packages.pyemd
+- python311Packages.pyemd.dist
