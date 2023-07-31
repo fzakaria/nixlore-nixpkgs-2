@@ -1,29 +1,19 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: Document Platform Support Tiers
-Date: Mon, 31 Jul 2023 21:21:29 +0000
-Message-ID: <245368.rc1279889737@nixpkgs.nixlore.dev>
-In-Reply-To: <245368.patch.83db0cfcc114@nixpkgs.nixlore.dev>
-References: <245368@nixpkgs.nixlore.dev> <245368.patch.83db0cfcc114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: revert "do not install sys-include headers for cross-compilers."
+Date: Mon, 31 Jul 2023 21:31:24 +0000
+Message-ID: <245550.c1659194667@nixpkgs.nixlore.dev>
+In-Reply-To: <245550@nixpkgs.nixlore.dev>
+References: <245550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245368#discussion_r1279889737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245550#issuecomment-1659194667
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/platform-support-tiers.chapter.md b/doc/stdenv/platform-support-tiers.chapter.md
-> @@ -0,0 +1,88 @@
-> [...]
-> +- `armv{7,8}-linux` — Android
-> +
-> +## Tier 5 {#platform-support-tier-5}
-> +
-> +A small number of packages might build successfully on these platforms.
-> +
-> +- `x86_64-linux`, `gcc`+`glibc` — static
-> +- `x86_64-linux`, `gcc`+`glibc` — `llvm` linker
+> Caused bootstrap failure on `aarch64-linux`: #246147 .Looks like it exposed use of old `libgcc` against new `libstdc++` headers.
 
-```suggestion
-- `x86_64-linux-gnu`, `gcc` `llvm` linker
-```
+This turned out to be due to parallel stripping, rather than `libgcc`:
+
+- https://github.com/NixOS/nixpkgs/pull/246164
