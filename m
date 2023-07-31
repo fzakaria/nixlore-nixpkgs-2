@@ -1,29 +1,21 @@
-From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vscode-extensions.eamodio.gitlens_13.4.0_?= =?utf-8?q?=E2=86=92_2023.7.2905?=
-Date: Mon, 31 Jul 2023 20:40:17 +0000
-Message-ID: <246432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.26 -> 6.3.27
+Date: Mon, 31 Jul 2023 20:41:18 +0000
+Message-ID: <246406.c1659132069@nixpkgs.nixlore.dev>
+In-Reply-To: <246406@nixpkgs.nixlore.dev>
+References: <246406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246432
-X-GitHub-Login: yoav-lavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246406#issuecomment-1659132069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: vscode-extensions.eamodio.gitlens
-- Latest released version: 2023.7.2905
-- Current version on the unstable channel: 13.4.0
-- Current version on the stable/release channel: 13.4.0
+Result of `nixpkgs-review pr 246406` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+  3 packages built:
 
-**Notify maintainers**
-
-@ratsclub
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246432
+- metasploit
+- msfpc
+- social-engineer-toolkit
