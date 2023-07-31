@@ -1,19 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "psi4j" <psi4j@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdocker: init at 5.4
-Date: Mon, 31 Jul 2023 06:26:34 +0000
-Message-ID: <246238.r1554036176@nixpkgs.nixlore.dev>
-In-Reply-To: <246238@nixpkgs.nixlore.dev>
-References: <246238@nixpkgs.nixlore.dev>
+Subject: Package request: Coolero
+Date: Mon, 31 Jul 2023 06:26:55 +0000
+Message-ID: <246308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246238#pullrequestreview-1554036176
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246308
+X-GitHub-Login: psi4j
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Coolero is a program to monitor and control your cooling devices.
+It offers an easy-to-use user interface with various control features and also provides live thermal performance details.
 
-LGTM, thanks!
+It is a frontend and enhancement of [liquidctl](https://github.com/liquidctl/liquidctl) and [hwmon](https://hwmon.wiki.kernel.org/) with a focus on cooling device control under Linux.
+Written in [Python](https://www.python.org/) it uses [PySide](https://wiki.qt.io/Qt_for_Python) for the UI and [Poetry](https://python-poetry.org/) for dependency management.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+This project is currently in active development and slowly working it's way towards it's first major release.
+
+source URL: https://github.com/codifryed/coolero
+license: GPL v3
+platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246308
