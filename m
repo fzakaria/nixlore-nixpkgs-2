@@ -1,27 +1,15 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anilibria-winmaclinux: init at 1.2.9
-Date: Mon, 31 Jul 2023 13:23:45 +0000
-Message-ID: <243158.rc1279290960@nixpkgs.nixlore.dev>
-In-Reply-To: <243158.rc1279269907@nixpkgs.nixlore.dev>
-References: <243158@nixpkgs.nixlore.dev> <243158.rc1279269907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viber: 16.1.0.37 -> 20.3.0.1
+Date: Mon, 31 Jul 2023 13:51:18 +0000
+Message-ID: <243057.c1658416516@nixpkgs.nixlore.dev>
+In-Reply-To: <243057@nixpkgs.nixlore.dev>
+References: <243057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243158#discussion_r1279290960
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243057#issuecomment-1658416516
+X-GitHub-Login: SimonBrandner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/anilibria-winmaclinux/default.nix b/pkgs/applications/video/anilibria-winmaclinux/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +
-> +  preConfigure = ''
-> +    substituteInPlace AniLibria.pro \
-> +      --replace "\$\$PREFIX" '${placeholder "out"}'
-> +  '';
-> +
-> +  qtWrapperArgs = [
-> +    "--prefix GST_PLUGIN_PATH : ${gstreamerPath}"
-
-No, it's not enough, I tested it, the video player doesn't work
+I have no way to move this forward and don't use Viber as of today, so I am going to close this. Feel free to pick this up
