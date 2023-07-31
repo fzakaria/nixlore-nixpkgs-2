@@ -1,17 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "justinlime" <justinlime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: set mainProgram
-Date: Mon, 31 Jul 2023 22:25:19 +0000
-Message-ID: <246443.r1555893045@nixpkgs.nixlore.dev>
-In-Reply-To: <246443@nixpkgs.nixlore.dev>
-References: <246443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] farge: fix dependencies & font issue
+Date: Mon, 31 Jul 2023 22:30:05 +0000
+Message-ID: <246444.rc1279946241@nixpkgs.nixlore.dev>
+In-Reply-To: <246444.rc1279939392@nixpkgs.nixlore.dev>
+References: <246444@nixpkgs.nixlore.dev> <246444.rc1279939392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246443#pullrequestreview-1555893045
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246444#discussion_r1279946241
+X-GitHub-Login: justinlime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/farge/default.nix b/pkgs/tools/misc/farge/default.nix
+> @@ -24,14 +25,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -  buildInputs = [ bash bc feh imagemagick ]
+> -    ++ lib.optionals waylandSupport [ grim slurp wl-clipboard ]
+> -    ++ lib.optionals x11Support [ xcolor ];
+> +  nativeBuildInputs = [ makeBinaryWrapper ];
+> +
+> +  # Ensure the following programs are found within $PATH
+> +  wrapperPath = with lib; makeBinPath ([
 
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+Done
