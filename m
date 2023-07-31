@@ -1,35 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sylv-io" <sylv-io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: assert that publicHostKey is supported
-Date: Sun, 09 Jul 2023 19:59:04 +0000
-Message-ID: <158770.rc1257534339@nixpkgs.nixlore.dev>
-In-Reply-To: <158770.patch.81c76e5f903c@nixpkgs.nixlore.dev>
-References: <158770@nixpkgs.nixlore.dev> <158770.patch.81c76e5f903c@nixpkgs.nixlore.dev>
+Subject: Re: kernel module from package chipsec missing from modprobable dir
+Date: Mon, 31 Jul 2023 16:19:25 +0000
+Message-ID: <159038.c1658714523@nixpkgs.nixlore.dev>
+In-Reply-To: <159038@nixpkgs.nixlore.dev>
+References: <159038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158770#discussion_r1257534339
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159038#issuecomment-1658714523
+X-GitHub-Login: sylv-io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-> @@ -704,6 +706,12 @@ in
-> [...]
->          }
-> +        {
-> +          assertion = any machineWithKey cfg.buildMachines -> isNixAtLeast "2.4pre";
-> +          message = ''
-> +            The nix.buildMachines.*.publicHostKey option only works with Nix >= 2.4.
-> +          '';
-> +        }
->        ];
+Hi @orangecms :wave: 
 
-```suggestion
-      ] ++ lib.optional (isNixAtLeast "2.4pre") {
-        assertion = any machineWithKey cfg.buildMachines;
-        message = ''
-          The nix.buildMachines.*.publicHostKey option only works with Nix >= 2.4.
-        '';
-      };
+I had the same problem, so I looked into it.
+chipsec has it's own [mechanism to look for the kernel module](
+https://github.com/chipsec/chipsec/blob/6cdfd54d6ea3cef558ca761370cdbcf2e9ff906a/chipsec/helper/linux/linuxhelper.py#L133C108-L133C108), which looks for the module in the path `chipsec/helper/linux/chipsec.ko`.
+
+However, the path is [patched in nixpkgs](https://github.com/NixOS/nixpkgs/blob/39ae486d8caecdf1a057ae334381e477b93ebde9/pkgs/tools/security/chipsec/ko-path.diff) to point to `drivers/linux/chipsec.ko` instead.
+
+Since the kernel module only exists in the `pkgs.kernelPackages.chipsec` package, I assume it should be installed instead.
+
+e.g:
 ```
-or maybe an apply function?
+environment.systemPackages = with pkgs; [
+  # chipsec with kernel module
+  config.boot.kernelPackages.chipsec
+  ...
+];
+```
+
+But you are right. I don't think this is intuitive, and there is already a related issue: #237803
