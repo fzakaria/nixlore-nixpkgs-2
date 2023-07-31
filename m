@@ -1,42 +1,62 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] invidious: unstable-2023-06-06 -> unstable-2023-08-07
-Date: Mon, 31 Jul 2023 22:20:57 +0000
-Message-ID: <246447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] invidious: unstable-2023-06-06 -> unstable-2023-08-07
+Date: Mon, 31 Jul 2023 22:20:58 +0000
+Message-ID: <246447.patch.983cc8fa111c@nixpkgs.nixlore.dev>
+In-Reply-To: <246447@nixpkgs.nixlore.dev>
+References: <246447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447/commits/983cc8fa111cc7874a066f5532afae8a08f47032
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`hmac_key` has become a required configuration option for invidious, but as it is meant to be secret, it should be included using `services.invidious.extraSettingsFile` instead of adding a new option.
-
-Changes are running on my invidious instance as of https://git.catgirl.cloud/999eagle/dotfiles-nix/-/commit/5bda4cb6805761b09a6bad70afd504c73feda73d.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246447
-base-commit: 5e098744a0107eee8f9519f67621922788c80881
+ pkgs/servers/invidious/default.nix   | 14 +++++++++-----
+ pkgs/servers/invidious/versions.json |  6 +++---
+ 2 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
+index 7efeb5d9c39d..0b1cea5fd689 100644
+--- a/pkgs/servers/invidious/default.nix
++++ b/pkgs/servers/invidious/default.nix
+@@ -97,12 +97,16 @@ crystal.buildCrystalPackage rec {
+     cp -r config/sql $out/share/invidious/config
+   '';
+ 
+-  # Invidious tries to open config/config.yml and connect to the database, even
+-  # when running --help. This specifies a minimal configuration in an
+-  # environment variable. Even though the database is bogus, --help still
+-  # works.
++  # Invidious tries to open and validate config/config.yml, even when
++  # running --help. This specifies a minimal configuration in an
++  # environment variable. Even though the database and hmac_key are
++  # bogus, --help still works.
+   installCheckPhase = ''
+-    INVIDIOUS_CONFIG="database_url: sqlite3:///dev/null" $out/bin/invidious --help
++    INVIDIOUS_CONFIG="$(cat <<EOF
++    database_url: sqlite3:///dev/null
++    hmac_key: "this-is-required"
++    EOF
++    )" $out/bin/invidious --help
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
+index 860bd4ce2aeb..f2bc1e7af4d8 100644
+--- a/pkgs/servers/invidious/versions.json
++++ b/pkgs/servers/invidious/versions.json
+@@ -4,9 +4,9 @@
+     "sha256": "sha256-EU6T9yQCdOLx98Io8o01rEsgxDFF/Xoy42LgPopD2/A="
+   },
+   "invidious": {
+-    "rev": "545a5937d87d31622e87bb2ba8151f8aecd66c81",
+-    "sha256": "sha256-1Ra3nLO2DsnTvyovteF0cOIl07GHbJyPbTYBRIyKuAs=",
+-    "version": "unstable-2023-06-06"
++    "rev": "34508966027fce3f460d9670eeecef67b92565a0",
++    "sha256": "sha256-z+6YHhESb0Ws9DRaVH4AR2i/SaWgM9OhTzxdY1bkv/0=",
++    "version": "unstable-2023-08-07"
+   },
+   "lsquic": {
+     "sha256": "sha256-hG8cUvhbCNeMOsKkaJlgGpzUrIx47E/WhmPIdI5F3qM=",
