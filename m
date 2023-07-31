@@ -1,41 +1,46 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib/path/tests: Use lib/tests/release.nix init code
-Date: Mon, 31 Jul 2023 21:00:36 +0000
-Message-ID: <246438.patch.1417b1cd0595@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib/tests: Add cacert
+Date: Mon, 31 Jul 2023 21:00:37 +0000
+Message-ID: <246438.patch.63f53c951fbc@nixpkgs.nixlore.dev>
 In-Reply-To: <246438@nixpkgs.nixlore.dev>
 References: <246438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246438/commits/1417b1cd05957cab5b833f57b3d3a1d09dde1d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246438/commits/63f53c951fbc7110b6d6e918a649a54531f03d4c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should fix the CI failure in dependent https://github.com/NixOS/nix/pull/8569
+Possible solution to
 
-Ideally this should be a setup hook, but that proved non-trivial.
+    > libc++abi: terminating with uncaught exception of type nix::SysError: error: getting status of /nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt: Operation not permitted
 ---
- lib/path/tests/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ lib/path/tests/default.nix | 1 +
+ lib/tests/release.nix      | 1 +
+ 2 files changed, 2 insertions(+)
 
 diff --git a/lib/path/tests/default.nix b/lib/path/tests/default.nix
-index 6b8e515f4330..50d40cdfa476 100644
+index 50d40cdfa476..f137c8e3248f 100644
 --- a/lib/path/tests/default.nix
 +++ b/lib/path/tests/default.nix
-@@ -18,7 +18,14 @@ pkgs.runCommand "lib-path-tests" {
+@@ -15,6 +15,7 @@ pkgs.runCommand "lib-path-tests" {
+     nix
+     jq
+     bc
++    pkgs.cacert
    ];
  } ''
    # Needed to make Nix evaluation work
--  export NIX_STATE_DIR=$(mktemp -d)
-+  export TEST_ROOT=$(pwd)/test-tmp
-+  export NIX_BUILD_HOOK=
-+  export NIX_CONF_DIR=$TEST_ROOT/etc
-+  export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
-+  export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
-+  export NIX_STATE_DIR=$TEST_ROOT/var/nix
-+  export NIX_STORE_DIR=$TEST_ROOT/store
-+  export PAGER=cat
- 
-   cp -r ${libpath} lib
-   export TEST_LIB=$PWD/lib
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index 531986025083..460c7a7dc8fe 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -23,6 +23,7 @@ let
+         })
+       ];
+       nativeBuildInputs = [
++        pkgs.cacert
+         nix
+       ];
+       strictDeps = true;
