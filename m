@@ -1,32 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notes: init at 2.2.0
-Date: Mon, 31 Jul 2023 16:03:46 +0000
-Message-ID: <223554.rc1279534611@nixpkgs.nixlore.dev>
-In-Reply-To: <223554.rc1215596811@nixpkgs.nixlore.dev>
-References: <223554@nixpkgs.nixlore.dev> <223554.rc1215596811@nixpkgs.nixlore.dev>
+Date: Mon, 31 Jul 2023 17:08:34 +0000
+Message-ID: <223554.c1658791316@nixpkgs.nixlore.dev>
+In-Reply-To: <223554@nixpkgs.nixlore.dev>
+References: <223554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#discussion_r1279534611
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#issuecomment-1658791316
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/notes/default.nix b/pkgs/applications/office/notes/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A fast and beautiful note-taking app";
-> +    homepage = "https://www.get-notes.com";
-> +    downloadPage = "https://github.com/nuttyartist/notes";
-> +    license = licenses.mpl20;
-> +    platforms = platforms.linux;
-
-Yeah, it only generate this:
-```
-  nativeBuildInputs = [
-    cmake
-  ];
-```
+I just pushed a commit, I hope this will fix the Darwin builds.
