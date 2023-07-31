@@ -1,76 +1,127 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] semgrep{,-core}: 1.27.0 -> 1.34.1
-Date: Mon, 31 Jul 2023 09:48:16 +0000
-Message-ID: <246325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] semgrep{,-core}: 1.27.0 -> 1.34.1
+Date: Mon, 31 Jul 2023 09:48:17 +0000
+Message-ID: <246325.patch.e513d4f71f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <246325@nixpkgs.nixlore.dev>
+References: <246325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246325/commits/e513d4f71f7d2b06c60e54e9a3f31561eea1d636
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Resolves #245961
-
-Update to 1.34.1
-
 Account for new semgrep-core wheel name
 Fix semgrep/pysemgrep not being executable...
-```sh
-λ ./result/bin/semgrep scan --metrics off --lang yaml --config 'r/generic.unicode.security.bidi.contains-bidirectional-characters'
-METRICS: Using configs from the Registry (like --config=p/ci) reports pseudonymous rule metrics to semgrep.dev.
-To disable Registry rule metrics, use "--metrics=off".
-Using configs only from local files (like --config=xyz.yml) does not enable metrics.
-
-More information: https://semgrep.dev/docs/metrics
-
-
-
-┌─────────────┐
-│ Scan Status │
-└─────────────┘
-  Scanning 36531 files tracked by git with 1 Code rule:
-  Scanning 1264 files.
-  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
-
-
-┌──────────────┐
-│ Scan Summary │
-└──────────────┘
-Some files were skipped or only partially analyzed.
-  Scan was limited to files tracked by git.
-  Scan skipped: 2 files larger than 1.0 MB, 91 files matching .semgrepignore patterns
-  For a full list of skipped files, run semgrep with the --verbose flag.
-
-(need more rules? `semgrep login` for additional free Semgrep Registry rules)
-
-Ran 1 rule on 1264 files: 0 findings.
-If Semgrep missed a finding, please send us feedback to let us know!
-  $ semgrep shouldafound --help
-```
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246325
-base-commit: a4c462eb141166109ce55ed60ea80fee1b907994
+ pkgs/tools/security/semgrep/common.nix       | 14 +++++++-------
+ pkgs/tools/security/semgrep/default.nix      |  4 ++++
+ pkgs/tools/security/semgrep/semgrep-core.nix |  2 +-
+ pkgs/tools/security/semgrep/update.sh        |  5 +----
+ 4 files changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/security/semgrep/common.nix b/pkgs/tools/security/semgrep/common.nix
+index 0ad680b0ddee..9a7efb9b0dc6 100644
+--- a/pkgs/tools/security/semgrep/common.nix
++++ b/pkgs/tools/security/semgrep/common.nix
+@@ -1,9 +1,9 @@
+ { lib }:
+ 
+ rec {
+-  version = "1.27.0";
++  version = "1.34.1";
+ 
+-  srcHash = "sha256-F6n3LQY4a5sO6c8SMQF9YjjgOS+v2SH+UQPwhg2EX7Q=";
++  srcHash = "sha256-jbwG3Xyb/rEyz7aR51/pfc+bU/KY9k6BsByZg6KDY5s=";
+ 
+   # submodule dependencies
+   # these are fetched so we:
+@@ -13,8 +13,8 @@ rec {
+     "cli/src/semgrep/semgrep_interfaces" = {
+       owner = "returntocorp";
+       repo = "semgrep-interfaces";
+-      rev = "213f67abea73546ca6111e1bbf0ef96aa917c940";
+-      hash = "sha256-HeNHJkTje9j16+dwsfyMhoqQn/J18q/7XvQPRwgTw/Y=";
++      rev = "f7fed064dadb859f0b802b11fb60f7f77008c4d7";
++      hash = "sha256-EXYRc6p94QxkOBMPOdr608JqLY6kN1AanlRfOFXxPm8=";
+     };
+   };
+ 
+@@ -25,15 +25,15 @@ rec {
+   core = {
+     x86_64-linux = {
+       platform = "any";
+-      hash = "sha256-cRj81dXpAE6S0EXajsRikOIAPzlUf42FhiDCWjv+wZQ=";
++      hash = "sha256-XogITZZtuNmWBrCfL5qpHJNm6jFxzraZMXWhUotXA4c=";
+     };
+     x86_64-darwin = {
+       platform = "macosx_10_14_x86_64";
+-      hash = "sha256-jqfGVZGF/DFgXkr7kQg6QyqEELSr8AKE3Ga8kTftnIY=";
++      hash = "sha256-YjV915SZ2L8t6huToErTHRd82m4I+evPyeuwpVzi26o=";
+     };
+     aarch64-darwin = {
+       platform = "macosx_11_0_arm64";
+-      hash = "sha256-e/uCSRMdbVD0lvc0hukbiUzheqRNIIh1LgMq6Ae7JYI=";
++      hash = "sha256-BAnYYeUWosAorcHpqUMpRXJFl4NQDPbWTsykDN3w5UQ=";
+     };
+   };
+ 
+diff --git a/pkgs/tools/security/semgrep/default.nix b/pkgs/tools/security/semgrep/default.nix
+index 23749643a443..ff41daacac30 100644
+--- a/pkgs/tools/security/semgrep/default.nix
++++ b/pkgs/tools/security/semgrep/default.nix
+@@ -102,6 +102,10 @@ buildPythonApplication rec {
+     makeWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ semgrep-core ]})
+   '';
+ 
++  postInstall = ''
++    chmod +x $out/bin/{,py}semgrep
++  '';
++
+   passthru = {
+     inherit common;
+     submodulesSubset = lib.mapAttrs (k: args: fetchFromGitHub args) common.submodules;
+diff --git a/pkgs/tools/security/semgrep/semgrep-core.nix b/pkgs/tools/security/semgrep/semgrep-core.nix
+index c4846c6d91d5..b924dd16579f 100644
+--- a/pkgs/tools/security/semgrep/semgrep-core.nix
++++ b/pkgs/tools/security/semgrep/semgrep-core.nix
+@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation rec {
+       inherit version;
+       format = "wheel";
+       dist = python;
+-      python = "cp37.cp38.cp39.py37.py38.py39";
++      python = "cp37.cp38.cp39.cp310.cp311.py37.py38.py39.py310.py311";
+       inherit (data) platform hash;
+     };
+ 
+diff --git a/pkgs/tools/security/semgrep/update.sh b/pkgs/tools/security/semgrep/update.sh
+index 090d607a6928..c66180cf8f2b 100755
+--- a/pkgs/tools/security/semgrep/update.sh
++++ b/pkgs/tools/security/semgrep/update.sh
+@@ -15,7 +15,6 @@ fi
+ 
+ ROOT="$(dirname "$(readlink -f "$0")")"
+ NIXPKGS_ROOT="$ROOT/../../../.."
+-NIX_DRV="$ROOT/default.nix"
+ 
+ COMMON_FILE="$ROOT/common.nix"
+ 
+@@ -59,7 +58,7 @@ fetchPypi rec {
+   version = \"$VERSION\";
+   format = \"wheel\";
+   dist = python;
+-  python = \"cp37.cp38.cp39.py37.py38.py39\";
++  python = \"cp37.cp38.cp39.cp310.cp311.py37.py38.py39.py310.py311\";
+   platform = \"$PLATFORM\";
+ }
+ "
+@@ -131,8 +130,6 @@ nix-instantiate -E "with import $NIXPKGS_ROOT {}; builtins.attrNames semgrep.pas
+       continue
+     fi
+ 
+-    NEW_URL=$(instantiateClean semgrep.passthru.submodulesSubset."$SUBMODULE".url | sed "s@$OLD_REV@$NEW_REV@g")
+-
+     TMP_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+     replace "$OLD_REV" "$NEW_REV" "$COMMON_FILE"
+     replace "$OLD_HASH" "$TMP_HASH" "$COMMON_FILE"
