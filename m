@@ -1,24 +1,27 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: add a patch to fix emacs easypg
-Date: Mon, 31 Jul 2023 14:52:02 +0000
-Message-ID: <245479.c1658531578@nixpkgs.nixlore.dev>
-In-Reply-To: <245479@nixpkgs.nixlore.dev>
-References: <245479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: Document Platform Support Tiers
+Date: Mon, 31 Jul 2023 15:05:52 +0000
+Message-ID: <245368.rc1279445660@nixpkgs.nixlore.dev>
+In-Reply-To: <245368.rc1273410180@nixpkgs.nixlore.dev>
+References: <245368@nixpkgs.nixlore.dev> <245368.rc1273410180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245479#issuecomment-1658531578
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245368#discussion_r1279445660
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we try something like :
-```nix
-  ++ lib.optionals (lib.versionOlder version "3.0.0") [
-    (fetchpatch {
-      ...
-    })
-```
-?
+> diff --git a/doc/stdenv/platform-support-tiers.chapter.md b/doc/stdenv/platform-support-tiers.chapter.md
+> @@ -0,0 +1,87 @@
+> [...]
+> +**TODO**: this seems to not be entirely true for Hydra, but true for OfBorg.
+> +
+> +- `x86_64-linux`, `gcc` + `glibc`
+> +
+> +## Tier 2 {#platform-support-tier-2}
+> +
+> +Many of the packages are required to build successfully on these platforms in CI, the rest are supported on a best-effort basis by dedicated platform maintainers.
+> +**TODO**: link teams
 
-This is with my current observation, that this commit has not been merged into the 2.4 stable branch. So it will only be seen in 3.0 . This way it would not break and therefore, we would not be notified, but this allows us eventually to remove the patch without having to go through another staging iteration again.
+See https://github.com/NixOS/rfcs/pull/46#issuecomment-1649784808
