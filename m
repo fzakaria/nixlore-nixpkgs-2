@@ -1,15 +1,19 @@
-From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Various VSCode / VSCodium extension additions
-Date: Mon, 31 Jul 2023 19:42:23 +0000
-Message-ID: <246196.c1659025321@nixpkgs.nixlore.dev>
-In-Reply-To: <246196@nixpkgs.nixlore.dev>
-References: <246196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 0.61.0 -> 0.63.0
+Date: Mon, 31 Jul 2023 19:43:12 +0000
+Message-ID: <246398.c1659026497@nixpkgs.nixlore.dev>
+In-Reply-To: <246398@nixpkgs.nixlore.dev>
+References: <246398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246196#issuecomment-1659025321
-X-GitHub-Login: yoav-lavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246398#issuecomment-1659026497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol I am now, sorry, had to fix that one uppercase T in "Theme" haha
+Result of `nixpkgs-review pr 246398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qovery-cli
