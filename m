@@ -1,92 +1,65 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] python3.pkgs.flit-core: remove passthru tests
-Date: Tue, 01 Aug 2023 09:30:28 +0000
-Message-ID: <246528.patch.154d0206eed2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] python3.pkgs.pypaInstallHook: init
+Date: Tue, 01 Aug 2023 09:30:29 +0000
+Message-ID: <246528.patch.ae1029ed2e66@nixpkgs.nixlore.dev>
 In-Reply-To: <246528@nixpkgs.nixlore.dev>
 References: <246528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/154d0206eed27e22b07c2ff9be03147234ae17bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/ae1029ed2e662b9b8d9a13d7c6057832d75aa535
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tests are run as part of building the "flit" application. There
-are no flit-core specific tests.
 ---
- .../python-modules/flit-core/default.nix      | 18 ++-------------
- .../python-modules/flit-core/tests.nix        | 22 -------------------
- 2 files changed, 2 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/development/python-modules/flit-core/tests.nix
+ .../interpreters/python/hooks/default.nix     |  9 +++++++++
+ .../python/hooks/pypa-install-hook.sh         | 19 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/hooks/pypa-install-hook.sh
 
-diff --git a/pkgs/development/python-modules/flit-core/default.nix b/pkgs/development/python-modules/flit-core/default.nix
-index 7c27caa62cb0..5570c0d4d3ea 100644
---- a/pkgs/development/python-modules/flit-core/default.nix
-+++ b/pkgs/development/python-modules/flit-core/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , buildPythonPackage
--, callPackage
- , flit
- }:
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index bd29d493ebb8..0453f527eea6 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -81,6 +81,15 @@ in {
+       };
+     } ./pip-install-hook.sh) {};
  
-@@ -9,28 +8,15 @@ buildPythonPackage rec {
-   inherit (flit) version;
-   format = "pyproject";
- 
--  outputs = [
--    "out"
--    "testsout"
--  ];
--
-   inherit (flit) src patches;
- 
--  preConfigure = ''
--    cd flit_core
--  '';
--
--  postInstall = ''
--    mkdir $testsout
--    cp -R ../tests $testsout/tests
--  '';
-+  sourceRoot = "source/flit_core";
- 
--  # check in passthru.tests.pytest to escape infinite recursion with setuptools-scm
-+  # Tests are run in the "flit" package.
-   doCheck = false;
- 
-   passthru.tests = {
-     inherit flit;
--    pytest = callPackage ./tests.nix { };
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/flit-core/tests.nix b/pkgs/development/python-modules/flit-core/tests.nix
-deleted file mode 100644
-index 49d6ac89fce6..000000000000
---- a/pkgs/development/python-modules/flit-core/tests.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ buildPythonPackage
--, flit
--, flit-core
--, pytestCheckHook
--, testpath
--}:
--
--buildPythonPackage {
--  pname = "flit-core";
--  inherit (flit-core) version;
--
--  src = flit-core.testsout;
--
--  dontBuild = true;
--  dontInstall = true;
--
--  nativeCheckInputs = [
--    flit
--    pytestCheckHook
--    testpath
--  ];
--}
++  pypaInstallHook = callPackage ({ makePythonHook, installer }:
++    makePythonHook {
++      name = "pypa-install-hook";
++      propagatedBuildInputs = [ installer ];
++      substitutions = {
++        inherit pythonInterpreter pythonSitePackages;
++      };
++    } ./pypa-install-hook.sh) {};
++
+   pytestCheckHook = callPackage ({ makePythonHook, pytest }:
+     makePythonHook {
+       name = "pytest-check-hook";
+diff --git a/pkgs/development/interpreters/python/hooks/pypa-install-hook.sh b/pkgs/development/interpreters/python/hooks/pypa-install-hook.sh
+new file mode 100644
+index 000000000000..bb0cc3ca08d3
+--- /dev/null
++++ b/pkgs/development/interpreters/python/hooks/pypa-install-hook.sh
+@@ -0,0 +1,19 @@
++# Setup hook for PyPA installer.
++echo "Sourcing pypa-install-hook"
++
++pypaInstallPhase() {
++    echo "Executing pypaInstallPhase"
++    runHook preInstall
++
++    @pythonInterpreter@ -m installer --prefix "$out" dist/*.whl
++
++    export PYTHONPATH="$out/@pythonSitePackages@:$PYTHONPATH"
++
++    runHook postInstall
++    echo "Finished executing pypaInstallPhase"
++}
++
++if [ -z "${dontUsePypaInstall-}" ] && [ -z "${installPhase-}" ]; then
++    echo "Using pypaInstallPhase"
++    installPhase=pypaInstallPhase
++fi
