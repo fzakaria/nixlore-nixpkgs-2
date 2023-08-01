@@ -1,56 +1,101 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] matrix-hookshot: 4.2.0 -> 4.3.0
-Date: Tue, 01 Aug 2023 08:17:17 +0000
-Message-ID: <246513.patch.3249f0eff41e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] matrix-hookshot: 4.3.0 -> 4.4.0
+Date: Tue, 01 Aug 2023 08:17:18 +0000
+Message-ID: <246513.patch.60f4bd50916e@nixpkgs.nixlore.dev>
 In-Reply-To: <246513@nixpkgs.nixlore.dev>
 References: <246513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246513/commits/3249f0eff41eb055d5cd87a79dbcfe02c66bdad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246513/commits/60f4bd50916e4f7651a96945cba87c298cab3a1b
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/matrix-hookshot/releases/tag/4.3.0
+https://github.com/matrix-org/matrix-hookshot/releases/tag/4.4.0
 ---
- pkgs/servers/matrix-synapse/matrix-hookshot/package.json | 4 ++--
+ pkgs/servers/matrix-synapse/matrix-hookshot/default.nix  | 5 +++++
+ pkgs/servers/matrix-synapse/matrix-hookshot/package.json | 8 ++++----
  pkgs/servers/matrix-synapse/matrix-hookshot/pin.json     | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ 3 files changed, 13 insertions(+), 8 deletions(-)
 
+diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/default.nix b/pkgs/servers/matrix-synapse/matrix-hookshot/default.nix
+index 1a7e233c6e89..d6d42472ba6b 100644
+--- a/pkgs/servers/matrix-synapse/matrix-hookshot/default.nix
++++ b/pkgs/servers/matrix-synapse/matrix-hookshot/default.nix
+@@ -10,7 +10,9 @@
+ , rustPlatform
+ , rustc
+ , napi-rs-cli
++, pkg-config
+ , nodejs
++, openssl
+ }:
+ 
+ let
+@@ -44,8 +46,11 @@ mkYarnPackage rec {
+     "@matrix-org/matrix-sdk-crypto-nodejs" = "${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs";
+   };
+ 
++  extraBuildInputs = [ openssl ];
++
+   nativeBuildInputs = [
+     rustPlatform.cargoSetupHook
++    pkg-config
+     cargo
+     rustc
+     napi-rs-cli
 diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-index 3a3a16cad31b..4d1acc779dff 100644
+index 4d1acc779dff..2ae23cb09a3a 100644
 --- a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
 +++ b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
 @@ -1,6 +1,6 @@
  {
    "name": "matrix-hookshot",
--  "version": "4.2.0",
-+  "version": "4.3.0",
+-  "version": "4.3.0",
++  "version": "4.4.0",
    "description": "A bridge between Matrix and multiple project management services, such as GitHub, GitLab and JIRA.",
    "main": "lib/app.js",
    "repository": "https://github.com/matrix-org/matrix-hookshot",
-@@ -106,7 +106,7 @@
+@@ -64,7 +64,7 @@
+     "node-emoji": "^1.11.0",
+     "nyc": "^15.1.0",
+     "p-queue": "^6.6.2",
+-    "prom-client": "^14.0.1",
++    "prom-client": "^14.2.0",
+     "reflect-metadata": "^0.1.13",
+     "source-map-support": "^0.5.21",
+     "string-argv": "^0.3.1",
+@@ -76,7 +76,7 @@
+   },
+   "devDependencies": {
+     "@codemirror/lang-javascript": "^6.0.2",
+-    "@napi-rs/cli": "^2.2.0",
++    "@napi-rs/cli": "^2.13.2",
+     "@preact/preset-vite": "^2.2.0",
+     "@tsconfig/node18": "^2.0.0",
+     "@types/ajv": "^1.0.0",
+@@ -105,7 +105,7 @@
+     "rimraf": "^3.0.2",
      "sass": "^1.51.0",
      "ts-node": "^10.9.1",
-     "typescript": "^5.0.4",
--    "vite": "^4.1.4",
-+    "vite": "^4.1.5",
+-    "typescript": "^5.0.4",
++    "typescript": "^5.1.3",
+     "vite": "^4.1.5",
      "vite-svg-loader": "^4.0.0"
    }
- }
 diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-index 924ef697b972..159c66645923 100644
+index 159c66645923..008bbe5ab50e 100644
 --- a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
 +++ b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
 @@ -1,6 +1,6 @@
  {
--  "version": "4.2.0",
--  "srcHash": "Vdp2hLF8Sr1HZRfqzQPKbyMsaXy3TwJ5ATbOA4cK2NY=",
--  "yarnHash": "1ydxjmr241kwhsacg4cx05951nijy6ch687xgqw4515islpb89v3",
--  "cargoHash": "32UuE5D5mNt9N2e2+nE0CoqlhcYdX7OOCT2FbkQGd/M="
-+  "version": "4.3.0",
-+  "srcHash": "7iBQkTY1K05M3EiEP+IXziztyL0+Wrlz/ezlWwWE1iw=",
-+  "yarnHash": "0p543f11wi6m0h29jmd8w3idqp9qacmxksj1njll7z51gjh52qjl",
-+  "cargoHash": "eDWZSbTS9V5MzLkbnhhPEObP1QFeTZLWCymapaDc1Lo="
+-  "version": "4.3.0",
+-  "srcHash": "7iBQkTY1K05M3EiEP+IXziztyL0+Wrlz/ezlWwWE1iw=",
+-  "yarnHash": "0p543f11wi6m0h29jmd8w3idqp9qacmxksj1njll7z51gjh52qjl",
+-  "cargoHash": "eDWZSbTS9V5MzLkbnhhPEObP1QFeTZLWCymapaDc1Lo="
++  "version": "4.4.0",
++  "srcHash": "mPLDdAVIMb5d2LPGtIfm/ofRs42081S3+QTsvqkfp3s=",
++  "yarnHash": "0qd3h870mk3a2lzm0r7kyh07ykw86h9xwai9h205gnv1w0d59z6i",
++  "cargoHash": "NGcnRKasYE4dleQLq+E4cM6C04Rfu4AsenDznGyC2Nk="
  }
