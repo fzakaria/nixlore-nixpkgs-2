@@ -1,25 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox-{,bin-}unwrapped: 115.0.3 -> 116.0; firefox-esr-102-unwrapped: 102.13.0esr -> 102.14.0esr; firefox-esr-115-unwrapped: 115.0.3esr -> 115.1.0esr
-Date: Tue, 01 Aug 2023 12:17:50 +0000
-Message-ID: <246454.c1660198776@nixpkgs.nixlore.dev>
-In-Reply-To: <246454@nixpkgs.nixlore.dev>
-References: <246454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.88.0 -> 1.89.0
+Date: Tue, 01 Aug 2023 12:27:25 +0000
+Message-ID: <246553.r1556879639@nixpkgs.nixlore.dev>
+In-Reply-To: <246553@nixpkgs.nixlore.dev>
+References: <246553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246454#issuecomment-1660198776
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246553#pullrequestreview-1556879639
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-246454-to-release-23.05 origin/release-23.05
-cd .worktree/backport-246454-to-release-23.05
-git checkout -b backport-246454-to-release-23.05
-ancref=$(git merge-base 6d634ba3152f781f5efcc84be8a44a49d5d4305f ea0e99fa2681d9fb2a4d4d6b42ba16fe630e5125)
-git cherry-pick -x $ancref..ea0e99fa2681d9fb2a4d4d6b42ba16fe630e5125
-```
+Tested on my server and it's working fine.
+
+----
+
+Result of `nixpkgs-review pr 246553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  10 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse.dist
+
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
