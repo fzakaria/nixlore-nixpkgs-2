@@ -1,80 +1,41 @@
-From: "strnglp" <strnglp@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ruby gtk3 gem does not build
-Date: Tue, 01 Aug 2023 20:28:14 +0000
-Message-ID: <246635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alsa-scarlett-gui: fix postInstall indentation, change to not use pname in substituion
+Date: Tue, 01 Aug 2023 20:29:12 +0000
+Message-ID: <246636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246635
-X-GitHub-Login: strnglp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246636
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+## Description of changes
+https://github.com/NixOS/nixpkgs/pull/245260/files#r1280488044
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a `Gemfile` with `gem 'gtk3'
-2. `bundle lock` to create a `Gemfile.lock`
-3. `bundix -i` to generate a `gemset.nix`
-4. nix-shell
+## Things done
 
-### Expected behavior
-The gtk3 gem should be installed. `
+Fix indentation, change to not use pname in substituion
 
-### Additional context
-output:
-```console
-WARNING:  You build with buildroot.
-  Build root: /
-  Bin dir: /nix/store/9qshz8985vdjvc8bax2zhvglp56cb07r-ruby3.1.4-gdk3-4.1.4/lib/ruby/gems/3.1.0/bin
-  Gem home: /nix/store/9qshz8985vdjvc8bax2zhvglp56cb07r-ruby3.1.4-gdk3-4.1.4/lib/ruby/gems/3.1.0
-  Plugins dir: /nix/store/9qshz8985vdjvc8bax2zhvglp56cb07r-ruby3.1.4-gdk3-4.1.4/lib/ruby/gems/3.1.0/plugins
-Building native extensions. This could take a while...
-ERROR:  Error installing /nix/store/gd1qmbi6iwmnfbr5smhd6x9wxdw19gzc-gdk3-4.1.4.gem:
-        ERROR: Failed to build gem native extension.
-```
-gem_make.out:
-```console
-current directory: /nix/store/9qshz8985vdjvc8bax2zhvglp56cb07r-ruby3.1.4-gdk3-4.1.4/lib/ruby/gems/3.1.0/gems/gdk3-4.1.4/dependency-check
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/bin/ruby -rrubygems /nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/exe/rake RUBYARCHDIR\=/nix/store/9qshz8985vdjvc8bax2zhvglp56cb07r-ruby3.1.4-gdk3-4.1.4/lib/ruby/gems/3.1.0/extensions/x86_64-linux/3.1.0/gdk3-4.1.4 RUBYLIBDIR\=/nix/store/9qshz8985vdjvc8bax2zhvglp56cb07r-ruby3.1.4-gdk3-4.1.4/lib/ruby/gems/3.1.0/extensions/x86_64-linux/3.1.0/gdk3-4.1.4
-
-rake failed, exit code 1
-```
-attempt to run rake from the gdk3 directory:
-```console
-> rake --trace
-rake aborted!
-LoadError: cannot load such file -- gnome2/rake/package-task
-<internal:/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:85:in `require'
-<internal:/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:85:in `require'
-/nix/store/9qshz8985vdjvc8bax2zhvglp56cb07r-ruby3.1.4-gdk3-4.1.4/lib/ruby/gems/3.1.0/gems/gdk3-4.1.4/Rakefile:20:in `<top (required)>'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/lib/rake/rake_module.rb:29:in `load'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/lib/rake/rake_module.rb:29:in `load_rakefile'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/lib/rake/application.rb:710:in `raw_load_rakefile'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/lib/rake/application.rb:104:in `block in load_rakefile'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/lib/rake/application.rb:186:in `standard_exception_handling'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/lib/rake/application.rb:103:in `load_rakefile'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/lib/rake/application.rb:82:in `block in run'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/lib/rake/application.rb:186:in `standard_exception_handling'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/lib/rake/application.rb:80:in `run'
-/nix/store/5nfqbqx2ppvqykj6507khwpbl1mb54kd-ruby-3.1.4/lib/ruby/gems/3.1.0/gems/rake-13.0.6/exe/rake:27:in `<top (required)>'
-/etc/profiles/per-user/user/bin/rake:25:in `load'
-/etc/profiles/per-user/user/bin/rake:25:in `<main>'
-```
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.6, NixOS, 23.11 (Tapir), 23.11.20230725.ef99fa5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/246635
+GitHub: https://github.com/NixOS/nixpkgs/pull/246636
+base-commit: 1039b65783300f9f8d1eeb8cbfc5fa2b93e99dce
