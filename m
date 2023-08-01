@@ -1,19 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate
-Date: Tue, 01 Aug 2023 15:14:01 +0000
-Message-ID: <245388.c1660530392@nixpkgs.nixlore.dev>
-In-Reply-To: <245388@nixpkgs.nixlore.dev>
-References: <245388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synthesia: init at 10.9
+Date: Tue, 01 Aug 2023 15:38:44 +0000
+Message-ID: <245088.rc1280826631@nixpkgs.nixlore.dev>
+In-Reply-To: <245088.rc1273137023@nixpkgs.nixlore.dev>
+References: <245088@nixpkgs.nixlore.dev> <245088.rc1273137023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245388#issuecomment-1660530392
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245088#discussion_r1280826631
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just my 2 cents on this but...
+> diff --git a/pkgs/games/synthesia/default.nix b/pkgs/games/synthesia/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    export WINEARCH=win64
+> +    export WINEPREFIX="''${SYNTHESIA_HOME:-"''${XDG_DATA_HOME:-"''${HOME}/.local/share"}/${pname}"}/wine"
+> +    export WINEDLLOVERRIDES="mscoree=" # disable mono
+> +    if [ ! -d "$WINEPREFIX" ] ; then
+> +      mkdir -p "$WINEPREFIX"
+> +      wine ${src} /S
+> +    fi
+> +    wine "$WINEPREFIX/drive_c/Program Files (x86)/Synthesia/Synthesia.exe"
 
-I just checked the changes and many `rec` are added where `finalAttrs` pattern could be used (_only with stdenv.mkDerivation_). Don't you think it would be better to use directly `finalAttrs` instead?
+I modeled this behaviour after [`writeShellApplication`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/trivial-builders/default.nix#L353), which seems to me like a best practice. By keeping `wine` in the PATH we get the ability to invoke other things that depend on it, e.g. winetricks.
 
-This is something that (_as a very new Nixpkgs committer/reviewer_) I always try to enforce in PRs from new contributors... how about doing it here as well?
+I'd prefer to keep it this way unless there is a legitimate reason otherwise.
