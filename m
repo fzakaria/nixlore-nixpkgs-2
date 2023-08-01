@@ -1,56 +1,26 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] matrix-hookshot: 4.4.0 -> 4.4.1
-Date: Tue, 01 Aug 2023 08:17:19 +0000
-Message-ID: <246513.patch.52b3afc76aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <246513@nixpkgs.nixlore.dev>
-References: <246513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsmbios: future proof RPATH fix
+Date: Tue, 01 Aug 2023 08:30:09 +0000
+Message-ID: <246293.rc1280283001@nixpkgs.nixlore.dev>
+In-Reply-To: <246293.patch.91e2f185c032@nixpkgs.nixlore.dev>
+References: <246293@nixpkgs.nixlore.dev> <246293.patch.91e2f185c032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246513/commits/52b3afc76aa42e40121aa7fdc54823fcda85afeb
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246293#discussion_r1280283001
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/matrix-hookshot/releases/tag/4.4.1
----
- pkgs/servers/matrix-synapse/matrix-hookshot/package.json | 4 ++--
- pkgs/servers/matrix-synapse/matrix-hookshot/pin.json     | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/os-specific/linux/libsmbios/default.nix b/pkgs/os-specific/linux/libsmbios/default.nix
+> @@ -35,9 +35,9 @@ stdenv.mkDerivation rec {
+>      cp -a out/public-include/smbios_c $out/include/
+>    '';
+>  
+> -  # Avoid TMPDIR in RPATH
+> +  # remove forbidden reference to $TMPDIR
+>    preFixup = ''
+> -    patchelf --set-rpath $out/lib:${stdenv.cc.libc}/lib "$out/sbin/smbios-sys-info-lite"
+> +    patchelf --shrink-rpath --allowed-rpath-prefixes "/nix/store" "$out/sbin/smbios-sys-info-lite"
 
-diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-index 2ae23cb09a3a..744f593caf13 100644
---- a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-+++ b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "matrix-hookshot",
--  "version": "4.4.0",
-+  "version": "4.4.1",
-   "description": "A bridge between Matrix and multiple project management services, such as GitHub, GitLab and JIRA.",
-   "main": "lib/app.js",
-   "repository": "https://github.com/matrix-org/matrix-hookshot",
-@@ -56,7 +56,7 @@
-     "ioredis": "^5.2.3",
-     "jira-client": "^8.0.0",
-     "markdown-it": "^12.3.2",
--    "matrix-appservice-bridge": "^9.0.0",
-+    "matrix-appservice-bridge": "^9.0.1",
-     "matrix-bot-sdk": "npm:@vector-im/matrix-bot-sdk@^0.6.6-element.1",
-     "matrix-widget-api": "^1.0.0",
-     "micromatch": "^4.0.4",
-diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-index 008bbe5ab50e..13574348401c 100644
---- a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-+++ b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-@@ -1,6 +1,6 @@
- {
--  "version": "4.4.0",
--  "srcHash": "mPLDdAVIMb5d2LPGtIfm/ofRs42081S3+QTsvqkfp3s=",
--  "yarnHash": "0qd3h870mk3a2lzm0r7kyh07ykw86h9xwai9h205gnv1w0d59z6i",
--  "cargoHash": "NGcnRKasYE4dleQLq+E4cM6C04Rfu4AsenDznGyC2Nk="
-+  "version": "4.4.1",
-+  "srcHash": "pQSivF/90BvvqtBGTi8eSssPzJdkUNW9cXztG+V+Joo=",
-+  "yarnHash": "1adcl20d5nis8w3amwkcxddybikn5whgx9ixv78lm9h2mc45y6jw",
-+  "cargoHash": "c5hZroZ3A9dhviSuqVfNMSr5KL/FEXecuyMfZwMD9kc="
- }
+Consider using the store variable instead of hardcoding /nix/store, people are allowed to use an alternate store path
