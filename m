@@ -1,40 +1,61 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] matrix-appservice-slack: 2.1.1 -> 2.1.2
-Date: Tue, 01 Aug 2023 08:00:10 +0000
-Message-ID: <246511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-appservice-slack: 2.1.1 -> 2.1.2
+Date: Tue, 01 Aug 2023 08:00:11 +0000
+Message-ID: <246511.patch.3ca783e8fb24@nixpkgs.nixlore.dev>
+In-Reply-To: <246511@nixpkgs.nixlore.dev>
+References: <246511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246511/commits/3ca783e8fb24a651eb6df99cd9990f03065642c0
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Manual backport of #246323.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/matrix-org/matrix-appservice-slack/releases/tag/2.1.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246511
-base-commit: 193e5fcc7639620fe89e156f0e44d8beec21d41a
+ .../matrix-synapse/matrix-appservice-slack/package.json    | 7 ++++---
+ .../matrix-synapse/matrix-appservice-slack/pin.json        | 6 +++---
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json b/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
+index aa3225725df3..d4a27436aea1 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "matrix-appservice-slack",
+-  "version": "2.1.1",
++  "version": "2.1.2",
+   "description": "A Matrix <--> Slack bridge",
+   "engines": {
+     "node": ">=16 <=18"
+@@ -42,12 +42,13 @@
+     "axios": "^0.27.2",
+     "classnames": "^2.3.2",
+     "escape-string-regexp": "^4.0.0",
+-    "matrix-appservice-bridge": "^8.1.1",
++    "https-proxy-agent": "^5.0.1",
++    "matrix-appservice-bridge": "^8.1.2",
+     "matrix-widget-api": "^1.1.1",
+     "minimist": "^1.2.6",
+     "nedb": "^1.8.0",
+     "node-emoji": "^1.10.0",
+-    "nunjucks": "^3.2.3",
++    "nunjucks": "^3.2.4",
+     "p-queue": "^6.0.0",
+     "pg-promise": "^10.11.1",
+     "randomstring": "^1.2.1",
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json b/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
+index 7a9f4b44e263..6f621c75d22f 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "2.1.1",
+-  "srcHash": "+NO/V3EyqdxavnSTBU7weJnueL6+aCH3UWkqclpsId0=",
+-  "yarnHash": "1pqv7g3xbfs4zhmyxy5p216kq2jwjfjzxw2dv2a7hl0qwk6igyki"
++  "version": "2.1.2",
++  "srcHash": "e9k+5xvgHkVt/fKAr0XhYjbEzHYwdGRdqiPWWbT0T5M=",
++  "yarnHash": "0266rrfx0fnrhn64ivy4iygf6nl5vc5i08j6h72k2zrh3rg203kz"
+ }
