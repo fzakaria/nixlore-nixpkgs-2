@@ -1,111 +1,55 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/24] python3.pkgs.build: move tests to passthru
-Date: Tue, 01 Aug 2023 09:30:35 +0000
-Message-ID: <246528.patch.6b4c58133fcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/24] python3.pkgs.buildPythonPackage: disable conflict check for setuptools and wheel
+Date: Tue, 01 Aug 2023 09:30:36 +0000
+Message-ID: <246528.patch.1bd3f5aaf76c@nixpkgs.nixlore.dev>
 In-Reply-To: <246528@nixpkgs.nixlore.dev>
 References: <246528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/6b4c58133fcc6424185ad4d2d288dc2290664a21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/1bd3f5aaf76cf43aaafd68545d3d9a0940683e1d
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While build is built using bootstrap packages, none of its test
-dependencies should be, so we must move out of the derivation.
+We can do this automatically for packages we know cannot use the
+conflict check hook when it would lead to infinite recursion.
 ---
- .../python-modules/build/default.nix          | 71 ++++++++++++-------
- 1 file changed, 44 insertions(+), 27 deletions(-)
+ .../python/mk-python-derivation.nix             | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/build/default.nix b/pkgs/development/python-modules/build/default.nix
-index 37c20d743930..e53c3d7e623c 100644
---- a/pkgs/development/python-modules/build/default.nix
-+++ b/pkgs/development/python-modules/build/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, build
- , buildPythonPackage
- , fetchFromGitHub
- , flit-core
-@@ -41,36 +42,52 @@ buildPythonPackage rec {
-     tomli
-   ];
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index b918080969f9..04a9b08768b9 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -174,6 +174,10 @@ let
+     "tomli"
+   ]);
  
--  nativeCheckInputs = [
--    filelock
--    pytest-mock
--    pytest-rerunfailures
--    pytest-xdist
--    pytestCheckHook
--    setuptools
--    toml
--  ];
-+  # We need to disable tests because this package is part of the bootstrap chain
-+  # and its test dependencies cannot be built yet when this is being built.
-+  doCheck = false;
- 
--  pytestFlagsArray = [
--    "-W"
--    "ignore::DeprecationWarning"
--  ];
-+  passthru.tests = {
-+    pytest = buildPythonPackage {
-+      pname = "${pname}-pytest";
-+      inherit version;
-+      format = "other";
- 
--  __darwinAllowLocalNetworking = true;
-+      dontBuild = true;
-+      dontInstall = true;
- 
--  disabledTests = [
--    # Tests often fail with StopIteration
--    "test_isolat"
--    "test_default_pip_is_never_too_old"
--    "test_build"
--    "test_with_get_requires"
--    "test_init"
--    "test_output"
--    "test_wheel_metadata"
--  ] ++ lib.optionals stdenv.isDarwin [
--    # Expects Apple's Python and its quirks
--    "test_can_get_venv_paths_with_conflicting_default_scheme"
--  ];
-+      nativeCheckInputs = [
-+        build
-+        filelock
-+        pytest-mock
-+        pytest-rerunfailures
-+        pytest-xdist
-+        pytestCheckHook
-+        setuptools
-+        toml
-+      ];
++  isSetuptoolsDependency = builtins.elem (attrs.pname or null) [
++    "setuptools" "wheel"
++  ];
 +
-+      pytestFlagsArray = [
-+        "-W"
-+        "ignore::DeprecationWarning"
-+      ];
-+
-+      __darwinAllowLocalNetworking = true;
-+
-+      disabledTests = [
-+        # Tests often fail with StopIteration
-+        "test_isolat"
-+        "test_default_pip_is_never_too_old"
-+        "test_build"
-+        "test_with_get_requires"
-+        "test_init"
-+        "test_output"
-+        "test_wheel_metadata"
-+      ] ++ lib.optionals stdenv.isDarwin [
-+        # Expects Apple's Python and its quirks
-+        "test_can_get_venv_paths_with_conflicting_default_scheme"
-+      ];
-+    };
-+  };
- 
-   pythonImportsCheck = [
-     "build"
+   # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
+   self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
+     "disabled" "checkPhase" "checkInputs" "nativeCheckInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
+@@ -187,10 +191,15 @@ let
+       wrapPython
+       ensureNewerSourcesForZipFilesHook  # move to wheel installer (pip) or builder (setuptools, flit, ...)?
+       pythonRemoveTestsDirHook
+-    ] ++ lib.optionals (catchConflicts && !isBootstrapPackage) [
+-      # When building a package that is also part of the bootstrap chain, we 
+-      # must ignore conflicts after installation, because there will be one with 
+-      # the package in the bootstrap.
++    ] ++ lib.optionals (catchConflicts && !isBootstrapPackage && !isSetuptoolsDependency) [
++      #
++      # 1. When building a package that is also part of the bootstrap chain, we 
++      #    must ignore conflicts after installation, because there will be one with 
++      #    the package in the bootstrap.
++      #
++      # 2. When a package is a dependency of setuptools, we must ignore conflicts
++      #    because the hook that checks for conflicts uses setuptools.
++      #
+       pythonCatchConflictsHook
+     ] ++ lib.optionals removeBinBytecode [
+       pythonRemoveBinBytecodeHook
