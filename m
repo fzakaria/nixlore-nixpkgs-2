@@ -1,29 +1,42 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: restartTriggers doesn't work for user services
-Date: Tue, 01 Aug 2023 17:44:02 +0000
-Message-ID: <246611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signalbackup-tools: 20230723-1 -> 20230730
+Date: Tue, 01 Aug 2023 17:48:17 +0000
+Message-ID: <246612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246611
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246612
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-example:
+## Description of changes
 
-```
-      services.emacs = {
-        enable = true;
-      };
- ```
-adding systemd.user.services.emacs.restartTriggers = [ ./init.el ]; will add X-Restart-Triggers to the user unit file.
+Update to latest version. No changes that effect build.
 
-But it won't have any effects or trigger any restarts on system rebuild.
+Diff: https://github.com/bepaald/signalbackup-tools/compare/20230723-1...20230730
 
-nixos-options show thoes options exist, but looking into https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/activation/switch-to-configuration.pl, it seems doesn't take user services into account.
+## Things done
 
-https://search.nixos.org/options?channel=unstable&show=systemd.user.services.%3Cname%3E.restartTriggers&from=0&size=50&sort=relevance&type=packages&query=systemd+triggers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/246611
+GitHub: https://github.com/NixOS/nixpkgs/pull/246612
+base-commit: 82b98eb23fbdc46226bd3cc0b9632a31361d2090
