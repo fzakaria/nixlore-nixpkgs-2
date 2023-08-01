@@ -1,31 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nbutools: 0-unstable-2023-06-06 -> 1.1
-Date: Sat, 12 Dec 2026 21:52:25 +0000
-Message-ID: <601545.patch.8a62fbd9b611@nixpkgs.nixlore.dev>
-In-Reply-To: <601545@nixpkgs.nixlore.dev>
-References: <601545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] firefox-unwrapped: 115.0.2 -> 115.0.3
+Date: Tue, 01 Aug 2023 12:16:20 +0000
+Message-ID: <246556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601545/commits/8a62fbd9b6116497cbaa253729e76d5c7f14b35f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246556
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nbutools/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.05`, triggered by a label in #246324.
 
-diff --git a/pkgs/by-name/nb/nbutools/package.nix b/pkgs/by-name/nb/nbutools/package.nix
-index e34468024fca..22860e0392a0 100644
---- a/pkgs/by-name/nb/nbutools/package.nix
-+++ b/pkgs/by-name/nb/nbutools/package.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "nbutools";
--  version = "0-unstable-2023-06-06";
-+  version = "1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246556
+base-commit: 733b71d192c81471421634324fb1bd5a31cba0a9
