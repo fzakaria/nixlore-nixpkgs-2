@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.mskelton.npm-outdated: init at 2.2.0
-Date: Tue, 01 Aug 2023 15:33:12 +0000
-Message-ID: <241790.rc1280819871@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 15:37:58 +0000
+Message-ID: <241790.rc1280825699@nixpkgs.nixlore.dev>
 In-Reply-To: <241790.rc1279625523@nixpkgs.nixlore.dev>
 References: <241790@nixpkgs.nixlore.dev> <241790.rc1279625523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241790#discussion_r1280819871
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241790#discussion_r1280825699
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        };
 > +        meta = {
 
-Definitely better... now you need to squash your commits so that the PR contains only one commit and it's good to go. Thanks !
+done
