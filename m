@@ -1,27 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: remove issue #56943 workarounds
-Date: Sat, 29 Jul 2023 23:58:48 +0000
-Message-ID: <215715.rc1278469153@nixpkgs.nixlore.dev>
-In-Reply-To: <215715.rc1278463778@nixpkgs.nixlore.dev>
-References: <215715@nixpkgs.nixlore.dev> <215715.rc1278463778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubyfmt: init at 0.8.1
+Date: Tue, 01 Aug 2023 02:05:03 +0000
+Message-ID: <215651.rc1280039981@nixpkgs.nixlore.dev>
+In-Reply-To: <215651.patch.42fddd0710fa@nixpkgs.nixlore.dev>
+References: <215651@nixpkgs.nixlore.dev> <215651.patch.42fddd0710fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215715#discussion_r1278469153
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215651#discussion_r1280039981
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-> @@ -114,10 +126,14 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/rubyfmt/default.nix b/pkgs/development/tools/rubyfmt/default.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +    # the replacement is the native conditional
-> +    substituteInPlace gdk-pixbuf-loader/Makefile \
-> +      --replace 'RUN_QUERY_LOADER_TEST = false' 'RUN_QUERY_LOADER_TEST = test -z "$(DESTDIR)"' \
->    '';
->  
->    # Not generated when cross compiling.
-> -  postInstall = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
-> +  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+> +, libxcrypt
+> +, Foundation
+> +, Security
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "rubyfmt";
+> +  version = "0.8.1";
 
-Ah, thanks! I did a quick search but missed that. Sorry for the noise 😅
+0.9.5 is out, but no need to delay merging this
