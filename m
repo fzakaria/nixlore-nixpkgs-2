@@ -1,15 +1,17 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: java-language-server-0.2.38
-Date: Tue, 01 Aug 2023 22:14:51 +0000
-Message-ID: <246229.closed.1690928091@nixpkgs.nixlore.dev>
-In-Reply-To: <246229@nixpkgs.nixlore.dev>
-References: <246229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibcLocales: fix extraNativeBuildInputs definition
+Date: Tue, 01 Aug 2023 22:33:59 +0000
+Message-ID: <246537.r1557926236@nixpkgs.nixlore.dev>
+In-Reply-To: <246537@nixpkgs.nixlore.dev>
+References: <246537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246229
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246537#pullrequestreview-1557926236
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
