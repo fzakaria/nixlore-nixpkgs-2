@@ -1,93 +1,392 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Peter Waller" <p@pwaller.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Tue, 01 Aug 2023 14:15:53 +0000
-Message-ID: <246577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_15, llvmPackages_16: Make the pkgsLLVM.stdenv work
+Date: Tue, 01 Aug 2023 14:15:54 +0000
+Message-ID: <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
+In-Reply-To: <246577@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577/commits/6ba1b5b0b3e57a7def4e837f5599aa3ac68589a8
 X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+What changed:
 
-cc maintainers @dtzWill @ericson2314 @lovek323 @primeos @qyliss @raitobezarius @rrbutani @sternenseemann
+* Fixed crtbeginS.o and crtendS.o missing
+  (they may or may not be called crt{begin_end},{,_shared}.
 
-With the following overlay, I'm able to build and run `pkgsLLVM.nix` (i.e, nontrivial C++ software) with LLVM 16.
+* Fixed implicit function declaration causing build errors for various
+  builds by supplying -Wno-implicit-function-declaration.
 
-As others have observed, the runtimes build machinery changed quite a bit in recent LLVM versions, so it was a little tricky to make this work, and I've had to tweak the build a bit. I suspect my tweaks may be have the potential to break other platforms, so help wanted!
+* Fixed __cxxabi_config.h missing, by adding -I${cxxabi}/include/c++/v1
+  in the wrapper.
 
-Overlay:
-```nix
-import /home/pwaller/.local/src/nixpkgs {
-  overlays = [(self: super: {
-    llvmPackages = self.llvmPackages_16;
+* Fixed libcxx failing to build due to missing libunwind symbols by
+  including libunwind as a buildInput, and setting
+  -DLIBCXX_ADDITIONAL_LIBRARIES=unwind for stdenv.hostPlatform.useLLVM == true.
 
-    libseccomp = super.libseccomp.overrideAttrs (final: prev: {
-      # Some failing tests, not investigated.
-      doCheck = false;
-    });
+* libcxxabi wants to find libunwind at libunwind_shared.so, so symlink
+  it there in libunwind.
 
-    lowdown = super.lowdown.overrideAttrs (final: prev: {
-      # Breaks detection of strlcpy (it gets optimized away during conf test).
-      hardeningDisable = [ "fortify" ];
-    });
+* llvmPackages_16.libcxxabi: Pass -nostdlib via CMAKE_*_LINKER_FLAGS
 
-    boost = super.boost.overrideAttrs (final: prev: {
-      # Required, otherwise clang can't find the linker.
-      # Because boost sets --target=x86_64-pc-linux, and the linker is named
-      # x86_64-unknown-linux-gnu-lld.
-      NIX_CFLAGS_LINK = prev.NIX_CFLAGS_LINK + " --target=${self.stdenv.hostPlatform.config}";
-    });
+  Without this flag, the link of libcxxabi.so tries to pull in libgcc and
+  friends, from the clang compiler driver.
 
-    db48 = super.db48.overrideAttrs (final: prev: {
-      configureFlags = prev.configureFlags
-        ++ self.lib.optional (super.db48.stdenv.hostPlatform.useLLVM or false)
-          # See https://discourse.llvm.org/t/configure-script-breakage-with-the-new-werror-implicit-function-declaration/65213
-          "CFLAGS=-Wno-error=implicit-function-declaration";
-    });
+* Drop unneeded musl hack patch from libcxx.
 
-    shadow = super.shadow.overrideAttrs (final: prev: {
-      configureFlags = prev.configureFlags
-        ++ self.lib.optional (super.shadow.stdenv.hostPlatform.useLLVM or false)
-          # See https://discourse.llvm.org/t/configure-script-breakage-with-the-new-werror-implicit-function-declaration/65213
-          "CFLAGS=-Wno-error=implicit-function-declaration";
-    });
+* Pass -Wno-error=implicit-function-declaration only to compiler-rt
 
-    nix = super.nix.overrideAttrs (final: prev: {
-      # Some tests failing (possibly because they want libgcc_s for pthread cancel?).
-      postPatch = (prev.postPatch or "") + ''
-        #  rm -r $sourceRoot/tests/{build-remote-content-addressed-fixed.sh,build-remote-input-addressed.sh}
-        sed -i '/build-remote-input-addressed.sh/d' tests/local.mk
-        sed -i '/build-remote-content-addressed-fixed.sh/d' tests/local.mk
-        sed -i '/build-remote-content-addressed-floating.sh/d' tests/local.mk
-      '';
-    });
-  })];
-}
-```
-## Things done
+  See LLVM forum discussion:
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+  https://discourse.llvm.org/t/configure-script-breakage-with-the-new-werror-implicit-function-declaration/65213
 
+  In summary, LLVM 16 made implicit function declaration an error. This
+  happens a lot in configure scripts which can break things.
+
+* llvmPackages_16: !isDarwin: Supply -DLIBCXX_ABI_USE_LLVM_UNWINDER=On
+
+  Otherwise it fails with various undefined references to _Unwind_*
+  functions: (full list: _Unwind_DeleteException _Unwind_GetIP
+  _Unwind_GetLanguageSpecificData _Unwind_GetRegionStart
+  _Unwind_RaiseException _Unwind_Resume _Unwind_SetGR _Unwind_SetIP).
+
+* 16.libcxxabi: Only pass -nostdlib for useLLVM and Darwin builds
+
+What was tested:
+
+* x86_64-linux, aarch64-linux, the stdenv builds.
+  * Additionally I was able to get nix to build, with an overlay to fix
+    a couple of minor issues in downstream packages (overlay supplied in
+    PR #246577.
+
+* aarch64-darwin fails spuriously in a single LLVM test
+  strip-preserve-atime.test checking atime timestamps.
+
+* The same for pkgsLLVM with llvmPackages = llvmPackages_15.
+
+Signed-off-by: Peter Waller <p@pwaller.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246577
-base-commit: 2ff705ac55b1aaca6a394a706c069f5ef3124c8d
+ .../compilers/llvm/15/libcxx/default.nix      | 20 ++++++++++++++----
+ .../compilers/llvm/15/libcxxabi/default.nix   |  7 +++++++
+ .../compilers/llvm/15/libunwind/default.nix   |  5 +++++
+ .../compilers/llvm/16/compiler-rt/default.nix | 19 ++++++++++++++---
+ .../development/compilers/llvm/16/default.nix |  8 +++++++
+ .../compilers/llvm/16/libcxx/default.nix      | 19 +++++++++++------
+ .../compilers/llvm/16/libcxxabi/default.nix   |  7 +++++++
+ .../compilers/llvm/16/libunwind/default.nix   |  5 +++++
+ .../compilers/llvm/git/libcxx/default.nix     | 21 +++++++++++++++----
+ .../compilers/llvm/git/libcxxabi/default.nix  |  7 +++++++
+ .../compilers/llvm/git/libunwind/default.nix  |  5 +++++
+ 11 files changed, 106 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+index 94374c8a312d..cc4e9bc83058 100644
+--- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+@@ -2,7 +2,7 @@
+ , monorepoSrc, runCommand
+ , cmake, ninja, python3, fixDarwinDylibNames, version
+ , cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
+-, libcxxabi, libcxxrt
++, libcxxabi, libcxxrt, libunwind
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ 
+ # If headersOnly is true, the resulting package would only include the headers.
+@@ -62,7 +62,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ninja python3 ]
+     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ 
+-  buildInputs = lib.optionals (!headersOnly) [ cxxabi ];
++  buildInputs =
++    lib.optionals (!headersOnly) [ cxxabi ]
++    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [ libunwind ];
+ 
+   cmakeFlags = let
+     # See: https://libcxx.llvm.org/BuildingLibcxx.html#cmdoption-arg-libcxx-cxx-abi-string
+@@ -75,8 +77,18 @@ stdenv.mkDerivation rec {
+     "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_opt}"
+   ] ++ lib.optional (!headersOnly && cxxabi.libName == "c++abi") "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${cxxabi.dev}/include/c++/v1"
+     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
+-    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
+-    ++ lib.optionals stdenv.hostPlatform.isWasm [
++    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
++      "-DLIBCXX_USE_COMPILER_RT=ON"
++      # (Backport fix from 16, which has LIBCXX_ADDITIONAL_LIBRARIES, but 15
++      # does not appear to)
++      # There's precedent for this in llvm-project/libcxx/cmake/caches.
++      # In a monorepo build you might do the following in the libcxxabi build:
++      #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwind
++      #   -DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=On
++      # libcxx appears to require unwind and doesn't pull it in via other means.
++      # "-DLIBCXX_ADDITIONAL_LIBRARIES=unwind"
++      "-DCMAKE_SHARED_LINKER_FLAGS=-lunwind"
++    ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+       "-DLIBCXX_ENABLE_THREADS=OFF"
+       "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
+       "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
+diff --git a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+index cb5fa44f0700..692a0256e901 100644
+--- a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
++++ b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+@@ -68,6 +68,13 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
++  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) ||
++                      (stdenv.hostPlatform.isDarwin && enableShared)) [
++    # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
++    # but that does not appear to be the case for example when building
++    # pkgsLLVM.libcxxabi (which uses clangNoCompilerRtWithLibc).
++    "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
++    "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
+   ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+     "-DLIBCXXABI_ENABLE_THREADS=OFF"
+     "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
+diff --git a/pkgs/development/compilers/llvm/15/libunwind/default.nix b/pkgs/development/compilers/llvm/15/libunwind/default.nix
+index dd14e2acaf86..1b677a7a2c0d 100644
+--- a/pkgs/development/compilers/llvm/15/libunwind/default.nix
++++ b/pkgs/development/compilers/llvm/15/libunwind/default.nix
+@@ -40,6 +40,11 @@ stdenv.mkDerivation rec {
+     cd ../runtimes
+   '';
+ 
++  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
++    # libcxxabi wants to link to libunwind_shared.so (?).
++    ln -s $out/lib/libunwind.so $out/lib/libunwind_shared.so
++  '';
++
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ cmake ninja python3 ];
+diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+index aa248c0e60eb..fc0d7533c994 100644
+--- a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+@@ -32,9 +32,16 @@ stdenv.mkDerivation {
+     ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
++  env.NIX_CFLAGS_COMPILE = toString ([
+     "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
+-  ];
++  ] ++ lib.optionals (!haveLibc) [
++    # The compiler got stricter about this, and there is a usellvm patch below
++    # which patches out the assert include causing an implicit definition of
++    # assert. It would be nicer to understand why compiler-rt thinks it should
++    # be able to #include <assert.h> in the first place; perhaps it's in the
++    # wrong, or perhaps there is a way to provide an assert.h.
++    "-Wno-error=implicit-function-declaration"
++  ]);
+ 
+   cmakeFlags = [
+     "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
+@@ -102,7 +109,7 @@ stdenv.mkDerivation {
+   '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/config-ix.cmake \
+       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
+-  '' + lib.optionalString (useLLVM) ''
++  '' + lib.optionalString (useLLVM && !haveLibc) ''
+     substituteInPlace lib/builtins/int_util.c \
+       --replace "#include <stdlib.h>" ""
+     substituteInPlace lib/builtins/clear_cache.c \
+@@ -117,6 +124,12 @@ stdenv.mkDerivation {
+   '' + lib.optionalString (useLLVM) ''
+     ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
+     ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
++    # Note the history of crt{begin,end}S in previous versions of llvm in nixpkg:
++    # The presence of crtbegin_shared has been added and removed; it's possible
++    # people have added/removed it to get it working on their platforms.
++    # Try each in turn for now.
++    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbeginS.o
++    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtendS.o
+     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
+     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
+   '' + lib.optionalString doFakeLibgcc ''
+diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
+index 0c0ff44e155f..d9a363037a92 100644
+--- a/pkgs/development/compilers/llvm/16/default.nix
++++ b/pkgs/development/compilers/llvm/16/default.nix
+@@ -254,6 +254,14 @@ in let
+         [ "-rtlib=compiler-rt"
+           "-Wno-unused-command-line-argument"
+           "-B${targetLlvmLibraries.compiler-rt}/lib"
++
++          # Combat "__cxxabi_config.h not found". Maybe this could be fixed by
++          # copying these headers into libcxx? Note that building libcxx
++          # outside of monorepo isn't supported anymore, might be related to
++          # https://github.com/llvm/llvm-project/issues/55632
++          # ("16.0.3 libcxx, libcxxabi: circular build dependencies")
++          # Looks like the machinery changed in https://reviews.llvm.org/D120727.
++          "-I${lib.getDev targetLlvmLibraries.libcxx.cxxabi}/include/c++/v1"
+         ]
+         ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
+         ++ lib.optional
+diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+index 94374c8a312d..c387764b4f65 100644
+--- a/pkgs/development/compilers/llvm/16/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+@@ -2,7 +2,7 @@
+ , monorepoSrc, runCommand
+ , cmake, ninja, python3, fixDarwinDylibNames, version
+ , cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
+-, libcxxabi, libcxxrt
++, libcxxabi, libcxxrt, libunwind
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ 
+ # If headersOnly is true, the resulting package would only include the headers.
+@@ -47,8 +47,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./gnu-install-dirs.patch
+-  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
+-    ../../libcxx-0001-musl-hacks.patch
+   ];
+ 
+   postPatch = ''
+@@ -62,7 +60,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ninja python3 ]
+     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ 
+-  buildInputs = lib.optionals (!headersOnly) [ cxxabi ];
++  buildInputs =
++    lib.optionals (!headersOnly) [ cxxabi ]
++    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [ libunwind ];
+ 
+   cmakeFlags = let
+     # See: https://libcxx.llvm.org/BuildingLibcxx.html#cmdoption-arg-libcxx-cxx-abi-string
+@@ -75,8 +75,15 @@ stdenv.mkDerivation rec {
+     "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_opt}"
+   ] ++ lib.optional (!headersOnly && cxxabi.libName == "c++abi") "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${cxxabi.dev}/include/c++/v1"
+     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
+-    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
+-    ++ lib.optionals stdenv.hostPlatform.isWasm [
++    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
++      "-DLIBCXX_USE_COMPILER_RT=ON"
++      # There's precedent for this in llvm-project/libcxx/cmake/caches.
++      # In a monorepo build you might do the following in the libcxxabi build:
++      #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwinder
++      #   -DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=On
++      # libcxx appears to require unwind and doesn't pull it in via other means.
++      "-DLIBCXX_ADDITIONAL_LIBRARIES=unwind"
++    ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+       "-DLIBCXX_ENABLE_THREADS=OFF"
+       "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
+       "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
+diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+index cb5fa44f0700..692a0256e901 100644
+--- a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
++++ b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+@@ -68,6 +68,13 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
++  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) ||
++                      (stdenv.hostPlatform.isDarwin && enableShared)) [
++    # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
++    # but that does not appear to be the case for example when building
++    # pkgsLLVM.libcxxabi (which uses clangNoCompilerRtWithLibc).
++    "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
++    "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
+   ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+     "-DLIBCXXABI_ENABLE_THREADS=OFF"
+     "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
+diff --git a/pkgs/development/compilers/llvm/16/libunwind/default.nix b/pkgs/development/compilers/llvm/16/libunwind/default.nix
+index dd14e2acaf86..1b677a7a2c0d 100644
+--- a/pkgs/development/compilers/llvm/16/libunwind/default.nix
++++ b/pkgs/development/compilers/llvm/16/libunwind/default.nix
+@@ -40,6 +40,11 @@ stdenv.mkDerivation rec {
+     cd ../runtimes
+   '';
+ 
++  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
++    # libcxxabi wants to link to libunwind_shared.so (?).
++    ln -s $out/lib/libunwind.so $out/lib/libunwind_shared.so
++  '';
++
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ cmake ninja python3 ];
+diff --git a/pkgs/development/compilers/llvm/git/libcxx/default.nix b/pkgs/development/compilers/llvm/git/libcxx/default.nix
+index 94374c8a312d..f267b753b24a 100644
+--- a/pkgs/development/compilers/llvm/git/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/git/libcxx/default.nix
+@@ -2,7 +2,7 @@
+ , monorepoSrc, runCommand
+ , cmake, ninja, python3, fixDarwinDylibNames, version
+ , cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
+-, libcxxabi, libcxxrt
++, libcxxabi, libcxxrt, libunwind
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ 
+ # If headersOnly is true, the resulting package would only include the headers.
+@@ -62,7 +62,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ninja python3 ]
+     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ 
+-  buildInputs = lib.optionals (!headersOnly) [ cxxabi ];
++  buildInputs =
++    lib.optionals (!headersOnly) [ cxxabi ]
++    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [ libunwind ];
++
+ 
+   cmakeFlags = let
+     # See: https://libcxx.llvm.org/BuildingLibcxx.html#cmdoption-arg-libcxx-cxx-abi-string
+@@ -75,8 +78,18 @@ stdenv.mkDerivation rec {
+     "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_opt}"
+   ] ++ lib.optional (!headersOnly && cxxabi.libName == "c++abi") "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${cxxabi.dev}/include/c++/v1"
+     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
+-    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
+-    ++ lib.optionals stdenv.hostPlatform.isWasm [
++    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
++      "-DLIBCXX_USE_COMPILER_RT=ON"
++      # (Backport fix from 16, which has LIBCXX_ADDITIONAL_LIBRARIES, but 15
++      # does not appear to)
++      # There's precedent for this in llvm-project/libcxx/cmake/caches.
++      # In a monorepo build you might do the following in the libcxxabi build:
++      #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwinder
++      #   -DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=On
++      # libcxx appears to require unwind and doesn't pull it in via other means.
++      # "-DLIBCXX_ADDITIONAL_LIBRARIES=unwind"
++      "-DCMAKE_SHARED_LINKER_FLAGS=-lunwind"
++    ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+       "-DLIBCXX_ENABLE_THREADS=OFF"
+       "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
+       "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
+diff --git a/pkgs/development/compilers/llvm/git/libcxxabi/default.nix b/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
+index 65c585181a70..51020fcdb0ca 100644
+--- a/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
++++ b/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
+@@ -68,6 +68,13 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
++  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) ||
++                      (stdenv.hostPlatform.isDarwin && enableShared)) [
++    # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
++    # but that does not appear to be the case for example when building
++    # pkgsLLVM.libcxxabi (which uses clangNoCompilerRtWithLibc).
++    "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
++    "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
+   ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+     "-DLIBCXXABI_ENABLE_THREADS=OFF"
+     "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
+diff --git a/pkgs/development/compilers/llvm/git/libunwind/default.nix b/pkgs/development/compilers/llvm/git/libunwind/default.nix
+index dd14e2acaf86..1b677a7a2c0d 100644
+--- a/pkgs/development/compilers/llvm/git/libunwind/default.nix
++++ b/pkgs/development/compilers/llvm/git/libunwind/default.nix
+@@ -40,6 +40,11 @@ stdenv.mkDerivation rec {
+     cd ../runtimes
+   '';
+ 
++  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
++    # libcxxabi wants to link to libunwind_shared.so (?).
++    ln -s $out/lib/libunwind.so $out/lib/libunwind_shared.so
++  '';
++
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ cmake ninja python3 ];
