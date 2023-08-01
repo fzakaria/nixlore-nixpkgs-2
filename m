@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] woodpecker-*: 0.15.11 -> 1.0.0
-Date: Tue, 01 Aug 2023 09:54:26 +0000
-Message-ID: <246186.c1659974370@nixpkgs.nixlore.dev>
-In-Reply-To: <246186@nixpkgs.nixlore.dev>
-References: <246186@nixpkgs.nixlore.dev>
+Subject: Build failure: python3-cryptography 64bit -> 32bit cross
+Date: Tue, 01 Aug 2023 09:56:23 +0000
+Message-ID: <246534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246186#issuecomment-1659974370
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246534
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+1. `nix build nixpkgs/staging-next#pkgsCross.armv7l-hf-multiplatform.python3.pkgs.cryptography` on x86_64-linux [(log)](https://termbin.com/rstr)
+2. `nix build nixpkgs/staging-next#pkgsCross.armv7l-hf-multiplatform.python3.pkgs.cryptography` on aarch64-linux [(log)](https://termbin.com/rb4v)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1035
+`nix build nixpkgs/staging-next#pkgsCross.aarch64-multiplatform.python3.pkgs.cryptography` on x86_64-linux works
+`nix build nixpkgs/staging-next#pkgsCross.gnu64.python3.pkgs.cryptography` on aarch64-linux works
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246534
