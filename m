@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] AusweisApp2: 1.26.5 -> 1.26.7
-Date: Tue, 01 Aug 2023 00:04:10 +0000
-Message-ID: <246457.patch.bff917a3ed37@nixpkgs.nixlore.dev>
-In-Reply-To: <246457@nixpkgs.nixlore.dev>
-References: <246457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-23.05] matrix-appservice-irc: 0.38.0 -> 1.0.1
+Date: Tue, 01 Aug 2023 00:05:45 +0000
+Message-ID: <246344.rc1279991613@nixpkgs.nixlore.dev>
+In-Reply-To: <246344.patch.f7291a8ee0d7@nixpkgs.nixlore.dev>
+References: <246344@nixpkgs.nixlore.dev> <246344.patch.f7291a8ee0d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246457/commits/bff917a3ed37b1f9e705b5c07210acd295691770
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246344#discussion_r1279991613
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ausweisapp2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+> @@ -1,32 +1,79 @@
+> [...]
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir $out
+> +    cp app.js config.schema.yml $out
 
-diff --git a/pkgs/applications/misc/ausweisapp2/default.nix b/pkgs/applications/misc/ausweisapp2/default.nix
-index ed9b32256aa4..3ab0b19f63b8 100644
---- a/pkgs/applications/misc/ausweisapp2/default.nix
-+++ b/pkgs/applications/misc/ausweisapp2/default.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "AusweisApp2";
--  version = "1.26.5";
-+  version = "1.26.7";
- 
-   src = fetchFromGitHub {
-     owner = "Governikus";
-     repo = "AusweisApp2";
-     rev = version;
--    hash = "sha256-6/acpPMHsMj/8GkLGNE8yg/apt8ynhN3O35lkA95HYQ=";
-+    hash = "sha256-i9hfmMp0pEqtIeKc1mcyINXetzD/33aM0utL8nomVcg=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+Needs to copy package.json, maybe yarn.lock as well. Else the following happens during startup:
+
+> ERROR:CLI Error: Could not find package.json up from /nix/store/qvpjwskw6j9n4g8749snwj5b6nk9xsb1-matrix-appservice-irc-1.0.1/bin/matrix-appservice-irc
