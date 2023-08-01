@@ -1,38 +1,45 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3.pkgs.jsonschema: add pip test dependency
-Date: Tue, 01 Aug 2023 09:34:16 +0000
-Message-ID: <246529.patch.fe527f5ec7c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3.pkgs.jupyter-packaging: fix tests with setuptools 67.5.0+
+Date: Tue, 01 Aug 2023 09:34:17 +0000
+Message-ID: <246529.patch.83aa17b4de6b@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/fe527f5ec7c4d645ae5b091be14a8ea9b28b57d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/83aa17b4de6b9677326ee54371e6db43d17c97ff
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonschema/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/jupyter-packaging/default.nix         | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
-index a23e3a5b931c..0f3d69b18d8c 100644
---- a/pkgs/development/python-modules/jsonschema/default.nix
-+++ b/pkgs/development/python-modules/jsonschema/default.nix
-@@ -8,6 +8,7 @@
- , importlib-resources
- , jsonschema-specifications
- , pkgutil-resolve-name
-+, pip
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/jupyter-packaging/default.nix b/pkgs/development/python-modules/jupyter-packaging/default.nix
+index 24ad566b2a2c..38dd7927d1eb 100644
+--- a/pkgs/development/python-modules/jupyter-packaging/default.nix
++++ b/pkgs/development/python-modules/jupyter-packaging/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , deprecation
+ , hatchling
  , pythonOlder
- , referencing
-@@ -81,6 +82,7 @@ buildPythonPackage rec {
+@@ -23,6 +24,14 @@ buildPythonPackage rec {
+     hash = "sha256-nZsrY7l//WeovFORwypCG8QVsmSjLJnk2NjdMdqunPQ=";
    };
  
-   nativeCheckInputs = [
-+    pip
-     pytestCheckHook
++  patches = [
++    (fetchpatch {
++      name = "setuptools-68-test-compatibility.patch";
++      url = "https://github.com/jupyter/jupyter-packaging/commit/e963fb27aa3b58cd70c5ca61ebe68c222d803b7e.patch";
++      hash = "sha256-NlO07wBCutAJ1DgoT+rQFkuC9Y+DyF1YFlTwWpwsJzo=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     hatchling
    ];
- 
