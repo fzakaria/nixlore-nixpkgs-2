@@ -1,18 +1,28 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
-Date: Tue, 01 Aug 2023 01:14:50 +0000
-Message-ID: <246203.c1659419206@nixpkgs.nixlore.dev>
-In-Reply-To: <246203@nixpkgs.nixlore.dev>
-References: <246203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.liquidctl: 1.12.1 -> 1.13.0
+Date: Tue, 01 Aug 2023 01:15:00 +0000
+Message-ID: <246334.rc1280019198@nixpkgs.nixlore.dev>
+In-Reply-To: <246334.patch.1dab0a05987f@nixpkgs.nixlore.dev>
+References: <246334@nixpkgs.nixlore.dev> <246334.patch.1dab0a05987f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#issuecomment-1659419206
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246334#discussion_r1280019198
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW, `nix build 'github:adisbladis/nixpkgs/emacs29#emacs'` succeeds for me on `aarch64-darwin`, including normal startup afterwards. So not sure where the reference above about failures on this arch came from.
+> diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
+> @@ -17,7 +17,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "liquidctl";
+> -  version = "1.12.1";
+> +  version = "1.13.0";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.7";
 
-My memory was tricking me a bit and I was thinking about https://github.com/NixOS/nixpkgs/issues/127902 which, afaict, pertains only to `emacs-macport`.
-I suspect that's what @AndersonTorres was also talking about?
+```suggestion
+  disabled = pythonOlder "3.8";
+```
