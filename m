@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgpiod 2.0.1 -> 2.0.1 change hash to the correct one
-Date: Tue, 01 Aug 2023 01:07:28 +0000
-Message-ID: <246252.r1556020956@nixpkgs.nixlore.dev>
-In-Reply-To: <246252@nixpkgs.nixlore.dev>
-References: <246252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bird: fix checkConfig with cross-compilation
+Date: Tue, 01 Aug 2023 01:13:41 +0000
+Message-ID: <246343.r1556024686@nixpkgs.nixlore.dev>
+In-Reply-To: <246343@nixpkgs.nixlore.dev>
+References: <246343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246252#pullrequestreview-1556020956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246343#pullrequestreview-1556024686
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
