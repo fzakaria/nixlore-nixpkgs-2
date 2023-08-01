@@ -1,15 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.adv_cmds: fix build with clang 16
-Date: Tue, 01 Aug 2023 04:29:26 +0000
-Message-ID: <243540.merged.1690864166@nixpkgs.nixlore.dev>
-In-Reply-To: <243540@nixpkgs.nixlore.dev>
-References: <243540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
+Date: Tue, 01 Aug 2023 11:11:33 +0000
+Message-ID: <243071.rc1280474570@nixpkgs.nixlore.dev>
+In-Reply-To: <243071.rc1264414960@nixpkgs.nixlore.dev>
+References: <243071@nixpkgs.nixlore.dev> <243071.rc1264414960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243540
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#discussion_r1280474570
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f42617f5b242a2a9a061727755fd96dcb8ed657d.
+> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+> @@ -28,27 +32,32 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+>    postPatch = ''
+> -    for f in indi-qsi/CMakeLists.txt \
+> -             indi-dsi/CMakeLists.txt \
+> -             indi-armadillo-platypus/CMakeLists.txt \
+> -             indi-orion-ssg3/CMakeLists.txt
+> -    do
+> +    for f in $(find . -name "CMakeLists.txt"); do
+
+The warnings are mostly harmless.
+
+Nonetheless, it should be upstreamed.
