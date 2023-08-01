@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: init at 1.12.2
-Date: Tue, 01 Aug 2023 16:05:11 +0000
-Message-ID: <246469.closed.1690905911@nixpkgs.nixlore.dev>
-In-Reply-To: <246469@nixpkgs.nixlore.dev>
-References: <246469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qcal: init at 0.9.1
+Date: Tue, 01 Aug 2023 16:14:39 +0000
+Message-ID: <246058.c1660649509@nixpkgs.nixlore.dev>
+In-Reply-To: <246058@nixpkgs.nixlore.dev>
+References: <246058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246469
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246058#issuecomment-1660649509
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+should the package contain the default config.json ? program wont start without a config and withotu default it's tough to come up with one.
+
+` Copy config-sample.json from /usr/share/doc/qcal/ to ~/.config/qcal/config.json and modify accordingly`
