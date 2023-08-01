@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lammps: Install vim and neovim files & cuda support
-Date: Tue, 01 Aug 2023 14:44:57 +0000
-Message-ID: <245375.merged.1690901097@nixpkgs.nixlore.dev>
-In-Reply-To: <245375@nixpkgs.nixlore.dev>
-References: <245375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate
+Date: Tue, 01 Aug 2023 15:04:03 +0000
+Message-ID: <245388.r1557227577@nixpkgs.nixlore.dev>
+In-Reply-To: <245388@nixpkgs.nixlore.dev>
+References: <245388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245375
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245388#pullrequestreview-1557227577
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43ce484589d4822284cbd7545da96fdd0a4fc6e1.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
