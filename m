@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin-stdenv: revert `NIX_CC_NO_RESPONSE_FILE` logic
-Date: Tue, 01 Aug 2023 17:16:54 +0000
-Message-ID: <245640.merged.1690910214@nixpkgs.nixlore.dev>
-In-Reply-To: <245640@nixpkgs.nixlore.dev>
-References: <245640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stgit 2.3.0 -> 2.3.2
+Date: Tue, 01 Aug 2023 17:26:34 +0000
+Message-ID: <245862.r1557491383@nixpkgs.nixlore.dev>
+In-Reply-To: <245862@nixpkgs.nixlore.dev>
+References: <245862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245640
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245862#pullrequestreview-1557491383
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e8708900004da125e9fac9e88113fb8b79246374.
+Approved.
+
+Looks great!
+
+Reviewed-by: jshholland <jshholland@users.noreply.github.com>
