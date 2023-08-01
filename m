@@ -1,32 +1,15 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apparmor: fix invalid reference when withPython=false
-Date: Tue, 01 Aug 2023 21:02:20 +0000
-Message-ID: <246644.patch.65988b254651@nixpkgs.nixlore.dev>
-In-Reply-To: <246644@nixpkgs.nixlore.dev>
-References: <246644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armcord: 3.2.0 -> 3.2.1
+Date: Tue, 01 Aug 2023 21:05:47 +0000
+Message-ID: <246625.merged.1690923947@nixpkgs.nixlore.dev>
+In-Reply-To: <246625@nixpkgs.nixlore.dev>
+References: <246625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246644/commits/65988b254651cf9dda3d7bb5c85e0cd775171558
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246625
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit fixes a bug exposed by #25322.
----
- pkgs/os-specific/linux/apparmor/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index 1a2aa2943055..64c33fed748b 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -143,7 +143,7 @@ let
-       perl
-       python
-       libapparmor
--      libapparmor.python
-+      (libapparmor.python or null)
-     ];
- 
-     prePatch = prePatchCommon +
+Merged into master as 48a8ef355b3df50a237d685b39e94b5eb5a186a5.
