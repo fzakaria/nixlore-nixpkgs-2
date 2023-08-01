@@ -1,27 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notes: init at 2.2.0
-Date: Tue, 01 Aug 2023 00:30:06 +0000
-Message-ID: <223554.rc1280002041@nixpkgs.nixlore.dev>
-In-Reply-To: <223554.rc1151971060@nixpkgs.nixlore.dev>
-References: <223554@nixpkgs.nixlore.dev> <223554.rc1151971060@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 02:51:32 +0000
+Message-ID: <223554.merged.1690858292@nixpkgs.nixlore.dev>
+In-Reply-To: <223554@nixpkgs.nixlore.dev>
+References: <223554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#discussion_r1280002041
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/notes/default.nix b/pkgs/applications/office/notes/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "notes";
-> +  version = "2.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nuttyartist";
-> +    repo = "notes";
-> +    fetchSubmodules = true;
-
-Agreed.
+Merged into master as 7cf96f8ebb562afa7bf2f40f0d5d06cb7fe096dd.
