@@ -1,27 +1,15 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-gpib: init at 4.3.6
-Date: Tue, 01 Aug 2023 03:54:01 +0000
-Message-ID: <245677.rc1280082594@nixpkgs.nixlore.dev>
-In-Reply-To: <245677.rc1279731368@nixpkgs.nixlore.dev>
-References: <245677@nixpkgs.nixlore.dev> <245677.rc1279731368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tix: fix build with clang 16
+Date: Tue, 01 Aug 2023 04:22:06 +0000
+Message-ID: <245816.merged.1690863726@nixpkgs.nixlore.dev>
+In-Reply-To: <245816@nixpkgs.nixlore.dev>
+References: <245816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245677#discussion_r1280082594
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245816
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/linux-gpib/linux-gpib-user/default.nix b/pkgs/applications/science/electronics/linux-gpib/linux-gpib-user/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://sourceforge.net/projects/linux-gpib/files/linux-gpib%20for%203.x.x%20and%202.6.x%20kernels/${version}/${pname}-${version}.tar.gz";
-> +    hash = "sha256-Gze4xrvkhEgn+J5Jhrycezjp2uhlD1v6aX0WGv4J2Jg=";
-> +  };
-> +
-> +  unpackPhase = ''
-> +    tar xf $src
-
-What do you mean by this? Can you give example?
+Merged into staging as 17f511c10148e81a5c72058fd65a1b9671e6e374.
