@@ -1,31 +1,44 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3.pkgs.devolo-plc-api: fix sandbox darwin build
-Date: Tue, 01 Aug 2023 09:33:45 +0000
-Message-ID: <246529.patch.da84fb697650@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3.pkgs.diofant: add build dependencies
+Date: Tue, 01 Aug 2023 09:33:46 +0000
+Message-ID: <246529.patch.2861138efcda@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/da84fb69765061bb887784e8693e319a26c88384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/2861138efcda585de1bb3296e6e262408e4f51d9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/devolo-plc-api/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/diofant/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/devolo-plc-api/default.nix b/pkgs/development/python-modules/devolo-plc-api/default.nix
-index d352925308cb..c6d5b7df2660 100644
---- a/pkgs/development/python-modules/devolo-plc-api/default.nix
-+++ b/pkgs/development/python-modules/devolo-plc-api/default.nix
-@@ -44,6 +44,8 @@ buildPythonPackage rec {
-     zeroconf
+diff --git a/pkgs/development/python-modules/diofant/default.nix b/pkgs/development/python-modules/diofant/default.nix
+index 89cf7d910127..dc18be6841cf 100644
+--- a/pkgs/development/python-modules/diofant/default.nix
++++ b/pkgs/development/python-modules/diofant/default.nix
+@@ -5,9 +5,11 @@
+ , isort
+ , mpmath
+ , numpy
++, pip
+ , pythonOlder
+ , scipy
+ , setuptools-scm
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+@@ -24,7 +26,9 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     isort
++    pip
+     setuptools-scm
++    wheel
    ];
  
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytest-httpx
+   propagatedBuildInputs = [
