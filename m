@@ -1,17 +1,17 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: big closure size of gdb due to multitarget
-Date: Wed, 26 Jul 2023 08:34:41 +0000
-Message-ID: <203962.c1651230061@nixpkgs.nixlore.dev>
-In-Reply-To: <203962@nixpkgs.nixlore.dev>
-References: <203962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcatcher: 0.7.1 -> 1.0.0.beta1
+Date: Tue, 01 Aug 2023 16:52:35 +0000
+Message-ID: <203942.c1660734311@nixpkgs.nixlore.dev>
+In-Reply-To: <203942@nixpkgs.nixlore.dev>
+References: <203942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203962#issuecomment-1651230061
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203942#issuecomment-1660734311
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another approach could be to keep `gdb` support all targets (so remote debugging on non-native targets still work) but disable the simulators (`--disable-sim`).  or package them separately.  This would significantly reduce the size.
+@thenonameguy I think this can be closed. Mailcatcher is working again on darwin (both x86_64 and aarch64) and the async version adds nothing to the user except not being dependent from `eventmachine`.
 
-I am honestly not sure if those are used much.
+The async version will eventually land in mailcatcher upstream (according to author: https://github.com/sj26/mailcatcher/pull/546#issuecomment-1657034858 ) but in the meantime you can publish this derivation in NUR or as a flake.
