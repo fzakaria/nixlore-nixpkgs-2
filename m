@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] stdenv: add `stdenv.isAvailable pkg`
-Date: Tue, 01 Aug 2023 21:02:56 +0000
-Message-ID: <245322.rc1281150548@nixpkgs.nixlore.dev>
-In-Reply-To: <245322.rc1273286819@nixpkgs.nixlore.dev>
-References: <245322@nixpkgs.nixlore.dev> <245322.rc1273286819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synthesia: init at 10.9
+Date: Tue, 01 Aug 2023 21:06:07 +0000
+Message-ID: <245088.rc1281153475@nixpkgs.nixlore.dev>
+In-Reply-To: <245088.rc1273137023@nixpkgs.nixlore.dev>
+References: <245088@nixpkgs.nixlore.dev> <245088.rc1273137023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#discussion_r1281150548
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245088#discussion_r1281153475
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -453,4 +507,16 @@ let
+> diff --git a/pkgs/games/synthesia/default.nix b/pkgs/games/synthesia/default.nix
+> @@ -0,0 +1,76 @@
 > [...]
->    };
->  
-> +  # Given a list of values which do not contain functions, return
-> +  # another list with duplicates removed, in undefined but
-> +  # deterministic order.
-> +  #
-> +  # TODO: possibly move into /lib/
-> +  internStringifiable = list:
+> +    export WINEARCH=win64
+> +    export WINEPREFIX="''${SYNTHESIA_HOME:-"''${XDG_DATA_HOME:-"''${HOME}/.local/share"}/${pname}"}/wine"
+> +    export WINEDLLOVERRIDES="mscoree=" # disable mono
+> +    if [ ! -d "$WINEPREFIX" ] ; then
+> +      mkdir -p "$WINEPREFIX"
+> +      wine ${src} /S
+> +    fi
+> +    wine "$WINEPREFIX/drive_c/Program Files (x86)/Synthesia/Synthesia.exe"
 
-@piegamesde I believe this is addressed by 1c68dedefcb5ac3c2b2757fc076a1f9850c4c1a1.  I would appreciate your review of that commit.
+If there are other applications under the new PATH set, then I could see a point to use it like this.
