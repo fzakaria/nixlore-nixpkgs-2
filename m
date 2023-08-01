@@ -1,12 +1,12 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] python3.pkgs.bootstrap.installer: init at 0.7.0
-Date: Tue, 01 Aug 2023 09:30:26 +0000
-Message-ID: <246528.patch.70892275266c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] python3.pkgs.bootstrap.build: init at 0.10.0
+Date: Tue, 01 Aug 2023 09:30:27 +0000
+Message-ID: <246528.patch.8db2c245729f@nixpkgs.nixlore.dev>
 In-Reply-To: <246528@nixpkgs.nixlore.dev>
 References: <246528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/70892275266c99e692a680efd80a6eabb3b6388a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/8db2c245729f7db50ff01a88a174b2fd8dcc7e20
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,56 +14,76 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: K900 <me@0upti.me>
 ---
- .../bootstrap/installer/default.nix           | 29 +++++++++++++++++++
+ .../bootstrap/build/default.nix               | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  3 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/bootstrap/installer/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bootstrap/build/default.nix
 
-diff --git a/pkgs/development/python-modules/bootstrap/installer/default.nix b/pkgs/development/python-modules/bootstrap/installer/default.nix
+diff --git a/pkgs/development/python-modules/bootstrap/build/default.nix b/pkgs/development/python-modules/bootstrap/build/default.nix
 new file mode 100644
-index 000000000000..d48e2266d406
+index 000000000000..df070b12fa98
 --- /dev/null
-+++ b/pkgs/development/python-modules/bootstrap/installer/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/bootstrap/build/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, stdenv
 +, python
++, build
 +, flit-core
 +, installer
++, packaging
++, pyproject-hooks
++, tomli
 +}:
++let
++  buildBootstrapPythonModule = basePackage: attrs: stdenv.mkDerivation ({
++    pname = "${python.libPrefix}-bootstrap-${basePackage.pname}";
++    inherit (basePackage) version src meta;
 +
-+stdenv.mkDerivation {
-+  pname = "${python.libPrefix}-bootstrap-${installer.pname}";
-+  inherit (installer) version src meta;
++    buildPhase = ''
++      runHook preBuild
 +
-+  buildPhase = ''
-+    runHook preBuild
++      PYTHONPATH="${flit-core}/${python.sitePackages}" \
++          ${python.interpreter} -m flit_core.wheel
 +
-+    PYTHONPATH="${flit-core}/${python.sitePackages}" \
-+        ${python.interpreter} -m flit_core.wheel
++      runHook postBuild
++    '';
 +
-+    runHook postBuild
-+  '';
++    installPhase = ''
++      runHook preInstall
 +
-+  installPhase = ''
-+    runHook preInstall
++      PYTHONPATH="${installer}/${python.sitePackages}" \
++          ${python.interpreter} -m installer \
++              --destdir "$out" --prefix "" dist/*.whl
 +
-+    PYTHONPATH=src ${python.interpreter} -m installer \
-+        --destdir "$out" --prefix "" dist/installer-*.whl
++      runHook postInstall
++    '';
++  } // attrs);
 +
-+    runHook postInstall
-+  '';
++  bootstrap-packaging = buildBootstrapPythonModule packaging {};
++
++  bootstrap-pyproject-hooks = buildBootstrapPythonModule pyproject-hooks {};
++
++  bootstrap-tomli = buildBootstrapPythonModule tomli {};
++in
++buildBootstrapPythonModule build {
++  propagatedBuildInputs = [
++    bootstrap-packaging
++    bootstrap-pyproject-hooks
++  ] ++ lib.optionals (python.pythonOlder "3.11") [
++    bootstrap-tomli
++  ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2d78e9990d56..aa49b7d983d5 100644
+index aa49b7d983d5..21e83cba61ba 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10,6 +10,9 @@ self: super: with self; {
- 
-   bootstrap = lib.recurseIntoAttrs {
-     flit-core = toPythonModule (callPackage ../development/python-modules/bootstrap/flit-core { });
-+    installer = toPythonModule (callPackage ../development/python-modules/bootstrap/installer {
-+      inherit (bootstrap) flit-core;
+@@ -13,6 +13,9 @@ self: super: with self; {
+     installer = toPythonModule (callPackage ../development/python-modules/bootstrap/installer {
+       inherit (bootstrap) flit-core;
+     });
++    build = toPythonModule (callPackage ../development/python-modules/bootstrap/build {
++      inherit (bootstrap) flit-core installer;
 +    });
    };
  
