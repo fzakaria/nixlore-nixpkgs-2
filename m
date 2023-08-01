@@ -1,54 +1,45 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "fin444" <fin444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmlstarlet: fix build with clang 16
-Date: Tue, 01 Aug 2023 23:02:00 +0000
-Message-ID: <246660.patch.62ddedb4eab4@nixpkgs.nixlore.dev>
-In-Reply-To: <246660@nixpkgs.nixlore.dev>
-References: <246660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onlyoffice-bin: 7.2.0 -> 7.4.1
+Date: Tue, 01 Aug 2023 23:09:58 +0000
+Message-ID: <246661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246660/commits/62ddedb4eab4d187a43e6fd72d9bc66a360fb23d
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246661
+X-GitHub-Login: fin444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes an incompatible function pointer error when building with clang 16.
----
- pkgs/tools/text/xml/xmlstarlet/default.nix            |  5 +++++
- .../fix-incompatible-function-pointer.patch           | 11 +++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/tools/text/xml/xmlstarlet/fix-incompatible-function-pointer.patch
+## Description of changes
 
-diff --git a/pkgs/tools/text/xml/xmlstarlet/default.nix b/pkgs/tools/text/xml/xmlstarlet/default.nix
-index d76e9d144964..8f382d3bcd5d 100644
---- a/pkgs/tools/text/xml/xmlstarlet/default.nix
-+++ b/pkgs/tools/text/xml/xmlstarlet/default.nix
-@@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libxml2 libxslt ];
- 
-+  patches = [
-+    # Fixes an incompatible function pointer error with clang 16.
-+    ./fix-incompatible-function-pointer.patch
-+  ];
-+
-   preConfigure =
-     ''
-       export LIBXSLT_PREFIX=${libxslt.dev}
-diff --git a/pkgs/tools/text/xml/xmlstarlet/fix-incompatible-function-pointer.patch b/pkgs/tools/text/xml/xmlstarlet/fix-incompatible-function-pointer.patch
-new file mode 100644
-index 000000000000..a0818731c217
---- /dev/null
-+++ b/pkgs/tools/text/xml/xmlstarlet/fix-incompatible-function-pointer.patch
-@@ -0,0 +1,11 @@
-+--- a/src/xml_elem.c	2012-08-12 09:18:59.000000000 -0600
-++++ b/src/xml_elem.c	2023-07-11 13:17:14.220809280 -0600
-+@@ -186,7 +186,7 @@
-+  * put @name into @data->array[@data->offset]
-+  */
-+ static void
-+-hash_key_put(void *payload, void *data, xmlChar *name)
-++hash_key_put(void *payload, void *data, const xmlChar *name)
-+ {
-+     ArrayDest *dest = data;
-+     dest->array[dest->offset++] = name;
+* Bumped version to 7.4.1 ([changelog](https://github.com/ONLYOFFICE/DesktopEditors/blob/master/CHANGELOG.md#741))
+* Added `libgbm` (`mesa`) as a dependency for the newly-bundled `libcef`
+* Wrapped in `buildFHSEnv` because the plugin download feature [directly references `/usr/bin/curl`](https://github.com/ONLYOFFICE/core/blob/7a822494aabb1edce441a12e44aa05c3a6501766/Common/Network/FileTransporter/src/transport_external.h#L76) (I am new to Nix, this seemed like the best solution to me but I may be wrong)
+
+Maintainers: @nh2 @GTrunSec
+Closes: #225249
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246661
+base-commit: e50b0258765031e41cb37682def8aee2b7cde944
