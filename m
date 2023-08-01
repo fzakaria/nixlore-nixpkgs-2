@@ -1,30 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lektor: add meta.mainProgram
-Date: Tue, 01 Aug 2023 23:26:32 +0000
-Message-ID: <246664.patch.98422c29fdaf@nixpkgs.nixlore.dev>
-In-Reply-To: <246664@nixpkgs.nixlore.dev>
-References: <246664@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_postgresqlPackages.postgis:_enable_address=5Fst?= =?utf-8?q?andardizer,_fix_docs_ins=E2=80=A6?=
+Date: Tue, 01 Aug 2023 23:43:33 +0000
+Message-ID: <246657.c1661249727@nixpkgs.nixlore.dev>
+In-Reply-To: <246657@nixpkgs.nixlore.dev>
+References: <246657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246664/commits/98422c29fdaf296f6f4ca02d9e88554a34d80af6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246657#issuecomment-1661249727
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lektor/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 246657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/lektor/default.nix b/pkgs/tools/misc/lektor/default.nix
-index 351a61b6bf6a..b9c6cd4a69de 100644
---- a/pkgs/tools/misc/lektor/default.nix
-+++ b/pkgs/tools/misc/lektor/default.nix
-@@ -83,6 +83,7 @@ in python.pkgs.buildPythonApplication rec {
-     homepage = "https://www.getlektor.com/";
-     changelog = "https://github.com/lektor/lektor/blob/v${version}/CHANGES.md";
-     license = licenses.bsd0;
-+    mainProgram = "lektor";
-     maintainers = with maintainers; [ ];
-   };
- }
+  20 packages built:
+
+- postgresql11JitPackages.postgis
+- postgresql11JitPackages.postgis.doc
+- postgresql11Packages.postgis
+- postgresql11Packages.postgis.doc
+- postgresql12JitPackages.postgis
+- postgresql12JitPackages.postgis.doc
+- postgresql12Packages.postgis
+- postgresql12Packages.postgis.doc
+- postgresql13JitPackages.postgis
+- postgresql13JitPackages.postgis.doc
+- postgresql13Packages.postgis
+- postgresql13Packages.postgis.doc
+- postgresqlJitPackages.postgis (postgresql14JitPackages.postgis)
+- postgresqlJitPackages.postgis.doc (postgresql14JitPackages.postgis.doc)
+- postgresqlPackages.postgis (postgresql14Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql14Packages.postgis.doc)
+- postgresql15JitPackages.postgis
+- postgresql15JitPackages.postgis.doc
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
