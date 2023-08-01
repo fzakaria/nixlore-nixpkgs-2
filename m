@@ -1,40 +1,41 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] premake5: fix static build
-Date: Tue, 01 Aug 2023 13:23:34 +0000
-Message-ID: <246572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] premake5: fix static build
+Date: Tue, 01 Aug 2023 13:23:35 +0000
+Message-ID: <246572.patch.05c2df5f936d@nixpkgs.nixlore.dev>
+In-Reply-To: <246572@nixpkgs.nixlore.dev>
+References: <246572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246572/commits/05c2df5f936d17de0461b66807466bcb22e16cbe
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also actually apply the listed patch.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] x86_64-linux static
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246572
-base-commit: f310ee473d03c5da0f328ac7e32ac81b0fd399cf
+ pkgs/development/tools/misc/premake/5.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
+index 8fefb65e79be..a42d4c1a7b6e 100644
+--- a/pkgs/development/tools/misc/premake/5.nix
++++ b/pkgs/development/tools/misc/premake/5.nix
+@@ -14,12 +14,17 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libuuid ] ++ lib.optionals stdenv.isDarwin [ Foundation readline ];
+ 
+   patches = [ ./no-curl-ca.patch ];
+-  patchPhase = ''
++  postPatch = ''
+     substituteInPlace contrib/curl/premake5.lua \
+       --replace "ca = nil" "ca = '${cacert}/etc/ssl/certs/ca-bundle.crt'"
+   '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace premake5.lua \
+       --replace -mmacosx-version-min=10.4 -mmacosx-version-min=10.5
++  '' + lib.optionalString stdenv.hostPlatform.isStatic ''
++    substituteInPlace \
++      binmodules/example/premake5.lua \
++      binmodules/luasocket/premake5.lua \
++      --replace SharedLib StaticLib
+   '';
+ 
+   buildPhase =
