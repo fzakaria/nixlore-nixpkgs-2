@@ -1,48 +1,45 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3.pkgs.gpytorch: add build dependencies
-Date: Tue, 01 Aug 2023 09:34:00 +0000
-Message-ID: <246529.patch.b0d5e13be324@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3.pkgs.graphene-django: fix sandbox darwin build
+Date: Tue, 01 Aug 2023 09:34:01 +0000
+Message-ID: <246529.patch.7cbae7e3ba0d@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/b0d5e13be32422876a4a682187d67df41e4ca3f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/7cbae7e3ba0de203450aa034e628c52d1320c06a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gpytorch/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/graphene-django/default.nix            | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gpytorch/default.nix b/pkgs/development/python-modules/gpytorch/default.nix
-index f914bc326ba9..4b71a8089341 100644
---- a/pkgs/development/python-modules/gpytorch/default.nix
-+++ b/pkgs/development/python-modules/gpytorch/default.nix
-@@ -3,7 +3,10 @@
- , fetchFromGitHub
- , linear_operator
- , scikit-learn
-+, setuptools
-+, setuptools-scm
- , torch
-+, wheel
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/graphene-django/default.nix b/pkgs/development/python-modules/graphene-django/default.nix
+index 0e85af5045b2..3e9055157220 100644
+--- a/pkgs/development/python-modules/graphene-django/default.nix
++++ b/pkgs/development/python-modules/graphene-django/default.nix
+@@ -1,4 +1,5 @@
+-{ lib
++{ stdenv
++, lib
+ , buildPythonPackage
+ , pythonAtLeast
+ , pythonOlder
+@@ -61,11 +62,14 @@ buildPythonPackage rec {
+   ];
  
-@@ -24,6 +27,14 @@ buildPythonPackage rec {
-       --replace 'find_version("gpytorch", "version.py")' \"$version\"
-   '';
+   disabledTests = lib.optionals (pythonAtLeast "3.11") [
+-    # Pèython 3.11 support, https://github.com/graphql-python/graphene-django/pull/1365
++    # Python 3.11 support, https://github.com/graphql-python/graphene-django/pull/1365
+     "test_django_objecttype_convert_choices_enum_naming_collisions"
+     "test_django_objecttype_choices_custom_enum_name"
+     "test_django_objecttype_convert_choices_enum_list"
+     "test_schema_representation"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # this test touches files in the "/" directory and fails in darwin sandbox
++    "test_should_filepath_convert_string"
+   ];
  
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+    wheel
-+  ];
-+
-   propagatedBuildInputs = [
-     linear_operator
-     scikit-learn
+   meta = with lib; {
