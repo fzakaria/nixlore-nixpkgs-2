@@ -1,15 +1,19 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 0.7.0 -> 0.7.1
-Date: Tue, 01 Aug 2023 14:02:51 +0000
-Message-ID: <246536.merged.1690898571@nixpkgs.nixlore.dev>
-In-Reply-To: <246536@nixpkgs.nixlore.dev>
-References: <246536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtop: use buildNpmPackage
+Date: Tue, 01 Aug 2023 14:04:54 +0000
+Message-ID: <246385.r1557094891@nixpkgs.nixlore.dev>
+In-Reply-To: <246385@nixpkgs.nixlore.dev>
+References: <246385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246385#pullrequestreview-1557094891
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd04ed9c4d01e59da3ebecd456e8f60bdec637e7.
+Approved.
+
+code changes look good
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
