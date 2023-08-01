@@ -1,31 +1,48 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3.pkgs.lektor: remove leftover environment variable
-Date: Tue, 01 Aug 2023 09:34:20 +0000
-Message-ID: <246529.patch.62e7c19db48d@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3.pkgs.linear_operator: add build dependencies
+Date: Tue, 01 Aug 2023 09:34:21 +0000
+Message-ID: <246529.patch.309590be93bf@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/62e7c19db48d0b0cea9836c784d5833e84d03209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/309590be93bf61b61b83878e93af58e9b1fc9fb9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lektor/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ .../python-modules/linear_operator/default.nix        | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/lektor/default.nix b/pkgs/development/python-modules/lektor/default.nix
-index b483a05caabb..a5e30e3acd46 100644
---- a/pkgs/development/python-modules/lektor/default.nix
-+++ b/pkgs/development/python-modules/lektor/default.nix
-@@ -61,8 +61,6 @@ buildPythonPackage rec {
-     npmHooks.npmConfigHook
-   ];
+diff --git a/pkgs/development/python-modules/linear_operator/default.nix b/pkgs/development/python-modules/linear_operator/default.nix
+index 48fb004c14c4..e396460c6876 100644
+--- a/pkgs/development/python-modules/linear_operator/default.nix
++++ b/pkgs/development/python-modules/linear_operator/default.nix
+@@ -2,7 +2,10 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , scipy
++, setuptools
++, setuptools-scm
+ , torch
++, wheel
+ , pytestCheckHook
+ }:
  
--  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
--
+@@ -23,6 +26,14 @@ buildPythonPackage rec {
+       --replace 'find_version("linear_operator", "version.py")' \"$version\"
+   '';
+ 
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++    wheel
++  ];
++
    propagatedBuildInputs = [
-     babel
-     click
+     scipy
+     torch
