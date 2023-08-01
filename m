@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/image: write `systemd-repart` output to `$out/repart-output.json`
-Date: Tue, 01 Aug 2023 22:15:51 +0000
-Message-ID: <246603.r1557911963@nixpkgs.nixlore.dev>
-In-Reply-To: <246603@nixpkgs.nixlore.dev>
-References: <246603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-container-registry: 3.77.0 -> 3.79.0
+Date: Tue, 01 Aug 2023 22:17:30 +0000
+Message-ID: <246629.merged.1690928250@nixpkgs.nixlore.dev>
+In-Reply-To: <246629@nixpkgs.nixlore.dev>
+References: <246629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246603#pullrequestreview-1557911963
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246629
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Merged into master as d07a0698fc142a93ad61f1ac47d9726abdd3a1ff.
