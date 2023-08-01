@@ -1,50 +1,34 @@
-From: "dcarosone" <dcarosone@users.noreply.github.com>
+From: "Daniel Carosone" <dan@geek.com.au>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_vscode-extensions.serayuzgur.crates:_0.5.10_?= =?utf-8?q?=E2=86=92_0.6.0?=
-Date: Tue, 01 Aug 2023 00:32:54 +0000
-Message-ID: <246462@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_vscode-extensions.serayuzgur.crates:_0.5.10_?= =?utf-8?q?=E2=86=92_0.6.0?=
+Date: Tue, 01 Aug 2023 00:32:55 +0000
+Message-ID: <246462.patch.7e9bd8747ee4@nixpkgs.nixlore.dev>
+In-Reply-To: <246462@nixpkgs.nixlore.dev>
+References: <246462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246462/commits/7e9bd8747ee4006f067f094e0843513de0a482d5
 X-GitHub-Login: dcarosone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 closes #246435
-
-## Description of changes
-
-0.6.0
-
-- github support removed.
-- local index support removed.
-- crates-index-server support added.
-- doc.rs bug with dependency names quoted fixed.
-- better error messages, ui and logging.
-- dependencies updated.
-- minor bug fixes.
--
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246462
-base-commit: 7d4892c6876d2ed772042c31471da64f97e488a4
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index add8ebaa250b..859a81c2c974 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2954,8 +2954,8 @@ let
+         mktplcRef = {
+           name = "crates";
+           publisher = "serayuzgur";
+-          version = "0.5.10";
+-          sha256 = "1dbhd6xbawbnf9p090lpmn8i5gg1f7y8xk2whc9zhg4432kdv3vd";
++          version = "0.6.0";
++          sha256 = "080zd103vjrz86vllr1ricq2vi3hawn4534n492m7xdcry9l9dpc";
+         };
+         meta = {
+           license = lib.licenses.mit;
