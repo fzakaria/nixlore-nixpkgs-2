@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.3.5 -> 1.3.7
-Date: Tue, 01 Aug 2023 01:20:43 +0000
-Message-ID: <246383.merged.1690852843@nixpkgs.nixlore.dev>
-In-Reply-To: <246383@nixpkgs.nixlore.dev>
-References: <246383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bearer: 1.16.0 -> 1.17.0
+Date: Tue, 01 Aug 2023 01:20:47 +0000
+Message-ID: <246460.r1556029090@nixpkgs.nixlore.dev>
+In-Reply-To: <246460@nixpkgs.nixlore.dev>
+References: <246460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246383
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246460#pullrequestreview-1556029090
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95a758d5439c4ed256bb704fdde245133fee711d.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
