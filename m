@@ -1,40 +1,57 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vimPlugins.overseer-nvim: init at 2023-07-30
-Date: Tue, 01 Aug 2023 01:27:38 +0000
-Message-ID: <246470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vimPlugins.overseer-nvim: init at 2023-07-30
+Date: Tue, 01 Aug 2023 01:27:39 +0000
+Message-ID: <246470.patch.829f73c94cc9@nixpkgs.nixlore.dev>
+In-Reply-To: <246470@nixpkgs.nixlore.dev>
+References: <246470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246470/commits/829f73c94cc9136a6c12f7fce5b9f00ba7d06328
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/stevearc/overseer.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246470
-base-commit: 4bd4ba13f8c4c4f7e7f7d6cfcdad5535e3df1a0e
+ .../editors/vim/plugins/overrides.nix             | 15 +++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names          |  1 +
+ 2 files changed, 16 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 42f3de7f6286..b2db24d6e4a6 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -883,6 +883,21 @@ self: super: {
+     dependencies = with self; [ (nvim-treesitter.withPlugins (p: [ p.org ])) ];
+   };
+ 
++  overseer-nvim = super.overseer-nvim.overrideAttrs {
++    doCheck = true;
++    checkPhase = ''
++      runHook preCheck
++
++      plugins=.testenv/data/nvim/site/pack/plugins/start
++      mkdir -p "$plugins"
++      ln -s ${self.plenary-nvim} "$plugins/plenary.nvim"
++      bash run_tests.sh
++      rm -r .testenv
++
++      runHook postCheck
++    '';
++  };
++
+   inherit parinfer-rust;
+ 
+   phpactor = buildVimPluginFrom2Nix {
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index aca91df2c53e..2ffb033bc7fe 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -646,6 +646,7 @@ https://github.com/Almo7aya/openingh.nvim/,,
+ https://github.com/salkin-mada/openscad.nvim/,HEAD,
+ https://github.com/nvim-orgmode/orgmode/,,
+ https://github.com/rgroli/other.nvim/,HEAD,
++https://github.com/stevearc/overseer.nvim/,HEAD,
+ https://github.com/nyoom-engineering/oxocarbon.nvim/,HEAD,
+ https://github.com/vuki656/package-info.nvim/,,
+ https://github.com/wbthomason/packer.nvim/,,
