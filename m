@@ -1,15 +1,16 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.4.6-zen1 -> 6.4.7-zen1; linuxKernel.kernels.linux_zen: 6.4.6-lqx1 -> 6.4.7-lqx1
-Date: Tue, 01 Aug 2023 12:15:47 +0000
-Message-ID: <246433.c1660195865@nixpkgs.nixlore.dev>
-In-Reply-To: <246433@nixpkgs.nixlore.dev>
-References: <246433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-unwrapped: 115.0.2 -> 115.0.3
+Date: Tue, 01 Aug 2023 12:16:22 +0000
+Message-ID: <246324.c1660196641@nixpkgs.nixlore.dev>
+In-Reply-To: <246324@nixpkgs.nixlore.dev>
+References: <246324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246433#issuecomment-1660195865
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246324#issuecomment-1660196641
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @999eagle for the help.
+Successfully created backport PR for `release-23.05`:
+- #246556
