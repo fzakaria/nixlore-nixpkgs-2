@@ -1,19 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtop: use buildNpmPackage
-Date: Tue, 01 Aug 2023 13:11:07 +0000
-Message-ID: <246385.c1660282709@nixpkgs.nixlore.dev>
-In-Reply-To: <246385@nixpkgs.nixlore.dev>
-References: <246385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden: 1.29.0 -> 1.29.1
+Date: Tue, 01 Aug 2023 13:14:45 +0000
+Message-ID: <246510.r1556976967@nixpkgs.nixlore.dev>
+In-Reply-To: <246510@nixpkgs.nixlore.dev>
+References: <246510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246385#issuecomment-1660282709
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246510#pullrequestreview-1556976967
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246385` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- gtop
+Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>
