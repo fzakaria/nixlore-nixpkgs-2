@@ -1,15 +1,24 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Switch to PyPA build, installer, and flit-core to build Python packages
-Date: Tue, 01 Aug 2023 20:09:20 +0000
-Message-ID: <245509.c1661009046@nixpkgs.nixlore.dev>
-In-Reply-To: <245509@nixpkgs.nixlore.dev>
-References: <245509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alsa-scarlett-gui: fixed desktop entry
+Date: Tue, 01 Aug 2023 20:31:42 +0000
+Message-ID: <245260.rc1281123725@nixpkgs.nixlore.dev>
+In-Reply-To: <245260.rc1280488044@nixpkgs.nixlore.dev>
+References: <245260@nixpkgs.nixlore.dev> <245260.rc1280488044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509#issuecomment-1661009046
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245260#discussion_r1281123725
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just pushed a minor change to fix the infinite recursion (which I think is related to `wheel`). It does not include the `--skip-dependency-checks` part that causes problems. (I still need to look into ofborg eval failures, related to Python 2 code path.) Please feel free to play around with it if you guys want, and thank you for doing so.
+> diff --git a/pkgs/applications/audio/alsa-scarlett-gui/default.nix b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
+> @@ -24,6 +24,10 @@ stdenv.mkDerivation rec {
+>    sourceRoot = "source/src";
+>    nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
+>    buildInputs = [ gtk4 alsa-lib ];
+> +  postInstall = ''
+> +      substituteInPlace $out/share/applications/vu.b4.${pname}.desktop \
+> +        --replace "Exec=/bin/alsa-scarlett-gui" "Exec=$out/bin/${pname}"
+
+https://github.com/NixOS/nixpkgs/pull/246636
