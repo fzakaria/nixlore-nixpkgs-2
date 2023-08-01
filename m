@@ -1,93 +1,41 @@
-From: "hnry" <hnry@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chromium based browsers segfault under video playback
-Date: Tue, 01 Aug 2023 16:42:05 +0000
-Message-ID: <246605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-{desktop,web}: 1.11.36 -> 1.11.37
+Date: Tue, 01 Aug 2023 16:43:02 +0000
+Message-ID: <246606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246605
-X-GitHub-Login: hnry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246606
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+- https://github.com/vector-im/element-desktop/releases/tag/v1.11.37
+- https://github.com/vector-im/element-web/releases/tag/v1.11.37
 
-Chromium/Chrome packages segfaults under YouTube video playback in incognito mode. 
-I am able to reproduce 100% on my system. 
+## Things done
 
-However, I asked around for testing on other systems, NO issues on their end:
-1. Arch system, Chromium (115.0.5790.110), Nvidia (535.86.05-2), x11
-2. NixOS Unstable, Chromium (115.xx), Intel N/A
-3. NixOS ???, Chromium (???), Nvidia (535.54.03)
-
-All 4 versions tested to crash for me:
-google-chrome-stable - Version 115.0.5790.110 (Official Build) (64-bit) , x11
-google-chrome-beta - Version 116.0.5845.50 (Official Build) beta (64-bit) , x11
-chromium - Version 115.0.5790.98 (Official Build) (64-bit) , x11
-ungoogled-chromium - Version 115.0.5790.98 (Official Build, ungoogled-chromium) (64-bit)
-nvidia - 535.86.05  
-
-You **need** HW accel for video playback. Software won't crash.
-
-Browser will crash with this:
-```console
-[0801/122512.053523:ERROR:elf_dynamic_array_reader.h(64)] tag not found
-[0801/122512.053917:ERROR:process_memory_range.cc(75)] read out of range
-Segmentation fault (core dumped)
-```
-
-Because of the Arch user who has a similar setup being fine, my best guess is it's something to do with build / deps?
-Is it related to https://github.com/NixOS/nixpkgs/issues/243618#issuecomment-1637048768? 
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open Incognito mode
-2. Goto https://www.youtube.com/watch?v=LXb3EKWsInQ in incognito mode and let it load / play.
-4. Open a new window (Ctrl+N)
-
-It'll either crash right away, or freeze and eventually crash. I've notice it crashing other times too, but this is the only one I've been able to 100% reproduce.
-
-### Additional context
-google-chrome-stable and beta were on my system already. Beta I've disabled all extensions and tested.
-Chromium was tested with  `nix-shell -p chromium`
-ungoogled chromium was tested with  `nix-shell -p ungoogled-chromium`
-
-chrome://gpu results (specifically ungoogled-chromium, but more or less similar on all tests, main thing is hw accel on video playback):
-```
-Canvas: Hardware accelerated
-Canvas out-of-process rasterization: Disabled
-Direct Rendering Display Compositor: Disabled
-Compositing: Hardware accelerated
-Multiple Raster Threads: Enabled
-OpenGL: Enabled
-Rasterization: Hardware accelerated
-Raw Draw: Disabled
-Skia Graphite: Disabled
-Video Decode: Hardware accelerated
-Video Encode: Software only. Hardware acceleration disabled
-Vulkan: Disabled
-WebGL: Hardware accelerated
-WebGL2: Hardware accelerated
-WebGPU: Disabled
-```
-
-### Notify maintainers
-@squalus @primeos @michaeladler @networkexception 
-
-
-### Metadata
-```console
-» nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.41, NixOS, 23.11 (Tapir), 23.11.20230731.fb94249`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(h): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  (just `element-desktop` on xorg)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/246605
+GitHub: https://github.com/NixOS/nixpkgs/pull/246606
+base-commit: 4f8b33b1a8845001a436c78db4d53491b013f750
