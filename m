@@ -1,37 +1,129 @@
-From: "kilianar" <mail@kilianar.de>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: 0.9.11 -> 0.9.13
-Date: Tue, 01 Aug 2023 16:08:02 +0000
-Message-ID: <246598.patch.8f7ec7ba3e65@nixpkgs.nixlore.dev>
-In-Reply-To: <246598@nixpkgs.nixlore.dev>
-References: <246598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cattrs: 22.2.0 -> 23.1.2
+Date: Tue, 01 Aug 2023 16:15:05 +0000
+Message-ID: <246592.c1660650231@nixpkgs.nixlore.dev>
+In-Reply-To: <246592@nixpkgs.nixlore.dev>
+References: <246592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246598/commits/8f7ec7ba3e65e100ccd6743917209f5b9feea5b4
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246592#issuecomment-1660650231
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/logseq/logseq/releases/tag/0.9.13
----
- pkgs/applications/misc/logseq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 246592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index 01b8cab15768..4acb84f93b13 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -13,11 +13,11 @@ stdenv.mkDerivation (finalAttrs: let
- 
- in {
-   pname = "logseq";
--  version = "0.9.11";
-+  version = "0.9.13";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    hash = "sha256-4qOXFSbHaoXqTmH6wSGyb6hutda63AxiKnUxJsHBtCg=";
-+    hash = "sha256-fDE19E8FhyXG9RMbfKNCQrhMW5CzQPAp+zRSu4EQMt4=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+  6 packages failed to build:
+
+- python310Packages.bentoml
+- python310Packages.bentoml.dist
+- python310Packages.coffea
+- python310Packages.coffea.dist
+- python311Packages.bentoml
+- python311Packages.bentoml.dist
+
+  102 packages built:
+
+- adl
+- anime-downloader
+- anime-downloader.dist
+- apache-airflow
+- apache-airflow.dist
+- cmake-language-server
+- cmake-language-server.dist
+- cryptop
+- cryptop.dist
+- mnamer
+- mnamer.dist
+- nanoemoji
+- nanoemoji.dist
+- python310Packages.awkward
+- python310Packages.awkward-cpp
+- python310Packages.awkward-cpp.dist
+- python310Packages.awkward.dist
+- python310Packages.cattrs
+- python310Packages.cattrs.dist
+- python310Packages.dask-awkward
+- python310Packages.dask-awkward.dist
+- python310Packages.fontmake
+- python310Packages.fontmake.dist
+- python310Packages.glyphslib
+- python310Packages.glyphslib.dist
+- python310Packages.jedi-language-server
+- python310Packages.jedi-language-server.dist
+- python310Packages.laspy
+- python310Packages.laspy.dist
+- python310Packages.laszip
+- python310Packages.laszip.dist
+- python310Packages.lsprotocol
+- python310Packages.lsprotocol.dist
+- python310Packages.mplhep
+- python310Packages.mplhep.dist
+- python310Packages.pygls
+- python310Packages.pygls.dist
+- python310Packages.pysychonaut
+- python310Packages.pysychonaut.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python310Packages.requests-cache
+- python310Packages.requests-cache.dist
+- python310Packages.scikit-build-core
+- python310Packages.scikit-build-core.dist
+- python310Packages.statmake
+- python310Packages.statmake.dist
+- python310Packages.tvdb_api
+- python310Packages.tvdb_api.dist
+- python310Packages.typed-settings
+- python310Packages.typed-settings.dist
+- python310Packages.ufo2ft
+- python310Packages.ufo2ft.dist
+- python310Packages.ufoLib2
+- python310Packages.ufoLib2.dist
+- python310Packages.uproot
+- python310Packages.uproot.dist
+- python310Packages.vector
+- python310Packages.vector.dist
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.cattrs
+- python311Packages.cattrs.dist
+- python311Packages.fontmake
+- python311Packages.fontmake.dist
+- python311Packages.glyphslib
+- python311Packages.glyphslib.dist
+- python311Packages.jedi-language-server
+- python311Packages.jedi-language-server.dist
+- python311Packages.laspy
+- python311Packages.laspy.dist
+- python311Packages.laszip
+- python311Packages.laszip.dist
+- python311Packages.lsprotocol
+- python311Packages.lsprotocol.dist
+- python311Packages.pygls
+- python311Packages.pygls.dist
+- python311Packages.pysychonaut
+- python311Packages.pysychonaut.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.requests-cache
+- python311Packages.requests-cache.dist
+- python311Packages.scikit-build-core
+- python311Packages.scikit-build-core.dist
+- python311Packages.statmake
+- python311Packages.statmake.dist
+- python311Packages.tvdb_api
+- python311Packages.tvdb_api.dist
+- python311Packages.typed-settings
+- python311Packages.typed-settings.dist
+- python311Packages.ufo2ft
+- python311Packages.ufo2ft.dist
+- python311Packages.ufoLib2
+- python311Packages.ufoLib2.dist
+- ruff-lsp
+- ruff-lsp.dist
+- tvnamer
+- tvnamer.dist
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- ycmd
