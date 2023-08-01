@@ -1,39 +1,182 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastfetch: init at 1.12.2
-Date: Tue, 01 Aug 2023 01:20:25 +0000
-Message-ID: <246469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastfetch: init at 1.12.2
+Date: Tue, 01 Aug 2023 01:20:26 +0000
+Message-ID: <246469.patch.ceab6a529ad8@nixpkgs.nixlore.dev>
+In-Reply-To: <246469@nixpkgs.nixlore.dev>
+References: <246469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246469/commits/ceab6a529ad87177687cf8c6bf2b2bba32c01f91
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add fastfetch package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246469
-base-commit: 1da4ff5585c5c2d64ae3f8561486ec8c405dfd9e
+ pkgs/tools/misc/fastfetch/default.nix      | 116 +++++++++++++++++++++
+ pkgs/tools/misc/fastfetch/no-install.patch |  17 +++
+ pkgs/top-level/all-packages.nix            |   6 ++
+ 3 files changed, 139 insertions(+)
+ create mode 100644 pkgs/tools/misc/fastfetch/default.nix
+ create mode 100644 pkgs/tools/misc/fastfetch/no-install.patch
+
+diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+new file mode 100644
+index 000000000000..c6136ed4b677
+--- /dev/null
++++ b/pkgs/tools/misc/fastfetch/default.nix
+@@ -0,0 +1,116 @@
++{ cmake
++, lib
++, pkg-config
++, stdenv
++, fetchFromGitHub
++, AppKit
++, Cocoa
++, CoreDisplay
++, CoreVideo
++, CoreWLAN
++, DisplayServices
++, Foundation
++, IOBluetooth
++, MediaRemote
++, OpenCL
++, chafa
++, darwin
++, dbus
++, dconf
++, egl-wayland
++, glibc
++, gsettings-desktop-schemas
++, imagemagick
++, libglvnd
++, libnma
++, libpulseaudio
++, mesa
++, ocl-icd
++, opencl-headers
++, pciutils
++, rpm
++, sqlite
++, util-linux
++, vulkan-headers
++, vulkan-loader
++, wayland
++, xorg
++, xfce
++, zlib
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "fastfetch";
++  version = "1.12.2";
++
++  src = fetchFromGitHub {
++    owner = "fastfetch-cli";
++    repo = "fastfetch";
++    rev = "${finalAttrs.version}";
++    sha256 = "l9fIm7+dBsOqGoFUYtpYESAjDy3496rDTUDQjbNU4U0=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    imagemagick
++    chafa
++    sqlite
++  ]
++  ++ lib.optionals stdenv.isLinux [
++    dbus
++    dconf
++    egl-wayland
++    glibc
++    gsettings-desktop-schemas
++    libglvnd
++    libnma
++    libpulseaudio
++    mesa
++    ocl-icd
++    opencl-headers
++    pciutils
++    rpm
++    util-linux
++    vulkan-headers
++    vulkan-loader
++    wayland
++    xfce.xfconf
++    zlib
++    (with xorg; [ libxcb libXrandr ])
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    AppKit
++    Cocoa
++    CoreDisplay
++    CoreVideo
++    CoreWLAN
++    DisplayServices
++    Foundation
++    IOBluetooth
++    MediaRemote
++    OpenCL
++    darwin.moltenvk
++  ];
++
++  #
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-macro-redefined"
++    "-Wno-implicit-int-float-conversion"
++  ];
++
++  patches = [ ./no-install.patch ];
++
++  cmakeFlags = [ "--no-warn-unused-cli" ];
++
++  meta = {
++    description = "Fastfetch is a neofetch-like tool for fetching system information and displaying them in a pretty way. It is written mainly in C, with performance and customizability in mind";
++    homepage = "https://github.com/fastfetch-cli/fastfetch";
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ khaneliman ];
++    license = lib.licenses.mit;
++  };
++})
+diff --git a/pkgs/tools/misc/fastfetch/no-install.patch b/pkgs/tools/misc/fastfetch/no-install.patch
+new file mode 100644
+index 000000000000..095e8332505d
+--- /dev/null
++++ b/pkgs/tools/misc/fastfetch/no-install.patch
+@@ -0,0 +1,17 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 3b777ba..e618db8 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -759,12 +759,6 @@ install(
++     DESTINATION "${CMAKE_INSTALL_BINDIR}"
++ )
++ 
++-install(
++-    FILES "${CMAKE_SOURCE_DIR}/src/data/config_system.txt"
++-    DESTINATION "${CMAKE_INSTALL_SYSCONFDIR}/${CMAKE_PROJECT_NAME}"
++-    RENAME "config.conf"
++-)
++-
++ install(
++     FILES "${CMAKE_SOURCE_DIR}/completions/bash"
++     DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/bash-completion/completions"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e99c0c8b6884..a3fba7bd91f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41578,4 +41578,10 @@ with pkgs;
+   gitrs = callPackage ../tools/misc/gitrs { };
+ 
+   wttrbar = callPackage ../applications/misc/wttrbar { };
++
++  fastfetch = darwin.apple_sdk_11_0.callPackage ../tools/misc/fastfetch {
++    inherit (darwin.apple_sdk_11_0.frameworks) AppKit Cocoa CoreDisplay CoreVideo CoreWLAN DisplayServices
++                                               Foundation IOBluetooth MediaRemote OpenCL;
++  };
++
+ }
