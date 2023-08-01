@@ -1,15 +1,39 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Subject: [PATCH 1/1] eigenpy: 3.1.0 -> 3.1.1
 Date: Tue, 01 Aug 2023 16:29:30 +0000
-Message-ID: <246577.c1660679760@nixpkgs.nixlore.dev>
-In-Reply-To: <246577@nixpkgs.nixlore.dev>
-References: <246577@nixpkgs.nixlore.dev>
+Message-ID: <246599.patch.eb8100ea15fa@nixpkgs.nixlore.dev>
+In-Reply-To: <246599@nixpkgs.nixlore.dev>
+References: <246599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#issuecomment-1660679760
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246599/commits/eb8100ea15fa4aa1fcab5267b7d9f25420556a54
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Improved the commit message; building nix with pkgsLLVM also works on aarch64-linux. I've also got an aarch64-darwin build going but it's going to take a long time and the first time around failed in an LLVM test called `strip-preserve-atime` comparing timestamps; in the LLVM tests. It's the only failing LLVM test, I don't believe that's related. So I'm trying another build with `doCheckByDefault = false` to save some time.
+---
+ pkgs/development/python-modules/eigenpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
+index 8a3a28694e78..24abaebf7bb5 100644
+--- a/pkgs/development/python-modules/eigenpy/default.nix
++++ b/pkgs/development/python-modules/eigenpy/default.nix
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "eigenpy";
+-  version = "3.1.0";
++  version = "3.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "stack-of-tasks";
+     repo = finalAttrs.pname;
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-+SMTGMsxdCIGZo+pa54pdeDnZOjoDZfEXG7uHy5/Kek=";
++    hash = "sha256-mUwckBelFVRCXp3hspB8WRFFaLVyRsfp6XbqU8HeHvw=";
+   };
+ 
+   strictDeps = true;
