@@ -1,40 +1,53 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fxlinuxprint{,util}: fix src again
-Date: Tue, 01 Aug 2023 19:08:18 +0000
-Message-ID: <246627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fxlinuxprint{,util}: fix src again
+Date: Tue, 01 Aug 2023 19:08:19 +0000
+Message-ID: <246627.patch.f09adcd95753@nixpkgs.nixlore.dev>
+In-Reply-To: <246627@nixpkgs.nixlore.dev>
+References: <246627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246627/commits/f09adcd95753904f7306ce9c3484c91e5b1a7315
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/215117#issuecomment-1649770607
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246627
-base-commit: ef6bed5e8ba9e06b5d8bbb30563a142fc75908b6
+ pkgs/misc/cups/drivers/fxlinuxprint/default.nix | 4 ++--
+ pkgs/tools/misc/fxlinuxprintutil/default.nix    | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/cups/drivers/fxlinuxprint/default.nix b/pkgs/misc/cups/drivers/fxlinuxprint/default.nix
+index 4edd8d0d85b6..e0936b73b08a 100644
+--- a/pkgs/misc/cups/drivers/fxlinuxprint/default.nix
++++ b/pkgs/misc/cups/drivers/fxlinuxprint/default.nix
+@@ -9,10 +9,10 @@ stdenv.mkDerivation rec {
+   pname = "fxlinuxprint";
+   version = "1.1.2-1";
+ 
++  # https://support-fb.fujifilm.com/driver_downloads/fxlinuxpdf112119031.zip is gone
+   src = fetchzip {
+-    url = "https://support-fb.fujifilm.com/driver_downloads/fxlinuxpdf112119031.zip";
++    url = "https://github.com/NixOS/nixpkgs/files/12232817/fxlinuxpdf112119031.zip";
+     sha256 = "1mv07ch6ysk9bknfmjqsgxb803sj6vfin29s9knaqv17jvgyh0n3";
+-    curlOpts = "--user-agent Mozilla/5.0";  # HTTP 410 otherwise
+   };
+ 
+   nativeBuildInputs = [ dpkg autoPatchelfHook ];
+diff --git a/pkgs/tools/misc/fxlinuxprintutil/default.nix b/pkgs/tools/misc/fxlinuxprintutil/default.nix
+index ce78ae0d7afe..fba442e4aa0c 100644
+--- a/pkgs/tools/misc/fxlinuxprintutil/default.nix
++++ b/pkgs/tools/misc/fxlinuxprintutil/default.nix
+@@ -9,10 +9,10 @@ stdenv.mkDerivation rec {
+   pname = "fxlinuxprintutil";
+   version = "1.1.1-1";
+ 
++  # https://support-fb.fujifilm.com/driver_downloads/fxlinuxpdf112119031.zip is gone
+   src = fetchzip {
+-    url = "https://onlinesupport.fujixerox.com/driver_downloads/fxlinuxpdf112119031.zip";
++    url = "https://github.com/NixOS/nixpkgs/files/12232817/fxlinuxpdf112119031.zip";
+     sha256 = "1mv07ch6ysk9bknfmjqsgxb803sj6vfin29s9knaqv17jvgyh0n3";
+-    curlOpts = "--user-agent Mozilla/5.0";  # HTTP 410 otherwise
+   };
+ 
+   patches = [
