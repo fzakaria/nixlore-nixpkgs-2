@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greetd.greetd: 0.8.0 -> 0.9.0
-Date: Sat, 29 Jul 2023 08:56:09 +0000
-Message-ID: <227379.merged.1690620969@nixpkgs.nixlore.dev>
-In-Reply-To: <227379@nixpkgs.nixlore.dev>
-References: <227379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update JAX
+Date: Tue, 01 Aug 2023 12:07:58 +0000
+Message-ID: <227145.c1660180673@nixpkgs.nixlore.dev>
+In-Reply-To: <227145@nixpkgs.nixlore.dev>
+References: <227145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227379
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#issuecomment-1660180673
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b284310a184eca51db927ec89714836c8ddca38.
+@ofborg build python310Packages.jaxopt python310Packages.tensorflow
