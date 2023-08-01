@@ -1,43 +1,36 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openttd: 13.3 -> 13.4, openttd-jgrpp: 0.54.1 -> 0.54.4
-Date: Tue, 01 Aug 2023 09:51:19 +0000
-Message-ID: <246532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openttd: 13.3 -> 13.4
+Date: Tue, 01 Aug 2023 09:51:20 +0000
+Message-ID: <246532.patch.9a55390da7d6@nixpkgs.nixlore.dev>
+In-Reply-To: <246532@nixpkgs.nixlore.dev>
+References: <246532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246532/commits/9a55390da7d6b4850039a1084c0d1d47a7ada640
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-(Mostly?) bugfix releases:
-
-🚂 https://cdn.openttd.org/openttd-releases/13.4/changelog.txt 🚂
-https://github.com/JGRennison/OpenTTD-patches/blob/jgrpp-0.54.4/jgrpp-changelog.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246532
-base-commit: 7fa7e07fdf9eb684d9d59cffc390ec8d38c8137f
+ pkgs/games/openttd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
+index 3071142fc924..7e91b69d700f 100644
+--- a/pkgs/games/openttd/default.nix
++++ b/pkgs/games/openttd/default.nix
+@@ -29,11 +29,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "openttd";
+-  version = "13.3";
++  version = "13.4";
+ 
+   src = fetchurl {
+     url = "https://cdn.openttd.org/openttd-releases/${version}/${pname}-${version}-source.tar.xz";
+-    hash = "sha256-qvoW0vtnFlE0xzqIj3n3pe19oXoEz26ez2csnLiecZI=";
++    hash = "sha256-Kh3roBv+WOIYiHn0UMP6TzgZJxq0m/NI3WZUXwQNFG8=";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper ];
