@@ -1,38 +1,47 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webcat: unstable-2021-09-06 -> 0.2.0
-Date: Tue, 01 Aug 2023 03:45:23 +0000
-Message-ID: <246484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webcat: unstable-2021-09-06 -> 0.2.0
+Date: Tue, 01 Aug 2023 03:45:24 +0000
+Message-ID: <246484.patch.491d7a111f37@nixpkgs.nixlore.dev>
+In-Reply-To: <246484@nixpkgs.nixlore.dev>
+References: <246484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246484/commits/491d7a111f37c063bba71f525cc26c94833508ec
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246484
-base-commit: c313ed27dacb825970738583aeab6eb620bbf1f2
+ pkgs/tools/misc/webcat/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/webcat/default.nix b/pkgs/tools/misc/webcat/default.nix
+index d67c02a40217..52b9e78bccaa 100644
+--- a/pkgs/tools/misc/webcat/default.nix
++++ b/pkgs/tools/misc/webcat/default.nix
+@@ -1,18 +1,17 @@
+-{ lib, buildGoModule, fetchFromGitea, asciidoctor, installShellFiles }:
++{ lib, buildGoModule, fetchFromGitHub, asciidoctor, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "webcat";
+-  version = "unstable-2021-09-06";
++  version = "0.2.0";
+ 
+-  src = fetchFromGitea {
+-    domain = "codeberg.org";
++  src = fetchFromGitHub {
+     owner = "rumpelsepp";
+     repo = "webcat";
+-    rev = "57a65558f0affac0b2f8f4831c52964eb9ad5386";
+-    sha256 = "15c62sjr15l5hwkvc4xarfn76341wi16pjv9qbr1agaz1vqgr6rd";
++    rev = "v${version}";
++    hash = "sha256-JyZHH8JgS3uoNVicx1wj0SAzlrXyTrpwIBZuok6buRw=";
+   };
+ 
+-  vendorSha256 = "1apnra58mqrazbq53f0qlqnyyhjdvvdz995yridxva0fxmwpwcjy";
++  vendorHash = "sha256-duVp/obT+5M4Dl3BAdSgRaP3+LKmS0y51loMMdoGysw=";
+ 
+   nativeBuildInputs = [ asciidoctor installShellFiles ];
+ 
