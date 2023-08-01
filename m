@@ -1,52 +1,97 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/24] python3.pkgs.pypaBuildHook: switch to pyproject-build
-Date: Tue, 01 Aug 2023 09:30:31 +0000
-Message-ID: <246528.patch.557e2dde2130@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/24] python3.pkgs.buildPythonPackage: switch to PyPA build and installer
+Date: Tue, 01 Aug 2023 09:30:32 +0000
+Message-ID: <246528.patch.fc41f2e91792@nixpkgs.nixlore.dev>
 In-Reply-To: <246528@nixpkgs.nixlore.dev>
 References: <246528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/557e2dde21301c3e2e5ab1120a24f7df68c09eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/fc41f2e91792df23ff2de068e7bbf302e5d80b27
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream's recommended "python -m build" way of invoking build fails
-when the working directory contains a file named "build.py". This is
-common for poetry projects that build C extensions.
 ---
- pkgs/development/interpreters/python/hooks/default.nix        | 4 ----
- pkgs/development/interpreters/python/hooks/pypa-build-hook.sh | 2 +-
- 2 files changed, 1 insertion(+), 5 deletions(-)
+ .../python/mk-python-derivation.nix           | 40 +++++++++++++++----
+ 1 file changed, 33 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index 8cc8a5f2eec6..05a8c3b053c6 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -66,12 +66,8 @@ in {
-     makePythonHook {
-       name = "pypa-build-hook.sh";
-       propagatedBuildInputs = [ build ];
--      substitutions = {
--        inherit pythonInterpreter;
--      };
-     } ./pypa-build-hook.sh) {};
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 79e45b8dc395..b918080969f9 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -10,10 +10,13 @@
+ , toPythonModule
+ , namePrefix
+ , update-python-libraries
++, bootstrap
+ , setuptools
+ , flitBuildHook
+ , pipBuildHook
+ , pipInstallHook
++, pypaBuildHook
++, pypaInstallHook
+ , pythonCatchConflictsHook
+ , pythonImportsCheckHook
+ , pythonNamespacesHook
+@@ -161,6 +164,16 @@ let
  
--
-   pipInstallHook = callPackage ({ makePythonHook, pip }:
-     makePythonHook {
-       name = "pip-install-hook";
-diff --git a/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh b/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh
-index 3b7130049769..5d77613bf565 100644
---- a/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/pypa-build-hook.sh
-@@ -6,7 +6,7 @@ pypaBuildPhase() {
-     runHook preBuild
+     in inputs: builtins.map (checkDrv) inputs;
  
-     echo "Creating a wheel..."
--    @pythonInterpreter@ -m build --no-isolation --outdir dist/ --wheel $pypaBuildFlags
-+    pyproject-build --no-isolation --outdir dist/ --wheel $pypaBuildFlags
-     echo "Finished creating a wheel..."
- 
-     runHook postBuild
++  isBootstrapInstallPackage = builtins.elem (attrs.pname or null) [
++    "flit-core" "installer"
++  ];
++
++  isBootstrapPackage = isBootstrapInstallPackage || builtins.elem (attrs.pname or null) ([
++    "build" "packaging" "pyproject-hooks"
++  ] ++ lib.optionals (python.pythonOlder "3.11") [
++    "tomli"
++  ]);
++
+   # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
+   self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
+     "disabled" "checkPhase" "checkInputs" "nativeCheckInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
+@@ -174,7 +187,10 @@ let
+       wrapPython
+       ensureNewerSourcesForZipFilesHook  # move to wheel installer (pip) or builder (setuptools, flit, ...)?
+       pythonRemoveTestsDirHook
+-    ] ++ lib.optionals catchConflicts [
++    ] ++ lib.optionals (catchConflicts && !isBootstrapPackage) [
++      # When building a package that is also part of the bootstrap chain, we 
++      # must ignore conflicts after installation, because there will be one with 
++      # the package in the bootstrap.
+       pythonCatchConflictsHook
+     ] ++ lib.optionals removeBinBytecode [
+       pythonRemoveBinBytecodeHook
+@@ -184,15 +200,25 @@ let
+       setuptoolsBuildHook
+     ] ++ lib.optionals (format == "flit") [
+       flitBuildHook
+-    ] ++ lib.optionals (format == "pyproject") [
+-      pipBuildHook
+-    ] ++ lib.optionals (format == "wheel") [
++    ] ++ lib.optionals (format == "pyproject") [(
++      if python.isPy2 then
++        pipBuildHook
++      else if isBootstrapPackage then
++        pypaBuildHook.override { inherit (bootstrap) build; }
++      else
++        pypaBuildHook
++    )] ++ lib.optionals (format == "wheel") [
+       wheelUnpackHook
+     ] ++ lib.optionals (format == "egg") [
+       eggUnpackHook eggBuildHook eggInstallHook
+-    ] ++ lib.optionals (!(format == "other") || dontUsePipInstall) [
+-      pipInstallHook
+-    ] ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
++    ] ++ lib.optionals (format != "other") [(
++      if python.isPy2 then
++        pipInstallHook
++      else if isBootstrapInstallPackage then
++        pypaInstallHook.override { inherit (bootstrap) installer; }
++      else
++        pypaInstallHook
++    )] ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
+       # This is a test, however, it should be ran independent of the checkPhase and checkInputs
+       pythonImportsCheckHook
+     ] ++ lib.optionals (python.pythonAtLeast "3.3") [
