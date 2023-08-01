@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.vsure: 2.6.2 -> 2.6.4
-Date: Tue, 01 Aug 2023 19:26:48 +0000
-Message-ID: <246412.merged.1690918008@nixpkgs.nixlore.dev>
-In-Reply-To: <246412@nixpkgs.nixlore.dev>
-References: <246412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 12.4 -> 12.5
+Date: Tue, 01 Aug 2023 19:44:17 +0000
+Message-ID: <246359.merged.1690919057@nixpkgs.nixlore.dev>
+In-Reply-To: <246359@nixpkgs.nixlore.dev>
+References: <246359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246412
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246359
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c54778b67177d7598b87ca0ef43e8e906847fd7c.
+Merged into master as 965d4d3ce799aabc6e9fb57c4d2690ea797dcebb.
