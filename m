@@ -1,41 +1,116 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: remove custom lldb
-Date: Tue, 01 Aug 2023 21:59:38 +0000
-Message-ID: <246652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.vadimcn.vscode-lldb: remove custom lldb
+Date: Tue, 01 Aug 2023 21:59:39 +0000
+Message-ID: <246652.patch.d6023637d41c@nixpkgs.nixlore.dev>
+In-Reply-To: <246652@nixpkgs.nixlore.dev>
+References: <246652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246652/commits/d6023637d41ceea8e92a66a0e1aa85e8d8b4827f
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Remove custom LLDB from `vscode-extensions.vadimcn.vscode-lldb`. It is unnecessary (Rust-specific features still appear on my end), the repository seems abandoned, and it needs a patch for an issue which seems to be fixed except for here.
-Also removes the broken update script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246652
-base-commit: ccf457eef2bf7c014a7ea7a974c7b2b1c2390e76
+ .../editors/vscode/extensions/default.nix     |  2 +-
+ .../vadimcn.vscode-lldb/default.nix           |  5 +--
+ .../fix-python-installation.patch             | 13 -------
+ .../extensions/vadimcn.vscode-lldb/lldb.nix   | 35 -------------------
+ 4 files changed, 2 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/fix-python-installation.patch
+ delete mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 1f5d14282d20..85846d6681f3 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3540,7 +3540,7 @@ let
+         };
+       };
+ 
+-      vadimcn.vscode-lldb = callPackage ./vadimcn.vscode-lldb { llvmPackages = llvmPackages_14; };
++      vadimcn.vscode-lldb = callPackage ./vadimcn.vscode-lldb { };
+ 
+       valentjn.vscode-ltex = vscode-utils.buildVscodeMarketplaceExtension rec {
+         mktplcRef = {
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+index c994e53f37ef..93b08245bf62 100644
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, lib, stdenv, fetchFromGitHub, runCommand, rustPlatform, makeWrapper, llvmPackages
++{ lib, stdenv, fetchFromGitHub, rustPlatform, makeWrapper, lldb
+ , buildNpmPackage, cmake, nodejs, unzip, python3, pkg-config, libsecret, darwin
+ }:
+ assert lib.versionAtLeast python3.version "3.5";
+@@ -18,9 +18,6 @@ let
+     hash = "sha256-6QmYRlSv8jY3OE3RcYuZt+c3z6GhFc8ESETVfCfF5RI=";
+   };
+ 
+-  # need to build a custom version of lldb and llvm for enhanced rust support
+-  lldb = (import ./lldb.nix { inherit fetchFromGitHub runCommand llvmPackages; });
+-
+   adapter = rustPlatform.buildRustPackage {
+     pname = "${pname}-adapter";
+     inherit version src;
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/fix-python-installation.patch b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/fix-python-installation.patch
+deleted file mode 100644
+index e4ca6bb6299e..000000000000
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/fix-python-installation.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/bindings/python/CMakeLists.txt b/bindings/python/CMakeLists.txt
+-index 82a52da89a7e..5127dc1d8f41 100644
+---- a/bindings/python/CMakeLists.txt
+-+++ b/bindings/python/CMakeLists.txt
+-@@ -160,7 +160,7 @@ function(finish_swig_python swig_target lldb_python_bindings_dir lldb_python_tar
+-   if(LLDB_BUILD_FRAMEWORK)
+-     set(LLDB_PYTHON_INSTALL_PATH ${LLDB_FRAMEWORK_INSTALL_DIR}/LLDB.framework/Versions/${LLDB_FRAMEWORK_VERSION}/Resources/Python)
+-   else()
+--    set(LLDB_PYTHON_INSTALL_PATH ${LLDB_PYTHON_RELATIVE_PATH})
+-+    set(LLDB_PYTHON_INSTALL_PATH ${CMAKE_INSTALL_LIBDIR}/../${LLDB_PYTHON_RELATIVE_PATH})
+-   endif()
+-   if (NOT CMAKE_CFG_INTDIR STREQUAL  ".")
+-     string(REPLACE ${CMAKE_CFG_INTDIR} "\$\{CMAKE_INSTALL_CONFIG_NAME\}" LLDB_PYTHON_INSTALL_PATH ${LLDB_PYTHON_INSTALL_PATH})
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
+deleted file mode 100644
+index a01e538f93e6..000000000000
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/lldb.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-# Patched lldb for Rust language support.
+-{ fetchFromGitHub, runCommand, llvmPackages }:
+-let
+-  llvmSrc = fetchFromGitHub {
+-    owner = "vadimcn";
+-    repo = "llvm-project";
+-    # codelldb/14.x branch
+-    rev = "4c267c83cbb55fedf2e0b89644dc1db320fdfde7";
+-    sha256 = "sha256-jM//ej6AxnRYj+8BAn4QrxHPT6HiDzK5RqHPSg3dCcw=";
+-  };
+-in (llvmPackages.lldb.overrideAttrs (oldAttrs: rec {
+-  passthru = (oldAttrs.passthru or {}) // {
+-    inherit llvmSrc;
+-  };
+-
+-  patches = oldAttrs.patches ++ [
+-    # backport of https://github.com/NixOS/nixpkgs/commit/0d3002334850a819d1a5c8283c39f114af907cd4
+-    # remove when https://github.com/NixOS/nixpkgs/issues/166604 fixed
+-    ./fix-python-installation.patch
+-  ];
+-
+-  doInstallCheck = true;
+-
+-  # installCheck for lldb_14 currently broken
+-  # https://github.com/NixOS/nixpkgs/issues/166604#issuecomment-1086103692
+-  # ignore the oldAttrs installCheck
+-  installCheckPhase = ''
+-    versionOutput="$($out/bin/lldb --version)"
+-    echo "'lldb --version' returns: $versionOutput"
+-    echo "$versionOutput" | grep -q 'rust-enabled'
+-  '';
+-})).override({
+-  monorepoSrc = llvmSrc;
+-  libllvm = llvmPackages.libllvm.override({ monorepoSrc = llvmSrc; });
+-})
