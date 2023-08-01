@@ -1,19 +1,28 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AdGuardHome does not start up after updating nixpkgs to e6ab469 (2023-07-29)
-Date: Tue, 01 Aug 2023 12:09:36 +0000
-Message-ID: <246461.c1660184819@nixpkgs.nixlore.dev>
-In-Reply-To: <246461@nixpkgs.nixlore.dev>
-References: <246461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.txtai: init at 5.5.1
+Date: Tue, 01 Aug 2023 12:10:29 +0000
+Message-ID: <246489.rc1280533850@nixpkgs.nixlore.dev>
+In-Reply-To: <246489.rc1280525426@nixpkgs.nixlore.dev>
+References: <246489@nixpkgs.nixlore.dev> <246489.rc1280525426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246461#issuecomment-1660184819
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246489#discussion_r1280533850
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please set a `schema_version` to an older value, or update your configuration to match the upstream [configuration file description](https://github.com/AdguardTeam/AdGuardHome/wiki/Configuration#configuration-file).
+> diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +    pyyaml
+> +    regex
+> +  ];
+> +
+> +  pythonImportsCheck = [ "txtai" ];
+> +
+> +  # some tests hang forever
+> +  doCheck = false;
 
-This behavior is caused by #176701. It essentially fails to consume your config, as it assumes that the YAML produced follows the latest schema, as [described in the option documentation for `schema_version`](https://search.nixos.org/options?channel=23.05&show=services.adguardhome.settings.schema_version&query=services.adguardhome.settings.schema_version).
-
-The error likely comes from a missing `blocked_services` (under `dns`).
+I don't know unfortunately. I wish I had more information, but it just stops and doesn't give a lot of output.
+I definitely want to improve this, but I didn't know really what to do.
