@@ -1,55 +1,47 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p11-kit: fix cross-compilation
-Date: Tue, 01 Aug 2023 16:40:15 +0000
-Message-ID: <246602.patch.ee67509c2115@nixpkgs.nixlore.dev>
-In-Reply-To: <246602@nixpkgs.nixlore.dev>
-References: <246602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/image: write `systemd-repart` output to `$out/repart-output.json`
+Date: Tue, 01 Aug 2023 16:40:21 +0000
+Message-ID: <246603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246602/commits/ee67509c2115b85e61aab2d6cfbee0d59afca415
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246603
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-compilation issues were already sorted out upstream.
-Reference patches until next version is out.
+## Description of changes
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
+Write the output of `systemd-repart` as a JSON file to `$out/repart-output.json`.
+
+Depending on the repart configuration, the output of `systemd-repart` contains important information, for example, when creating verity partitions:
+
+> The verity root hash itself will be included in the output of
+> systemd-repart.
+
+See `Verity=` in repart.d(5).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/p11-kit/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
-index 7f545958e71b..c1f6813c64b5 100644
---- a/pkgs/development/libraries/p11-kit/default.nix
-+++ b/pkgs/development/libraries/p11-kit/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , autoreconfHook
- , docbook-xsl-nons
- , gtk-doc
-@@ -50,6 +51,20 @@ stdenv.mkDerivation rec {
-     libtasn1
-   ];
- 
-+  # p11-kit fixed cross-compiling after release 0.25.0 upstream, remove patches when bumping the next time
-+  patches = [
-+    (fetchpatch {
-+      name = "strerror-compiler-check";
-+      url = "https://github.com/p11-glue/p11-kit/commit/3ba2c55dfdc8ff20de369f07f6c57d08718d3add.patch";
-+      sha256 = "sha256-2TYukpRg+pcqPJQzDsjGbTccFh40w5fiitcFsQvKkZg=";
-+    })
-+    (fetchpatch {
-+      name = "strerror-gnu-source-check";
-+      url = "https://github.com/p11-glue/p11-kit/commit/7aa6251bf4ce36d027d53c9c96bb05f90ef7eb5b.patch";
-+      sha256 = "sha256-NfZcePjuDoeU0zKar3CezqXKIr9/vyg5Z3wCJd2bxOk=";
-+    })
-+  ];
-+
-   autoreconfPhase = ''
-     NOCONFIGURE=1 ./autogen.sh
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/246603
+base-commit: 6d99523870be7e86ccbfbbe279a7484a25c15f81
