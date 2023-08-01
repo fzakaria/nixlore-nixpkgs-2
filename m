@@ -1,40 +1,46 @@
-From: "gp2112" <gp2112@users.noreply.github.com>
+From: "Guilherme Ramos Costa Paixao" <guircp@usp.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 1.88.0 -> 1.89.0
-Date: Tue, 01 Aug 2023 11:48:35 +0000
-Message-ID: <246553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.88.0 -> 1.89.0
+Date: Tue, 01 Aug 2023 11:48:36 +0000
+Message-ID: <246553.patch.25c6bcafd0d1@nixpkgs.nixlore.dev>
+In-Reply-To: <246553@nixpkgs.nixlore.dev>
+References: <246553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246553/commits/25c6bcafd0d11b17850b114331d4efddd1e4df18
 X-GitHub-Login: gp2112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/matrix-org/synapse/releases/tag/v1.89.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246553
-base-commit: af11c51c47abb23e6730b34790fd47dc077b9eda
+ pkgs/servers/matrix-synapse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 02679e43e72f..56650531a65d 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -12,20 +12,20 @@ in
+ with python3.pkgs;
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.88.0";
++  version = "1.89.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-uNk+vyOCbaoy8Jw8W5KyedIw6bJ0ci8NkFTMlBVcxEw=";
++    hash = "sha256-ywDXjwYYCR0ojemRnShDmeoeUlDkpFH/ajFxV2DrR70=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-ILLZUQjUbLvmNsDpCSqKAYO/PRHTJ/XTDJTo/LCT/mg=";
++    hash = "sha256-Atwa7yIA9kPsle0/DKQD30PJljVNArqWgau4Ueqzo94=";
+   };
+ 
+   postPatch = ''
