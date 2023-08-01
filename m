@@ -1,25 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: 0.15.2 -> 0.16.0
-Date: Tue, 01 Aug 2023 20:23:46 +0000
-Message-ID: <246614.rc1281117029@nixpkgs.nixlore.dev>
-In-Reply-To: <246614.rc1281055426@nixpkgs.nixlore.dev>
-References: <246614@nixpkgs.nixlore.dev> <246614.rc1281055426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.9.11 -> 0.9.13
+Date: Tue, 01 Aug 2023 20:26:58 +0000
+Message-ID: <246598.c1661040549@nixpkgs.nixlore.dev>
+In-Reply-To: <246598@nixpkgs.nixlore.dev>
+References: <246598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246614#discussion_r1281117029
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246598#issuecomment-1661040549
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
-> @@ -26,7 +26,7 @@ buildGoModule rec {
->    passthru.tests.restic = nixosTests.restic;
->  
->    postPatch = ''
-> -    rm cmd/restic/integration_fuse_test.go
-> +    rm cmd/restic/cmd_mount_integration_test.go
-
-So I indeed missed something :D
-
-Anyway, if I remove the `postPatch` locally it still builds for me.
+Ah, you're absolutely right. I'll make sure to update the pull request once upstream has resolved the issue.
