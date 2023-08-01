@@ -1,15 +1,17 @@
-From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vscode-extensions.rust-lang.rust-analyzer_0?= =?utf-8?q?.3.1426_=E2=86=92_0.4.1606?=
-Date: Tue, 01 Aug 2023 17:45:52 +0000
-Message-ID: <246427.c1660807964@nixpkgs.nixlore.dev>
-In-Reply-To: <246427@nixpkgs.nixlore.dev>
-References: <246427@nixpkgs.nixlore.dev>
+Subject: Re: vscode.fhs: won't start first time
+Date: Tue, 01 Aug 2023 17:52:37 +0000
+Message-ID: <246509.c1660816878@nixpkgs.nixlore.dev>
+In-Reply-To: <246509@nixpkgs.nixlore.dev>
+References: <246509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246427#issuecomment-1660807964
-X-GitHub-Login: yoav-lavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246509#issuecomment-1660816878
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malob ok no worries, removed
+> The error in the logs mentions libcurl.so not found
+
+It seems like I did not notice it in my logs.
