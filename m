@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: init at 0.10.4
-Date: Tue, 01 Aug 2023 13:50:02 +0000
-Message-ID: <246050.c1660376434@nixpkgs.nixlore.dev>
-In-Reply-To: <246050@nixpkgs.nixlore.dev>
-References: <246050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: harden service and add user/group options
+Date: Tue, 01 Aug 2023 13:51:03 +0000
+Message-ID: <245774.c1660378187@nixpkgs.nixlore.dev>
+In-Reply-To: <245774@nixpkgs.nixlore.dev>
+References: <245774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246050#issuecomment-1660376434
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245774#issuecomment-1660378187
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, release tag is wrong on git for 0.10.3, ~~I'll use~~ I used the idiomatic substitution for 0.10.4.
+I generally prefer to make changes in the hercules-ci-agent repo first, but changes can upstreamed/downstreamed anyway. Would it be ok to incorporate changes you propose here into the hercules-ci-agent repo?
