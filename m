@@ -1,30 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nhost: init at 1.5.2
-Date: Tue, 01 Aug 2023 11:39:10 +0000
-Message-ID: <246506.rc1280501423@nixpkgs.nixlore.dev>
-In-Reply-To: <246506.patch.b699b7132350@nixpkgs.nixlore.dev>
-References: <246506@nixpkgs.nixlore.dev> <246506.patch.b699b7132350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox-{,bin-}unwrapped: 115.0.3 -> 116.0; firefox-esr-102-unwrapped: 102.13.0esr -> 102.14.0esr; firefox-esr-115-unwrapped: 115.0.3esr -> 115.1.0esr
+Date: Tue, 01 Aug 2023 11:39:26 +0000
+Message-ID: <246454.merged.1690889966@nixpkgs.nixlore.dev>
+In-Reply-To: <246454@nixpkgs.nixlore.dev>
+References: <246454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246506#discussion_r1280501423
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246454
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nhost/default.nix b/pkgs/development/web/nhost/default.nix
-> @@ -0,0 +1,29 @@
-> +{ buildGoModule
-> +, fetchFromGitHub
-> +, lib
-> +}:
-
-```suggestion
-{ 
-  buildGoModule
-, fetchFromGitHub
-, lib
-}:
-```
-
-This makes diffs more readable.
+Merged into master as af11c51c47abb23e6730b34790fd47dc077b9eda.
