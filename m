@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildMozillaMach: add options to disable signing requirement and to enable addon sideloading
-Date: Mon, 31 Jul 2023 23:57:27 +0000
-Message-ID: <244591.rc1279988069@nixpkgs.nixlore.dev>
-In-Reply-To: <244591.patch.db262d35698b@nixpkgs.nixlore.dev>
-References: <244591@nixpkgs.nixlore.dev> <244591.patch.db262d35698b@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 00:56:23 +0000
+Message-ID: <244591.rc1280012254@nixpkgs.nixlore.dev>
+In-Reply-To: <244591.rc1279988069@nixpkgs.nixlore.dev>
+References: <244591@nixpkgs.nixlore.dev> <244591.rc1279988069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244591#discussion_r1279988069
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244591#discussion_r1280012254
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      else if browser.requireSigning && !lib.hasSuffix "esr" browser.name then
 >          throw "Nix addons are only supported without signature enforcement (eg. Firefox ESR)"
 
-This won't hold true anymore with the end of life of the 102 ESR series, so we might as well improve that statement now.
-
-```suggestion
-        throw "Nix addons are only supported without signature enforcement (Librewolf or Firefox Developer Edition)"
-```
+Oh they're finally changing that? Huh. We should probably add some additional checks for that then.
