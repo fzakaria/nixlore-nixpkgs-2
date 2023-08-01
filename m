@@ -1,15 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "andr-ec" <andr-ec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.280 -> 0.0.281
-Date: Tue, 01 Aug 2023 15:04:54 +0000
-Message-ID: <246395.merged.1690902294@nixpkgs.nixlore.dev>
-In-Reply-To: <246395@nixpkgs.nixlore.dev>
-References: <246395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nhost: init at 1.5.2
+Date: Tue, 01 Aug 2023 15:17:01 +0000
+Message-ID: <246506.rc1280797878@nixpkgs.nixlore.dev>
+In-Reply-To: <246506.rc1280501423@nixpkgs.nixlore.dev>
+References: <246506@nixpkgs.nixlore.dev> <246506.rc1280501423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246395
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246506#discussion_r1280797878
+X-GitHub-Login: andr-ec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ecf45587a21a0ce513ef773d482b2091b3644ac.
+> diff --git a/pkgs/development/web/nhost/default.nix b/pkgs/development/web/nhost/default.nix
+> @@ -0,0 +1,29 @@
+> +{ buildGoModule
+> +, fetchFromGitHub
+> +, lib
+> +}:
+
+done, I just copied another example
