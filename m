@@ -1,12 +1,12 @@
 From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc: Document Platform Support Tiers
-Date: Tue, 01 Aug 2023 10:27:33 +0000
-Message-ID: <245368.rc1280431190@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 10:30:17 +0000
+Message-ID: <245368.rc1280433732@nixpkgs.nixlore.dev>
 In-Reply-To: <245368.rc1273410481@nixpkgs.nixlore.dev>
 References: <245368@nixpkgs.nixlore.dev> <245368.rc1273410481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245368#discussion_r1280431190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245368#discussion_r1280433732
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- `aarch64-darwin`
 
-Well, it's inaccurate until someone fixes it, and seeing how nothing has happened in 3 years, this PR might at least get some things moving.
+But let's see if we gather more up to date info with this PR. Thank you for your contributions to that end.
