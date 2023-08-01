@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] testdisk-qt: fix desktop file paths
-Date: Tue, 01 Aug 2023 07:36:22 +0000
-Message-ID: <244842.rc1280222529@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 07:42:10 +0000
+Message-ID: <244842.rc1280228881@nixpkgs.nixlore.dev>
 In-Reply-To: <244842.rc1278376418@nixpkgs.nixlore.dev>
 References: <244842@nixpkgs.nixlore.dev> <244842.rc1278376418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244842#discussion_r1280222529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244842#discussion_r1280228881
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace linux/qphotorec.desktop \
 > +      --replace "/usr" "$out"
 
-No links, sorry. Try to mark an app as a favorite, or as autostart, and I think freedesktop compatible DEs will copy the file to somewhere in HOME.
+Autostart specification: https://specifications.freedesktop.org/autostart-spec/autostart-spec-latest.html.
