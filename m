@@ -1,16 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.overseer-nvim: init at 2023-07-30
-Date: Tue, 01 Aug 2023 13:22:12 +0000
-Message-ID: <246470.c1660308354@nixpkgs.nixlore.dev>
-In-Reply-To: <246470@nixpkgs.nixlore.dev>
-References: <246470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.txtai: init at 5.5.1
+Date: Tue, 01 Aug 2023 13:26:51 +0000
+Message-ID: <246489.rc1280644714@nixpkgs.nixlore.dev>
+In-Reply-To: <246489.rc1280525426@nixpkgs.nixlore.dev>
+References: <246489@nixpkgs.nixlore.dev> <246489.rc1280525426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246470#issuecomment-1660308354
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246489#discussion_r1280644714
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-have you tried running its testsuite ? it's opt in for lua packages because the infra is not perfect yet: 
-IIRC `    doCheck = true;` should try to run `luarocks test` by default.
+> diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +    pyyaml
+> +    regex
+> +  ];
+> +
+> +  pythonImportsCheck = [ "txtai" ];
+> +
+> +  # some tests hang forever
+> +  doCheck = false;
+
+You could try running with `pytestCheckHook` instead and use the following to find out after which test it hangs.
+
+```nix
+pytestFlagsArray = [
+  "-v"
+  "test/python"
+];
+```
