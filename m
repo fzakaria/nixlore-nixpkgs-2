@@ -1,60 +1,72 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] perlPackages.ExceptionBase: add patch for perl 5.38.0
-Date: Tue, 01 Aug 2023 14:57:16 +0000
-Message-ID: <246585.patch.5a9c09f2f7e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] perlPackages.ExtUtilsConstant: add patch for failing test
+Date: Tue, 01 Aug 2023 14:57:17 +0000
+Message-ID: <246585.patch.42dde6e410e0@nixpkgs.nixlore.dev>
 In-Reply-To: <246585@nixpkgs.nixlore.dev>
 References: <246585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246585/commits/5a9c09f2f7e50122bb2d56ded80b2142a1439ba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246585/commits/42dde6e410e019620973f048385a5c6aabaf2831
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...n-Base-remove-smartmatch-when-5.38.0.patch | 20 +++++++++++++++++++
- pkgs/top-level/perl-packages.nix              |  3 +++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/perl-modules/Exception-Base-remove-smartmatch-when-5.38.0.patch
+ ...ant-fix-indirect-method-call-in-test.patch | 31 +++++++++++++++++++
+ pkgs/top-level/perl-packages.nix              |  3 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/ExtUtils-Constant-fix-indirect-method-call-in-test.patch
 
-diff --git a/pkgs/development/perl-modules/Exception-Base-remove-smartmatch-when-5.38.0.patch b/pkgs/development/perl-modules/Exception-Base-remove-smartmatch-when-5.38.0.patch
+diff --git a/pkgs/development/perl-modules/ExtUtils-Constant-fix-indirect-method-call-in-test.patch b/pkgs/development/perl-modules/ExtUtils-Constant-fix-indirect-method-call-in-test.patch
 new file mode 100644
-index 000000000000..00fd4b7e0c69
+index 000000000000..dbca37a75f76
 --- /dev/null
-+++ b/pkgs/development/perl-modules/Exception-Base-remove-smartmatch-when-5.38.0.patch
-@@ -0,0 +1,20 @@
-+smartmatch deprecated in perl-5.37.10
++++ b/pkgs/development/perl-modules/ExtUtils-Constant-fix-indirect-method-call-in-test.patch
+@@ -0,0 +1,31 @@
++https://rt.cpan.org/Public/Bug/Display.html?id=132995
 +
-+Patch by @pghmcfc from
-+https://github.com/dex4er/perl-Exception-Base/issues/5#issuecomment-1637075218
++From 94b5fc74c3d7ed835e83bac40632962af32f5b30 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Dagfinn=20Ilmari=20Manns=C3=A5ker?= <ilmari@ilmari.org>
++Date: Mon, 13 Jul 2020 22:08:45 +0100
++Subject: [PATCH] Fix indirect method call in ExtUtils::Constant test
 +
-+diff --git a/t/tlib/Exception/BaseTest.pm b/t/tlib/Exception/BaseTest.pm
-+index d590d12..e531ed7 100644
-+--- a/t/tlib/Exception/BaseTest.pm
-++++ b/t/tlib/Exception/BaseTest.pm
-+@@ -569,8 +569,9 @@ sub test_overload {
-+     $self->assert_matches(qr/String at /, $obj);
++It puts both "use $];" and "bootstrap $package \$VERSION;" in the
++generated test module, which is going to break if we ever remove
++`indirect` from the current feature bundle.
++
++Fix by making the method call direct instead.
++---
++ t/Constant.t | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/t/Constant.t b/t/Constant.t
++index d6b45668da..526a32c779 100644
++--- a/t/Constant.t
+++++ b/t/Constant.t
++@@ -435,7 +435,7 @@ EOT
++   print FH ");\n";
++   # Print the AUTOLOAD subroutine ExtUtils::Constant generated for us
++   print FH autoload ($package, $]);
++-  print FH "bootstrap $package \$VERSION;\n1;\n__END__\n";
+++  print FH "$package->bootstrap(\$VERSION);\n1;\n__END__\n";
++   close FH or die "close $pm: $!\n";
 + 
-+     # smart matching for Perl 5.10
-+-    if ($] >= 5.010) {
-++    # Deprecation warning added in 5.37.10
-++    if ($] >= 5.010 && $] < 5.037010) {
-+         no if $] >= 5.018, warnings => 'experimental::smartmatch';
-+         eval q{
-+             $self->assert_num_equals(1, 'String' ~~ $obj);
-+
++   ################ test.pl
++-- 
++2.26.2
+\ No newline at end of file
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f87a305f2816..d786397eba82 100644
+index d786397eba82..c487782ee652 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8668,6 +8668,9 @@ with self; {
-       hash = "sha256-VyPdePSsC00mKgXqRq9mPqANgJay6cCkNRXCEHYOHnU=";
+@@ -8826,6 +8826,9 @@ with self; {
+       url = "mirror://cpan/authors/id/N/NW/NWCLARK/ExtUtils-Constant-0.25.tar.gz";
+       hash = "sha256-aTPQ6WO2IoHvdWEGjmrsrIxKwrR2srugmrC5D7rJ11c=";
      };
-     buildInputs = [ TestUnitLite ];
 +    patches = [
-+      ../development/perl-modules/Exception-Base-remove-smartmatch-when-5.38.0.patch
++      ../development/perl-modules/ExtUtils-Constant-fix-indirect-method-call-in-test.patch
 +    ];
      meta = {
-       description = "Lightweight exceptions";
+       description = "Generate XS code to import C header constants";
        license = with lib.licenses; [ artistic1 gpl1Plus ];
