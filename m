@@ -1,46 +1,40 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-server: 4.16.0 -> 4.16.1
-Date: Tue, 01 Aug 2023 17:09:57 +0000
-Message-ID: <246608.patch.198d6eedbc98@nixpkgs.nixlore.dev>
-In-Reply-To: <246608@nixpkgs.nixlore.dev>
-References: <246608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] highlight: 4.6 -> 4.7
+Date: Tue, 01 Aug 2023 17:12:22 +0000
+Message-ID: <246609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246608/commits/198d6eedbc980aa9a9e146892d57b03fc24f4994
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246609
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/code-server/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-index 54aca01c1a40..990ab50f28bc 100644
---- a/pkgs/servers/code-server/default.nix
-+++ b/pkgs/servers/code-server/default.nix
-@@ -70,19 +70,19 @@ let
-   #
-   # To compute the commit when upgrading this derivation, do:
-   # `$ git rev-parse <git-rev>` where <git-rev> is the git revision of the `src`
--  # Example: `$ git rev-parse v4.14.1`
--  commit = "e37b35278d4b529fd774469c3e1807ec8f4d1eb0";
-+  # Example: `$ git rev-parse v4.16.1`
-+  commit = "94ef3776ad7bebfb5780dfc9632e04d20d5c9a6c";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "code-server";
--  version = "4.16.0";
-+  version = "4.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "coder";
-     repo = "code-server";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-oGtYrCW9ZweWEkx7uQkQCQx53QoyV5Y3BMsvApGiY9Y=";
-+    hash = "sha256-h4AooHHKV/EfN2S1z7CQKqnYW3uA3sKhSW4senlzjxI=";
-   };
- 
-   yarnCache = stdenv.mkDerivation {
+https://gitlab.com/saalen/highlight/-/tags/v4.7
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246609
+base-commit: 9747e012fc4957946f52259be7df037e4c618faa
