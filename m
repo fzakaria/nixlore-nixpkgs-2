@@ -1,31 +1,28 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] stdenv: add `stdenv.isAvailable pkg`
-Date: Tue, 01 Aug 2023 18:13:09 +0000
-Message-ID: <245322.rc1280986430@nixpkgs.nixlore.dev>
-In-Reply-To: <245322.rc1280888269@nixpkgs.nixlore.dev>
-References: <245322@nixpkgs.nixlore.dev> <245322.rc1280888269@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 18:16:16 +0000
+Message-ID: <245322.rc1280989167@nixpkgs.nixlore.dev>
+In-Reply-To: <245322.rc1280906459@nixpkgs.nixlore.dev>
+References: <245322@nixpkgs.nixlore.dev> <245322.rc1280906459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#discussion_r1280986430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245322#discussion_r1280989167
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -164,6 +164,11 @@ let
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -232,6 +232,8 @@ else let
 >  
->        inherit cc hasCC;
+>    outputs = outputs';
 >  
-> +      isAvailable = pkg:
-> +        lib.meta.checkAvailability buildPlatform  pkg.meta.availability.build &&
-> +        lib.meta.checkAvailability hostPlatform   pkg.meta.availability.host &&
-> +        lib.meta.checkAvailability targetPlatform pkg.meta.availability.target;
+> +  referencesOnBuild = nativeBuildInputs ++ propagatedNativeBuildInputs;
+> +  referencesOnHost = buildInputs ++ propagatedBuildInputs;
+>    references = nativeBuildInputs ++ buildInputs
 
-Note the `&&` in the code above.
+> This pr has big performance impacts too (current ofborg eval time is ~11 minutes)
 
-> I don't understand why this is desirable.
+Percentages are more useful here: ~5% on all but one metric (and that one metric at +10% is **not** an allocation metric).
 
-Because availability isn't a function of *just* the `hostPlatform` (or *just* the `buildPlatform`, or *just* the `targetPlatform`).  You need all three in order to decide.
-
-Perhaps a more-perfect solution would be to have `stdenv.platform.{build,host,target}` and then add `stdenv.platform.isAvailable`.  That would place `isAvailable` the smallest attrset containing all the needed information.  @Artturin, would this resolve your concern?
+That said, there are still lots of optimization opportunities.  If performance is the only remaining obstacle I will implement those.  I believe the overhead can be brought down to ~1% but I don't want to put in that effort if it's going to be wasted.
