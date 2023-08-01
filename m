@@ -1,45 +1,31 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3.pkgs.ninja-python: add build dependencies
-Date: Tue, 01 Aug 2023 09:34:31 +0000
-Message-ID: <246529.patch.3948f176cef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3.pkgs.nose2: fix sandbox darwin build
+Date: Tue, 01 Aug 2023 09:34:32 +0000
+Message-ID: <246529.patch.ce2b8748ea6c@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/3948f176cef934a3f0951f783224363aeec99493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/ce2b8748ea6cd82c8692c592e1aec599041da9c3
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ninja/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/nose2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ninja/default.nix b/pkgs/development/python-modules/ninja/default.nix
-index d3ab12c29a55..d18008654d6a 100644
---- a/pkgs/development/python-modules/ninja/default.nix
-+++ b/pkgs/development/python-modules/ninja/default.nix
-@@ -3,10 +3,12 @@
- , fetchFromGitHub
- , fetchurl
- , cmake
-+, setuptools
- , setuptools-scm
- , scikit-build
- , pytestCheckHook
- , pytest-virtualenv
-+, wheel
- }:
- let
-   # these must match NinjaUrls.cmake
-@@ -53,7 +55,9 @@ buildPythonPackage rec {
-   dontUseCmakeConfigure = true;
- 
-   nativeBuildInputs = [
-+    setuptools
-     setuptools-scm
-+    wheel
-     scikit-build
-     cmake
+diff --git a/pkgs/development/python-modules/nose2/default.nix b/pkgs/development/python-modules/nose2/default.nix
+index b3dfdda218f3..648d954be7d0 100644
+--- a/pkgs/development/python-modules/nose2/default.nix
++++ b/pkgs/development/python-modules/nose2/default.nix
+@@ -24,6 +24,8 @@ buildPythonPackage rec {
+     six
    ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   checkPhase = ''
+     ${python.interpreter} -m unittest
+   '';
