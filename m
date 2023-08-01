@@ -1,42 +1,59 @@
-From: "farnoy" <farnoy@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[23.05]_networkmanager:_1.42.6_=E2=86=92_1.42.8?=
-Date: Tue, 01 Aug 2023 15:48:21 +0000
-Message-ID: <246591@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_networkmanager:_1.42.6_=E2=86=92_1.42.8?=
+Date: Tue, 01 Aug 2023 15:48:22 +0000
+Message-ID: <246591.patch.a654c877a594@nixpkgs.nixlore.dev>
+In-Reply-To: <246591@nixpkgs.nixlore.dev>
+References: <246591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246591/commits/a654c877a5943b44679282f84b82ed1081098003
 X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-networkmanager: 1.42.6 → 1.42.8
-
 https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/compare/1.42.6...1.42.8
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 72f9a50f5b21397141833e419fce8be3a0bd877a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246591
-base-commit: 389cc28963163614765721eda940fd5299f18458
+ pkgs/tools/networking/networkmanager/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index a5cdc383f9ad..ab747df01f86 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -4,7 +4,6 @@
+ , substituteAll
+ , gettext
+ , pkg-config
+-, fetchpatch
+ , dbus
+ , gnome
+ , systemd
+@@ -58,11 +57,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "networkmanager";
+-  version = "1.42.6";
++  version = "1.42.8";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/NetworkManager/${lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
+-    sha256 = "sha256-jDiKw3daxrzrYF+uIb4sPiYcr+YGeZSonw36RhDtAnk=";
++    sha256 = "sha256-AzfnWD0uxa3iui6MYl0vCe7M2h0ig27imqcpJdOZw1M=";
+   };
+ 
+   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+@@ -126,12 +125,6 @@ stdenv.mkDerivation rec {
+     # Meson does not support using different directories during build and
+     # for installation like Autotools did with flags passed to make install.
+     ./fix-install-paths.patch
+-
+-    # Support for building with ppp 2.5.0
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/commit/5df19f5b26c5921a401e63fb329e844a02d6b1f2.diff";
+-      hash = "sha256-BDm0P2U4HENAtq7OowWVDxqALNbG0nr9k/CLdE61Sck=";
+-    })
+   ];
+ 
+   buildInputs = [
