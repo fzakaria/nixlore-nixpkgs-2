@@ -1,55 +1,70 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] python3.pkgs.buildPythonPackage: disable conflict check for setuptools and wheel
-Date: Tue, 01 Aug 2023 09:30:36 +0000
-Message-ID: <246528.patch.1bd3f5aaf76c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] python3.pkgs.wheel: 0.38.4 -> 0.41.0
+Date: Tue, 01 Aug 2023 09:30:37 +0000
+Message-ID: <246528.patch.42a65131f07a@nixpkgs.nixlore.dev>
 In-Reply-To: <246528@nixpkgs.nixlore.dev>
 References: <246528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/1bd3f5aaf76cf43aaafd68545d3d9a0940683e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/42a65131f07a7228e619a7b43d43c6ebbd0da72a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can do this automatically for packages we know cannot use the
-conflict check hook when it would lead to infinite recursion.
+In this new version of wheel, the build backend changed from setuptools
+to flit-core. This is nice because it breaks a cycle between setuptools
+and wheel.
 ---
- .../python/mk-python-derivation.nix             | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../python-modules/wheel/default.nix            | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index b918080969f9..04a9b08768b9 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -174,6 +174,10 @@ let
-     "tomli"
-   ]);
+diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
+index 3be508a0ec59..b408cb14b24b 100644
+--- a/pkgs/development/python-modules/wheel/default.nix
++++ b/pkgs/development/python-modules/wheel/default.nix
+@@ -1,21 +1,19 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, bootstrapped-pip
+-, setuptools
++, flit-core
+ }:
  
-+  isSetuptoolsDependency = builtins.elem (attrs.pname or null) [
-+    "setuptools" "wheel"
-+  ];
-+
-   # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
-   self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
-     "disabled" "checkPhase" "checkInputs" "nativeCheckInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
-@@ -187,10 +191,15 @@ let
-       wrapPython
-       ensureNewerSourcesForZipFilesHook  # move to wheel installer (pip) or builder (setuptools, flit, ...)?
-       pythonRemoveTestsDirHook
--    ] ++ lib.optionals (catchConflicts && !isBootstrapPackage) [
--      # When building a package that is also part of the bootstrap chain, we 
--      # must ignore conflicts after installation, because there will be one with 
--      # the package in the bootstrap.
-+    ] ++ lib.optionals (catchConflicts && !isBootstrapPackage && !isSetuptoolsDependency) [
-+      #
-+      # 1. When building a package that is also part of the bootstrap chain, we 
-+      #    must ignore conflicts after installation, because there will be one with 
-+      #    the package in the bootstrap.
-+      #
-+      # 2. When a package is a dependency of setuptools, we must ignore conflicts
-+      #    because the hook that checks for conflicts uses setuptools.
-+      #
-       pythonCatchConflictsHook
-     ] ++ lib.optionals removeBinBytecode [
-       pythonRemoveBinBytecodeHook
+ buildPythonPackage rec {
+   pname = "wheel";
+-  version = "0.38.4";
+-  format = "other";
++  version = "0.41.0";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-yZLU0t/nz6kfnnoLL15bybOxN4+SJUaTJsCpGffl1QU=";
+-    name = "${pname}-${version}-source";
++    hash = "sha256-BRAUnS7DGsFiXKkdW+a8G7x9MNqhPydPzMLZcZTOipM=";
+     postFetch = ''
+       cd $out
+       mv tests/testdata/unicode.dist/unicodedist/åäö_日本語.py \
+@@ -25,16 +23,13 @@ buildPythonPackage rec {
+   };
+ 
+   nativeBuildInputs = [
+-    bootstrapped-pip
+-    setuptools
++    flit-core
+   ];
+ 
+   # No tests in archive
+   doCheck = false;
+-  pythonImportsCheck = [ "wheel" ];
+ 
+-  # We add this flag to ignore the copy installed by bootstrapped-pip
+-  pipInstallFlags = [ "--ignore-installed" ];
++  pythonImportsCheck = [ "wheel" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/pypa/wheel";
