@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mark go packages which vendor directory can't be recreated broken
-Date: Tue, 01 Aug 2023 22:00:54 +0000
-Message-ID: <245159.c1661157618@nixpkgs.nixlore.dev>
-In-Reply-To: <245159@nixpkgs.nixlore.dev>
-References: <245159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate
+Date: Tue, 01 Aug 2023 22:23:46 +0000
+Message-ID: <245388.c1661178498@nixpkgs.nixlore.dev>
+In-Reply-To: <245388@nixpkgs.nixlore.dev>
+References: <245388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245159#issuecomment-1661157618
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245388#issuecomment-1661178498
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I've created PRs that should resolve reproducible vendor for those packages
+The removal of rec can be done in other PRs.
