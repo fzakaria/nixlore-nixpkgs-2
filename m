@@ -1,45 +1,38 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3.pkgs.netcdf4: add build dependencies and fix constraints
-Date: Tue, 01 Aug 2023 09:34:29 +0000
-Message-ID: <246529.patch.2bb8bf8d5c6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3.pkgs.newversion: add build dependencies
+Date: Tue, 01 Aug 2023 09:34:30 +0000
+Message-ID: <246529.patch.5c01e991aa39@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/2bb8bf8d5c6e6daf4c4b7b3821942be1eb1feb80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/5c01e991aa39df90028c4509ca13d8a31dcd658a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/netcdf4/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/newversion/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
-index e75315400621..e1808ad906f4 100644
---- a/pkgs/development/python-modules/netcdf4/default.nix
-+++ b/pkgs/development/python-modules/netcdf4/default.nix
-@@ -4,6 +4,7 @@
- , isPyPy
- , python
- , setuptools
-+, wheel
- , numpy
- , zlib
- , netcdf
-@@ -26,7 +27,13 @@ buildPythonPackage rec {
-     hash = "sha256-A4KwL/aiiEGfb/7IXexA9FH0G4dVVHFUxXXd2fD0rlM=";
-   };
+diff --git a/pkgs/development/python-modules/newversion/default.nix b/pkgs/development/python-modules/newversion/default.nix
+index f1643b9f21cb..723599858999 100644
+--- a/pkgs/development/python-modules/newversion/default.nix
++++ b/pkgs/development/python-modules/newversion/default.nix
+@@ -5,6 +5,7 @@
+ , poetry-core
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ , typing-extensions
+ }:
  
--  nativeBuildInputs = [ setuptools cython ];
-+  # update constraint to accept numpy from nixpkgs
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'oldest-supported-numpy' 'numpy'
-+  '';
-+
-+  nativeBuildInputs = [ setuptools cython wheel ];
+@@ -24,6 +25,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     poetry-core
++    setuptools
+   ];
  
    propagatedBuildInputs = [
-     cftime
