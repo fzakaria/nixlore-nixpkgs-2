@@ -1,37 +1,58 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] yq: 3.2.2 -> 3.2.3
-Date: Tue, 01 Aug 2023 08:48:10 +0000
-Message-ID: <246515.patch.147359540a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.jq: 1.4.1 -> 1.5.0, apply patch for jq 1.7
+Date: Tue, 01 Aug 2023 08:48:11 +0000
+Message-ID: <246515.patch.37f76d36c5e2@nixpkgs.nixlore.dev>
 In-Reply-To: <246515@nixpkgs.nixlore.dev>
 References: <246515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246515/commits/147359540a678898fe0eaff47f8e0437bd74a54b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246515/commits/37f76d36c5e2c716a2276e5755fcd0464193911d
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kislyuk/yq/releases/tag/v3.2.3
 ---
- pkgs/development/python-modules/yq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jq/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yq/default.nix b/pkgs/development/python-modules/yq/default.nix
-index 5b652910ea14..c730725581ac 100644
---- a/pkgs/development/python-modules/yq/default.nix
-+++ b/pkgs/development/python-modules/yq/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/jq/default.nix b/pkgs/development/python-modules/jq/default.nix
+index 335b6e92781d..d7dc37b06852 100644
+--- a/pkgs/development/python-modules/jq/default.nix
++++ b/pkgs/development/python-modules/jq/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , cython
+ , fetchFromGitHub
++, fetchpatch
+ , jq
+ , pytestCheckHook
+ , pythonOlder
+@@ -9,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "yq";
--  version = "3.2.2";
-+  version = "3.2.3";
+   pname = "jq";
+-  version = "1.4.1";
++  version = "1.5.0";
+   format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jbt6DJN92/w90XXmR49AlgwUDT6LHxoDFd52OE1mZQo=";
-+    hash = "sha256-Kcj+HTa09kFj9NATFMauIXU5hw9hAhbe5gJd+16vr7E=";
+   disabled = pythonOlder "3.7";
+@@ -18,12 +19,17 @@ buildPythonPackage rec {
+     owner = "mwilliamson";
+     repo = "jq.py";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-prH3yUFh3swXGsxnoax09aYAXaiu8o2M21ZbOp9HDJY=";
++    hash = "sha256-mITk5y2AdUc9kZ/WrsnHxS1GRRmO4FDbPRgTtV2gIXI=";
    };
  
    patches = [
+     # Removes vendoring
+     ./jq-py-setup.patch
++    (fetchpatch {
++      url = "https://github.com/mwilliamson/jq.py/commit/805705dde4beb9db9a1743663d415198fb02eb1a.patch";
++      includes = [ "tests/*" ];
++      hash = "sha256-AgdpwmtOTeJ4nSbM6IknKaIVqqtWkpxTTtblXjlbWeA=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
