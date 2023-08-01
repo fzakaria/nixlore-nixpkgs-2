@@ -1,34 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.txtai: init at 5.5.1
-Date: Tue, 01 Aug 2023 13:26:51 +0000
-Message-ID: <246489.rc1280644714@nixpkgs.nixlore.dev>
-In-Reply-To: <246489.rc1280525426@nixpkgs.nixlore.dev>
-References: <246489@nixpkgs.nixlore.dev> <246489.rc1280525426@nixpkgs.nixlore.dev>
+Subject: Re: AdGuardHome does not start up after updating nixpkgs to e6ab469 (2023-07-29)
+Date: Tue, 01 Aug 2023 13:29:28 +0000
+Message-ID: <246461.c1660327152@nixpkgs.nixlore.dev>
+In-Reply-To: <246461@nixpkgs.nixlore.dev>
+References: <246461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246489#discussion_r1280644714
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246461#issuecomment-1660327152
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +    pyyaml
-> +    regex
-> +  ];
-> +
-> +  pythonImportsCheck = [ "txtai" ];
-> +
-> +  # some tests hang forever
-> +  doCheck = false;
+So the idea would be to issue e.g. a warning if `services.adguardhome.settings.schema_version != pkgs.adguardhome.passthru.schema_version`?
 
-You could try running with `pytestCheckHook` instead and use the following to find out after which test it hangs.
-
-```nix
-pytestFlagsArray = [
-  "-v"
-  "test/python"
-];
-```
+I could see that this would work, yes. I think `nextcloud` handles this similarly, but nextcloud could have problems with a missing step in the upgrade path. For adguard home, one `schema_version` could work just fine for all eternity, as the schema gets updated either way on start. That's why the adguardhome test gets away with `schema_version = 0`.
