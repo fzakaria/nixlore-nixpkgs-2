@@ -1,34 +1,18 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_lemmy-{server,ui}_0.18.2_=E2=86=92_0.18.3?=
-Date: Tue, 01 Aug 2023 18:13:37 +0000
-Message-ID: <246620@nixpkgs.nixlore.dev>
+Subject: cudaPackages: move `addBuildInputs` helper to call-site
+Date: Tue, 01 Aug 2023 18:19:29 +0000
+Message-ID: <246621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246620
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246621
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: lemmy-server and lemmy-ui
-- Latest released version: 0.18.3
+This should be inlined into the call-site: `pkgs/development/compilers/cudatoolkit/redist/overrides.nix`.
 
-- Current version on the unstable channel: 0.18.2
-- Current version on the stable/release channel: 0.17.2
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@happysalada @billewanick @adisbladis
-
-https://github.com/LemmyNet/lemmy/releases/tag/0.18.3
-https://github.com/LemmyNet/lemmy/blob/main/RELEASES.md
-
-This release brings major performance optimizations and security improvements.
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+https://github.com/NixOS/nixpkgs/blob/82b98eb23fbdc46226bd3cc0b9632a31361d2090/pkgs/top-level/cuda-packages.nix#L17-L19
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/246620
+GitHub: https://github.com/NixOS/nixpkgs/issues/246621
