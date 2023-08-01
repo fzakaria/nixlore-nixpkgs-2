@@ -1,43 +1,36 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3.pkgs.iterative-telemetry: fix pname and add build dependencies
-Date: Tue, 01 Aug 2023 09:34:12 +0000
-Message-ID: <246529.patch.015b4091c955@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3.pkgs.jarowinkler: fix build dependency constraints
+Date: Tue, 01 Aug 2023 09:34:13 +0000
+Message-ID: <246529.patch.6e1f5c94f80b@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/015b4091c9550941d37c9fbdb8716d9b94d3fc02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/6e1f5c94f80bbfb130274f35c7f997208f925df0
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/iterative-telemetry/default.nix            | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/jarowinkler/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/iterative-telemetry/default.nix b/pkgs/development/python-modules/iterative-telemetry/default.nix
-index c6e211539103..56af70d7d0b2 100644
---- a/pkgs/development/python-modules/iterative-telemetry/default.nix
-+++ b/pkgs/development/python-modules/iterative-telemetry/default.nix
-@@ -9,10 +9,11 @@
- , pythonOlder
- , requests
- , setuptools-scm
-+, wheel
- }:
+diff --git a/pkgs/development/python-modules/jarowinkler/default.nix b/pkgs/development/python-modules/jarowinkler/default.nix
+index 9748c4121f15..a8ffdd5ad04d 100644
+--- a/pkgs/development/python-modules/jarowinkler/default.nix
++++ b/pkgs/development/python-modules/jarowinkler/default.nix
+@@ -28,6 +28,13 @@ buildPythonPackage rec {
+     hash = "sha256-j+ZabVsiVitNkTPhGjDg72XogjvPaL453lTW45ITm90=";
+   };
  
- buildPythonPackage rec {
--  pname = "iterative-telemtry";
-+  pname = "iterative-telemetry";
-   version = "0.0.7";
-   format = "pyproject";
- 
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
- 
++  # it's broken since cython 3.0.0b1 due to https://github.com/cython/cython/pull/4670
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'scikit-build==' 'scikit-build>=' \
++      --replace 'Cython==3.0.0a11' 'Cython<=3.0.0b1'
++  '';
++
    nativeBuildInputs = [
-     setuptools-scm
-+    wheel
-   ];
- 
-   propagatedBuildInputs = [
+     cmake
+     cython
