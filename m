@@ -1,61 +1,49 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-appservice-slack: 2.1.1 -> 2.1.2
-Date: Tue, 01 Aug 2023 08:00:11 +0000
-Message-ID: <246511.patch.3ca783e8fb24@nixpkgs.nixlore.dev>
-In-Reply-To: <246511@nixpkgs.nixlore.dev>
-References: <246511@nixpkgs.nixlore.dev>
+Subject: imhex: File opening does not work
+Date: Tue, 01 Aug 2023 08:03:44 +0000
+Message-ID: <246512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246511/commits/3ca783e8fb24a651eb6df99cd9990f03065642c0
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246512
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/matrix-appservice-slack/releases/tag/2.1.2
----
- .../matrix-synapse/matrix-appservice-slack/package.json    | 7 ++++---
- .../matrix-synapse/matrix-appservice-slack/pin.json        | 6 +++---
- 2 files changed, 7 insertions(+), 6 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json b/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
-index aa3225725df3..d4a27436aea1 100644
---- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
-+++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "matrix-appservice-slack",
--  "version": "2.1.1",
-+  "version": "2.1.2",
-   "description": "A Matrix <--> Slack bridge",
-   "engines": {
-     "node": ">=16 <=18"
-@@ -42,12 +42,13 @@
-     "axios": "^0.27.2",
-     "classnames": "^2.3.2",
-     "escape-string-regexp": "^4.0.0",
--    "matrix-appservice-bridge": "^8.1.1",
-+    "https-proxy-agent": "^5.0.1",
-+    "matrix-appservice-bridge": "^8.1.2",
-     "matrix-widget-api": "^1.1.1",
-     "minimist": "^1.2.6",
-     "nedb": "^1.8.0",
-     "node-emoji": "^1.10.0",
--    "nunjucks": "^3.2.3",
-+    "nunjucks": "^3.2.4",
-     "p-queue": "^6.0.0",
-     "pg-promise": "^10.11.1",
-     "randomstring": "^1.2.1",
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json b/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
-index 7a9f4b44e263..6f621c75d22f 100644
---- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
-+++ b/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
-@@ -1,5 +1,5 @@
- {
--  "version": "2.1.1",
--  "srcHash": "+NO/V3EyqdxavnSTBU7weJnueL6+aCH3UWkqclpsId0=",
--  "yarnHash": "1pqv7g3xbfs4zhmyxy5p216kq2jwjfjzxw2dv2a7hl0qwk6igyki"
-+  "version": "2.1.2",
-+  "srcHash": "e9k+5xvgHkVt/fKAr0XhYjbEzHYwdGRdqiPWWbT0T5M=",
-+  "yarnHash": "0266rrfx0fnrhn64ivy4iygf6nl5vc5i08j6h72k2zrh3rg203kz"
- }
+The "Open file" feature does not work.
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Start `imhex`.
+2. Select "File" -> "Open File..." from the main menu.
+3. See the error message:
+
+![error](https://github.com/NixOS/nixpkgs/assets/57048005/108a068f-da6d-49a4-bc57-02daddef0e3c)
+
+### Expected behavior
+
+The open file dialog works.
+
+### Notify maintainers
+
+@Luis-Hebendanz 
+
+### Metadata
+
+```console
+nix-shell -p nix-info --run "nix-info -m"                                                                                                                                           ✔ 
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.39, NixOS, 23.05 (Stoat), 23.05.2385.48e82fe1b1c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246512
