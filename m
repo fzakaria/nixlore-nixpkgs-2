@@ -1,33 +1,26 @@
-From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.*: allow overriding of the `vmopts` file
-Date: Tue, 01 Aug 2023 18:22:38 +0000
-Message-ID: <246622.patch.1b111841756a@nixpkgs.nixlore.dev>
-In-Reply-To: <246622@nixpkgs.nixlore.dev>
-References: <246622@nixpkgs.nixlore.dev>
+Subject: magma: misc cudaPackages-related cleanup
+Date: Tue, 01 Aug 2023 18:23:19 +0000
+Message-ID: <246623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246622/commits/1b111841756a353e860e8462fd9e4a7094d8815c
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246623
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/linux.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`symlinkJoin` is unused:
 
-diff --git a/pkgs/applications/editors/jetbrains/linux.nix b/pkgs/applications/editors/jetbrains/linux.nix
-index efc939d0324f..307481e58948 100644
---- a/pkgs/applications/editors/jetbrains/linux.nix
-+++ b/pkgs/applications/editors/jetbrains/linux.nix
-@@ -115,8 +115,8 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
-       --set-default ANDROID_JAVA_HOME "$jdk" \
-       --set-default JAVA_HOME "$jdk" \
-       --set-default JETBRAINSCLIENT_JDK "$jdk" \
--      --set ${hiName}_JDK "$jdk" \
--      --set ${hiName}_VM_OPTIONS ${vmoptsFile}
-+      --set-default ${hiName}_JDK "$jdk" \
-+      --set-default ${hiName}_VM_OPTIONS ${vmoptsFile}
- 
-     ln -s "$out/$pname/bin/${loName}.sh" $out/bin/$pname
-     echo -e '#!/usr/bin/env bash\n'"$out/$pname/bin/remote-dev-server.sh"' "$@"' > $out/$pname/bin/remote-dev-server-wrapped.sh
+https://github.com/NixOS/nixpkgs/blob/82b98eb23fbdc46226bd3cc0b9632a31361d2090/pkgs/development/libraries/science/math/magma/generic.nix#L33
+
+`backendStdenv` will be unused
+
+https://github.com/NixOS/nixpkgs/blob/82b98eb23fbdc46226bd3cc0b9632a31361d2090/pkgs/development/libraries/science/math/magma/generic.nix#L39
+
+because the new CUDA setup hook removes the need for CMake-based projects to specify a C/CXX-compatible NVCC compiler:
+
+https://github.com/NixOS/nixpkgs/blob/82b98eb23fbdc46226bd3cc0b9632a31361d2090/pkgs/development/libraries/science/math/magma/generic.nix#L137-L138
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246623
