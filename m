@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cage: add environment config
-Date: Fri, 28 Jul 2023 16:57:19 +0000
-Message-ID: <234652.merged.1690563439@nixpkgs.nixlore.dev>
-In-Reply-To: <234652@nixpkgs.nixlore.dev>
-References: <234652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tamatool: init at 0.1
+Date: Tue, 01 Aug 2023 09:50:32 +0000
+Message-ID: <234949.rc1280383847@nixpkgs.nixlore.dev>
+In-Reply-To: <234949.rc1212298647@nixpkgs.nixlore.dev>
+References: <234949@nixpkgs.nixlore.dev> <234949.rc1212298647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234652
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234949#discussion_r1280383847
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e37e277ca67f7b703a56a07c8663ff03a362d0f.
+> diff --git a/pkgs/applications/emulators/tamatool/default.nix b/pkgs/applications/emulators/tamatool/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +, SDL2
+> +, SDL2_image
+> +
+> +# Optionally bundle a ROM file
+> +, rom ? null
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+Done
