@@ -1,17 +1,24 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plots: init at 0.8.5
-Date: Tue, 01 Aug 2023 04:22:01 +0000
-Message-ID: <244647.c1659542695@nixpkgs.nixlore.dev>
-In-Reply-To: <244647@nixpkgs.nixlore.dev>
-References: <244647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testdisk-qt: fix desktop file paths
+Date: Tue, 01 Aug 2023 07:36:22 +0000
+Message-ID: <244842.rc1280222529@nixpkgs.nixlore.dev>
+In-Reply-To: <244842.rc1278376418@nixpkgs.nixlore.dev>
+References: <244842@nixpkgs.nixlore.dev> <244842.rc1278376418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244647#issuecomment-1659542695
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244842#discussion_r1280222529
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok it doesn't work on non-NixOS systems because of missing 3d acceleration.
-This can be fixed using [nixGL](https://github.com/guibou/nixGL)
-You can also make your own wrapper https://github.com/guibou/nixGL/issues/44#issuecomment-1361524862
+> diff --git a/pkgs/tools/system/testdisk/default.nix b/pkgs/tools/system/testdisk/default.nix
+> @@ -26,6 +26,11 @@ assert enableQt -> qwt != null;
+>      sha256 = "1zlh44w67py416hkvw6nrfmjickc2d43v51vcli5p374d5sw84ql";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace linux/qphotorec.desktop \
+> +      --replace "/usr" "$out"
+
+No links, sorry. Try to mark an app as a favorite, or as autostart, and I think freedesktop compatible DEs will copy the file to somewhere in HOME.
