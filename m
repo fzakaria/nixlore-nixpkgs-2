@@ -1,39 +1,53 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3.pkgs.awkward-cpp: work around scikit-build-core build dependency issue
-Date: Tue, 01 Aug 2023 09:33:25 +0000
-Message-ID: <246529.patch.8c21371942aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3.pkgs.ax: add build dependencies and reorganize
+Date: Tue, 01 Aug 2023 09:33:26 +0000
+Message-ID: <246529.patch.98e3eb3cf58b@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/8c21371942aa8e73be62729bda944707922e72ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/98e3eb3cf58bf14168c2df418dfda2025e809a2e
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/awkward-cpp/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/ax/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index c64d29d03990..4e962bafd27c 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -21,6 +21,16 @@ buildPythonPackage rec {
-     hash = "sha256-gTO7rxgkjdUgSkF6Ztq5bhti5VUpsrhocOLz7L6xllE=";
+diff --git a/pkgs/development/python-modules/ax/default.nix b/pkgs/development/python-modules/ax/default.nix
+index 5f87602064bf..be254b3db9ce 100644
+--- a/pkgs/development/python-modules/ax/default.nix
++++ b/pkgs/development/python-modules/ax/default.nix
+@@ -6,8 +6,10 @@
+ , jinja2
+ , pandas
+ , plotly
++, setuptools
+ , setuptools-scm
+ , typeguard
++, wheel
+ , hypothesis
+ , mercurial
+ , pyfakefs
+@@ -27,13 +29,18 @@ buildPythonPackage rec {
+     hash = "sha256-1KLLjeUktXvIDOlTQzMmpbL/On8PTxZQ44Qi4BT3nPk=";
    };
  
-+  # scikit-build-core includes ninja as a required dependency during build-time
-+  # dependency validation in its get_requires_for_build_wheel method, but it
-+  # seems to default to whatever CMake's default generator is, which for our
-+  # CMake is "Unix Makefiles".
-+  #
-+  # Setting this environment variable will tell scikit-build-core that we are
-+  # not using ninja even when it computes its required build dependencies.
-+  #
-+  env.CMAKE_GENERATOR = "Unix Makefiles";
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++    wheel
++  ];
 +
-   nativeBuildInputs = [
-     cmake
-     pybind11
+   propagatedBuildInputs = [
+     botorch
+     ipywidgets
+     jinja2
+     pandas
+     plotly
+-    setuptools-scm
+     typeguard
+   ];
+ 
