@@ -1,38 +1,44 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] domination: 1.2.7 -> 1.2.8
-Date: Tue, 01 Aug 2023 10:37:01 +0000
-Message-ID: <246542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] domination: 1.2.7 -> 1.2.8
+Date: Tue, 01 Aug 2023 10:37:02 +0000
+Message-ID: <246542.patch.4d6f81debf60@nixpkgs.nixlore.dev>
+In-Reply-To: <246542@nixpkgs.nixlore.dev>
+References: <246542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246542/commits/4d6f81debf60909696de5798955db0dd3478087f
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Source for rev 2433 corresponding to 1.2.8 is
+https://discord.com/channels/809801422987067404/809801423482650627/1136445014671626360
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246542
-base-commit: 2a1f1797be6e4125ade0be6ac32bb70106ff7245
+ pkgs/games/domination/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/domination/default.nix b/pkgs/games/domination/default.nix
+index 30fc870b25db..6d1186f5977d 100644
+--- a/pkgs/games/domination/default.nix
++++ b/pkgs/games/domination/default.nix
+@@ -26,7 +26,7 @@ let
+ 
+ in stdenv.mkDerivation {
+   pname = "domination";
+-  version = "1.2.7";
++  version = "1.2.8";
+ 
+   # The .zip releases do not contain the build.xml file
+   src = fetchsvn {
+@@ -34,8 +34,8 @@ in stdenv.mkDerivation {
+     # There are no tags in the repository.
+     # Look for commits like "new version x.y.z info on website"
+     # or "website update for x.y.z".
+-    rev = "2261";
+-    sha256 = "sha256-xvlPC7M6DaF3g2O3vQDmcdp7914qOaiikY02RTgAVkM=";
++    rev = "2433";
++    hash = "sha256-QvDNsYpEXQnAuXNVi+73HoNFGUc5cyzyEwT0m91y1rk=";
+   };
+ 
+   nativeBuildInputs = [
