@@ -1,36 +1,54 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3.pkgs.jarowinkler: fix build dependency constraints
-Date: Tue, 01 Aug 2023 09:34:13 +0000
-Message-ID: <246529.patch.6e1f5c94f80b@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3.pkgs.javaproperties: add build dependencies and fix constraints
+Date: Tue, 01 Aug 2023 09:34:14 +0000
+Message-ID: <246529.patch.0d51b0b685ad@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/6e1f5c94f80bbfb130274f35c7f997208f925df0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/0d51b0b685ade4ca89dbb2efe4336d123dd0d869
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jarowinkler/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/javaproperties/default.nix       | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/jarowinkler/default.nix b/pkgs/development/python-modules/jarowinkler/default.nix
-index 9748c4121f15..a8ffdd5ad04d 100644
---- a/pkgs/development/python-modules/jarowinkler/default.nix
-+++ b/pkgs/development/python-modules/jarowinkler/default.nix
-@@ -28,6 +28,13 @@ buildPythonPackage rec {
-     hash = "sha256-j+ZabVsiVitNkTPhGjDg72XogjvPaL453lTW45ITm90=";
+diff --git a/pkgs/development/python-modules/javaproperties/default.nix b/pkgs/development/python-modules/javaproperties/default.nix
+index 28ab53ce98a4..61765b3ab221 100644
+--- a/pkgs/development/python-modules/javaproperties/default.nix
++++ b/pkgs/development/python-modules/javaproperties/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , setuptools
++, wheel
+ , six
+ , pytestCheckHook
+ , python-dateutil
+@@ -16,11 +18,20 @@ buildPythonPackage rec {
+     owner = "jwodder";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "16rcdw5gd4a21v2xb1j166lc9z2dqcv68gqvk5mvpnm0x6nwadgp";
++    hash = "sha256-9zXFremg2rtrmRs/ZDbDTfzEqDFBhtXFDkKR9gpvLJs=";
    };
  
-+  # it's broken since cython 3.0.0b1 due to https://github.com/cython/cython/pull/4670
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'scikit-build==' 'scikit-build>=' \
-+      --replace 'Cython==3.0.0a11' 'Cython<=3.0.0b1'
-+  '';
++  patches = [
++    (fetchpatch {
++      name = "remove-wheel-dependency-constraint.patch";
++      url = "https://github.com/jwodder/javaproperties/commit/e588c4f4e6c6255ed4ca2d9fcdec8ebaf0fa4613.patch";
++      hash = "sha256-ssePCVlJuHPJpPyFET3FnnWRlslLnZbnfn42g52yVN4=";
++    })
++  ];
 +
    nativeBuildInputs = [
-     cmake
-     cython
+     setuptools
++    wheel
+   ];
+ 
+   propagatedBuildInputs = [
