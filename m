@@ -1,27 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Switch to PyPA build, installer, and flit-core to build Python packages
-Date: Tue, 01 Aug 2023 09:48:33 +0000
-Message-ID: <245509.rc1280381367@nixpkgs.nixlore.dev>
-In-Reply-To: <245509.rc1280357776@nixpkgs.nixlore.dev>
-References: <245509@nixpkgs.nixlore.dev> <245509.rc1280357776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate
+Date: Tue, 01 Aug 2023 10:09:35 +0000
+Message-ID: <245388.c1659999549@nixpkgs.nixlore.dev>
+In-Reply-To: <245388@nixpkgs.nixlore.dev>
+References: <245388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509#discussion_r1280381367
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245388#issuecomment-1659999549
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bootstrap/build/default.nix b/pkgs/development/python-modules/bootstrap/build/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    '';
-> +
-> +    installPhase = ''
-> +      runHook preInstall
-> +
-> +      PYTHONPATH="${installer}/${python.sitePackages}" \
-> +          ${python.interpreter} -m installer \
-> +              --destdir "$out" --prefix "" dist/*.whl
-
-Great catch! This has been fixed in the latest version. I didn't know what the difference was, but it turns out there is an observable difference in the RECORD file, and using prefix is correct.
+Rebased onto master to fix a conflict with `qrcodegen`, it will get rebuilt now as 0164461684445b87208aa73cf3f456e55e8cb832 started to use `preBuild` for doing the same thing (without good reason, AFAICS).
