@@ -1,17 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: 1.1.0-alpha.12 -> 1.1.0-beta.13
-Date: Tue, 01 Aug 2023 13:14:25 +0000
-Message-ID: <246564.c1660291707@nixpkgs.nixlore.dev>
-In-Reply-To: <246564@nixpkgs.nixlore.dev>
-References: <246564@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-23.05] Kernels for 2023-07-27
+Date: Tue, 01 Aug 2023 13:17:47 +0000
+Message-ID: <246569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246564#issuecomment-1660291707
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246569
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately I'm unable to build this on my workstation with 16GB RAM, 16GB Swap...
+Bot-based backport to `release-23.05`, triggered by a label in #246466.
 
-https://github.com/nix-community/aarch64-build-box is what I'm using to test aarch64-linux. Feel free to apply.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246569
+base-commit: 519676d102838a2345cb0f87ccddc517c6aee06f
