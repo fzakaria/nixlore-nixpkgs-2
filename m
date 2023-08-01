@@ -1,57 +1,43 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3.pkgs.aiomysql: add build dependencies and fix constraints
+Subject: [PATCH 0/1] autogen: apply more patches to avoid crashes
 Date: Tue, 01 Aug 2023 09:33:14 +0000
-Message-ID: <246529.patch.e7b1cf2594f8@nixpkgs.nixlore.dev>
-In-Reply-To: <246529@nixpkgs.nixlore.dev>
-References: <246529@nixpkgs.nixlore.dev>
+Message-ID: <246530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/e7b1cf2594f8d0cc098991c0d7cfee3cc95841d5
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246530
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiomysql/default.nix            | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiomysql/default.nix b/pkgs/development/python-modules/aiomysql/default.nix
-index 3262ec4a1d21..2c610f158530 100644
---- a/pkgs/development/python-modules/aiomysql/default.nix
-+++ b/pkgs/development/python-modules/aiomysql/default.nix
-@@ -1,10 +1,12 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pymysql
- , pythonOlder
- , setuptools-scm
- , setuptools-scm-git-archive
-+, wheel
- }:
- 
- buildPythonPackage rec {
-@@ -21,9 +23,21 @@ buildPythonPackage rec {
-     hash = "sha256-m/EgoBU3e+s3soXyYtACMDSjJfMLBOk/00qPtgawwQ8=";
-   };
- 
-+  patches = [
-+    # Upstream found that setuptools-scm version 7 produces wrong versions,
-+    # but I don't know what that means and the build works fine.
-+    (fetchpatch {
-+      name = "revert-setuptools-scm-constraint.patch";
-+      url = "https://github.com/aio-libs/aiomysql/commit/fb85893635d7f9c0da3b1ff8c6d0fc436357633a.patch";
-+      hash = "sha256-xsxUydqfYYZ+AS/YyfKSuavyNgKUNySZWDVm6IkA+5o=";
-+      revert = true;
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     setuptools-scm
-     setuptools-scm-git-archive
-+    wheel
-   ];
- 
-   propagatedBuildInputs = [
+## Description of changes
+
+autogen is an old software and triggers many checks, notably in getdefs, when used with _FORTIFY_SOURCE. Apply more correctness patches coming from Suse through Debian.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Ping @RaitoBezarius for review.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246530
+base-commit: 862167fa7443e3856b7c31e783957b1d3a67cf2d
