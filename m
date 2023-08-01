@@ -1,17 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubectl-explore: init at 0.7.1
-Date: Tue, 01 Aug 2023 02:13:40 +0000
-Message-ID: <246227.c1659459613@nixpkgs.nixlore.dev>
-In-Reply-To: <246227@nixpkgs.nixlore.dev>
-References: <246227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
+Date: Tue, 01 Aug 2023 02:20:32 +0000
+Message-ID: <246203.c1659463938@nixpkgs.nixlore.dev>
+In-Reply-To: <246203@nixpkgs.nixlore.dev>
+References: <246203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246227#issuecomment-1659459613
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#issuecomment-1659463938
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, I just noticed this commit randomly. Adding a small comment on why the tests are disabled is helpful for the next person that wonders why this is.
-No need to make a separate PR for this. Just in case you think about it in your next package update (no emergency or rush here).
-Thanks to both for your contribution!
+> About the news, --with-native-compilation now accepts the option =aot.
+
+I looked into that but we don't need to change anything as we use the env var `NATIVE_FULL_AOT` that achieves the same thing and I didn't want to break up the grouping of:
+```nix
+  env = {
+    NATIVE_FULL_AOT = "1";
+    LIBRARY_PATH = lib.concatStringsSep ":" libGccJitLibraryPaths;
+  };
+```
+as I think it makes it more clear why we're setting the library path.
