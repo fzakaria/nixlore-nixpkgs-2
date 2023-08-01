@@ -1,37 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_20: 1.20.6 -> 1.20.7
-Date: Tue, 01 Aug 2023 23:25:40 +0000
-Message-ID: <246663.patch.4b428f7689e2@nixpkgs.nixlore.dev>
-In-Reply-To: <246663@nixpkgs.nixlore.dev>
-References: <246663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lektor: remove from python3Packages
+Date: Tue, 01 Aug 2023 23:26:30 +0000
+Message-ID: <246664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246663/commits/4b428f7689e27048b9a13df22a0c7fd7975cfb8e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246664
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.20
----
- pkgs/development/compilers/go/1.20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+According to upstream it is a "command line utility".
 
-diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
-index 18fa8db98792..bd226f32157a 100644
---- a/pkgs/development/compilers/go/1.20.nix
-+++ b/pkgs/development/compilers/go/1.20.nix
-@@ -46,11 +46,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.20.6";
-+  version = "1.20.7";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    hash = "sha256-Yu5bxvtVuLro9wXgy434bWRTYmtOz5MnnihnCS4Lf3A=";
-+    hash = "sha256-LF7pyeweczsNu8K9/tP2IwblHYFyvzj09OVCsnUg9Zc=";
-   };
- 
-   strictDeps = true;
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246664
+base-commit: 5aeb601daec87e5cefb01b68266282d5072aed34
