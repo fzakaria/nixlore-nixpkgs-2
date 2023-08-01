@@ -1,15 +1,19 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: imhex: File opening does not work
-Date: Tue, 01 Aug 2023 09:32:23 +0000
-Message-ID: <246512.c1659937307@nixpkgs.nixlore.dev>
-In-Reply-To: <246512@nixpkgs.nixlore.dev>
-References: <246512@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] PR 245509 less interesting commits
+Date: Tue, 01 Aug 2023 09:32:53 +0000
+Message-ID: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246512#issuecomment-1659937307
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh yes this is known behavior. This isn't a bug of imhex but most probably a configuration issue with your desktop. I assume you are using i3 or something like that?
+The GitHub interface only shows the last 250 commits, and the last commits in https://github.com/NixOS/nixpkgs/pull/245509 are not interesting.
+
+I extracted the second group of (less) interesting commits into this separate PR for ease of reviewing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246529
+base-commit: 8e79abdd9e2573d17d1c1b78ebc202d708d2258b
