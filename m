@@ -1,139 +1,38 @@
-From: "Guilherme Ramos Costa Paixao" <guircp@usp.br>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zettlr-beta: init at 3.0.0-beta.7
-Date: Tue, 01 Aug 2023 12:33:48 +0000
-Message-ID: <246562.patch.e31b7df1b855@nixpkgs.nixlore.dev>
-In-Reply-To: <246562@nixpkgs.nixlore.dev>
-References: <246562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ArchiSteamFarm: 5.4.7.3 -> 5.4.8.3
+Date: Tue, 01 Aug 2023 12:44:29 +0000
+Message-ID: <246563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246562/commits/e31b7df1b85516222cbd64eb4251347c6afb4d3e
-X-GitHub-Login: gp2112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246563
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zettlr/default.nix | 45 ++++-------------------
- pkgs/applications/misc/zettlr/generic.nix | 42 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  4 +-
- 3 files changed, 52 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/applications/misc/zettlr/generic.nix
+## Description of changes
 
-diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
-index 586d9f95f1f7..79d386e349c0 100644
---- a/pkgs/applications/misc/zettlr/default.nix
-+++ b/pkgs/applications/misc/zettlr/default.nix
-@@ -1,41 +1,12 @@
--{ appimageTools
--, lib
--, fetchurl
--, texlive
--, pandoc
--}:
-+{ callPackage, texlive }:
- 
--# Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
--let
--  pname = "zettlr";
--  version = "2.3.0";
--  name = "${pname}-${version}";
--  src = fetchurl {
--    url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
--    sha256 = "sha256-3p9RO6hpioYF6kdGV+/9guoqxaPCJG73OsrN69SHQHk=";
-+builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; inherit texlive; })) {
-+  zettlr = {
-+    version = "2.3.0";
-+    hash = "sha256-3p9RO6hpioYF6kdGV+/9guoqxaPCJG73OsrN69SHQHk=";
-   };
--  appimageContents = appimageTools.extractType2 {
--    inherit name src;
--  };
--in
--appimageTools.wrapType2 rec {
--  inherit name src;
--
--  multiArch = false; # no 32bit needed
--  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ texlive pandoc ];
--  extraInstallCommands = ''
--    mv $out/bin/{${name},${pname}}
--    install -m 444 -D ${appimageContents}/Zettlr.desktop $out/share/applications/Zettlr.desktop
--    install -m 444 -D ${appimageContents}/Zettlr.png $out/share/icons/hicolor/512x512/apps/Zettlr.png
--    substituteInPlace $out/share/applications/Zettlr.desktop \
--      --replace 'Exec=AppRun' 'Exec=${pname}'
--  '';
--
--  meta = with lib; {
--    description = "A markdown editor for writing academic texts and taking notes";
--    homepage = "https://www.zettlr.com";
--    platforms = [ "x86_64-linux" ];
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ tfmoraes ];
-+  zettlr-beta = {
-+    version = "3.0.0-beta.7";
-+    hash = "sha256-zIZaINE27bcjbs8yCGQ3UKAwStFdvhHD3Q1F93LrG4U=";
-   };
- }
-diff --git a/pkgs/applications/misc/zettlr/generic.nix b/pkgs/applications/misc/zettlr/generic.nix
-new file mode 100644
-index 000000000000..4a8bcbd8549e
---- /dev/null
-+++ b/pkgs/applications/misc/zettlr/generic.nix
-@@ -0,0 +1,42 @@
-+{ pname
-+, version
-+, hash
-+, appimageTools
-+, lib
-+, fetchurl
-+, texlive
-+, pandoc
-+}:
-+
-+# Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
-+let
-+  name = "${pname}-${version}";
-+  src = fetchurl {
-+    url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
-+    inherit hash;
-+  };
-+  appimageContents = appimageTools.extractType2 {
-+    inherit name src;
-+  };
-+in
-+appimageTools.wrapType2 rec {
-+  inherit name src;
-+
-+  multiArch = false; # no 32bit needed
-+  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ texlive pandoc ];
-+  extraInstallCommands = ''
-+    mv $out/bin/{${name},${pname}}
-+    install -m 444 -D ${appimageContents}/Zettlr.desktop $out/share/applications/Zettlr.desktop
-+    install -m 444 -D ${appimageContents}/Zettlr.png $out/share/icons/hicolor/512x512/apps/Zettlr.png
-+    substituteInPlace $out/share/applications/Zettlr.desktop \
-+      --replace 'Exec=AppRun' 'Exec=${pname}'
-+  '';
-+
-+  meta = with lib; {
-+    description = "A markdown editor for writing academic texts and taking notes";
-+    homepage = "https://www.zettlr.com";
-+    platforms = [ "x86_64-linux" ];
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ tfmoraes ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6ce25e7274f..4c94b7481a85 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41503,9 +41503,9 @@ with pkgs;
- 
-   zalgo = callPackage ../tools/misc/zalgo { };
- 
--  zettlr = callPackage ../applications/misc/zettlr {
-+  inherit (callPackage ../applications/misc/zettlr {
-     texlive = texlive.combined.scheme-medium;
--  };
-+  }) zettlr zettlr-beta;
- 
-   unpoller = callPackage ../servers/monitoring/unpoller { };
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246563
+base-commit: f310ee473d03c5da0f328ac7e32ac81b0fd399cf
