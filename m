@@ -1,31 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vimPlugins.sg-nvim: fix cargoHash
-Date: Tue, 01 Aug 2023 01:27:42 +0000
-Message-ID: <246470.patch.87621ec1ba51@nixpkgs.nixlore.dev>
-In-Reply-To: <246470@nixpkgs.nixlore.dev>
-References: <246470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgpiod 2.0.1 -> 2.0.1 change hash to the correct one
+Date: Tue, 01 Aug 2023 01:28:29 +0000
+Message-ID: <246252.r1556034208@nixpkgs.nixlore.dev>
+In-Reply-To: <246252@nixpkgs.nixlore.dev>
+References: <246252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246470/commits/87621ec1ba518936b0bf5d477f17dcca8d400894
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246252#pullrequestreview-1556034208
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index b2db24d6e4a6..e7ce7ed8b0a1 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -947,7 +947,7 @@ self: super: {
-         pname = "sg-nvim-rust";
-         inherit (old) version src;
- 
--        cargoHash = "sha256-bgroNNFRoKiySTC6Rldoy8Unepxd2OXwqcy3fA+CETs=";
-+        cargoHash = "sha256-DgNA/RqnpKmixJKKEDOzflaw8qfnTaBG/Dus1cqgHTU=";
- 
-         nativeBuildInputs = [ pkg-config ];
- 
+Hash is good now.  Builds on x86_64-linux and aarch64-linux.  `pkgsCross.aarch64-multiplatform.libgpiod` also builds from a `x86_64-linux` host.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
