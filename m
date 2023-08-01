@@ -1,20 +1,15 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openttd: 13.3 -> 13.4, openttd-jgrpp: 0.54.1 -> 0.54.4
-Date: Tue, 01 Aug 2023 13:58:47 +0000
-Message-ID: <246532.c1660391878@nixpkgs.nixlore.dev>
-In-Reply-To: <246532@nixpkgs.nixlore.dev>
-References: <246532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsimd: Fix all test failures on all platforms
+Date: Tue, 01 Aug 2023 14:00:17 +0000
+Message-ID: <246546.c1660394520@nixpkgs.nixlore.dev>
+In-Reply-To: <246546@nixpkgs.nixlore.dev>
+References: <246546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246532#issuecomment-1660391878
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246546#issuecomment-1660394520
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- openttd
-- openttd-jgrpp
+Let's give @risicle a few hours to tell us if they can test this on a aarch64-darwin and if not, I am ready to take the risk and merge this, as I'm fairly confident.
