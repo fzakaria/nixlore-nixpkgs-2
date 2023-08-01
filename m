@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openexr_3: 3.1.7 -> 3.1.9
-Date: Tue, 01 Aug 2023 05:52:35 +0000
-Message-ID: <239064.c1659610939@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 05:55:54 +0000
+Message-ID: <239064.c1659615761@nixpkgs.nixlore.dev>
 In-Reply-To: <239064@nixpkgs.nixlore.dev>
 References: <239064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239064#issuecomment-1659610939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239064#issuecomment-1659615761
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean aarch64-linux the whole time.  (though the failure seems the same on both)
+The revert is trivial for me;  I'm posting in advance to give chance to anyone to quickly suggest a different approach if they want.
