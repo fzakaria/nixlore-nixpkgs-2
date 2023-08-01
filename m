@@ -1,43 +1,54 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3.pkgs.amqp: fix sandbox darwin build
-Date: Tue, 01 Aug 2023 09:33:17 +0000
-Message-ID: <246529.patch.fc8ba447b040@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3.pkgs.ancp-bids: add build dependencies and fix constraints
+Date: Tue, 01 Aug 2023 09:33:18 +0000
+Message-ID: <246529.patch.c82b8d89aa6c@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/fc8ba447b0402ea86a6980236945fcb1956d12a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/c82b8d89aa6c88095f31888f1f3f4bb09d1ffb2d
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/amqp/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/ancp-bids/default.nix         | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/amqp/default.nix b/pkgs/development/python-modules/amqp/default.nix
-index bd834b9e1491..bad99ab8f02a 100644
---- a/pkgs/development/python-modules/amqp/default.nix
-+++ b/pkgs/development/python-modules/amqp/default.nix
-@@ -3,6 +3,7 @@
- , case
- , fetchPypi
- , pytestCheckHook
-+, pytest-rerunfailures
+diff --git a/pkgs/development/python-modules/ancp-bids/default.nix b/pkgs/development/python-modules/ancp-bids/default.nix
+index c23635e722c3..75fff0736f6a 100644
+--- a/pkgs/development/python-modules/ancp-bids/default.nix
++++ b/pkgs/development/python-modules/ancp-bids/default.nix
+@@ -4,6 +4,7 @@
  , pythonOlder
- , vine
+ , pytestCheckHook
+ , setuptools
++, wheel
+ , numpy
+ , pandas
  }:
-@@ -23,9 +24,12 @@ buildPythonPackage rec {
-     vine
-   ];
+@@ -16,13 +17,18 @@ buildPythonPackage rec {
  
-+  __darwinAllowLocalNetworking = true;
+   # `tests/data` dir missing from PyPI dist
+   src = fetchFromGitHub {
+-     owner = "ANCPLabOldenburg";
+-     repo = pname;
+-     rev = "refs/tags/${version}";
+-     hash = "sha256-Nu9pulVSZysgm/F7jl+VpoqMCiHeysZjQDQ1dT7AnpE=";
++    owner = "ANCPLabOldenburg";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-Nu9pulVSZysgm/F7jl+VpoqMCiHeysZjQDQ1dT7AnpE=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ] ;
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'wheel==' 'wheel>='
++  '';
 +
-   nativeCheckInputs = [
-     case
-     pytestCheckHook
-+    pytest-rerunfailures
-   ];
++  nativeBuildInputs = [ setuptools wheel ] ;
  
-   disabledTests = [
+   checkInputs = [ numpy pandas pytestCheckHook ];
+   pythonImportsCheck = [
