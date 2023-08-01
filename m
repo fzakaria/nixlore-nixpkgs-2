@@ -1,17 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offpunk: 1.9.2 -> 1.10
-Date: Tue, 01 Aug 2023 05:35:08 +0000
-Message-ID: <246347.r1556193980@nixpkgs.nixlore.dev>
-In-Reply-To: <246347@nixpkgs.nixlore.dev>
-References: <246347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: add fortify flags after invocation args, not before
+Date: Tue, 01 Aug 2023 05:39:12 +0000
+Message-ID: <246244.c1659600003@nixpkgs.nixlore.dev>
+In-Reply-To: <246244@nixpkgs.nixlore.dev>
+References: <246244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246347#pullrequestreview-1556193980
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246244#issuecomment-1659600003
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+:+1:
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Building:
+- [x] `x86_64-linux`
+- [x] `powerpc64le-linux`
+- [x] `aarch64-linux` (cross from `x86_64-linux`)
+- [x] `mips64el-linux` mixed `n32`/`64` (cross from `x86_64-linux`)
+- [x] `pkgs.tests.cross.sanity`
