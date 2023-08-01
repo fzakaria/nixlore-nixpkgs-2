@@ -1,15 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] woodpecker-*: 0.15.11 -> 1.0.0
-Date: Tue, 01 Aug 2023 11:05:09 +0000
-Message-ID: <246186.merged.1690887909@nixpkgs.nixlore.dev>
-In-Reply-To: <246186@nixpkgs.nixlore.dev>
-References: <246186@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_woodpecker_0.15.11_=E2=86=92_1.0.0?=
+Date: Tue, 01 Aug 2023 11:05:10 +0000
+Message-ID: <246104.closed.1690887910@nixpkgs.nixlore.dev>
+In-Reply-To: <246104@nixpkgs.nixlore.dev>
+References: <246104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246104
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bbf6a3281b48a5e87b22af85e2db44013a2374a.
+Closed.
