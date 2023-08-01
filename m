@@ -1,21 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: 1.15.1 -> 1.15.2
-Date: Tue, 01 Aug 2023 15:34:13 +0000
-Message-ID: <246561.c1660569797@nixpkgs.nixlore.dev>
-In-Reply-To: <246561@nixpkgs.nixlore.dev>
-References: <246561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: 1.1.0-alpha.12 -> 1.1.0-beta.13
+Date: Tue, 01 Aug 2023 15:34:15 +0000
+Message-ID: <246564.c1660569856@nixpkgs.nixlore.dev>
+In-Reply-To: <246564@nixpkgs.nixlore.dev>
+References: <246564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246561#issuecomment-1660569797
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246564#issuecomment-1660569856
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- foot
-- foot.terminfo
-- foot.themes
+Builds and tests okay on x86_64-linux and aarch64-linux. PTAL.
