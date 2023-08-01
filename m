@@ -1,42 +1,47 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armcord: 3.2.0 -> 3.2.1
-Date: Tue, 01 Aug 2023 18:43:19 +0000
-Message-ID: <246625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armcord: 3.2.0 -> 3.2.1
+Date: Tue, 01 Aug 2023 18:43:20 +0000
+Message-ID: <246625.patch.63c547482f3c@nixpkgs.nixlore.dev>
+In-Reply-To: <246625@nixpkgs.nixlore.dev>
+References: <246625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246625/commits/63c547482f3c5d6551c30f050c21541864f8c14c
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/ArmCord/ArmCord/releases/tag/v3.2.1 for release notes. Closes #246059.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@wrmilling I was just playing around, but it seems to work for me with just those changes. Please look through it thoroughly though.
-
+See https://github.com/ArmCord/ArmCord/releases/tag/v3.2.1 for release
+notes. Closes #246059.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246625
-base-commit: ef6bed5e8ba9e06b5d8bbb30563a142fc75908b6
+ .../networking/instant-messengers/armcord/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+index e0d2cd3e0b7d..f6fd6553c7f3 100644
+--- a/pkgs/applications/networking/instant-messengers/armcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+@@ -39,7 +39,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "armcord";
+-  version = "3.2.0";
++  version = "3.2.1";
+ 
+   src =
+     let
+@@ -48,11 +48,11 @@ stdenv.mkDerivation rec {
+       {
+         x86_64-linux = fetchurl {
+           url = "${base}/v${version}/ArmCord_${version}_amd64.deb";
+-          sha256 = "sha256-7lT69fU7tGujhbDTX0tYpkEquoswMCZOGAUhk2Nr+C0=";
++          sha256 = "1cfbypn9kh566s09c1bvxswpc0r11pmsvxlh4dixd5s622ia3h7r";
+         };
+         aarch64-linux = fetchurl {
+           url = "${base}/v${version}/ArmCord_${version}_arm64.deb";
+-          sha256 = "sha256-a5qLK8WjrlmKF24U9SiEpY+SNWuHf6gHJBym5IM8HZ4=";
++          sha256 = "0mb6az0mzjz2zal7igigjcigg3phn2ijfw04igpl7q2rg6ha3z00";
+         };
+       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
