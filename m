@@ -1,48 +1,43 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3.pkgs.ansi2html: add build dependencies
-Date: Tue, 01 Aug 2023 09:33:19 +0000
-Message-ID: <246529.patch.8fc464c5ac55@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3.pkgs.aplpy: add build dependencies
+Date: Tue, 01 Aug 2023 09:33:20 +0000
+Message-ID: <246529.patch.6400ecb86c35@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/8fc464c5ac5506bcbc0526bbf833486e03eadcc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/6400ecb86c3525fbd49c687d5f17f00404822847
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ansi2html/default.nix          | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aplpy/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ansi2html/default.nix b/pkgs/development/python-modules/ansi2html/default.nix
-index 97553b1b31e1..00234146f37e 100644
---- a/pkgs/development/python-modules/ansi2html/default.nix
-+++ b/pkgs/development/python-modules/ansi2html/default.nix
-@@ -1,4 +1,15 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, six, mock, pytestCheckHook, setuptools, setuptools-scm }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, six
-+, mock
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/aplpy/default.nix b/pkgs/development/python-modules/aplpy/default.nix
+index ac00576cc297..c6d5e7d768b7 100644
+--- a/pkgs/development/python-modules/aplpy/default.nix
++++ b/pkgs/development/python-modules/aplpy/default.nix
+@@ -15,7 +15,10 @@
+ , pythonOlder
+ , reproject
+ , scikit-image
 +, setuptools
 +, setuptools-scm
-+, setuptools-scm-git-archive
+ , shapely
 +, wheel
-+}:
+ }:
  
  buildPythonPackage rec {
-   pname = "ansi2html";
-@@ -12,7 +23,7 @@ buildPythonPackage rec {
-     hash = "sha256-OLgqKYSCofomE/D5yb6z23Ko+DLurFjrLke/Ms039tU=";
-   };
+@@ -33,6 +36,9 @@ buildPythonPackage rec {
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  nativeBuildInputs = [ setuptools-scm setuptools-scm-git-archive wheel ];
-   propagatedBuildInputs = [ six setuptools ];
+   nativeBuildInputs = [
+     astropy-helpers
++    setuptools
++    setuptools-scm
++    wheel
+   ];
  
-   preCheck = "export PATH=$PATH:$out/bin";
+   propagatedBuildInputs = [
