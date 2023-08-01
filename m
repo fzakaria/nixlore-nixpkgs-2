@@ -1,56 +1,38 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3.pkgs.josepy: fix tests with setuptools 67.5.0+
-Date: Tue, 01 Aug 2023 09:34:15 +0000
-Message-ID: <246529.patch.66b8006ac455@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3.pkgs.jsonschema: add pip test dependency
+Date: Tue, 01 Aug 2023 09:34:16 +0000
+Message-ID: <246529.patch.fe527f5ec7c4@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/66b8006ac45530302a657d3e6caef03113937cee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/fe527f5ec7c4d645ae5b091be14a8ea9b28b57d2
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/josepy/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jsonschema/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/josepy/default.nix b/pkgs/development/python-modules/josepy/default.nix
-index 76004df63bc8..f8a76641f537 100644
---- a/pkgs/development/python-modules/josepy/default.nix
-+++ b/pkgs/development/python-modules/josepy/default.nix
-@@ -1,11 +1,11 @@
- { lib
- , buildPythonPackage
- , cryptography
-+, fetchpatch
- , fetchPypi
- , pyopenssl
+diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
+index a23e3a5b931c..0f3d69b18d8c 100644
+--- a/pkgs/development/python-modules/jsonschema/default.nix
++++ b/pkgs/development/python-modules/jsonschema/default.nix
+@@ -8,6 +8,7 @@
+ , importlib-resources
+ , jsonschema-specifications
+ , pkgutil-resolve-name
++, pip
  , pytestCheckHook
  , pythonOlder
--, setuptools
- }:
- 
- buildPythonPackage rec {
-@@ -20,10 +20,19 @@ buildPythonPackage rec {
-     hash = "sha256-iTHa84+KTIUnSg6LfLJa3f2NHyj5+4++0FPdUa7HXck=";
+ , referencing
+@@ -81,6 +82,7 @@ buildPythonPackage rec {
    };
  
-+  patches = [
-+    # https://github.com/certbot/josepy/pull/158
-+    (fetchpatch {
-+      name = "fix-setuptools-deprecation.patch";
-+      url = "https://github.com/certbot/josepy/commit/8f1b4b57a29a868a87fd6eee19a67a7ebfc07ea1.patch";
-+      hash = "sha256-9d+Bk/G4CJXpnjJU0YkXLsg0G3tPxR8YN2niqriQQkI=";
-+      includes = [ "tests/test_util.py" ];
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     pyopenssl
-     cryptography
--    setuptools
+   nativeCheckInputs = [
++    pip
+     pytestCheckHook
    ];
  
-   nativeCheckInputs = [
