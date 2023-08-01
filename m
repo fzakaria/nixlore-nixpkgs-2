@@ -1,16 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.88.0 -> 1.89.0
-Date: Tue, 01 Aug 2023 16:41:06 +0000
-Message-ID: <246553.c1660709679@nixpkgs.nixlore.dev>
-In-Reply-To: <246553@nixpkgs.nixlore.dev>
-References: <246553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepin-terminal: enable nixosTests.terminal-emulators
+Date: Tue, 01 Aug 2023 16:54:05 +0000
+Message-ID: <246533.r1557441187@nixpkgs.nixlore.dev>
+In-Reply-To: <246533@nixpkgs.nixlore.dev>
+References: <246533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246553#issuecomment-1660709679
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246533#pullrequestreview-1557441187
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #246604
+Approved.
+
+1. The `nodes.machine` change seems fine to me, I've noticed the same thing when I wrote a test of my own.
+2. New test passes on Ofborg & locally.
+
+LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
