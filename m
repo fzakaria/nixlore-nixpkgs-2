@@ -1,29 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] indi: 1.9.8 -> 2.0.2, fix udev and libraw linking, enable Atik, Pentax and SX driver
-Date: Tue, 01 Aug 2023 11:11:33 +0000
-Message-ID: <243071.rc1280474570@nixpkgs.nixlore.dev>
-In-Reply-To: <243071.rc1264414960@nixpkgs.nixlore.dev>
-References: <243071@nixpkgs.nixlore.dev> <243071.rc1264414960@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 11:12:11 +0000
+Message-ID: <243071.merged.1690888331@nixpkgs.nixlore.dev>
+In-Reply-To: <243071@nixpkgs.nixlore.dev>
+References: <243071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071#discussion_r1280474570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243071
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-> @@ -28,27 +32,32 @@ stdenv.mkDerivation rec {
-> [...]
-> +
->    postPatch = ''
-> -    for f in indi-qsi/CMakeLists.txt \
-> -             indi-dsi/CMakeLists.txt \
-> -             indi-armadillo-platypus/CMakeLists.txt \
-> -             indi-orion-ssg3/CMakeLists.txt
-> -    do
-> +    for f in $(find . -name "CMakeLists.txt"); do
-
-The warnings are mostly harmless.
-
-Nonetheless, it should be upstreamed.
+Merged into master as ab6fef15e09ce7d3592d0e59e89dac341f96b514.
