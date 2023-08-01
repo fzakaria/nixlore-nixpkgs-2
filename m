@@ -1,12 +1,12 @@
 From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildMozillaMach: add options to disable signing requirement and to enable addon sideloading
-Date: Tue, 01 Aug 2023 00:56:23 +0000
-Message-ID: <244591.rc1280012254@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 01:31:40 +0000
+Message-ID: <244591.rc1280025945@nixpkgs.nixlore.dev>
 In-Reply-To: <244591.rc1279988069@nixpkgs.nixlore.dev>
 References: <244591@nixpkgs.nixlore.dev> <244591.rc1279988069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244591#discussion_r1280012254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244591#discussion_r1280025945
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      else if browser.requireSigning && !lib.hasSuffix "esr" browser.name then
 >          throw "Nix addons are only supported without signature enforcement (eg. Firefox ESR)"
 
-Oh they're finally changing that? Huh. We should probably add some additional checks for that then.
+Updated the text, added `eg.` in front of your wording for consistency. For my own reference, was this change announced anywhere? I checked a few changelogs for ESR and didn't see any mention of addon signing changes.
