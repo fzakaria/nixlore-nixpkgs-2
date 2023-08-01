@@ -1,58 +1,31 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.jq: 1.4.1 -> 1.5.0, apply patch for jq 1.7
-Date: Tue, 01 Aug 2023 08:48:11 +0000
-Message-ID: <246515.patch.37f76d36c5e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] jq: add a release note
+Date: Tue, 01 Aug 2023 08:48:12 +0000
+Message-ID: <246515.patch.09e3d7d7e417@nixpkgs.nixlore.dev>
 In-Reply-To: <246515@nixpkgs.nixlore.dev>
 References: <246515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246515/commits/37f76d36c5e2c716a2276e5755fcd0464193911d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246515/commits/09e3d7d7e41731e44024d019443b3ee7c5c2bf70
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jq/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jq/default.nix b/pkgs/development/python-modules/jq/default.nix
-index 335b6e92781d..d7dc37b06852 100644
---- a/pkgs/development/python-modules/jq/default.nix
-+++ b/pkgs/development/python-modules/jq/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , cython
- , fetchFromGitHub
-+, fetchpatch
- , jq
- , pytestCheckHook
- , pythonOlder
-@@ -9,7 +10,7 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index d4fa6e941e57..43cb071fefc8 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -187,6 +187,8 @@
  
- buildPythonPackage rec {
-   pname = "jq";
--  version = "1.4.1";
-+  version = "1.5.0";
-   format = "setuptools";
+ - New options were added to `services.searx` for better SearXNG support, including options for the built-in rate limiter and bot protection and automatically configuring a local redis server.
  
-   disabled = pythonOlder "3.7";
-@@ -18,12 +19,17 @@ buildPythonPackage rec {
-     owner = "mwilliamson";
-     repo = "jq.py";
-     rev = "refs/tags/${version}";
--    hash = "sha256-prH3yUFh3swXGsxnoax09aYAXaiu8o2M21ZbOp9HDJY=";
-+    hash = "sha256-mITk5y2AdUc9kZ/WrsnHxS1GRRmO4FDbPRgTtV2gIXI=";
-   };
++- `jq` was updated to 1.7, its [first release in 5 years](https://github.com/jqlang/jq/releases/tag/jq-1.7).
++
+ - A new option was added to the virtualisation module that enables specifying explicitly named network interfaces in QEMU VMs. The existing `virtualisation.vlans` is still supported for cases where the name of the network interface is irrelevant.
  
-   patches = [
-     # Removes vendoring
-     ./jq-py-setup.patch
-+    (fetchpatch {
-+      url = "https://github.com/mwilliamson/jq.py/commit/805705dde4beb9db9a1743663d415198fb02eb1a.patch";
-+      includes = [ "tests/*" ];
-+      hash = "sha256-AgdpwmtOTeJ4nSbM6IknKaIVqqtWkpxTTtblXjlbWeA=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+ - DocBook option documentation is no longer supported, all module documentation now uses markdown.
