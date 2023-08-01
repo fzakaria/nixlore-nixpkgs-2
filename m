@@ -1,25 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: use shellcheck only where supported
-Date: Tue, 01 Aug 2023 16:23:37 +0000
-Message-ID: <240348.rc1280879130@nixpkgs.nixlore.dev>
-In-Reply-To: <240348.rc1256427004@nixpkgs.nixlore.dev>
-References: <240348@nixpkgs.nixlore.dev> <240348.rc1256427004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
+Date: Tue, 01 Aug 2023 18:07:42 +0000
+Message-ID: <240498.c1660838120@nixpkgs.nixlore.dev>
+In-Reply-To: <240498@nixpkgs.nixlore.dev>
+References: <240498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240348#discussion_r1280879130
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#issuecomment-1660838120
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -347,12 +347,20 @@ rec {
->        '';
->  
->        checkPhase =
-> +        # GHC (=> shellcheck) isn't supported on some platforms (such as risc-v)
-> +        # but we still want to use writeShellApplication on those platforms
-> +        let
-> +          shellcheckSupported = (builtins.tryEval ghc.bootPkgs.ghc).success;
+Rebased and updated comment.
 
-@NixOS/haskell
+Next up, reducing diff size.
