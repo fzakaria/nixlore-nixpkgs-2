@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armcord: 3.2.0 -> 3.2.1
-Date: Tue, 01 Aug 2023 21:05:47 +0000
-Message-ID: <246625.merged.1690923947@nixpkgs.nixlore.dev>
-In-Reply-To: <246625@nixpkgs.nixlore.dev>
-References: <246625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.15.2 -> 0.16.0
+Date: Tue, 01 Aug 2023 21:07:14 +0000
+Message-ID: <246614.rc1281154581@nixpkgs.nixlore.dev>
+In-Reply-To: <246614.rc1281055426@nixpkgs.nixlore.dev>
+References: <246614@nixpkgs.nixlore.dev> <246614.rc1281055426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246625
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246614#discussion_r1281154581
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48a8ef355b3df50a237d685b39e94b5eb5a186a5.
+> diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+> @@ -26,7 +26,7 @@ buildGoModule rec {
+>    passthru.tests.restic = nixosTests.restic;
+>  
+>    postPatch = ''
+> -    rm cmd/restic/integration_fuse_test.go
+> +    rm cmd/restic/cmd_mount_integration_test.go
+
+Is that on macOS?
