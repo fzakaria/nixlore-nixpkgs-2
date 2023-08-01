@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamja: init at 1.0.0-beta.8
-Date: Tue, 01 Aug 2023 17:53:22 +0000
-Message-ID: <243815.c1660817889@nixpkgs.nixlore.dev>
-In-Reply-To: <243815@nixpkgs.nixlore.dev>
-References: <243815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] compilers/nim: do not modify hardening flags
+Date: Tue, 01 Aug 2023 21:13:43 +0000
+Message-ID: <243803.r1557847938@nixpkgs.nixlore.dev>
+In-Reply-To: <243803@nixpkgs.nixlore.dev>
+References: <243803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243815#issuecomment-1660817889
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243803#pullrequestreview-1557847938
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2484
+https://media1.giphy.com/media/3oEjI5VtIhHvK37WYo/giphy.gif
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
