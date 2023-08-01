@@ -1,15 +1,15 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "tnichols217" <tnichols217@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: davinci-resolve: > curl: (3) URL rejected: Malformed input to a URL function
-Date: Tue, 01 Aug 2023 21:04:27 +0000
-Message-ID: <242091.c1661091385@nixpkgs.nixlore.dev>
+Date: Tue, 01 Aug 2023 21:40:09 +0000
+Message-ID: <242091.c1661137556@nixpkgs.nixlore.dev>
 In-Reply-To: <242091@nixpkgs.nixlore.dev>
 References: <242091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242091#issuecomment-1661091385
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242091#issuecomment-1661137556
+X-GitHub-Login: tnichols217
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure! Ping me and Ill give it a review. Thanks!
+New PR at #246647
