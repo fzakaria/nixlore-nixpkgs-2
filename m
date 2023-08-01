@@ -1,53 +1,49 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3.pkgs.cvxpy: add build dependencies and fix constraints
-Date: Tue, 01 Aug 2023 09:33:40 +0000
-Message-ID: <246529.patch.88d70d886fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3.pkgs.cx_Freeze: switch to pyproject build
+Date: Tue, 01 Aug 2023 09:33:41 +0000
+Message-ID: <246529.patch.a81a3f58a470@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/88d70d886fdf9a1668591a83b4c7710661edc4c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/a81a3f58a470b785300e217a6fd7294353acc875
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cvxpy/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/cx_freeze/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
-index 5820914737ca..e503a64d596d 100644
---- a/pkgs/development/python-modules/cvxpy/default.nix
-+++ b/pkgs/development/python-modules/cvxpy/default.nix
-@@ -11,6 +11,7 @@
- , scipy
- , scs
+diff --git a/pkgs/development/python-modules/cx_freeze/default.nix b/pkgs/development/python-modules/cx_freeze/default.nix
+index 0681b727b220..cacb26161e58 100644
+--- a/pkgs/development/python-modules/cx_freeze/default.nix
++++ b/pkgs/development/python-modules/cx_freeze/default.nix
+@@ -5,12 +5,14 @@
+ , ncurses
+ , importlib-metadata
  , setuptools
 +, wheel
- , useOpenmp ? (!stdenv.isDarwin)
+ , patchelf
  }:
  
-@@ -26,6 +27,10 @@ buildPythonPackage rec {
-     hash = "sha256-C2heUEDxmfPXA/MPXSLR+GVZdiNFUVPR3ddwJFrvCXU=";
-   };
+ buildPythonPackage rec {
+   pname = "cx-freeze";
+   version = "6.14.4";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     pname = "cx_Freeze";
+@@ -20,6 +22,11 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.5";
  
 +  nativeBuildInputs = [
++    setuptools
 +    wheel
 +  ];
 +
    propagatedBuildInputs = [
-     cvxopt
-     ecos
-@@ -36,6 +41,11 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
-+  pypaBuildFlags = [
-+    # needed until numpy constraint is updated upstream
-+    "--skip-dependency-check"
-+  ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+     importlib-metadata # upstream has this for 3.8 as well
+     ncurses
