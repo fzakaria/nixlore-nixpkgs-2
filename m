@@ -1,44 +1,20 @@
-From: "Vincent Haupert" <vincent@yaxi.tech>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/image: write `systemd-repart` output to `$out/repart-output.json`
-Date: Tue, 01 Aug 2023 16:40:22 +0000
-Message-ID: <246603.patch.7f70abf80ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <246603@nixpkgs.nixlore.dev>
-References: <246603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] matrix-synapse: 1.88.0 -> 1.89.0
+Date: Tue, 01 Aug 2023 16:41:05 +0000
+Message-ID: <246604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246603/commits/7f70abf80ce03ac5b25175df57fe73eb71d20966
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246604
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Write the output of `systemd-repart` as a JSON file to
-`$out/repart-output.json`.
+Bot-based backport to `release-23.05`, triggered by a label in #246553.
 
-Depending on the repart configuration, the output of `systemd-repart`
-contains important information, for example, when creating verity
-partitions:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-> The verity root hash itself will be included in the output of
-> systemd-repart.
-
-See `Verity=` in repart.d(5).
 ---
- nixos/modules/image/repart.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-index 9e7fe6932b31..4362982f5bac 100644
---- a/nixos/modules/image/repart.nix
-+++ b/nixos/modules/image/repart.nix
-@@ -195,7 +195,9 @@ in
-           --seed="${cfg.seed}" \
-           --definitions="$amendedRepartDefinitions" \
-           --split="${lib.boolToString cfg.split}" \
--          image.raw
-+          --json=pretty \
-+          image.raw \
-+          | tee repart-output.json
-       '';
- 
-     meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/246604
+base-commit: 67a0352ccaa3a37d72104dc504924fbe112ba964
