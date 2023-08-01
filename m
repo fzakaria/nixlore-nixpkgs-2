@@ -1,70 +1,118 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/24] python3.pkgs.wheel: 0.38.4 -> 0.41.0
-Date: Tue, 01 Aug 2023 09:30:37 +0000
-Message-ID: <246528.patch.42a65131f07a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/24] python3.pkgs.setuptools: build without bootstrapped-pip
+Date: Tue, 01 Aug 2023 09:30:38 +0000
+Message-ID: <246528.patch.2a7ba016ddaa@nixpkgs.nixlore.dev>
 In-Reply-To: <246528@nixpkgs.nixlore.dev>
 References: <246528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/42a65131f07a7228e619a7b43d43c6ebbd0da72a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246528/commits/2a7ba016ddaafa3f9425569c75345fa925f042d8
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this new version of wheel, the build backend changed from setuptools
-to flit-core. This is nice because it breaks a cycle between setuptools
-and wheel.
 ---
- .../python-modules/wheel/default.nix            | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ .../python-modules/setuptools/default.nix     | 66 ++++---------------
+ 1 file changed, 14 insertions(+), 52 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
-index 3be508a0ec59..b408cb14b24b 100644
---- a/pkgs/development/python-modules/wheel/default.nix
-+++ b/pkgs/development/python-modules/wheel/default.nix
-@@ -1,21 +1,19 @@
- { lib
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index c851cef24b30..8f2360b59aab 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -1,73 +1,36 @@
+ { stdenv
++, lib
  , buildPythonPackage
  , fetchFromGitHub
+ , python
 -, bootstrapped-pip
--, setuptools
-+, flit-core
+-, lib
+-, pipInstallHook
+-, setuptoolsBuildHook
++, wheel
  }:
  
- buildPythonPackage rec {
-   pname = "wheel";
--  version = "0.38.4";
--  format = "other";
-+  version = "0.41.0";
+-let
++buildPythonPackage rec {
+   pname = "setuptools";
+   version = "67.4.0";
 +  format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = pname;
-     rev = version;
--    hash = "sha256-yZLU0t/nz6kfnnoLL15bybOxN4+SJUaTJsCpGffl1QU=";
--    name = "${pname}-${version}-source";
-+    hash = "sha256-BRAUnS7DGsFiXKkdW+a8G7x9MNqhPydPzMLZcZTOipM=";
-     postFetch = ''
-       cd $out
-       mv tests/testdata/unicode.dist/unicodedist/åäö_日本語.py \
-@@ -25,16 +23,13 @@ buildPythonPackage rec {
+-  # Create an sdist of setuptools
+-  sdist = stdenv.mkDerivation rec {
+-    name = "${pname}-${version}-sdist.tar.gz";
+-
+-    src = fetchFromGitHub {
+-      owner = "pypa";
+-      repo = pname;
+-      rev = "refs/tags/v${version}";
+-      hash = "sha256-QDHycUFA2VRUE9alan8rF0efZTNV3Jt0CskjkCc+in0=";
+-      name = "${pname}-${version}-source";
+-    };
+-
+-    patches = [
+-      ./tag-date.patch
+-      ./setuptools-distutils-C++.patch
+-    ];
+-
+-    buildPhase = ''
+-      ${python.pythonForBuild.interpreter} setup.py egg_info
+-      ${python.pythonForBuild.interpreter} setup.py sdist --formats=gztar
+-
+-      # Here we untar the sdist and retar it in order to control the timestamps
+-      # of all the files included
+-      tar -xzf dist/${pname}-${version}.post0.tar.gz -C dist/
+-      tar -czf dist/${name} -C dist/ --mtime="@$SOURCE_DATE_EPOCH" --sort=name ${pname}-${version}.post0
+-    '';
+-
+-    installPhase = ''
+-      echo "Moving sdist..."
+-      mv dist/${name} $out
+-    '';
++  src = fetchFromGitHub {
++    owner = "pypa";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-QDHycUFA2VRUE9alan8rF0efZTNV3Jt0CskjkCc+in0=";
    };
+-in buildPythonPackage {
+-  inherit pname version;
+-  # Because of bootstrapping we don't use the setuptoolsBuildHook that comes with format="setuptools" directly.
+-  # Instead, we override it to remove setuptools to avoid a circular dependency.
+-  # The same is done for pip and the pipInstallHook.
+-  format = "other";
+ 
+-  src = sdist;
++  patches = [
++    ./tag-date.patch
++    ./setuptools-distutils-C++.patch
++  ];
  
    nativeBuildInputs = [
 -    bootstrapped-pip
--    setuptools
-+    flit-core
+-    (pipInstallHook.override{pip=null;})
+-    (setuptoolsBuildHook.override{setuptools=null; wheel=null;})
++    wheel
    ];
  
-   # No tests in archive
-   doCheck = false;
--  pythonImportsCheck = [ "wheel" ];
+   preBuild = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+     export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0
+   '';
  
--  # We add this flag to ignore the copy installed by bootstrapped-pip
 -  pipInstallFlags = [ "--ignore-installed" ];
-+  pythonImportsCheck = [ "wheel" ];
+-
+-  # Adds setuptools to nativeBuildInputs causing infinite recursion.
+-  catchConflicts = false;
+-
+   # Requires pytest, causing infinite recursion.
+   doCheck = false;
  
-   meta = with lib; {
-     homepage = "https://github.com/pypa/wheel";
+@@ -77,7 +40,6 @@ in buildPythonPackage {
+     changelog = "https://setuptools.pypa.io/en/stable/history.html#v${replaceStrings [ "." ] [ "-" ] version}";
+     license = with licenses; [ mit ];
+     platforms = python.meta.platforms;
+-    priority = 10;
+     maintainers = teams.python.members;
+   };
+ }
