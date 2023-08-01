@@ -1,43 +1,40 @@
-From: "Peter Waller" <p@pwaller.net>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages_git: Port stdenv fix for cxx-headers
-Date: Tue, 01 Aug 2023 14:15:55 +0000
-Message-ID: <246577.patch.044e8c4e443c@nixpkgs.nixlore.dev>
-In-Reply-To: <246577@nixpkgs.nixlore.dev>
-References: <246577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: 0.31.8 -> 0.31.9
+Date: Tue, 01 Aug 2023 14:18:24 +0000
+Message-ID: <246578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577/commits/044e8c4e443c6f5c9e4a8f763c6e6314bf90732c
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246578
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Peter Waller <p@pwaller.net>
----
- pkgs/development/compilers/llvm/git/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+See https://github.com/greshake/i3status-rust/blob/master/NEWS.md#i3status-rust-0319 for changelog
 
-diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
-index 8cf311e9b23a..5ec5d35dcec5 100644
---- a/pkgs/development/compilers/llvm/git/default.nix
-+++ b/pkgs/development/compilers/llvm/git/default.nix
-@@ -313,6 +313,19 @@ in let
-       # what stdenv we use here, as long as CMake is happy.
-       cxx-headers = callPackage ./libcxx {
-         inherit llvm_meta;
-+        # Note that if we use the regular stdenv here we'll get cycle errors
-+        # when attempting to use this compiler in the stdenv.
-+        #
-+        # The final stdenv pulls `cxx-headers` from the package set where
-+        # hostPlatform *is* the target platform which means that `stdenv` at
-+        # that point attempts to use this toolchain.
-+        #
-+        # So, we use `stdenv_` (the stdenv containing `clang` from this package
-+        # set, defined below) to sidestep this issue.
-+        #
-+        # Because we only use `cxx-headers` in `libcxxabi` (which depends on the
-+        # clang stdenv _anyways_), this is okay.
-+        stdenv = stdenv_;
-         headersOnly = true;
-       };
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246578
+base-commit: 7965b589f303dfe01e6128eb0b52654cc444715d
