@@ -1,17 +1,17 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: 1.29.0 -> 1.29.1
-Date: Tue, 01 Aug 2023 13:14:45 +0000
-Message-ID: <246510.r1556976967@nixpkgs.nixlore.dev>
-In-Reply-To: <246510@nixpkgs.nixlore.dev>
-References: <246510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Kernels for 2023-07-27
+Date: Tue, 01 Aug 2023 13:16:52 +0000
+Message-ID: <246466.r1556981456@nixpkgs.nixlore.dev>
+In-Reply-To: <246466@nixpkgs.nixlore.dev>
+References: <246466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246510#pullrequestreview-1556976967
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246466#pullrequestreview-1556981456
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
