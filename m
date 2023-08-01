@@ -1,15 +1,15 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: mark broken if !stdenv.buildPlatform.canExecute stdenv.hostPlatform
-Date: Tue, 01 Aug 2023 21:40:05 +0000
-Message-ID: <246643.c1661137487@nixpkgs.nixlore.dev>
-In-Reply-To: <246643@nixpkgs.nixlore.dev>
-References: <246643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-all-features: 1.9.0 -> 1.10.0
+Date: Tue, 01 Aug 2023 21:42:06 +0000
+Message-ID: <246641.merged.1690926126@nixpkgs.nixlore.dev>
+In-Reply-To: <246641@nixpkgs.nixlore.dev>
+References: <246641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246643#issuecomment-1661137487
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246641
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are in staging and should fix cross https://github.com/NixOS/nixpkgs/pull/244633 https://github.com/NixOS/nixpkgs/pull/245124
+Merged into master as 6d99523870be7e86ccbfbbe279a7484a25c15f81.
