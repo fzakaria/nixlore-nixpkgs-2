@@ -1,49 +1,52 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3.pkgs.drms: add build dependencies and fix constraints
-Date: Tue, 01 Aug 2023 09:33:49 +0000
-Message-ID: <246529.patch.5c82eb9c634f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3.pkgs.entry-points-txt: add build dependencies and fix constraints
+Date: Tue, 01 Aug 2023 09:33:50 +0000
+Message-ID: <246529.patch.f7519d786e7e@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/5c82eb9c634f3ee8b918425321eeb5886ec5cdd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/f7519d786e7ef462b88f3f4c855cd99910eb3681
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/drms/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/entry-points-txt/default.nix       | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/drms/default.nix b/pkgs/development/python-modules/drms/default.nix
-index 739cf1bf505b..6418ea09427f 100644
---- a/pkgs/development/python-modules/drms/default.nix
-+++ b/pkgs/development/python-modules/drms/default.nix
-@@ -8,7 +8,9 @@
+diff --git a/pkgs/development/python-modules/entry-points-txt/default.nix b/pkgs/development/python-modules/entry-points-txt/default.nix
+index cac8c41f16f2..8b14de84f2fa 100644
+--- a/pkgs/development/python-modules/entry-points-txt/default.nix
++++ b/pkgs/development/python-modules/entry-points-txt/default.nix
+@@ -1,9 +1,11 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
  , pytestCheckHook
- , pytest-doctestplus
  , pythonOlder
-+, setuptools
- , setuptools-scm
+ , setuptools
 +, wheel
  }:
  
  buildPythonPackage rec {
-@@ -22,8 +24,16 @@ buildPythonPackage rec {
-     hash = "sha256-fH290QRhhglkhkMrpwHUkqVuYvZ6w/MDIYo9V0queVY=";
+@@ -20,8 +22,17 @@ buildPythonPackage rec {
+     hash = "sha256-klFSt3Od7xYgenpMP4DBFoZeQanGrmtJxDm5qeZ1Psc=";
    };
  
-+  # We use numpy in nixpkgs instead of oldest-supported-numpy.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'oldest-supported-numpy' 'numpy'
-+  '';
++  patches = [
++    (fetchpatch {
++      name = "relax-wheel-dependency-constraint.patch";
++      url = "https://github.com/jwodder/entry-points-txt/commit/8f5235fe4d1c0d73d07e8f4ee8f6a76b29ca6434.patch";
++      hash = "sha256-ssePCVlJuHPJpPyFET3FnnWRlslLnZbnfn42g52yVN4=";
++    })
++  ];
 +
    nativeBuildInputs = [
-+    setuptools
-     setuptools-scm
+     setuptools
 +    wheel
    ];
  
-   propagatedBuildInputs = [
+   nativeCheckInputs = [
