@@ -1,23 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jool: add service for setting up SIIT/NAT64
-Date: Sun, 30 Jul 2023 15:50:59 +0000
-Message-ID: <240982.rc1278585187@nixpkgs.nixlore.dev>
-In-Reply-To: <240982.rc1249044126@nixpkgs.nixlore.dev>
-References: <240982@nixpkgs.nixlore.dev> <240982.rc1249044126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cockroachdb-bin: init at 23.1.7
+Date: Tue, 01 Aug 2023 16:04:23 +0000
+Message-ID: <240683.c1660629954@nixpkgs.nixlore.dev>
+In-Reply-To: <240683@nixpkgs.nixlore.dev>
+References: <240683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#discussion_r1278585187
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240683#issuecomment-1660629954
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/jool/cli.nix b/pkgs/os-specific/linux/jool/cli.nix
-> @@ -10,6 +12,10 @@ stdenv.mkDerivation {
->  
->    src = sourceAttrs.src;
->  
-> +  patches = [
-> +    ./validate-config.patch
+Is there any additional movement on this? I would like to get this working now that an upstream bug has been fixed that prevented me from using cockroach.
 
-Not yet, but I will be sure to link it here.
+If the original author does not have time to get this working, I can throw something together that follows this approach.
