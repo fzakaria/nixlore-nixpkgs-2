@@ -1,45 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plasma-sdk: unbreak build, again
-Date: Tue, 01 Aug 2023 11:07:54 +0000
-Message-ID: <246549.patch.9506c3211900@nixpkgs.nixlore.dev>
-In-Reply-To: <246549@nixpkgs.nixlore.dev>
-References: <246549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dualsensectl: 0.3 -> 0.4
+Date: Tue, 01 Aug 2023 11:10:37 +0000
+Message-ID: <246550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246549/commits/9506c321190043cdfad4488d06aef9aeda1d21c9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246550
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/plasma-sdk.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/desktops/plasma-5/plasma-sdk.nix b/pkgs/desktops/plasma-5/plasma-sdk.nix
-index 88a1968d9d63..837c2aeb7b1f 100644
---- a/pkgs/desktops/plasma-5/plasma-sdk.nix
-+++ b/pkgs/desktops/plasma-5/plasma-sdk.nix
-@@ -16,11 +16,22 @@
- , ktexteditor
- , kwidgetsaddons
- , kdoctools
-+, fetchpatch
- }:
- 
- mkDerivation {
-   pname = "plasma-sdk";
- 
-+  patches = [
-+    # remove duplicate doc entries, fix build
-+    # FIXME: remove for next update
-+    (fetchpatch {
-+      url = "https://invent.kde.org/plasma/plasma-sdk/-/commit/e766c3c0483329f52ba0dd7536c4160131409f8e.patch";
-+      revert = true;
-+      hash = "sha256-NoQbRo+0gT4F4G6YbvTiQulqrsFtnD7z0/0I4teQvUM=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     karchive
+Changelog: https://github.com/nowrep/dualsensectl/releases/tag/v0.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246550
+base-commit: b057528757f15f34b09b8ff1419ee6624fc25b14
