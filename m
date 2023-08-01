@@ -1,17 +1,23 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdivsufsort: fix cross-compilation
-Date: Tue, 01 Aug 2023 17:30:50 +0000
-Message-ID: <246588.c1660788031@nixpkgs.nixlore.dev>
-In-Reply-To: <246588@nixpkgs.nixlore.dev>
-References: <246588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Tue, 01 Aug 2023 17:34:39 +0000
+Message-ID: <246577.rc1280949869@nixpkgs.nixlore.dev>
+In-Reply-To: <246577.rc1280841021@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev> <246577.rc1280841021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246588#issuecomment-1660788031
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1280949869
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, when the project moved from google code to Github, they dropped the autotools support. https://github.com/y-256/libdivsufsort
+> diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+> @@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    nativeBuildInputs = [ cmake ninja python3 ];
+> -  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.hostPlatform.isWasm) libunwind;
+> +  propagatedBuildInputs = lib.optional (!stdenv.isDarwin && !stdenv.hostPlatform.isWasm) libunwind;
 
-Switching for autotools to cmake changed the library type from static to dynamic by default. The only dependency flips continues to work, as far as I can see.
+`unwind` is not mentioned in the header file, so it does not appear to be necessary to propagate it. Other builds should explicitly depend on it.
