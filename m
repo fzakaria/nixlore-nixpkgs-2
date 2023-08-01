@@ -1,46 +1,49 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3.pkgs.hahomematic: add build dependencies and fix constraints
-Date: Tue, 01 Aug 2023 09:34:04 +0000
-Message-ID: <246529.patch.08b6d321cd6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3.pkgs.httplib2: fix sandbox darwin build
+Date: Tue, 01 Aug 2023 09:34:05 +0000
+Message-ID: <246529.patch.a699f53493a5@nixpkgs.nixlore.dev>
 In-Reply-To: <246529@nixpkgs.nixlore.dev>
 References: <246529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/08b6d321cd6a77d0da7b008c0048f7eb439fbbd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246529/commits/a699f53493a5d8ce33d487997f7301a60cee5cdf
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hahomematic/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/httplib2/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index ffeab054f9ea..8b918c7c10b1 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -11,6 +11,7 @@
- , setuptools
- , voluptuous
- , websocket-client
-+, wheel
- , xmltodict
- }:
- 
-@@ -28,8 +29,15 @@ buildPythonPackage rec {
-     hash = "sha256-5J/arrr8ymODSqtATJZuKsuOsCDKV9P2v8vN6D22FuE=";
+diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
+index 99dd53ddd0a9..c201bc3126c8 100644
+--- a/pkgs/development/python-modules/httplib2/default.nix
++++ b/pkgs/development/python-modules/httplib2/default.nix
+@@ -26,6 +26,10 @@ buildPythonPackage rec {
+     hash = "sha256-1Pl+l28J7crfO2UY/9/D019IzOHWOwjR+UvVEHICTqU=";
    };
  
 +  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'setuptools~=' 'setuptools>=' \
-+      --replace 'wheel~=' 'wheel>='
++    sed -i "/--cov/d" setup.cfg
 +  '';
 +
-   nativeBuildInputs = [
-     setuptools
-+    wheel
+   propagatedBuildInputs = [
+     pyparsing
+   ];
+@@ -40,13 +44,11 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
-   propagatedBuildInputs = [
++  __darwinAllowLocalNetworking = true;
++
+   # Don't run tests for older Pythons
+   doCheck = pythonAtLeast "3.9";
+ 
+-  postPatch = ''
+-    sed -i "/--cov/d" setup.cfg
+-  '';
+-
+   disabledTests = [
+     # ValueError: Unable to load PEM file.
+     # https://github.com/httplib2/httplib2/issues/192#issuecomment-993165140
