@@ -1,21 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-headless: backport binutils-2.41 fix
-Date: Wed, 02 Aug 2023 14:39:36 +0000
-Message-ID: <246630.c1662336579@nixpkgs.nixlore.dev>
-In-Reply-To: <246630@nixpkgs.nixlore.dev>
-References: <246630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gping: 1.13.1 -> 1.14.0
+Date: Wed, 02 Aug 2023 14:39:59 +0000
+Message-ID: <246733.rc1282006525@nixpkgs.nixlore.dev>
+In-Reply-To: <246733.rc1281980736@nixpkgs.nixlore.dev>
+References: <246733@nixpkgs.nixlore.dev> <246733.rc1281980736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246630#issuecomment-1662336579
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246733#discussion_r1282006525
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you built all ffmpeg versions we currently ship?
+> diff --git a/pkgs/tools/networking/gping/default.nix b/pkgs/tools/networking/gping/default.nix
+> @@ -9,21 +9,25 @@
+> [...]
+> +  cargoHash = "sha256-FTiNxCoEe/iMz68F1CpJHypgrhn4WwwWowuN9I1rl6E=";
+>  
+>    buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
+>  
+>    nativeCheckInputs = lib.optionals stdenv.isLinux [ iputils ];
+>  
+> +  postInstall = ''
+> +    install -D gping.1 -t $out/share/man/man1
 
-I tried these (all with `ffmpeg` prefix), all build successfully: `ffmpeg ffmpeg_5-full ffmpegthumbnailer ffmpeg-full ffmpeg_4 ffmpeg_5-headless ffmpegthumbs ffmpeg-headless ffmpeg_4-full ffmpeg_6 ffmpeg-normalize ffmpeg_4-headless ffmpeg_6-full ffmpeg_5 ffmpeg_6-headless`
-
-> Could you publish your binutils PR (as draft if necessary) so that I can test this change?
-
-Sure! Done as: https://github.com/NixOS/nixpkgs/pull/246797
+Thanks for the review, I tried to incorporate the changes you suggested.
