@@ -1,29 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
-Date: Wed, 02 Aug 2023 10:56:11 +0000
-Message-ID: <238416.c1661996333@nixpkgs.nixlore.dev>
-In-Reply-To: <238416@nixpkgs.nixlore.dev>
-References: <238416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codesign_allocate: use absolute path
+Date: Wed, 02 Aug 2023 20:10:23 +0000
+Message-ID: <238323.merged.1691007023@nixpkgs.nixlore.dev>
+In-Reply-To: <238323@nixpkgs.nixlore.dev>
+References: <238323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1661996333
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238323
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm I can reproduce one of those combinations:
-
-Driver: Nvidia
-Compositor: Hyprland
-Is `NIXOS_OZONE_WL=1` set?: No
-Was `--use-gl=desktop` passed?: Yes
-Does it work: Yes?
-
-`$ NIXOS_OZONE_WL=  /nix/store/ans88lqlrs559jjab71ccca93db8bni7-element-desktop-1.11.35/bin/element-desktop  --use-gl=desktop`
-
-Any other combination either results in no window or a black window.
-
-I'm on nixos unstable using the nvidia driver from `nvidiaPackages.production` .
-
-However I do get horrible flicker.
+Merged into staging as 67633c2a6f00b48f0d5d8c0fed0c4e27eed3812f.
