@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.commandparse: 1.1.1 -> 1.1.2
-Date: Wed, 02 Aug 2023 02:14:33 +0000
-Message-ID: <246687.patch.5a4e5d7b1209@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.commandparse: disable on unsupported Python releases
+Date: Wed, 02 Aug 2023 02:14:34 +0000
+Message-ID: <246687.patch.52d6cbc56d10@nixpkgs.nixlore.dev>
 In-Reply-To: <246687@nixpkgs.nixlore.dev>
 References: <246687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246687/commits/5a4e5d7b1209fd393624478e0397a5dd0b33ae7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246687/commits/52d6cbc56d1075e495069ec5a141e2593ecb09d2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/commandparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/commandparse/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/commandparse/default.nix b/pkgs/development/python-modules/commandparse/default.nix
-index 68da870f4e2d..7ac68dd973ef 100644
+index 7ac68dd973ef..e146649604f0 100644
 --- a/pkgs/development/python-modules/commandparse/default.nix
 +++ b/pkgs/development/python-modules/commandparse/default.nix
-@@ -5,11 +5,11 @@
+@@ -1,11 +1,15 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "commandparse";
--  version = "1.1.1";
-+  version = "1.1.2";
+   version = "1.1.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "06mcxc0vs5qdcywalgyx5zm18z4xcsrg5g0wsqqv5qawkrvmvl53";
-+    sha256 = "sha256-S9e90BtS6qMjFtYUmgC0w4IKQP8q1iR2tGqq5l2+n6o=";
-   };
+@@ -14,7 +18,10 @@ buildPythonPackage rec {
  
    # tests only distributed upstream source, not PyPi
+   doCheck = false;
+-  pythonImportsCheck = [ "commandparse" ];
++
++  pythonImportsCheck = [
++    "commandparse"
++  ];
+ 
+   meta = with lib; {
+     description = "Python module to parse command based CLI application";
