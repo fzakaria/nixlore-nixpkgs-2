@@ -1,38 +1,33 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xemu: 0.7.104 -> 0.7.110
-Date: Wed, 02 Aug 2023 06:57:08 +0000
-Message-ID: <246724.patch.b972c3f20cfd@nixpkgs.nixlore.dev>
-In-Reply-To: <246724@nixpkgs.nixlore.dev>
-References: <246724@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_python311Packages.notebook_6.5.2_=E2=86=92_7.0.?= =?utf-8?q?1?=
+Date: Wed, 02 Aug 2023 07:09:48 +0000
+Message-ID: <246725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246724/commits/b972c3f20cfd5c9d6907ef38856fd0582cafcd2b
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246725
+X-GitHub-Login: KiruyaMomochi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/xemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: `python311Packages.notebook`
+- Latest released version: 7.0.1
 
-diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
-index 039306ca6623..3e985f336a65 100644
---- a/pkgs/applications/emulators/xemu/default.nix
-+++ b/pkgs/applications/emulators/xemu/default.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xemu";
--  version = "0.7.104";
-+  version = "0.7.110";
- 
-   src = fetchFromGitHub {
-     owner = "xemu-project";
-     repo = "xemu";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Oo8YwCDl2E8wW4NIO2KeGRX3GZ/pDVsnHEzEDXkLkN8=";
-+    hash = "sha256-ztYjvQunjskPZUIntzX4GEh0nv0K6knVubYW+QlCCII=";
-     fetchSubmodules = true;
-   };
- 
+- Current version on the unstable channel: 6.5.2
+- Current version on the stable/release channel: 6.5.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@FRidh
+
+-----
+
+Note for maintainers:
+1. Please tag this issue in your PR.
+2. **They have switched the build backend from jupyter_packaging to hatch**. Therefore build inputs should contain `hatchling` and `hatch-jupyter-builder`.
+3. During the build `jlpm` is required. I can only find this package in `jupyterlab`, therefore I have to add it into `nativeBuildInputs` to make it build.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246725
