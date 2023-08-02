@@ -1,41 +1,152 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.numpyro: 0.11.0 -> 0.12.1
-Date: Wed, 02 Aug 2023 10:44:33 +0000
-Message-ID: <246761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.funsor: init at 0.4.5
+Date: Wed, 02 Aug 2023 10:44:34 +0000
+Message-ID: <246761.patch.e2dc22802f4c@nixpkgs.nixlore.dev>
+In-Reply-To: <246761@nixpkgs.nixlore.dev>
+References: <246761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246761/commits/e2dc22802f4cda0cc555d311d442d3cc9bf0aeee
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update numpyro to its latest version.
-~~We need to wait for https://github.com/NixOS/nixpkgs/pull/246712 to get merged.~~ -> done !
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246761
-base-commit: f2fa1b2c0c7d36d1ae45c7854be70761f951cb58
+ .../python-modules/funsor/default.nix         | 78 +++++++++++++++++++
+ .../funsor/patch-makefile-for-tests.patch     | 27 +++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 107 insertions(+)
+ create mode 100644 pkgs/development/python-modules/funsor/default.nix
+ create mode 100644 pkgs/development/python-modules/funsor/patch-makefile-for-tests.patch
+
+diff --git a/pkgs/development/python-modules/funsor/default.nix b/pkgs/development/python-modules/funsor/default.nix
+new file mode 100644
+index 000000000000..a5250afff471
+--- /dev/null
++++ b/pkgs/development/python-modules/funsor/default.nix
+@@ -0,0 +1,78 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, makefun
++, multipledispatch
++, numpy
++, opt-einsum
++, typing-extensions
++, pyro-ppl
++, torch
++, pandas
++, pillow
++, pyro-api
++, pytest
++, pytest-xdist
++, requests
++, scipy
++, torchvision
++}:
++
++buildPythonPackage rec {
++  pname = "funsor";
++  version = "0.4.5";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "pyro-ppl";
++    repo = "funsor";
++    rev = "refs/tags/${version}";
++    hash = "sha256-3JxnRlJN/kYstcIKt8cvDmqnp8oyoA4jkMBDVuAMa5Q=";
++  };
++
++  # Disable the tests that rely on downloading assets from the internet as well as the linting checks.
++  patches = [
++    ./patch-makefile-for-tests.patch
++  ];
++
++  propagatedBuildInputs = [
++    makefun
++    multipledispatch
++    numpy
++    opt-einsum
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    # Backend
++    pyro-ppl
++    torch
++
++    pandas
++    pillow
++    pyro-api
++    pytest
++    pytest-xdist
++    requests
++    scipy
++    torchvision
++  ];
++
++  # Use the included Makefile to run the tests.
++  checkPhase = ''
++    export FUNSOR_BACKEND=torch
++    make test
++  '';
++
++  pythonImportsCheck = [ "funsor" ];
++
++  meta = with lib; {
++    description = "Functional tensors for probabilistic programming";
++    homepage = "https://funsor.pyro.ai";
++    changelog = "https://github.com/pyro-ppl/funsor/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/development/python-modules/funsor/patch-makefile-for-tests.patch b/pkgs/development/python-modules/funsor/patch-makefile-for-tests.patch
+new file mode 100644
+index 000000000000..ca59bf75bb7d
+--- /dev/null
++++ b/pkgs/development/python-modules/funsor/patch-makefile-for-tests.patch
+@@ -0,0 +1,27 @@
++diff --git a/Makefile b/Makefile
++index d4b862c..755dfe3 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -23,7 +23,7 @@ format: license FORCE
++ 	black .
++ 	isort .
++ 
++-test: lint FORCE
+++test: FORCE
++ ifeq (${FUNSOR_BACKEND}, torch)
++ 	pytest -v -n auto test/
++ 	FUNSOR_DEBUG=1 pytest -v test/test_gaussian.py
++@@ -45,10 +45,10 @@ ifeq (${FUNSOR_BACKEND}, torch)
++ 	python examples/slds.py -n 2 -t 50
++ 	python examples/pcfg.py --size 3
++ 	python examples/talbot.py -n 2
++-	python examples/vae.py --smoke-test
+++	# python examples/vae.py --smoke-test
++ 	python examples/eeg_slds.py --num-steps 2 --fon --test
++-	python examples/mixed_hmm/experiment.py -d seal -i discrete -g discrete -zi --smoke
++-	python examples/mixed_hmm/experiment.py -d seal -i discrete -g discrete -zi --parallel --smoke
+++	# python examples/mixed_hmm/experiment.py -d seal -i discrete -g discrete -zi --smoke
+++	# python examples/mixed_hmm/experiment.py -d seal -i discrete -g discrete -zi --parallel --smoke
++ 	python examples/sensor.py --seed=0 --num-frames=2 -n 1
++ 	python examples/adam.py --num-steps=21
++ 	@echo PASS
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9e5bd99704fa..7a1771ea47a2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4047,6 +4047,8 @@ self: super: with self; {
+ 
+   funcy = callPackage ../development/python-modules/funcy { };
+ 
++  funsor = callPackage ../development/python-modules/funsor { };
++
+   furl = callPackage ../development/python-modules/furl { };
+ 
+   furo = callPackage ../development/python-modules/furo { };
