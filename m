@@ -1,93 +1,128 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: openocd
-Date: Wed, 02 Aug 2023 14:50:32 +0000
-Message-ID: <246801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] numba: Fix build with numpy 1.25
+Date: Wed, 02 Aug 2023 14:53:44 +0000
+Message-ID: <246727.c1662361175@nixpkgs.nixlore.dev>
+In-Reply-To: <246727@nixpkgs.nixlore.dev>
+References: <246727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246801
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246727#issuecomment-1662361175
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 246727` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-1. `nix build .#openocd`
+  8 packages marked as broken and skipped:
 
-### Build log
-```
-...
-src/jtag/drivers/linuxgpiod.c: In function 'linuxgpiod_read':
-src/jtag/drivers/linuxgpiod.c:51:18: warning: implicit declaration of function 'gpiod_line_get_value'; did you mean 'gpiod_line_request_get_value'? [-Wimplici>
-   51 |         retval = gpiod_line_get_value(gpiod_line[ADAPTER_GPIO_IDX_TDO]);
-      |                  ^~~~~~~~~~~~~~~~~~~~
-      |                  gpiod_line_request_get_value
-src/jtag/drivers/linuxgpiod.c: In function 'linuxgpiod_write':
-src/jtag/drivers/linuxgpiod.c:84:26: warning: implicit declaration of function 'gpiod_line_set_value'; did you mean 'gpiod_line_request_set_value'? [-Wimplici>
-   84 |                 retval = gpiod_line_set_value(gpiod_line[ADAPTER_GPIO_IDX_TDI], tdi);
-      |                          ^~~~~~~~~~~~~~~~~~~~
-      |                          gpiod_line_request_set_value
-...skipping...
-      |                ^~~~~~~~~~~~~~~~~~~~~~~~~
-src/jtag/drivers/linuxgpiod.c:351:18: error: 'struct gpiod_line_request_config' has no member named 'consumer'
-  351 |                 .consumer = "OpenOCD",
-      |                  ^~~~~~~~
-src/jtag/drivers/linuxgpiod.c:351:29: warning: excess elements in struct initializer
-  351 |                 .consumer = "OpenOCD",
-      |                             ^~~~~~~~~
-src/jtag/drivers/linuxgpiod.c:351:29: note: (near initialization for 'config')
-src/jtag/drivers/linuxgpiod.c:352:18: error: 'struct gpiod_line_request_config' has no member named 'request_type'
-  352 |                 .request_type = dir,
-      |                  ^~~~~~~~~~~~
-src/jtag/drivers/linuxgpiod.c:352:33: warning: excess elements in struct initializer
-  352 |                 .request_type = dir,
-      |                                 ^~~
-src/jtag/drivers/linuxgpiod.c:352:33: note: (near initialization for 'config')
-src/jtag/drivers/linuxgpiod.c:353:18: error: 'struct gpiod_line_request_config' has no member named 'flags'
-  353 |                 .flags = flags,
-      |                  ^~~~~
-src/jtag/drivers/linuxgpiod.c:353:26: warning: excess elements in struct initializer
-  353 |                 .flags = flags,
-      |                          ^~~~~
-src/jtag/drivers/linuxgpiod.c:353:26: note: (near initialization for 'config')
-src/jtag/drivers/linuxgpiod.c:350:42: error: storage size of 'config' isn't known
-  350 |         struct gpiod_line_request_config config = {
-      |                                          ^~~~~~
-src/jtag/drivers/linuxgpiod.c:356:18: warning: implicit declaration of function 'gpiod_line_request'; did you mean 'gpiod_line_request_get_fd'? [-Wimplicit-fu>
-  356 |         retval = gpiod_line_request(gpiod_line[idx], &config, val);
-      |                  ^~~~~~~~~~~~~~~~~~
-      |                  gpiod_line_request_get_fd
-src/jtag/drivers/linuxgpiod.c:350:42: warning: unused variable 'config' [-Wunused-variable]
-  350 |         struct gpiod_line_request_config config = {
-      |                                          ^~~~~~
-make[2]: *** [Makefile:3707: src/jtag/drivers/libocdjtagdrivers_la-linuxgpiod.lo] Error 1
-make[2]: *** Waiting for unfinished jobs....
-libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I./src -I./src -DPKGDATADIR=\"/nix/store/8l91pvwv2rr2d11ib8xpx15kb2waj09b-openocd-0.12.0/share/openocd\" -DBINDIR=>
-libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I./src -I./src -DPKGDATADIR=\"/nix/store/8l91pvwv2rr2d11ib8xpx15kb2waj09b-openocd-0.12.0/share/openocd\" -DBINDIR=>
-make[2]: Leaving directory '/build/openocd-0.12.0'
-make[1]: *** [Makefile:5013: all-recursive] Error 1
-make[1]: Leaving directory '/build/openocd-0.12.0'
-make: *** [Makefile:2113: all] Error 2
-```
-### Additional context
+- python310Packages.graspologic
+- python310Packages.graspologic.dist
+- python310Packages.qiskit
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-machine-learning.dist
+- python310Packages.qiskit.dist
+- python310Packages.scikit-tda
+- python310Packages.scikit-tda.dist
 
-Add any other context about the problem here.
+  61 packages failed to build:
 
-### Notify maintainers
+- pianotrans
+- pianotrans.dist
+- piper-train (python310Packages.piper-train)
+- piper-train.dist (python310Packages.piper-train.dist)
+- pitivi
+- python310Packages.aeppl
+- python310Packages.aeppl.dist
+- python310Packages.awkward
+- python310Packages.awkward.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.clifford
+- python310Packages.clifford.dist
+- python310Packages.coffea
+- python310Packages.coffea.dist
+- python310Packages.dask-awkward
+- python310Packages.dask-awkward.dist
+- python310Packages.dask-glm
+- python310Packages.dask-glm.dist
+- python310Packages.dask-ml
+- python310Packages.dask-ml.dist
+- python310Packages.datashader
+- python310Packages.datashader.dist
+- python310Packages.gumath
+- python310Packages.gumath.dist
+- python310Packages.hyppo
+- python310Packages.hyppo.dist
+- python310Packages.librosa
+- python310Packages.librosa.dist
+- python310Packages.mplhep
+- python310Packages.mplhep.dist
+- python310Packages.numbaWithCuda
+- python310Packages.numbaWithCuda.dist
+- python310Packages.piano-transcription-inference
+- python310Packages.piano-transcription-inference.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pynndescent
+- python310Packages.pynndescent.dist
+- python310Packages.pyscf
+- python310Packages.pyscf.dist
+- python310Packages.pytensor
+- python310Packages.pytensor.dist
+- python310Packages.resampy
+- python310Packages.resampy.dist
+- python310Packages.sparse
+- python310Packages.sparse.dist
+- python310Packages.stumpy
+- python310Packages.stumpy.dist
+- python310Packages.torchlibrosa
+- python310Packages.torchlibrosa.dist
+- python310Packages.trackpy
+- python310Packages.trackpy.dist
+- python310Packages.umap-learn
+- python310Packages.umap-learn.dist
+- python310Packages.uproot
+- python310Packages.uproot.dist
+- python310Packages.vector
+- python310Packages.vector.dist
+- tts
+- tts.dist
 
-CC @bjornfor @prusnak
-### Metadata
-```console
-> nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.4, NixOS, 23.11 (Tapir), 23.11.20230729.e6ab469`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+  35 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246801
+- openai-whisper (python310Packages.openai-whisper)
+- openai-whisper.dist (python310Packages.openai-whisper.dist)
+- python310Packages.aesara
+- python310Packages.aesara.dist
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.cppe
+- python310Packages.cppe.dist
+- python310Packages.ffcv
+- python310Packages.ffcv.dist
+- python310Packages.galois
+- python310Packages.galois.dist
+- python310Packages.llvmlite
+- python310Packages.llvmlite.dist
+- python310Packages.numba
+- python310Packages.numba-scipy
+- python310Packages.numba-scipy.dist
+- python310Packages.numba.dist
+- python310Packages.phik
+- python310Packages.phik.dist
+- python310Packages.pygmo
+- python310Packages.pymatting
+- python310Packages.pymatting.dist
+- python310Packages.pymoo
+- python310Packages.pymoo.dist
+- python310Packages.shap
+- python310Packages.shap.dist
+- python310Packages.stytra
+- python310Packages.stytra.dist
+- python310Packages.timezonefinder
+- python310Packages.timezonefinder.dist
+- python310Packages.xarray-einstats
+- python310Packages.xarray-einstats.dist
+- python311Packages.llvmlite
+- python311Packages.llvmlite.dist
