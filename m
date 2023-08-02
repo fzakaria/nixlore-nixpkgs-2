@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 116.0b8 -> 117.0b2
-Date: Wed, 02 Aug 2023 21:58:19 +0000
-Message-ID: <246808.merged.1691013499@nixpkgs.nixlore.dev>
-In-Reply-To: <246808@nixpkgs.nixlore.dev>
-References: <246808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] firefox-devedition-bin-unwrapped: 116.0b8 -> 117.0b2
+Date: Wed, 02 Aug 2023 21:59:02 +0000
+Message-ID: <246861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246808
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246861
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4607ae12f78d32e5676a85f140ca41603722c5c.
+Bot-based backport to `release-23.05`, triggered by a label in #246808.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246861
+base-commit: fb4701393f2af992cee80f3dadcc8d5d732e6556
