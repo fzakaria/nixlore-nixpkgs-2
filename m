@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Wed, 02 Aug 2023 09:01:16 +0000
-Message-ID: <240498.rc1281614372@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 09:02:24 +0000
+Message-ID: <240498.rc1281615663@nixpkgs.nixlore.dev>
 In-Reply-To: <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
 References: <240498@nixpkgs.nixlore.dev> <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1281614372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1281615663
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +   - Unable to find headers when configuration or building: missing dependency on a `dev` output
 
-Maybe a weaker modality bc the error could in principle because of a new dependency introduced by nvidia, or some other reasons unrelated to the split outputs
+"When configuration"
+
+
+Edit: and the next line already says "when -ing", so maybe "during configuration", since we're already talking about this xD
