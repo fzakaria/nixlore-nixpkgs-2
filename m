@@ -1,52 +1,106 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] processing: unbreak on aarch64-linux
-Date: Wed, 02 Aug 2023 23:39:10 +0000
-Message-ID: <246876.patch.f5672f753b30@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] javaPackages.jogl_2_3_2: drop
+Date: Wed, 02 Aug 2023 23:39:11 +0000
+Message-ID: <246876.patch.3b438ab99e65@nixpkgs.nixlore.dev>
 In-Reply-To: <246876@nixpkgs.nixlore.dev>
 References: <246876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246876/commits/f5672f753b300822390dec63b24684eac5a0a057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246876/commits/3b438ab99e650720eb710e53bc988b7a8fd29c10
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/processing/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../development/java-modules/jogl/default.nix | 67 -------------------
+ pkgs/top-level/java-packages.nix              |  1 -
+ 2 files changed, 68 deletions(-)
 
-diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
-index 243fe0560069..b8d2adc909f2 100644
---- a/pkgs/applications/graphics/processing/default.nix
-+++ b/pkgs/applications/graphics/processing/default.nix
-@@ -37,6 +37,9 @@ let
-     sha256 = "sha256-N4U04znm5tULFzb7Ort28cFdG+P0wTzsbVNkEuI9pgM=";
+diff --git a/pkgs/development/java-modules/jogl/default.nix b/pkgs/development/java-modules/jogl/default.nix
+index 3373dc217670..b090ec96586a 100644
+--- a/pkgs/development/java-modules/jogl/default.nix
++++ b/pkgs/development/java-modules/jogl/default.nix
+@@ -79,71 +79,4 @@
+         platforms = platforms.linux;
+       };
+     };
+-
+-  jogl_2_3_2 =
+-    let
+-      version = "2.3.2";
+-
+-      gluegen-src = fetchgit {
+-        url = "git://jogamp.org/srv/scm/gluegen.git";
+-        rev = "v${version}";
+-        sha256 = "00hybisjwqs88p24dds652bzrwbbmhn2dpx56kp4j6xpadkp33d0";
+-        fetchSubmodules = true;
+-      };
+-    in stdenv.mkDerivation {
+-      pname = "jogl";
+-      inherit version;
+-
+-      src = fetchgit {
+-        url = "git://jogamp.org/srv/scm/jogl.git";
+-        rev = "v${version}";
+-        sha256 = "0msi2gxiqm2yqwkmxqbh521xdrimw1fly20g890r357rcgj8fsn3";
+-        fetchSubmodules = true;
+-      };
+-
+-      postPatch = ''
+-        find  .  -type f  -name '*.java' \
+-          -exec sed -i 's@"libGL.so"@"${libGL}/lib/libGL.so"@'    {} \; \
+-          -exec sed -i 's@"libGLU.so"@"${libGLU}/lib/libGLU.so"@' {} \;
+-      '';
+-
+-      # TODO: upgrade to jdk https://github.com/NixOS/nixpkgs/pull/89731
+-      nativeBuildInputs = [ jdk8 ant git ];
+-      buildInputs = [ udev xorg.libX11 xorg.libXrandr xorg.libXcursor xorg.libXt xorg.libXxf86vm xorg.libXrender ];
+-
+-      # Workaround build failure on -fno-common toolchains:
+-      #   ld: ../obj/Bindingtest1p1Impl_JNI.o:(.bss+0x8): multiple definition of
+-      #     `unsigned_size_t_1'; ../obj/TK_Surface_JNI.o:(.bss+0x8): first defined here
+-      env.NIX_CFLAGS_COMPILE = "-fcommon";
+-
+-      buildPhase = ''
+-        cp -r ${gluegen-src} $NIX_BUILD_TOP/gluegen
+-        chmod -R +w $NIX_BUILD_TOP/gluegen
+-        ( cd ../gluegen/make
+-          ant )
+-
+-        ( cd make
+-
+-          # force way to do disfunctional "ant -Dsetup.addNativeBroadcom=false" and disable dependency on raspberrypi drivers
+-          # if arm/aarch64 support will be added, this block might be commented out on those platforms
+-          # on x86 compiling with default "setup.addNativeBroadcom=true" leads to unsatisfied import "vc_dispmanx_resource_delete" in libnewt.so
+-          cp build-newt.xml build-newt.xml.old
+-          fgrep -v 'if="setup.addNativeBroadcom"' build-newt.xml.old > build-newt.xml
+-
+-          ant )
+-      '';
+-
+-      installPhase = ''
+-        mkdir -p $out/share/java
+-        cp $NIX_BUILD_TOP/gluegen/build/gluegen-rt{,-natives-linux-amd64}.jar $out/share/java/
+-        cp $NIX_BUILD_TOP/jogl/build/jar/jogl-all{,-natives-linux-amd64}.jar  $out/share/java/
+-      '';
+-
+-      meta = with lib; {
+-        description = "Java libraries for 3D Graphics, Multimedia and Processing";
+-        homepage = "https://jogamp.org/";
+-        license = licenses.bsd3;
+-        platforms = [ "x86_64-linux" ];
+-      };
+-    };
+ }
+diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+index 7439ba7892fb..b004d4e7fc62 100644
+--- a/pkgs/top-level/java-packages.nix
++++ b/pkgs/top-level/java-packages.nix
+@@ -224,6 +224,5 @@ in {
    };
  
-+  arch = {
-+    x86_64 = "amd64";
-+  }.${stdenv.hostPlatform.parsed.cpu.name} or stdenv.hostPlatform.parsed.cpu.name;
- in
- stdenv.mkDerivation rec {
-   pname = "processing";
-@@ -50,16 +53,16 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ ant unzip makeWrapper wrapGAppsHook ];
--  buildInputs = [ jdk javaPackages.jogl_2_3_2 ant rsync ffmpeg batik ];
-+  buildInputs = [ jdk javaPackages.jogl_2_4_0 ant rsync ffmpeg batik ];
- 
-   dontWrapGApps = true;
- 
-   buildPhase = ''
-     echo "tarring jdk"
--    tar --checkpoint=10000 -czf build/linux/jdk-17.0.6-amd64.tgz ${jdk}
-+    tar --checkpoint=10000 -czf build/linux/jdk-17.0.6-${arch}.tgz ${jdk}
-     cp ${ant}/lib/ant/lib/{ant.jar,ant-launcher.jar} app/lib/
-     mkdir -p core/library
--    ln -s ${javaPackages.jogl_2_3_2}/share/java/* core/library/
-+    ln -s ${javaPackages.jogl_2_4_0}/share/java/* core/library/
-     ln -s ${vaqua} app/lib/VAqua9.jar
-     ln -s ${flatlaf} app/lib/flatlaf.jar
-     ln -s ${lsp4j} java/mode/org.eclipse.lsp4j.jar
+   inherit (callPackage ../development/java-modules/jogl { })
+-    jogl_2_3_2
+     jogl_2_4_0;
+ }
