@@ -1,15 +1,26 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cockroachdb-bin: init at 23.1.7
-Date: Tue, 01 Aug 2023 18:21:19 +0000
-Message-ID: <240683.c1660856670@nixpkgs.nixlore.dev>
-In-Reply-To: <240683@nixpkgs.nixlore.dev>
-References: <240683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/{sway,river,hyprland}: improve common wayland-session module
+Date: Wed, 02 Aug 2023 11:18:08 +0000
+Message-ID: <240989.rc1281764031@nixpkgs.nixlore.dev>
+In-Reply-To: <240989.patch.95674de399b4@nixpkgs.nixlore.dev>
+References: <240989@nixpkgs.nixlore.dev> <240989.patch.95674de399b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240683#issuecomment-1660856670
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240989#discussion_r1281764031
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figured that since this is now introduced as cockroachdb-bin there is no reason to start with 20.1.8. I bumped the version to most recent one, 23.1.7,
+> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+> @@ -25,18 +24,26 @@ in
+>        '';
+>      };
+>  
+> -    package = mkPackageOptionMD pkgs "hyprland" { };
+> +    package = mkPackageOptionMD pkgs "hyprland" {
+> +      nullable = true;
+
+The package must never be null. It is needed by `hyprland-share-picker`, which is a component of the `xdg-desktop-portal-hyprland`, used to pick outputs/windows/regions to share. The versions have to match so that no errors happen (we've had a few instances of broken screenshare before).
+
+In most cases, this package will match the HM module package, as long as the users use the same options for them.
