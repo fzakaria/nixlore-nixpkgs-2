@@ -1,36 +1,69 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.kcas: init at 0.6.1
-Date: Wed, 02 Aug 2023 13:07:40 +0000
-Message-ID: <246782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.domain-local-timeout: init at 0.1.0
+Date: Wed, 02 Aug 2023 13:07:41 +0000
+Message-ID: <246782.patch.3958f917db94@nixpkgs.nixlore.dev>
+In-Reply-To: <246782@nixpkgs.nixlore.dev>
+References: <246782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246782/commits/3958f917db94e7371837db425e188001f4fb56e6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246782
-base-commit: 0f01bba32174fa0b2f6159e5ddf8337c000d7a28
+ .../domain-local-timeout/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/domain-local-timeout/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/domain-local-timeout/default.nix b/pkgs/development/ocaml-modules/domain-local-timeout/default.nix
+new file mode 100644
+index 000000000000..1baef274006f
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/domain-local-timeout/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildDunePackage, ocaml, fetchurl
++, mtime, psq, thread-table
++, alcotest, mdx
++, domain-local-await
++}:
++
++buildDunePackage rec {
++  pname = "domain-local-timeout";
++  version = "0.1.0";
++
++  minimalOCamlVersion = "4.12";
++
++  src = fetchurl {
++    url = "https://github.com/ocaml-multicore/domain-local-timeout/releases/download/${version}/domain-local-timeout-${version}.tbz";
++    hash = "sha256-UTqcHdGAN/LrvumPhW4Cy6RY8RJ/iVO5zTJKrhPRTjk=";
++  };
++
++  propagatedBuildInputs = [ mtime psq thread-table ];
++
++  doCheck = lib.versionAtLeast ocaml.version "5.0";
++  nativeCheckInputs = [ mdx.bin ];
++  checkInputs = [ alcotest domain-local-await mdx ];
++
++  meta = {
++    homepage = "https://github.com/ocaml-multicore/domain-local-timeout";
++    description = "A scheduler independent timeout mechanism";
++    license = lib.licenses.isc;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 02e659de3a99..78261ecc6f98 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -343,6 +343,8 @@ let
+ 
+     domain-local-await = callPackage ../development/ocaml-modules/domain-local-await { };
+ 
++    domain-local-timeout = callPackage ../development/ocaml-modules/domain-local-timeout { };
++
+     domain-name = callPackage ../development/ocaml-modules/domain-name { };
+ 
+     domainslib = callPackage ../development/ocaml-modules/domainslib { };
