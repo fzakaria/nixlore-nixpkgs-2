@@ -1,40 +1,84 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goimports-reviser: init at 3.3.1
-Date: Wed, 02 Aug 2023 14:17:29 +0000
-Message-ID: <246791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goimports-reviser: init at 3.3.1
+Date: Wed, 02 Aug 2023 14:17:30 +0000
+Message-ID: <246791.patch.e2d13e9af254@nixpkgs.nixlore.dev>
+In-Reply-To: <246791@nixpkgs.nixlore.dev>
+References: <246791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246791/commits/e2d13e9af2544d19fa4ee9d1507ac221260cd5cc
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package goimports-reviser @ 3.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246791
-base-commit: a9eeac121c00e1d243277b6d4baa9d91ec94b044
+ .../tools/goimports-reviser/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/tools/goimports-reviser/default.nix
+
+diff --git a/pkgs/development/tools/goimports-reviser/default.nix b/pkgs/development/tools/goimports-reviser/default.nix
+new file mode 100644
+index 000000000000..2d36c207fdbe
+--- /dev/null
++++ b/pkgs/development/tools/goimports-reviser/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "goimports-reviser";
++  version = "3.3.1";
++
++  src = fetchFromGitHub {
++    owner = "incu6us";
++    repo = "goimports-reviser";
++    rev = "v${version}";
++    hash = "sha256-JIXBC7fk/Bd3tTHiK+qtB+5CdAATaB/j1nvKOJrz4n4=";
++  };
++  vendorHash = "sha256-lyV4HlpzzxYC6OZPGVdNVL2mvTFE9yHO37zZdB/ePBg=";
++
++  CGO_ENABLED = 0;
++
++  subPackages = [ "." ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.Tag=${src.rev}"
++  ];
++
++  checkFlags = [
++    "-skip=TestSourceFile_Fix_WithAliasForVersionSuffix/success_with_set_alias"
++  ];
++
++  preCheck = ''
++    # unset to run all tests
++    unset subPackages
++    # unset as some tests require cgo
++    unset CGO_ENABLED
++  '';
++
++  meta = with lib; {
++    description = "Right imports sorting & code formatting tool (goimports alternative)";
++    homepage = "https://github.com/incu6us/goimports-reviser";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc48e816f647..a36d3424c5ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28095,6 +28095,8 @@ with pkgs;
+ 
+   godef = callPackage ../development/tools/godef { };
+ 
++  goimports-reviser = callPackage ../development/tools/goimports-reviser { };
++
+   gopkgs = callPackage ../development/tools/gopkgs { };
+ 
+   gosec = callPackage ../development/tools/gosec { };
