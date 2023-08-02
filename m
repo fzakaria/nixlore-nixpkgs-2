@@ -1,20 +1,15 @@
-From: "alper" <alper@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Jenkins package does not help me run jenkins
-Date: Wed, 02 Aug 2023 12:48:10 +0000
-Message-ID: <246780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-headless: backport binutils-2.41 fix
+Date: Wed, 02 Aug 2023 12:50:19 +0000
+Message-ID: <246630.c1662155271@nixpkgs.nixlore.dev>
+In-Reply-To: <246630@nixpkgs.nixlore.dev>
+References: <246630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246780
-X-GitHub-Login: alper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246630#issuecomment-1662155271
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what the issue is but the `jenkins` package in Nixpkgs does not provide a command to run the jenkins server.
-
-Not sure what the point of packaging it is if this is not possible.
-
-Compare other Java projects like: apacheKafka_3_4 where it seems to be possible.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246780
+Could you publish your binutils PR (as draft if necessary) so that I can test this change?
