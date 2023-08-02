@@ -1,20 +1,15 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "nieomylnieja" <nieomylnieja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bio-bigfile: init 1.07
-Date: Sun, 30 Jul 2023 20:01:30 +0000
-Message-ID: <186462.c1657253351@nixpkgs.nixlore.dev>
-In-Reply-To: <186462@nixpkgs.nixlore.dev>
-References: <186462@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use Globally Defined Python Environment While Inside Qtile
+Date: Wed, 02 Aug 2023 19:52:39 +0000
+Message-ID: <186243.c1662883667@nixpkgs.nixlore.dev>
+In-Reply-To: <186243@nixpkgs.nixlore.dev>
+References: <186243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#issuecomment-1657253351
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186243#issuecomment-1662883667
+X-GitHub-Login: nieomylnieja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late answer. I've taken into account your remarks. To make this PR compiles again, some changes have been introduced in the kent package:
-    - postPatch was running in a loop
-    - relative paths are used instead of NIX_BUILD_TOP
-    - the upstream patch is only needed for kent 335
-
-Both kent and Bio-BigFile compile.
+@arjan-s do you think it's possible now to go around this issue with the change you've made here? https://github.com/NixOS/nixpkgs/pull/220450
