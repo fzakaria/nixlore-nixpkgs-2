@@ -1,29 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: use shellcheck only where supported
-Date: Wed, 02 Aug 2023 09:36:19 +0000
-Message-ID: <240348.rc1281658048@nixpkgs.nixlore.dev>
-In-Reply-To: <240348.rc1256427004@nixpkgs.nixlore.dev>
-References: <240348@nixpkgs.nixlore.dev> <240348.rc1256427004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
+Date: Wed, 02 Aug 2023 11:12:18 +0000
+Message-ID: <240498.rc1281758658@nixpkgs.nixlore.dev>
+In-Reply-To: <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
+References: <240498@nixpkgs.nixlore.dev> <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240348#discussion_r1281658048
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1281758658
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -347,12 +347,20 @@ rec {
->        '';
->  
->        checkPhase =
-> +        # GHC (=> shellcheck) isn't supported on some platforms (such as risc-v)
-> +        # but we still want to use writeShellApplication on those platforms
-> +        let
-> +          shellcheckSupported = (builtins.tryEval ghc.bootPkgs.ghc).success;
+> diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
+> @@ -46,23 +88,87 @@ backendStdenv.mkDerivation {
+> [...]
+> +  # The out output leverages the same functionality which backs the `symlinkJoin` function in
+> +  # Nixpkgs:
+> +  # https://github.com/NixOS/nixpkgs/blob/d8b2a92df48f9b08d68b0132ce7adfbdbc1fbfac/pkgs/build-support/trivial-builders/default.nix#L510
+> +  #
+> +  # That should allow us to emulate "fat" default outputs without having to actually create them.
+> +  #
+> +  # It is important that this run after the autoPatchelfHook, otherwise the symlinks in out will reference libraries in lib, creating a circular dependency.
+> +  postPhases = [ "postPatchelf" ];
 
-All the checks proposed here are (slightly) incorrect. That using `meta.platforms` is not possible is a slight oversight, namely that (shallowly) evaluating `passthru` (which `mkDerivation` needs to do) forces `binDistUsed`. I'll correct that separately and then it should be possible again to use `meta.platforms`.
-
-The correct check for `shellcheck`'s availability is `lib.meta.availableOn stdenv.buildPlatform shellcheck.compiler` which checks if the compiler we *would* use to build `shellcheck` itself is available. I need to warn you though that `meta.platforms` is imperfect, so there may be some edge cases, but I'm not sure if this applies to any platforms `stdenv` supports as a build platform. This is improved in #212188.
-
-Edit: #246805
+Is it a common practice to override phases/postPhases?
