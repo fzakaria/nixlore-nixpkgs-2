@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages.orval: init at 6.9.6
-Date: Sun, 30 Jul 2023 01:13:03 +0000
-Message-ID: <186921.c1656987893@nixpkgs.nixlore.dev>
-In-Reply-To: <186921@nixpkgs.nixlore.dev>
-References: <186921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: reorganize latest versions
+Date: Wed, 02 Aug 2023 13:35:28 +0000
+Message-ID: <186834.c1662227195@nixpkgs.nixlore.dev>
+In-Reply-To: <186834@nixpkgs.nixlore.dev>
+References: <186834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186921#issuecomment-1656987893
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186834#issuecomment-1662227195
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I see a +1 reaction from the committer who merged it. I assume they've been more careful since :/
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nvidia-driver-attributes-dont-do-anything/31190/2
