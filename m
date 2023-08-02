@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: 3.0.9 -> 3.0.10
-Date: Wed, 02 Aug 2023 17:04:30 +0000
-Message-ID: <246579.merged.1690995870@nixpkgs.nixlore.dev>
-In-Reply-To: <246579@nixpkgs.nixlore.dev>
-References: <246579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.05] openssl: 3.0.9 -> 3.0.10
+Date: Wed, 02 Aug 2023 17:05:07 +0000
+Message-ID: <246820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246579
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246820
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8293f4b7f0589dd15d63ceec4a45336f1c2a6aad.
+Bot-based backport to `staging-23.05`, triggered by a label in #246579.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246820
+base-commit: 0f3b0956c9ab1a8eb3fe15ae1a0d6d74ff5266b4
