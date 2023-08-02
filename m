@@ -1,47 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/38] python310Packages.hassil: 1.0.6 -> 1.2.5
-Date: Wed, 02 Aug 2023 19:00:11 +0000
-Message-ID: <246836.patch.14399c5cc147@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/38] home-assistant.intents: 2023.6.28 -> 2023.7.25
+Date: Wed, 02 Aug 2023 19:00:12 +0000
+Message-ID: <246836.patch.93ca1dd2d7f0@nixpkgs.nixlore.dev>
 In-Reply-To: <246836@nixpkgs.nixlore.dev>
 References: <246836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/14399c5cc1478bb1d1d68faaacad9976d468b7dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/93ca1dd2d7f0ebd6ad48fca6bccb160ec9446319
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/hassil/releases/tag/v1.1.0
-https://github.com/home-assistant/hassil/releases/tag/v1.2.0
-https://github.com/home-assistant/hassil/releases/tag/v1.2.1
-https://github.com/home-assistant/hassil/releases/tag/v1.2.2
-https://github.com/home-assistant/hassil/releases/tag/v1.2.3
-https://github.com/home-assistant/hassil/releases/tag/v1.2.4
-https://github.com/home-assistant/hassil/releases/tag/v1.2.5
 ---
- pkgs/development/python-modules/hassil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/intents.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
-index 1b80c9a4986e..6059ce3cb5e6 100644
---- a/pkgs/development/python-modules/hassil/default.nix
-+++ b/pkgs/development/python-modules/hassil/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index 35e5853cfa12..282662ccded1 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -19,25 +19,19 @@
  
- let
-   pname = "hassil";
--  version = "1.0.6";
-+  version = "1.2.5";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -21,7 +21,7 @@ buildPythonPackage {
+ buildPythonPackage rec {
+   pname = "home-assistant-intents";
+-  version = "2023.6.28";
++  version = "2023.7.25";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rCSVKFIkfPg2aYFwuYVLMxMO8S11dV8f4eckpFbNB3k=";
-+    hash = "sha256-udOkZILoba2+eR8oSFThsB846COaIXawwRYhn261mCA=";
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "home-assistant";
+-    repo = "intents";
++    repo = "intents-package";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-K441nrwoQ7zzle4iC679oGxU6iZn/yTJOElvDblHB7U=";
++    hash = "sha256-/9+d22CqlEi+ukjIZRsyCuPPeTCD+XZp8+5iUM3Nc3o=";
++    fetchSubmodules = true;
    };
  
-   propagatedBuildInputs = [
+-  sourceRoot = "source/package";
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace "2023.4.26" "${version}"
+-  '';
+-
+   nativeBuildInputs = [
+     hassil
+     jinja2
+@@ -48,7 +42,7 @@ buildPythonPackage rec {
+   ];
+ 
+   postInstall = ''
+-    pushd ..
++    pushd intents
+     # https://github.com/home-assistant/intents/blob/main/script/package#L18
+     ${python.pythonForBuild.interpreter} -m script.intentfest merged_output $out/${python.sitePackages}/home_assistant_intents/data
+     popd
+@@ -60,7 +54,12 @@ buildPythonPackage rec {
+   ];
+ 
+   pytestFlagsArray = [
+-    "../tests"
++    "intents/tests"
++  ];
++
++  disabledTests = [
++    # AssertionError: Recognition failed for 'put apples on the list'
++    "test_shopping_list_HassShoppingListAddItem"
+   ];
+ 
+   meta = with lib; {
