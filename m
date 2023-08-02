@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alsa-scarlett-gui: fix postInstall indentation, change to not use pname in substituion
-Date: Wed, 02 Aug 2023 14:09:59 +0000
-Message-ID: <246636.rc1281964868@nixpkgs.nixlore.dev>
-In-Reply-To: <246636.patch.0a84826eb82e@nixpkgs.nixlore.dev>
-References: <246636@nixpkgs.nixlore.dev> <246636.patch.0a84826eb82e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wander: 0.10.1 -> 0.11.1
+Date: Wed, 02 Aug 2023 14:10:58 +0000
+Message-ID: <246719.merged.1690985458@nixpkgs.nixlore.dev>
+In-Reply-To: <246719@nixpkgs.nixlore.dev>
+References: <246719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246636#discussion_r1281964868
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246719
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/alsa-scarlett-gui/default.nix b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
-> @@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
->    buildInputs = [ gtk4 alsa-lib ];
->    postInstall = ''
-> -      substituteInPlace $out/share/applications/vu.b4.${pname}.desktop \
-> -        --replace "Exec=/bin/alsa-scarlett-gui" "Exec=$out/bin/${pname}"
-> +    substituteInPlace $out/share/applications/vu.b4.${pname}.desktop \
-
-```suggestion
-    substituteInPlace $out/share/applications/vu.b4.alsa-scarlett-gui.desktop \
-```
+Merged into master as b7f640749ebaa21def5e6199627a5ac20e34a3a9.
