@@ -1,57 +1,58 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] nimPackages.smtp: package broken out of standard library
-Date: Wed, 02 Aug 2023 14:42:00 +0000
-Message-ID: <246800.patch.3c9043e8d0f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] nimPackages.db_connector: package broken out of standard library
+Date: Wed, 02 Aug 2023 14:42:01 +0000
+Message-ID: <246800.patch.13df68506e63@nixpkgs.nixlore.dev>
 In-Reply-To: <246800@nixpkgs.nixlore.dev>
 References: <246800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800/commits/3c9043e8d0f703eb172fd6e979bc8eeb9104a614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800/commits/13df68506e632a15e95d57252cec4d9f0ea20701
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/nim-packages/smtp/default.nix | 18 ++++++++++++++++++
- pkgs/top-level/nim-packages.nix                |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/nim-packages/smtp/default.nix
+ .../nim-packages/db_connector/default.nix     | 19 +++++++++++++++++++
+ pkgs/top-level/nim-packages.nix               |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/nim-packages/db_connector/default.nix
 
-diff --git a/pkgs/development/nim-packages/smtp/default.nix b/pkgs/development/nim-packages/smtp/default.nix
+diff --git a/pkgs/development/nim-packages/db_connector/default.nix b/pkgs/development/nim-packages/db_connector/default.nix
 new file mode 100644
-index 000000000000..b439e20bc243
+index 000000000000..287d6fd0552c
 --- /dev/null
-+++ b/pkgs/development/nim-packages/smtp/default.nix
-@@ -0,0 +1,18 @@
++++ b/pkgs/development/nim-packages/db_connector/default.nix
+@@ -0,0 +1,19 @@
 +{ lib, buildNimPackage, fetchFromGitHub }:
 +
 +buildNimPackage (final: prev: {
-+  pname = "smtp";
-+  version = "unstable-2023-03-04";
++  pname = "db_connector";
++  version = "unstable-2023-02-23";
 +  src = fetchFromGitHub {
 +    owner = "nim-lang";
-+    repo = "smtp";
-+    rev = "8013aa199dedd04905d46acf3484a232378de518";
-+    hash = "sha256-7jPykp79nAY1G0CSajyn6Jw/Ad+XCulBk9HjtKMPEQ4=";
++    repo = "db_connector";
++    rev = "e65693709dd042bc723c8f1d46cc528701f1c479";
++    hash = "sha256-g5X51VbES8OxR5m9WexK70Yo6S2PnroKLabj1cUu1P0=";
 +  };
++  doCheck = false; # tests only worked in the Nim sources
 +  meta = final.src.meta // {
-+    description = "SMTP client";
-+    homepage = "https://github.com/nim-lang/smtp";
++    description = "Unified db connector in Nim";
++    homepage = "https://github.com/nim-lang/db_connector";
 +    license = [ lib.licenses.mit ];
 +    maintainers = with lib.maintainers; [ ehmry ];
 +  };
 +})
 diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index 628da7adca6f..1cae7145347a 100644
+index 1cae7145347a..5527b9a75e58 100644
 --- a/pkgs/top-level/nim-packages.nix
 +++ b/pkgs/top-level/nim-packages.nix
-@@ -107,6 +107,8 @@ lib.makeScope newScope (self:
+@@ -31,6 +31,8 @@ lib.makeScope newScope (self:
  
-     nimraylib-now = callPackage ../development/nim-packages/nimraylib-now { };
+     coap = callPackage  ../development/nim-packages/coap { };
  
-+    smtp = callPackage ../development/nim-packages/smtp { };
++    db_connector = callPackage ../development/nim-packages/db_connector { };
 +
-     spry = callPackage ../development/nim-packages/spry { };
+     docopt = callPackage ../development/nim-packages/docopt { };
  
-     spryvm = callPackage ../development/nim-packages/spryvm { };
+     eris = callPackage ../development/nim-packages/eris { };
