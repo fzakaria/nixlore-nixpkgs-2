@@ -1,47 +1,39 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] vgm2x: 0.0.0-unstable-2023-05-10 -> 0.0.0-unstable-2023-08-27
-Date: Wed, 02 Aug 2023 11:44:01 +0000
-Message-ID: <246771.patch.08038ebd5450@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] libfmvoice: 0.0.0-unstable-2023-05-21 -> 0.0.0-unstable-2023-12-05
+Date: Wed, 02 Aug 2023 11:44:02 +0000
+Message-ID: <246771.patch.31dfe8bca047@nixpkgs.nixlore.dev>
 In-Reply-To: <246771@nixpkgs.nixlore.dev>
 References: <246771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246771/commits/08038ebd545060a813554d70e1b893412d80cf89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246771/commits/31dfe8bca0479e9df6ae72551a4bf7c7244f8886
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vg/vgm2x/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libfmvoice/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vg/vgm2x/package.nix b/pkgs/by-name/vg/vgm2x/package.nix
-index 8df1bf12f8d8..ff2fa28e7be7 100644
---- a/pkgs/by-name/vg/vgm2x/package.nix
-+++ b/pkgs/by-name/vg/vgm2x/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/li/libfmvoice/package.nix b/pkgs/by-name/li/libfmvoice/package.nix
+index b2f71ac50bdf..06284bfd5eaf 100644
+--- a/pkgs/by-name/li/libfmvoice/package.nix
++++ b/pkgs/by-name/li/libfmvoice/package.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "vgm2x";
--  version = "0.0.0-unstable-2023-05-10";
-+  version = "0.0.0-unstable-2023-08-27";
+   pname = "libfmvoice";
+-  version = "0.0.0-unstable-2023-05-21";
++  version = "0.0.0-unstable-2023-12-05";
  
    src = fetchFromGitHub {
      owner = "vampirefrog";
-     repo = "vgm2x";
--    rev = "c46c63c84d79aaa274f5259b5d7967181282cc0b";
--    hash = "sha256-Y5O82Y1882Dokz6tuEPqbkKvzoZbUiJlj6lFK9GCUuY=";
-+    rev = "5128055ab2b356e173b53e2afd31202a59505a39";
-+    hash = "sha256-DwDcSUdfOsDlajYtzg5xM5P9QPOqLp8b0sEpE18kfzA=";
+     repo = "libfmvoice";
+-    rev = "d4a2cd0ce0f934e511ef0bebbc060ba6e1b7f21f";
+-    hash = "sha256-GbwnXmCe/ktl4l/lAdYLg5eu49+hUwbHa61P93CQGh4=";
++    rev = "38b1a0c627ef66fcd9c672c215d2b9849163df12";
++    hash = "sha256-kXthY9TynIXNX9wmgn13vs4Mrrv/dmEr7zlWiKstjGk=";
    };
  
-   postPatch = ''
-@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "VGM file extraction tools";
-     homepage = "https://github.com/vampirefrog/vgm2x";
-     license = licenses.gpl3Only;
-+    mainProgram = "vgm2opm";
-     maintainers = with maintainers; [ OPNA2608 ];
-     platforms = platforms.all;
-   };
+   strictDeps = true;
