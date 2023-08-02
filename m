@@ -1,42 +1,161 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fahclient: 7.6.21 -> 8.1.18
-Date: Wed, 02 Aug 2023 18:20:15 +0000
-Message-ID: <246832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fahclient: 7.6.21 -> 8.1.18
+Date: Wed, 02 Aug 2023 18:20:16 +0000
+Message-ID: <246832.patch.3ff313cda176@nixpkgs.nixlore.dev>
+In-Reply-To: <246832@nixpkgs.nixlore.dev>
+References: <246832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246832/commits/3ff313cda17646fdd0b3d153c6e6d4868fdcce83
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Rebuild from source to work around the python2 issue.
-
-Weirdly, https://foldingathome.org/start-folding/?lng=en-US is stuck at v7.6.21.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Rebuild from source
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246832
-base-commit: ab9367eb5ba883d9144e558f2deb92285f97178e
+ .../computing/foldingathome/client.nix        |  4 +-
+ .../science/misc/foldingathome/client.nix     | 99 ++++++++++---------
+ 2 files changed, 57 insertions(+), 46 deletions(-)
+
+diff --git a/nixos/modules/services/computing/foldingathome/client.nix b/nixos/modules/services/computing/foldingathome/client.nix
+index 1229e5ac987e..a4e79fd1c141 100644
+--- a/nixos/modules/services/computing/foldingathome/client.nix
++++ b/nixos/modules/services/computing/foldingathome/client.nix
+@@ -63,7 +63,7 @@ in
+       default = [];
+       description = lib.mdDoc ''
+         Extra startup options for the FAHClient. Run
+-        `FAHClient --help` to find all the available options.
++        `fah-client --help` to find all the available options.
+       '';
+     };
+   };
+@@ -74,7 +74,7 @@ in
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       script = ''
+-        exec ${cfg.package}/bin/FAHClient ${lib.escapeShellArgs args}
++        exec ${lib.getExe cfg.package} ${lib.escapeShellArgs args}
+       '';
+       serviceConfig = {
+         DynamicUser = true;
+diff --git a/pkgs/applications/science/misc/foldingathome/client.nix b/pkgs/applications/science/misc/foldingathome/client.nix
+index c927df9a5491..cdc083a467d8 100644
+--- a/pkgs/applications/science/misc/foldingathome/client.nix
++++ b/pkgs/applications/science/misc/foldingathome/client.nix
+@@ -1,59 +1,70 @@
+-{ lib, stdenv
+-, autoPatchelfHook
+-, buildFHSEnv
+-, dpkg
+-, fetchurl
+-, gcc-unwrapped
+-, ocl-icd
+-, zlib
+-, extraPkgs ? []
++{ lib
++, stdenv
++, fetchFromGitHub
++, scons
++, openssl
+ }:
+ let
+-  majMin = lib.versions.majorMinor version;
+-  version = "7.6.21";
+-
+-  fahclient = stdenv.mkDerivation rec {
+-    inherit version;
+-    pname = "fahclient";
+-
+-    src = fetchurl {
+-      url = "https://download.foldingathome.org/releases/public/release/fahclient/debian-stable-64bit/v${majMin}/fahclient_${version}_amd64.deb";
+-      sha256 = "2827f05f1c311ee6c7eca294e4ffb856c81957e8f5bfc3113a0ed27bb463b094";
+-    };
+-
+-    nativeBuildInputs = [
+-      autoPatchelfHook
+-      dpkg
+-    ];
+-
+-    buildInputs = [
+-      gcc-unwrapped.lib
+-      zlib
+-    ];
+-
+-    unpackPhase = "dpkg-deb -x ${src} ./";
+-    installPhase = "cp -ar usr $out";
++  version = "8.1.18";
++
++  cbangSrc = fetchFromGitHub {
++    owner = "cauldrondevelopmentllc";
++    repo = "cbang";
++    rev = "bastet-v${version}";
++    hash = "sha256-G0rknVmZiyC4sRTOowFjf7EQ5peGf+HLPPcLWXXFlX4=";
++  };
++
++  fah-web-client-bastetSrc = fetchFromGitHub {
++    owner = "foldingathome";
++    repo = "fah-web-client-bastet";
++    rev = "v${version}";
++    hash = lib.fakeHash;
+   };
+ in
+-buildFHSEnv {
+-  name = fahclient.name;
++stdenv.mkDerivation {
++  pname = "fah-client";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "FoldingAtHome";
++    repo = "fah-client-bastet";
++    rev = "v${version}";
++    hash = "sha256-IgT/5NqCwN8N8OObjtASuT4IRb2EN4bdixxUdjiyddI=";
++  };
++
++  nativeBuildInputs = [ scons ];
++
++  buildInputs = [ openssl ];
++
++  postUnpack = ''
++    export CBANG_HOME=$NIX_BUILD_TOP/cbang
++
++    cp -r --no-preserve=mode ${cbangSrc} $CBANG_HOME
++  '';
++
++  preBuild = ''
++    scons -C $CBANG_HOME
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share/applications,share/feh-client}
++
++    cp fah-client $out/bin/fah-client
+ 
+-  targetPkgs = pkgs': [
+-    fahclient
+-    ocl-icd
+-  ] ++ extraPkgs;
++    cp install/lin/fah-client.desktop $out/share/applications/
++    cp -r images $out/share/feh-client/
+ 
+-  runScript = "/bin/FAHClient";
++    sed -e "s|Icon=.*|Icon=$out/share/feh-client/images/fahlogo.png|g" -i $out/share/applications/fah-client.desktop
+ 
+-  extraInstallCommands = ''
+-    mv $out/bin/$name $out/bin/FAHClient
++    runHook postInstall
+   '';
+ 
+   meta = {
+     description = "Folding@home client";
+     homepage = "https://foldingathome.org/";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
++    license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.zimbatm ];
+     platforms = [ "x86_64-linux" ];
+   };
