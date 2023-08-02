@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongodb_6 broken on unstable
-Date: Wed, 02 Aug 2023 15:06:43 +0000
-Message-ID: <244336.closed.1690988803@nixpkgs.nixlore.dev>
-In-Reply-To: <244336@nixpkgs.nixlore.dev>
-References: <244336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyradiomics: init at 3.1.0
+Date: Wed, 02 Aug 2023 16:57:25 +0000
+Message-ID: <244537.c1662594893@nixpkgs.nixlore.dev>
+In-Reply-To: <244537@nixpkgs.nixlore.dev>
+References: <244537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244336
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244537#issuecomment-1662594893
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2487
