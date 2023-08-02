@@ -1,18 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate
-Date: Wed, 02 Aug 2023 15:47:34 +0000
-Message-ID: <245388.c1662463072@nixpkgs.nixlore.dev>
-In-Reply-To: <245388@nixpkgs.nixlore.dev>
-References: <245388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfsUnstable: 2.1.12 -> 2.2.0-rc2
+Date: Wed, 02 Aug 2023 15:58:37 +0000
+Message-ID: <245330.c1662481957@nixpkgs.nixlore.dev>
+In-Reply-To: <245330@nixpkgs.nixlore.dev>
+References: <245330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245388#issuecomment-1662463072
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245330#issuecomment-1662481957
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OfBorg seems to be stuck? Pending eval for 20 hours.
-
-aarch64-darwin usually spends days bootstrapping.
-Whereas x86_64-darwin dies of timeout :)
+Superseded by #246163, we will probably merge #246300 first for now. Please reopen if you think I missed something.
