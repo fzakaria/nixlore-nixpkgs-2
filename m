@@ -1,25 +1,15 @@
-From: "bayazidbh" <bayazidbh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: whitesur-cursors
-Date: Wed, 02 Aug 2023 04:23:38 +0000
-Message-ID: <246708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Update JAX"
+Date: Wed, 02 Aug 2023 04:24:14 +0000
+Message-ID: <246697.merged.1690950254@nixpkgs.nixlore.dev>
+In-Reply-To: <246697@nixpkgs.nixlore.dev>
+References: <246697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246708
-X-GitHub-Login: bayazidbh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246697
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-WhiteSur cursors theme for linux desktops, to go with [whitesur-gtk-theme and whitesur-icon-theme](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=whitesur).
-
-**Metadata**
-
-* homepage URL: https://github.com/vinceliuice/WhiteSur-cursors
-* source URL: https://github.com/vinceliuice/WhiteSur-cursors
-* license: [GPL-3.0](https://github.com/vinceliuice/WhiteSur-cursors/blob/master/LICENSE)
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246708
+Merged into master as 60eecf3cde5943546c56233fe5c24de5d5c7dd2c.
