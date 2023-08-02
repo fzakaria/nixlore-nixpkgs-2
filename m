@@ -1,32 +1,17 @@
-From: "happysalada" <raphael@megzari.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fira-code-nerdfont: init
-Date: Wed, 02 Aug 2023 03:08:23 +0000
-Message-ID: <246694.patch.9a4b90c4d3ba@nixpkgs.nixlore.dev>
-In-Reply-To: <246694@nixpkgs.nixlore.dev>
-References: <246694@nixpkgs.nixlore.dev>
+Subject: Re: whipper: FileNotFoundError when using `whipper cd rip`
+Date: Wed, 02 Aug 2023 03:13:26 +0000
+Message-ID: <246675.c1661424557@nixpkgs.nixlore.dev>
+In-Reply-To: <246675@nixpkgs.nixlore.dev>
+References: <246675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246694/commits/9a4b90c4d3baa8076e7f301ddb505e5ea51c1827
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246675#issuecomment-1661424557
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Thanks; please try https://github.com/emilazy/nixpkgs/tree/cdrdao-fixes (patch: https://github.com/emilazy/nixpkgs/compare/9e1960bc196baf6881340d53dccb203a951745a2...cdrdao-fixes.diff).
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a9362c02dcf..061176701b63 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28975,6 +28975,9 @@ with pkgs;
- 
-   fira-code = callPackage ../data/fonts/fira-code { };
-   fira-code-symbols = callPackage ../data/fonts/fira-code/symbols.nix { };
-+  fira-code-nerdfont = nerdfonts.override {
-+    fonts = [ "FiraCode" ];
-+  };
- 
-   fira-go = callPackage ../data/fonts/fira-go { };
- 
+Sadly it seems like neither cdrdao nor whipper get very much upstream maintainer attention these days...
