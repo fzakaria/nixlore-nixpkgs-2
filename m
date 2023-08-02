@@ -1,39 +1,75 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catppuccin-sddm-corners: init at unstable-2023-02-17
-Date: Wed, 02 Aug 2023 15:46:20 +0000
-Message-ID: <246809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catppuccin-sddm-corners: init at unstable-2023-02-17
+Date: Wed, 02 Aug 2023 15:46:21 +0000
+Message-ID: <246809.patch.bc706c03a53c@nixpkgs.nixlore.dev>
+In-Reply-To: <246809@nixpkgs.nixlore.dev>
+References: <246809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246809/commits/bc706c03a53cddd95b4676df433332f4f7940711
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adding personal sddm qt theme.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246809
-base-commit: e372a1b62d8d1676841f93896370727fe81e2ade
+ .../catppuccin-sddm-corners/default.nix       | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/data/themes/catppuccin-sddm-corners/default.nix
+
+diff --git a/pkgs/data/themes/catppuccin-sddm-corners/default.nix b/pkgs/data/themes/catppuccin-sddm-corners/default.nix
+new file mode 100644
+index 000000000000..eca8bac5e498
+--- /dev/null
++++ b/pkgs/data/themes/catppuccin-sddm-corners/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "catppuccin-sddm-corners";
++  version = "unstable-2023-02-17";
++
++  src = fetchFromGitHub {
++    owner = "khaneliman";
++    repo = "catppuccin-sddm-corners";
++    rev = "7b7a86ee9a5a2905e7e6623d2af5922ce890ef79";
++    hash = "sha256-sTnt8RarNXz3RmYfmx4rD+nMlY8rr2n0EN3ntPzOurw=";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/share/sddm/themes/"
++    cp -r catppuccin/ "$out/share/sddm/themes/catppuccin-sddm-corners"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Soothing pastel theme for SDDM based on corners theme.";
++    homepage = "https://github.com/khaneliman/sddm-catppuccin-corners";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ khaneliman ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc48e816f647..b7d75565085a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -425,6 +425,8 @@ with pkgs;
+ 
+   catppuccin-plymouth = callPackage ../data/themes/catppuccin-plymouth { };
+ 
++  catppuccin-sddm-corners = callPackage ../data/themes/catppuccin-sddm-corners { };
++
+   btdu = callPackage ../tools/misc/btdu { };
+ 
+   ccal = callPackage ../tools/misc/ccal { };
