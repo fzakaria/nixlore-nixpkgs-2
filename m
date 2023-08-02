@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fastfetch: init at 1.12.2
-Date: Tue, 01 Aug 2023 23:47:04 +0000
-Message-ID: <241997.r1557979552@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 00:57:42 +0000
+Message-ID: <241997.c1661303894@nixpkgs.nixlore.dev>
 In-Reply-To: <241997@nixpkgs.nixlore.dev>
 References: <241997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241997#pullrequestreview-1557979552
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241997#issuecomment-1661303894
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1039
