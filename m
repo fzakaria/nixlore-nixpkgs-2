@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libblockdev: 3.0.1 -> 3.0.2
-Date: Wed, 02 Aug 2023 17:54:51 +0000
-Message-ID: <246802.merged.1690998891@nixpkgs.nixlore.dev>
-In-Reply-To: <246802@nixpkgs.nixlore.dev>
-References: <246802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] go_1_20: 1.20.6 -> 1.20.7
+Date: Wed, 02 Aug 2023 17:57:45 +0000
+Message-ID: <246825.merged.1690999065@nixpkgs.nixlore.dev>
+In-Reply-To: <246825@nixpkgs.nixlore.dev>
+References: <246825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246802
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246825
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e099d52450018207d6fb7b8bf418179fe0ee0495.
+Merged into staging-23.05 as 03822a427e84533bc339e7426d4ece4a9e51d241.
