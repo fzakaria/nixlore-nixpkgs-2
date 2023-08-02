@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctl: 1.97.0 -> 1.97.1
-Date: Wed, 02 Aug 2023 22:28:17 +0000
-Message-ID: <246865.patch.568186493d0e@nixpkgs.nixlore.dev>
-In-Reply-To: <246865@nixpkgs.nixlore.dev>
-References: <246865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] python310Packages.django_4: 4.2.3 -> 4.2.4
+Date: Wed, 02 Aug 2023 22:30:12 +0000
+Message-ID: <246824.c1663055172@nixpkgs.nixlore.dev>
+In-Reply-To: <246824@nixpkgs.nixlore.dev>
+References: <246824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246865/commits/568186493d0e6cdd84f6258eb5d18412a5d5da33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246824#issuecomment-1663055172
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/doctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 246824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-index 2cb364bab799..df318159d3f2 100644
---- a/pkgs/development/tools/doctl/default.nix
-+++ b/pkgs/development/tools/doctl/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "doctl";
--  version = "1.97.0";
-+  version = "1.97.1";
- 
-   vendorHash = null;
- 
-@@ -31,7 +31,7 @@ buildGoModule rec {
-     owner = "digitalocean";
-     repo = "doctl";
-     rev = "v${version}";
--    sha256 = "sha256-ii8j1SBG+dGIBzh5fekvVjHhpkQnL84b5yYz6fSYyvo=";
-+    sha256 = "sha256-qEoSq4sLobsYYdwR8vp5WpugeQdLbXDtBVBTAztxPkY=";
-   };
- 
-   meta = with lib; {
+  1 package marked as broken and skipped:
+
+- netbox_3_3
+
+  1 package failed to build:
+
+- tandoor-recipes
+
+  12 packages built:
+
+- healthchecks
+- netbox
+- paperless-ngx
+- peering-manager
+- python310Packages.django-admin-sortable2
+- python310Packages.django-admin-sortable2.dist
+- python310Packages.django_4
+- python310Packages.django_4.dist
+- python311Packages.django-admin-sortable2
+- python311Packages.django-admin-sortable2.dist
+- python311Packages.django_4
+- python311Packages.django_4.dist
