@@ -1,64 +1,49 @@
-From: "matthias-t" <matthias-t@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Albert not running natively on wayland
-Date: Wed, 02 Aug 2023 19:39:02 +0000
-Message-ID: <246841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/mautrix-whatsapp: init
+Date: Wed, 02 Aug 2023 19:41:07 +0000
+Message-ID: <246842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246841
-X-GitHub-Login: matthias-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246842
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Starting from 01e1c5bd408a6d5298a7c7c7f4ac983470b892ae the `albert` package will not run natively on Wayland anymore.
-```console
-$ albert
-12:00:00 [warn:qt.qpa.plugin] Could not find the Qt platform plugin "wayland" in ""
-…
-^C
-$ albert --platform wayland
-21:15:02 [warn:qt.qpa.plugin] Could not find the Qt platform plugin "wayland" in ""
-21:15:02 [fatal:default] This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+Hi,
 
-Available platform plugins are: vkkhrdisplay, offscreen, vnc, minimal, xcb, minimalegl, linuxfb, eglfs.
-  --  [(null)]
-Segmentation fault (core dumped)
-```
-When running without `--platform wayland`, on my machine the program will launch fine with some minor quirks, presumably using XCB and XWayland.
+there already exists two merge requests regarding init of mautrix-whatsapp:
 
-### Expected Behavior
+- https://github.com/NixOS/nixpkgs/pull/176025 seems abandoned since the original author does not reply anymore.
+- https://github.com/NixOS/nixpkgs/pull/187416 configuration does not match current configuration of mautrix-whatsapp regarding logging.
 
-The program should launch using the Wayland Qt platform plugin.
+I don't know what the canonical way of dealing with this situation is, but I would like to get a mautrix-whatsapp module introduced. That's why I did my best to pull together all suggestions from those two pull requests and also update them to be compatible with the current version of mautrix-whatsapp. Major changes were in the log configuration.
 
-### Steps To Reproduce
-Install `albert` and `sway` on the latest unstable channel.
-```nix
-programs.sway.enable = true;
-programs.sway.extraPackages = with pkgs; [ albert ];
-```
-Then open a `sway` session. Inside a terminal emulator, launch `albert`.
+I'm currently running this configuration successfully on my server.
 
-### Additional context
+## Description of changes
 
-Possibly because of upstream release [`v0.18.0`](https://github.com/albertlauncher/albert/blob/v0.18.0/CHANGELOG.md) updating to Qt6. However, adding `pkgs.qt6.qtwayland` to environment does not fix this issue.
+## Things done
 
-### Notify maintainers
-
-@Flakebi @ericsagnes @Synthetica9
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.6, NixOS, 23.11 (Tapir), 23.11pre509514.9e1960bc196b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos"`
- - channels(mth): `"nixpkgs"`
- - nixpkgs: `/home/mth/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/246841
+GitHub: https://github.com/NixOS/nixpkgs/pull/246842
+base-commit: e7993e5ea205266f4ea569947482d9f6100283e4
