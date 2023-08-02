@@ -1,15 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP: python3Packages.torch: migrate to setupCudaHook
-Date: Wed, 02 Aug 2023 12:25:27 +0000
-Message-ID: <245516.c1662117501@nixpkgs.nixlore.dev>
-In-Reply-To: <245516@nixpkgs.nixlore.dev>
-References: <245516@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 13:09:08 +0000
+Message-ID: <245516.rc1281882490@nixpkgs.nixlore.dev>
+In-Reply-To: <245516.rc1274768810@nixpkgs.nixlore.dev>
+References: <245516@nixpkgs.nixlore.dev> <245516.rc1274768810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245516#issuecomment-1662117501
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245516#discussion_r1281882490
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the logs, this torch revision seems to ignore cmake_cudatoolkit_root. Maybe the release is still using the legacy findcuda. I guess I'll just come back to this in 2 weeks
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -52,15 +52,9 @@
+> [...]
+>  
+> -assert cudaSupport -> stdenv.isLinux;
+> -assert cudaSupport -> (cudaPackages.cudaMajorVersion == "11");
+> -
+> -# confirm that cudatoolkits are sync'd across dependencies
+> -assert !(MPISupport && cudaSupport) || mpi.cudatoolkit == cudatoolkit;
+> -assert !cudaSupport || magma.cudaPackages.cudatoolkit == cudatoolkit;
+> +with cudaPackages;
+
+At least not with that big of a scope.
