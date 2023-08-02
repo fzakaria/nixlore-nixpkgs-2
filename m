@@ -1,27 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.txtai: init at 5.5.1
-Date: Wed, 02 Aug 2023 11:17:31 +0000
-Message-ID: <246489.rc1281763405@nixpkgs.nixlore.dev>
-In-Reply-To: <246489.rc1280524175@nixpkgs.nixlore.dev>
-References: <246489@nixpkgs.nixlore.dev> <246489.rc1280524175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: 1.21.0 -> 1.26.0
+Date: Wed, 02 Aug 2023 11:22:46 +0000
+Message-ID: <246409.merged.1690975366@nixpkgs.nixlore.dev>
+In-Reply-To: <246409@nixpkgs.nixlore.dev>
+References: <246409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246489#discussion_r1281763405
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246409
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +  model = [ onnx onnxruntime ];
-> +  pipeline-audio = [ onnx onnxruntime soundfile scipy ttstokenizer ];
-> +  pipeline-data = [ beautifulsoup4 nltk pandas tika ];
-> +  pipeline-image = [ imagehash pillow timm ];
-> +  pipeline-text = [ fasttext sentencepiece ];
-> +  pipeline-train = [ accelerate onnx onnxmltools onnxruntime ];
-> +  pipeline = pipeline-audio ++ pipeline-data ++ pipeline-image ++ pipeline-text ++ pipeline-train;
-> +  similarity = [
-
-since you feel strongly about this, I've made the change.
+Merged into master as c72342d2e260953979f400219653ff09b3a7c994.
