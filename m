@@ -1,43 +1,42 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "Icy-Thought" <icy-thought@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdlib: 1.8.10 -> 1.8.15
-Date: Wed, 02 Aug 2023 02:09:16 +0000
-Message-ID: <246685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdlib: 1.8.10 -> 1.8.15
+Date: Wed, 02 Aug 2023 02:09:17 +0000
+Message-ID: <246685.patch.c05bc37490b3@nixpkgs.nixlore.dev>
+In-Reply-To: <246685@nixpkgs.nixlore.dev>
+References: <246685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246685/commits/c05bc37490b3e8cefe4681575e8888ed33892e54
 X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updating to latest released version with the intention of having the latest version of the Emacs package `telega.el` work again.
-
-###### Changelog
-- https://github.com/tdlib/td/commit/2e5319ff360cd2d6dab638a7e0370fe959e4201b
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246685
-base-commit: 3a50cf5709775d98b097c12059d31ecc1255bcc3
+ pkgs/development/libraries/tdlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
+index 575d8f4c4e0c..9388fb65afb1 100644
+--- a/pkgs/development/libraries/tdlib/default.nix
++++ b/pkgs/development/libraries/tdlib/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tdlib";
+-  version = "1.8.10";
++  version = "1.8.15";
+ 
+   src = fetchFromGitHub {
+     owner = "tdlib";
+@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
+     # The tdlib authors do not set tags for minor versions, but
+     # external programs depending on tdlib constrain the minor
+     # version, hence we set a specific commit with a known version.
+-    rev = "93c42f6d7c1209937431469f80427d48907f1b8d";
+-    hash = "sha256-vdaVnC26txUBp8rlqx1CdLHlNlack3XXYdfFal1VLh4=";
++    rev = "2e5319ff360cd2d6dab638a7e0370fe959e4201b";
++    hash = "sha256-+pLg+VQdSknFGd24V7G5E/6WGBv0n30Fd18BwJhrKn0";
+   };
+ 
+   buildInputs = [ gperf openssl readline zlib ];
