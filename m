@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unpackerr: 0.11.2 -> 0.12.0
-Date: Wed, 02 Aug 2023 23:14:17 +0000
-Message-ID: <246871.patch.8245a4c8f2d6@nixpkgs.nixlore.dev>
-In-Reply-To: <246871@nixpkgs.nixlore.dev>
-References: <246871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.56.2 -> 2.56.3
+Date: Wed, 02 Aug 2023 23:16:46 +0000
+Message-ID: <246763.r1559959017@nixpkgs.nixlore.dev>
+In-Reply-To: <246763@nixpkgs.nixlore.dev>
+References: <246763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246871/commits/8245a4c8f2d6a9fc12aaa309f036abacdf437e85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246763#pullrequestreview-1559959017
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/unpackerr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/unpackerr/default.nix b/pkgs/servers/unpackerr/default.nix
-index 269faed8961b..140f4ddfa793 100644
---- a/pkgs/servers/unpackerr/default.nix
-+++ b/pkgs/servers/unpackerr/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "unpackerr";
--  version = "0.11.2";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "davidnewhall";
-     repo = "unpackerr";
-     rev = "v${version}";
--    sha256 = "sha256-Jxg1gaMTJ/BbL8TQfPcyt1hYnT/LcL4j+m+jSeh5QyA=";
-+    sha256 = "sha256-yMmn733j6k9r8I/lvVOZNL6o35eSPJZ5G8jw9xaJZRg=";
-   };
- 
--  vendorHash = "sha256-yXFIBWOF72nXmT8+OSvF1aKBhCMBloLmGTfvNbV9ir4=";
-+  vendorHash = "sha256-1VMeRB34JS9EwyGhPxFsRIgKaY6NyIMsa132PQKoPYY=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Cocoa WebKit ];
- 
+Built `gegl`, `imlib2`, `ffmpeg.override { withSvg = true; }`, `ffmpeg_6.override { withSvg = true; }`, `englightenment.efl`, `xfce.xfwm4`, `vips`, `imagemagick`, `gimp` on nixos x86_64. Built `gegl`, `imlib2`, `vips`, `imagemagick`, `gimp`, `ffmpeg.override { withSvg = true; }`, `ffmpeg_6.override { withSvg = true; }` on macos 10.15
+
+Built on aarch64-linux.
+
+(cherry-picked to master for testing)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
