@@ -1,15 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.23.0 -> 1.25.0
-Date: Wed, 02 Aug 2023 12:25:34 +0000
-Message-ID: <246729.merged.1690979134@nixpkgs.nixlore.dev>
-In-Reply-To: <246729@nixpkgs.nixlore.dev>
-References: <246729@nixpkgs.nixlore.dev>
+Subject: Package request: movfuscator
+Date: Wed, 02 Aug 2023 12:26:44 +0000
+Message-ID: <246778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246729
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246778
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 994acef06c5b3b0c1e523cff4cd895d7d1091d9b.
+**Project description**
+
+movcc is a C compiler which compiles programs into "mov" instructions.
+
+**Metadata**
+
+* homepage URL: <https://github.com/xoreaxeaxeax/movfuscator>
+* source URL: <https://github.com/xoreaxeaxeax/movfuscator>
+* license: bsd
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246778
