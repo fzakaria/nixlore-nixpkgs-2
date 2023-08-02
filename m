@@ -1,66 +1,67 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] {bambootracker,bambootracker-qt6}: Convert to finalAttrs, add updateScript
-Date: Wed, 02 Aug 2023 11:33:52 +0000
-Message-ID: <246769.patch.78187dc5e773@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] {bambootracker,bambootracker-qt6}: 0.6.1 -> 0.6.2
+Date: Wed, 02 Aug 2023 11:33:53 +0000
+Message-ID: <246769.patch.df0cb94e0f80@nixpkgs.nixlore.dev>
 In-Reply-To: <246769@nixpkgs.nixlore.dev>
 References: <246769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246769/commits/78187dc5e773960b20d3f1b3a9953056a8e2ae15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246769/commits/df0cb94e0f8071a59f4a2fdfb43544c1606f1b50
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/bambootracker/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/bambootracker/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/audio/bambootracker/default.nix b/pkgs/applications/audio/bambootracker/default.nix
-index 0cb33062bd0e..1f0addfbdc79 100644
+index 1f0addfbdc79..e805dd1f90cc 100644
 --- a/pkgs/applications/audio/bambootracker/default.nix
 +++ b/pkgs/applications/audio/bambootracker/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromGitHub
-+, gitUpdater
- , pkg-config
- , qmake
+@@ -7,6 +7,7 @@
  , qt5compat ? null
-@@ -13,14 +14,14 @@
+ , qtbase
+ , qttools
++, qtwayland
+ , rtaudio
+ , rtmidi
+ , wrapQtAppsHook
+@@ -16,14 +17,14 @@ assert lib.versionAtLeast qtbase.version "6.0" -> qt5compat != null;
  
- assert lib.versionAtLeast qtbase.version "6.0" -> qt5compat != null;
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "bambootracker";
-   version = "0.6.1";
+-  version = "0.6.1";
++  version = "0.6.2";
  
    src = fetchFromGitHub {
      owner = "BambooTracker";
      repo = "BambooTracker";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
+     rev = "v${finalAttrs.version}";
      fetchSubmodules = true;
-     hash = "sha256-Ymi1tjJCgStF0Rtseelq/YuTtBs2PrbF898TlbjyYUw=";
+-    hash = "sha256-Ymi1tjJCgStF0Rtseelq/YuTtBs2PrbF898TlbjyYUw=";
++    hash = "sha256-rn6PNxVsLEXz8q3nvMMhKV1/Woq2CxROf0qsQJykyUs=";
    };
-@@ -64,6 +65,12 @@ stdenv.mkDerivation rec {
-     wrapQtApp $out/Applications/BambooTracker.app/Contents/MacOS/BambooTracker
-   '';
  
-+  passthru = {
-+    updateScript = gitUpdater {
-+      rev-prefix = "v";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "A tracker for YM2608 (OPNA) which was used in NEC PC-8801/9801 series computers";
-     homepage = "https://bambootracker.github.io/BambooTracker/";
-@@ -71,4 +78,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.all;
-     maintainers = with maintainers; [ OPNA2608 ];
-   };
--}
-+})
+   postPatch = lib.optionalString (lib.versionAtLeast qtbase.version "6.0") ''
+@@ -42,14 +43,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     qtbase
+-    rtaudio
+     rtmidi
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    qtwayland
+   ] ++ lib.optionals (lib.versionAtLeast qtbase.version "6.0") [
+     qt5compat
+-  ];
++  ] ++ rtaudio.buildInputs;
+ 
+   qmakeFlags = [
+-    "CONFIG+=system_rtaudio"
++    # we don't have RtAudio 6 yet: https://github.com/NixOS/nixpkgs/pull/245075
++    # "CONFIG+=system_rtaudio"
+     "CONFIG+=system_rtmidi"
+   ];
+ 
