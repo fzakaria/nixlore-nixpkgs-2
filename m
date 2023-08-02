@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Wed, 02 Aug 2023 08:58:23 +0000
-Message-ID: <240498.rc1281610535@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 09:01:16 +0000
+Message-ID: <240498.rc1281614372@nixpkgs.nixlore.dev>
 In-Reply-To: <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
 References: <240498@nixpkgs.nixlore.dev> <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1281610535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1281614372
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -54,3 +54,52 @@ for your specific card(s).
 > [...]
 > +
-> +   ```bash
-> +   nix store prefetch-file --hash-type sha256 <link>
-> +   ```
+> +1. Include a new `cudaPackages_<major>_<minor>` package set in `pkgs/top-level/all-packages.nix`.
 > +
-> +4. Update `pkgs/development/compilers/cudatoolkit/versions.toml` to include the release.
+> +   - NOTE: Changing the default CUDA package set should occur in a separate PR, allowing time for additional testing.
 > +
-> +For CUDA redistributables:
+> +2. Successfully build the closure of the new package set, updating `pkgs/development/compilers/cudatoolkit/redist/overrides.nix` as needed. Below are some common failures:
+> +
+> +   - Unable to find headers when configuration or building: missing dependency on a `dev` output
 
-Sounds as if "cuda redistributables" are opposed to "cudatoolkit" from the previous paragraph. I'd move this paragraph up and start it with "the preferred way to package a new cudatoolkit release in nixpkgs is from the 'redistributable' components published at..."
+Maybe a weaker modality bc the error could in principle because of a new dependency introduced by nvidia, or some other reasons unrelated to the split outputs
