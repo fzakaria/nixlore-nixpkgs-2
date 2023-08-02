@@ -1,38 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.jsonmerge: run all tests
-Date: Wed, 02 Aug 2023 05:55:58 +0000
-Message-ID: <246718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.jsonmerge: run all tests
+Date: Wed, 02 Aug 2023 05:55:59 +0000
+Message-ID: <246718.patch.60a381a85f18@nixpkgs.nixlore.dev>
+In-Reply-To: <246718@nixpkgs.nixlore.dev>
+References: <246718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246718/commits/60a381a85f18b7f8cdc74ad2712196f948ab78e7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246718
-base-commit: 26f7e301327d1bf080d691978d2da368622ea19e
+ pkgs/development/python-modules/jsonmerge/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jsonmerge/default.nix b/pkgs/development/python-modules/jsonmerge/default.nix
+index 6d2c8b10108c..83275f54a9b4 100644
+--- a/pkgs/development/python-modules/jsonmerge/default.nix
++++ b/pkgs/development/python-modules/jsonmerge/default.nix
+@@ -9,6 +9,8 @@ buildPythonPackage rec {
+   pname = "jsonmerge";
+   version = "1.9.2";
+ 
++  format = "setuptools";
++
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-xDdX4BgLDhm3rkwTCtQqB8xYDDGRL2H0gj6Ory+jlKM=";
+@@ -18,11 +20,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  disabledTests = [
+-    # Fails with "Unresolvable JSON pointer"
+-    "test_local_reference_in_meta"
+-  ];
+-
+   meta = with lib; {
+     description = "Merge a series of JSON documents";
+     homepage = "https://github.com/avian2/jsonmerge";
