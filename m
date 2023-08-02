@@ -1,23 +1,36 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_postgresqlPackages.postgis:_enable_address=5Fst?= =?utf-8?q?andardizer,_fix_docs_ins=E2=80=A6?=
-Date: Wed, 02 Aug 2023 20:38:42 +0000
-Message-ID: <246657.rc1282396569@nixpkgs.nixlore.dev>
-In-Reply-To: <246657.rc1281432635@nixpkgs.nixlore.dev>
-References: <246657@nixpkgs.nixlore.dev> <246657.rc1281432635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-displays: init at 0.3.7
+Date: Wed, 02 Aug 2023 20:38:55 +0000
+Message-ID: <246788.rc1282396807@nixpkgs.nixlore.dev>
+In-Reply-To: <246788.patch.662712806f99@nixpkgs.nixlore.dev>
+References: <246788@nixpkgs.nixlore.dev> <246788.patch.662712806f99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246657#discussion_r1282396569
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246788#discussion_r1282396807
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-> @@ -24,7 +25,7 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-dOs1bj+F8UIzeRATNgiBtnSPeAgcxoj/nW8PZzp2LRM=";
->    };
->  
-> -  buildInputs = [ libxml2 postgresql geos proj gdal json_c protobufc ]
-> +  buildInputs = [ libxml2 postgresql geos proj gdal json_c protobufc pcre2.dev ]
+> diff --git a/pkgs/applications/misc/nwg-displays/default.nix b/pkgs/applications/misc/nwg-displays/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +, wrapGAppsHook
+> +, atk
+> +, gdk-pixbuf
+> +, gobject-introspection
+> +, gtk-layer-shell
+> +, gtk3
+> +, pango
+> +, python310Packages
 
-I wasn't sure either.. had to ask in matrix :D - `.dev` just brings in the libraries, while `pcre2` would bring in the bins too. I think for this case `.dev` is correct.
+```suggestion
+, atk
+, gdk-pixbuf
+, gobject-introspection
+, gtk-layer-shell
+, gtk3
+, pango
+, python310Packages
+, wrapGAppsHook
+```
