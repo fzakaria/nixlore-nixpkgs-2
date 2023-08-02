@@ -1,40 +1,98 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwg-displays: init at 0.3.7
-Date: Wed, 02 Aug 2023 14:09:51 +0000
-Message-ID: <246788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-displays: init at 0.3.7
+Date: Wed, 02 Aug 2023 14:09:52 +0000
+Message-ID: <246788.patch.662712806f99@nixpkgs.nixlore.dev>
+In-Reply-To: <246788@nixpkgs.nixlore.dev>
+References: <246788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246788/commits/662712806f997ead0176b3f797c2fb00ed9e35c6
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adding nwg-displays
-Closes: https://github.com/NixOS/nixpkgs/issues/240021
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246788
-base-commit: a98ba7fdae2112db87886f6d4aebced3956fee76
+ .../misc/nwg-displays/default.nix             | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/applications/misc/nwg-displays/default.nix
+
+diff --git a/pkgs/applications/misc/nwg-displays/default.nix b/pkgs/applications/misc/nwg-displays/default.nix
+new file mode 100644
+index 000000000000..56691d3ce14a
+--- /dev/null
++++ b/pkgs/applications/misc/nwg-displays/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, fetchFromGitHub
++, atk
++, gdk-pixbuf
++, gobject-introspection
++, gtk-layer-shell
++, gtk3
++, pango
++, python310Packages
++, wrapGAppsHook
++}:
++
++python310Packages.buildPythonApplication rec {
++  pname = "nwg-displays";
++  version = "0.3.7";
++
++  src = fetchFromGitHub {
++    owner = "nwg-piotr";
++    repo = "nwg-displays";
++    rev = "v${version}";
++    hash = "sha256-Y405ZeOSpc1aPKEzFdvlgJgpGAi9HUR+Hvx63uYdp88=";
++  };
++
++  nativeBuildInputs = [
++    gobject-introspection
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    gtk3
++  ];
++
++  propagatedBuildInputs = [
++    atk
++    gdk-pixbuf
++    gtk-layer-shell
++    pango
++    python310Packages.gst-python
++    python310Packages.i3ipc
++    python310Packages.pygobject3
++  ];
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}");
++  '';
++
++  # Upstream has no tests
++  doCheck = false;
++
++  meta = {
++    homepage = "https://github.com/nwg-piotr/nwg-displays";
++    description = "Output management utility for Sway and Hyprland";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc48e816f647..5878a2b9b2e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33670,6 +33670,8 @@ with pkgs;
+ 
+   nwg-bar = callPackage ../applications/misc/nwg-bar { };
+ 
++  nwg-displays = callPackage ../applications/misc/nwg-displays { };
++
+   nwg-dock = callPackage ../applications/misc/nwg-dock { };
+ 
+   nwg-dock-hyprland = callPackage ../applications/misc/nwg-dock-hyprland { };
