@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] edk2: backport OpenSSL 1.1.1t to the tree
-Date: Wed, 02 Aug 2023 20:36:39 +0000
-Message-ID: <244727.rc1282394827@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 20:46:32 +0000
+Message-ID: <244727.rc1282402899@nixpkgs.nixlore.dev>
 In-Reply-To: <244727.rc1281838633@nixpkgs.nixlore.dev>
 References: <244727@nixpkgs.nixlore.dev> <244727.rc1281838633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244727#discussion_r1282394827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244727#discussion_r1282402899
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # As the patch is too big for in-tree inclusion, we decided to web archive it
 > +      # and fetch it.
 
-My intuition is that excludes requires `a/something` or `b/something`, I can do it via filterdiff, but I cannot reproduce it with `excludes` because I don't know what the normalized patch look like.
+Thanks to a @ncfavier tip, I discovered I just needed to bust the SRI hash to get the exclusion right because of the classical phenomena.
