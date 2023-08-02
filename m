@@ -1,40 +1,66 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bambootracker, bambootracker-qt6: 0.6.1 -> 0.6.2
-Date: Wed, 02 Aug 2023 11:33:51 +0000
-Message-ID: <246769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {bambootracker,bambootracker-qt6}: Convert to finalAttrs, add updateScript
+Date: Wed, 02 Aug 2023 11:33:52 +0000
+Message-ID: <246769.patch.78187dc5e773@nixpkgs.nixlore.dev>
+In-Reply-To: <246769@nixpkgs.nixlore.dev>
+References: <246769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246769/commits/78187dc5e773960b20d3f1b3a9953056a8e2ae15
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Disabling system RtAudio, requires #245075.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246769
-base-commit: 305cb08b0d4f5da45b71388d48162dd61b628776
+ pkgs/applications/audio/bambootracker/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/bambootracker/default.nix b/pkgs/applications/audio/bambootracker/default.nix
+index 0cb33062bd0e..1f0addfbdc79 100644
+--- a/pkgs/applications/audio/bambootracker/default.nix
++++ b/pkgs/applications/audio/bambootracker/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, gitUpdater
+ , pkg-config
+ , qmake
+ , qt5compat ? null
+@@ -13,14 +14,14 @@
+ 
+ assert lib.versionAtLeast qtbase.version "6.0" -> qt5compat != null;
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "bambootracker";
+   version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "BambooTracker";
+     repo = "BambooTracker";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+     hash = "sha256-Ymi1tjJCgStF0Rtseelq/YuTtBs2PrbF898TlbjyYUw=";
+   };
+@@ -64,6 +65,12 @@ stdenv.mkDerivation rec {
+     wrapQtApp $out/Applications/BambooTracker.app/Contents/MacOS/BambooTracker
+   '';
+ 
++  passthru = {
++    updateScript = gitUpdater {
++      rev-prefix = "v";
++    };
++  };
++
+   meta = with lib; {
+     description = "A tracker for YM2608 (OPNA) which was used in NEC PC-8801/9801 series computers";
+     homepage = "https://bambootracker.github.io/BambooTracker/";
+@@ -71,4 +78,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.all;
+     maintainers = with maintainers; [ OPNA2608 ];
+   };
+-}
++})
