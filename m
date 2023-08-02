@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Switch to PyPA build, installer, and flit-core to build Python packages
-Date: Wed, 02 Aug 2023 13:50:20 +0000
-Message-ID: <245509.rc1281937588@nixpkgs.nixlore.dev>
-In-Reply-To: <245509.patch.567e7a11545b@nixpkgs.nixlore.dev>
-References: <245509@nixpkgs.nixlore.dev> <245509.patch.567e7a11545b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python310Packages.django: migrate to django_4
+Date: Wed, 02 Aug 2023 13:51:21 +0000
+Message-ID: <245436.c1662252820@nixpkgs.nixlore.dev>
+In-Reply-To: <245436@nixpkgs.nixlore.dev>
+References: <245436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509#discussion_r1281937588
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436#issuecomment-1662252820
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-> @@ -1,73 +1,36 @@
-> [...]
-> -      mv dist/${name} $out
-> -    '';
-> +  version = "68.0.0";
-> +  format = "pyproject";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pypa";
-> +    repo = pname;
+The default pattern to use django in nixpkgs is something like seen below, because it makes sure all reverse dependencies are also built against the relevant django version.
 
-```suggestion
-    repo = "setuptools";
+```nix
+  python = python3.override {
+    packageOverrides = self: super: {
+      django = super.django_4;
+    };
+  };
 ```
+
+I'm having a hard time recommending development against package versions we have in nixpkgs. We have no way to know of out-of-tree usage, and things will always only be tested against things we have in nixpkgs.
+
+We can certainly mention that snippet in the release notes.
