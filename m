@@ -1,17 +1,15 @@
-From: "khaled" <khaled@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jenkins package does not help me run jenkins
-Date: Wed, 02 Aug 2023 13:42:27 +0000
-Message-ID: <246780.c1662238692@nixpkgs.nixlore.dev>
-In-Reply-To: <246780@nixpkgs.nixlore.dev>
-References: <246780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: 0.13.0 -> 0.13.1
+Date: Wed, 02 Aug 2023 13:47:37 +0000
+Message-ID: <246737.merged.1690984057@nixpkgs.nixlore.dev>
+In-Reply-To: <246737@nixpkgs.nixlore.dev>
+References: <246737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246780#issuecomment-1662238692
-X-GitHub-Login: khaled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246737
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, if you're using NixOS, you can use the [Jenkins module](https://search.nixos.org/options?channel=23.05&from=0&size=50&sort=relevance&type=packages&query=services.jenkins).  This makes it as simple as adding `services.jenkins.enable = true;` to your config.
-
-If you're not using NixOS, the module still serves as a [good reference](https://github.com/NixOS/nixpkgs/blob/3338fc15d67bc4f3257697d5fd83df0cdc768e3c/nixos/modules/services/continuous-integration/jenkins/default.nix#L229) for how to use the package.
+Merged into master as bcd27e495e3fab072d5f1a781b67a40d2da17fd7.
