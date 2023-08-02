@@ -1,101 +1,38 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zip: fix build with clang 16
-Date: Wed, 02 Aug 2023 00:06:53 +0000
-Message-ID: <246670.patch.c407e3cbbaab@nixpkgs.nixlore.dev>
-In-Reply-To: <246670@nixpkgs.nixlore.dev>
-References: <246670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dask-awkward: 2023.6.3 -> 2023.8.0
+Date: Wed, 02 Aug 2023 00:11:08 +0000
+Message-ID: <246671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246670/commits/c407e3cbbaaba05db64c8e1ec929c75cfa4eba50
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246671
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix implicit declarations of `memset` and `open/closedir` resulting in
-incorrect feature detection and conflicts with libc headers.
----
- pkgs/tools/archivers/zip/default.nix          | 11 ++++++++--
- .../zip/fix-implicit-declarations.patch       | 21 +++++++++++++++++++
- .../archivers/zip/fix-memset-detection.patch  | 15 +++++++++++++
- 3 files changed, 45 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/tools/archivers/zip/fix-implicit-declarations.patch
- create mode 100644 pkgs/tools/archivers/zip/fix-memset-detection.patch
+## Description of changes
 
-diff --git a/pkgs/tools/archivers/zip/default.nix b/pkgs/tools/archivers/zip/default.nix
-index 82329537251e..75a7c81f3276 100644
---- a/pkgs/tools/archivers/zip/default.nix
-+++ b/pkgs/tools/archivers/zip/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     ];
-     sha256 = "0sb3h3067pzf3a7mlxn1hikpcjrsvycjcnj9hl9b1c3ykcgvps7h";
-   };
--  patchPhase = ''
-+  prePatch = ''
-     substituteInPlace unix/Makefile --replace 'CC = cc' ""
-   '';
- 
-@@ -26,7 +26,14 @@ stdenv.mkDerivation rec {
-     "INSTALL=cp"
-   ];
- 
--  patches = lib.optionals (enableNLS && !stdenv.isCygwin) [ ./natspec-gentoo.patch.bz2 ];
-+  patches = [
-+    # Trying to use `memset` without declaring it is flagged as an error with clang 16, causing
-+    # the `configure` script to incorrectly define `ZMEM`. That causes the build to fail due to
-+    # incompatible redeclarations of `memset`, `memcpy`, and `memcmp` in `zip.h`.
-+    ./fix-memset-detection.patch
-+    # Implicit declaration of `closedir` and `opendir` cause dirent detection to fail with clang 16.
-+    ./fix-implicit-declarations.patch
-+  ] ++ lib.optionals (enableNLS && !stdenv.isCygwin) [ ./natspec-gentoo.patch.bz2 ];
- 
-   buildInputs = lib.optional enableNLS libnatspec
-     ++ lib.optional stdenv.isCygwin libiconv;
-diff --git a/pkgs/tools/archivers/zip/fix-implicit-declarations.patch b/pkgs/tools/archivers/zip/fix-implicit-declarations.patch
-new file mode 100644
-index 000000000000..df19bf1722f9
---- /dev/null
-+++ b/pkgs/tools/archivers/zip/fix-implicit-declarations.patch
-@@ -0,0 +1,21 @@
-+--- a/unix/configure	2009-04-16 15:25:12.000000000 -0400
-++++ b/unix/configure	2023-05-30 15:18:33.670321348 -0400
-+@@ -408,7 +408,7 @@
-+ echo Check for errno declaration
-+ cat > conftest.c << _EOF_
-+ #include <errno.h>
-+-main()
-++int main()
-+ {
-+   errno = 0;
-+   return 0;
-+@@ -419,6 +419,8 @@
-+ 
-+ echo Check for directory libraries
-+ cat > conftest.c << _EOF_
-++#include <sys/types.h>
-++#include <dirent.h>
-+ int main() { return closedir(opendir(".")); }
-+ _EOF_
-+ 
-+
-diff --git a/pkgs/tools/archivers/zip/fix-memset-detection.patch b/pkgs/tools/archivers/zip/fix-memset-detection.patch
-new file mode 100644
-index 000000000000..55bda33a2573
---- /dev/null
-+++ b/pkgs/tools/archivers/zip/fix-memset-detection.patch
-@@ -0,0 +1,15 @@
-+diff -ur a/unix/configure b/unix/configure
-+--- a/unix/configure	2008-06-19 21:32:20.000000000 -0600
-++++ b/unix/configure	2023-07-11 10:02:57.809867694 -0600
-+@@ -519,7 +519,10 @@
-+ 
-+ 
-+ echo Check for memset
-+-echo "int main(){ char k; memset(&k,0,0); return 0; }" > conftest.c
-++cat > conftest.c << _EOF_
-++#include <string.h>
-++int main(){ char k; memset(&k,0,0); return 0; }
-++_EOF_
-+ $CC -o conftest conftest.c >/dev/null 2>/dev/null
-+ [ $? -ne 0 ] && CFLAGS="${CFLAGS} -DZMEM"
-+ 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246671
+base-commit: 5aeb601daec87e5cefb01b68266282d5072aed34
