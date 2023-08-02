@@ -1,33 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 6.23.0 -> 6.27.1
-Date: Wed, 02 Aug 2023 05:38:30 +0000
-Message-ID: <246717.patch.b3847f252f2d@nixpkgs.nixlore.dev>
-In-Reply-To: <246717@nixpkgs.nixlore.dev>
-References: <246717@nixpkgs.nixlore.dev>
+Subject: Re: Package request: act
+Date: Wed, 02 Aug 2023 05:39:04 +0000
+Message-ID: <246716.c1661525498@nixpkgs.nixlore.dev>
+In-Reply-To: <246716@nixpkgs.nixlore.dev>
+References: <246716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246717/commits/b3847f252f2d0a410314618100f4e382e28d32c8
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246716#issuecomment-1661525498
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index b150c2f9fbbf..ea1ab235fc46 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,8 +1,8 @@
- { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
-   signal-desktop = {
-     dir = "Signal";
--    version = "6.23.0";
--    hash = "sha256-WZe1fJ6H+h7QcXn+gR7OJ+KSOgd9NxTDLMs7UOFeq70=";
-+    version = "6.27.1";
-+    hash = "sha256-nEOt6bep6SqhAab8yD9NlRrDGU2IvZeOxSqPj2u1bio=";
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
+Oh, my bad. The package exists.
