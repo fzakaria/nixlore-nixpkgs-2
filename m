@@ -1,40 +1,77 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fmtoy: Update, init split-off projects
-Date: Wed, 02 Aug 2023 11:43:56 +0000
-Message-ID: <246771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] libfmvoice: init at 0.0.0-unstable-2023-05-21
+Date: Wed, 02 Aug 2023 11:43:57 +0000
+Message-ID: <246771.patch.7bb88994c146@nixpkgs.nixlore.dev>
+In-Reply-To: <246771@nixpkgs.nixlore.dev>
+References: <246771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246771/commits/7bb88994c146189d3caac37b049ab518ced4350f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #227539.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246771
-base-commit: de502c4d0ba96261e5de803e4d1d1925afd3e22f
+ pkgs/by-name/li/libfmvoice/package.nix | 52 ++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/li/libfmvoice/package.nix
+
+diff --git a/pkgs/by-name/li/libfmvoice/package.nix b/pkgs/by-name/li/libfmvoice/package.nix
+new file mode 100644
+index 000000000000..b2f71ac50bdf
+--- /dev/null
++++ b/pkgs/by-name/li/libfmvoice/package.nix
+@@ -0,0 +1,52 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, unstableGitUpdater
++, zlib
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libfmvoice";
++  version = "0.0.0-unstable-2023-05-21";
++
++  src = fetchFromGitHub {
++    owner = "vampirefrog";
++    repo = "libfmvoice";
++    rev = "d4a2cd0ce0f934e511ef0bebbc060ba6e1b7f21f";
++    hash = "sha256-GbwnXmCe/ktl4l/lAdYLg5eu49+hUwbHa61P93CQGh4=";
++  };
++
++  strictDeps = true;
++
++  enableParallelBuilding = true;
++
++  buildInputs = [
++    zlib
++  ];
++
++  buildFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    for prog in $(grep 'PROGS=' Makefile | cut -d'=' -f2); do
++      install -Dm755 $prog $out/bin/$prog
++    done
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = unstableGitUpdater { };
++  };
++
++  meta = with lib; {
++    description = "C library for loading, saving and converting FM sound chip voice files in various formats";
++    homepage = "https://github.com/vampirefrog/libfmvoice";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ OPNA2608 ];
++    platforms = platforms.all;
++  };
++})
