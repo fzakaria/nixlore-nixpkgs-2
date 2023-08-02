@@ -1,43 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vegeta: 12.10.0 -> 12.11.0
+Subject: [PATCH 1/1] librewolf-unwrapped: 115.0.2-2 -> 116.0-1
 Date: Wed, 02 Aug 2023 16:48:55 +0000
-Message-ID: <246817.patch.e50452a8583f@nixpkgs.nixlore.dev>
-In-Reply-To: <246817@nixpkgs.nixlore.dev>
-References: <246817@nixpkgs.nixlore.dev>
+Message-ID: <246818.patch.2c560367c3ba@nixpkgs.nixlore.dev>
+In-Reply-To: <246818@nixpkgs.nixlore.dev>
+References: <246818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246817/commits/e50452a8583fc6626ba0b56458c447b8634a393d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246818/commits/2c560367c3baa9c50f32884b0175ae31323d0a46
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/vegeta/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/librewolf/src.json             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/networking/vegeta/default.nix b/pkgs/tools/networking/vegeta/default.nix
-index 7fbb4127c086..17efa4336bf5 100644
---- a/pkgs/tools/networking/vegeta/default.nix
-+++ b/pkgs/tools/networking/vegeta/default.nix
-@@ -5,17 +5,17 @@
- 
- buildGoModule rec {
-   pname = "vegeta";
--  version = "12.10.0";
-+  version = "12.11.0";
-   rev = "e04d9c0df8177e8633bff4afe7b39c2f3a9e7dea";
- 
-   src = fetchFromGitHub {
-     owner = "tsenart";
-     repo = "vegeta";
-     rev = "v${version}";
--    sha256 = "sha256-lBJXMI/OVxgi4AqAFKE6cXLBagUZzUTRzvcJBr0Wh/c=";
-+    sha256 = "sha256-dqVwz4nc+QDD5M2ajLtnoEnvaka/n6KxqCvRH63Za4g=";
-   };
- 
--  vendorHash = "sha256-QWI2T1yJBATgCyGlR2dPbnBLn9KHQgfc30mPdMKzGsQ=";
-+  vendorHash = "sha256-Pq8MRfwYhgk5YWEmBisBrV2F7Ztn18MdpRFZ9r/1y7A=";
- 
-   subPackages = [ "." ];
- 
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index f903c31f8b96..2e364b5c7f74 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "115.0.2-2",
++  "packageVersion": "116.0-1",
+   "source": {
+-    "rev": "115.0.2-2",
+-    "sha256": "092fp608lcxrax391xc33dqgbxspkflvmkmhc4jmji2ij3my12jn"
++    "rev": "116.0-1",
++    "sha256": "1nah5a5l5ajyvy8aw4xdpdfs2s3ybfs5jw9c4qj9qczxdp541a66"
+   },
+   "firefox": {
+-    "version": "115.0.2",
+-    "sha512": "de6ce8a2512e862c69a7d5c557d6168498d0d40e9c4b54b775f81c444e863a64c43130d57b51b360db4224c34b64a93f3ad263441caee713243b97750ec1eb4b"
++    "version": "116.0",
++    "sha512": "4370c65a99bf8796524aca11ea8e99fa4f875176a5805ad49f35ae149080eb54be42e7eae84627e87e17b88b262649e48f3b30b317170ac7c208960200d1005d"
+   }
+ }
