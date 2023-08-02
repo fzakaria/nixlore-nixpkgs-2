@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode.fhs: won't start first time
-Date: Wed, 02 Aug 2023 21:39:46 +0000
-Message-ID: <246509.c1662998257@nixpkgs.nixlore.dev>
-In-Reply-To: <246509@nixpkgs.nixlore.dev>
-References: <246509@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `7cdce123`
+Date: Wed, 02 Aug 2023 21:46:23 +0000
+Message-ID: <246125.c1663011084@nixpkgs.nixlore.dev>
+In-Reply-To: <246125@nixpkgs.nixlore.dev>
+References: <246125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246509#issuecomment-1662998257
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246125#issuecomment-1663011084
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is anyone running into this issue when running their entire system and VSCode from `nixos-unstable`?
+@samuela Your comment doesn't touch the issue at hand. The same thing could happen with someone who's just away for a short time.
