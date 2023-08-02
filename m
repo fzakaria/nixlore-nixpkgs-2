@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python311Packages.notebook_6.5.2_=E2=86=92_?= =?utf-8?q?7.0.1?=
-Date: Wed, 02 Aug 2023 16:53:24 +0000
-Message-ID: <246725.c1662583314@nixpkgs.nixlore.dev>
-In-Reply-To: <246725@nixpkgs.nixlore.dev>
-References: <246725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libblockdev: 3.0.1 -> 3.0.2
+Date: Wed, 02 Aug 2023 16:59:59 +0000
+Message-ID: <246802.r1559473862@nixpkgs.nixlore.dev>
+In-Reply-To: <246802@nixpkgs.nixlore.dev>
+References: <246802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246725#issuecomment-1662583314
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246802#pullrequestreview-1559473862
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KiruyaMomochi Would you like to be a member of the jupyter maintainer team?
+Approved.
+
+LGTM !
+
+I pushed a commit to use `finalAttrs` pattern and to pass the file in `nixpkgs-fmt`.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
