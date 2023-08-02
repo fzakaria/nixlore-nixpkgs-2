@@ -1,17 +1,17 @@
-From: "felipelalli" <felipelalli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: Bluetooth not working (seems to be a bluez issue)
-Date: Sun, 23 Jul 2023 13:25:39 +0000
-Message-ID: <170573.c1646840538@nixpkgs.nixlore.dev>
-In-Reply-To: <170573@nixpkgs.nixlore.dev>
-References: <170573@nixpkgs.nixlore.dev>
+Subject: Re: Document how to work around dynamic linking problems caused by glibc updates
+Date: Wed, 02 Aug 2023 19:01:27 +0000
+Message-ID: <170897.c1662806168@nixpkgs.nixlore.dev>
+In-Reply-To: <170897@nixpkgs.nixlore.dev>
+References: <170897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170573#issuecomment-1646840538
-X-GitHub-Login: felipelalli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170897#issuecomment-1662806168
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have got the same error a few days ago, when reinstall my laptop in nixos-unstable channel. But it was easy to fix, Run `sudo install -dm700 /var/lib/bluetooth` and restart then it works. Maybe related with **systemd**. @dasJ
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Hi! Thank you, I am back from the future (July 2023) to say that after my first reboot on a fresh install I had the same issue and this fixed to me. Thx.
+https://discourse.nixos.org/t/buildfhsuserenv-creates-a-small-root-directory/31220/1
