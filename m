@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-credential-helpers: 0.7.0 -> 0.8.0
-Date: Wed, 02 Aug 2023 10:01:30 +0000
-Message-ID: <246752.patch.e1713a15783b@nixpkgs.nixlore.dev>
-In-Reply-To: <246752@nixpkgs.nixlore.dev>
-References: <246752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 6.23.0 -> 6.27.1
+Date: Wed, 02 Aug 2023 10:02:37 +0000
+Message-ID: <246717.r1558661823@nixpkgs.nixlore.dev>
+In-Reply-To: <246717@nixpkgs.nixlore.dev>
+References: <246717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246752/commits/e1713a15783b05d4da13aab27de48076dbb1d7d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246717#pullrequestreview-1558661823
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/docker-credential-helpers/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/admin/docker-credential-helpers/default.nix b/pkgs/tools/admin/docker-credential-helpers/default.nix
-index 7859145dfdd1..151da67fe91f 100644
---- a/pkgs/tools/admin/docker-credential-helpers/default.nix
-+++ b/pkgs/tools/admin/docker-credential-helpers/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "docker-credential-helpers";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KtDWrtd88s4Al3iWxIYE+YlhZTzf8/YDVYE2AwxH8ho=";
-+    sha256 = "sha256-3zWlYW+2LA/JK/lv/OTzMlF2HlQPID0WYks0dQrP3GY=";
-   };
- 
--  vendorSha256 = null;
-+  vendorHash = null;
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
- 
+Looks good to me and runs fine.
+
+---
+
+Result of `nixpkgs-review pr 246717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signal-desktop
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>
