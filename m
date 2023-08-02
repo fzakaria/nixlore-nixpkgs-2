@@ -1,41 +1,43 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "Mika Tammi" <mika.tammi@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/49] python3Packages.gst-python: 1.22.4 -> 1.22.5
-Date: Wed, 02 Aug 2023 18:17:29 +0000
-Message-ID: <246831.patch.6a69b03aa4df@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/49] libjack2: fix cross compilation
+Date: Wed, 02 Aug 2023 18:17:30 +0000
+Message-ID: <246831.patch.ae9dd64489ec@nixpkgs.nixlore.dev>
 In-Reply-To: <246831@nixpkgs.nixlore.dev>
 References: <246831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246831/commits/6a69b03aa4df442472eaf3f707e2beb2bd9410ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246831/commits/ae9dd64489ecf1bff24155200ff977b79389cf70
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 98024703773fd539b50423deb13b987335ac202a)
+Signed-off-by: Mika Tammi <mika.tammi@unikie.com>
+(cherry picked from commit 69d67d04e1410bbb1e084bbf9a29797faabdc8f8)
 ---
- pkgs/development/python-modules/gst-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/jackaudio/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index 9814e11ff7e5..efa4fba8513a 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
+index 536c654f0be7..1f91ff32d277 100644
+--- a/pkgs/misc/jackaudio/default.nix
++++ b/pkgs/misc/jackaudio/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, python3Packages, makeWrapper
+-, bash, libsamplerate, libsndfile, readline, eigen, celt
++, libsamplerate, libsndfile, readline, eigen, celt
+ , wafHook
+ # Darwin Dependencies
+ , aften, AudioUnit, CoreAudio, libobjc, Accelerate
+@@ -44,9 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+     aften AudioUnit CoreAudio Accelerate libobjc
+   ];
  
- buildPythonPackage rec {
-   pname = "gst-python";
--  version = "1.22.4";
-+  version = "1.22.5";
+-  prePatch = ''
+-    substituteInPlace svnversion_regenerate.sh \
+-        --replace /bin/bash ${bash}/bin/bash
++  postPatch = ''
++    patchShebangs --build svnversion_regenerate.sh
+   '';
  
-   format = "other";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-python/${pname}-${version}.tar.xz";
--    hash = "sha256-4TAtzA8kUbZDgNzA3TuCc1eV6JUdyBLZONi6kfOIFj4=";
-+    hash = "sha256-vwUjJBXPYBgUKuUd07iXu3NDJoe1zheGv0btximM5bA=";
-   };
- 
-   # Python 2.x is not supported.
+   dontAddWafCrossFlags = true;
