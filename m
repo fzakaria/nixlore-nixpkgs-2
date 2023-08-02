@@ -1,19 +1,23 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Tue, 01 Aug 2023 20:06:42 +0000
-Message-ID: <240498.c1661005521@nixpkgs.nixlore.dev>
-In-Reply-To: <240498@nixpkgs.nixlore.dev>
-References: <240498@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 08:48:24 +0000
+Message-ID: <240498.rc1281597647@nixpkgs.nixlore.dev>
+In-Reply-To: <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
+References: <240498@nixpkgs.nixlore.dev> <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#issuecomment-1661005521
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1281597647
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In terms of completeness, I think it's about ready to merge as of today since the diff-minimizing changes and addition of docs.
+> diff --git a/pkgs/development/compilers/cudatoolkit/hooks/nvcc-setup-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/nvcc-setup-hook.sh
+> @@ -2,4 +2,4 @@
+>  
+>  # CMake's enable_language(CUDA) runs a compiler test and it doesn't account for
+>  # CUDAToolkit_ROOT. We have to help it locate libcudart
+> -export NVCC_APPEND_FLAGS+=" -L@cudartRoot@/lib -I@cudartRoot@/include"
+> +export NVCC_APPEND_FLAGS+=" -L@cudartRootLib@/lib -L@cudartRootStatic@/lib -I@cudartRootInclude@/include"
 
-@SomeoneSerge I know you're bandwidth limited at the moment; would you be interested in taking a look at `doc/languages-frameworks/cuda.section.md` to tell me if those changes look okay?
-
-@samuela do you have the bandwidth to review this at some point over the next few weeks?
+Maybe just cudartLib, cudartStatic. I only named it root because I thought about a merged "prefix" directory
