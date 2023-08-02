@@ -1,40 +1,40 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] wlr-protocols: 2021-11-01 -> 2022-09-05
-Date: Wed, 02 Aug 2023 17:27:07 +0000
-Message-ID: <246826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wlr-protocols: 2021-11-01 -> 2022-09-05
+Date: Wed, 02 Aug 2023 17:27:08 +0000
+Message-ID: <246826.patch.b53f0e17ab17@nixpkgs.nixlore.dev>
+In-Reply-To: <246826@nixpkgs.nixlore.dev>
+References: <246826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246826/commits/b53f0e17ab17fae56c02d34255b0c09e052626a7
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backporting #240148 so I can also backport the wayland backend for `drawterm`. Quick greps of the tree show that only `wl-mirror` and `wl-gammactl` are users of this package. I have built both of them from this branch and ensured functionality.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246826
-base-commit: 333c06d0affd30db1a70f2658102597b92bad593
+ pkgs/development/libraries/wlroots/protocols.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
+index d2ff39d7d574..87234d208da3 100644
+--- a/pkgs/development/libraries/wlroots/protocols.nix
++++ b/pkgs/development/libraries/wlroots/protocols.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wlr-protocols";
+-  version = "unstable-2021-11-01";
++  version = "unstable-2022-09-05";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "wlroots";
+     repo = "wlr-protocols";
+-    rev = "d998ee6fc64ea7e066014023653d1271b7702c09";
+-    sha256 = "1vw8b10d1pwsj6f4sr3imvwsy55d3435sp068sj4hdszkxc6axsr";
++    rev = "4264185db3b7e961e7f157e1cc4fd0ab75137568";
++    sha256 = "Ztc07RLg+BZPondP/r6Jo3Fw1QY/z1QsFvdEuOqQshA=";
+   };
+ 
+   strictDeps = true;
