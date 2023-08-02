@@ -1,40 +1,61 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mpv: 1.0.1 -> 1.0.4
-Date: Wed, 02 Aug 2023 13:48:19 +0000
-Message-ID: <246785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mpv: 1.0.1 -> 1.0.4
+Date: Wed, 02 Aug 2023 13:48:20 +0000
+Message-ID: <246785.patch.076a0b1eebe7@nixpkgs.nixlore.dev>
+In-Reply-To: <246785@nixpkgs.nixlore.dev>
+References: <246785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246785/commits/076a0b1eebe75d7acbe2fa319d7b470c51943999
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes: https://github.com/jaseg/python-mpv/compare/v1.0.1...v1.0.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246785
-base-commit: bcd27e495e3fab072d5f1a781b67a40d2da17fd7
+ pkgs/development/python-modules/mpv/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mpv/default.nix b/pkgs/development/python-modules/mpv/default.nix
+index c79842de3db9..c956bb90aa8f 100644
+--- a/pkgs/development/python-modules/mpv/default.nix
++++ b/pkgs/development/python-modules/mpv/default.nix
+@@ -1,19 +1,27 @@
+-{ lib, stdenv, buildPythonPackage, fetchFromGitHub, python, isPy27
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchFromGitHub
+ , mpv
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mpv";
+-  version = "1.0.1";
+-  disabled = isPy27;
++  version = "1.0.4";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "jaseg";
+     repo = "python-mpv";
+     rev = "v${version}";
+-    hash = "sha256-UCJ1PknnWQiFciTEMxTUqDzz0Z8HEWycLuQqYeyQhoM=";
++    hash = "sha256-qP5Biw4sTLioAhmMZX+Pemue2PWc3N7afAe38dwJv3U=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   buildInputs = [ mpv ];
+ 
+   postPatch = ''
+@@ -30,5 +38,6 @@ buildPythonPackage rec {
+     description = "A python interface to the mpv media player";
+     homepage = "https://github.com/jaseg/python-mpv";
+     license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ onny ];
+   };
+ }
