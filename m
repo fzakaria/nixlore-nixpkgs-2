@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-policy-agent: 0.54.0 -> 0.55.0
-Date: Wed, 02 Aug 2023 00:56:32 +0000
-Message-ID: <246678.patch.bab1e1d7aa98@nixpkgs.nixlore.dev>
-In-Reply-To: <246678@nixpkgs.nixlore.dev>
-References: <246678@nixpkgs.nixlore.dev>
+Subject: Re: whipper: FileNotFoundError when using `whipper cd rip`
+Date: Wed, 02 Aug 2023 01:04:10 +0000
+Message-ID: <246675.c1661308778@nixpkgs.nixlore.dev>
+In-Reply-To: <246675@nixpkgs.nixlore.dev>
+References: <246675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246678/commits/bab1e1d7aa9862b85081c660e8ad3ed494e371ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246675#issuecomment-1661308778
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/open-policy-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-index e83782cb7e3d..7b7da31ad1de 100644
---- a/pkgs/development/tools/open-policy-agent/default.nix
-+++ b/pkgs/development/tools/open-policy-agent/default.nix
-@@ -11,13 +11,13 @@ assert enableWasmEval && stdenv.isDarwin -> builtins.throw "building with wasm o
- 
- buildGoModule rec {
-   pname = "open-policy-agent";
--  version = "0.54.0";
-+  version = "0.55.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa";
-     rev = "v${version}";
--    hash = "sha256-sMJ+mf6AR4qTx+nXk18ElFiPfymf/ZEoBJDZLGWtPUI=";
-+    hash = "sha256-piQ8Cig2zG6UhzVbiDCTruAXNis8P5HUja4xiiol9jA=";
-   };
-   vendorHash = null;
- 
+It's hard to imagine how this specific error could be related to an encoding issue... both of your links point to the same place, do you have a link to the fix you're talking about?
