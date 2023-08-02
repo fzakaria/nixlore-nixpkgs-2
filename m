@@ -1,13 +1,13 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cockroachdb-bin: init at 23.1.7
-Date: Wed, 02 Aug 2023 13:16:07 +0000
-Message-ID: <240683.rc1281890888@nixpkgs.nixlore.dev>
-In-Reply-To: <240683.patch.a8b0580c84e4@nixpkgs.nixlore.dev>
-References: <240683@nixpkgs.nixlore.dev> <240683.patch.a8b0580c84e4@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 14:25:45 +0000
+Message-ID: <240683.rc1281986322@nixpkgs.nixlore.dev>
+In-Reply-To: <240683.rc1281890888@nixpkgs.nixlore.dev>
+References: <240683@nixpkgs.nixlore.dev> <240683.rc1281890888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240683#discussion_r1281890888
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240683#discussion_r1281986322
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  name = "cockroachdb-${version}";
 > +  name = "cockroachdb";
 
-@wegank Why did you drop version from the name?
+It doesn't seem very intuitive to me that the program name should contain the version. Would you like me to revert the change?
