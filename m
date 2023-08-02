@@ -1,15 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "orowith2os" <orowith2os@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongodb: 4.0, 4.2, 4.4 and 5.0 broken at master
-Date: Sun, 23 Jul 2023 22:28:05 +0000
-Message-ID: <171928.c1646975585@nixpkgs.nixlore.dev>
-In-Reply-To: <171928@nixpkgs.nixlore.dev>
-References: <171928@nixpkgs.nixlore.dev>
+Subject: Re: noto-fonts-cjk: does not display correctly since #166600
+Date: Wed, 02 Aug 2023 14:30:46 +0000
+Message-ID: <171976.c1662321011@nixpkgs.nixlore.dev>
+In-Reply-To: <171976@nixpkgs.nixlore.dev>
+References: <171976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171928#issuecomment-1646975585
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171976#issuecomment-1662321011
+X-GitHub-Login: orowith2os
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In October it builded. Maybe another regression (since it is non free hydra doesn't check it) just open a new issue (if none is already open)
+Discord stable now uses modern electron, and it sounds like the issue is fixed there? Would like to close this if it's confirmed to be fixed on your end @ckiee
