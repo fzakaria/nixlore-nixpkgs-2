@@ -1,88 +1,83 @@
-From: "Alexandre Acebedo" <alexandre@acebedo.fr>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rambox: fix libindicator and screensharing, add wayland support
+Subject: [PATCH 1/1] grafana-agent: build and embed flow mode web ui
 Date: Wed, 02 Aug 2023 21:21:45 +0000
-Message-ID: <246852.patch.a06e8f4d3bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <246852@nixpkgs.nixlore.dev>
-References: <246852@nixpkgs.nixlore.dev>
+Message-ID: <246853.patch.cc4dcc08be45@nixpkgs.nixlore.dev>
+In-Reply-To: <246853@nixpkgs.nixlore.dev>
+References: <246853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246852/commits/a06e8f4d3bb2ae187171c26025d5d4b0a4f72cea
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246853/commits/cc4dcc08be45ee7889e99a4015a6523e641e6e65
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/rambox/default.nix     | 54 +++++++++++++++----
- 1 file changed, 43 insertions(+), 11 deletions(-)
+ .../monitoring/grafana-agent/default.nix      | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-index 4062911bd775..eee5da57b428 100644
---- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-@@ -1,6 +1,18 @@
--{ appimageTools, lib, fetchurl, makeDesktopItem }:
-+{ lib
-+, stdenv
-+, appimageTools
-+, fetchurl
-+, makeWrapper
-+, makeDesktopItem
-+, alsa-utils
-+, electron
-+, libappindicator-gtk3
-+, libdrm
-+, libpulseaudio
-+, pipewire
-+}:
+diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
+index 3859c2df5965..f6f7e3bcbbfb 100644
+--- a/pkgs/servers/monitoring/grafana-agent/default.nix
++++ b/pkgs/servers/monitoring/grafana-agent/default.nix
+@@ -1,11 +1,15 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, fetchYarnDeps
++, fixup_yarn_lock
+ , grafana-agent
+ , nixosTests
++, nodejs
+ , stdenv
+ , systemd
+ , testers
++, yarn
+ }:
  
--let
-+stdenv.mkDerivation rec {
-   pname = "rambox";
-   version = "2.1.5";
+ buildGoModule rec {
+@@ -22,6 +26,11 @@ buildGoModule rec {
+   vendorHash = "sha256-MqUkGKOzx8Qo9xbD9GdUryVwKjpVUOXFo2x0/2uz8Uk=";
+   proxyVendor = true; # darwin/linux hash mismatch
  
-@@ -20,15 +32,35 @@ let
-   appimageContents = appimageTools.extractType2 {
-     inherit pname version src;
-   };
--in
--appimageTools.wrapType2 {
--  inherit pname version src;
--
--  extraInstallCommands = ''
--    mkdir -p $out/share/applications $out/share/icons/hicolor/256x256/apps
--    ln -sf rambox-${version} $out/bin/${pname}
--    install -Dm644 ${appimageContents}/usr/share/icons/hicolor/256x256/apps/rambox*.png $out/share/icons/hicolor/256x256/apps/${pname}.png
--    install -Dm644 ${desktopItem}/share/applications/* $out/share/applications
++  frontendYarnOfflineCache = fetchYarnDeps {
++    yarnLock = src + "/web/ui/yarn.lock";
++    hash = "sha256-xJEPubIDjlZQL70UGha1MHbeek6KFPaxZGb5IRgMlTA=";
++  };
 +
-+  dontUnpack = true;
-+  dontConfigure = true;
-+  dontBuild = true;
+   ldflags = let
+     prefix = "github.com/grafana/agent/pkg/build";
+   in [
+@@ -34,7 +43,10 @@ buildGoModule rec {
+     "-X ${prefix}.BuildDate=1980-01-01T00:00:00Z"
+   ];
+ 
++  nativeBuildInputs = [ fixup_yarn_lock nodejs yarn ];
 +
-+  nativeBuildInputs = [ makeWrapper ];
+   tags = [
++    "builtinassets"
+     "nonetwork"
+     "nodocker"
+     "promtail_journal_enabled"
+@@ -43,8 +55,21 @@ buildGoModule rec {
+   subPackages = [
+     "cmd/grafana-agent"
+     "cmd/grafana-agentctl"
++    "web/ui"
+   ];
+ 
++  preBuild = ''
++    export HOME="$TMPDIR"
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/${pname} $out/share/applications
-+    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
-+    cp -a ${appimageContents}/usr/share/icons $out/share
-+    cp -a ${appimageContents}/rambox.desktop $out/share/applications/${pname}.desktop
-+
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace 'Exec=AppRun' 'Exec=${pname}'
-+
-+    runHook postInstall
++    pushd web/ui
++    fixup_yarn_lock yarn.lock
++    yarn config --offline set yarn-offline-mirror $frontendYarnOfflineCache
++    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
++    patchShebangs node_modules
++    yarn --offline run build
++    popd
 +  '';
 +
-+  postFixup = ''
-+    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
-+      --add-flags $out/share/${pname}/resources/app.asar \
-+       ${lib.optionalString stdenv.isLinux ''
-+        --prefix PATH : ${lib.makeBinPath [ alsa-utils ]} \
-+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ stdenv.cc.cc libappindicator-gtk3 libdrm libpulseaudio pipewire ]} \
-+      ''} \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-   '';
- 
-   meta = with lib; {
+   # uses go-systemd, which uses libsystemd headers
+   # https://github.com/coreos/go-systemd/issues/351
+   env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isLinux [ "-I${lib.getDev systemd}/include" ]);
