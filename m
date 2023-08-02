@@ -1,61 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/38] python310Packages.aiounifi: 49 -> 50
-Date: Wed, 02 Aug 2023 19:00:02 +0000
-Message-ID: <246836.patch.0141dae87bd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/38] python310Packages.androidtvremote2: 0.0.12 -> 0.0.13
+Date: Wed, 02 Aug 2023 19:00:03 +0000
+Message-ID: <246836.patch.96347951d05c@nixpkgs.nixlore.dev>
 In-Reply-To: <246836@nixpkgs.nixlore.dev>
 References: <246836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/0141dae87bd1cd49f9a87e9434690f13bf296a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/96347951d05c09260ce49bf582d2ed7019b9e62c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kane610/aiounifi/releases/tag/v50
+https://github.com/tronikos/androidtvremote2/releases/tag/v0.0.13
 ---
- pkgs/development/python-modules/aiounifi/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/androidtvremote2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index 70f1690a2e85..9798938070c3 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , aiohttp
- , aioresponses
-+, async-timeout
- , buildPythonPackage
- , fetchFromGitHub
- , orjson
-@@ -8,11 +9,12 @@
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, segno
- }:
+diff --git a/pkgs/development/python-modules/androidtvremote2/default.nix b/pkgs/development/python-modules/androidtvremote2/default.nix
+index 04ef1cfa0197..9640906d169f 100644
+--- a/pkgs/development/python-modules/androidtvremote2/default.nix
++++ b/pkgs/development/python-modules/androidtvremote2/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "49";
-+  version = "50";
-   format = "setuptools";
+   pname = "androidtvremote2";
+-  version = "0.0.12";
++  version = "0.0.13";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -21,12 +23,14 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = pname;
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "tronikos";
+     repo = "androidtvremote2";
      rev = "refs/tags/v${version}";
--    hash = "sha256-GZ++R8NUhpUQbeNhavWnIhk1AuPnEAAHRq9ZYdeHFDc=";
-+    hash = "sha256-ydSKXydtOJaAI2PCPX+8jh4w9otX64Lj7QwbasTdWf0=";
+-    hash = "sha256-A/1zNBrYo9oPAVexq/W2G9mqBeTsUvF5/T2db6g9AGk=";
++    hash = "sha256-+9VVUIvM//Fxv1a/+PAKWSQE8/TgBZzeTisgMqj6KPU=";
    };
  
-   propagatedBuildInputs = [
-     aiohttp
-+    async-timeout
-     orjson
-+    segno
-   ];
- 
-   nativeCheckInputs = [
+   nativeBuildInputs = [
