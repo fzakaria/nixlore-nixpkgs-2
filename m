@@ -1,45 +1,47 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] librsvg: 2.55.1 -> 2.55.3
-Date: Wed, 02 Aug 2023 21:53:12 +0000
-Message-ID: <246860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librsvg: 2.55.1 -> 2.55.3
+Date: Wed, 02 Aug 2023 21:53:13 +0000
+Message-ID: <246860.patch.9c26c053d74c@nixpkgs.nixlore.dev>
+In-Reply-To: <246860@nixpkgs.nixlore.dev>
+References: <246860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246860/commits/9c26c053d74cd9334128b28fa7342c533ffdadd0
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-38633
-
-See #246763 for unstable.
-
-Built `gegl`, `imlib2`, `ffmpeg.override { withSvg = true; }`, `ffmpeg_6.override { withSvg = true; }`, `englightenment.efl`, `xfce.xfwm4`, `vips`, `imagemagick`, `gimp` on nixos x86_64. Built `gegl`, `imlib2`, `vips`, `imagemagick`, `gimp`, `ffmpeg.override { withSvg = true; }`, `ffmpeg_6.override { withSvg = true; }` on macos 10.15
-(cherry-picked to release-23.05 for testing)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246860
-base-commit: c6ff9ed05e7fc47bf4d2d373307592ec0b16033f
+ pkgs/development/libraries/librsvg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 57ed620fbf8d..0a2fcb34b161 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -32,7 +32,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "librsvg";
+-  version = "2.55.1";
++  version = "2.55.3";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optionals withIntrospection [
+     "devdoc"
+@@ -40,13 +40,13 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "a69IqdOlb9E7v7ufH3Z1myQLcKH6Ig/SOEdNZqkm+Yw=";
++    sha256 = "sha256-Yw9DrpFAUGqRg1qR0Uh6C2Hj/fX9vtPS8gU6Z3IIscY=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-nRmOB9Jo+mmB0+wXrQvoII4e0ucV7bNCDeuk6CbcPdk=";
++    hash = "sha256-aMSCF2cOPbvl7uyaH4juODcnSiJCoIqHGWJlBbg6IXQ=";
+     # TODO: move this to fetchCargoTarball
+     dontConfigure = true;
+   };
