@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpm2-tss: fix build on nix 2.3
-Date: Wed, 02 Aug 2023 18:34:13 +0000
-Message-ID: <246547.c1662746843@nixpkgs.nixlore.dev>
-In-Reply-To: <246547@nixpkgs.nixlore.dev>
-References: <246547@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `7cdce123`
+Date: Wed, 02 Aug 2023 18:40:14 +0000
+Message-ID: <246125.c1662759927@nixpkgs.nixlore.dev>
+In-Reply-To: <246125@nixpkgs.nixlore.dev>
+References: <246125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246547#issuecomment-1662746843
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246125#issuecomment-1662759927
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With sandboxing enabled?
+@dotlambda @ndl is the maintainer of the failing package, hence they are assigned the issue
