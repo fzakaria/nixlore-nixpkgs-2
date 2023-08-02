@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/38] python310Packages.fnv-hash-fast: 0.3.1 -> 0.4.0
-Date: Wed, 02 Aug 2023 19:00:08 +0000
-Message-ID: <246836.patch.89558224732e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/38] python310Packages.fritzconnection: 1.12.0 -> 1.12.2
+Date: Wed, 02 Aug 2023 19:00:09 +0000
+Message-ID: <246836.patch.80d182ceab35@nixpkgs.nixlore.dev>
 In-Reply-To: <246836@nixpkgs.nixlore.dev>
 References: <246836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/89558224732ec80e2ce439a23e561b22a0728cb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/80d182ceab35adfdd51b2859f4d2090c162daef1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bdraco/fnv-hash-fast/blob/v0.4.0/CHANGELOG.md
+https://fritzconnection.readthedocs.io/en/1.12.2/sources/version_history.html
 ---
- pkgs/development/python-modules/fnv-hash-fast/default.nix | 4 ++--
+ pkgs/development/python-modules/fritzconnection/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fnv-hash-fast/default.nix b/pkgs/development/python-modules/fnv-hash-fast/default.nix
-index b6fdb148edb3..2be3f227baf7 100644
---- a/pkgs/development/python-modules/fnv-hash-fast/default.nix
-+++ b/pkgs/development/python-modules/fnv-hash-fast/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/fritzconnection/default.nix b/pkgs/development/python-modules/fritzconnection/default.nix
+index bdc0826ac87b..1f359dfdf7c3 100644
+--- a/pkgs/development/python-modules/fritzconnection/default.nix
++++ b/pkgs/development/python-modules/fritzconnection/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "fnv-hash-fast";
--  version = "0.3.1";
-+  version = "0.4.0";
-   format = "pyproject";
+   pname = "fritzconnection";
+-  version = "1.12.0";
++  version = "1.12.2";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "fnv-hash-fast";
-     rev = "v${version}";
--    hash = "sha256-yApMUTO6Kq2YESGMpkU4/FlN57+hX0uQr2fGH7QIdUE=";
-+    hash = "sha256-4JhzrRnpb9+FYXd0S2XcBelaHuRksm8RC29rxZqtlpw=";
+   disabled = pythonOlder "3.6";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "kbr";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-1giXmmyuy+qrY6xV3yZn4kcDd6w6l8uCL4ozcZE4N00=";
++    hash = "sha256-e+w3ce6KdvbYzH48XPEQTiBgtjbKWNdQj8ie4yw0rzE=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
