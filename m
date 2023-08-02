@@ -1,38 +1,83 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-23.05] firefox-devedition-bin-unwrapped: 114.0b7 -> 116.0b8
-Date: Wed, 02 Aug 2023 21:11:38 +0000
-Message-ID: <246849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rambox: fix libindicator and screenshar, add wayland support
+Date: Wed, 02 Aug 2023 21:11:39 +0000
+Message-ID: <246848.patch.abf7aeb8f89a@nixpkgs.nixlore.dev>
+In-Reply-To: <246848@nixpkgs.nixlore.dev>
+References: <246848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246849
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246848/commits/abf7aeb8f89a16d90cdb021091dacc22bd384b0e
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246849
-base-commit: 333c06d0affd30db1a70f2658102597b92bad593
+ .../instant-messengers/rambox/default.nix     | 49 ++++++++++++++-----
+ 1 file changed, 38 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+index 4062911bd775..9e29e7c606c9 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+@@ -1,6 +1,16 @@
+-{ appimageTools, lib, fetchurl, makeDesktopItem }:
++{ lib
++, stdenv
++, appimageTools
++, fetchurl
++, makeWrapper
++, electron
++, stdenv
++, pipewire
++, libdrm
++, libappindicator-gtk3
++}:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "rambox";
+   version = "2.1.5";
+ 
+@@ -20,15 +30,32 @@ let
+   appimageContents = appimageTools.extractType2 {
+     inherit pname version src;
+   };
+-in
+-appimageTools.wrapType2 {
+-  inherit pname version src;
+-
+-  extraInstallCommands = ''
+-    mkdir -p $out/share/applications $out/share/icons/hicolor/256x256/apps
+-    ln -sf rambox-${version} $out/bin/${pname}
+-    install -Dm644 ${appimageContents}/usr/share/icons/hicolor/256x256/apps/rambox*.png $out/share/icons/hicolor/256x256/apps/${pname}.png
+-    install -Dm644 ${desktopItem}/share/applications/* $out/share/applications
++
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/${pname} $out/share/applications
++    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
++    cp -a ${appimageContents}/usr/share/icons $out/share
++    cp -a ${appimageContents}/rambox.desktop $out/share/applications/${pname}.desktop
++
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
++      --add-flags $out/share/${pname}/resources/app.asar \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc libappindicator-gtk3 libdrm pipewire ]}" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+   '';
+ 
+   meta = with lib; {
