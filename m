@@ -1,75 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/38] home-assistant.intents: 2023.6.28 -> 2023.7.25
-Date: Wed, 02 Aug 2023 19:00:12 +0000
-Message-ID: <246836.patch.93ca1dd2d7f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/38] python310Packages.life360: 5.5.0 -> 6.0.0
+Date: Wed, 02 Aug 2023 19:00:13 +0000
+Message-ID: <246836.patch.4dddefac11c6@nixpkgs.nixlore.dev>
 In-Reply-To: <246836@nixpkgs.nixlore.dev>
 References: <246836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/93ca1dd2d7f0ebd6ad48fca6bccb160ec9446319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/4dddefac11c611c9e0605a9aa859f119fe819b11
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pnbruckner/life360/releases/tag/v6.0.0
 ---
- pkgs/servers/home-assistant/intents.nix | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/life360/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
-index 35e5853cfa12..282662ccded1 100644
---- a/pkgs/servers/home-assistant/intents.nix
-+++ b/pkgs/servers/home-assistant/intents.nix
-@@ -19,25 +19,19 @@
+diff --git a/pkgs/development/python-modules/life360/default.nix b/pkgs/development/python-modules/life360/default.nix
+index cb61561eacd5..e3fd2a8ecbae 100644
+--- a/pkgs/development/python-modules/life360/default.nix
++++ b/pkgs/development/python-modules/life360/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "home-assistant-intents";
--  version = "2023.6.28";
-+  version = "2023.7.25";
-   format = "pyproject";
+   pname = "life360";
+-  version = "5.5.0";
++  version = "6.0.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant";
--    repo = "intents";
-+    repo = "intents-package";
-     rev = "refs/tags/${version}";
--    hash = "sha256-K441nrwoQ7zzle4iC679oGxU6iZn/yTJOElvDblHB7U=";
-+    hash = "sha256-/9+d22CqlEi+ukjIZRsyCuPPeTCD+XZp8+5iUM3Nc3o=";
-+    fetchSubmodules = true;
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "pnbruckner";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-F/j3qIdz63pEQ+nj1poP3lBFWSpSq4nLseYg+N2tykU=";
++    hash = "sha256-GRQPH7fp8YkkCEpXtvgFxJO6VLFQK/PBaRe0Tfg3KdU=";
    };
  
--  sourceRoot = "source/package";
--
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "2023.4.26" "${version}"
--  '';
--
-   nativeBuildInputs = [
-     hassil
-     jinja2
-@@ -48,7 +42,7 @@ buildPythonPackage rec {
-   ];
- 
-   postInstall = ''
--    pushd ..
-+    pushd intents
-     # https://github.com/home-assistant/intents/blob/main/script/package#L18
-     ${python.pythonForBuild.interpreter} -m script.intentfest merged_output $out/${python.sitePackages}/home_assistant_intents/data
-     popd
-@@ -60,7 +54,12 @@ buildPythonPackage rec {
-   ];
- 
-   pytestFlagsArray = [
--    "../tests"
-+    "intents/tests"
-+  ];
-+
-+  disabledTests = [
-+    # AssertionError: Recognition failed for 'put apples on the list'
-+    "test_shopping_list_HassShoppingListAddItem"
-   ];
- 
-   meta = with lib; {
+   propagatedBuildInputs = [
