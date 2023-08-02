@@ -1,44 +1,52 @@
-From: "jakeschurch" <jakeschurch@users.noreply.github.com>
+From: "Jake Schurch" <jakeschurch@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_update(proxmox-image):_update_pull_request_#246120_?= =?utf-8?q?from_jakeschurch/add-prox=E2=80=A6?=
-Date: Wed, 02 Aug 2023 20:50:11 +0000
-Message-ID: <246845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] revert(proxmox-image): pull request #246120 from jakeschurch/add-proxmox-image-addl-disk-size-override
+Date: Wed, 02 Aug 2023 20:50:12 +0000
+Message-ID: <246845.patch.36430fbb1421@nixpkgs.nixlore.dev>
+In-Reply-To: <246845@nixpkgs.nixlore.dev>
+References: <246845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246845/commits/36430fbb1421b3b6e03de32dc150b1227de1beea
 X-GitHub-Login: jakeschurch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…mox-image-addl-disk-size-override
-
 NOTES:
 
-@jakeschurch did not realize that is was already updated on master, but the additional proxmox changes were not backported to 23.05 channel (seems to have gone in 2 months ago)
+@jakeschurch did not realize that is was already updated on master, but not
+backported to 23.05 channel
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Jake Schurch <jakeschurch@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246845
-base-commit: c039ee5a06c69fb9457b7a3a1d60f964fbdf3835
+ nixos/modules/virtualisation/proxmox-image.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+index 8cb03fb91ad5..62778f2626f8 100644
+--- a/nixos/modules/virtualisation/proxmox-image.nix
++++ b/nixos/modules/virtualisation/proxmox-image.nix
+@@ -147,14 +147,6 @@ with lib;
+       defaultText = lib.literalExpression ''if config.proxmox.qemuConf.bios == "seabios" then "legacy" else "efi"'';
+       example = "hybrid";
+     };
+-    additionalSpace = mkOption {
+-      type = types.str;
+-      default = "512M";
+-      description = lib.mdDoc ''
+-        Additional disk space to be added to the image.
+-        Defaults to 512M (Megabytes), Suffix can also be specified with `G` (gigabyte) or `K` (kilobyte).
+-        '';
+-    };
+     filenameSuffix = mkOption {
+       type = types.str;
+       default = config.proxmox.qemuConf.name;
+@@ -205,7 +197,7 @@ with lib;
+     ];
+     system.build.VMA = import ../../lib/make-disk-image.nix {
+       name = "proxmox-${cfg.filenameSuffix}";
+-      inherit (cfg) partitionTableType additionalSpace;
++      inherit (cfg) partitionTableType;
+       postVM = let
+         # Build qemu with PVE's patch that adds support for the VMA format
+         vma = (pkgs.qemu_kvm.override {
