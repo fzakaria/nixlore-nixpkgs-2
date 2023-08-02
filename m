@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plots: init at 0.8.5
-Date: Wed, 02 Aug 2023 12:54:46 +0000
-Message-ID: <244647.c1662161969@nixpkgs.nixlore.dev>
-In-Reply-To: <244647@nixpkgs.nixlore.dev>
-References: <244647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: backport OpenSSL 1.1.1t to the tree
+Date: Wed, 02 Aug 2023 13:02:36 +0000
+Message-ID: <244727.rc1281874764@nixpkgs.nixlore.dev>
+In-Reply-To: <244727.rc1281838633@nixpkgs.nixlore.dev>
+References: <244727@nixpkgs.nixlore.dev> <244727.rc1281838633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244647#issuecomment-1662161969
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244727#discussion_r1281874764
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. Thanks!
+> diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+> @@ -46,13 +54,35 @@ edk2 = buildStdenv.mkDerivation {
+> [...]
+> +    # Update the OpenSSL used APIs to 1.1.1t in EDK2…
+> +    # OpenSSL3 PoC exist: https://patchew.org/EDK2/cover.1679026329.git.yi1.li@intel.com/
+> +    # Unvendor only when OpenSSL3 support lands otherwise fix everything that breaks, I guess?
+> +    patches = [
+> +      # This patch has been reflowed for nixpkgs usage.
+> +      # It drops submodule modification.
+> +      # As the patch is too big for in-tree inclusion, we decided to web archive it
+> +      # and fetch it.
+
+And honestly if you want me to host the patch on my personal server, I can do it, I just don't think it's something we use to do and you will probably have to convince other people than me.
