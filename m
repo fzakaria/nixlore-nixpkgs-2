@@ -1,51 +1,46 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] nimPackages.sdl2: 2.0.4 -> 2.0.5
-Date: Wed, 02 Aug 2023 14:41:48 +0000
-Message-ID: <246800.patch.ae8f2897f7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] nimPackages.nimsimd: 1.0.0 -> 1.2.5
+Date: Wed, 02 Aug 2023 14:41:49 +0000
+Message-ID: <246800.patch.ee646c2e743f@nixpkgs.nixlore.dev>
 In-Reply-To: <246800@nixpkgs.nixlore.dev>
 References: <246800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800/commits/ae8f2897f7ce2ce076d670acb346efb40e854287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800/commits/ee646c2e743f63c2b7ed2921e39daa97cc93afba
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/nim-packages/sdl2/default.nix | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ .../nim-packages/nimsimd/default.nix          | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/nim-packages/sdl2/default.nix b/pkgs/development/nim-packages/sdl2/default.nix
-index 340cd2718ae2..09e274ad0072 100644
---- a/pkgs/development/nim-packages/sdl2/default.nix
-+++ b/pkgs/development/nim-packages/sdl2/default.nix
-@@ -1,16 +1,20 @@
--{ lib, buildNimPackage, fetchNimble, SDL2 }:
-+{ lib, buildNimPackage, fetchFromGitHub, SDL2 }:
+diff --git a/pkgs/development/nim-packages/nimsimd/default.nix b/pkgs/development/nim-packages/nimsimd/default.nix
+index 9ccd96453572..57f85054ae37 100644
+--- a/pkgs/development/nim-packages/nimsimd/default.nix
++++ b/pkgs/development/nim-packages/nimsimd/default.nix
+@@ -1,7 +1,18 @@
+-{ fetchNimble }:
++{ lib, buildNimPackage, fetchFromGitHub }:
  
--buildNimPackage (finalAttrs: {
+-fetchNimble {
 +buildNimPackage (final: prev: {
-   pname = "sdl2";
--  version = "2.0.4";
--  src = fetchNimble {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-Vtcj8goI4zZPQs2TbFoBFlcR5UqDtOldaXSH/+/xULk=";
-+  version = "2.0.5";
+   pname = "nimsimd";
+-  version = "1.0.0";
+-  hash = "sha256-kp61fylAJ6MSN9hLYLi7CU2lxVR/lbrNCvZTe0LJLGo=";
+-}
++  version = "1.2.5";
 +  src = fetchFromGitHub {
-+    owner = "nim-lang";
-+    repo = "sdl2";
-+    rev = "v${final.version}";
-+    hash = "sha256-oUTUWuBphoR0pBMkcJBVDW+dnnF8KK23F7eW3lOLNO4=";
-   };
-   propagatedBuildInputs = [ SDL2 ];
--  meta = {
++    owner = "guzba";
++    repo = "nimsimd";
++    rev = final.version;
++    hash = "sha256-EYLzpzmNUwEOEndAwnUXCqpIUMmpinpiZq+P6zO0Kk8=";
++  };
 +  meta = final.src.meta // {
-     description = "Nim wrapper for SDL 2.x";
--    platforms = lib.platforms.linux; # Problems with Darwin.
-+    homepage = "https://github.com/nim-lang/sdl2";
-     license = [ lib.licenses.mit ];
++    description = "Pleasant Nim bindings for SIMD instruction sets";
++    homepage = "https://github.com/guzba/nimsimd";
++    license = [ lib.licenses.mit ];
 +    maintainers = with lib.maintainers; [ ehmry ];
-+    badPlatforms = lib.platforms.darwin;
-   };
- })
++  };
++})
