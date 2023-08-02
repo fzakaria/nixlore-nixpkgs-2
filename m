@@ -1,39 +1,18 @@
-From: "squalus" <squalus@squalus.net>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 115.0.2-2 -> 116.0-1
-Date: Wed, 02 Aug 2023 16:48:55 +0000
-Message-ID: <246818.patch.2c560367c3ba@nixpkgs.nixlore.dev>
-In-Reply-To: <246818@nixpkgs.nixlore.dev>
-References: <246818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_jsonschema: init at unstable-2023-07-23
+Date: Wed, 02 Aug 2023 16:48:56 +0000
+Message-ID: <246803.c1662577173@nixpkgs.nixlore.dev>
+In-Reply-To: <246803@nixpkgs.nixlore.dev>
+References: <246803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246818/commits/2c560367c3baa9c50f32884b0175ae31323d0a46
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246803#issuecomment-1662577173
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Im ok with whatever you decide, im just trying to let you know up front how much of a burden it might be to maintain.
+Im down with waiting whenever there is a new version of pgrx until you add an override for the particular version that this plugin is using (using overrideattrs so that we dont have to maintain serverla versions of pgrx in nixpkgs)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index f903c31f8b96..2e364b5c7f74 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "115.0.2-2",
-+  "packageVersion": "116.0-1",
-   "source": {
--    "rev": "115.0.2-2",
--    "sha256": "092fp608lcxrax391xc33dqgbxspkflvmkmhc4jmji2ij3my12jn"
-+    "rev": "116.0-1",
-+    "sha256": "1nah5a5l5ajyvy8aw4xdpdfs2s3ybfs5jw9c4qj9qczxdp541a66"
-   },
-   "firefox": {
--    "version": "115.0.2",
--    "sha512": "de6ce8a2512e862c69a7d5c557d6168498d0d40e9c4b54b775f81c444e863a64c43130d57b51b360db4224c34b64a93f3ad263441caee713243b97750ec1eb4b"
-+    "version": "116.0",
-+    "sha512": "4370c65a99bf8796524aca11ea8e99fa4f875176a5805ad49f35ae149080eb54be42e7eae84627e87e17b88b262649e48f3b30b317170ac7c208960200d1005d"
-   }
- }
+Feel free to ping me anytime you want me to take a look
