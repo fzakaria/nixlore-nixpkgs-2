@@ -1,50 +1,58 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.mpi4py: use mpiCheckPhaseHook
-Date: Wed, 02 Aug 2023 22:37:42 +0000
-Message-ID: <246867.patch.690da58deca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] pythonPackages.meep: use mpiCheckPhaseHook
+Date: Wed, 02 Aug 2023 22:37:43 +0000
+Message-ID: <246867.patch.cfc44b5d41f3@nixpkgs.nixlore.dev>
 In-Reply-To: <246867@nixpkgs.nixlore.dev>
 References: <246867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246867/commits/690da58deca1f8ae1443e498ef86cc8936ff47a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246867/commits/cfc44b5d41f3b6af18c4af5e65ec4fd19e9b79cf
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mpi4py/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/meep/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
-index 8584930c31f1..887c5446d53c 100644
---- a/pkgs/development/python-modules/mpi4py/default.nix
-+++ b/pkgs/development/python-modules/mpi4py/default.nix
-@@ -1,4 +1,6 @@
--{ lib, fetchPypi, fetchpatch, python, buildPythonPackage, mpi, openssh }:
-+{ lib, fetchPypi, fetchpatch, python, buildPythonPackage
-+, mpi, mpiCheckPhaseHook, openssh
-+}:
- 
- buildPythonPackage rec {
-   pname = "mpi4py";
-@@ -33,10 +35,6 @@ buildPythonPackage rec {
-     # sometimes packages specify where files should be installed outside the usual
-     # python lib prefix, we override that back so all infrastructure (setup hooks)
-     # work as expected
+diff --git a/pkgs/development/python-modules/meep/default.nix b/pkgs/development/python-modules/meep/default.nix
+index 021121a44ac2..df0dd2cb1bb1 100644
+--- a/pkgs/development/python-modules/meep/default.nix
++++ b/pkgs/development/python-modules/meep/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , autoreconfHook
+ , pkg-config
++, mpiCheckPhaseHook
+ , gfortran
+ , mpi
+ , blas
+@@ -108,15 +109,11 @@ buildPythonPackage rec {
+   errors can be caught.
+   */
+   doCheck = true;
++  nativeCheckInputs = [ mpiCheckPhaseHook openssh ];
+   checkPhase = ''
+-    export PATH=$PATH:${openssh}/bin
+-    export PYTHONPATH="$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
 -
--    # Needed to run the tests reliably. See:
--    # https://bitbucket.org/mpi4py/mpi4py/issues/87/multiple-test-errors-with-openmpi-30
--    export OMPI_MCA_rmaps_base_oversubscribe=yes
+-    export OMP_NUM_THREADS=1
++    runHook preCheck
+ 
+-    # Fix to make mpich run in a sandbox
+-    export HYDRA_IFACE=lo
+-    export OMPI_MCA_rmaps_base_oversubscribe=1
++    export PYTHONPATH="$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
+ 
+     # Generate a python test script
+     cat > test.py << EOF
+@@ -139,6 +136,8 @@ buildPythonPackage rec {
+     EOF
+ 
+     ${mpi}/bin/mpiexec -np 2 python3 test.py
++
++    runHook postCheck
    '';
  
-   setupPyBuildFlags = ["--mpicc=${mpi}/bin/mpicc"];
-@@ -45,7 +43,7 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  nativeCheckInputs = [ openssh ];
-+  nativeCheckInputs = [ openssh mpiCheckPhaseHook ];
- 
    meta = with lib; {
-     description = "Python bindings for the Message Passing Interface standard";
