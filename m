@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.d2to1: remove as it's archived and breaks with setuptools 68
-Date: Wed, 02 Aug 2023 19:04:38 +0000
-Message-ID: <246829.r1559661723@nixpkgs.nixlore.dev>
-In-Reply-To: <246829@nixpkgs.nixlore.dev>
-References: <246829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: fix openssl src hash permanently
+Date: Wed, 02 Aug 2023 19:07:37 +0000
+Message-ID: <246828.merged.1691003257@nixpkgs.nixlore.dev>
+In-Reply-To: <246828@nixpkgs.nixlore.dev>
+References: <246828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246829#pullrequestreview-1559661723
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246828
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 3a9b3d8f3227f7fe5ecb51dc027ba333001a15ef.
