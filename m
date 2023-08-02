@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trival-builders: add pre and post build hooks to runCommandWith
-Date: Wed, 26 Jul 2023 13:09:57 +0000
-Message-ID: <201844.c1651775068@nixpkgs.nixlore.dev>
-In-Reply-To: <201844@nixpkgs.nixlore.dev>
-References: <201844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
+Date: Wed, 02 Aug 2023 19:10:16 +0000
+Message-ID: <201562.c1662825422@nixpkgs.nixlore.dev>
+In-Reply-To: <201562@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201844#issuecomment-1651775068
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#issuecomment-1662825422
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't this be added to phases only ?
+BTW, you put `platforms.linux` into `osquery.meta` but it won't build on aarch64-linux on Hydra:
+https://hydra.nixos.org/job/nixpkgs/trunk/osquery.aarch64-linux
