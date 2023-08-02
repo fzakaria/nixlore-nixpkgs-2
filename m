@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `7cdce123`
-Date: Wed, 02 Aug 2023 18:58:36 +0000
-Message-ID: <246125.c1662799817@nixpkgs.nixlore.dev>
-In-Reply-To: <246125@nixpkgs.nixlore.dev>
-References: <246125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibcLocales: fix extraNativeBuildInputs definition
+Date: Wed, 02 Aug 2023 19:02:34 +0000
+Message-ID: <246537.merged.1691002954@nixpkgs.nixlore.dev>
+In-Reply-To: <246537@nixpkgs.nixlore.dev>
+References: <246537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246125#issuecomment-1662799817
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246537
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's fine to ping them but having someone assigned would stop others from working on the issue.
-@ndl has had zero commits in a long while so they are unlikely to fix this.
+Merged into staging as 7197b9f03beca59576cdaddc2c0de8d0161ccf85.
