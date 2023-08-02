@@ -1,38 +1,40 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dask-awkward: 2023.6.3 -> 2023.8.0
-Date: Wed, 02 Aug 2023 00:11:08 +0000
-Message-ID: <246671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dask-awkward: 2023.6.3 -> 2023.8.0
+Date: Wed, 02 Aug 2023 00:11:09 +0000
+Message-ID: <246671.patch.76fef9ca15fc@nixpkgs.nixlore.dev>
+In-Reply-To: <246671@nixpkgs.nixlore.dev>
+References: <246671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246671/commits/76fef9ca15fc8857f679dd3d6eef9ec5ad8e8f1f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246671
-base-commit: 5aeb601daec87e5cefb01b68266282d5072aed34
+ pkgs/development/python-modules/dask-awkward/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
+index c255857d4c05..fc29437b7c42 100644
+--- a/pkgs/development/python-modules/dask-awkward/default.nix
++++ b/pkgs/development/python-modules/dask-awkward/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dask-awkward";
+-  version = "2023.6.3";
++  version = "2023.8.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "dask-contrib";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-2Ejt1fyh8Z81WI+oIFWZxr4M1vfgs6tB4jCCMxBz2Rc=";
++    hash = "sha256-2nF2G6bpwHeMlB0+/DRW4I7W6mK3wfXkuqCSRQusJu4=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
