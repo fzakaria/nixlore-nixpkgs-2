@@ -1,40 +1,33 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "stuebinm" <stuebinm@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages.*.conferer[-aeson,-hedis]: doJailbreak
-Date: Wed, 02 Aug 2023 22:42:41 +0000
-Message-ID: <246868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.*.conferer[-aeson,-hedis]: doJailbreak
+Date: Wed, 02 Aug 2023 22:42:42 +0000
+Message-ID: <246868.patch.86620f7e7ae0@nixpkgs.nixlore.dev>
+In-Reply-To: <246868@nixpkgs.nixlore.dev>
+References: <246868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246868/commits/86620f7e7ae09c4e588362c29e5d2de372567ee0
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`doJailbrak` on `conferer`, `conferer-aeson` and `conferer-hedis`, as these define outdated version bounds for their test suites in the cabal files on hackage (but not for the libraries themselves). With relaxed version bounds, they build fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246868
-base-commit: 4a25c6056439ca911c24ec38c322c26f54628380
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 107ee99ac28f..9ea7c0b53bb9 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2752,4 +2752,10 @@ self: super: {
+ 
+   # The hackage source is somehow missing a file present in the repo (tests/ListStat.hs).
+   sym = dontCheck super.sym;
++
++  # version bounds for text in the test suite (but not the libraries) are too low
++  # upstream issue: https://github.com/ludat/conferer/issues/115
++  conferer = doJailbreak super.conferer;
++  conferer-aeson = doJailbreak super.conferer-aeson;
++  conferer-hedis = doJailbreak super.conferer-hedis;
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
