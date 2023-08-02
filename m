@@ -1,40 +1,27 @@
-From: "Jacob Moody" <moody@posixcafe.org>
+From: "max-amb" <max-amb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlr-protocols: 2021-11-01 -> 2022-09-05
-Date: Wed, 02 Aug 2023 17:27:08 +0000
-Message-ID: <246826.patch.b53f0e17ab17@nixpkgs.nixlore.dev>
-In-Reply-To: <246826@nixpkgs.nixlore.dev>
-References: <246826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nwg-look: init at v0.2.4
+Date: Wed, 02 Aug 2023 17:27:58 +0000
+Message-ID: <246601.rc1282218391@nixpkgs.nixlore.dev>
+In-Reply-To: <246601.rc1282178627@nixpkgs.nixlore.dev>
+References: <246601@nixpkgs.nixlore.dev> <246601.rc1282178627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246826/commits/b53f0e17ab17fae56c02d34255b0c09e052626a7
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246601#discussion_r1282218391
+X-GitHub-Login: max-amb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wlroots/protocols.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/nwg-look/default.nix b/pkgs/applications/misc/nwg-look/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    url = "https://github.com/nwg-piotr/nwg-look";
+> +    rev = "f0f9f7278d7cbaa85862ad9a0ab42886c5938d61";
+> +    hash = "sha256-wUI58qYkVYgES87HQ4octciDlOJ10oJldbUkFgxRUd4=";
+> +  };
+> +
+> +  vendorHash = "sha256-dev+TV6FITd29EfknwHDNI0gLao7gsC95Mg+3qQs93E=";
+> +
+> +  patches = [ ./fix-paths.patch ];
 
-diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
-index d2ff39d7d574..87234d208da3 100644
---- a/pkgs/development/libraries/wlroots/protocols.nix
-+++ b/pkgs/development/libraries/wlroots/protocols.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wlr-protocols";
--  version = "unstable-2021-11-01";
-+  version = "unstable-2022-09-05";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "wlroots";
-     repo = "wlr-protocols";
--    rev = "d998ee6fc64ea7e066014023653d1271b7702c09";
--    sha256 = "1vw8b10d1pwsj6f4sr3imvwsy55d3435sp068sj4hdszkxc6axsr";
-+    rev = "4264185db3b7e961e7f157e1cc4fd0ab75137568";
-+    sha256 = "Ztc07RLg+BZPondP/r6Jo3Fw1QY/z1QsFvdEuOqQshA=";
-   };
- 
-   strictDeps = true;
+Could you explain more please, sorry I am quite new.
