@@ -1,17 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: whipper: FileNotFoundError when using `whipper cd rip`
-Date: Wed, 02 Aug 2023 03:13:26 +0000
-Message-ID: <246675.c1661424557@nixpkgs.nixlore.dev>
-In-Reply-To: <246675@nixpkgs.nixlore.dev>
-References: <246675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] terraform-providers: update 2023-08-02
+Date: Wed, 02 Aug 2023 03:13:41 +0000
+Message-ID: <246695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246675#issuecomment-1661424557
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246695
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks; please try https://github.com/emilazy/nixpkgs/tree/cdrdao-fixes (patch: https://github.com/emilazy/nixpkgs/compare/9e1960bc196baf6881340d53dccb203a951745a2...cdrdao-fixes.diff).
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-Sadly it seems like neither cdrdao nor whipper get very much upstream maintainer attention these days...
+https://github.com/NixOS/nixpkgs/actions/runs/5734257597
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246695
+base-commit: 4cd04c8dbf79b608cfd2274621dd154052dc23ae
