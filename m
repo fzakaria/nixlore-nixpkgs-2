@@ -1,41 +1,65 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytest-ansible: 3.1.5 -> 3.2.1
-Date: Wed, 02 Aug 2023 08:21:56 +0000
-Message-ID: <246735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytest-ansible: 3.1.5 -> 3.2.1
+Date: Wed, 02 Aug 2023 08:21:57 +0000
+Message-ID: <246735.patch.54f3d132a761@nixpkgs.nixlore.dev>
+In-Reply-To: <246735@nixpkgs.nixlore.dev>
+References: <246735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246735/commits/54f3d132a7616e1823c1b74f16d6f2538aa38823
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition, add missing nativeBuildInputs that are implicitly added right now, and configure setuptools-scm so that a _version.py file is created like in the PyPI archive.
-
-https://github.com/ansible-community/pytest-ansible/releases/tag/v3.2.1
-https://github.com/ansible-community/pytest-ansible/releases/tag/v3.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In addition, add missing nativeBuildInputs that are implicitly added
+right now, and configure setuptools-scm so that a _version.py file is
+created like in the PyPI archive.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246735
-base-commit: 43b03482680169dab7ed2f60f370fb23178cbd78
+ .../python-modules/pytest-ansible/default.nix     | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-ansible/default.nix b/pkgs/development/python-modules/pytest-ansible/default.nix
+index a9934fbdcc1a..f8c165e60ed0 100644
+--- a/pkgs/development/python-modules/pytest-ansible/default.nix
++++ b/pkgs/development/python-modules/pytest-ansible/default.nix
+@@ -8,11 +8,14 @@
+ , pytest
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
++, setuptools-scm
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-ansible";
+-  version = "3.1.5";
++  version = "3.2.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -21,7 +24,7 @@ buildPythonPackage rec {
+     owner = "ansible";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-stsgVJseZ02C7nG0Hm0wfAnhoLpM3qRZ2Lkr1N5hODw=";
++    hash = "sha256-fSerRbd7QeEdTfyy2lVLq7FKHWWT0MlutonunHhM5M4=";
+   };
+ 
+   postPatch = ''
+@@ -29,6 +32,14 @@ buildPythonPackage rec {
+       --replace '/usr/bin/env' '${coreutils}/bin/env'
+   '';
+ 
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++    wheel
++  ];
++
+   buildInputs = [
+     pytest
+   ];
