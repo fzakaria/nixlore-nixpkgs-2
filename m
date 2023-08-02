@@ -1,19 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "happyalu" <happyalu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncast: fix ffmpeg issues with systemd
-Date: Wed, 02 Aug 2023 10:20:17 +0000
-Message-ID: <246751.r1558690849@nixpkgs.nixlore.dev>
-In-Reply-To: <246751@nixpkgs.nixlore.dev>
-References: <246751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.16.1 -> 2.16.2
+Date: Wed, 02 Aug 2023 10:20:29 +0000
+Message-ID: <246750.r1558691161@nixpkgs.nixlore.dev>
+In-Reply-To: <246750@nixpkgs.nixlore.dev>
+References: <246750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246751#pullrequestreview-1558690849
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246750#pullrequestreview-1558691161
+X-GitHub-Login: happyalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Running with this patch on 23.05.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Reviewed-by: happyalu <happyalu@users.noreply.github.com>
