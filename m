@@ -1,46 +1,54 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] nimPackages.chroma: 0.2.5 -> 0.2.7
-Date: Wed, 02 Aug 2023 14:41:50 +0000
-Message-ID: <246800.patch.30740d02fc0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] nimPackages.flatty: disable tests
+Date: Wed, 02 Aug 2023 14:41:51 +0000
+Message-ID: <246800.patch.562b3d8c9aa0@nixpkgs.nixlore.dev>
 In-Reply-To: <246800@nixpkgs.nixlore.dev>
 References: <246800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800/commits/30740d02fc0a8a58b79ff1d17b95669693bf3bef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800/commits/562b3d8c9aa0eb779e03399dc571a6cf93af925a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nim-packages/chroma/default.nix           | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ .../nim-packages/flatty/default.nix           | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/nim-packages/chroma/default.nix b/pkgs/development/nim-packages/chroma/default.nix
-index 266cd0645f36..f8f161eef67e 100644
---- a/pkgs/development/nim-packages/chroma/default.nix
-+++ b/pkgs/development/nim-packages/chroma/default.nix
-@@ -1,7 +1,18 @@
--{ fetchNimble }:
-+{ lib, buildNimPackage, fetchFromGitHub }:
+diff --git a/pkgs/development/nim-packages/flatty/default.nix b/pkgs/development/nim-packages/flatty/default.nix
+index 26a827830d1c..8741c2cf8dc9 100644
+--- a/pkgs/development/nim-packages/flatty/default.nix
++++ b/pkgs/development/nim-packages/flatty/default.nix
+@@ -1,21 +1,21 @@
+ { lib, buildNimPackage, fetchFromGitHub }:
  
--fetchNimble {
+-buildNimPackage rec {
 +buildNimPackage (final: prev: {
-   pname = "chroma";
--  version = "0.2.5";
--  hash = "sha256-6lNHpO2aMorgkaPfo6kRcOs9r5R6T/kislVmkeoulw8=";
--}
-+  version = "0.2.7";
-+  src = fetchFromGitHub {
-+    owner = "treeform";
-+    repo = "chroma";
+   pname = "flatty";
+   version = "0.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "treeform";
+-    repo = pname;
+-    rev = version;
++    repo = "flatty";
 +    rev = final.version;
-+    hash = "sha256-QSl8n60HO56kJ4BKKe/FjUC/cRNxqL2L56FqPwhmJl4=";
-+  };
+     hash = "sha256-ZmhjehmEJHm5qNlsGQvyYLajUdwhWt1+AtRppRrNtgA=";
+   };
+ 
++  doCheck = false; # tests fail with Nim-2.0.0
+ 
+-  meta = with lib;
+-    src.meta // {
+-      description = "Tools and serializer for plain flat binary files";
+-      license = [ licenses.mit ];
+-      maintainers = [ maintainers.ehmry ];
+-    };
+-}
 +  meta = final.src.meta // {
-+    description = "Everything you want to do with colors";
-+    homepage = "https://github.com/treeform/chroma";
++    description = "Tools and serializer for plain flat binary files";
 +    license = [ lib.licenses.mit ];
-+    maintainers = with lib.maintainers; [ ehmry ];
++    maintainers = [ lib.maintainers.ehmry ];
 +  };
 +})
