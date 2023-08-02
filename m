@@ -1,116 +1,113 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.piper-phonemize: init
-Date: Wed, 02 Aug 2023 21:35:13 +0000
-Message-ID: <246856.patch.faa7d81bd1fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] piper-tts: 0.0.2 -> 1.2.0
+Date: Wed, 02 Aug 2023 21:35:14 +0000
+Message-ID: <246856.patch.1fd038e11b12@nixpkgs.nixlore.dev>
 In-Reply-To: <246856@nixpkgs.nixlore.dev>
 References: <246856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246856/commits/faa7d81bd1fab71100667515e21df684ec3f12c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246856/commits/1fd038e11b125b86dec15dcff8446422f3619241
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python bindings for phonemization library used by the Piper text to
-speech system.
+https://github.com/rhasspy/piper/releases/tag/v1.0.0
+https://github.com/rhasspy/piper/releases/tag/v1.1.0
+https://github.com/rhasspy/piper/releases/tag/v1.2.0
 ---
- .../libraries/piper-phonemize/default.nix     | 19 ++---------
- .../piper-phonemize/default.nix               | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  5 +++
- 3 files changed, 42 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/piper-phonemize/default.nix
+ .../python-modules/piper-train/default.nix    |  2 ++
+ pkgs/tools/audio/piper/default.nix            | 32 +++++++++++--------
+ 2 files changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/piper-phonemize/default.nix b/pkgs/development/libraries/piper-phonemize/default.nix
-index 137625355ec3..fd1c1ae34b4c 100644
---- a/pkgs/development/libraries/piper-phonemize/default.nix
-+++ b/pkgs/development/libraries/piper-phonemize/default.nix
-@@ -37,11 +37,6 @@ stdenv.mkDerivation rec {
-     hash = "sha256-cMer7CSLOXv3jc9huVA3Oy5cjXjOX9XuEXpIWau1BNQ=";
+diff --git a/pkgs/development/python-modules/piper-train/default.nix b/pkgs/development/python-modules/piper-train/default.nix
+index 5cf8cdea10df..3adb94c8f229 100644
+--- a/pkgs/development/python-modules/piper-train/default.nix
++++ b/pkgs/development/python-modules/piper-train/default.nix
+@@ -10,6 +10,7 @@
+ , librosa
+ , numpy
+ , onnxruntime
++, piper-phonemize
+ , pytorch-lightning
+ , torch
+ }:
+@@ -48,6 +49,7 @@ buildPythonPackage {
+     librosa
+     numpy
+     onnxruntime
++    piper-phonemize
+     pytorch-lightning
+     torch
+   ];
+diff --git a/pkgs/tools/audio/piper/default.nix b/pkgs/tools/audio/piper/default.nix
+index c3d8a7638304..29fdb0705fec 100644
+--- a/pkgs/tools/audio/piper/default.nix
++++ b/pkgs/tools/audio/piper/default.nix
+@@ -1,17 +1,24 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++
++# build time
+ , cmake
+ , pkg-config
+-, espeak-ng
++
++# runtime
+ , onnxruntime
+ , pcaudiolib
++, piper-phonemize
++, spdlog
++
++# tests
+ , piper-train
+ }:
+ 
+ let
+   pname = "piper";
+-  version = "0.0.2";
++  version = "1.2.0";
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+@@ -19,30 +26,27 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "piper";
+-    rev = "70afec58bc131010c8993c154ff02a78d1e7b8b0";
+-    hash = "sha256-zTW7RGcV8Hh7G6Braf27F/8s7nNjAqagp7tmrKO10BY=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-6WNWqJt0PO86vnf+3iHaRRg2KwBOEj4aicmB+P2phlk=";
    };
  
--  outputs = [
--    "out"
--    "dev"
+   sourceRoot = "source/src/cpp";
+ 
+-  patches = [
+-    ./fix-compilation-with-newer-onnxruntime.patch
 -  ];
+-
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace "/usr/local/include/onnxruntime" "${onnxruntime}"
+-  '';
 -
    nativeBuildInputs = [
      cmake
      pkg-config
-@@ -52,17 +47,9 @@ stdenv.mkDerivation rec {
-     onnxruntime
    ];
  
--  ainstallPhase = ''
--    runHook preInstall
--    
--    install -d $out/lib
--    install ./libpiper_phonemize.so $out/lib
--
--    install -d $dev/include/piper_phonemize
--    install -D ../src/*.hpp $dev/include
--    
--    runHook postInstall
--  '';
-+  passthru = {
-+    espeak-ng = espeak-ng';
-+  };
- 
-   meta = with lib; {
-     description = "C++ library for converting text to phonemes for Piper";
-diff --git a/pkgs/development/python-modules/piper-phonemize/default.nix b/pkgs/development/python-modules/piper-phonemize/default.nix
-new file mode 100644
-index 000000000000..cd09567a61e3
---- /dev/null
-+++ b/pkgs/development/python-modules/piper-phonemize/default.nix
-@@ -0,0 +1,34 @@
-+{ buildPythonPackage
-+, onnxruntime-native
-+, piper-phonemize-native
-+, pybind11
-+, setuptools
-+}:
-+
-+buildPythonPackage {
-+  inherit (piper-phonemize-native) pname version src;
-+  format = "pyproject";
-+
-+  nativeBuildInputs = [
-+    pybind11
-+    setuptools
+   buildInputs = [
+-    espeak-ng
+     onnxruntime
+     pcaudiolib
++    piper-phonemize
++    piper-phonemize.espeak-ng
++    spdlog
 +  ];
 +
-+  buildInputs = [
-+    onnxruntime-native
-+    piper-phonemize-native
-+    piper-phonemize-native.espeak-ng
-+  ];
-+
-+  pythonImportsCheck = [
-+    "piper_phonemize"
-+  ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Phonemization libary used by Piper text to speech system";
-+    inherit (piper-phonemize-native.meta) homepage license maintainers;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 83b45cde21b3..e3e9a7ce7a60 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7965,6 +7965,11 @@ self: super: with self; {
++  env.NIX_CFLAGS_COMPILE = builtins.toString [
++    "-isystem ${lib.getDev piper-phonemize}/include/piper-phonemize"
+   ];
  
-   pipenv-poetry-migrate = callPackage ../development/python-modules/pipenv-poetry-migrate { };
- 
-+  piper-phonemize = callPackage ../development/python-modules/piper-phonemize {
-+    onnxruntime-native = pkgs.onnxruntime;
-+    piper-phonemize-native = pkgs.piper-phonemize;
-+  };
-+
-   piper-train = callPackage ../development/python-modules/piper-train { };
- 
-   pip-api = callPackage ../development/python-modules/pip-api { };
+   installPhase = ''
