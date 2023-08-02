@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmp: 6.2.1 -> 6.3.0
-Date: Wed, 02 Aug 2023 21:14:33 +0000
-Message-ID: <246850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmp: 6.2.1 -> 6.3.0
+Date: Wed, 02 Aug 2023 21:14:34 +0000
+Message-ID: <246850.patch.23275b7891b7@nixpkgs.nixlore.dev>
+In-Reply-To: <246850@nixpkgs.nixlore.dev>
+References: <246850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246850/commits/23275b7891b78451509b88cad7b1f2ccfa2ceb17
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,56 @@ Content-Transfer-Encoding: 8bit
 The highlight is loongarch64 support.
 
 Changes: https://gmplib.org/gmp6.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246850
-base-commit: 67633c2a6f00b48f0d5d8c0fed0c4e27eed3812f
+ .../libraries/gmp/6.2.1-CVE-2021-43618.patch  | 19 -------------------
+ pkgs/development/libraries/gmp/6.x.nix        |  6 ++----
+ 2 files changed, 2 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch
+
+diff --git a/pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch b/pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch
+deleted file mode 100644
+index eec8206dba05..000000000000
+--- a/pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-https://gmplib.org/repo/gmp-6.2/raw-rev/561a9c25298e
+-
+-diff -r e1fd9db13b47 -r 561a9c25298e mpz/inp_raw.c
+---- a/mpz/inp_raw.c	Tue Dec 22 23:49:51 2020 +0100
+-+++ b/mpz/inp_raw.c	Thu Oct 21 19:06:49 2021 +0200
+-@@ -88,8 +88,11 @@
+- 
+-   abs_csize = ABS (csize);
+- 
+-+  if (UNLIKELY (abs_csize > ~(mp_bitcnt_t) 0 / 8))
+-+    return 0; /* Bit size overflows */
+-+
+-   /* round up to a multiple of limbs */
+--  abs_xsize = BITS_TO_LIMBS (abs_csize*8);
+-+  abs_xsize = BITS_TO_LIMBS ((mp_bitcnt_t) abs_csize * 8);
+- 
+-   if (abs_xsize != 0)
+-     {
+-
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index 7857bfa0e355..44874246b6ea 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -13,15 +13,13 @@ let inherit (lib) optional; in
+ 
+ let self = stdenv.mkDerivation rec {
+   pname = "gmp${lib.optionalString cxx "-with-cxx"}";
+-  version = "6.2.1";
++  version = "6.3.0";
+ 
+   src = fetchurl { # we need to use bz2, others aren't in bootstrapping stdenv
+     urls = [ "mirror://gnu/gmp/gmp-${version}.tar.bz2" "ftp://ftp.gmplib.org/pub/gmp-${version}/gmp-${version}.tar.bz2" ];
+-    sha256 = "0z2ddfiwgi0xbf65z4fg4hqqzlhv0cc6hdcswf3c6n21xdmk5sga";
++    hash = "sha256-rCghGnz7YJuuLiyNYFjWbI/pZDT3QM9v4uR7AA0cIMs=";
+   };
+ 
+-  patches = [ ./6.2.1-CVE-2021-43618.patch ];
+-
+   #outputs TODO: split $cxx due to libstdc++ dependency
+   # maybe let ghc use a version with *.so shared with rest of nixpkgs and *.a added
+   # - see #5855 for related discussion
