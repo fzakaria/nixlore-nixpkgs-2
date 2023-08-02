@@ -1,41 +1,41 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/49] gst_all_1.gst-editing-services: 1.22.4 -> 1.22.5
-Date: Wed, 02 Aug 2023 18:17:28 +0000
-Message-ID: <246831.patch.3418060644ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/49] python3Packages.gst-python: 1.22.4 -> 1.22.5
+Date: Wed, 02 Aug 2023 18:17:29 +0000
+Message-ID: <246831.patch.6a69b03aa4df@nixpkgs.nixlore.dev>
 In-Reply-To: <246831@nixpkgs.nixlore.dev>
 References: <246831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246831/commits/3418060644eca5be67145d35b8cbfa60f06be850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246831/commits/6a69b03aa4df442472eaf3f707e2beb2bd9410ef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4a6baaf317eff3e4ead98f4b36c052f29004ecb)
+(cherry picked from commit 98024703773fd539b50423deb13b987335ac202a)
 ---
- pkgs/development/libraries/gstreamer/ges/default.nix | 4 ++--
+ pkgs/development/python-modules/gst-python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-index cc1244b1ecae..a5926a776e30 100644
---- a/pkgs/development/libraries/gstreamer/ges/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ges/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index 9814e11ff7e5..efa4fba8513a 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -14,7 +14,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "gst-editing-services";
+ buildPythonPackage rec {
+   pname = "gst-python";
 -  version = "1.22.4";
 +  version = "1.22.5";
  
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   format = "other";
+ 
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
  
    src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-RThGz6RxoMHIAUVRvUhPvPM08ORDBZIxevuyN3Xmm9I=";
-+    hash = "sha256-vM3TvWHYaCmxbODiBtthsz95SsF5JCP558xl110aMbU=";
+     url = "${meta.homepage}/src/gst-python/${pname}-${version}.tar.xz";
+-    hash = "sha256-4TAtzA8kUbZDgNzA3TuCc1eV6JUdyBLZONi6kfOIFj4=";
++    hash = "sha256-vwUjJBXPYBgUKuUd07iXu3NDJoe1zheGv0btximM5bA=";
    };
  
-   nativeBuildInputs = [
+   # Python 2.x is not supported.
