@@ -1,30 +1,30 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/49] gst_all_1.gst-plugins-bad: 1.22.4 -> 1.22.5
-Date: Wed, 02 Aug 2023 18:17:22 +0000
-Message-ID: <246831.patch.e9f595f2fa54@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/49] gst_all_1.gst-plugins-ugly: 1.22.4 -> 1.22.5
+Date: Wed, 02 Aug 2023 18:17:23 +0000
+Message-ID: <246831.patch.8be8dd4823d9@nixpkgs.nixlore.dev>
 In-Reply-To: <246831@nixpkgs.nixlore.dev>
 References: <246831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246831/commits/e9f595f2fa54d1cf8e5d116d3dde86900b89dc11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246831/commits/8be8dd4823d97d5c2eb53818ca6a72075e4c031e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dea7113ed87390933fead14dc4585700c26a50c7)
+(cherry picked from commit 45ccf5cb9763063d9c36382eb8480244069c60a6)
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/ugly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 88115f61c151..b969bdff25f7 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -107,13 +107,13 @@
+diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
+index e4fa679d9d24..2392d7f341d7 100644
+--- a/pkgs/development/libraries/gstreamer/ugly/default.nix
++++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
+@@ -26,13 +26,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gst-plugins-bad";
+   pname = "gst-plugins-ugly";
 -  version = "1.22.4";
 +  version = "1.22.5";
  
@@ -32,8 +32,8 @@ index 88115f61c151..b969bdff25f7 100644
  
    src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-6q9TIkVl6qvVBco5xtV2lxm0V5XPUyzhzrYOGy6+maw=";
-+    hash = "sha256-5k51za/X/y/H/DToVbBrHj7SJ8wG+jeNF7vNdngMM4w=";
+-    hash = "sha256-/7Rh/abAbTFsS+VoJjLMiQFFTtcrEJix4CIbxV5nPNc=";
++    hash = "sha256-JoBHOyGBWPGEZ8rD4cUCkbf/TgcQ3TUKWeqsvCnAmlQ=";
    };
  
-   patches = [
+   nativeBuildInputs = [
