@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Slabity" <Slabity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: fix cross failing to build checks
-Date: Tue, 01 Aug 2023 23:22:58 +0000
-Message-ID: <245761.closed.1690932178@nixpkgs.nixlore.dev>
-In-Reply-To: <245761@nixpkgs.nixlore.dev>
-References: <245761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: use patched wxGTK31 instead of wxGTK32
+Date: Wed, 02 Aug 2023 04:08:29 +0000
+Message-ID: <246027.c1661460001@nixpkgs.nixlore.dev>
+In-Reply-To: <246027@nixpkgs.nixlore.dev>
+References: <246027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245761
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246027#issuecomment-1661460001
+X-GitHub-Login: Slabity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Confirming this fix works for me. No segfaults here.
