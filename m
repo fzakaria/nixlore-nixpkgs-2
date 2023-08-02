@@ -1,12 +1,12 @@
 From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] liblexbor: init at unstable-2021-12-20
-Date: Wed, 02 Aug 2023 07:14:19 +0000
-Message-ID: <246726.patch.576fcaa2d793@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] iris-cli: init at 0.1
+Date: Wed, 02 Aug 2023 07:14:20 +0000
+Message-ID: <246726.patch.a876d1b47340@nixpkgs.nixlore.dev>
 In-Reply-To: <246726@nixpkgs.nixlore.dev>
 References: <246726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246726/commits/576fcaa2d793928a4dbc6fcd62ce463bea7274a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246726/commits/a876d1b47340e68484ffebe2d2117e08a0ab36a6
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,85 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
- pkgs/development/libraries/lexbor/default.nix | 40 +++++++++++++++++++
+ pkgs/development/libraries/lexbor/default.nix |  2 +-
+ pkgs/tools/misc/iris-cli/default.nix          | 44 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/libraries/lexbor/default.nix
+ 3 files changed, 47 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/misc/iris-cli/default.nix
 
 diff --git a/pkgs/development/libraries/lexbor/default.nix b/pkgs/development/libraries/lexbor/default.nix
-new file mode 100644
-index 000000000000..fcf70842eb24
---- /dev/null
+index fcf70842eb24..7b9abd168c66 100644
+--- a/pkgs/development/libraries/lexbor/default.nix
 +++ b/pkgs/development/libraries/lexbor/default.nix
-@@ -0,0 +1,40 @@
+@@ -6,7 +6,7 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "liblexbor";
++  pname = "lexbor";
+   version = "unstable-2021-12-20";
+ 
+   src = fetchFromGitHub {
+diff --git a/pkgs/tools/misc/iris-cli/default.nix b/pkgs/tools/misc/iris-cli/default.nix
+new file mode 100644
+index 000000000000..10f2abb8367b
+--- /dev/null
++++ b/pkgs/tools/misc/iris-cli/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib
-+, stdenv
 +, fetchFromGitHub
-+, cmake
++, stdenv
++, lexbor
++, curl
++, pkg-config
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "liblexbor";
-+  version = "unstable-2021-12-20";
++stdenv.mkDerivation (finalAttrs: rec {
++  pname = "iris-cli";
++  version = "0.1";
 +
 +  src = fetchFromGitHub {
-+    repo = "lexbor";
-+    owner = "lexbor";
-+    rev = "44db846ef41d33e20557af985af12c82840003a3";
-+    sha256 = "sha256-B056Lkv2Nj5STGskW2vbph1KOkvg3f9d7ZAQsuE16uE=";
++    owner = "iris-cli";
++    repo = "iris";
++    rev = "v${version}";
++    hash = "sha256-GUFDWZrtauN1pEWmnDUnUPwEEw0Pp2qKFrsFX0Ou9/E=";
 +  };
 +
-+  enableParallelBuilding = true;
++  buildInputs = [ lexbor curl pkg-config ];
 +
-+  nativeBuildInputs = [ cmake ];
++  preBuild = ''
++    ls
++    mkdir bin
++  '';
 +
-+  cmakeFlags = [] ++ lib.optionals stdenv.hostPlatform.isStatic [
-+    "-DLEXBOR_BUILD_TESTS=ON"
-+    "-DLEXBOR_BUILD_EXAMPLES=ON"
-+  ];
++  buildPhase = ''
++    make modules
++    make build
++  '';
 +
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    # Needed with GCC 12
-+    "-Wno-error=address"
-+  ];
++  installPhase = ''
++    DESTDIR=$out make install
++  '';
 +
 +  meta = with lib; {
-+    description = "Lexbor is development of an open source HTML Renderer library";
-+    homepage = "https://lexbor.com/";
++    homepage = "https://github.com/iris-cli/iris";
++    description = "An eater & feeder of information";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ cafkafk ];
-+    platforms = platforms.all;
++    platforms = platforms.linux;
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59e2717ac0f9..04c7a2ad45cf 100644
+index 04c7a2ad45cf..2c0be9b83f1e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9228,6 +9228,8 @@ with pkgs;
+@@ -5656,6 +5656,8 @@ with pkgs;
  
-   irrd = callPackage ../servers/misc/irrd { };
+   lepton-eda = callPackage ../applications/science/electronics/lepton-eda { };
  
-+  iris-cli = callPackage ../tools/misc/iris-cli { };
++  lexbor = callPackage ../development/libraries/lexbor { };
 +
-   ised = callPackage ../tools/misc/ised { };
+   lexend = callPackage ../data/fonts/lexend { };
  
-   isl = isl_0_20;
+   lexicon = callPackage ../tools/admin/lexicon { };
