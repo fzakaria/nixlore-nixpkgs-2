@@ -1,22 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Switch to PyPA build, installer, and flit-core to build Python packages
-Date: Wed, 02 Aug 2023 13:49:21 +0000
-Message-ID: <245509.rc1281936062@nixpkgs.nixlore.dev>
-In-Reply-To: <245509.r1559058904@nixpkgs.nixlore.dev>
-References: <245509@nixpkgs.nixlore.dev> <245509.r1559058904@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 13:50:20 +0000
+Message-ID: <245509.rc1281937588@nixpkgs.nixlore.dev>
+In-Reply-To: <245509.patch.567e7a11545b@nixpkgs.nixlore.dev>
+References: <245509@nixpkgs.nixlore.dev> <245509.patch.567e7a11545b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509#discussion_r1281936062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509#discussion_r1281937588
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -77,6 +77,7 @@ mapAliases ({
->    coronavirus = throw "coronavirus was removed, because the source is not providing the data anymore."; # added 2023-05-04
->    cozy = throw "cozy was removed because it was not actually https://pypi.org/project/Cozy/."; # added 2022-01-14
->    cryptography_vectors = "cryptography_vectors is no longer exposed in python*Packages because it is used for testing cryptography only."; # Added 2022-03-23
-> +  d2to1 = throw "d2to1 is archived and no longer works with setuptools v68"; # added 2023-07-30
+> diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+> @@ -1,73 +1,36 @@
+> [...]
+> -      mv dist/${name} $out
+> -    '';
+> +  version = "68.0.0";
+> +  format = "pyproject";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pypa";
+> +    repo = pname;
 
-We should extract this into another PR to get it merged faster
+```suggestion
+    repo = "setuptools";
+```
