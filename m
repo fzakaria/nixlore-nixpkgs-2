@@ -1,102 +1,44 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] nimPackages.hts: 0.3.4 -> 0.3.23, rename from hts-nim
-Date: Wed, 02 Aug 2023 14:41:58 +0000
-Message-ID: <246800.patch.02a03f85f9be@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] mosdepth: build with Nim-2
+Date: Wed, 02 Aug 2023 14:41:59 +0000
+Message-ID: <246800.patch.ac6aa1bc8f73@nixpkgs.nixlore.dev>
 In-Reply-To: <246800@nixpkgs.nixlore.dev>
 References: <246800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800/commits/02a03f85f9be8779ad25b41b43492b9120a660e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800/commits/ac6aa1bc8f73f7388415f91dc7c8f6e40069bf65
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/mosdepth/default.nix      |  4 ++--
- .../nim-packages/hts-nim/default.nix          | 14 -------------
- pkgs/development/nim-packages/hts/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/nim-packages.nix               |  2 +-
- 4 files changed, 24 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/development/nim-packages/hts-nim/default.nix
- create mode 100644 pkgs/development/nim-packages/hts/default.nix
+ pkgs/applications/science/biology/mosdepth/default.nix | 1 +
+ pkgs/top-level/all-packages.nix                        | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/biology/mosdepth/default.nix b/pkgs/applications/science/biology/mosdepth/default.nix
-index 13094e7484e6..3e2188a93d10 100644
+index 3e2188a93d10..b36104bcf769 100644
 --- a/pkgs/applications/science/biology/mosdepth/default.nix
 +++ b/pkgs/applications/science/biology/mosdepth/default.nix
-@@ -1,4 +1,4 @@
--{lib, nimPackages, fetchFromGitHub, pcre}:
-+{ lib, nimPackages, fetchFromGitHub, docopt, hts, pcre }:
- 
- nimPackages.buildNimPackage rec {
-   pname = "mosdepth";
-@@ -12,7 +12,7 @@ nimPackages.buildNimPackage rec {
-     sha256 = "sha256-7uteYTCbAaXedPqk0WtHpqTfUWH/+rRW8aSlFixkEko=";
+@@ -13,6 +13,7 @@ nimPackages.buildNimPackage rec {
    };
  
--  buildInputs = with nimPackages; [ docopt hts-nim pcre ];
-+  buildInputs = [ docopt hts pcre ];
+   buildInputs = [ docopt hts pcre ];
++  nimFlags = hts.nimFlags ++ [ "--threads:off" ];
  
    meta = with lib; {
      description = "fast BAM/CRAM depth calculation for WGS, exome, or targeted sequencing";
-diff --git a/pkgs/development/nim-packages/hts-nim/default.nix b/pkgs/development/nim-packages/hts-nim/default.nix
-deleted file mode 100644
-index d536133ce9b0..000000000000
---- a/pkgs/development/nim-packages/hts-nim/default.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ buildNimPackage, fetchFromGitHub, htslib }:
--
--buildNimPackage rec {
--  pname = "hts-nim";
--  version = "0.3.4";
--  src = fetchFromGitHub {
--    owner = "brentp";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "0670phk1bq3l9j2zaa8i5wcpc5dyfrc0l2a6c21g0l2mmdczffa7";
--  };
--  propagatedBuildInputs = [ htslib ];
--  doCheck = false;
--}
-diff --git a/pkgs/development/nim-packages/hts/default.nix b/pkgs/development/nim-packages/hts/default.nix
-new file mode 100644
-index 000000000000..1cf763d77b16
---- /dev/null
-+++ b/pkgs/development/nim-packages/hts/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildNimPackage, fetchFromGitHub, htslib }:
-+
-+buildNimPackage (final: prev: {
-+  pname = "hts";
-+  version = "0.3.23";
-+  src = fetchFromGitHub {
-+    owner = "brentp";
-+    repo = "hts-nim";
-+    rev = "v${final.version}";
-+    hash = "sha256-o27yOtzW4hk8dpicqjW4D8zxqXHdxcz+e84PyK+yBq8=";
-+  };
-+  propagatedBuildInputs = [ htslib ];
-+  nimFlags = [ "--mm:refc" ];
-+  doCheck = false;
-+  meta = final.src.meta // {
-+    description = "Nim wrapper for htslib for parsing genomics data files";
-+    homepage = "https://brentp.github.io/hts-nim/";
-+    license = [ lib.licenses.mit ];
-+    maintainers = with lib.maintainers; [ ehmry ];
-+  };
-+})
-diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index 5c379034176a..628da7adca6f 100644
---- a/pkgs/top-level/nim-packages.nix
-+++ b/pkgs/top-level/nim-packages.nix
-@@ -46,7 +46,7 @@ lib.makeScope newScope (self:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd77f38381a2..070330f24c01 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38594,7 +38594,7 @@ with pkgs;
+     inherit (llvmPackages) openmp;
+   };
  
-     hashlib = callPackage ../development/nim-packages/hashlib { };
+-  mosdepth = callPackage ../applications/science/biology/mosdepth { };
++  mosdepth = nim2Packages.callPackage ../applications/science/biology/mosdepth { };
  
--    hts-nim = callPackage ../development/nim-packages/hts-nim { };
-+    hts = callPackage ../development/nim-packages/hts { };
- 
-     illwill = callPackage ../development/nim-packages/illwill { };
+   niftyreg = callPackage ../applications/science/biology/niftyreg { };
  
