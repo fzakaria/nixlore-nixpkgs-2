@@ -1,17 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "alper" <alper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: add a section about including patches
-Date: Wed, 02 Aug 2023 12:46:27 +0000
-Message-ID: <246766.c1662147404@nixpkgs.nixlore.dev>
-In-Reply-To: <246766@nixpkgs.nixlore.dev>
-References: <246766@nixpkgs.nixlore.dev>
+Subject: Jenkins package does not help me run jenkins
+Date: Wed, 02 Aug 2023 12:48:10 +0000
+Message-ID: <246780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246766#issuecomment-1662147404
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246780
+X-GitHub-Login: alper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The contributing documentation is unfortunately rather unorganized, I'm making an effort to clean it up in https://github.com/NixOS/nixpkgs/pull/245243. It would be great if that could be done before adding more things to the contributing docs.
+I'm not sure what the issue is but the `jenkins` package in Nixpkgs does not provide a command to run the jenkins server.
 
-And in particular for this PR, there's already a section on patches in the rendered manual: https://nixos.org/manual/nixpkgs/stable/#sec-patches (which the above PR moves to a different place)
+Not sure what the point of packaging it is if this is not possible.
+
+Compare other Java projects like: apacheKafka_3_4 where it seems to be possible.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246780
