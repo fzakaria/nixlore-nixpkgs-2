@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,ungoogled-chromium: fix ofborg maintainer pings
-Date: Wed, 02 Aug 2023 20:10:04 +0000
-Message-ID: <245762.c1662903791@nixpkgs.nixlore.dev>
-In-Reply-To: <245762@nixpkgs.nixlore.dev>
-References: <245762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nbqa: init at 1.7.0
+Date: Wed, 02 Aug 2023 20:53:38 +0000
+Message-ID: <245670.rc1282408997@nixpkgs.nixlore.dev>
+In-Reply-To: <245670.rc1282020651@nixpkgs.nixlore.dev>
+References: <245670@nixpkgs.nixlore.dev> <245670.rc1282020651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245762#issuecomment-1662903791
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670#discussion_r1282408997
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-^Manual backport in #246843 :)
+> diff --git a/pkgs/development/python-modules/nbqa/default.nix b/pkgs/development/python-modules/nbqa/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +, pythonAtLeast
+> +, pythonOlder
+> +, pyupgrade
+> +, ruff
+> +, tokenize-rt
+> +, tomli
+> +}:
+> +buildPythonPackage rec {
+
+~It is meant to be used as both a library and an application.~ See below.
