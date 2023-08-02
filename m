@@ -1,47 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librsvg: 2.55.1 -> 2.55.3
-Date: Wed, 02 Aug 2023 21:53:13 +0000
-Message-ID: <246860.patch.9c26c053d74c@nixpkgs.nixlore.dev>
-In-Reply-To: <246860@nixpkgs.nixlore.dev>
-References: <246860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] firefox-devedition-bin-unwrapped: 114.0b7 -> 116.0b8
+Date: Wed, 02 Aug 2023 21:54:25 +0000
+Message-ID: <246849.merged.1691013265@nixpkgs.nixlore.dev>
+In-Reply-To: <246849@nixpkgs.nixlore.dev>
+References: <246849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246860/commits/9c26c053d74cd9334128b28fa7342c533ffdadd0
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246849
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librsvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 57ed620fbf8d..0a2fcb34b161 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -32,7 +32,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "librsvg";
--  version = "2.55.1";
-+  version = "2.55.3";
- 
-   outputs = [ "out" "dev" ] ++ lib.optionals withIntrospection [
-     "devdoc"
-@@ -40,13 +40,13 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "a69IqdOlb9E7v7ufH3Z1myQLcKH6Ig/SOEdNZqkm+Yw=";
-+    sha256 = "sha256-Yw9DrpFAUGqRg1qR0Uh6C2Hj/fX9vtPS8gU6Z3IIscY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-nRmOB9Jo+mmB0+wXrQvoII4e0ucV7bNCDeuk6CbcPdk=";
-+    hash = "sha256-aMSCF2cOPbvl7uyaH4juODcnSiJCoIqHGWJlBbg6IXQ=";
-     # TODO: move this to fetchCargoTarball
-     dontConfigure = true;
-   };
+Merged into release-23.05 as fb4701393f2af992cee80f3dadcc8d5d732e6556.
