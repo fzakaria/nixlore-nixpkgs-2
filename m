@@ -1,54 +1,52 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] javaPackages.jogl_2_4_0: add aarch64-linux support
-Date: Wed, 02 Aug 2023 23:39:09 +0000
-Message-ID: <246876.patch.44a3ee95db75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] processing: unbreak on aarch64-linux
+Date: Wed, 02 Aug 2023 23:39:10 +0000
+Message-ID: <246876.patch.f5672f753b30@nixpkgs.nixlore.dev>
 In-Reply-To: <246876@nixpkgs.nixlore.dev>
 References: <246876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246876/commits/44a3ee95db7514c6abd9928100a4d3ec90853a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246876/commits/f5672f753b300822390dec63b24684eac5a0a057
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/java-modules/jogl/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/applications/graphics/processing/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/java-modules/jogl/default.nix b/pkgs/development/java-modules/jogl/default.nix
-index 23449e6f0570..3373dc217670 100644
---- a/pkgs/development/java-modules/jogl/default.nix
-+++ b/pkgs/development/java-modules/jogl/default.nix
-@@ -48,6 +48,10 @@
+diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
+index 243fe0560069..b8d2adc909f2 100644
+--- a/pkgs/applications/graphics/processing/default.nix
++++ b/pkgs/applications/graphics/processing/default.nix
+@@ -37,6 +37,9 @@ let
+     sha256 = "sha256-N4U04znm5tULFzb7Ort28cFdG+P0wTzsbVNkEuI9pgM=";
+   };
  
-         ( cd jogl/make
++  arch = {
++    x86_64 = "amd64";
++  }.${stdenv.hostPlatform.parsed.cpu.name} or stdenv.hostPlatform.parsed.cpu.name;
+ in
+ stdenv.mkDerivation rec {
+   pname = "processing";
+@@ -50,16 +53,16 @@ stdenv.mkDerivation rec {
+   };
  
-+          # prevent looking for native libraries in /usr/lib
-+          substituteInPlace build-*.xml \
-+            --replace 'dir="''${TARGET_PLATFORM_USRLIBS}"' ""
-+
-           # force way to do disfunctional "ant -Dsetup.addNativeBroadcom=false" and disable dependency on raspberrypi drivers
-           # if arm/aarch64 support will be added, this block might be commented out on those platforms
-           # on x86 compiling with default "setup.addNativeBroadcom=true" leads to unsatisfied import "vc_dispmanx_resource_delete" in libnewt.so
-@@ -63,16 +67,16 @@
+   nativeBuildInputs = [ ant unzip makeWrapper wrapGAppsHook ];
+-  buildInputs = [ jdk javaPackages.jogl_2_3_2 ant rsync ffmpeg batik ];
++  buildInputs = [ jdk javaPackages.jogl_2_4_0 ant rsync ffmpeg batik ];
  
-       installPhase = ''
-         mkdir -p $out/share/java
--        cp -v $NIX_BUILD_TOP/gluegen/build/gluegen-rt{,-natives-linux-amd64}.jar $out/share/java/
--        cp -v $NIX_BUILD_TOP/jogl/build/jar/jogl-all{,-natives-linux-amd64}.jar  $out/share/java/
--        cp -v $NIX_BUILD_TOP/jogl/build/nativewindow/nativewindow{,-awt,-natives-linux-amd64,-os-drm,-os-x11}.jar  $out/share/java/
-+        cp -v $NIX_BUILD_TOP/gluegen/build/gluegen-rt{,-natives-linux-*}.jar $out/share/java/
-+        cp -v $NIX_BUILD_TOP/jogl/build/jar/jogl-all{,-natives-linux-*}.jar  $out/share/java/
-+        cp -v $NIX_BUILD_TOP/jogl/build/nativewindow/nativewindow{,-awt,-natives-linux-*,-os-drm,-os-x11}.jar  $out/share/java/
-       '';
+   dontWrapGApps = true;
  
-       meta = with lib; {
-         description = "Java libraries for 3D Graphics, Multimedia and Processing";
-         homepage = "https://jogamp.org/";
-         license = licenses.bsd3;
--        platforms = [ "x86_64-linux" ];
-+        platforms = platforms.linux;
-       };
-     };
- 
+   buildPhase = ''
+     echo "tarring jdk"
+-    tar --checkpoint=10000 -czf build/linux/jdk-17.0.6-amd64.tgz ${jdk}
++    tar --checkpoint=10000 -czf build/linux/jdk-17.0.6-${arch}.tgz ${jdk}
+     cp ${ant}/lib/ant/lib/{ant.jar,ant-launcher.jar} app/lib/
+     mkdir -p core/library
+-    ln -s ${javaPackages.jogl_2_3_2}/share/java/* core/library/
++    ln -s ${javaPackages.jogl_2_4_0}/share/java/* core/library/
+     ln -s ${vaqua} app/lib/VAqua9.jar
+     ln -s ${flatlaf} app/lib/flatlaf.jar
+     ln -s ${lsp4j} java/mode/org.eclipse.lsp4j.jar
