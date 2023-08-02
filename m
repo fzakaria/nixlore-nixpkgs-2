@@ -1,15 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.05]_webkitgtk:_2.40.4_?= =?utf-8?q?=E2=86=92_2.40.5?=
-Date: Wed, 02 Aug 2023 17:08:40 +0000
-Message-ID: <246819.merged.1690996120@nixpkgs.nixlore.dev>
-In-Reply-To: <246819@nixpkgs.nixlore.dev>
-References: <246819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-sddm-corners: init at unstable-2023-02-17
+Date: Wed, 02 Aug 2023 17:10:04 +0000
+Message-ID: <246809.rc1282200897@nixpkgs.nixlore.dev>
+In-Reply-To: <246809.patch.bc706c03a53c@nixpkgs.nixlore.dev>
+References: <246809@nixpkgs.nixlore.dev> <246809.patch.bc706c03a53c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246809#discussion_r1282200897
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 333c06d0affd30db1a70f2658102597b92bad593.
+> diff --git a/pkgs/data/themes/catppuccin-sddm-corners/default.nix b/pkgs/data/themes/catppuccin-sddm-corners/default.nix
+> @@ -0,0 +1,37 @@
+> +{ lib
+> +, stdenvNoCC
+> +, fetchFromGitHub
+> +}:
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs:
+> +{
+
+```suggestion
+stdenvNoCC.mkDerivation (finalAttrs: {
+```
