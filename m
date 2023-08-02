@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: add a section about including patches
-Date: Wed, 02 Aug 2023 12:15:26 +0000
-Message-ID: <246766.rc1281820694@nixpkgs.nixlore.dev>
-In-Reply-To: <246766.rc1281796858@nixpkgs.nixlore.dev>
-References: <246766@nixpkgs.nixlore.dev> <246766.rc1281796858@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 12:15:37 +0000
+Message-ID: <246766.rc1281820878@nixpkgs.nixlore.dev>
+In-Reply-To: <246766.rc1281798042@nixpkgs.nixlore.dev>
+References: <246766@nixpkgs.nixlore.dev> <246766.rc1281798042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246766#discussion_r1281820694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246766#discussion_r1281820878
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 > @@ -61,6 +61,49 @@ Pull requests should not be squash merged in order to keep complete commit messa
 > [...]
-> +the original software's repository, which has the potential to benefit the
-> +broader user community.
+> +changes it contains.
 > +
-> +For out-of-tree patches fetched using `fetchpatch`, avoid linking to GitHub pull
-> +requests, as these are mutable and can change with each new commit or
-> +force-push. Instead, use direct links to specific commit patches such as
-> +https://github.com/owner/repo/commit/sha.patch. This ensures that the reference
-> +to your patch remains constant and accurate.
+> +As part of our ongoing efforts to ensure the clarity, maintainability, and
+> +quality of our source code, we've implemented a policy that requires all
+> +contributors to provide explanatory comments with every patch submission.
+> +
+> +This means that each time you add a patch to the source code, it is mandatory to
+> +accompany it with a comment that clearly outlines the purpose of the patch.
 
-Good suggestion. Fixed.
+Updated, let me know if this is better.
