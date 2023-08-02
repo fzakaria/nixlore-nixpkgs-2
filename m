@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bayazidbh" <bayazidbh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk-server: 1.1.8 -> 1.1.8-2
-Date: Wed, 02 Aug 2023 04:22:24 +0000
-Message-ID: <246706.patch.29bfcf8d9f23@nixpkgs.nixlore.dev>
-In-Reply-To: <246706@nixpkgs.nixlore.dev>
-References: <246706@nixpkgs.nixlore.dev>
+Subject: Package request: whitesur-qt-theme
+Date: Wed, 02 Aug 2023 04:23:34 +0000
+Message-ID: <246707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246706/commits/29bfcf8d9f23a336b2cdd7c2aad482b8332018ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246707
+X-GitHub-Login: bayazidbh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rustdesk-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/servers/rustdesk-server/default.nix b/pkgs/servers/rustdesk-server/default.nix
-index 20f3b525e546..dbb35e7b9476 100644
---- a/pkgs/servers/rustdesk-server/default.nix
-+++ b/pkgs/servers/rustdesk-server/default.nix
-@@ -13,13 +13,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustdesk-server";
--  version = "1.1.8";
-+  version = "1.1.8-2";
- 
-   src = fetchFromGitHub {
-     owner = "rustdesk";
-     repo = "rustdesk-server";
-     rev = version;
--    hash = "sha256-KzIylbPe+YN513UNFuisvDAIe4kICGYDUrfURDOw/no=";
-+    hash = "sha256-aPV7JPAurRBcLY2OaeDCJBNYQ220GgBewrR1SmSbtpU=";
-   };
- 
-   cargoLock = {
+WhiteSur KDE theme for linux desktops, to go with [whitesur-gtk-theme and whitesur-icon-theme](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=whitesur).
+
+(In my opinion it should pull the global theme, so that it can be used in both KDE, and outside of KDE with qt5ct, with the appropriate modules)
+
+**Metadata**
+
+* homepage URL: WhiteSur [KDE Global Theme](https://www.pling.com/p/1398840/), [Plasma Theme](https://www.pling.com/p/1398837/) / WhiteSur Dark [Global Theme](https://www.pling.com/p/1400424/), [Plasma Theme](https://www.pling.com/p/1400409/)
+* source URL: https://github.com/vinceliuice/WhiteSur-kde
+* license: [GPL-3.0](https://github.com/vinceliuice/WhiteSur-kde/blob/master/LICENSE)
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246707
