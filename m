@@ -1,75 +1,82 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: whipper: FileNotFoundError when using `whipper cd rip`
-Date: Wed, 02 Aug 2023 00:44:01 +0000
-Message-ID: <246675@nixpkgs.nixlore.dev>
+Subject: References to `pkgs` from `~/.config/nixpkgs/config.nix` produce infinite recursion
+Date: Wed, 02 Aug 2023 00:44:19 +0000
+Message-ID: <246676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246675
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246676
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-https://github.com/whipper-team/whipper/issues/594
+When using `~/.config/nixpkgs/config.nix` to configure nixpkgs, this file may optionally be a function that takes a single `{ pkgs }:` parameter. This is necessary when adding configuration for `blocklistedLicenses` in order to reference the licenses in question. Example usage:
+```nix
+{ pkgs }:
 
+{
+  blocklistedLicenses = with pkgs.lib.licenses; [ agpl3Only agpl3Plus ];
+}
+```
+As of https://github.com/NixOS/nixpkgs/pull/240433 (darwin.stdenv: Darwin stdenv rework), the reference to `pkgs` within this file produces an infinite recursion error:
+```
+error:
+       … <borked>
+
+         at «none»:0: (source not available)
+
+       … while evaluating a branch condition
+
+         at /Users/lily/Dev/Nix/nixpkgs/pkgs/stdenv/booter.nix:99:7:
+
+           98|     thisStage =
+           99|       if args.__raw or false
+             |       ^
+          100|       then args'
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: infinite recursion encountered
+
+       at /Users/lily/.config/nixpkgs/config.nix:4:30:
+
+            3| {
+            4|   blocklistedLicenses = with pkgs.lib.licenses; [ agpl3Only agpl3Plus ];
+             |                              ^
+            5| }
+```
 ### Steps To Reproduce
-`whipper cd rip`
+Steps to reproduce the behavior:
+1. Ensure your nixpkgs contains commit a845397040d1b85cec4ee41edb8598d8086c3d95
+2. Ensure the file `~/.config/nixpkgs/config.nix` contains the contents listed above and that there is no `NIXPKGS_CONFIG` env var (or set `NIXPKGS_CONFIG` to the path of a file containing the above)
+3. Run something like `nix-instantiate --eval --expr 'with import ./. {}; hello.version'` (if from a nixpkgs checkout, or import `<nixpkgs>` if appropriate).
 
 ### Expected behavior
-Ripped CD
-
-### Screenshots
-```shell
-$ whipper cd rip       
-INFO:whipper.command.cd:using configured read offset 6
-INFO:whipper.command.cd:checking device /dev/sr0
-Traceback (most recent call last):
-  File "/nix/store/rcbk5p4ykxy82xh4pjsb6iivj5bl4lvk-whipper-0.10.0/lib/python3.10/site-packages/whipper/extern/task/task.py", line 523, in c
-    callable_task(*args, **kwargs)
-  File "/nix/store/rcbk5p4ykxy82xh4pjsb6iivj5bl4lvk-whipper-0.10.0/lib/python3.10/site-packages/whipper/program/cdrdao.py", line 115, in _read
-    self._done()
-  File "/nix/store/rcbk5p4ykxy82xh4pjsb6iivj5bl4lvk-whipper-0.10.0/lib/python3.10/site-packages/whipper/program/cdrdao.py", line 153, in _done
-    self.toc.parse()
-  File "/nix/store/rcbk5p4ykxy82xh4pjsb6iivj5bl4lvk-whipper-0.10.0/lib/python3.10/site-packages/whipper/image/toc.py", line 202, in parse
-    with open(self._path) as f:
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp0whbrp7t.cdrdao.read-toc.whipper.task'
-CRITICAL:whipper.command.main:exception FileNotFoundError at /nix/store/rcbk5p4ykxy82xh4pjsb6iivj5bl4lvk-whipper-0.10.0/lib/python3.10/site-packages/whipper/image/toc.py:202: parse(): [Errno 2] No such file or directory: '/tmp/tmp0whbrp7t.cdrdao.read-toc.whipper.task'
-Traceback (most recent call last):
-  File "/nix/store/rcbk5p4ykxy82xh4pjsb6iivj5bl4lvk-whipper-0.10.0/lib/python3.10/site-packages/whipper/extern/task/task.py", line 523, in c
-    callable_task(*args, **kwargs)
-  File "/nix/store/rcbk5p4ykxy82xh4pjsb6iivj5bl4lvk-whipper-0.10.0/lib/python3.10/site-packages/whipper/program/cdrdao.py", line 115, in _read
-    self._done()
-  File "/nix/store/rcbk5p4ykxy82xh4pjsb6iivj5bl4lvk-whipper-0.10.0/lib/python3.10/site-packages/whipper/program/cdrdao.py", line 153, in _done
-    self.toc.parse()
-  File "/nix/store/rcbk5p4ykxy82xh4pjsb6iivj5bl4lvk-whipper-0.10.0/lib/python3.10/site-packages/whipper/image/toc.py", line 202, in parse
-    with open(self._path) as f:
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp0whbrp7t.cdrdao.read-toc.whipper.task'
-```
+This should run successfully (in this case, printing the version of the `hello` package).
 
 ### Additional context
-The original issue:
-https://github.com/whipper-team/whipper/issues/594
-The fix linked in the issue:
-https://github.com/whipper-team/whipper/issues/594
+Merely doing something like `blocklistedLicenses = assert builtins.isAttrs pkgs; [];` is sufficient to cause this issue. Sticking this in some of the other config values (like `allowUnfree`) doesn't cause a problem, though I didn't test all of them. Looking at the full stack trace I think it's because it's trying to test the validity of `../../build-support/cc-wrapper` during bootstrap, so it's likely just the allowlisted/blocklisted licenses that will end up evaluated here.
 
-So the fix seems to be either downgrade `cdrdao` to 1.2.4 or apply the patch listed in the arch repo.
+I really wish the config here was given `{ lib }` instead, but that's a backwards-incompatible change.
 
 ### Notify maintainers
-@emilazy 
+
+Folks involved in the relevant PR: @reckenrode @viraptor @veprbl @emilazy @Atemu @tjni @willcohen @siraben @uri-canva
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.21, NixOS, 23.11 (Tapir), 23.11.20230713.e74e684`
- - multi-user?: `yes`
+[user@system:~]$ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.6.0, macOS 10.16`
+ - multi-user?: `no`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.15.1`
- - channels(collin): `""`
- - channels(root): `"nixos-21.11.335130.386234e2a61"`
- - nixpkgs: `/nix/store/xckzwlwa4abf9r3b71fvlyk9889gfrl2-source`
- ```
+ - channels(lily): `"darwin, home-manager"`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/246675
+GitHub: https://github.com/NixOS/nixpkgs/issues/246676
