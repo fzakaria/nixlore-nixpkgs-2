@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-one-mono: 1.2.0 -> 1.2.1
-Date: Fri, 28 Jul 2023 15:34:04 +0000
-Message-ID: <237504.c1655894810@nixpkgs.nixlore.dev>
-In-Reply-To: <237504@nixpkgs.nixlore.dev>
-References: <237504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Wed, 02 Aug 2023 18:28:10 +0000
+Message-ID: <237439.c1662737599@nixpkgs.nixlore.dev>
+In-Reply-To: <237439@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237504#issuecomment-1655894810
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#issuecomment-1662737599
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #245897
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2023-07-17-documentation-team-meeting-notes-64/30653/2
