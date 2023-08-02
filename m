@@ -1,15 +1,22 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: init at 0.3.7
-Date: Wed, 02 Aug 2023 16:45:10 +0000
-Message-ID: <246788.r1559442149@nixpkgs.nixlore.dev>
-In-Reply-To: <246788@nixpkgs.nixlore.dev>
-References: <246788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nwg-look: init at v0.2.4
+Date: Wed, 02 Aug 2023 16:46:24 +0000
+Message-ID: <246601.rc1282177700@nixpkgs.nixlore.dev>
+In-Reply-To: <246601.r1559453104@nixpkgs.nixlore.dev>
+References: <246601@nixpkgs.nixlore.dev> <246601.r1559453104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246788#pullrequestreview-1559442149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246601#discussion_r1282177700
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/nwg-look/default.nix b/pkgs/applications/misc/nwg-look/default.nix
+> @@ -0,0 +1,69 @@
+> +{ stdenv
+> +, fetchgit
+> +, pkgs
+
+```suggestion
+```
