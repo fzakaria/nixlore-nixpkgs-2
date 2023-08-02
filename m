@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardhome: 0.107.34 -> 0.107.35
-Date: Wed, 02 Aug 2023 16:19:13 +0000
-Message-ID: <246467.merged.1690993153@nixpkgs.nixlore.dev>
-In-Reply-To: <246467@nixpkgs.nixlore.dev>
-References: <246467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sso-cli: 1.9.10 -> 1.10.0
+Date: Wed, 02 Aug 2023 16:19:33 +0000
+Message-ID: <246464.merged.1690993173@nixpkgs.nixlore.dev>
+In-Reply-To: <246464@nixpkgs.nixlore.dev>
+References: <246464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246464
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1e106df25342f60da7d4e4455c3196ec9eb216b.
+Merged into master as 0ae0fee5540470b5dcaf487af215f66f5083be16.
