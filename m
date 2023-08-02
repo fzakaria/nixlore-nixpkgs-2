@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: init at 0.0.12
-Date: Wed, 02 Aug 2023 20:54:47 +0000
-Message-ID: <246151.merged.1691009687@nixpkgs.nixlore.dev>
-In-Reply-To: <246151@nixpkgs.nixlore.dev>
-References: <246151@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `7cdce123`
+Date: Wed, 02 Aug 2023 21:32:24 +0000
+Message-ID: <246125.c1662991613@nixpkgs.nixlore.dev>
+In-Reply-To: <246125@nixpkgs.nixlore.dev>
+References: <246125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246151
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246125#issuecomment-1662991613
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57727aceb5003d21a6b753ae0d00f4591e01a666.
+This is not meant as a slight against @ndl individually in any way, but as a general rule if folks are not able to uphold their maintainership commitments they should be removed as maintainers.
