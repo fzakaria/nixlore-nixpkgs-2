@@ -1,82 +1,57 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/38] python311Packages.mcstatus: 10.0.3 -> 11.0.0
-Date: Wed, 02 Aug 2023 19:00:14 +0000
-Message-ID: <246836.patch.2ede5166ef74@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/38] python310Packages.nexia: 2.0.6 -> 2.0.7
+Date: Wed, 02 Aug 2023 19:00:15 +0000
+Message-ID: <246836.patch.eb35e3c1688c@nixpkgs.nixlore.dev>
 In-Reply-To: <246836@nixpkgs.nixlore.dev>
 References: <246836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/2ede5166ef746cbcaface842a4dafc8e99e06332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246836/commits/eb35e3c1688cc5b08e1bec8197c01212890686dd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: py-mine/mcstatus@refs/tags/v10.0.3...v11.0.0
-
-Changelog: https://github.com/py-mine/mcstatus/releases/tag/v11.0.0
+https://github.com/bdraco/nexia/compare/refs/tags/2.0.6...2.0.7
 ---
- .../python-modules/mcstatus/default.nix       | 22 +++++++++----------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/nexia/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
-index 9b9eef88eae1..9643dc014061 100644
---- a/pkgs/development/python-modules/mcstatus/default.nix
-+++ b/pkgs/development/python-modules/mcstatus/default.nix
-@@ -4,16 +4,16 @@
- , click
- , dnspython
+diff --git a/pkgs/development/python-modules/nexia/default.nix b/pkgs/development/python-modules/nexia/default.nix
+index b804251ebc23..c5a5a2d00601 100644
+--- a/pkgs/development/python-modules/nexia/default.nix
++++ b/pkgs/development/python-modules/nexia/default.nix
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , orjson
  , fetchFromGitHub
--, mock
- , poetry-core
- , pytest-asyncio
-+, pytest-rerunfailures
++, pytest-asyncio
  , pytestCheckHook
  , pythonOlder
- }:
+ , requests
+@@ -11,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "mcstatus";
--  version = "10.0.3";
-+  version = "11.0.0";
-   format = "pyproject";
+   pname = "nexia";
+-  version = "2.0.6";
++  version = "2.0.7";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -22,9 +22,15 @@ buildPythonPackage rec {
-     owner = "py-mine";
+   disabled = pythonOlder "3.5";
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
+     owner = "bdraco";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LHcLqP9IGqi0YmjgFoTwojyS+IZmBOBujYWMPuqNc6w=";
-+    hash = "sha256-+r6WL59T9rNAKl3r4Hef75uJoD7DRYA23uS/OlzRyRk=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-VBK+h5K/irI0T0eUaYC1iouzMUo/lJshLTe0h5CtnAQ=";
++    hash = "sha256-1uCmlFkha5oaNm5N0/8402ulBr7fNRUbDDASECfN9r8=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'version = "0.0.0"' 'version = "${version}"' \
-+      --replace " --cov=mcstatus --cov-append --cov-branch --cov-report=term-missing -vvv --no-cov-on-fail" ""
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -36,19 +42,11 @@ buildPythonPackage rec {
-   ];
- 
+   propagatedBuildInputs = [
+@@ -31,6 +32,7 @@ buildPythonPackage rec {
    nativeCheckInputs = [
--    mock
-     pytest-asyncio
-+    pytest-rerunfailures
+     aioresponses
+     requests-mock
++    pytest-asyncio
      pytestCheckHook
    ];
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'version = "0.0.0"' 'version = "${version}"' \
--      --replace " --cov=mcstatus --cov-append --cov-branch --cov-report=term-missing -vvv --no-cov-on-fail" "" \
--      --replace 'asyncio-dgram = "2.1.2"' 'asyncio-dgram = ">=2.1.2"' \
--      --replace 'dnspython = "2.2.1"' 'dnspython = ">=2.2.0"'
--  '';
--
-   pythonImportsCheck = [
-     "mcstatus"
-   ];
