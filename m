@@ -1,35 +1,38 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.plv8: build on aarch64-linux
-Date: Wed, 02 Aug 2023 04:01:32 +0000
-Message-ID: <246702.patch.8e00584ddaf5@nixpkgs.nixlore.dev>
-In-Reply-To: <246702@nixpkgs.nixlore.dev>
-References: <246702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] josm: 18772 -> 18789
+Date: Wed, 02 Aug 2023 04:02:06 +0000
+Message-ID: <246703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246702/commits/8e00584ddaf5841ff075b74e0a56df86c1ac84ba
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246703
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might have been broken in days of yore, but it seems to work fine
-now (reasonably so, since we use the system version of v8.)
+## Description of changes
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/sql/postgresql/ext/plv8/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/plv8/default.nix b/pkgs/servers/sql/postgresql/ext/plv8/default.nix
-index e4492c4e5186..2c4989711cce 100644
---- a/pkgs/servers/sql/postgresql/ext/plv8/default.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plv8/default.nix
-@@ -136,7 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "V8 Engine Javascript Procedural Language add-on for PostgreSQL";
-     homepage = "https://plv8.github.io/";
-     maintainers = with maintainers; [ marsam ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-     license = licenses.postgresql;
-     broken = postgresql.jitSupport;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/246703
+base-commit: cf6c3918387253e938d6fbdccf67694fe96bf733
