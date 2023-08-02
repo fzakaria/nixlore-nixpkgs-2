@@ -1,186 +1,115 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.jaxlib-bin: 0.4.4 -> 0.4.14
-Date: Wed, 02 Aug 2023 05:10:14 +0000
-Message-ID: <246712.patch.7b16d5d8cb8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.jax: 0.4.5 -> 0.4.14
+Date: Wed, 02 Aug 2023 05:10:15 +0000
+Message-ID: <246712.patch.06ef57da87f0@nixpkgs.nixlore.dev>
 In-Reply-To: <246712@nixpkgs.nixlore.dev>
 References: <246712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246712/commits/7b16d5d8cb8f2bda4a9bf4948b58fb6d4714061d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246712/commits/06ef57da87f0c88778fbf2b2496663f68a6927ed
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/jaxlib/bin.nix | 84 +++++++++++--------
- .../python-modules/jaxlib/prefetch.sh         | 22 +++--
- 2 files changed, 66 insertions(+), 40 deletions(-)
+ .../python-modules/jax/default.nix            | 40 +++++++------------
+ 1 file changed, 15 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
-index b3d3138ab443..c0773878c1d8 100644
---- a/pkgs/development/python-modules/jaxlib/bin.nix
-+++ b/pkgs/development/python-modules/jaxlib/bin.nix
-@@ -18,11 +18,12 @@
- , autoPatchelfHook
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index 4901467262f3..b22d82d7f22f 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -1,13 +1,14 @@
+ { lib
+-, absl-py
+ , blas
  , buildPythonPackage
- , config
--, cudnn ? cudaPackages.cudnn
-+, fetchPypi
- , fetchurl
- , flatbuffers
--, isPy39
-+, jaxlib-build
- , lib
+-, etils
++, setuptools
++, importlib-metadata
+ , fetchFromGitHub
+ , jaxlib
+ , jaxlib-bin
+ , lapack
+ , matplotlib
 +, ml-dtypes
- , python
+ , numpy
+ , opt-einsum
+ , pytestCheckHook
+@@ -15,7 +16,6 @@
+ , pythonOlder
  , scipy
  , stdenv
-@@ -35,46 +36,57 @@ let
-   inherit (cudaPackages) cudatoolkit cudnn;
- in
- 
--assert cudaSupport -> lib.versionAtLeast cudatoolkit.version "11.1";
--assert cudaSupport -> lib.versionAtLeast cudnn.version "8.2";
-+assert cudaSupport -> lib.versionAtLeast cudatoolkit.version "11.1" && lib.versionAtLeast cudnn.version "8.2" && stdenv.isLinux;
+-, typing-extensions
+ }:
  
  let
--  version = "0.4.4";
-+  version = "0.4.14";
-+
-+  inherit (python) pythonVersion;
-+
-+  # As of 2023-06-06, google/jax upstream is no longer publishing CPU-only wheels to their GCS bucket. Instead the
-+  # official instructions recommend installing CPU-only versions via PyPI.
-+  cpuSrcs =
-+    let
-+      getSrcFromPypi = { platform, hash }: fetchPypi {
-+        inherit version platform hash;
-+        pname = "jaxlib";
-+        format = "wheel";
-+        # See the `disabled` attr comment below.
-+        dist = "cp310";
-+        python = "cp310";
-+        abi = "cp310";
-+      };
-+    in
-+    {
-+      "x86_64-linux" = getSrcFromPypi {
-+        platform = "manylinux2014_x86_64";
-+        hash = "sha256-nyylSZfqHeftlvVgJZFCN1ldjluZVJIYu4ZSsVxvXf8=";
-+      };
-+      "aarch64-darwin" = getSrcFromPypi {
-+        platform = "macosx_11_0_arm64";
-+        hash = "sha256-La3wYbGCjWTl7krBD6BaBRqyBD8R530Lckbz0AWv0FM=";
-+      };
-+      "x86_64-darwin" = getSrcFromPypi {
-+        platform = "macosx_10_14_x86_64";
-+        hash = "sha256-hDg5+qisgtgOrdvbjxsUgI73cW6Aah8NLjhPe4kMAsM=";
-+      };
-+    };
- 
--  pythonVersion = python.pythonVersion;
- 
-   # Find new releases at https://storage.googleapis.com/jax-releases/jax_releases.html.
-   # When upgrading, you can get these hashes from prefetch.sh. See
--  # https://github.com/google/jax/issues/12879 as to why this specific URL is
--  # the correct index.
--  cpuSrcs = {
--    "x86_64-linux" = fetchurl {
--      url = "https://storage.googleapis.com/jax-releases/nocuda/jaxlib-${version}-cp310-cp310-manylinux2014_x86_64.whl";
--      hash = "sha256-4VT909AB+ti5HzQvsaZWNY6MS/GItlVEFH9qeZnUuKQ=";
--    };
--    "aarch64-darwin" = fetchurl {
--      url = "https://storage.googleapis.com/jax-releases/mac/jaxlib-${version}-cp310-cp310-macosx_11_0_arm64.whl";
--      hash = "sha256-wuOmoCeTldslSa0MommQeTe+RYKhUMam1ZXrgSov+8U=";
--    };
--    "x86_64-darwin" = fetchurl {
--      url = "https://storage.googleapis.com/jax-releases/mac/jaxlib-${version}-cp310-cp310-macosx_10_14_x86_64.whl";
--      hash = "sha256-arfiTw8yafJwjRwJhKby2O7y3+4ksh3PjaKW9JgJ1ok=";
--    };
--  };
--
-+  # https://github.com/google/jax/issues/12879 as to why this specific URL is the correct index.
-   gpuSrc = fetchurl {
--    url = "https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn82-cp310-cp310-manylinux2014_x86_64.whl";
--    hash = "sha256-bJ62DdzuPSV311ZI2R/LJQ3fOkDibtz2+8wDKw31FLk=";
-+    url = "https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn86-cp310-cp310-manylinux2014_x86_64.whl";
-+    hash = "sha256-CcQ5kjp4XfUX4/RwFY3T5G3kVKAeyoCTXu1Lo4O16Qo=";
-   };
-+
+@@ -27,30 +27,32 @@ let
  in
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "jaxlib";
-   inherit version;
-   format = "wheel";
+ buildPythonPackage rec {
+   pname = "jax";
+-  version = "0.4.5";
+-  format = "setuptools";
++  version = "0.4.14";
++  format = "pyproject";
  
--  # At the time of writing (2022-10-19), there are releases for <=3.10.
--  # Supporting all of them is a pain, so we focus on 3.10, the current nixpkgs
--  # python version.
-   disabled = !(pythonVersion == "3.10");
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
  
-   # See https://discourse.nixos.org/t/ofborg-does-not-respect-meta-platforms/27019/6.
-@@ -87,9 +99,10 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     # google/jax contains tags for jax and jaxlib. Only use jax tags!
+     rev = "refs/tags/${pname}-v${version}";
+-    hash = "sha256-UJzX8zP3qaEUIV5hPJhiGiLJO7k8p962MHWxIHDY1ZA=";
++    hash = "sha256-0KnILQkahSiA1uuyT+kgy1XaCcZ3cpx1q114e2pecvg=";
+   };
  
-   # Prebuilt wheels are dynamically linked against things that nix can't find.
-   # Run `autoPatchelfHook` to automagically fix them.
--  nativeBuildInputs = lib.optionals cudaSupport [ autoPatchelfHook addOpenGLRunpath ];
-+  nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ]
-+    ++ lib.optionals cudaSupport [ addOpenGLRunpath ];
-   # Dynamic link dependencies
--  buildInputs = [ stdenv.cc.cc ];
-+  buildInputs = [ stdenv.cc.cc.lib ];
- 
-   # jaxlib contains shared libraries that open other shared libraries via dlopen
-   # and these implicit dependencies are not recognized by ldd or
-@@ -113,7 +126,12 @@ buildPythonPackage rec {
-     done
-   '';
- 
--  propagatedBuildInputs = [ absl-py flatbuffers scipy ];
-+  propagatedBuildInputs = [
-+    absl-py
-+    flatbuffers
-+    ml-dtypes
-+    scipy
++  nativeBuildInputs = [
++    setuptools
 +  ];
++
+   # jaxlib is _not_ included in propagatedBuildInputs because there are
+   # different versions of jaxlib depending on the desired target hardware. The
+   # JAX project ships separate wheels for CPU, GPU, and TPU.
+   propagatedBuildInputs = [
+-    absl-py
+-    etils
++    ml-dtypes
+     numpy
+     opt-einsum
+     scipy
+-    typing-extensions
+-  ] ++ etils.optional-dependencies.epath;
++  ] ++ lib.optional (pythonOlder "3.10") importlib-metadata;
  
-   # Note that cudatoolkit is snecessary since jaxlib looks for "ptxas" in $PATH.
-   # See https://github.com/NixOS/nixpkgs/pull/164176#discussion_r828801621 for
-@@ -123,7 +141,7 @@ buildPythonPackage rec {
-     ln -s ${cudatoolkit}/bin/ptxas $out/bin/ptxas
-   '';
+   nativeCheckInputs = [
+     jaxlib'
+@@ -96,24 +98,12 @@ buildPythonPackage rec {
+     "testScanGrad_jit_scan"
+   ];
  
--  pythonImportsCheck = [ "jaxlib" ];
-+  inherit (jaxlib-build) pythonImportsCheck;
+-  # See https://github.com/google/jax/issues/11722. This is a temporary fix in
+-  # order to unblock etils, and upgrading jax/jaxlib to the latest version. See
+-  # https://github.com/NixOS/nixpkgs/issues/183173#issuecomment-1204074993.
+-  disabledTestPaths = [
+-    "tests/api_test.py"
+-    "tests/core_test.py"
+-    "tests/lax_numpy_indexing_test.py"
+-    "tests/lax_numpy_test.py"
+-    "tests/nn_test.py"
+-    "tests/random_test.py"
+-    "tests/sparse_test.py"
+-  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++  disabledTestPaths = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     # RuntimeWarning: invalid value encountered in cast
+     "tests/lax_test.py"
+   ];
+ 
+-  # As of 0.3.22, `import jax` does not work without jaxlib being installed.
+-  pythonImportsCheck = [ ];
++  pythonImportsCheck = [ "jax" ];
  
    meta = with lib; {
-     description = "XLA library for JAX";
-diff --git a/pkgs/development/python-modules/jaxlib/prefetch.sh b/pkgs/development/python-modules/jaxlib/prefetch.sh
-index 31db6530639f..3362e2d0b781 100755
---- a/pkgs/development/python-modules/jaxlib/prefetch.sh
-+++ b/pkgs/development/python-modules/jaxlib/prefetch.sh
-@@ -1,7 +1,15 @@
--version="$1"
--nix hash to-sri --type sha256 "$(nix-prefetch-url https://storage.googleapis.com/jax-releases/nocuda/jaxlib-${version}-cp39-none-manylinux2010_x86_64.whl)"
--nix hash to-sri --type sha256 "$(nix-prefetch-url https://storage.googleapis.com/jax-releases/nocuda/jaxlib-${version}-cp310-none-manylinux2010_x86_64.whl)"
--nix hash to-sri --type sha256 "$(nix-prefetch-url https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn805-cp39-none-manylinux2010_x86_64.whl)"
--nix hash to-sri --type sha256 "$(nix-prefetch-url https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn82-cp39-none-manylinux2010_x86_64.whl)"
--nix hash to-sri --type sha256 "$(nix-prefetch-url https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn805-cp310-none-manylinux2010_x86_64.whl)"
--nix hash to-sri --type sha256 "$(nix-prefetch-url https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn82-cp310-none-manylinux2010_x86_64.whl)"
-+#!/usr/bin/env bash
-+
-+prefetch () {
-+    expr="(import <nixpkgs> { system = \"$1\"; config.cudaSupport = $2; }).python3.pkgs.jaxlib-bin.src.url"
-+    url=$(NIX_PATH=.. nix-instantiate --eval -E "$expr" | jq -r)
-+    echo "$url"
-+    sha256=$(nix-prefetch-url "$url")
-+    nix hash to-sri --type sha256 "$sha256"
-+    echo
-+}
-+
-+prefetch "x86_64-linux" "false"
-+prefetch "aarch64-darwin" "false"
-+prefetch "x86_64-darwin" "false"
-+prefetch "x86_64-linux" "true"
+     description = "Differentiate, compile, and transform Numpy code";
