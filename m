@@ -1,39 +1,94 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.{jax,jaxlib}: update to 0.4.14
-Date: Wed, 02 Aug 2023 05:10:11 +0000
-Message-ID: <246712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] buildBazelPackage: add support for bazel run targets
+Date: Wed, 02 Aug 2023 05:10:12 +0000
+Message-ID: <246712.patch.e754f2946b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <246712@nixpkgs.nixlore.dev>
+References: <246712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246712/commits/e754f2946b9d101b94d8fea49cb545c17aa3846f
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Continuation of https://github.com/NixOS/nixpkgs/pull/227145
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246712
-base-commit: 92a0dc99cf566fda5a607f4f54b5f3b596a3cddd
+ .../build-bazel-package/default.nix           | 39 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index f9de0ad468b2..3ffff74f70e2 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -10,9 +10,12 @@ args@{
+ , bazelFlags ? []
+ , bazelBuildFlags ? []
+ , bazelTestFlags ? []
++, bazelRunFlags ? []
++, runTargetFlags ? []
+ , bazelFetchFlags ? []
+-, bazelTargets
++, bazelTargets ? []
+ , bazelTestTargets ? []
++, bazelRunTarget ? null
+ , buildAttrs
+ , fetchAttrs
+ 
+@@ -46,17 +49,23 @@ args@{
+ 
+ let
+   fArgs = removeAttrs args [ "buildAttrs" "fetchAttrs" "removeRulesCC" ] // {
+-    name = name;
+-    bazelFlags = bazelFlags;
+-    bazelBuildFlags = bazelBuildFlags;
+-    bazelTestFlags = bazelTestFlags;
+-    bazelFetchFlags = bazelFetchFlags;
+-    bazelTestTargets = bazelTestTargets;
+-    dontAddBazelOpts = dontAddBazelOpts;
++    inherit
++      name
++      bazelFlags
++      bazelBuildFlags
++      bazelTestFlags
++      bazelRunFlags
++      runTargetFlags
++      bazelFetchFlags
++      bazelTargets
++      bazelTestTargets
++      bazelRunTarget
++      dontAddBazelOpts
++      ;
+   };
+   fBuildAttrs = fArgs // buildAttrs;
+   fFetchAttrs = fArgs // removeAttrs fetchAttrs [ "sha256" ];
+-  bazelCmd = { cmd, additionalFlags, targets }:
++  bazelCmd = { cmd, additionalFlags, targets, targetRunFlags ? [ ] }:
+     lib.optionalString (targets != [ ]) ''
+       # See footnote called [USER and BAZEL_USE_CPP_ONLY_TOOLCHAIN variables]
+       BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 \
+@@ -73,7 +82,8 @@ let
+         "''${host_linkopts[@]}" \
+         $bazelFlags \
+         ${lib.strings.concatStringsSep " " additionalFlags} \
+-        ${lib.strings.concatStringsSep " " targets}
++        ${lib.strings.concatStringsSep " " targets} \
++        ${lib.optionalString (targetRunFlags != []) " -- " + lib.strings.concatStringsSep " " targetRunFlags}
+     '';
+   # we need this to chmod dangling symlinks on darwin, gnu coreutils refuses to do so:
+   # chmod: cannot operate on dangling symlink '$symlink'
+@@ -262,6 +272,15 @@ stdenv.mkDerivation (fBuildAttrs // {
+         targets = fBuildAttrs.bazelTargets;
+       }
+     }
++    ${
++      bazelCmd {
++        cmd = "run";
++        additionalFlags = fBuildAttrs.bazelRunFlags ++ [ "--jobs" "$NIX_BUILD_CORES" ];
++        # Bazel run only accepts a single target, but `bazelCmd` expects `targets` to be a list.
++        targets = lib.optionals (fBuildAttrs.bazelRunTarget != null) [ fBuildAttrs.bazelRunTarget ];
++        targetRunFlags = fBuildAttrs.runTargetFlags;
++      }
++    }
+     runHook postBuild
+   '';
+ })
