@@ -1,17 +1,17 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fastfetch: init at 1.12.2
-Date: Wed, 02 Aug 2023 17:23:47 +0000
-Message-ID: <241997.r1559509459@nixpkgs.nixlore.dev>
+Date: Wed, 02 Aug 2023 22:17:28 +0000
+Message-ID: <241997.r1559917301@nixpkgs.nixlore.dev>
 In-Reply-To: <241997@nixpkgs.nixlore.dev>
 References: <241997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241997#pullrequestreview-1559509459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241997#pullrequestreview-1559917301
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-minor tweak for repo = pname
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
