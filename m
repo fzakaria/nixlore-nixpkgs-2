@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "inyourfoss" <inyourfoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfsUnstable: 2.1.12 -> 2.2.0-rc2
-Date: Wed, 02 Aug 2023 15:58:37 +0000
-Message-ID: <245330.closed.1690991917@nixpkgs.nixlore.dev>
-In-Reply-To: <245330@nixpkgs.nixlore.dev>
-References: <245330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alsa-scarlett-gui: fixed desktop entry
+Date: Wed, 02 Aug 2023 17:31:57 +0000
+Message-ID: <245260.c1662669655@nixpkgs.nixlore.dev>
+In-Reply-To: <245260@nixpkgs.nixlore.dev>
+References: <245260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245330
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245260#issuecomment-1662669655
+X-GitHub-Login: inyourfoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey @SebTM Thanks! And thank you for your support :)
