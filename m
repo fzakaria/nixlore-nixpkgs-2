@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] terraform-providers.flexibleengine: 1.39.0 -> 1.40.0
-Date: Wed, 02 Aug 2023 03:13:45 +0000
-Message-ID: <246695.patch.204bb2a18a4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] terraform-providers.spotinst: 1.130.0 -> 1.131.0
+Date: Wed, 02 Aug 2023 03:13:46 +0000
+Message-ID: <246695.patch.e62748a9896a@nixpkgs.nixlore.dev>
 In-Reply-To: <246695@nixpkgs.nixlore.dev>
 References: <246695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246695/commits/204bb2a18a4dd7a1ddf3e418346c8d632ab4d7d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246695/commits/e62748a9896ad06159d5d8355895bc838f8b02f1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d8f267ce6fd0..f79231da807d 100644
+index f79231da807d..0cec6ec79a7d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -390,11 +390,11 @@
-     "vendorHash": null
+@@ -1052,13 +1052,13 @@
+     "vendorHash": "sha256-NO1r/EWLgH1Gogru+qPeZ4sW7FuDENxzNnpLSKstnE8="
    },
-   "flexibleengine": {
--    "hash": "sha256-Y7rplfN7acrDWNO9Q4K3WaM5reFxi5ms012+wTm+EF0=",
-+    "hash": "sha256-9qwGI7JBhX2WDX7u3SY2l9RJeiDffEpkE16f8/qqlI8=",
-     "homepage": "https://registry.terraform.io/providers/FlexibleEngineCloud/flexibleengine",
-     "owner": "FlexibleEngineCloud",
-     "repo": "terraform-provider-flexibleengine",
--    "rev": "v1.39.0",
-+    "rev": "v1.40.0",
+   "spotinst": {
+-    "hash": "sha256-rxcpu3aQ5Ab6LmvQ4InN6/CNM1+44Z2Wmptg0Q9Kj2I=",
++    "hash": "sha256-8Pwy/jSzPWGXRCY+MszDPpbPWL6FFleoiu4VtSle0Kg=",
+     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
+     "owner": "spotinst",
+     "repo": "terraform-provider-spotinst",
+-    "rev": "v1.130.0",
++    "rev": "v1.131.0",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-RqYzqKPzb5GcrzHnEDZC7GaBt1zP8g28Wo3WNAe07Ck="
+-    "vendorHash": "sha256-0rWVOVRndC/Y0gSfJoqd65rvBqUnNQb47S6RiBw7q+4="
++    "vendorHash": "sha256-NN4mnXzt1GJYGC0HBvYQBBZKENXfvVq7cTbE4XSPwto="
    },
+   "stackpath": {
+     "hash": "sha256-7KQUddq+M35WYyAIAL8sxBjAaXFcsczBRO1R5HURUZg=",
