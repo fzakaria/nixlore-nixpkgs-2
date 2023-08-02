@@ -1,46 +1,39 @@
-From: "mode89" <mode89@users.noreply.github.com>
+From: "Andrey Krainyak" <mode.andrew@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-install: fix removal of non-empty `/mnt`
-Date: Wed, 02 Aug 2023 09:21:50 +0000
-Message-ID: <246746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-install: fix removal of non-empty `/mnt`
+Date: Wed, 02 Aug 2023 09:21:51 +0000
+Message-ID: <246746.patch.d61cc625fa0a@nixpkgs.nixlore.dev>
+In-Reply-To: <246746@nixpkgs.nixlore.dev>
+References: <246746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246746/commits/d61cc625fa0a536ca4b6ac8bfd9ddc178078b2ac
 X-GitHub-Login: mode89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+After building the target system, `nixos-install` tries to remove `/mnt`
+on the target filesystem. And the script may fail without any explanation,
+if `/mnt` isn't empty.
 
-After building the target system, `nixos-install` tries to remove `/mnt` on the target filesystem. And the script may fail without any explanation, if `/mnt` isn't empty.
+This commit makes the installation process carry on even if there are
+files under `/mnt`.
 
-This commit makes the installation process carry on even if there are files under `/mnt`.
-
-See #244643.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Built the ISO and tested `nixos-install` with files under `/mnt/mnt`.
-
+See https://github.com/NixOS/nixpkgs/issues/244643.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246746
-base-commit: 59bdd40c5957ec6b8ac31f8d87dec0a73c1a9516
+ nixos/modules/installer/tools/nixos-install.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index 20fec525e70b..4e42875c0365 100755
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -206,7 +206,7 @@ if [[ -z $noBootLoader ]]; then
+       mount --rbind --mkdir / "$mountPoint"
+       mount --make-rslave "$mountPoint"
+       /run/current-system/bin/switch-to-configuration boot
+-      umount -R "$mountPoint" && rmdir "$mountPoint"
++      umount -R "$mountPoint" && (rmdir "$mountPoint" 2>/dev/null || true)
+ EOF
+ )"
+ fi
