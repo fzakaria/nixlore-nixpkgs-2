@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: numpy
-Date: Wed, 02 Aug 2023 17:58:53 +0000
-Message-ID: <246225.c1662701573@nixpkgs.nixlore.dev>
-In-Reply-To: <246225@nixpkgs.nixlore.dev>
-References: <246225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.getExe: Do not make assumptions about the main program
+Date: Wed, 02 Aug 2023 18:05:52 +0000
+Message-ID: <246386.merged.1690999552@nixpkgs.nixlore.dev>
+In-Reply-To: <246386@nixpkgs.nixlore.dev>
+References: <246386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246225#issuecomment-1662701573
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246386
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try to be more specific in your issue descriptions.
+Merged into master as f8f9f13d57e264aed3896a0229e94111fe82c6f7.
