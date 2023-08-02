@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: init at 0.3.7
-Date: Wed, 02 Aug 2023 21:04:50 +0000
-Message-ID: <246788.rc1282418070@nixpkgs.nixlore.dev>
-In-Reply-To: <246788.rc1282411351@nixpkgs.nixlore.dev>
-References: <246788@nixpkgs.nixlore.dev> <246788.rc1282411351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcpayserver: 1.11.0 -> 1.11.1
+Date: Wed, 02 Aug 2023 21:09:01 +0000
+Message-ID: <246834.merged.1691010541@nixpkgs.nixlore.dev>
+In-Reply-To: <246834@nixpkgs.nixlore.dev>
+References: <246834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246788#discussion_r1282418070
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246834
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nwg-displays/default.nix b/pkgs/applications/misc/nwg-displays/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  buildInputs = [
-> +    gtk3
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    atk
-> +    gdk-pixbuf
-> +    gtk-layer-shell
-
-Ooooh it gdk and gtk.... Sorry man, I need some sleep 😴
+Merged into master as 410e569da73b5a0f9167e69de82fcaf5705b4461.
