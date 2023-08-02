@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vscode-extensions.bmalehorn.vscode-fish_1.0?= =?utf-8?q?.33_=E2=86=92_1.0.35?=
-Date: Wed, 02 Aug 2023 19:30:01 +0000
-Message-ID: <246418.closed.1691004601@nixpkgs.nixlore.dev>
-In-Reply-To: <246418@nixpkgs.nixlore.dev>
-References: <246418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thonny: 4.0.2 -> 4.1.1
+Date: Wed, 02 Aug 2023 19:33:28 +0000
+Message-ID: <246089.c1662862524@nixpkgs.nixlore.dev>
+In-Reply-To: <246089@nixpkgs.nixlore.dev>
+References: <246089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246418
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246089#issuecomment-1662862524
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2488
