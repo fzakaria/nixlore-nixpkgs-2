@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin-terminal: enable nixosTests.terminal-emulators
-Date: Wed, 02 Aug 2023 00:27:28 +0000
-Message-ID: <246533.merged.1690936048@nixpkgs.nixlore.dev>
-In-Reply-To: <246533@nixpkgs.nixlore.dev>
-References: <246533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tellico: 3.5 -> 3.5.1
+Date: Wed, 02 Aug 2023 00:27:56 +0000
+Message-ID: <246539.merged.1690936076@nixpkgs.nixlore.dev>
+In-Reply-To: <246539@nixpkgs.nixlore.dev>
+References: <246539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246539
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1e1fe006856035d03be55885e835c7e1b17eebc.
+Merged into master as 2de43cade92abef65a90dc3dcf2f02198a2265b1.
