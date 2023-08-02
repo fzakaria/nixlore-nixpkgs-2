@@ -1,40 +1,89 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fw: 2.16.1 -> 2.17.0
-Date: Wed, 02 Aug 2023 01:17:14 +0000
-Message-ID: <246681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fw: 2.16.1 -> 2.17.0
+Date: Wed, 02 Aug 2023 01:17:15 +0000
+Message-ID: <246681.patch.2787d9f3fbf9@nixpkgs.nixlore.dev>
+In-Reply-To: <246681@nixpkgs.nixlore.dev>
+References: <246681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246681/commits/2787d9f3fbf9968b199227a9a0362cfe4239e6db
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/brocode/fw/compare/v2.16.1...v2.17.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246681
-base-commit: 471748bceec0a5ffc4c74cffaff828db13fd742b
+ pkgs/tools/misc/fw/default.nix  | 28 ++++++++++++++++++----------
+ pkgs/top-level/all-packages.nix |  4 +---
+ 2 files changed, 19 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/misc/fw/default.nix b/pkgs/tools/misc/fw/default.nix
+index c3cdc8289965..eb23db924bce 100644
+--- a/pkgs/tools/misc/fw/default.nix
++++ b/pkgs/tools/misc/fw/default.nix
+@@ -4,31 +4,39 @@
+ , pkg-config
+ , libgit2
+ , openssl
++, zlib
+ , stdenv
+-, Security
++, darwin
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fw";
+-  version = "2.16.1";
++  version = "2.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "brocode";
+-    repo = pname;
++    repo = "fw";
+     rev = "v${version}";
+-    sha256 = "1nhkirjq2q9sxg4k2scy8vxlqa9ikvr5lid0f22vws07vif4kkfs";
++    hash = "sha256-D3fwwjYLPDeWDRGO2HW0jcGhwrUWDTNQuJUnphN3wzI=";
+   };
+ 
+-  cargoSha256 = "sha256-iD3SBSny0mYpmVEInYaylHn0AbtIqTOwJHdFeq3UBaM=";
++  cargoHash = "sha256-5jlpX6cOwsn4EaZUDLSKmOqBQg/WmaPRFHQcCrlBvxc=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
+ 
+-  buildInputs = [ libgit2 openssl ] ++ lib.optionals stdenv.isDarwin [
+-    Security
++  buildInputs = [
++    libgit2
++    openssl
++    zlib
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
+   ];
+ 
+-  OPENSSL_NO_VENDOR = 1;
+-  USER = "nixbld";
++  env = {
++    OPENSSL_NO_VENDOR = true;
++  };
+ 
+   meta = with lib; {
+     description = "A workspace productivity booster";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc48e816f647..af24ce842dc5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2508,9 +2508,7 @@ with pkgs;
+ 
+   fusesoc = python3Packages.callPackage ../tools/package-management/fusesoc { };
+ 
+-  fw = callPackage ../tools/misc/fw {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  fw = callPackage ../tools/misc/fw { };
+ 
+   g810-led = callPackage ../misc/g810-led { };
+ 
