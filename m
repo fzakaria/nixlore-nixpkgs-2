@@ -1,17 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pylyzer: 0.0.37 -> 0.0.39
-Date: Wed, 02 Aug 2023 18:14:53 +0000
-Message-ID: <246767.c1662721387@nixpkgs.nixlore.dev>
-In-Reply-To: <246767@nixpkgs.nixlore.dev>
-References: <246767@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/49] staging-next-23.05 iteration 5 - 2023-08-02
+Date: Wed, 02 Aug 2023 18:17:10 +0000
+Message-ID: <246831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246767#issuecomment-1662721387
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246831
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/erg-lang/erg/blob/23df312cc67086b3821e2e4050f73852466314b7/crates/erg_common/build.rs#L21-L24
+- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.05/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-23.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-23.05 PR: https://github.com/NixOS/nixpkgs/pull/244867
+- - - 
+##### Significant breakages
+(will be edited based on progress)
 
-Making a dummy `diskutil` with `writeScriptBin` should suffice.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246831
+base-commit: 9034b46dc4c7596a87ab837bb8a07ef2d887e8c7
