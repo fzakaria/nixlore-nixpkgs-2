@@ -1,39 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "gp2112" <gp2112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pylyzer: add dummy diskutil on darwin
-Date: Wed, 02 Aug 2023 11:22:04 +0000
-Message-ID: <246767.patch.db7106688b92@nixpkgs.nixlore.dev>
-In-Reply-To: <246767@nixpkgs.nixlore.dev>
-References: <246767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shipments: use fetchFromSourcehut
+Date: Wed, 02 Aug 2023 11:23:08 +0000
+Message-ID: <246739.r1558789810@nixpkgs.nixlore.dev>
+In-Reply-To: <246739@nixpkgs.nixlore.dev>
+References: <246739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246767/commits/db7106688b92acbc1da3c867a468cca781ec015a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246739#pullrequestreview-1558789810
+X-GitHub-Login: gp2112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/language-servers/pylyzer/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/tools/language-servers/pylyzer/default.nix b/pkgs/development/tools/language-servers/pylyzer/default.nix
-index 2b792c5a6d5e..819ba778ab04 100644
---- a/pkgs/development/tools/language-servers/pylyzer/default.nix
-+++ b/pkgs/development/tools/language-servers/pylyzer/default.nix
-@@ -5,6 +5,7 @@
- , git
- , python3
- , makeWrapper
-+, writeScriptBin
- , darwin
- , which
- }:
-@@ -26,6 +27,8 @@ rustPlatform.buildRustPackage rec {
-     git
-     python3
-     makeWrapper
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    (writeScriptBin "diskutil" "")
-   ];
- 
-   buildInputs = [
+Reviewed-by: gp2112 <gp2112@users.noreply.github.com>
