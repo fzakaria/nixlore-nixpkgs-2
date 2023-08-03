@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.54.0 -> 1.57.0
-Date: Fri, 28 Jul 2023 12:34:09 +0000
-Message-ID: <219712.c1655617172@nixpkgs.nixlore.dev>
-In-Reply-To: <219712@nixpkgs.nixlore.dev>
-References: <219712@nixpkgs.nixlore.dev>
+Subject: Re: meta.mainProgram missing
+Date: Thu, 03 Aug 2023 14:56:20 +0000
+Message-ID: <219567.c1664144314@nixpkgs.nixlore.dev>
+In-Reply-To: <219567@nixpkgs.nixlore.dev>
+References: <219567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219712#issuecomment-1655617172
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219567#issuecomment-1664144314
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm required rebase PR.
+Related #246386
