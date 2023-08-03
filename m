@@ -1,15 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add `meta.mainProgram`
-Date: Thu, 03 Aug 2023 14:40:09 +0000
-Message-ID: <246957.merged.1691073609@nixpkgs.nixlore.dev>
-In-Reply-To: <246957@nixpkgs.nixlore.dev>
-References: <246957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] LASzip: fix dylib names for darwin and so on
+Date: Thu, 03 Aug 2023 14:42:53 +0000
+Message-ID: <246974.c1664122084@nixpkgs.nixlore.dev>
+In-Reply-To: <246974@nixpkgs.nixlore.dev>
+References: <246974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246957
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246974#issuecomment-1664122084
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20d9d989fd92c9615c113c7fced10cee2e775982.
+Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built:
+
+- LASzip
+- grass
+- pdal
+- python310Packages.laspy
+- python310Packages.laspy.dist
+- python310Packages.laszip
+- python310Packages.laszip.dist
+- python311Packages.laspy
+- python311Packages.laspy.dist
+- python311Packages.laszip
+- python311Packages.laszip.dist
