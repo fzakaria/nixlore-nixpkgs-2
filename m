@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shellhub-agent: 0.12.3 -> 0.12.4
-Date: Thu, 03 Aug 2023 16:55:50 +0000
-Message-ID: <246968.c1664323247@nixpkgs.nixlore.dev>
-In-Reply-To: <246968@nixpkgs.nixlore.dev>
-References: <246968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: add support for darwin
+Date: Thu, 03 Aug 2023 16:56:38 +0000
+Message-ID: <246898.rc1283478213@nixpkgs.nixlore.dev>
+In-Reply-To: <246898.rc1282949939@nixpkgs.nixlore.dev>
+References: <246898@nixpkgs.nixlore.dev> <246898.rc1282949939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246968#issuecomment-1664323247
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246898#discussion_r1283478213
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
+> @@ -34,23 +41,36 @@ stdenv.mkDerivation rec {
+> [...]
+> +  patches = lib.optional stdenv.isDarwin (fetchpatch {
+> +    # cherry picked commits that have been merged upstream. allows us to disable the sparkle updater
+> +    # and fixup_bundle during builds, which will cause failures otherwise
+> +    # TODO: remove this when updating to 8.0
+> +    name = "toggle-sparkle-and-bundling.patch";
+> +    url = "https://patch-diff.githubusercontent.com/raw/PrismLauncher/PrismLauncher/pull/1452.patch";
+> +    hash = "sha256-A79dTXOnDK44curiUgrPRrMzbdH/PzTX3VSqJd6V7Go=";
+> +  });
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-246968-to-release-23.05 origin/release-23.05
-cd .worktree/backport-246968-to-release-23.05
-git checkout -b backport-246968-to-release-23.05
-ancref=$(git merge-base 939ba40498564c0bd6fc54fe43b9181a0c3627b7 600ea898ecd6c28751dd3f2d65f174123af51398)
-git cherry-pick -x $ancref..600ea898ecd6c28751dd3f2d65f174123af51398
-```
+good idea! just updated it :)
