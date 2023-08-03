@@ -1,15 +1,24 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.backports_*: remove
-Date: Thu, 03 Aug 2023 03:41:04 +0000
-Message-ID: <245894.c1663246236@nixpkgs.nixlore.dev>
-In-Reply-To: <245894@nixpkgs.nixlore.dev>
-References: <245894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: using new variant of http2 directive
+Date: Thu, 03 Aug 2023 04:09:23 +0000
+Message-ID: <245891.rc1282619528@nixpkgs.nixlore.dev>
+In-Reply-To: <245891.rc1282484112@nixpkgs.nixlore.dev>
+References: <245891@nixpkgs.nixlore.dev> <245891.rc1282484112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245894#issuecomment-1663246236
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245891#discussion_r1282619528
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR breaks all python2 build. See e.g. https://github.com/NixOS/nixpkgs/issues/246631.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -395,6 +395,9 @@ let
+>          server {
+>            ${concatMapStringsSep "\n" listenString hostListen}
+>            server_name ${vhost.serverName} ${concatStringsSep " " vhost.serverAliases};
+> +          ${optionalString (hasSSL && vhost.http2 && !oldHTTP2) ''
+> +            http2 ${if vhost.http2 then "on" else "off"};
+> +          ''}
+
+Fixed.
