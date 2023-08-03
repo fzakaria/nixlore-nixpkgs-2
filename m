@@ -1,42 +1,22 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "ORichterSec" <ORichterSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homepage-dashboard: 0.6.23 -> 0.6.27
-Date: Thu, 03 Aug 2023 07:26:45 +0000
-Message-ID: <246927.patch.36af9e580837@nixpkgs.nixlore.dev>
-In-Reply-To: <246927@nixpkgs.nixlore.dev>
-References: <246927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SP800-90B_EntropyAssessment: init at 1.1.6
+Date: Thu, 03 Aug 2023 07:27:19 +0000
+Message-ID: <246568.rc1282766935@nixpkgs.nixlore.dev>
+In-Reply-To: <246568.rc1282145108@nixpkgs.nixlore.dev>
+References: <246568@nixpkgs.nixlore.dev> <246568.rc1282145108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246927/commits/36af9e580837d9c2900004b5fe0169b7863ee9d2
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246568#discussion_r1282766935
+X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/homepage-dashboard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40389,6 +40389,8 @@ with pkgs;
+>  
+>    sndio = callPackage ../misc/sndio { };
+>  
+> +  sp800-90bEntropyAssessment = callPackage ../tools/misc/sp800-90bEntropyAssessment { };
 
-diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
-index f09523cd7612..7004baa50fa5 100644
---- a/pkgs/servers/homepage-dashboard/default.nix
-+++ b/pkgs/servers/homepage-dashboard/default.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage rec {
-   pname = "homepage-dashboard";
--  version = "0.6.23";
-+  version = "0.6.27";
- 
-   src = fetchFromGitHub {
-     owner = "benphelps";
-     repo = "homepage";
-     rev = "v${version}";
--    hash = "sha256-Nr090221lTW7luuzh/URdDPByILnjMChyZcV2+AUG3o=";
-+    hash = "sha256-VD6JxhEUpvPXYfXQIx9sbojPNds+s2aVF3DW4Fru/DQ=";
-   };
- 
--  npmDepsHash = "sha256-l6kVmKXAQMqpzu/GTrz92WeDorLhunfcUrbMVfUwR9U=";
-+  npmDepsHash = "sha256-3sjMWQ40FqdTfx1QkMoIwpIGWRQKPOqOKfPVDWzjz3w=";
- 
-   preBuild = ''
-     mkdir -p config
+I know the name is a bit long, but descriptive. I'm open for new naming ideas, but i think just calling it 'entropyAssessment', 'sp80090bEnt' or similar, would not be helping in terms of readability.
