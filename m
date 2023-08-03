@@ -1,22 +1,17 @@
-From: "ORichterSec" <ORichterSec@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SP800-90B_EntropyAssessment: init at 1.1.6
-Date: Thu, 03 Aug 2023 11:03:52 +0000
-Message-ID: <246568.rc1283037757@nixpkgs.nixlore.dev>
-In-Reply-To: <246568.rc1282145108@nixpkgs.nixlore.dev>
-References: <246568@nixpkgs.nixlore.dev> <246568.rc1282145108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Thu, 03 Aug 2023 11:04:58 +0000
+Message-ID: <246577.c1663784170@nixpkgs.nixlore.dev>
+In-Reply-To: <246577@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246568#discussion_r1283037757
-X-GitHub-Login: ORichterSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#issuecomment-1663784170
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -40389,6 +40389,8 @@ with pkgs;
->  
->    sndio = callPackage ../misc/sndio { };
->  
-> +  sp800-90bEntropyAssessment = callPackage ../tools/misc/sp800-90bEntropyAssessment { };
+OK: For a moment there I included a patch which touched db and shadow, then I realised that was not a great idea. I've edited the body of the PR and put that in my 'overlay of hacks needed to build nix' instead, motivated by the need to avoid a big rebuild (note this PR is currently targeting master).
 
-The package name is now changed in `all-packages.nix` and the `default.nix`. Should also the commit message and the folder name be changed to the new name?
+I've settled on not making the compiler do `-Wno-error=implicit-function-declaration` by default. Clearly this will need lots of fixes all over nixpkgs over time. grepping around I can see people are already starting to insert it and similar flags in various places.
