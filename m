@@ -1,23 +1,29 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: add `meta.mainProgram`
-Date: Thu, 03 Aug 2023 10:39:22 +0000
-Message-ID: <246943.rc1283012898@nixpkgs.nixlore.dev>
-In-Reply-To: <246943.patch.01b647a8afeb@nixpkgs.nixlore.dev>
-References: <246943@nixpkgs.nixlore.dev> <246943.patch.01b647a8afeb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mandoc: manpath and makewhatis fixes
+Date: Thu, 03 Aug 2023 10:44:08 +0000
+Message-ID: <246923.rc1283017695@nixpkgs.nixlore.dev>
+In-Reply-To: <246923.patch.0b97d33041cd@nixpkgs.nixlore.dev>
+References: <246923@nixpkgs.nixlore.dev> <246923.patch.0b97d33041cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246943#discussion_r1283012898
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#discussion_r1283017695
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
-> @@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
->  
->    src = fetchFromGitHub {
->      owner = "sharkdp";
-> -    repo = pname;
-> +    repo = "bat";
+> diff --git a/nixos/modules/misc/mandoc.nix b/nixos/modules/misc/mandoc.nix
+> @@ -36,28 +36,39 @@ in {
+> [...]
+> -        ${makewhatis} -T utf8 ${
+> +        for man_path in ${
+>            lib.concatMapStringsSep " " (path:
+>              "$out/" + lib.escapeShellArg path
+>            ) cfg.manPath
+>          }
+> +        do
+> +          [ -d "$man_path" ] && ${makewhatis} -T utf8 $man_path
 
-is there a specific reason for this change? `repo = pname` seems to be a very common pattern
+```suggestion
+          [[ -d $man_path ]] && ${makewhatis} -T utf8 $man_path
+```
