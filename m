@@ -1,53 +1,22 @@
-From: "Colin" <colin@uninsane.org>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xdg-utils: enable cross compilation
-Date: Thu, 03 Aug 2023 12:22:05 +0000
-Message-ID: <246954.patch.a227fd1fe78e@nixpkgs.nixlore.dev>
-In-Reply-To: <246954@nixpkgs.nixlore.dev>
-References: <246954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Thu, 03 Aug 2023 12:25:35 +0000
+Message-ID: <246577.rc1283129331@nixpkgs.nixlore.dev>
+In-Reply-To: <246577.rc1282514751@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev> <246577.rc1282514751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246954/commits/a227fd1fe78ec19e7d823ef808830e86a705fc12
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1283129331
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-native build produces binaries with `#!${bash}/bin/sh` as shebang.
-seems to be a consequence of nixpkgs using bash in the builder, and
-`patchShebangs` sees that. OTOH cross builds would get `#!/bin/sh` because
-the builder's bash isn't eligible as a runtime shebang. i can't say
-which is most "correct" in the context of this tool, but shipping bash
-in `buildInputs` where `patchShebangs` can see it at least gets us *consistency*.
----
- pkgs/tools/X11/xdg-utils/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+> @@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
+>      "-DCMAKE_CXX_COMPILER_WORKS=ON"
+>    ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+>      "-DLLVM_ENABLE_LIBCXX=ON"
+> +  ] ++ lib.optionals (!stdenv.isDarwin) [
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index 35557ce447f1..ed8b1363d5f8 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -2,6 +2,7 @@
- , file, libxslt, docbook_xml_dtd_412, docbook_xsl, xmlto
- , w3m, gnugrep, gnused, coreutils, xset, perlPackages
- , mimiSupport ? false, gawk
-+, bash
- , glib
- , withXdgOpenUsePortalPatch ? true }:
- 
-@@ -48,6 +49,9 @@ stdenv.mkDerivation rec {
-   # just needed when built from git
-   nativeBuildInputs = [ libxslt docbook_xml_dtd_412 docbook_xsl xmlto w3m ];
- 
-+  # explicitly provide a runtime shell so patchShebangs is consistent across build platforms
-+  buildInputs = [ bash ];
-+
-   postInstall = lib.optionalString mimiSupport ''
-     cp ${mimisrc}/xdg-open $out/bin/xdg-open
-   '' + ''
-@@ -83,6 +87,5 @@ stdenv.mkDerivation rec {
-     license = if mimiSupport then licenses.gpl2 else licenses.free;
-     maintainers = [ maintainers.eelco ];
-     platforms = platforms.all;
--    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-   };
- }
+Oh, hmm, it seems nix-diff doesn't show environment comparisons by default. I've added `-DCMAKE_EXE_LINKER_FLAGS=-nostdlib -DCMAKE_SHARED_LINKER_FLAGS=-nostdlib`; previously compiler-rt cmake was supplying `-lgcc_s` in order to acquire the unwind symbols, but that's not happening if `-nostdlib` is passed, so I need to change the condition to `((stdenv.hostPlatform.useLLVM or false) || stdenv.isDarwin)`, or leave the darwin bootstrap alone and put the condition in with the other `(stdenv.hostPlatform.useLLVM or false)` parts.
