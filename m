@@ -1,23 +1,38 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/types: Add `enumAttrs` and `enumWith`
-Date: Thu, 03 Aug 2023 16:09:03 +0000
-Message-ID: <246939.c1664258785@nixpkgs.nixlore.dev>
-In-Reply-To: <246939@nixpkgs.nixlore.dev>
-References: <246939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile-modules: support more platforms
+Date: Thu, 03 Aug 2023 16:11:15 +0000
+Message-ID: <246986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246939#issuecomment-1664258785
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246986
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What does this bring over `enum` + `apply`?
+## Description of changes
 
-Type composition.
+## Things done
 
-However, this can also be achieved with `coercedTo`, with the additional benefit that you get a better type description that's correct for the option _value_ as read from `config`.
-There's a difference though when it comes to `enum` values that already have the "output type", and it allows the output type to be used directly in definitions. Arguably this is unlikely to be much of a problem considering that the proposed `enumMap` already hides the definition value.
-Recognizing this difference I guess `enumMap` could be improved by having the module author specify the output type.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I do feel ambivalent about this new type though, because data hiding is generally not something we do in usages of the module system, as that would make it hard to combine high level statements and "low level" tweaks in the same configuration system.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246986
+base-commit: 829cbcbcc6c9dd2334470c52cf5747425b5d5541
