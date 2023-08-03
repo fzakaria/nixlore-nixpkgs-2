@@ -1,40 +1,77 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: Don't symlink bin-directory but binaries instead to avoid breaking pkgs.symlinkJoin without error-message
-Date: Thu, 03 Aug 2023 08:10:35 +0000
-Message-ID: <246933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: Don't symlink bin-directory but binaries instead to avoid breaking pkgs.symlinkJoin without error-message
+Date: Thu, 03 Aug 2023 08:10:36 +0000
+Message-ID: <246933.patch.1b66a9059256@nixpkgs.nixlore.dev>
+In-Reply-To: <246933@nixpkgs.nixlore.dev>
+References: <246933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246933/commits/1b66a9059256ee6873fda5955db11e1dbb4613b5
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Creating a symlink for the whole bin-directory overrides bin in `pkgs.symlinkJoin` without warning but unexpected issues from user-experience.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246933
-base-commit: 92e83bfab5d0dac17ed868fd1ba2118193597f42
+ pkgs/development/compilers/go/1.18.nix | 3 ++-
+ pkgs/development/compilers/go/1.19.nix | 3 ++-
+ pkgs/development/compilers/go/1.20.nix | 3 ++-
+ pkgs/development/compilers/go/1.21.nix | 3 ++-
+ 4 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
+index de74e99d9bb4..5490bc1fc598 100644
+--- a/pkgs/development/compilers/go/1.18.nix
++++ b/pkgs/development/compilers/go/1.18.nix
+@@ -166,7 +166,8 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     mkdir -p $GOROOT_FINAL
+     cp -a bin pkg src lib misc api doc $GOROOT_FINAL
+-    ln -s $GOROOT_FINAL/bin $out/bin
++    mkdir -p $out/bin
++    ln -s $GOROOT_FINAL/bin/* $out/bin
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+index 0ce8fcc659a8..d123c69319ee 100644
+--- a/pkgs/development/compilers/go/1.19.nix
++++ b/pkgs/development/compilers/go/1.19.nix
+@@ -166,7 +166,8 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     mkdir -p $GOROOT_FINAL
+     cp -a bin pkg src lib misc api doc $GOROOT_FINAL
+-    ln -s $GOROOT_FINAL/bin $out/bin
++    mkdir -p $out/bin
++    ln -s $GOROOT_FINAL/bin/* $out/bin
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
+index bd226f32157a..3364ea354019 100644
+--- a/pkgs/development/compilers/go/1.20.nix
++++ b/pkgs/development/compilers/go/1.20.nix
+@@ -158,7 +158,8 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     mkdir -p $GOROOT_FINAL
+     cp -a bin pkg src lib misc api doc $GOROOT_FINAL
+-    ln -s $GOROOT_FINAL/bin $out/bin
++    mkdir -p $out/bin
++    ln -s $GOROOT_FINAL/bin/* $out/bin
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+index cdd91ab1e632..1c9404faadc6 100644
+--- a/pkgs/development/compilers/go/1.21.nix
++++ b/pkgs/development/compilers/go/1.21.nix
+@@ -158,7 +158,8 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     mkdir -p $GOROOT_FINAL
+     cp -a bin pkg src lib misc api doc $GOROOT_FINAL
+-    ln -s $GOROOT_FINAL/bin $out/bin
++    mkdir -p $out/bin
++    ln -s $GOROOT_FINAL/bin/* $out/bin
+     runHook postInstall
+   '';
+ 
