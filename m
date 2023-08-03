@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: add `meta.mainProgram`
-Date: Thu, 03 Aug 2023 11:45:21 +0000
-Message-ID: <246943.rc1283080732@nixpkgs.nixlore.dev>
-In-Reply-To: <246943.rc1283012898@nixpkgs.nixlore.dev>
-References: <246943@nixpkgs.nixlore.dev> <246943.rc1283012898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: fix libindicator and screenshar, add wayland support
+Date: Thu, 03 Aug 2023 11:46:24 +0000
+Message-ID: <246848.c1663836683@nixpkgs.nixlore.dev>
+In-Reply-To: <246848@nixpkgs.nixlore.dev>
+References: <246848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246943#discussion_r1283080732
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246848#issuecomment-1663836683
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
-> @@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
->  
->    src = fetchFromGitHub {
->      owner = "sharkdp";
-> -    repo = pname;
-> +    repo = "bat";
-
-Sadly not yet indeed.
+@aacebedo  did you abandon this change?
