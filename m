@@ -1,13 +1,13 @@
-From: "m-bdf" <m-bdf@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/{sway,river,hyprland}: improve common wayland-session module
-Date: Thu, 03 Aug 2023 20:13:44 +0000
-Message-ID: <240989.rc1283672337@nixpkgs.nixlore.dev>
+Date: Thu, 03 Aug 2023 20:21:19 +0000
+Message-ID: <240989.rc1283679159@nixpkgs.nixlore.dev>
 In-Reply-To: <240989.rc1281765823@nixpkgs.nixlore.dev>
 References: <240989@nixpkgs.nixlore.dev> <240989.rc1281765823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240989#discussion_r1283672337
-X-GitHub-Login: m-bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240989#discussion_r1283679159
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # For screen sharing
 > +      xdg.portal = {
 
-I moved this from `wayland-session.nix` into each compositor's module after [this](https://github.com/NixOS/nixpkgs/pull/240989#discussion_r1271114038) comment.
+Yes, for `extraPortals` that makes sense. But `xdg.portal.enable = true;` should be enabled everywhere.
