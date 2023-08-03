@@ -1,40 +1,40 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valent: unstable-2023-06-11 -> unstable-2023-07-31
-Date: Thu, 03 Aug 2023 07:58:33 +0000
-Message-ID: <246929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valent: unstable-2023-06-11 -> unstable-2023-07-31
+Date: Thu, 03 Aug 2023 07:58:34 +0000
+Message-ID: <246929.patch.2c871662adfe@nixpkgs.nixlore.dev>
+In-Reply-To: <246929@nixpkgs.nixlore.dev>
+References: <246929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246929/commits/2c871662adfe9ad11687ce721acdecd92e98c610
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Just monthly bump, nothing broken
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246929
-base-commit: d85f641287e4f632e9ee3708f0af6d8a41380e36
+ pkgs/applications/misc/valent/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/valent/default.nix b/pkgs/applications/misc/valent/default.nix
+index 047622e545ee..1b8f78cd6180 100644
+--- a/pkgs/applications/misc/valent/default.nix
++++ b/pkgs/applications/misc/valent/default.nix
+@@ -22,14 +22,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "valent";
+-  version = "unstable-2023-06-11";
++  version = "unstable-2023-07-31";
+ 
+   src = fetchFromGitHub {
+     owner = "andyholmes";
+     repo = "valent";
+-    rev = "e6a121efa7eb7b432517d610de4deea6dfa876b0";
++    rev = "698f39b496957d50c68437f16e74a7ac41eb5147";
+     fetchSubmodules = true;
+-    hash = "sha256-8X4Yu8VY5ehptJN1KtsCuoECtEZNLZMzOvU91j8UmDk=";
++    hash = "sha256-AdW6oMRVIgat8XlH342PEwe6BfkzKVLSadGOTLGwzwo=";
+   };
+ 
+   nativeBuildInputs = [
