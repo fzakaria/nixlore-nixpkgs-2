@@ -1,70 +1,370 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.dvc, dvc, dvc-with-remotes: move to python-modules since dvclive depends on it
-Date: Thu, 03 Aug 2023 18:57:29 +0000
-Message-ID: <247019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dvc: move to python-modules since dvclive depends on it
+Date: Thu, 03 Aug 2023 18:57:30 +0000
+Message-ID: <247019.patch.a230b18ebed7@nixpkgs.nixlore.dev>
+In-Reply-To: <247019@nixpkgs.nixlore.dev>
+References: <247019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247019/commits/a230b18ebed7da4370670b60ac64e4369be15abe
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This follows the best practices in the documentation.
-
-There's also a practical reason to do this. I was confused by my nixpkgs-review results on https://github.com/NixOS/nixpkgs/pull/246988, which only displayed a cryptic error:
-```
-Executing pipInstallPhase
-/private/tmp/nix-build-python3.11-dvclive-2.13.0.drv-0/source/dist /private/tmp/nix-build-python3.11-dvclive-2.13.0.drv-0/source
-Processing ./dvclive-2.13.0-py3-none-any.whl
-ERROR: Could not find a version that satisfies the requirement dvc>=2.58.0 (from dvclive) (from versions: none)
-ERROR: No matching distribution found for dvc>=2.58.0
-
-error: builder for '/nix/store/0lzhxchgywz4qz3qqa200xvjl7cry1j0-python3.11-dvclive-2.13.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > Successfully built dvclive
-       > Finished creating a wheel...
-       > Finished executing pipBuildPhase
-       > installing
-       > Executing pipInstallPhase
-       > /private/tmp/nix-build-python3.11-dvclive-2.13.0.drv-0/source/dist /private/tmp/nix-build-python3.11-dvclive-2.13.0.drv-0/source
-       > Processing ./dvclive-2.13.0-py3-none-any.whl
-       > ERROR: Could not find a version that satisfies the requirement dvc>=2.58.0 (from dvclive) (from versions: none)
-       > ERROR: No matching distribution found for dvc>=2.58.0
-       >
-       For full logs, run 'nix-store -l /nix/store/0lzhxchgywz4qz3qqa200xvjl7cry1j0-python3.11-dvclive-2.13.0.drv'.
-```
-Moving `dvc` to python-modules reveals the reason clearly:
-```
-❯ NIXPKGS_ALLOW_BROKEN=1 nix-build -A python311.pkgs.dvclive --argstr --system aarch64-linux                                           took 23s
-error:
-       ...
-
-       error: pyro4-4.82 not supported for interpreter python3.11
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247019
-base-commit: c22df37dea05e52b6e77779371b660dd06339e7f
+ .../version-management/dvc/default.nix        | 102 ------------
+ .../version-management/dvc/dvc-daemon.patch   |  18 ---
+ .../python-modules/dvc/default.nix            | 151 ++++++++++++++++++
+ .../python-modules/dvc/dvc-daemon.patch       |  18 +++
+ pkgs/top-level/all-packages.nix               |   4 +-
+ pkgs/top-level/python-packages.nix            |   2 +
+ 6 files changed, 173 insertions(+), 122 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/dvc/default.nix
+ delete mode 100644 pkgs/applications/version-management/dvc/dvc-daemon.patch
+ create mode 100644 pkgs/development/python-modules/dvc/default.nix
+ create mode 100644 pkgs/development/python-modules/dvc/dvc-daemon.patch
+
+diff --git a/pkgs/applications/version-management/dvc/default.nix b/pkgs/applications/version-management/dvc/default.nix
+deleted file mode 100644
+index 1cfa62ea6d47..000000000000
+--- a/pkgs/applications/version-management/dvc/default.nix
++++ /dev/null
+@@ -1,102 +0,0 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
+-, fetchpatch
+-, enableGoogle ? false
+-, enableAWS ? false
+-, enableAzure ? false
+-, enableSSH ? false
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "dvc";
+-  version = "3.8.1";
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "iterative";
+-    repo = pname;
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-ZHB2XAYjPwhCWHqq2Kro4CzDW34YBaknv9xBotCDkOw=";
+-  };
+-
+-  pythonRelaxDeps = [
+-    "dvc-data"
+-    "platformdirs"
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace dvc/analytics.py --replace 'enabled = not os.getenv(DVC_NO_ANALYTICS)' 'enabled = False'
+-    substituteInPlace dvc/daemon.py \
+-      --subst-var-by dvc "$out/bin/dcv"
+-  '';
+-
+-  nativeBuildInputs = with python3.pkgs; [
+-    pythonRelaxDepsHook
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    appdirs
+-    colorama
+-    configobj
+-    distro
+-    dpath
+-    dvc-data
+-    dvc-http
+-    dvc-render
+-    dvc-studio-client
+-    dvc-task
+-    flatten-dict
+-    flufl_lock
+-    funcy
+-    grandalf
+-    hydra-core
+-    iterative-telemetry
+-    networkx
+-    packaging
+-    pathspec
+-    platformdirs
+-    psutil
+-    pydot
+-    pygtrie
+-    pyparsing
+-    requests
+-    rich
+-    ruamel-yaml
+-    scmrepo
+-    shortuuid
+-    shtab
+-    tabulate
+-    tomlkit
+-    tqdm
+-    typing-extensions
+-    voluptuous
+-    zc_lockfile
+-  ] ++ lib.optionals enableGoogle [
+-    dvc-gs
+-  ] ++ lib.optionals enableAWS [
+-    dvc-s3
+-  ] ++ lib.optionals enableAzure [
+-    dvc-azure
+-  ] ++ lib.optionals enableSSH [
+-    dvc-ssh
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    importlib-metadata
+-  ] ++ lib.optionals (pythonOlder "3.9") [
+-    importlib-resources
+-  ];
+-
+-  # Tests require access to real cloud services
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "dvc" "dvc.api" ];
+-
+-  meta = with lib; {
+-    description = "Version Control System for Machine Learning Projects";
+-    homepage = "https://dvc.org";
+-    changelog = "https://github.com/iterative/dvc/releases/tag/${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ cmcdragonkai fab ];
+-  };
+-}
+diff --git a/pkgs/applications/version-management/dvc/dvc-daemon.patch b/pkgs/applications/version-management/dvc/dvc-daemon.patch
+deleted file mode 100644
+index 65ba630f3b80..000000000000
+--- a/pkgs/applications/version-management/dvc/dvc-daemon.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/dvc/daemon.py b/dvc/daemon.py
+-index 9854a0e1..fefdd613 100644
+---- a/dvc/daemon.py
+-+++ b/dvc/daemon.py
+-@@ -103,11 +103,8 @@ def daemon(args):
+-         logger.debug("skipping launching a new daemon.")
+-         return
+- 
+--    cmd = ["daemon", "-q"] + args
+--
+--    env = fix_env()
+--    file_path = os.path.abspath(inspect.stack()[0][1])
+--    env["PYTHONPATH"] = os.path.dirname(os.path.dirname(file_path))
+-+    cmd = [ "@dvc@" , "daemon", "-q"] + args
+-+    env = os.environ.copy()
+-     env[DVC_DAEMON] = "1"
+- 
+-     _spawn(cmd, env)
+diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
+new file mode 100644
+index 000000000000..c80c66709363
+--- /dev/null
++++ b/pkgs/development/python-modules/dvc/default.nix
+@@ -0,0 +1,151 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fetchpatch
++, pythonOlder
++, pythonRelaxDepsHook
++, setuptools-scm
++, appdirs
++, colorama
++, configobj
++, distro
++, dpath
++, dvc-azure
++, dvc-data
++, dvc-gs
++, dvc-http
++, dvc-render
++, dvc-s3
++, dvc-ssh
++, dvc-studio-client
++, dvc-task
++, flatten-dict
++, flufl_lock
++, funcy
++, grandalf
++, hydra-core
++, importlib-metadata
++, importlib-resources
++, iterative-telemetry
++, networkx
++, packaging
++, pathspec
++, platformdirs
++, psutil
++, pydot
++, pygtrie
++, pyparsing
++, requests
++, rich
++, ruamel-yaml
++, scmrepo
++, shortuuid
++, shtab
++, tabulate
++, tomlkit
++, tqdm
++, typing-extensions
++, voluptuous
++, zc_lockfile
++, enableGoogle ? false
++, enableAWS ? false
++, enableAzure ? false
++, enableSSH ? false
++}:
++
++buildPythonPackage rec {
++  pname = "dvc";
++  version = "3.8.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "iterative";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-ZHB2XAYjPwhCWHqq2Kro4CzDW34YBaknv9xBotCDkOw=";
++  };
++
++  pythonRelaxDeps = [
++    "dvc-data"
++    "platformdirs"
++  ];
++
++  postPatch = ''
++    substituteInPlace dvc/analytics.py --replace 'enabled = not os.getenv(DVC_NO_ANALYTICS)' 'enabled = False'
++    substituteInPlace dvc/daemon.py \
++      --subst-var-by dvc "$out/bin/dcv"
++  '';
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    appdirs
++    colorama
++    configobj
++    distro
++    dpath
++    dvc-data
++    dvc-http
++    dvc-render
++    dvc-studio-client
++    dvc-task
++    flatten-dict
++    flufl_lock
++    funcy
++    grandalf
++    hydra-core
++    iterative-telemetry
++    networkx
++    packaging
++    pathspec
++    platformdirs
++    psutil
++    pydot
++    pygtrie
++    pyparsing
++    requests
++    rich
++    ruamel-yaml
++    scmrepo
++    shortuuid
++    shtab
++    tabulate
++    tomlkit
++    tqdm
++    typing-extensions
++    voluptuous
++    zc_lockfile
++  ]
++  ++ lib.optionals enableGoogle passthru.optional-dependencies.gs
++  ++ lib.optionals enableAWS passthru.optional-dependencies.s3
++  ++ lib.optionals enableAzure passthru.optional-dependencies.azure
++  ++ lib.optionals enableSSH passthru.optional-dependencies.ssh
++  ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ] ++ lib.optionals (pythonOlder "3.9") [
++    importlib-resources
++  ];
++
++  passthru.optional-dependencies = {
++    azure = [ dvc-azure ];
++    gs = [ dvc-gs ];
++    s3 = [ dvc-s3 ];
++    ssh = [ dvc-ssh ];
++  };
++
++  # Tests require access to real cloud services
++  doCheck = false;
++
++  pythonImportsCheck = [ "dvc" "dvc.api" ];
++
++  meta = with lib; {
++    description = "Version Control System for Machine Learning Projects";
++    homepage = "https://dvc.org";
++    changelog = "https://github.com/iterative/dvc/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ cmcdragonkai fab ];
++  };
++}
+diff --git a/pkgs/development/python-modules/dvc/dvc-daemon.patch b/pkgs/development/python-modules/dvc/dvc-daemon.patch
+new file mode 100644
+index 000000000000..65ba630f3b80
+--- /dev/null
++++ b/pkgs/development/python-modules/dvc/dvc-daemon.patch
+@@ -0,0 +1,18 @@
++diff --git a/dvc/daemon.py b/dvc/daemon.py
++index 9854a0e1..fefdd613 100644
++--- a/dvc/daemon.py
+++++ b/dvc/daemon.py
++@@ -103,11 +103,8 @@ def daemon(args):
++         logger.debug("skipping launching a new daemon.")
++         return
++ 
++-    cmd = ["daemon", "-q"] + args
++-
++-    env = fix_env()
++-    file_path = os.path.abspath(inspect.stack()[0][1])
++-    env["PYTHONPATH"] = os.path.dirname(os.path.dirname(file_path))
+++    cmd = [ "@dvc@" , "daemon", "-q"] + args
+++    env = os.environ.copy()
++     env[DVC_DAEMON] = "1"
++ 
++     _spawn(cmd, env)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 603b7a2aefdd..776341a12695 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4992,9 +4992,9 @@ with pkgs;
+ 
+   duperemove = callPackage ../tools/filesystems/duperemove { };
+ 
+-  dvc = callPackage ../applications/version-management/dvc { };
++  dvc = with python3.pkgs; toPythonApplication dvc;
+ 
+-  dvc-with-remotes = callPackage ../applications/version-management/dvc {
++  dvc-with-remotes = dvc.override {
+     enableGoogle = true;
+     enableAWS = true;
+     enableAzure = true;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 83b45cde21b3..d9a256e2f383 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3183,6 +3183,8 @@ self: super: with self; {
+ 
+   durus = callPackage ../development/python-modules/durus {  };
+ 
++  dvc = callPackage ../development/python-modules/dvc {  };
++
+   dvc-azure = callPackage ../development/python-modules/dvc-azure {  };
+ 
+   dvc-data = callPackage ../development/python-modules/dvc-data {  };
