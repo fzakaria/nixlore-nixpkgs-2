@@ -1,40 +1,27 @@
-From: "Colin" <colin@uninsane.org>
+From: "ErrorNoInternet" <ErrorNoInternet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gupnp_1_6: 1.6.4 -> 1.6.5
-Date: Thu, 03 Aug 2023 08:03:47 +0000
-Message-ID: <246931.patch.da269e3c82bf@nixpkgs.nixlore.dev>
-In-Reply-To: <246931@nixpkgs.nixlore.dev>
-References: <246931@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_expressvpn_3.25.0.13_=E2=86=92_3.52.0.2?=
+Date: Thu, 03 Aug 2023 08:09:25 +0000
+Message-ID: <246932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246931/commits/da269e3c82bfedf580b861d6a001f3992e5b6e05
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246932
+X-GitHub-Login: ErrorNoInternet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this fixes the build with meson 1.2.0, and nothing more:
-- <https://gitlab.gnome.org/GNOME/gupnp/-/commits/gupnp-1.6.5>
----
- pkgs/development/libraries/gupnp/1.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: expressvpn
+- Latest released version: 3.52.0.2
+- Current version on the unstable channel: 3.25.0.13
+- Current version on the stable/release channel: 3.25.0.13
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
-index da830a6366c9..8f5e002653fd 100644
---- a/pkgs/development/libraries/gupnp/1.6.nix
-+++ b/pkgs/development/libraries/gupnp/1.6.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gupnp";
--  version = "1.6.4";
-+  version = "1.6.5";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-1sPQNYOET6UqvgAwQxhgB/DIQUX+OwD6slmVvtqb5Vo=";
-+    hash = "sha256-Q33/lwFC6EBwh6iYVfcX4g0nydduBbTNUX32IcfYiM0=";
-   };
- 
-   depsBuildBuild = [
+**Notify maintainers**
+@Yureien
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246932
