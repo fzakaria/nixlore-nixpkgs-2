@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] samba: 4.17.7 -> 4.17.10
-Date: Thu, 03 Aug 2023 12:33:58 +0000
-Message-ID: <246092.c1663904023@nixpkgs.nixlore.dev>
-In-Reply-To: <246092@nixpkgs.nixlore.dev>
-References: <246092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.43.1 -> 0.44.0
+Date: Thu, 03 Aug 2023 13:12:23 +0000
+Message-ID: <246540.merged.1691068343@nixpkgs.nixlore.dev>
+In-Reply-To: <246540@nixpkgs.nixlore.dev>
+References: <246540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246092#issuecomment-1663904023
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246540
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed as e9ca92b55bed.
+Merged into master as 5c301987d4fa9a593e4f23caecfdc54dc8f474b6.
