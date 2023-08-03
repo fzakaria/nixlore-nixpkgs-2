@@ -1,21 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pharo: old -> 10.0.5
-Date: Wed, 02 Aug 2023 17:13:53 +0000
-Message-ID: <237892.r1559491608@nixpkgs.nixlore.dev>
-In-Reply-To: <237892@nixpkgs.nixlore.dev>
-References: <237892@nixpkgs.nixlore.dev>
+Date: Thu, 03 Aug 2023 04:33:46 +0000
+Message-ID: <237892.rc1282630812@nixpkgs.nixlore.dev>
+In-Reply-To: <237892.rc1282204358@nixpkgs.nixlore.dev>
+References: <237892@nixpkgs.nixlore.dev> <237892.rc1282204358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237892#pullrequestreview-1559491608
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237892#discussion_r1282630812
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/pharo/default.nix b/pkgs/development/pharo/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    libgit2
+> +    SDL2
+> +    cairo
+> +    libpng
+> +    pixman
+> +  ];
 
-Hi !
-
-Thanks for your contribution.
-
-I've left some comments, left me know if this is clear enough.
+Done.
