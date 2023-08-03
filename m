@@ -1,33 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] guile-sdl: pin guile_2_2
-Date: Thu, 03 Aug 2023 18:17:01 +0000
-Message-ID: <247013.patch.baa886b5f97a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] guile-git: skip check on darwin
+Date: Thu, 03 Aug 2023 18:17:02 +0000
+Message-ID: <247013.patch.fb73087890e4@nixpkgs.nixlore.dev>
 In-Reply-To: <247013@nixpkgs.nixlore.dev>
 References: <247013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013/commits/baa886b5f97acb2c0b73d5fc3c5ea645288fdf92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013/commits/fb73087890e4214861c95ba64e0f511961497ff8
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/guile-modules/guile-git/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 614509a14a71..57768dd4ef0b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18058,7 +18058,9 @@ with pkgs;
+diff --git a/pkgs/development/guile-modules/guile-git/default.nix b/pkgs/development/guile-modules/guile-git/default.nix
+index b106b8ad1c94..84d53b66e19b 100644
+--- a/pkgs/development/guile-modules/guile-git/default.nix
++++ b/pkgs/development/guile-modules/guile-git/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [
+     libgit2 scheme-bytestructures
+   ];
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;
+   makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
  
-   guile-reader = callPackage ../development/guile-modules/guile-reader { };
- 
--  guile-sdl = callPackage ../development/guile-modules/guile-sdl { };
-+  guile-sdl = callPackage ../development/guile-modules/guile-sdl {
-+    guile = guile_2_2;
-+  };
- 
-   guile-sdl2 = callPackage ../development/guile-modules/guile-sdl2 { };
- 
+   enableParallelBuilding = true;
