@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: p11-kit-riscv64-unknown-linux-gnu-0.25-0 (cross compiled)
-Date: Thu, 03 Aug 2023 20:38:30 +0000
-Message-ID: <246545.closed.1691095110@nixpkgs.nixlore.dev>
-In-Reply-To: <246545@nixpkgs.nixlore.dev>
-References: <246545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oapi-codegen: 1.13.0 -> 1.13.3
+Date: Thu, 03 Aug 2023 20:45:52 +0000
+Message-ID: <246450.c1664626628@nixpkgs.nixlore.dev>
+In-Reply-To: <246450@nixpkgs.nixlore.dev>
+References: <246450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246545
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246450#issuecomment-1664626628
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 246450` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- oapi-codegen
