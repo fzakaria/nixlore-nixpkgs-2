@@ -1,31 +1,52 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] guile: default to guile_3_0
-Date: Thu, 03 Aug 2023 18:16:58 +0000
-Message-ID: <247013.patch.1a25a201039b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] guile-commonmark: 0.1.2 -> unstable-2020-04-30
+Date: Thu, 03 Aug 2023 18:16:59 +0000
+Message-ID: <247013.patch.98edae65c0cd@nixpkgs.nixlore.dev>
 In-Reply-To: <247013@nixpkgs.nixlore.dev>
 References: <247013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013/commits/1a25a201039bd0ee388f29b32525fbbeece69c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013/commits/98edae65c0cd947649b64788192b693028498c77
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../guile-modules/guile-commonmark/default.nix       | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9482b47820f6..614509a14a71 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18032,7 +18032,7 @@ with pkgs;
+diff --git a/pkgs/development/guile-modules/guile-commonmark/default.nix b/pkgs/development/guile-modules/guile-commonmark/default.nix
+index 113fad13600c..c103635d37af 100644
+--- a/pkgs/development/guile-modules/guile-commonmark/default.nix
++++ b/pkgs/development/guile-modules/guile-commonmark/default.nix
+@@ -4,22 +4,24 @@
+ , autoreconfHook
+ , guile
+ , pkg-config
++, texinfo
+ }:
  
-   guile_3_0 = callPackage ../development/interpreters/guile/3.0.nix { };
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "guile-commonmark";
+-  version = "0.1.2";
++  version = "unstable-2020-04-30";
  
--  guile = guile_2_2;
-+  guile = guile_3_0;
+   src = fetchFromGitHub {
+     owner = "OrangeShark";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-qYDcIiObKOU8lmcfk327LMPx/2Px9ecI3QLrSWWLxMo=";
++    repo = "guile-commonmark";
++    rev = "538ffea25ca69d9f3ee17033534ba03cc27ba468";
++    hash = "sha256-9cA7iQ/GGEx+HwsdAxKC3IssqkT/Yg8ZxaiIprS5VuI=";
+   };
  
-   guile-cairo = callPackage ../development/guile-modules/guile-cairo { };
- 
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
++    texinfo # for makeinfo
+   ];
+   buildInputs = [
+     guile
