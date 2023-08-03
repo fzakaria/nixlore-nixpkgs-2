@@ -1,27 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nwg-look: init at v0.2.4
-Date: Thu, 03 Aug 2023 09:44:02 +0000
-Message-ID: <246601.rc1282935995@nixpkgs.nixlore.dev>
-In-Reply-To: <246601@nixpkgs.nixlore.dev>
-References: <246601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SP800-90B_EntropyAssessment: init at 1.1.6
+Date: Thu, 03 Aug 2023 09:44:14 +0000
+Message-ID: <246568.rc1282936622@nixpkgs.nixlore.dev>
+In-Reply-To: <246568.rc1282145108@nixpkgs.nixlore.dev>
+References: <246568@nixpkgs.nixlore.dev> <246568.rc1282145108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246601#discussion_r1282935995
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246568#discussion_r1282936622
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nwg-look/fix-paths.patch b/pkgs/applications/misc/nwg-look/fix-paths.patch
-> @@ -0,0 +1,35 @@
-> [...]
-> +--- a/tools.go
-> ++++ b/tools.go
-> +@@ -1034,7 +1034,7 @@ func getDataDirs() []string {
-> + 	if os.Getenv("XDG_DATA_DIRS") != "" {
-> + 		xdgDataDirs = os.Getenv("XDG_DATA_DIRS")
-> + 	} else {
-> +-		xdgDataDirs = "/usr/local/share/:/usr/share/"
-> ++		xdgDataDirs = "@out@/local/share/:@out@/share/"
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40389,6 +40389,8 @@ with pkgs;
+>  
+>    sndio = callPackage ../misc/sndio { };
+>  
+> +  sp800-90bEntropyAssessment = callPackage ../tools/misc/sp800-90bEntropyAssessment { };
 
-Instead of `@out@`, use `@PREFIX@`.
+I mean that's just it's name. There is nothing you can do about it :dagger: 
+
+Because it's so complex, it's probably best if you use the exact upstream name: `SP800-90B_EntropyAssessment`
