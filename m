@@ -1,32 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anki-bin: fatal runtime error when start with `QT_QPA_PLATFORMTHEME=qt5ct`
-Date: Thu, 03 Aug 2023 14:32:47 +0000
-Message-ID: <246960.c1664099938@nixpkgs.nixlore.dev>
-In-Reply-To: <246960@nixpkgs.nixlore.dev>
-References: <246960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: init at 1.4.0
+Date: Thu, 03 Aug 2023 14:35:22 +0000
+Message-ID: <246975.c1664106249@nixpkgs.nixlore.dev>
+In-Reply-To: <246975@nixpkgs.nixlore.dev>
+References: <246975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246960#issuecomment-1664099938
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246975#issuecomment-1664106249
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to work fine for me :thinking: 
+```text
+checking for guile... /nix/store/p17pq5mpkv6sg330i0rjxp8fw0w8zscx-guile-3.0.9/bin/guile
+checking for Guile version >= 3.0... 3.0.9
+checking for guild... /nix/store/p17pq5mpkv6sg330i0rjxp8fw0w8zscx-guile-3.0.9/bin/guild
+checking for guile-config... /nix/store/p17pq5mpkv6sg330i0rjxp8fw0w8zscx-guile-3.0.9/bin/guile-config
+checking for guile-3.0 >= 3.0.3... yes
+checking for guile-3.0... yes
+checking if (gnutls) is available... yes
+checking if (git) is available... no
+configure: error: Guile-Git is missing; please install it.
+```
 
-```
-Anki starting...
-Initial setup...
-Running with temporary Qt5 compatibility shims.
-Run with DISABLE_QT5_COMPAT=1 to confirm compatibility with Qt6.
-Preparing to run...
-Wayland support is disabled by default due to bugs:
-https://github.com/ankitects/anki/issues/1767
-You can force it on with an env var: ANKI_WAYLAND=1
-Qt warning: In /nix/store/5074yaq8nx3nzg3ir1lvb4zsiwy1knyx-qt5ct-1.7/lib/qt-5.15.9/plugins/platformthemes/libqt5ct.so:
-  Plugin uses incompatible Qt library (5.15.0) [release] 
-Qt warning: In /nix/store/5074yaq8nx3nzg3ir1lvb4zsiwy1knyx-qt5ct-1.7/lib/qt-5.15.9/plugins/styles/libqt5ct-style.so:
-  Plugin uses incompatible Qt library (5.15.0) [release] 
-Qt warning:   OpenType support missing for "Fira Sans", script 15 
-Starting main loop...
-```
+Currently stuck at build not picking up `guile-git` for some reason.
+
+https://paste.debian.net/hidden/7caac4c1/
