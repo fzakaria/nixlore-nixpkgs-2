@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "evan-goode" <evan-goode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer: 2023.717.0 -> 2023.803.0
-Date: Thu, 03 Aug 2023 15:25:34 +0000
-Message-ID: <246966.merged.1691076334@nixpkgs.nixlore.dev>
-In-Reply-To: <246966@nixpkgs.nixlore.dev>
-References: <246966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gephi, processing: support more platforms
+Date: Thu, 03 Aug 2023 15:30:34 +0000
+Message-ID: <246876.r1561363880@nixpkgs.nixlore.dev>
+In-Reply-To: <246876@nixpkgs.nixlore.dev>
+References: <246876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246966
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246876#pullrequestreview-1561363880
+X-GitHub-Login: evan-goode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 626827822f4a370e0f30b496037c7a95950f1ddf.
+Approved.
+
+Thanks, works for me on x86_64. I don't have an aarch64 system handy to test on.
+
+Reviewed-by: evan-goode <evan-goode@users.noreply.github.com>
