@@ -1,41 +1,47 @@
-From: "meppu" <meppu@users.noreply.github.com>
+From: "meppu" <meppu@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gleam: add update script
-Date: Thu, 03 Aug 2023 16:46:31 +0000
-Message-ID: <246998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gleam: add nix-update-script
+Date: Thu, 03 Aug 2023 16:46:32 +0000
+Message-ID: <246998.patch.abd6ffe013da@nixpkgs.nixlore.dev>
+In-Reply-To: <246998@nixpkgs.nixlore.dev>
+References: <246998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246998/commits/abd6ffe013da158c2131f2c5ab51be33ae19b5fd
 X-GitHub-Login: meppu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I added an update script and also ran the script and updated gleam from `0.30.2` to `0.30.5`.
-*I'm not really good at writing bash but tried my best, waiting for reviews :)*
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246998
-base-commit: c5b5fad9134ed3b523a0e28d5ee554af8de9d3af
+ pkgs/development/compilers/gleam/default.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
+index c7e6669dd14e..d0e4f9994c87 100644
+--- a/pkgs/development/compilers/gleam/default.nix
++++ b/pkgs/development/compilers/gleam/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, git, pkg-config, openssl, Security, libiconv }:
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, git
++, pkg-config
++, openssl
++, Security
++, libiconv
++, nix-update-script
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gleam";
+@@ -18,6 +28,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-K7MrrnupH1BS8KEIgVdlnGF91J5ND5umgdeLVCg7DbQ=";
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "A statically typed language for the Erlang VM";
+     homepage = "https://gleam.run/";
