@@ -1,22 +1,31 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "one-d-wide" <one-d-wide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Thu, 03 Aug 2023 09:39:12 +0000
-Message-ID: <246577.rc1282929040@nixpkgs.nixlore.dev>
-In-Reply-To: <246577.rc1282547201@nixpkgs.nixlore.dev>
-References: <246577@nixpkgs.nixlore.dev> <246577.rc1282547201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] lib/types: Add `enumAttrs` and `enumWith`
+Date: Thu, 03 Aug 2023 09:41:49 +0000
+Message-ID: <246939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1282929040
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246939
+X-GitHub-Login: one-d-wide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-> @@ -306,6 +322,13 @@ in let
->        bintools = bintools';
->        extraPackages = [ ];
->        extraBuildCommands = mkExtraBuildCommands0 cc;
-> +      nixSupport.cc-cflags = [
+Introduce `types.enumAttrs` that accepts the attribute names of the provided attribute set, and returns an option value that corresponds to the attribute value, e.g. `types.enumAttrs { "key" = "value"; ... }`, `"key"` is a valid definition, and the option value would be `"value"`.
 
-I found a possibly better solution, which is to pass `-nostdlib` only to libcxxabi (which it turns out the darwin bootstrap also used early on, so I removed it from there). This prevents clang from trying to link the startfiles and libgcc.
+And `types.enumWith` that performs similar convertion for the list of `{key, value}` attribute sets of any values.
+
+###### Motivation for this change
+
+This is useful to allow meaningful option names, that are translated to raw indexes or internal values in generated configuration.
+
+Examples: [logLevels](https://github.com/NixOS/nixpkgs/blob/0271120180bfabe01bad1dc4163102e9204ea878/nixos/modules/services/misc/bees.nix#L9), [paths](https://github.com/NixOS/nixpkgs/blob/0271120180bfabe01bad1dc4163102e9204ea878/nixos/modules/services/networking/networkmanager.nix#L99), [attrsets](https://github.com/NixOS/nixpkgs/blob/0271120180bfabe01bad1dc4163102e9204ea878/nixos/modules/services/networking/https-dns-proxy.nix#L10).
+
+###### Things done
+
+- [x] Wrote type
+- [x] Wrote and ran tests
+- [x] Wrote docs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246939
+base-commit: d85f641287e4f632e9ee3708f0af6d8a41380e36
