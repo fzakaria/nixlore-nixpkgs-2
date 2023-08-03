@@ -1,44 +1,29 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shellhub-agent: replace gitUpdater with nix-update-script
-Date: Thu, 03 Aug 2023 13:45:35 +0000
-Message-ID: <246968.patch.600ea898ecd6@nixpkgs.nixlore.dev>
-In-Reply-To: <246968@nixpkgs.nixlore.dev>
-References: <246968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nil: add meta.mainProgram
+Date: Thu, 03 Aug 2023 13:47:52 +0000
+Message-ID: <246967.rc1283233599@nixpkgs.nixlore.dev>
+In-Reply-To: <246967.patch.43d161713790@nixpkgs.nixlore.dev>
+References: <246967@nixpkgs.nixlore.dev> <246967.patch.43d161713790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246968/commits/600ea898ecd6c28751dd3f2d65f174123af51398
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246967#discussion_r1283233599
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/applications/networking/shellhub-agent/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/tools/language-servers/nil/default.nix b/pkgs/development/tools/language-servers/nil/default.nix
+> @@ -26,11 +26,12 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>      description = "Yet another language server for Nix";
+>      homepage = "https://github.com/oxalica/nil";
+>      changelog = "https://github.com/oxalica/nil/releases/tag/${version}";
+> -    license = with licenses; [ mit asl20 ];
+> -    maintainers = with maintainers; [ figsoda oxalica ];
+> +    license = with lib.licenses; [ mit asl20 ];
+> +    maintainers = with lib.maintainers; [ figsoda oxalica ];
+> +    mainPackage = "nil";
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index d15d2d4b71be..7e0ea7e81562 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
--, gitUpdater
-+, nix-update-script
- , makeWrapper
- , openssh
- , libxcrypt
-@@ -27,10 +27,7 @@ buildGoModule rec {
-   ldflags = [ "-s" "-w" "-X main.AgentVersion=v${version}" ];
- 
-   passthru = {
--    updateScript = gitUpdater {
--      rev-prefix = "v";
--      ignoredVersions = ".(rc|beta).*";
--    };
-+    updateScript = nix-update-script { };
- 
-     tests.version = testers.testVersion {
-       package = shellhub-agent;
+```suggestion
+    mainProgram = "nil";
+```
