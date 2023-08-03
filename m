@@ -1,22 +1,28 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Thu, 03 Aug 2023 13:01:55 +0000
-Message-ID: <246577.rc1283171984@nixpkgs.nixlore.dev>
-In-Reply-To: <246577@nixpkgs.nixlore.dev>
-References: <246577@nixpkgs.nixlore.dev>
+Date: Thu, 03 Aug 2023 13:02:36 +0000
+Message-ID: <246577.rc1283172770@nixpkgs.nixlore.dev>
+In-Reply-To: <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev> <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1283171984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1283172770
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -697,7 +697,6 @@ in
->            };
->  
->            libcxxBootstrapStdenv = self.overrideCC stdenvNoCF (self.llvmPackages.clangNoCompilerRtWithLibc.override {
-> -            nixSupport.cc-cflags = [ "-nostdlib" ];
+> diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+> @@ -65,9 +65,16 @@ stdenv.mkDerivation rec {
+>      # CMake however checks for this anyways; this flag tells it not to. See:
+>      # https://github.com/llvm/llvm-project/blob/4bd3f3759259548e159aeba5c76efb9a0864e6fa/llvm/runtimes/CMakeLists.txt#L243
+>      "-DCMAKE_CXX_COMPILER_WORKS=ON"
+> +
+>    ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+>      "-DLLVM_ENABLE_LIBCXX=ON"
+>      "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
+> +  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) || stdenv.isDarwin) [
 
-The Darwin stdenv needs this to build with other versions of LLVM. It’s redundant with your changes, but it doesn’t hurt to keep it.
+```suggestion
+  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) || stdenv.hostPlatform.isDarwin) [
+```
