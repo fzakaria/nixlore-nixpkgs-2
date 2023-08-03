@@ -1,42 +1,68 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] craftos-pc: 2.7.4 -> 2.7.5
-Date: Thu, 03 Aug 2023 18:32:29 +0000
-Message-ID: <247015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] craftos-pc: 2.7.4 -> 2.7.5
+Date: Thu, 03 Aug 2023 18:32:30 +0000
+Message-ID: <247015.patch.ff2026987f5e@nixpkgs.nixlore.dev>
+In-Reply-To: <247015@nixpkgs.nixlore.dev>
+References: <247015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247015/commits/ff2026987f5e57ddfb6e449f88abc901c939789a
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump [CraftOS-PC](https://craftos-pc.cc) to `2.7.5`.
-
 Changelog: https://github.com/MCJack123/craftos2/releases/tag/v2.7.5
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit includes a hotfix of the craftos2-rom submodule with the
+version number '2.7.5.1', which fixes a critical bug (see
+https://github.com/MCJack123/craftos2-rom/commit/9881064c28c6de4433a53a32c084e9e566df2310
+for more information.)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247015
-base-commit: 84c3cd84614b280de94ebc27c5c71829e887faaa
+ pkgs/applications/emulators/craftos-pc/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/emulators/craftos-pc/default.nix b/pkgs/applications/emulators/craftos-pc/default.nix
+index 67950e0ed8a4..b147af8d02b7 100644
+--- a/pkgs/applications/emulators/craftos-pc/default.nix
++++ b/pkgs/applications/emulators/craftos-pc/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , callPackage
+ , patchelf
+ , unzip
+@@ -15,18 +16,18 @@
+ }:
+ 
+ let
+-  version = "2.7.4";
++  version = "2.7.5";
+   craftos2-lua = fetchFromGitHub {
+     owner = "MCJack123";
+     repo = "craftos2-lua";
+     rev = "v${version}";
+-    sha256 = "sha256-JMBsSoO/yTLw7K1Ri3BzKr5bz5UirXiPr/Q0YoMumhY=";
++    hash = "sha256-JMBsSoO/yTLw7K1Ri3BzKr5bz5UirXiPr/Q0YoMumhY=";
+   };
+   craftos2-rom = fetchFromGitHub {
+     owner = "McJack123";
+     repo = "craftos2-rom";
+-    rev = "v${version}";
+-    sha256 = "sha256-BXTsBMlsymQHABWQCiv22Ia5jm2xv1jNy7Unwymtyp0=";
++    rev = "v${version}.1"; # Author released a hotfix; remove trailing '.1' on next update
++    hash = "sha256-WZs/KIdpqLLzvpH2hiJpe/AehluoQMtewBbAb4htz8k=";
+   };
+ in
+ 
+@@ -38,7 +39,7 @@ stdenv.mkDerivation rec {
+     owner = "MCJack123";
+     repo = "craftos2";
+     rev = "v${version}";
+-    sha256 = "sha256-9XMc7zmtPxlt3WgS93lUJNMFtUJ/llG9SFGtgdFqZEA=";
++    hash = "sha256-t2yhSuNPFCF2NaQFWuN9Nos5ZPinAvecV6EZNO0Cy9I=";
+   };
+ 
+   buildInputs = [ patchelf poco openssl SDL2 SDL2_mixer ncurses libpng pngpp libwebp ];
