@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubevpn: 1.1.34 -> 1.1.35
-Date: Thu, 03 Aug 2023 00:00:53 +0000
-Message-ID: <246877.patch.ec4c864edddb@nixpkgs.nixlore.dev>
-In-Reply-To: <246877@nixpkgs.nixlore.dev>
-References: <246877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Thu, 03 Aug 2023 00:02:23 +0000
+Message-ID: <246577.rc1282515839@nixpkgs.nixlore.dev>
+In-Reply-To: <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev> <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246877/commits/ec4c864edddba0d234d2c20e7cd002d98a534ee3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1282515839
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubevpn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+> @@ -62,7 +60,10 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ cmake ninja python3 ]
+>      ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+>  
+> -  buildInputs = lib.optionals (!headersOnly) [ cxxabi ];
+> +  buildInputs = (
+> +    lib.optional (!headersOnly) cxxabi ++
+> +    lib.optional ((stdenv.hostPlatform.useLLVM or false) && !stdenv.isDarwin) libunwind
 
-diff --git a/pkgs/applications/networking/cluster/kubevpn/default.nix b/pkgs/applications/networking/cluster/kubevpn/default.nix
-index 0460213ba554..9bd4747d2dcf 100644
---- a/pkgs/applications/networking/cluster/kubevpn/default.nix
-+++ b/pkgs/applications/networking/cluster/kubevpn/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubevpn";
--  version = "1.1.34";
-+  version = "1.1.35";
- 
-   src = fetchFromGitHub {
-     owner  = "KubeNetworks";
-     repo   = "kubevpn";
-     rev    = "v${version}";
--    sha256 = "sha256-P4lROZ6UxsCtMwGWIDBkXjd8v/wtD7u9LBoUUzP9Tz0=";
-+    sha256 = "sha256-fY0SKluJ1SG323rV7eDdhmDSMn49aITXYyFhR2ArFTw=";
-   };
- 
--  vendorHash = "sha256-LihRVqVMrN45T9NLOQw/EsrEMTSLYYhWzVm+lYXtFRQ=";
-+  vendorHash = "sha256-aU8/C/p/VQ3JYApgr/i5dE/nBs0QjsvXBSMnEmj/Sno=";
- 
-   # TODO investigate why some config tests are failing
-   doCheck = false;
+Darwin isn’t `useLLVM`, so it doesn’t need to be included in the conditional.
+
+```suggestion
+    ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [ libunwind ]
+```
