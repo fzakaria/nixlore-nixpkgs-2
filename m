@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_postgresqlPackages.postgis:_enable_address=5Fst?= =?utf-8?q?andardizer,_fix_docs_ins=E2=80=A6?=
-Date: Thu, 03 Aug 2023 18:50:51 +0000
-Message-ID: <246657.c1664469968@nixpkgs.nixlore.dev>
-In-Reply-To: <246657@nixpkgs.nixlore.dev>
-References: <246657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djvulibre: patch multiple CVEs
+Date: Thu, 03 Aug 2023 18:54:03 +0000
+Message-ID: <246773.c1664473754@nixpkgs.nixlore.dev>
+In-Reply-To: <246773@nixpkgs.nixlore.dev>
+References: <246773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246657#issuecomment-1664469968
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246773#issuecomment-1664473754
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+No `fetchpatch`-able link?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1042
+:sadface:
