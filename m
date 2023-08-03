@@ -1,69 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python310Packages.laspy: refactor
-Date: Thu, 03 Aug 2023 14:23:07 +0000
-Message-ID: <246974.patch.0c5c1df1840d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python310Packages.laspy: 2.4.1 -> 2.5.1
+Date: Thu, 03 Aug 2023 14:23:08 +0000
+Message-ID: <246974.patch.6ac8ae0fb074@nixpkgs.nixlore.dev>
 In-Reply-To: <246974@nixpkgs.nixlore.dev>
 References: <246974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246974/commits/0c5c1df1840d39e6e5ce7821155a26820073cfd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246974/commits/6ac8ae0fb0742bfe61f456d8e452e9e77a148995
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add setuptools to nativeBuildInputs
-- replace checkInputs with nativeCheckInputs
-- fix the changelog url
+Changelog: https://github.com/laspy/laspy/blob/2.5.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/laspy/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/laspy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/laspy/default.nix b/pkgs/development/python-modules/laspy/default.nix
-index 43366105532a..e5b0ea1457a9 100644
+index e5b0ea1457a9..69b4af29f01b 100644
 --- a/pkgs/development/python-modules/laspy/default.nix
 +++ b/pkgs/development/python-modules/laspy/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , numpy
- , laszip
-+, setuptools
- , pytestCheckHook
- , pythonOlder
- }:
-@@ -10,7 +11,7 @@
+@@ -10,14 +10,14 @@
+ 
  buildPythonPackage rec {
    pname = "laspy";
-   version = "2.4.1";
--  format = "setuptools";
-+  format = "pyproject";
+-  version = "2.4.1";
++  version = "2.5.1";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
  
-@@ -19,12 +20,16 @@ buildPythonPackage rec {
-     hash = "sha256-E8rsxzJcsiQsslOUmE0hs7X3lsiLy0S8LtLTzxuXKsQ=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-E8rsxzJcsiQsslOUmE0hs7X3lsiLy0S8LtLTzxuXKsQ=";
++    hash = "sha256-uqPJxswVVjbxYRSREfnPwkPb0U9synKclLNWsxxmjy4=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     numpy
-     laszip
-   ];
- 
--  checkInputs = [
-+  nativeCheckInputs = [
-     pytestCheckHook
-   ];
- 
-@@ -36,7 +41,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Interface for reading/modifying/creating .LAS LIDAR files";
-     homepage = "https://github.com/laspy/laspy";
--    changelog = "https://github.com/laspy/laspy/blob/2.4.1/CHANGELOG.md";
-+    changelog = "https://github.com/laspy/laspy/blob/${version}/CHANGELOG.md";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ matthewcroughan ];
-   };
+   nativeBuildInputs = [
