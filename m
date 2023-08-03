@@ -1,138 +1,48 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rc: unstable-2021-08-03 -> unstable-2023-06-14
-Date: Thu, 03 Aug 2023 02:18:58 +0000
-Message-ID: <246890.patch.c0adf0c9c4b6@nixpkgs.nixlore.dev>
-In-Reply-To: <246890@nixpkgs.nixlore.dev>
-References: <246890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yambar: fix strictDeps compilation
+Date: Thu, 03 Aug 2023 02:19:10 +0000
+Message-ID: <246891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246890/commits/c0adf0c9c4b6eef0fdcbd9a43349ae583c917456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246891
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/rc/default.nix | 93 ++++++++++++++++++++++++++------------
- 1 file changed, 65 insertions(+), 28 deletions(-)
+Yambar uses meson as build system. Its `dependency` function uses pkg-config as default method for finding the required dependencies.
 
-diff --git a/pkgs/shells/rc/default.nix b/pkgs/shells/rc/default.nix
-index 3a23a7fcc8bd..422eb3d506ed 100644
---- a/pkgs/shells/rc/default.nix
-+++ b/pkgs/shells/rc/default.nix
-@@ -1,36 +1,74 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, byacc
--, ncurses, readline, pkgsStatic
--, historySupport ? false, readlineSupport ? true }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, byacc
-+, ed
-+, ncurses
-+, readline
-+, installShellFiles
-+, pkgsStatic
-+, historySupport ? true
-+, readlineSupport ? true
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "rc";
--  version = "unstable-2021-08-03";
-+  version = "unstable-2023-06-14";
- 
-   src = fetchFromGitHub {
-     owner = "rakitzis";
-     repo = "rc";
--    rev = "8ca9ab1305c3e30cd064290081d6e5a1fa841d26";
--    sha256 = "0744ars6y9zzsjr9xazms91qy6bi7msg2gg87526waziahfh4s4z";
-+    rev = "4aaba1a9cb9fdbb8660696a87850836ffdb09599";
-+    hash = "sha256-Yql3mt7hTO2W7wTfPje+X2zBGTHiNXGGXYORJewJIM8=";
-   };
- 
--  strictDeps = true;
--  nativeBuildInputs = [ autoreconfHook byacc ];
-+  outputs = [ "out" "man" ];
- 
--  # acinclude.m4 wants headers for tgetent().
--  buildInputs = [ ncurses ]
--    ++ lib.optionals readlineSupport [ readline ];
-+  # TODO: think on a less ugly fixup
-+  postPatch = ''
-+    ed -v -s Makefile << EOS
-+    # - remove reference to now-inexistent git index file
-+    /version.h:/ s| .git/index||
-+    # - manually insert the git revision string
-+    /v=/ c
-+    ${"\t"}v=${builtins.substring 0 7 finalAttrs.src.rev}
-+    .
-+    /\.git\/index:/ d
-+    w
-+    q
-+    EOS
-+  '';
- 
--  CPPFLAGS = ["-DSIGCLD=SIGCHLD"];
-+  nativeBuildInputs = [
-+    byacc
-+    ed
-+    installShellFiles
-+  ];
- 
--  configureFlags = [
--    "--enable-def-interp=${stdenv.shell}" #183
--    ] ++ lib.optionals historySupport [ "--with-history" ]
--    ++ lib.optionals readlineSupport [ "--with-edit=readline" ];
-+  buildInputs = [
-+    ncurses
-+  ]
-+  ++ lib.optionals readlineSupport [
-+    readline
-+  ];
- 
--  #reproducible-build
--  postPatch = ''
--    substituteInPlace configure.ac \
--      --replace "$(git describe || echo '(git description unavailable)')" "${builtins.substring 0 7 src.rev}"
-+  strictDeps = true;
-+
-+  makeFlags  = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "PREFIX=${placeholder "out"}"
-+    "MANPREFIX=${placeholder "man"}/share/man"
-+    "CPPFLAGS=\"-DSIGCLD=SIGCHLD\""
-+  ];
-+
-+  buildFlags = [
-+    "all"
-+  ] ++ lib.optionals historySupport [
-+    "history"
-+  ];
-+
-+  postInstall = lib.optionalString historySupport ''
-+    installManPage history.1
-   '';
- 
-   passthru = {
-@@ -38,13 +76,12 @@ stdenv.mkDerivation rec {
-     tests.static = pkgsStatic.rc;
-   };
- 
--  meta = with lib; {
-+  meta = {
-+    homepage = "https://github.com/rakitzis/rc";
-     description = "The Plan 9 shell";
--    longDescription = "Byron Rakitzis' UNIX reimplementation of Tom Duff's Plan 9 shell";
--    homepage = "https://web.archive.org/web/20180820053030/tobold.org/article/rc";
--    license = with licenses; zlib;
--    maintainers = with maintainers; [ ramkromberg ];
-+    license = lib.licenses.zlib;
-+    maintainers = with lib.maintainers; [ ramkromberg AndersonTorres ];
-+    platforms = lib.platforms.unix;
-     mainProgram = "rc";
--    platforms = with platforms; all;
-   };
--}
-+})
+However, as seen in their code[^1], scdoc is searched with `native` set to true. According to Meson specs[^2], it directs the search to the _build_ machine instead of the _host_ one. This parameter is usually needed only when finding a tool to be used during compilation.
+
+Because of this, `pkg-config` needs to be included at `depsBuildBuild`.
+
+Why? Magic! Sorry, I am not so proficient in cross-compilation issues yet.
+
+[^1] https://codeberg.org/dnkl/yambar/src/commit/78f7b60e1308d9f6c879b5cbae2dadba4fa88762/doc/meson.build#L3 [^2] https://mesonbuild.com/Reference-manual_functions.html#dependency_native
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246891
+base-commit: 8fe010b2d93a5975de12d2f84f87a88a87b14a88
