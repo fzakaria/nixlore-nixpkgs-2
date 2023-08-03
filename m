@@ -1,37 +1,37 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] autogen: pin guile_2_2
-Date: Thu, 03 Aug 2023 18:16:53 +0000
-Message-ID: <247013.patch.d59d36a24b5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] junkie: pin guile_2_2
+Date: Thu, 03 Aug 2023 18:16:54 +0000
+Message-ID: <247013.patch.56376d412bd1@nixpkgs.nixlore.dev>
 In-Reply-To: <247013@nixpkgs.nixlore.dev>
 References: <247013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013/commits/d59d36a24b5eb274fa4e5e4d6cd50640e5b18ff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013/commits/56376d412bd1da83d366a0937137a041c29ef4db
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/autogen/default.nix | 4 ++--
+ pkgs/tools/networking/junkie/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
-index 61df38f68ce9..4e776b34ded3 100644
---- a/pkgs/development/tools/misc/autogen/default.nix
-+++ b/pkgs/development/tools/misc/autogen/default.nix
+diff --git a/pkgs/tools/networking/junkie/default.nix b/pkgs/tools/networking/junkie/default.nix
+index 9f7b4350f1b1..87c0fc6ae2a7 100644
+--- a/pkgs/tools/networking/junkie/default.nix
++++ b/pkgs/tools/networking/junkie/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, buildPackages, fetchurl, fetchpatch, autoreconfHook, which, pkg-config, perl, guile, libxml2 }:
-+{ lib, stdenv, buildPackages, fetchurl, fetchpatch, autoreconfHook, which, pkg-config, perl, guile_2_2, libxml2 }:
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, libpcap, guile, openssl }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, libpcap, guile_2_2, openssl }:
  
  stdenv.mkDerivation rec {
-   pname = "autogen";
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     buildPackages.buildPackages.autogen buildPackages.texinfo
-   ];
-   buildInputs = [
--    guile libxml2
-+    guile_2_2 libxml2
-   ];
+   pname = "junkie";
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     sed -i '10i#undef IP_DONTFRAG' include/junkie/proto/ip.h
+   '';
  
-   preConfigure = ''
+-  buildInputs = [ libpcap guile openssl ];
++  buildInputs = [ libpcap guile_2_2 openssl ];
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   configureFlags = [
+     "GUILELIBDIR=\${out}/share/guile/site"
