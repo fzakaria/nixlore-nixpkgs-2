@@ -1,38 +1,34 @@
-From: "Ludovico Piero" <ludovicopiero@pm.me>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add ludovicopiero
-Date: Thu, 03 Aug 2023 11:59:46 +0000
-Message-ID: <246952.patch.a13c86515a34@nixpkgs.nixlore.dev>
-In-Reply-To: <246952@nixpkgs.nixlore.dev>
-References: <246952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Thu, 03 Aug 2023 12:02:44 +0000
+Message-ID: <246577.rc1283104197@nixpkgs.nixlore.dev>
+In-Reply-To: <246577.rc1282514751@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev> <246577.rc1282514751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246952/commits/a13c86515a340c564eab98c4c175f0f510dd311b
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1283104197
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+> @@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
+>      "-DCMAKE_CXX_COMPILER_WORKS=ON"
+>    ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+>      "-DLLVM_ENABLE_LIBCXX=ON"
+> +  ] ++ lib.optionals (!stdenv.isDarwin) [
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c4247443f566..c3dac5d13841 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9926,6 +9926,15 @@
-     githubId = 1168435;
-     name = "Ludovic Courtès";
-   };
-+  ludovicopiero = {
-+    email = "ludovicopiero@pm.me";
-+    github = "ludovicopiero";
-+    githubId = 44255157;
-+    name = "Ludovico Piero";
-+    keys = [{
-+      fingerprint = "72CA 4F61 46C6 0DAB 6193  4D35 3911 DD27 6CFE 779C";
-+    }];
-+  };
-   lufia = {
-     email = "lufia@lufia.org";
-     github = "lufia";
+I removed this per your suggestion. But doing so breaks `pkgs.libcxxabi` (per failing checks marked on the review) Did we both misread this?
+
+Misread:
+
+"The addition is not necessary becuase stdenv.hostPlatform.useLLVM is mutually exclusive with stdenv.isDarwin"
+
+Actual effect / intent:
+
+"All non-darwin platforms gain `-DLIBCXXABI_USE_LLVM_UNWINDER=ON`".
+
+I've reinstated this in cdc598cc33acfcd8ec2de3d35307fe845c62bccc.
+
+(Otherwise they fail with various undefined references to `_Unwind_*` functions: (full list: `_Unwind_DeleteException _Unwind_GetIP _Unwind_GetLanguageSpecificData _Unwind_GetRegionStart _Unwind_RaiseException _Unwind_Resume _Unwind_SetGR _Unwind_SetIP`)
