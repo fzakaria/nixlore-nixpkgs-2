@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.05] qt6: 6.5.1 -> 6.5.2
-Date: Thu, 03 Aug 2023 10:33:07 +0000
-Message-ID: <246756.merged.1691058787@nixpkgs.nixlore.dev>
-In-Reply-To: <246756@nixpkgs.nixlore.dev>
-References: <246756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: add `meta.mainProgram`
+Date: Thu, 03 Aug 2023 10:39:22 +0000
+Message-ID: <246943.rc1283012898@nixpkgs.nixlore.dev>
+In-Reply-To: <246943.patch.01b647a8afeb@nixpkgs.nixlore.dev>
+References: <246943@nixpkgs.nixlore.dev> <246943.patch.01b647a8afeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246756
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246943#discussion_r1283012898
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 53b9e3e7d179102f2e89d3807bff007644ec09bf.
+> diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
+> @@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    src = fetchFromGitHub {
+>      owner = "sharkdp";
+> -    repo = pname;
+> +    repo = "bat";
+
+is there a specific reason for this change? `repo = pname` seems to be a very common pattern
