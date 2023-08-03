@@ -1,40 +1,50 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.icoextract: add exe-thumbnailer
-Date: Thu, 03 Aug 2023 19:08:44 +0000
-Message-ID: <247020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.icoextract: add exe-thumbnailer
+Date: Thu, 03 Aug 2023 19:08:45 +0000
+Message-ID: <247020.patch.14bfde910dd7@nixpkgs.nixlore.dev>
+In-Reply-To: <247020@nixpkgs.nixlore.dev>
+References: <247020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247020/commits/14bfde910dd7994e5df511d8990d84b40ce825c8
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the thumbnailer included with icoextract similar to the [AUR package](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=icoextract)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247020
-base-commit: faf3b0d00b70b7be6025b0e4be24b8e5c3cdfe0a
+ pkgs/development/python-modules/icoextract/default.nix     | 7 ++++++-
+ .../python-modules/icoextract/exe-thumbnailer.thumbnailer  | 3 +++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/icoextract/exe-thumbnailer.thumbnailer
+
+diff --git a/pkgs/development/python-modules/icoextract/default.nix b/pkgs/development/python-modules/icoextract/default.nix
+index 0f2636997d12..e050dd9b9406 100644
+--- a/pkgs/development/python-modules/icoextract/default.nix
++++ b/pkgs/development/python-modules/icoextract/default.nix
+@@ -22,10 +22,15 @@ buildPythonPackage rec {
+     "icoextract"
+   ];
+ 
++  postInstall = ''
++    mkdir -p $out/share/thumbnailers
++    substituteAll ${./exe-thumbnailer.thumbnailer} $out/share/thumbnailers/exe-thumbnailer.thumbnailer
++  '';
++
+   meta = with lib; {
+     description = "Extract icons from Windows PE files";
+     homepage = "https://github.com/jlu5/icoextract";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ bryanasdev000 ];
++    maintainers = with maintainers; [ bryanasdev000 donovanglover ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/icoextract/exe-thumbnailer.thumbnailer b/pkgs/development/python-modules/icoextract/exe-thumbnailer.thumbnailer
+new file mode 100644
+index 000000000000..c275ac919b6b
+--- /dev/null
++++ b/pkgs/development/python-modules/icoextract/exe-thumbnailer.thumbnailer
+@@ -0,0 +1,3 @@
++[Thumbnailer Entry]
++Exec=@out@/bin/exe-thumbnailer -v -s %s %i %o
++MimeType=application/x-ms-dos-executable;application/x-dosexec;application/x-msdownload
