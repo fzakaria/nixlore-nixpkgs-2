@@ -1,40 +1,72 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] sage: numpy/scipy upgrade patches
-Date: Thu, 03 Aug 2023 15:11:56 +0000
-Message-ID: <246980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: import upstream numpy/scipy upgrade patches
+Date: Thu, 03 Aug 2023 15:11:57 +0000
+Message-ID: <246980.patch.c25f522dda2c@nixpkgs.nixlore.dev>
+In-Reply-To: <246980@nixpkgs.nixlore.dev>
+References: <246980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246980/commits/c25f522dda2cc9a7f8798fafe7630c83493b8931
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-One Sage doctest triggers a deprecation warning with NumPy 1.25.0. It is a code example from the Computational Mathematics with SageMath book, and for this reason I am still deciding what is the "most upstreamable" fix. I've asked about it at https://github.com/sagemath/sage/pull/35826#issuecomment-1658569891, but I'd like to get Nixpkgs patched sooner rather than later because of the upcoming staging-next cycle at #245935.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246980
-base-commit: 56097a1cbf32c4766040655f2daf9643746da1d9
+ .../sage/patches/numpy-1.25-deprecation.patch  | 18 ++++++++++++++++++
+ .../science/math/sage/sage-src.nix             | 17 +++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/science/math/sage/patches/numpy-1.25-deprecation.patch
+
+diff --git a/pkgs/applications/science/math/sage/patches/numpy-1.25-deprecation.patch b/pkgs/applications/science/math/sage/patches/numpy-1.25-deprecation.patch
+new file mode 100644
+index 000000000000..539afc4b3b77
+--- /dev/null
++++ b/pkgs/applications/science/math/sage/patches/numpy-1.25-deprecation.patch
+@@ -0,0 +1,18 @@
++diff --git a/src/sage/tests/books/computational-mathematics-with-sagemath/graphique_doctest.py b/src/sage/tests/books/computational-mathematics-with-sagemath/graphique_doctest.py
++index aa153fd4cd..eebbe87aff 100644
++--- a/src/sage/tests/books/computational-mathematics-with-sagemath/graphique_doctest.py
+++++ b/src/sage/tests/books/computational-mathematics-with-sagemath/graphique_doctest.py
++@@ -134,11 +134,11 @@ Sage example in ./graphique.tex, line 1120::
++   sage: t = srange(0, 5, 0.1); p = Graphics()
++   sage: for k in srange(0, 10, 0.15):
++   ....:       y = integrate.odeint(f, k, t)
++-  ....:       p += line(zip(t, flatten(y)))
+++  ....:       p += line(zip(t, y.flatten()))
++   sage: t = srange(0, -5, -0.1); q = Graphics()
++   sage: for k in srange(0, 10, 0.15):
++   ....:       y = integrate.odeint(f, k, t)
++-  ....:       q += line(zip(t, flatten(y)))
+++  ....:       q += line(zip(t, y.flatten()))
++   sage: y = var('y')
++   sage: v = plot_vector_field((1, -cos(x*y)), (x,-5,5), (y,-2,11))
++   sage: g = p + q + v; g.show()
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index d890a65230cb..dee6e8eb0d4b 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -80,6 +80,23 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-k8Oam+EiRcfXC7qCdLacCx+7vpUAw2K1wsjKcQbeGb4=";
+     })
+ 
++    # https://github.com/sagemath/sage/pull/35826, landed in 10.1.beta5
++    (fetchpatch {
++      name = "numpy-1.25.0-upgrade.patch";
++      url = "https://github.com/sagemath/sage/commit/ecfe06b8f1fe729b07e885f0de55244467e5c137.diff";
++      sha256 = "sha256-G0xhl+LyNdDYPzRqSHK3fHaepcIzpuwmqRiussraDf0=";
++    })
++
++    # https://github.com/sagemath/sage/pull/35826#issuecomment-1658569891
++    ./patches/numpy-1.25-deprecation.patch
++
++    # https://github.com/sagemath/sage/pull/35842, landed in 10.1.beta5
++    (fetchpatch {
++      name = "scipy-1.11-upgrade.patch";
++      url = "https://github.com/sagemath/sage/commit/90ece168c3c61508baa36659b0027b7dd8b43add.diff";
++      sha256 = "sha256-Y5TmuJcUJR+veb2AuSVODGs+xkVV+pTM8fWTm4q+NDs=";
++    })
++
+     # https://github.com/sagemath/sage/pull/35825, landed in 10.1.beta6
+     (fetchpatch {
+       name = "singular-4.3.2p2-upgrade.patch";
