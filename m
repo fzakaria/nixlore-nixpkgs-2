@@ -1,40 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alejandra: add meta.mainProgram
-Date: Thu, 03 Aug 2023 13:23:52 +0000
-Message-ID: <246962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alejandra: add meta.mainProgram
+Date: Thu, 03 Aug 2023 13:23:53 +0000
+Message-ID: <246962.patch.9f77d92ba91b@nixpkgs.nixlore.dev>
+In-Reply-To: <246962@nixpkgs.nixlore.dev>
+References: <246962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246962/commits/9f77d92ba91b48f4d670e024b0f89c8b4b59fa1d
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Remove deprecation warning.
-Related PR: https://github.com/NixOS/nixpkgs/pull/246386
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246962
-base-commit: 939ba40498564c0bd6fc54fe43b9181a0c3627b7
+ pkgs/tools/nix/alejandra/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/nix/alejandra/default.nix b/pkgs/tools/nix/alejandra/default.nix
+index 73f114d96ef9..0e5d59ee8f88 100644
+--- a/pkgs/tools/nix/alejandra/default.nix
++++ b/pkgs/tools/nix/alejandra/default.nix
+@@ -28,5 +28,6 @@ rustPlatform.buildRustPackage rec {
+     changelog = "https://github.com/kamadorueda/alejandra/blob/${version}/CHANGELOG.md";
+     license = licenses.unlicense;
+     maintainers = with maintainers; [ _0x4A6F kamadorueda sciencentistguy ];
++    mainProgram = "alejandra";
+   };
+ }
