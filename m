@@ -1,27 +1,15 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixpkgs manual, doc Python: render interpreters in a table
-Date: Thu, 03 Aug 2023 13:16:37 +0000
-Message-ID: <246956.rc1283190470@nixpkgs.nixlore.dev>
-In-Reply-To: <246956.rc1283147183@nixpkgs.nixlore.dev>
-References: <246956@nixpkgs.nixlore.dev> <246956.rc1283147183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 1.3.5 -> 1.3.6
+Date: Thu, 03 Aug 2023 13:19:37 +0000
+Message-ID: <246886.merged.1691068777@nixpkgs.nixlore.dev>
+In-Reply-To: <246886@nixpkgs.nixlore.dev>
+References: <246886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246956#discussion_r1283190470
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246886
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -997,13 +997,18 @@ and in this case the `python3` interpreter is automatically used.
-> [...]
-> +| python27   | python2, python | CPython 2.7 |
-> +| python38   | ` `             | CPython 3.8 |
-> +| python39   | ` `             | CPython 3.9 |
-> +| python310  | python3         | CPython 3.10 |
-> +| python311  | ` `             | CPython 3.11 |
-> +| python312  | ` `             | CPython 3.12 |
-> +| pypy27     | pypy2, pypy     | PyPy2.7 |
-> +| pypy3      | pypy2, pypy     | PyPy2.7 |
-
-fixed in new commit
+Merged into master as 3fb2cfbf5398a1f33abe568c058e9b2770021952.
