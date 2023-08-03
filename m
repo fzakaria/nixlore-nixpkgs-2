@@ -1,15 +1,15 @@
-From: "dmoonfire" <dmoonfire@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AdGuardHome does not start up after updating nixpkgs to e6ab469 (2023-07-29)
-Date: Thu, 03 Aug 2023 13:13:37 +0000
-Message-ID: <246461.closed.1691068417@nixpkgs.nixlore.dev>
-In-Reply-To: <246461@nixpkgs.nixlore.dev>
-References: <246461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sure: 2.0.0 -> 2.0.1
+Date: Thu, 03 Aug 2023 13:16:43 +0000
+Message-ID: <246157.merged.1691068603@nixpkgs.nixlore.dev>
+In-Reply-To: <246157@nixpkgs.nixlore.dev>
+References: <246157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246461
-X-GitHub-Login: dmoonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246157
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1b1b7f8d2628a8d78631fba3361bdc1061424e3d.
