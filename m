@@ -1,42 +1,38 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iio-sensor-proxy: support cross compilation
-Date: Thu, 03 Aug 2023 10:30:56 +0000
-Message-ID: <246947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iio-sensor-proxy: support cross compilation
+Date: Thu, 03 Aug 2023 10:30:57 +0000
+Message-ID: <246947.patch.f128125e9cb8@nixpkgs.nixlore.dev>
+In-Reply-To: <246947@nixpkgs.nixlore.dev>
+References: <246947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246947/commits/f128125e9cb8536d5c09bfd774ee1d545cc23382
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-deployed from x86_64 to my aarch64 system and saw no errors. ran `nix-path -r` to ensure no lingering build dependencies.
-
-this PR targets staging because of the `p11-kit` dependency which does not cross on master.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246947
-base-commit: dce16c6a9c9f0e93415048a4a8bbdab8d6b93d97
+ pkgs/os-specific/linux/iio-sensor-proxy/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
+index 05fd82401a29..3da9396d618e 100644
+--- a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
++++ b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
++, glib
+ , cmake
+ , libxml2
+ , meson
+@@ -38,6 +39,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     meson
+     cmake
++    glib
+     libxml2
+     ninja
+     pkg-config
