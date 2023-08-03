@@ -1,22 +1,23 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: add support for darwin
-Date: Thu, 03 Aug 2023 04:22:50 +0000
-Message-ID: <246898.c1663269528@nixpkgs.nixlore.dev>
-In-Reply-To: <246898@nixpkgs.nixlore.dev>
-References: <246898@nixpkgs.nixlore.dev>
+Subject: vscode-extensions.ms-vscode.cpptools: hardcoded path to /bin/kill
+Date: Thu, 03 Aug 2023 04:26:58 +0000
+Message-ID: <246904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246898#issuecomment-1663269528
-X-GitHub-Login: ryanccn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246904
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246898` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This has been fixed upstream for a while now: https://github.com/microsoft/vscode-cpptools/issues/10124
 
-	4 packages built
+Updating this package looks a little intimidating!
 
-- prismlauncher
-- prismlauncher-qt5
-- prismlauncher-qt5-unwrapped
-- prismlauncher-unwrapped
+Maintainers:
+
+- @jraygauthier
+- @StarGate01
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246904
