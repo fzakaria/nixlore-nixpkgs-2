@@ -1,19 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable test timeouts in meson check globally
-Date: Thu, 03 Aug 2023 20:14:54 +0000
-Message-ID: <247024.c1664591593@nixpkgs.nixlore.dev>
-In-Reply-To: <247024@nixpkgs.nixlore.dev>
-References: <247024@nixpkgs.nixlore.dev>
+Subject: Re: Wrapped babashka caused compatibility issues
+Date: Thu, 03 Aug 2023 20:21:36 +0000
+Message-ID: <246839.c1664598588@nixpkgs.nixlore.dev>
+In-Reply-To: <246839@nixpkgs.nixlore.dev>
+References: <246839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247024#issuecomment-1664591593
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246839#issuecomment-1664598588
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> meson test
-
-https://github.com/NixOS/nixpkgs/pull/213845
-
-AFAIK `ninja` is currently being used to run the tests.
+IMO it's better to only remove rlwrap, that's the only part causing issues
