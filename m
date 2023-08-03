@@ -1,46 +1,37 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] LASzip: fix dylib names for darwin and so on
-Date: Thu, 03 Aug 2023 14:23:02 +0000
-Message-ID: <246974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] LASzip: fix dylib name for darwin
+Date: Thu, 03 Aug 2023 14:23:03 +0000
+Message-ID: <246974.patch.8f67c489ba2b@nixpkgs.nixlore.dev>
+In-Reply-To: <246974@nixpkgs.nixlore.dev>
+References: <246974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246974/commits/8f67c489ba2b8c9523d4645e17c2c6ed0c546932
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-LASzip had a relative dylib name in darwin, so downstream packages like python3Packages.laszip could not find it.
-This PR fixes that and also bumps the related package.
-
-- python310Packages.laszip: 0.2.1 -> 0.2.3
-- python310Packages.laspy: 2.4.1 -> 2.5.1
-
-I found this build failure in #246143
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246974
-base-commit: 40ded9e2b8e725a5931927e4e5604ecdcbb6c3c4
+ pkgs/development/libraries/LASzip/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/LASzip/default.nix b/pkgs/development/libraries/LASzip/default.nix
+index f170ea44c0ee..a75cd1518fe2 100644
+--- a/pkgs/development/libraries/LASzip/default.nix
++++ b/pkgs/development/libraries/LASzip/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib, stdenv, fetchFromGitHub, cmake, fixDarwinDylibNames }:
+ 
+ stdenv.mkDerivation rec {
+   version = "3.4.3";
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     cmake
++  ] ++ lib.optionals stdenv.isDarwin [
++    fixDarwinDylibNames
+   ];
+ 
+   meta = {
