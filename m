@@ -1,15 +1,15 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Thu, 03 Aug 2023 13:08:51 +0000
-Message-ID: <246577.c1663955924@nixpkgs.nixlore.dev>
-In-Reply-To: <246577@nixpkgs.nixlore.dev>
-References: <246577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-credential-helpers: 0.7.0 -> 0.8.0
+Date: Thu, 03 Aug 2023 13:10:06 +0000
+Message-ID: <246752.merged.1691068206@nixpkgs.nixlore.dev>
+In-Reply-To: <246752@nixpkgs.nixlore.dev>
+References: <246752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#issuecomment-1663955924
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246752
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick reviews. Addressd and squashed.
+Merged into master as 059a26d8113aea59ab2a779757f9fecc7c68d750.
