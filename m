@@ -1,42 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [23.05] go_1_19: 1.19.10 -> 1.19.12
-Date: Thu, 03 Aug 2023 21:47:38 +0000
-Message-ID: <247034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go_1_19: 1.19.10 -> 1.19.11
+Date: Thu, 03 Aug 2023 21:47:39 +0000
+Message-ID: <247034.patch.aa4ed96e5414@nixpkgs.nixlore.dev>
+In-Reply-To: <247034@nixpkgs.nixlore.dev>
+References: <247034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247034/commits/aa4ed96e5414f241875c16080ea3bd86ae68f6e4
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-29409
-
-See #246662 for unstable.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://go.dev/doc/devel/release#go1.19
+(cherry picked from commit 1b1738d30abfa815598389f4f0591a7b8507a293)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247034
-base-commit: 096c262bbb73d84b8298d81c7daa9890c6ccd6da
+ pkgs/development/compilers/go/1.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+index 3e25ed128619..53da9af55357 100644
+--- a/pkgs/development/compilers/go/1.19.nix
++++ b/pkgs/development/compilers/go/1.19.nix
+@@ -47,11 +47,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.19.10";
++  version = "1.19.11";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${version}.src.tar.gz";
+-    hash = "sha256-E3VbzOUpdH1fKTDe4DRzDIbQK9PlIas+K77eVI07lT8=";
++    hash = "sha256-4lyaty2BEUK39B/22lFl/sLRvl/uw+8sZrwL3stDFIk=";
+   };
+ 
+   strictDeps = true;
