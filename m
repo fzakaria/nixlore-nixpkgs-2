@@ -1,17 +1,20 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pydevd: fix tests against numpy 1.25
-Date: Thu, 03 Aug 2023 11:05:07 +0000
-Message-ID: <246263.c1663784464@nixpkgs.nixlore.dev>
-In-Reply-To: <246263@nixpkgs.nixlore.dev>
-References: <246263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] samba: 4.17.7 -> 4.17.10
+Date: Thu, 03 Aug 2023 11:24:14 +0000
+Message-ID: <246092.c1663808671@nixpkgs.nixlore.dev>
+In-Reply-To: <246092@nixpkgs.nixlore.dev>
+References: <246092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246263#issuecomment-1663784464
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246092#issuecomment-1663808671
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I accidentally killed the ofborg request by rebasing against staging-next. Triggering again.
+Unfortunately this broke build of libvlc on aarch64-linux, blocking the channel.
+https://hydra.nixos.org/build/230258161#tabs-buildsteps
+(I also reproduced the failure on the community machine.)
 
-@GrahamcOfBorg build python3.pkgs.pydevd python311Packages.pydevd
+Notably, the samba version merged to nixpkgs master did not cause this:
+https://hydra.nixos.org/build/229889399
