@@ -1,38 +1,27 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "ORichterSec" <ORichterSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.django-extensions: add pip to test dependencies
-Date: Thu, 03 Aug 2023 07:14:08 +0000
-Message-ID: <246925.patch.6464ea459026@nixpkgs.nixlore.dev>
-In-Reply-To: <246925@nixpkgs.nixlore.dev>
-References: <246925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SP800-90B_EntropyAssessment: init at 1.1.6
+Date: Thu, 03 Aug 2023 07:15:28 +0000
+Message-ID: <246568.rc1282753361@nixpkgs.nixlore.dev>
+In-Reply-To: <246568.rc1282136796@nixpkgs.nixlore.dev>
+References: <246568@nixpkgs.nixlore.dev> <246568.rc1282136796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246925/commits/6464ea459026750f45ec35456ded6cf8956e4283
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246568#discussion_r1282753361
+X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-extensions/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/tools/misc/sp800-90bEntropyAssessment/default.nix b/pkgs/tools/misc/sp800-90bEntropyAssessment/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ea_* $out/bin
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "";
+> +    description = "";
 
-diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
-index 4392427b8656..3c09cde4d10b 100644
---- a/pkgs/development/python-modules/django-extensions/default.nix
-+++ b/pkgs/development/python-modules/django-extensions/default.nix
-@@ -5,6 +5,7 @@
- , django
- , factory_boy
- , mock
-+, pip
- , pygments
- , pytest-django
- , pytestCheckHook
-@@ -46,6 +47,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     factory_boy
-     mock
-+    pip
-     pygments # not explicitly declared in setup.py, but some tests require it
-     pytest-django
-     pytestCheckHook
+They are filled in now.
