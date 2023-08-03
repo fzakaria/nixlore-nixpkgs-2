@@ -1,22 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bentoml: 1.1.0 -> 1.1.1
-Date: Thu, 03 Aug 2023 09:57:45 +0000
-Message-ID: <246938.c1663687971@nixpkgs.nixlore.dev>
-In-Reply-To: <246938@nixpkgs.nixlore.dev>
-References: <246938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: add `meta.mainProgram`
+Date: Thu, 03 Aug 2023 09:57:48 +0000
+Message-ID: <246943.c1663688095@nixpkgs.nixlore.dev>
+In-Reply-To: <246943@nixpkgs.nixlore.dev>
+References: <246943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246938#issuecomment-1663687971
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246943#issuecomment-1663688095
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Remove the prepending with lib; because this is somehow controversial
 
-  4 packages built:
-
-- python310Packages.bentoml
-- python310Packages.bentoml.dist
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
+Why?
