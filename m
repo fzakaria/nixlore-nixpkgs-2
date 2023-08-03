@@ -1,17 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fastfetch: init at 1.12.2
-Date: Wed, 02 Aug 2023 23:55:58 +0000
-Message-ID: <241997.c1663109106@nixpkgs.nixlore.dev>
-In-Reply-To: <241997@nixpkgs.nixlore.dev>
-References: <241997@nixpkgs.nixlore.dev>
+Date: Thu, 03 Aug 2023 00:26:01 +0000
+Message-ID: <241997.rc1282525140@nixpkgs.nixlore.dev>
+In-Reply-To: <241997.patch.59e85cb8abd3@nixpkgs.nixlore.dev>
+References: <241997@nixpkgs.nixlore.dev> <241997.patch.59e85cb8abd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241997#issuecomment-1663109106
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241997#discussion_r1282525140
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you wanna roast?
+> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+> @@ -0,0 +1,128 @@
+> +{ fetchFromGitHub
 
-Not sure what you mean lol
+The order is
+-  lib
+- stdenv
+- fetchers
+- all the rest in ASCIIbetical order
+- if there are dependencies on Darwin, they will be the last ones
