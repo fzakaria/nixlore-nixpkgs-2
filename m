@@ -1,33 +1,46 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3.pkgs.flit-core: add python team to maintainers
-Date: Thu, 03 Aug 2023 07:16:55 +0000
-Message-ID: <246926.patch.9613eec9eafa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3.pkgs.installer: add python team to maintainers
+Date: Thu, 03 Aug 2023 07:16:56 +0000
+Message-ID: <246926.patch.ad69eef941f6@nixpkgs.nixlore.dev>
 In-Reply-To: <246926@nixpkgs.nixlore.dev>
 References: <246926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246926/commits/9613eec9eafa68712dcb662c248b577df64e58f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246926/commits/ad69eef941f6012653c0a3121fb970439b5f20a3
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add a changelog link.
+Also update the owner of the GitHub repository.
 ---
- pkgs/development/python-modules/flit-core/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/installer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flit-core/default.nix b/pkgs/development/python-modules/flit-core/default.nix
-index c81a8567de2f..0d0c3785f881 100644
---- a/pkgs/development/python-modules/flit-core/default.nix
-+++ b/pkgs/development/python-modules/flit-core/default.nix
-@@ -36,7 +36,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/installer/default.nix b/pkgs/development/python-modules/installer/default.nix
+index 9d3c8185322a..02934550273b 100644
+--- a/pkgs/development/python-modules/installer/default.nix
++++ b/pkgs/development/python-modules/installer/default.nix
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+-    owner = "pradyunsg";
++    owner = "pypa";
+     repo = pname;
+     rev = version;
+     hash = "sha256-thHghU+1Alpay5r9Dc3v7ATRFfYKV8l9qR0nbGOOX/A=";
+@@ -27,10 +27,10 @@ buildPythonPackage rec {
+   ];
+ 
    meta = with lib; {
-     description = "Distribution-building parts of Flit. See flit package for more information";
-     homepage = "https://github.com/pypa/flit";
-+    changelog = "https://github.com/pypa/flit/blob/${src.rev}/doc/history.rst";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ fridh ];
-+    maintainers = teams.python.members;
+-    changelog = "https://github.com/pypa/installer/blob/${src.rev}/docs/changelog.md";
+-    homepage = "https://github.com/pradyunsg/installer";
+     description = "A low-level library for installing a Python package from a wheel distribution";
++    homepage = "https://github.com/pypa/installer";
++    changelog = "https://github.com/pypa/installer/blob/${src.rev}/docs/changelog.md";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ cpcloud fridh ];
++    maintainers = teams.python.members ++ [ maintainers.cpcloud ];
    };
  }
