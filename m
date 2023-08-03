@@ -1,23 +1,22 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: add support for darwin
-Date: Thu, 03 Aug 2023 09:38:17 +0000
-Message-ID: <246898.rc1282927844@nixpkgs.nixlore.dev>
-In-Reply-To: <246898.rc1282672730@nixpkgs.nixlore.dev>
-References: <246898@nixpkgs.nixlore.dev> <246898.rc1282672730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Thu, 03 Aug 2023 09:39:12 +0000
+Message-ID: <246577.rc1282929040@nixpkgs.nixlore.dev>
+In-Reply-To: <246577.rc1282547201@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev> <246577.rc1282547201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246898#discussion_r1282927844
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1282929040
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-> @@ -67,7 +86,7 @@ stdenv.mkDerivation rec {
->        their own mods, texture packs, saves, etc) and helps you manage them and
->        their associated options with a simple interface.
->      '';
-> -    platforms = platforms.linux;
-> +    platforms = with platforms; linux ++ darwin;
+> diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
+> @@ -306,6 +322,13 @@ in let
+>        bintools = bintools';
+>        extraPackages = [ ];
+>        extraBuildCommands = mkExtraBuildCommands0 cc;
+> +      nixSupport.cc-cflags = [
 
-I just checked other packages and some of them also do it like this. Fine by me then :D
+I found a possibly better solution, which is to pass `-nostdlib` only to libcxxabi (which it turns out the darwin bootstrap also used early on, so I removed it from there). This prevents clang from trying to link the startfiles and libgcc.
