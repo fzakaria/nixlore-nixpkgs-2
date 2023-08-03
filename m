@@ -1,36 +1,20 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autorandr: add fish completion
-Date: Thu, 03 Aug 2023 14:15:15 +0000
-Message-ID: <246972.patch.301ffaff5aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <246972@nixpkgs.nixlore.dev>
-References: <246972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] ft2-clone: 1.67 -> 1.68
+Date: Thu, 03 Aug 2023 14:18:30 +0000
+Message-ID: <246973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246972/commits/301ffaff5aaaf0a73c51cde631551ddb2d1827af
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246973
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 1.14 also added fish completion, but was not added to the
-package in the update commit
----
- pkgs/tools/misc/autorandr/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.05`, triggered by a label in #242370.
 
-diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-index 53bc534e11e0..40a22836f77f 100644
---- a/pkgs/tools/misc/autorandr/default.nix
-+++ b/pkgs/tools/misc/autorandr/default.nix
-@@ -41,7 +41,10 @@ python3.pkgs.buildPythonApplication rec {
-     # see https://github.com/phillipberndt/autorandr/issues/197
-     installShellCompletion --cmd autorandr \
-         --bash contrib/bash_completion/autorandr \
--        --zsh contrib/zsh_completion/_autorandr
-+        --zsh contrib/zsh_completion/_autorandr \
-+        --fish contrib/fish_copletion/autorandr.fish
-+    # In the line above there's a typo that needs to be fixed in the next
-+    # release
- 
-     make install TARGETS='autostart_config' PREFIX=$out DESTDIR=$out
- 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246973
+base-commit: e9ca92b55bed47696cc7cc25d3f854a1e2e01f86
