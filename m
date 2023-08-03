@@ -1,76 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_21: bootstrap from 1.21
-Date: Thu, 03 Aug 2023 08:45:27 +0000
-Message-ID: <246935.patch.2440b50aa460@nixpkgs.nixlore.dev>
-In-Reply-To: <246935@nixpkgs.nixlore.dev>
-References: <246935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xz: 5.4.3 -> 5.4.4
+Date: Thu, 03 Aug 2023 09:07:32 +0000
+Message-ID: <246936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246935/commits/2440b50aa4606d84e10088ed876229365472e001
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246936
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.21.nix        |  4 ++--
- pkgs/development/compilers/go/binary.nix      |  1 +
- .../development/compilers/go/bootstrap121.nix | 22 +++++++++++++++++++
- 3 files changed, 25 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/compilers/go/bootstrap121.nix
+Changes: https://github.com/tukaani-project/xz/releases/tag/v5.4.4
 
-diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
-index c95211c6d9e3..d85bcbfa5a3d 100644
---- a/pkgs/development/compilers/go/1.21.nix
-+++ b/pkgs/development/compilers/go/1.21.nix
-@@ -17,8 +17,8 @@
- }:
- 
- let
--  useGccGoBootstrap = stdenv.buildPlatform.isMusl || stdenv.buildPlatform.isRiscV;
--  goBootstrap = if useGccGoBootstrap then buildPackages.gccgo12 else buildPackages.callPackage ./bootstrap117.nix { };
-+  useGccGoBootstrap = stdenv.buildPlatform.isMusl;
-+  goBootstrap = if useGccGoBootstrap then buildPackages.gccgo12 else buildPackages.callPackage ./bootstrap121.nix { };
- 
-   skopeoTest = skopeo.override { buildGoModule = buildGo121Module; };
- 
-diff --git a/pkgs/development/compilers/go/binary.nix b/pkgs/development/compilers/go/binary.nix
-index 352e0e395206..3b4e8010d27e 100644
---- a/pkgs/development/compilers/go/binary.nix
-+++ b/pkgs/development/compilers/go/binary.nix
-@@ -11,6 +11,7 @@ let
-     "armv6l" = "armv6l";
-     "armv7l" = "armv6l";
-     "powerpc64le" = "ppc64le";
-+    "riscv64" = "riscv64";
-   }.${platform.parsed.cpu.name} or (throw "Unsupported CPU ${platform.parsed.cpu.name}");
- 
-   toGoPlatform = platform: "${toGoKernel platform}-${toGoCPU platform}";
-diff --git a/pkgs/development/compilers/go/bootstrap121.nix b/pkgs/development/compilers/go/bootstrap121.nix
-new file mode 100644
-index 000000000000..f243ca30abf3
---- /dev/null
-+++ b/pkgs/development/compilers/go/bootstrap121.nix
-@@ -0,0 +1,22 @@
-+{ callPackage }:
-+callPackage ./binary.nix {
-+  version = "1.21.0";
-+  hashes = {
-+    # Use `print-hashes.sh ${version}` to generate the list below
-+    darwin-amd64 = "b314de9f704ab122c077d2ec8e67e3670affe8865479d1f01991e7ac55d65e70";
-+    darwin-arm64 = "3aca44de55c5e098de2f406e98aba328898b05d509a2e2a356416faacf2c4566";
-+    linux-386 = "0e6f378d9b072fab0a3d9ff4d5e990d98487d47252dba8160015a61e6bd0bcba";
-+    linux-amd64 = "d0398903a16ba2232b389fb31032ddf57cac34efda306a0eebac34f0965a0742";
-+    linux-arm64 = "f3d4548edf9b22f26bbd49720350bbfe59d75b7090a1a2bff1afad8214febaf3";
-+    linux-armv6l = "e377a0004957c8c560a3ff99601bce612330a3d95ba3b0a2ae144165fc87deb1";
-+    linux-loong64 = "e484cdc55221f7e7853666ed4f0ef462eef46b52253f84df60a7b908416060cb";
-+    linux-mips = "6311d8ccd6ff9ce3cc8ecc72017d651d23e7325943fa72f4b65cd750be8aacd8";
-+    linux-mips64 = "6d9cb425dc61f60bff41e2dec873abbcc5b8dbd1d32997f994d707b662f3c363";
-+    linux-mips64le = "92f7933d997c589b4f506c6b3cc5b27ff43b294c3a2d40bf4d7eeaf375f92afb";
-+    linux-mipsle = "9bb9f938457411042074a57284d40a086e63f7778f86e1632e018bbc38948c92";
-+    linux-ppc64 = "e34dcc1df804bf8bac035ace3304f23696a9138a79a398dce981d89072d3ae23";
-+    linux-ppc64le = "e938ffc81d8ebe5efc179240960ba22da6a841ff05d5cab7ce2547112b14a47f";
-+    linux-riscv64 = "87b21c06573617842ca9e00b954bc9f534066736a0778eae594ac54b45a9e8b7";
-+    linux-s390x = "be7338df8e5d5472dfa307b0df2b446d85d001b0a2a3cdb1a14048d751b70481";
-+  };
-+}
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246936
+base-commit: 95c1cbdae9211fb92893939bd5824e523223bd5b
