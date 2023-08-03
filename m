@@ -1,103 +1,51 @@
-From: "Jeremy" <jtbx@duck.com>
+From: "dimitrijer" <dimitrijer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: add hyprlandSupport feature flag
-Date: Thu, 03 Aug 2023 19:34:06 +0000
-Message-ID: <247021.patch.1ec4676be4bd@nixpkgs.nixlore.dev>
-In-Reply-To: <247021@nixpkgs.nixlore.dev>
-References: <247021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.janestreet: 0.15 -> 0.16
+Date: Thu, 03 Aug 2023 19:38:25 +0000
+Message-ID: <247022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247021/commits/1ec4676be4bd40e9c2e0c600ae21f21fdd1f7ead
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247022
+X-GitHub-Login: dimitrijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/waybar/default.nix   | 10 ++++++++--
- pkgs/applications/misc/waybar/hyprland.diff | 12 ++++++++++++
- pkgs/top-level/all-packages.nix             |  4 ++++
- 3 files changed, 24 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/misc/waybar/hyprland.diff
+Add version 0.16 of Jane Street OCaml libraries. Note that this does not replace the existing 0.15 set of libraries.
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index 3e082bf0811e..5450457755ed 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -18,6 +18,7 @@
- , libxkbcommon
- , cavaSupport     ? true,  alsa-lib, fftw, iniparser, ncurses, pipewire, portaudio, SDL2
- , evdevSupport    ? true,  libevdev
-+, hyprlandSupport ? false, hyprland
- , inputSupport    ? true,  libinput
- , jackSupport     ? true,  libjack2
- , mpdSupport      ? true,  libmpdclient
-@@ -65,6 +66,10 @@ stdenv.mkDerivation rec {
-     )
-   '';
- 
-+  # Patch for workspaces support in wlr/workspaces
-+  # See https://wiki.hyprland.org/Useful-Utilities/Status-Bars/#waybar
-+  patches = lib.optional hyprlandSupport [ ./hyprland.diff ];
-+
-   nativeBuildInputs = [
-     meson ninja pkg-config scdoc wrapGAppsHook
-   ] ++ lib.optional withMediaPlayer gobject-introspection;
-@@ -88,6 +93,7 @@ stdenv.mkDerivation rec {
-     ++ optional  cavaSupport   portaudio
-     ++ optional  cavaSupport   SDL2
-     ++ optional  evdevSupport  libevdev
-+    ++ optional  hyprlandSupport hyprland
-     ++ optional  inputSupport  libinput
-     ++ optional  jackSupport   libjack2
-     ++ optional  mpdSupport    libmpdclient
-@@ -126,7 +132,7 @@ stdenv.mkDerivation rec {
-     "-Dsystemd=disabled"
-     "-Dgtk-layer-shell=enabled"
-     "-Dman-pages=enabled"
--  ];
-+  ] ++ lib.optional hyprlandSupport "-Dexperimental=true";
- 
-   preFixup = lib.optionalString withMediaPlayer ''
-       cp $src/resources/custom_modules/mediaplayer.py $out/bin/waybar-mediaplayer.py
-@@ -139,7 +145,7 @@ stdenv.mkDerivation rec {
-     changelog = "https://github.com/alexays/waybar/releases/tag/${version}";
-     description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
-     license = licenses.mit;
--    maintainers = with maintainers; [ FlorianFranzen minijackson synthetica lovesegfault rodrgz ];
-+    maintainers = with maintainers; [ FlorianFranzen minijackson synthetica lovesegfault rodrgz jtbx ];
-     platforms = platforms.unix;
-     homepage = "https://github.com/alexays/waybar";
-   };
-diff --git a/pkgs/applications/misc/waybar/hyprland.diff b/pkgs/applications/misc/waybar/hyprland.diff
-new file mode 100644
-index 000000000000..d3febdae4a1f
---- /dev/null
-+++ b/pkgs/applications/misc/waybar/hyprland.diff
-@@ -0,0 +1,12 @@
-+--- a/src/modules/wlr/workspace_manager.cpp
-++++ b/src/modules/wlr/workspace_manager.cpp
-+@@ -523,7 +523,8 @@
-+   if (action.empty())
-+     return true;
-+   else if (action == "activate") {
-+-    zext_workspace_handle_v1_activate(workspace_handle_);
-++    const std::string command = "hyprctl dispatch workspace " + name_;
-++    system(command.c_str());
-+   } else if (action == "close") {
-+     zext_workspace_handle_v1_remove(workspace_handle_);
-+   } else {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f03acf679236..147e4a6766f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32314,6 +32314,10 @@ with pkgs;
- 
-   waybar = callPackage ../applications/misc/waybar { };
- 
-+  waybar-hyprland = callPackage ../applications/misc/waybar {
-+    hyprlandSupport = true;
-+  };
-+
-   waycorner = callPackage ../applications/misc/waycorner { };
- 
-   waylock = callPackage ../applications/misc/waylock {
+Notable omissions:
+
+- [hardcaml](https://github.com/janestreet/hardcaml) libraries weren't present in 0.15, I plan to add them in a separate PR.
+- [torch ](https://github.com/janestreet/torch) library is already provided under `ocamlPackages.torch`. Recently Jane Street took over development of said library. At the moment, both old and new version of the library are still in use, because the new version does not support PyTorch 2.0.0. The new, JS-maitained torch library should be added under `ocamlPackages.torch`, and is out of scope of this PR.
+
+Other notes:
+- pythonlib is marked as broken due to https://github.com/janestreet/pythonlib/issues/18
+- several patches that were necessary to build some 0.15 libraries (e.g. bonsai and incr_dom) are no longer necessary for 0.16
+
+## Description of changes
+
+Release announcement: https://discuss.ocaml.org/t/ann-v0-16-release-of-jane-street-packages/12398
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247022
+base-commit: e8db8bb6baae0524a54747fc3207aaf8710d95ce
