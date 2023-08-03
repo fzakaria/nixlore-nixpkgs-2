@@ -1,38 +1,56 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] guile-reader: support more platforms
-Date: Thu, 03 Aug 2023 17:43:54 +0000
-Message-ID: <247011.patch.c9bf24499308@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haunt: fix build on darwin
+Date: Thu, 03 Aug 2023 17:43:55 +0000
+Message-ID: <247011.patch.9b6a0be49620@nixpkgs.nixlore.dev>
 In-Reply-To: <247011@nixpkgs.nixlore.dev>
 References: <247011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247011/commits/c9bf244993082014380e42fa502f6796a873d1cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247011/commits/9b6a0be49620c937c59fbeb00983628dfa1195e0
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/guile-modules/guile-reader/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/misc/haunt/default.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/development/guile-modules/guile-reader/default.nix b/pkgs/development/guile-modules/guile-reader/default.nix
-index 1675ac0e333a..7387dbc20876 100644
---- a/pkgs/development/guile-modules/guile-reader/default.nix
-+++ b/pkgs/development/guile-modules/guile-reader/default.nix
-@@ -1,7 +1,6 @@
+diff --git a/pkgs/applications/misc/haunt/default.nix b/pkgs/applications/misc/haunt/default.nix
+index 885c68f64daa..5d2156c91497 100644
+--- a/pkgs/applications/misc/haunt/default.nix
++++ b/pkgs/applications/misc/haunt/default.nix
+@@ -1,6 +1,8 @@
  { lib
  , stdenv
  , fetchurl
--, fetchpatch
- , gperf
++, fetchpatch
++, autoreconfHook
  , guile
- , guile-lib
-@@ -46,6 +45,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ AndersonTorres ];
--    platforms = platforms.gnu;
-+    platforms = guile.meta.platforms;
+ , guile-commonmark
+ , guile-reader
+@@ -17,7 +19,24 @@ stdenv.mkDerivation rec {
+     hash = "sha256-vPKLQ9hDJdimEAXwIBGgRRlefM8/77xFQoI+0J/lkNs=";
    };
- }
+ 
++  # Symbol not found: inotify_init
++  patches = [
++    (fetchpatch {
++      url = "https://git.dthompson.us/haunt.git/patch/?id=ab0b722b0719e3370a21359e4d511af9c4f14e60";
++      hash = "sha256-TPNJKGlbDkV9RpdN274qMLoN3HlwfH/yHpxlpqOPw58=";
++    })
++    (fetchpatch {
++      url = "https://git.dthompson.us/haunt.git/patch/?id=7d0b71f6a3f0e714da5a5c43e52408e27f44c383";
++      hash = "sha256-CW/h8CqsALKDuKRoN1bd/WEtFTvFj0VxtgmpatyrLm8=";
++    })
++    (fetchpatch {
++      url = "https://git.dthompson.us/haunt.git/patch/?id=1a91f3d0568fc095d8b0875c6553ef15b76efa4c";
++      hash = "sha256-+3wUlTuzbyGibAsCiYWKvzPqUrFs7VwdhnADjnPuWIY=";
++    })
++  ];
++
+   nativeBuildInputs = [
++    autoreconfHook
+     makeWrapper
+     pkg-config
+   ];
