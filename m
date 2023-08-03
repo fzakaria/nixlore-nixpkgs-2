@@ -1,12 +1,12 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.12_=E2=86=92_2.1.13-unstable-2?= =?utf-8?q?023-08-02?=
-Date: Thu, 03 Aug 2023 14:48:36 +0000
-Message-ID: <246300.rc1283319565@nixpkgs.nixlore.dev>
+Date: Thu, 03 Aug 2023 14:49:23 +0000
+Message-ID: <246300.rc1283320679@nixpkgs.nixlore.dev>
 In-Reply-To: <246300.rc1283217175@nixpkgs.nixlore.dev>
 References: <246300@nixpkgs.nixlore.dev> <246300.rc1283217175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246300#discussion_r1283319565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246300#discussion_r1283320679
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_1;
 > +  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_4;
 
-Is there still one? I don’t know the status of ARM…
+I’m just bumping versions so my x86_64 system doesn’t have to downgrade kernels
