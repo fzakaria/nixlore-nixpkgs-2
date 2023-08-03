@@ -1,12 +1,12 @@
 From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] services/prometheus/exporters: add mysqld
-Date: Thu, 03 Aug 2023 13:46:09 +0000
-Message-ID: <242365.rc1283231226@nixpkgs.nixlore.dev>
-In-Reply-To: <242365.patch.8981783b6071@nixpkgs.nixlore.dev>
-References: <242365@nixpkgs.nixlore.dev> <242365.patch.8981783b6071@nixpkgs.nixlore.dev>
+Date: Thu, 03 Aug 2023 13:49:20 +0000
+Message-ID: <242365.rc1283235585@nixpkgs.nixlore.dev>
+In-Reply-To: <242365.rc1283231226@nixpkgs.nixlore.dev>
+References: <242365@nixpkgs.nixlore.dev> <242365.rc1283231226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242365#discussion_r1283231226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242365#discussion_r1283235585
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "--web.listen-address=${cfg.listenAddress}:${toString cfg.port}"
 > +        "--web.telemetry-path=${cfg.telemetry}"
 
-```suggestion
-        "--web.telemetry-path=${cfg.telemetryPath}"
-```
-
-When adding an exporter module I'm very much in favor of also adding a [test](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/prometheus-exporters.nix), even if it's just a minimal one that confirms that the module evaluates correctly, catching simple mistakes, such as this.
+The test can then be [added to the package](https://github.com/NixOS/nixpkgs/blob/939ba40498564c0bd6fc54fe43b9181a0c3627b7/pkgs/servers/monitoring/prometheus/node-exporter.nix#L37) for ofborg to pick it up.
