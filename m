@@ -1,37 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] xbindkeys: pin guile_2_2
-Date: Thu, 03 Aug 2023 18:16:57 +0000
-Message-ID: <247013.patch.e4b9770b1ad3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] guile: default to guile_3_0
+Date: Thu, 03 Aug 2023 18:16:58 +0000
+Message-ID: <247013.patch.1a25a201039b@nixpkgs.nixlore.dev>
 In-Reply-To: <247013@nixpkgs.nixlore.dev>
 References: <247013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013/commits/e4b9770b1ad369effd531cbe802d2200a0d4558c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013/commits/1a25a201039bd0ee388f29b32525fbbeece69c57
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xbindkeys/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/X11/xbindkeys/default.nix b/pkgs/tools/X11/xbindkeys/default.nix
-index 17e0ca66e3f3..ed9e5ba43c99 100644
---- a/pkgs/tools/X11/xbindkeys/default.nix
-+++ b/pkgs/tools/X11/xbindkeys/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, libX11, guile }:
-+{ lib, stdenv, fetchurl, pkg-config, libX11, guile_2_2 }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9482b47820f6..614509a14a71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18032,7 +18032,7 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "xbindkeys";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-   };
+   guile_3_0 = callPackage ../development/interpreters/guile/3.0.nix { };
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libX11 guile ];
-+  buildInputs = [ libX11 guile_2_2 ];
+-  guile = guile_2_2;
++  guile = guile_3_0;
  
-   meta = {
-     homepage = "https://www.nongnu.org/xbindkeys/xbindkeys.html";
+   guile-cairo = callPackage ../development/guile-modules/guile-cairo { };
+ 
