@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "felipelalli" <felipelalli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python310Packages.django: migrate to django_4
-Date: Thu, 03 Aug 2023 12:33:31 +0000
-Message-ID: <245436.rc1283138059@nixpkgs.nixlore.dev>
-In-Reply-To: <245436.patch.f699824f6e05@nixpkgs.nixlore.dev>
-References: <245436@nixpkgs.nixlore.dev> <245436.patch.f699824f6e05@nixpkgs.nixlore.dev>
+Subject: Re: gitlab-runner docker executor broken since golang 1.20.6
+Date: Thu, 03 Aug 2023 12:50:40 +0000
+Message-ID: <245365.c1663927320@nixpkgs.nixlore.dev>
+In-Reply-To: <245365@nixpkgs.nixlore.dev>
+References: <245365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436#discussion_r1283138059
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245365#issuecomment-1663927320
+X-GitHub-Login: felipelalli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -158,6 +158,16 @@ The module update takes care of the new config syntax and the data itself (user
-> [...]
-> +  ```nix
-> +  python = python3.override {
-> +    packageOverrides = self: super: {
-> +      django = super.django_3;
-> +    };
-> +  };
-> +  ```
-> +
-
-PTAL @Shawn8901
+This thread must be closed as duplicated. #244159
