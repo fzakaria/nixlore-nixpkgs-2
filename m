@@ -1,33 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] [WIP] File set combinators
-Date: Thu, 03 Aug 2023 12:47:06 +0000
-Message-ID: <222981.c1663922304@nixpkgs.nixlore.dev>
+Date: Thu, 03 Aug 2023 12:58:19 +0000
+Message-ID: <222981.c1663939840@nixpkgs.nixlore.dev>
 In-Reply-To: <222981@nixpkgs.nixlore.dev>
 References: <222981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#issuecomment-1663922304
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#issuecomment-1663939840
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adrian-gierakowski @mohe2015 I think a shallow clone would be about the same as a GitHub tarball download, I don't think there's a better way for now. In stable Nix it would look like this:
+You could fetch just `lib` using the tree hash:
+
+```console
+[nixpkgs]$ gh pr checkout 222981
+
+[nixpkgs]$ git rev-parse HEAD:lib
+1bdcd7fc8a6a40b2e805bad759b36e64e911036b
+
+[nixpkgs]$ curl -L https://github.com/NixOS/nixpkgs/archive/1bdcd7fc8a6a40b2e805bad759b36e64e911036b.tar.gz | tar -tz | grep fileset
+nixpkgs-1bdcd7fc8a6a40b2e805bad759b36e64e911036b/fileset.nix
+```
+
 ```nix
-fetchTarball "https://github.com/tweag/nixpkgs/tarball/file-sets"
-# Or replace `file-sets` with a commit to pin it 
+let
+  inherit (import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/1bdcd7fc8a6a40b2e805bad759b36e64e911036b.tar.gz"))
+    fileset;
+in
+  ...
 ```
-
-With [niv](https://github.com/nmattia/niv) it would be
-```
-niv add tweag/nixpkgs --branch=file-sets
-```
-
-And with experimental Flakes:
-```nix
-{
-  inputs.nixpgksFilesets.url = "github:tweag/nixpkgs/file-sets";
-}
-```
-
-And if you give it a try I'd be happy to hear any feedback you have, good or bad :D
