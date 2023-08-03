@@ -1,29 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] LASzip: fix dylib names for darwin and so on
-Date: Thu, 03 Aug 2023 14:42:53 +0000
-Message-ID: <246974.c1664122084@nixpkgs.nixlore.dev>
-In-Reply-To: <246974@nixpkgs.nixlore.dev>
-References: <246974@nixpkgs.nixlore.dev>
+Subject: Re: Anki-bin: fatal runtime error when start with `QT_QPA_PLATFORMTHEME=qt5ct`
+Date: Thu, 03 Aug 2023 14:44:09 +0000
+Message-ID: <246960.c1664124185@nixpkgs.nixlore.dev>
+In-Reply-To: <246960@nixpkgs.nixlore.dev>
+References: <246960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246974#issuecomment-1664122084
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246960#issuecomment-1664124185
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I was able to reproduce this with Kvantum though. (dang why am I the maintainer there too :sweat_smile:)
 
-  11 packages built:
-
-- LASzip
-- grass
-- pdal
-- python310Packages.laspy
-- python310Packages.laspy.dist
-- python310Packages.laszip
-- python310Packages.laszip.dist
-- python311Packages.laspy
-- python311Packages.laspy.dist
-- python311Packages.laszip
-- python311Packages.laszip.dist
+So if you have `qt6Packages.qtstyleplugin-kvantum` and use that as your style in qt6ct, it will cause this stack overflow. I am wondering if this is limited to Anki or if other apps are affected too
