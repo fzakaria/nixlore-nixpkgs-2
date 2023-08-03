@@ -1,38 +1,17 @@
-From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixpkgs manual, doc Python: get rid of empty block code workaround in interpreters' table
-Date: Thu, 03 Aug 2023 12:37:35 +0000
-Message-ID: <246956.patch.b80b5c35099f@nixpkgs.nixlore.dev>
-In-Reply-To: <246956@nixpkgs.nixlore.dev>
-References: <246956@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_lemmy-{server,ui}_0.18.2_=E2=86=92_0.18.3?=
+Date: Thu, 03 Aug 2023 12:39:29 +0000
+Message-ID: <246620.c1663911547@nixpkgs.nixlore.dev>
+In-Reply-To: <246620@nixpkgs.nixlore.dev>
+References: <246620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246956/commits/b80b5c35099fca85234334eb9970ec7e05747819
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246620#issuecomment-1663911547
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/python.section.md | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 59508081ea3d..4d6dd876abd1 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -1000,11 +1000,11 @@ and in this case the `python3` interpreter is automatically used.
- | Package    | Aliases         | Interpreter |
- |------------|-----------------|-------------|
- | python27   | python2, python | CPython 2.7 |
--| python38   | ` `             | CPython 3.8 |
--| python39   | ` `             | CPython 3.9 |
-+| python38   |                 | CPython 3.8 |
-+| python39   |                 | CPython 3.9 |
- | python310  | python3         | CPython 3.10 |
--| python311  | ` `             | CPython 3.11 |
--| python312  | ` `             | CPython 3.12 |
-+| python311  |                 | CPython 3.11 |
-+| python312  |                 | CPython 3.12 |
- | pypy27     | pypy2, pypy     | PyPy2.7 |
- | pypy39     | pypy3           | PyPy 3.9 |
- 
+Its not a glitch.
+Lemmy is a little more complicated than the normal package, so it has a custom update script that needs to be run (which i referenced in the previous comment).
+A normal update will not work when there actually is a new version.
