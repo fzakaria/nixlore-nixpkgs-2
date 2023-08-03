@@ -1,29 +1,20 @@
-From: "vrmiguel" <vrmiguel@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_embedding: init at 0.3.1
-Date: Wed, 02 Aug 2023 22:49:38 +0000
-Message-ID: <243216.rc1282484351@nixpkgs.nixlore.dev>
-In-Reply-To: <243216.patch.2d69565fa8c1@nixpkgs.nixlore.dev>
-References: <243216@nixpkgs.nixlore.dev> <243216.patch.2d69565fa8c1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_toolbox_0.0.99.3_=E2=86=92_0.0.99.4?=
+Date: Thu, 03 Aug 2023 07:36:40 +0000
+Message-ID: <243113.c1663445420@nixpkgs.nixlore.dev>
+In-Reply-To: <243113@nixpkgs.nixlore.dev>
+References: <243113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243216#discussion_r1282484351
-X-GitHub-Login: vrmiguel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243113#issuecomment-1663445420
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_embedding.nix b/pkgs/servers/sql/postgresql/ext/pg_embedding.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "PostgreSQL extension implementing the HNSW algorithm for vector similarity search";
-> +    homepage = "https://github.com/neondatabase/pg_embedding";
-> +    maintainers = with maintainers; [ ivan ];
-> +    platforms = postgresql.meta.platforms;
-> +    license = licenses.postgresql;
+I've had a crack at this and it seems like there are a few issues that I've encountered:
+- https://github.com/containers/toolbox/pull/1216 changed how completions are made available and required running a meson build that runs a python file. After attempting to run the meson.build file I was left with an issue where it would require systemd to complete which I wasn't able to get past. This in itself could be overcome if we just skipped adding completion for this version however I'm not sure how well it'd go over with maintainers removing it and not working a fix.
+- Tests at least when I was working on this had to be disabled via `doCheck = false` because of an error that would occur during them related to cgroups and `/proc/filesystems`.
+- When built without completions and with `doCheck = false`. The binary required sudo or would return an issue with podman. This doesn't seem to be present with `0.0.99.3`.
 
-It doesn't seem like `pg_embedding` is still PostgreSQL-licensed.
-
-The `LICENSE` file has been removed
+I'll continue working towards this and see if i can get anywhere.
