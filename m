@@ -1,23 +1,31 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: 1.10.8 -> 1.11.0
-Date: Thu, 03 Aug 2023 20:35:57 +0000
-Message-ID: <246952.rc1283692149@nixpkgs.nixlore.dev>
-In-Reply-To: <246952.patch.a882b4a3f751@nixpkgs.nixlore.dev>
-References: <246952@nixpkgs.nixlore.dev> <246952.patch.a882b4a3f751@nixpkgs.nixlore.dev>
+Subject: Re: Wrapped babashka caused compatibility issues
+Date: Thu, 03 Aug 2023 20:38:56 +0000
+Message-ID: <246839.c1664618018@nixpkgs.nixlore.dev>
+In-Reply-To: <246839@nixpkgs.nixlore.dev>
+References: <246839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246952#discussion_r1283692149
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246839#issuecomment-1664618018
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-> @@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
->  
->    src = fetchurl {
->      url = "https://github.com/Foundry376/Mailspring/releases/download/${version}/mailspring-${version}-amd64.deb";
-> -    sha256 = "sha256-aAqkltVxIlGwRVGM+1QkrVgfnitl+D3Xb0qi0o8ow+Q=";
-> +    hash = "sha256-aAqkltVxIlGwRVGM+1QkrVgfnitl+D3Xb0qi0o8ow+Q=";
+I think the best option would be to add `rlwrap` as an option of the wrap,
+and set it to false by default.
 
-squash this into the previous commit
+On Thu, Aug 3, 2023 at 9:21 PM José Luis Lafuente ***@***.***>
+wrote:
+
+> IMO it's better to only remove rlwrap, that's the only part causing issues
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/246839#issuecomment-1664598588>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGOENZGINKQ6LK7UOVLSITXTQB5VANCNFSM6AAAAAA3BXDMFM>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>
