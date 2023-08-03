@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyatv: 0.13.2 -> 0.13.3
-Date: Thu, 03 Aug 2023 17:29:52 +0000
-Message-ID: <247001.c1664365807@nixpkgs.nixlore.dev>
-In-Reply-To: <247001@nixpkgs.nixlore.dev>
-References: <247001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] signal-desktop: 6.23.0 -> 6.27.1
+Date: Thu, 03 Aug 2023 17:30:02 +0000
+Message-ID: <246995.merged.1691083802@nixpkgs.nixlore.dev>
+In-Reply-To: <246995@nixpkgs.nixlore.dev>
+References: <246995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247001#issuecomment-1664365807
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246995
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247001` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.apple_tv
-- python310Packages.pyatv
-- python310Packages.pyatv.dist
-- python311Packages.pyatv
-- python311Packages.pyatv.dist
+Merged into release-23.05 as 096c262bbb73d84b8298d81c7daa9890c6ccd6da.
