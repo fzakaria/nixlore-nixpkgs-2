@@ -1,39 +1,73 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sketchybar-app-font: init at 1.0.13
-Date: Thu, 03 Aug 2023 04:41:44 +0000
-Message-ID: <246906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sketchybar-app-font: init at 1.0.13
+Date: Thu, 03 Aug 2023 04:41:45 +0000
+Message-ID: <246906.patch.16d976861375@nixpkgs.nixlore.dev>
+In-Reply-To: <246906@nixpkgs.nixlore.dev>
+References: <246906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246906/commits/16d97686137505ef613bcf225937c0e7f3b27df7
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add sketchybar-app-font https://github.com/kvndrsslr/sketchybar-app-font
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246906
-base-commit: 4b0ef51702e1512880179cd24e9e63b88f0a2121
+ .../fonts/sketchybar-app-font/default.nix     | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/data/fonts/sketchybar-app-font/default.nix
+
+diff --git a/pkgs/data/fonts/sketchybar-app-font/default.nix b/pkgs/data/fonts/sketchybar-app-font/default.nix
+new file mode 100644
+index 000000000000..77b352e33d9a
+--- /dev/null
++++ b/pkgs/data/fonts/sketchybar-app-font/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "sketchybar-app-font";
++  version = "1.0.13";
++
++  src = fetchurl {
++    url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v${finalAttrs.version}/sketchybar-app-font.ttf";
++    hash = "sha256-vlvSrN6yxabKnzPmqI9VNkOdR3yLa1QUieZjOOW6w3c=";
++  };
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 $src $out/share/fonts/truetype/sketchybar-app-font.ttf
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A ligature-based symbol font and a mapping function for sketchybar";
++    longDescription = ''
++      A ligature-based symbol font and a mapping function for sketchybar, inspired by simple-bar's usage of community-contributed minimalistic app icons.
++    '';
++    homepage = "https://github.com/kvndrsslr/sketchybar-app-font";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ khaneliman ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3f848921ae8..ad76ca69d29a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12893,6 +12893,8 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) Carbon Cocoa CoreWLAN DisplayServices MediaRemote SkyLight;
+   };
+ 
++  sketchybar-app-font = callPackage ../data/fonts/sketchybar-app-font { };
++
+   skippy-xd = callPackage ../tools/X11/skippy-xd { };
+ 
+   sks = callPackage ../servers/sks {
