@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.67 -> 1.68
-Date: Thu, 03 Aug 2023 14:18:32 +0000
-Message-ID: <242370.c1664073762@nixpkgs.nixlore.dev>
-In-Reply-To: <242370@nixpkgs.nixlore.dev>
-References: <242370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] apparmor: add some policies and improve abstractions and utils
+Date: Thu, 03 Aug 2023 15:05:48 +0000
+Message-ID: <242538.rc1283342847@nixpkgs.nixlore.dev>
+In-Reply-To: <242538.rc1283108326@nixpkgs.nixlore.dev>
+References: <242538@nixpkgs.nixlore.dev> <242538.rc1283108326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242370#issuecomment-1664073762
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242538#discussion_r1283342847
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #246973
+> diff --git a/nixos/modules/security/apparmor/includes.nix b/nixos/modules/security/apparmor/includes.nix
+> @@ -62,7 +62,7 @@ config.security.apparmor.includes = {
+>      include "${pkgs.apparmor-profiles}/etc/apparmor.d/abstractions/base"
+>      r ${pkgs.stdenv.cc.libc}/share/locale/**,
+>      r ${pkgs.stdenv.cc.libc}/share/locale.alias,
+> -    ${lib.optionalString (pkgs.glibcLocales != null) "r ${pkgs.glibcLocales}/lib/locale/locale-archive,"}
+> +    r ${config.i18n.glibcLocales}/lib/locale/locale-archive,
+
+Sounds good to me :+1:
