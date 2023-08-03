@@ -1,103 +1,19 @@
-From: "Yaya" <github@uwu.is>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 16.1.3 -> 16.1.4
-Date: Thu, 03 Aug 2023 17:40:31 +0000
-Message-ID: <247009.patch.003a1886cbc0@nixpkgs.nixlore.dev>
-In-Reply-To: <247009@nixpkgs.nixlore.dev>
-References: <247009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alejandra: add meta.mainProgram
+Date: Thu, 03 Aug 2023 17:41:17 +0000
+Message-ID: <246962.r1561578777@nixpkgs.nixlore.dev>
+In-Reply-To: <246962@nixpkgs.nixlore.dev>
+References: <246962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247009/commits/003a1886cbc0c49f30ed3999a02191553df1ba8f
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246962#pullrequestreview-1561578777
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/gitlab/-/blob/v16.1.4-ee/CHANGELOG.md
----
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../version-management/gitlab/gitaly/default.nix     |  4 ++--
- .../gitlab/gitlab-pages/default.nix                  |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix              |  2 +-
- 4 files changed, 11 insertions(+), 11 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index ea2d40f9234c..5394b6b9c3f1 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,15 +1,15 @@
- {
--  "version": "16.1.3",
--  "repo_hash": "sha256-PI0nmwfk8uu74NJkavbbJR9/jDN9SS0Z9Axe4UmT2kk=",
-+  "version": "16.1.4",
-+  "repo_hash": "sha256-GVUQBAuLBajKXpZOxaP+QnAVj32XTYDtTfInNFQRRCY=",
-   "yarn_hash": "0wykn0vq16n8mz4jfh7dfyp9javzhqlfwmc5i1zm07gld91nirlm",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v16.1.3-ee",
-+  "rev": "v16.1.4-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "16.1.3",
--    "GITLAB_PAGES_VERSION": "16.1.3",
-+    "GITALY_SERVER_VERSION": "16.1.4",
-+    "GITLAB_PAGES_VERSION": "16.1.4",
-     "GITLAB_SHELL_VERSION": "14.23.0",
-     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "4.3.5",
--    "GITLAB_WORKHORSE_VERSION": "16.1.3"
-+    "GITLAB_WORKHORSE_VERSION": "16.1.4"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 2d35d06dc8a5..c93677d0e4d5 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -13,7 +13,7 @@
- }:
- 
- let
--  version = "16.1.3";
-+  version = "16.1.4";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
- 
-@@ -24,7 +24,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      sha256 = "sha256-g9K1dFcrUkWJInPrwg9fz/TEK35GrjqFpUS2bnemwLQ=";
-+      sha256 = "sha256-BgupN+fhUxhvMvqmrJTpLt1gPTHC3SO3HTb1ezJokYQ=";
-     };
- 
-     vendorSha256 = "sha256-6oOFQGPwiMRQrESXsQsGzvWz9bCb0VTYIyyG/C2b3nA=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-index 7fcc652056bf..3f513f23fe8a 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "16.1.3";
-+  version = "16.1.4";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    sha256 = "sha256-FSdew0HMbgEAzVoDhINDIQQs8Q63AHu8mu/dKo+wP9k=";
-+    sha256 = "sha256-9hqPeyabnAzmgj8rtmSgPG4QCnnSKc9wpAyFFa3uZpY=";
-   };
- 
-   vendorHash = "sha256-SN4r9hcTTQUr3miv2Cm7iBryyh7yG1xx9lCvq3vQwc0=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 8a9ae2080365..5d5ef1c5c7a4 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "16.1.3";
-+  version = "16.1.4";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
+Thanks
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
