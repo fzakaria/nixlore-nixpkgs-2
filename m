@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] [RFC22, RFC78] NixOS a la carte (proof of concept)
-Date: Sat, 01 Jul 2023 14:38:00 +0000
-Message-ID: <148456.c1615943103@nixpkgs.nixlore.dev>
-In-Reply-To: <148456@nixpkgs.nixlore.dev>
-References: <148456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.postFixupSignHook: use absolute path to codesign_allocate
+Date: Thu, 03 Aug 2023 19:23:48 +0000
+Message-ID: <148282.c1664509914@nixpkgs.nixlore.dev>
+In-Reply-To: <148282@nixpkgs.nixlore.dev>
+References: <148282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148456#issuecomment-1615943103
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148282#issuecomment-1664509914
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest PR is for having a separate activation script, that can run _during_ the build of an image
- - https://github.com/NixOS/nixpkgs/pull/237040
- 
- EDIT: review appreciated.
+This should be superseded by https://github.com/NixOS/nixpkgs/pull/238323.
