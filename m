@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs manual: Python chapter structural problems
-Date: Thu, 03 Aug 2023 17:37:36 +0000
-Message-ID: <246234.c1664375166@nixpkgs.nixlore.dev>
-In-Reply-To: <246234@nixpkgs.nixlore.dev>
-References: <246234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
+Date: Thu, 03 Aug 2023 18:30:39 +0000
+Message-ID: <246203.r1561649371@nixpkgs.nixlore.dev>
+In-Reply-To: <246203@nixpkgs.nixlore.dev>
+References: <246203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246234#issuecomment-1664375166
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#pullrequestreview-1561649371
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/2023-08-03-documentation-team-meeting-notes-69/31263/1
+Result of `nixpkgs-review pr 246203` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- emacs
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
