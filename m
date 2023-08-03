@@ -1,21 +1,40 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: foldingathome
-Date: Thu, 03 Aug 2023 03:32:24 +0000
-Message-ID: <246631.c1663241705@nixpkgs.nixlore.dev>
-In-Reply-To: <246631@nixpkgs.nixlore.dev>
-References: <246631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prismlauncher: add support for darwin
+Date: Thu, 03 Aug 2023 03:37:09 +0000
+Message-ID: <246898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246631#issuecomment-1663241705
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246898
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe this is related to #245894. Henceforth, all python2 builds will be broken. I am trying to pin nixpkgs before this commit, and I will report back how it goes.
+## Description of changes
 
-I can confirm that pinning python2 to the parent https://github.com/NixOS/nixpkgs/commit/020ff5ccb510f0eb1810a42bfa0f8fcd68ba4822 of #245894 works for me. 
+as the title says, this adds support for darwin in the prismlauncher package. it uses a patch currently in the `develop` branch upstream that allows for disabling the built in updater and post install bundling - both of which were the main blockers for this support until now.
 
-> hey, do you mind giving #246832 a try?
+## Things done
 
-I am actually not using fahclient but another python2 package (`gimpPlugins.resynthesizer`), but the error message is identical so I didn't bother to open a new issue. Maybe @leungbk can check?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246898
+base-commit: 38a8ca8217f42d13a8b4466e3d869dd720f34344
