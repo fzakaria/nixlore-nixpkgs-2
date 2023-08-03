@@ -1,53 +1,41 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "StochasticMouse" <StochasticMouse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smpeg: unbreak on darwin
-Date: Thu, 03 Aug 2023 20:23:45 +0000
-Message-ID: <247010.c1664600854@nixpkgs.nixlore.dev>
-In-Reply-To: <247010@nixpkgs.nixlore.dev>
-References: <247010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydrus: 520 -> 537
+Date: Thu, 03 Aug 2023 20:27:19 +0000
+Message-ID: <247026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247010#issuecomment-1664600854
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247026
+X-GitHub-Login: StochasticMouse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247010` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  12 packages marked as broken and skipped:
+https://github.com/hydrusnetwork/hydrus/blob/812a82eea6797f06fa8a8c7e1b8fc4698f079692/docs/changelog.md#L4
+Updated the package from 520 to 537
 
-- abuse
-- freedroid
-- gargoyle
-- onscripter-en
-- pokerth
-- pokerth-server
-- rott
-- rott-shareware
-- titanion
-- torus-trooper
-- tumiki-fighters
-- xmoto
+## Things done
 
-  6 packages failed to build:
+- Built on platform(s)
+  - [ *] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [* ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ *] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- barrage
-- hheretic
-- hhexen
-- ltris
-- powermanga
-- tecnoballz
-
-  11 packages built:
-
-- SDL_mixer
-- frozen-bubble
-- frozen-bubble.devdoc
-- hyperrogue
-- odamex
-- perl534Packages.SDL
-- perl534Packages.SDL.devdoc
-- perl536Packages.SDL
-- perl536Packages.SDL.devdoc
-- smpeg
-- smpeg.dev
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247026
+base-commit: f53a9adc8f7ef984f4d839b9875b5983049027d6
