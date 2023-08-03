@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxn: unstable-2023-07-26 -> unstable-2023-07-30
-Date: Thu, 03 Aug 2023 00:50:00 +0000
-Message-ID: <246738.merged.1691023800@nixpkgs.nixlore.dev>
-In-Reply-To: <246738@nixpkgs.nixlore.dev>
-References: <246738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylink-square: 1.1.0 -> 1.2.0
+Date: Thu, 03 Aug 2023 00:56:29 +0000
+Message-ID: <246698.r1560017126@nixpkgs.nixlore.dev>
+In-Reply-To: <246698@nixpkgs.nixlore.dev>
+References: <246698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246738
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246698#pullrequestreview-1560017126
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e3d5cce560ee46d8dcfb7b7f48416d17159aced.
+Approved.
+
+Diff: https://github.com/square/pylink/compare/v1.1.0...v1.2.0
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
