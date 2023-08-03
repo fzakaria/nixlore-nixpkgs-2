@@ -1,17 +1,15 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whois: 5.5.17 -> 5.5.18
-Date: Thu, 03 Aug 2023 22:33:13 +0000
-Message-ID: <246857.r1561942828@nixpkgs.nixlore.dev>
-In-Reply-To: <246857@nixpkgs.nixlore.dev>
-References: <246857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] file: 5.44 -> 5.45
+Date: Thu, 03 Aug 2023 22:41:49 +0000
+Message-ID: <247040.c1664728746@nixpkgs.nixlore.dev>
+In-Reply-To: <247040@nixpkgs.nixlore.dev>
+References: <247040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246857#pullrequestreview-1561942828
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247040#issuecomment-1664728746
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: majiru <majiru@users.noreply.github.com>
+`pkgsi686Linux.file` fails some date comparison tests. Probably fixed by https://github.com/file/file/commit/218fdf813fd5ccecbb8887a1b62509cd1c6dd3a1
