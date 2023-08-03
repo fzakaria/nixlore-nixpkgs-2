@@ -1,27 +1,24 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.12_=E2=86=92_2.1.13-unstable-2?= =?utf-8?q?023-08-02?=
-Date: Thu, 03 Aug 2023 14:49:23 +0000
-Message-ID: <246300.rc1283320679@nixpkgs.nixlore.dev>
-In-Reply-To: <246300.rc1283217175@nixpkgs.nixlore.dev>
-References: <246300@nixpkgs.nixlore.dev> <246300.rc1283217175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.getExe: Do not make assumptions about the main program
+Date: Thu, 03 Aug 2023 15:09:03 +0000
+Message-ID: <246386.c1664164847@nixpkgs.nixlore.dev>
+In-Reply-To: <246386@nixpkgs.nixlore.dev>
+References: <246386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246300#discussion_r1283320679
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246386#issuecomment-1664164847
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-> @@ -12,18 +12,19 @@ in
-> [...]
->    # check the release notes for compatible kernels
->    kernelCompatible = if stdenv'.isx86_64 || removeLinuxDRM
-> -    then kernel.kernelOlder "6.4"
-> +    then kernel.kernelOlder "6.5"
->      else kernel.kernelOlder "6.2";
->  
-> -  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_1;
-> +  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_4;
+One concern I have with this is that we will no longer have something equivalent to `nix run`.
 
-I’m just bumping versions so my x86_64 system doesn’t have to downgrade kernels
+As an alternative, we can do something like this:
+- Have a way to explicitly disable `mainProgram` for packages that do not have a main program, something like `mainProgram = null` which should throw a meaningful error message when used with `lib.getExe` or `nix run`
+- Make ofborg check that `"${lib.getBin pkg}/bin/${pkg.meta.mainProgram or (lib.getName pkg)}"` is executable
+	- the check should be skipped when `mainProgram` is explicitly disabled 
+	- maybe this can be implemented as a default `passthru.tests` in `stdenv.mkDerivation`
+- The same check can be added to NixOS options that accept a package, so things fail at build time instead of runtime
+
+This makes sure that (at least for new packages) `lib.getExe` always works, while not requiring any treewide setting of `meta.mainProgram`
