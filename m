@@ -1,15 +1,15 @@
-From: "rummik" <rummik@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
-Date: Thu, 03 Aug 2023 23:01:20 +0000
-Message-ID: <247042.c1664741647@nixpkgs.nixlore.dev>
-In-Reply-To: <247042@nixpkgs.nixlore.dev>
-References: <247042@nixpkgs.nixlore.dev>
+Subject: Re: Package request: daisyui
+Date: Thu, 03 Aug 2023 23:03:18 +0000
+Message-ID: <247043.c1664742888@nixpkgs.nixlore.dev>
+In-Reply-To: <247043@nixpkgs.nixlore.dev>
+References: <247043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#issuecomment-1664741647
-X-GitHub-Login: rummik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247043#issuecomment-1664742888
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, wow, I was literally going to put together a PR for this this weekend.  I'll have to test it out
+Upstream repo has no `package-lock.json` (https://github.com/saadeghi/daisyui/discussions/2217) so I suppose we would have to maintain one, and use that in `postPatch`. Are there other ways?
