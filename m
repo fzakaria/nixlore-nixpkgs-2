@@ -1,54 +1,78 @@
 From: "hexchen" <hexchen@lilwit.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/decklink: init
-Date: Thu, 03 Aug 2023 22:33:07 +0000
-Message-ID: <247042.patch.9b37472209d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] decklink: update to 12.2
+Date: Thu, 03 Aug 2023 22:33:08 +0000
+Message-ID: <247042.patch.02714c87be87@nixpkgs.nixlore.dev>
 In-Reply-To: <247042@nixpkgs.nixlore.dev>
 References: <247042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042/commits/9b37472209d8759699292cca2543d14ba37449b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042/commits/02714c87be87b080629b615d31861843d46f4484
 X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/decklink.nix | 16 ++++++++++++++++
- nixos/modules/module-list.nix       |  1 +
- 2 files changed, 17 insertions(+)
- create mode 100644 nixos/modules/hardware/decklink.nix
+ pkgs/os-specific/linux/decklink/default.nix   | 19 +++----------------
+ .../blackmagic-desktop-video/default.nix      |  6 +++---
+ 2 files changed, 6 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/hardware/decklink.nix b/nixos/modules/hardware/decklink.nix
-new file mode 100644
-index 000000000000..d179e1d7634f
---- /dev/null
-+++ b/nixos/modules/hardware/decklink.nix
-@@ -0,0 +1,16 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.hardware.decklink;
-+  kernelPackages = config.boot.kernelPackages;
-+in
-+{
-+  options.hardware.decklink.enable = lib.mkEnableOption "hardware support for the Blackmagic Design Decklink audio/video interfaces";
-+
-+  config = lib.mkIf cfg.enable {
-+    boot.kernelModules = [ "blackmagic" "blackmagic-io" "snd_blackmagic-io" ];
-+    boot.extraModulePackages = [ kernelPackages.decklink ];
-+    systemd.packages = [ pkgs.blackmagic-desktop-video ];
-+    systemd.services.DesktopVideoHelper.wantedBy = [ "multi-user.target" ];
-+  };
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ec6424682ccc..b9e6d4920b71 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -55,6 +55,7 @@
-   ./hardware/cpu/amd-sev.nix
-   ./hardware/cpu/intel-microcode.nix
-   ./hardware/cpu/intel-sgx.nix
-+  ./hardware/decklink.nix
-   ./hardware/device-tree.nix
-   ./hardware/digitalbitbox.nix
-   ./hardware/flipperzero.nix
+diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
+index de06ad748a1e..8d0d167bc7f5 100644
+--- a/pkgs/os-specific/linux/decklink/default.nix
++++ b/pkgs/os-specific/linux/decklink/default.nix
+@@ -2,27 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "decklink";
+-  version = "12.0a14";
++  version = "12.2a12";
+ 
+   src = requireFile {
+     name = "Blackmagic_Desktop_Video_Linux_${lib.versions.majorMinor version}.tar.gz";
+-    url = "https://www.blackmagicdesign.com/support/download/76b2edbed5884e1dbbfea104071f1643/Linux";
+-    sha256 = "e5a586ee705513cf5e6b024e1ec68621ab91d50b370981023e0bff73a19169c2";
++    url = "https://www.blackmagicdesign.com/support/download/33abc1034cd54cf99101f9acd2edd93d/Linux";
++    sha256 = "62954a18b60d9040aa4a959dff30ac9c260218ef78d6a63cbb243788f7abc05f";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "01-fix-get_user_pages.patch";
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/01-fix-get_user_pages.patch?h=decklink&id=212ec426d96db3de0fedad803238d0604cc4df76";
+-      sha256 = "193199d59kmwdajhyw9k98636lbxrxwnxwlbhhijp1qms6y1qn2j";
+-    })
+-    (fetchpatch {
+-      name = "02-fix-have_unlocked_ioctl.patch";
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/02-fix-have_unlocked_ioctl.patch?h=decklink&id=212ec426d96db3de0fedad803238d0604cc4df76";
+-      sha256 = "0yf3bwry28zr1yfnx6wyh650d8kac4q70x95kz4p7sr6r7ajwzdm";
+-    })
+-  ];
+-
+   KERNELDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+   INSTALL_MOD_PATH = placeholder "out";
+ 
+diff --git a/pkgs/tools/video/blackmagic-desktop-video/default.nix b/pkgs/tools/video/blackmagic-desktop-video/default.nix
+index 453628cae509..48e16d3b94b6 100644
+--- a/pkgs/tools/video/blackmagic-desktop-video/default.nix
++++ b/pkgs/tools/video/blackmagic-desktop-video/default.nix
+@@ -4,7 +4,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "blackmagic-desktop-video";
+-  version = "12.0a14";
++  version = "12.2a12";
+ 
+   buildInputs = [
+     libcxx libcxxabi
+@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
+ 
+   src = requireFile {
+     name = "Blackmagic_Desktop_Video_Linux_${lib.versions.majorMinor version}.tar.gz";
+-    url = "https://www.blackmagicdesign.com/support/download/76b2edbed5884e1dbbfea104071f1643/Linux";
+-    sha256 = "e5a586ee705513cf5e6b024e1ec68621ab91d50b370981023e0bff73a19169c2";
++    url = "https://www.blackmagicdesign.com/support/download/33abc1034cd54cf99101f9acd2edd93d/Linux";
++    sha256 = "62954a18b60d9040aa4a959dff30ac9c260218ef78d6a63cbb243788f7abc05f";
+   };
+ 
+   postUnpack = ''
