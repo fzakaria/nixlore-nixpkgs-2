@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] samba: 4.17.7 -> 4.17.10
-Date: Thu, 03 Aug 2023 18:31:42 +0000
-Message-ID: <246092.c1664445876@nixpkgs.nixlore.dev>
-In-Reply-To: <246092@nixpkgs.nixlore.dev>
-References: <246092@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: p11-kit-riscv64-unknown-linux-gnu-0.25-0 (cross compiled)
+Date: Thu, 03 Aug 2023 20:38:30 +0000
+Message-ID: <246545.c1664617335@nixpkgs.nixlore.dev>
+In-Reply-To: <246545@nixpkgs.nixlore.dev>
+References: <246545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246092#issuecomment-1664445876
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246545#issuecomment-1664617335
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So many parallel-make issues lately.
+Dupe of https://github.com/NixOS/nixpkgs/issues/245969
