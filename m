@@ -1,28 +1,31 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: daisyui
-Date: Thu, 03 Aug 2023 22:43:54 +0000
-Message-ID: <247043.c1664730092@nixpkgs.nixlore.dev>
-In-Reply-To: <247043@nixpkgs.nixlore.dev>
-References: <247043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
+Date: Thu, 03 Aug 2023 22:54:55 +0000
+Message-ID: <246897.c1664737414@nixpkgs.nixlore.dev>
+In-Reply-To: <246897@nixpkgs.nixlore.dev>
+References: <246897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247043#issuecomment-1664730092
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-1664737414
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where this package can be used? As a tailwind plugin, viz.:
+> Only tested with `systemd-boot` and booted from both disks:
+> ```nix
+>    # Use the systemd-boot EFI boot loader.
+>    boot.loader.systemd-boot.enable = true;
+>    boot.loader.efi.canTouchEfiVariables = true;
+> 
+>   # https://github.com/NixOS/nixpkgs/pull/246897
+>   boot.loader.systemd-boot.mirroredBoots = [
+>     "/boot0"
+>     "/boot4"
+>   ];
+> ```
+> Any plans to incorporate this into `nixosTests`?
+> 
+> And what is the reason to rename `efiSysMountPoint`?
 
-```nix
-pkgs.nodePackages.tailwindcss.overrideAttrs
-  (oa: {
-    plugins = [
-      pkgs.nodePackages."@tailwindcss/aspect-ratio"
-      pkgs.nodePackages."@tailwindcss/forms"
-      pkgs.nodePackages."@tailwindcss/language-server"
-      pkgs.nodePackages."@tailwindcss/line-clamp"
-      pkgs.nodePackages."@tailwindcss/typography"
-    ];
-  })
-```
+Renamed `efiSysMountPoint` because the name was no longer accurate to `boot.loader.efi.efiSysMountPoint `
