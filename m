@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 1.2.1 -> 1.2.2
-Date: Thu, 03 Aug 2023 19:06:24 +0000
-Message-ID: <240563.merged.1691089584@nixpkgs.nixlore.dev>
-In-Reply-To: <240563@nixpkgs.nixlore.dev>
-References: <240563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/{sway,river,hyprland}: improve common wayland-session module
+Date: Thu, 03 Aug 2023 20:13:44 +0000
+Message-ID: <240989.rc1283672337@nixpkgs.nixlore.dev>
+In-Reply-To: <240989.rc1281765823@nixpkgs.nixlore.dev>
+References: <240989@nixpkgs.nixlore.dev> <240989.rc1281765823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240563
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240989#discussion_r1283672337
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faf3b0d00b70b7be6025b0e4be24b8e5c3cdfe0a.
+> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+> @@ -57,24 +64,23 @@ in
+> [...]
+> -      xwayland.enable = mkDefault cfg.xwayland.enable;
+> -    };
+> -
+> -    security.polkit.enable = true;
+> -
+> -    services.xserver.displayManager.sessionPackages = [ cfg.finalPackage ];
+> +      # For screen sharing
+> +      xdg.portal = {
+
+I moved this from `wayland-session.nix` into each compositor's module after [this](https://github.com/NixOS/nixpkgs/pull/240989#discussion_r1271114038) comment.
