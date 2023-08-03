@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapped babashka caused compatibility issues
-Date: Thu, 03 Aug 2023 20:21:36 +0000
-Message-ID: <246839.c1664598588@nixpkgs.nixlore.dev>
-In-Reply-To: <246839@nixpkgs.nixlore.dev>
-References: <246839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: fix libindicator and screenshare, add wayland support
+Date: Thu, 03 Aug 2023 20:22:39 +0000
+Message-ID: <246852.c1664599691@nixpkgs.nixlore.dev>
+In-Reply-To: <246852@nixpkgs.nixlore.dev>
+References: <246852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246839#issuecomment-1664598588
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246852#issuecomment-1664599691
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO it's better to only remove rlwrap, that's the only part causing issues
+@nazarewk you can check this one
