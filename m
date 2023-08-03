@@ -1,40 +1,62 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.pytest-bdd: remove setuptools for compatibility
-Date: Thu, 03 Aug 2023 05:58:11 +0000
-Message-ID: <246915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.pytest-bdd: remove setuptools for compatibility
+Date: Thu, 03 Aug 2023 05:58:12 +0000
+Message-ID: <246915.patch.a3148cc98f83@nixpkgs.nixlore.dev>
+In-Reply-To: <246915@nixpkgs.nixlore.dev>
+References: <246915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246915/commits/a3148cc98f83d29cf7a18e92cafb802233d80fc8
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Extracted from https://github.com/NixOS/nixpkgs/pull/245509. When setuptools is updated to version 67.5.0+, it starts to emit a deprecation warning that fails the tests. This pulls in a patch that stops using the deprecated code path in setuptools and also removes the test dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+setuptools 67.5.0+ emits a deprecation warning that fails the tests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246915
-base-commit: 286a368be51ed7dbbdb33838b52603a0c0636706
+ .../development/python-modules/pytest-bdd/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-bdd/default.nix b/pkgs/development/python-modules/pytest-bdd/default.nix
+index 7908a04fa40f..b5b558a0faf5 100644
+--- a/pkgs/development/python-modules/pytest-bdd/default.nix
++++ b/pkgs/development/python-modules/pytest-bdd/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , mako
+ , parse
+ , parse-type
+@@ -8,7 +9,6 @@
+ , pytest
+ , pytestCheckHook
+ , pythonOlder
+-, setuptools
+ , typing-extensions
+ }:
+ 
+@@ -26,6 +26,14 @@ buildPythonPackage rec {
+     hash = "sha256-+76jIgfDQPdIoesTr1+QUu8wmOnrdf4KT+TJr9F2Hqk=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "remove-setuptools.patch";
++      url = "https://github.com/pytest-dev/pytest-bdd/commit/5d8eda3a30b47d3bd27849884a851adafca765cb.patch";
++      hash = "sha256-G2WHaRKlQ9HINufh8wl7+ly7HfDGobMLzzlbwDwd+o8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     poetry-core
+   ];
+@@ -43,7 +51,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    setuptools
+   ];
+ 
+   preCheck = ''
