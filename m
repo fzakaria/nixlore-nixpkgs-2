@@ -1,38 +1,48 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] guile-modules: support more platforms
-Date: Thu, 03 Aug 2023 17:43:51 +0000
-Message-ID: <247011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] guile-lib: support more platforms
+Date: Thu, 03 Aug 2023 17:43:52 +0000
+Message-ID: <247011.patch.8914a3e14379@nixpkgs.nixlore.dev>
+In-Reply-To: <247011@nixpkgs.nixlore.dev>
+References: <247011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247011/commits/8914a3e1437957825d9f2f78e3007e054532f721
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247011
-base-commit: cdd239d1dc7d37ecf0e7a49d7f1d7bfad29825c4
+ pkgs/development/guile-modules/guile-lib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
+index b5c358373fd2..6d6a88808e38 100644
+--- a/pkgs/development/guile-modules/guile-lib/default.nix
++++ b/pkgs/development/guile-modules/guile-lib/default.nix
+@@ -6,8 +6,6 @@
+ , texinfo
+ }:
+ 
+-assert stdenv ? cc && stdenv.cc.isGNU;
+-
+ stdenv.mkDerivation rec {
+   pname = "guile-lib";
+   version = "0.2.7";
+@@ -25,6 +23,8 @@ stdenv.mkDerivation rec {
+     texinfo
+   ];
+ 
++  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
++
+   doCheck = true;
+ 
+   preCheck = ''
+@@ -44,6 +44,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ vyp ];
+-    platforms = platforms.gnu ++ platforms.linux;
++    platforms = guile.meta.platforms;
+   };
+ }
