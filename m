@@ -1,42 +1,47 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xdg-utils: support cross compilation
-Date: Thu, 03 Aug 2023 12:22:02 +0000
-Message-ID: <246954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perlPackages.FileBaseDir: 0.08 -> 0.09
+Date: Thu, 03 Aug 2023 12:22:03 +0000
+Message-ID: <246954.patch.b60fb55a38c0@nixpkgs.nixlore.dev>
+In-Reply-To: <246954@nixpkgs.nixlore.dev>
+References: <246954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246954/commits/b60fb55a38c021ec8f8c545fd59c6ef279ce6e6c
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-it was blocked by some perl packages which couldn't cross-compile, but bumping their versions get them to cross compile too.
-
-deployed from x86_64 to my aarch64 system and tools like `xdg-open` work fine. ran `nix-path -r` to ensure no lingering build dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246954
-base-commit: 2ca7eb5d4ee45d0bd5adc869aa8d89e4c8d2c2ce
+ pkgs/top-level/perl-packages.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 55c88c176b12..2ed373b4d9bc 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -9171,19 +9171,15 @@ with self; {
+     };
+   };
+ 
+-  FileBaseDir = buildPerlModule {
+-    version = "0.08";
++  FileBaseDir = buildPerlPackage {
++    version = "0.09";
+     pname = "File-BaseDir";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/K/KI/KIMRYAN/File-BaseDir-0.08.tar.gz";
+-      hash = "sha256-wGX80+LyKudpk3vMlxuR+AKU1QCfrBQL+6g799NTBeM=";
++      url = "mirror://cpan/authors/id/P/PL/PLICEASE/File-BaseDir-0.09.tar.gz";
++      hash = "sha256-bab3KBVirI8R7xo69q7bUcQRgrYPHxIs7QB579kpZ9k=";
+     };
+-    configurePhase = ''
+-      runHook preConfigure
+-      perl Build.PL PREFIX="$out" prefix="$out"
+-    '';
+     propagatedBuildInputs = [ IPCSystemSimple ];
+-    buildInputs = [ FileWhich ];
++    nativeCheckInputs = [ FileWhich ];
+     meta = {
+       description = "Use the Freedesktop.org base directory specification";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
