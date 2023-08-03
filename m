@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: custom components and lovelace modules
-Date: Sun, 30 Jul 2023 12:31:55 +0000
-Message-ID: <160346.c1657128097@nixpkgs.nixlore.dev>
-In-Reply-To: <160346@nixpkgs.nixlore.dev>
-References: <160346@nixpkgs.nixlore.dev>
+Subject: Re: Insufficient identifier for ruby
+Date: Thu, 03 Aug 2023 16:55:51 +0000
+Message-ID: <160103.c1664323264@nixpkgs.nixlore.dev>
+In-Reply-To: <160103@nixpkgs.nixlore.dev>
+References: <160103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346#issuecomment-1657128097
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160103#issuecomment-1664323264
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it's mostly about getting a uniform build experience (e.g. a checkPhase with manifest checks and maybe hassfest) going, before we accept lots of custom components into nixpkgs. 
-
-https://github.com/graham33/nur-packages/tree/master/pkgs/build-support/build-home-assistant-custom-component
+Not stale, this still occurs as a broad problem. What I’m seeing is when using `bundlerEnv` where gems with the same input drv may have `./…/extensions/x86_64-darwin-21` or `./…/extensions/x86_64-darwin-22` etc. depending on the build host. I think we really need to be able to make the platform “version” part of the drv input, but I’ve no idea how to do that and not really sure if Nix exposes that at all.
