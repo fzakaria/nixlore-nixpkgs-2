@@ -1,60 +1,89 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] LASzip: refactor
-Date: Thu, 03 Aug 2023 14:23:04 +0000
-Message-ID: <246974.patch.32f3046ef509@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python310Packages.laszip: refactor
+Date: Thu, 03 Aug 2023 14:23:05 +0000
+Message-ID: <246974.patch.cf4c0f090fe5@nixpkgs.nixlore.dev>
 In-Reply-To: <246974@nixpkgs.nixlore.dev>
 References: <246974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246974/commits/32f3046ef509993b35f11c08e441982d6d434470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246974/commits/cf4c0f090fe55e3018164a15d81dd0a374dfd43c
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use finalAttrs
-- replace hash with SRI hash
+- remove unused inputs
+- move pybind11 to nativeBuildInputs
+- set dontUseCmakeConfigure
 - add meta.changelog
 ---
- pkgs/development/libraries/LASzip/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../python-modules/laszip/default.nix         | 24 +++++++------------
+ 1 file changed, 9 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/LASzip/default.nix b/pkgs/development/libraries/LASzip/default.nix
-index a75cd1518fe2..ee6e74aa7bc2 100644
---- a/pkgs/development/libraries/LASzip/default.nix
-+++ b/pkgs/development/libraries/LASzip/default.nix
-@@ -1,14 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, cmake, fixDarwinDylibNames }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, fixDarwinDylibNames
-+}:
+diff --git a/pkgs/development/python-modules/laszip/default.nix b/pkgs/development/python-modules/laszip/default.nix
+index cefd2d5f6e1a..94c1dad59145 100644
+--- a/pkgs/development/python-modules/laszip/default.nix
++++ b/pkgs/development/python-modules/laszip/default.nix
+@@ -2,13 +2,10 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , scikit-build-core
+-, distlib
+-, pytestCheckHook
+-, pyproject-metadata
+-, pathspec
+ , pybind11
+ , cmake
+ , LASzip
++, pythonOlder
+ }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   version = "3.4.3";
-   pname = "LASzip";
+ buildPythonPackage rec {
+@@ -17,32 +14,28 @@ buildPythonPackage rec {
  
+   format = "pyproject";
+ 
++  disabled = pythonOlder "3.7";
++
    src = fetchFromGitHub {
-     owner = "LASzip";
-     repo = "LASzip";
--    rev = version;
--    sha256 = "09lcsgxwv0jq50fhsgfhx0npbf1zcwn3hbnq6q78fshqksbxmz7m";
-+    rev = finalAttrs.version;
-+    hash = "sha256-9fzal54YaocONtguOCxnP7h1LejQPQ0dKFiCzfvTjCY=";
+     owner = "tmontaigu";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-ujKoUm2Btu25T7ZrSGqjRc3NR1qqsQU8OwHQDSx8grY=";
++    hash = "sha256-ujKoUm2Btu25T7ZrSGqjRc3NR1qqsQU8OwHQDSx8grY=";
    };
  
    nativeBuildInputs = [
-@@ -20,8 +25,9 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Turn quickly bulky LAS files into compact LAZ files without information loss";
-     homepage = "https://laszip.org";
-+    changelog = "https://github.com/LASzip/LASzip/releases/tag/${finalAttrs.src.rev}";
-     license = lib.licenses.lgpl2;
-     maintainers = [ lib.maintainers.michelk ];
-     platforms = lib.platforms.unix;
++    cmake
++    pybind11
+     scikit-build-core
+     scikit-build-core.optional-dependencies.pyproject
+-    cmake
+   ];
+ 
++  dontUseCmakeConfigure = true;
++
+   buildInputs = [
+-    pybind11
+     LASzip
+   ];
+ 
+-  checkInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  preBuild = ''
+-    cd ..
+-  '';
+-
+   # There are no tests
+   doCheck = false;
+ 
+@@ -51,6 +44,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Unofficial bindings between Python and LASzip made using pybind11";
+     homepage = "https://github.com/tmontaigu/laszip-python";
++    changelog = "https://github.com/tmontaigu/laszip-python/blob/${src.rev}/Changelog.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ matthewcroughan ];
    };
--}
-+})
