@@ -1,42 +1,60 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.scikit-learn: fix tests
-Date: Thu, 03 Aug 2023 21:09:45 +0000
-Message-ID: <247030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.scikit-learn: fix tests
+Date: Thu, 03 Aug 2023 21:09:46 +0000
+Message-ID: <247030.patch.1e519e6143ce@nixpkgs.nixlore.dev>
+In-Reply-To: <247030@nixpkgs.nixlore.dev>
+References: <247030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247030/commits/1e519e6143cec38aa47d3173f79cd69617929015
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Some tests should have been disabled *only* for Darwin, but were accidentally disabled for all platforms.
-* Re-enabled tests that caused segfaults in previous versions of joblib and scikit-learn, but have since been been fixed.
+* Some tests should have been disabled *only* for Darwin, but were
+  accidentally disabled for all platforms.
+* Re-enabled tests that caused segfaults in previous versions of joblib
+  and scikit-learn, but have since been been fixed.
 * Disabled some warning-related tests when MKL is the blas provider.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247030
-base-commit: 1a9739c1b139c973aa9b9e41eafa11b4aed6708a
+ .../python-modules/scikit-learn/default.nix     | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
+index bd2a9be69b67..13356e69ac0e 100644
+--- a/pkgs/development/python-modules/scikit-learn/default.nix
++++ b/pkgs/development/python-modules/scikit-learn/default.nix
+@@ -61,25 +61,22 @@ buildPythonPackage rec {
+     # Skip test_feature_importance_regression - does web fetch
+     "test_feature_importance_regression"
+ 
++  ] ++ lib.optionals stdenv.isDarwin [
+     # failing on macos
+-    "check_regressors_train"
+     "check_classifiers_train"
+-    "xfail_ignored_in_check_estimator"
+-  ] ++ lib.optionals (stdenv.isDarwin) [
++    "check_regressors_train"
+     "test_graphical_lasso"
++    "xfail_ignored_in_check_estimator"
++  ] ++ lib.optionals (numpy.blasImplementation == "mkl") [
++    # div-by-0 warnings are apparently not issued with MKL
++    "test_tfidf_no_smoothing"
++    "test_qda_regularization"
+   ];
+ 
+   pytestFlagsArray = [
+     # verbose build outputs needed to debug hard-to-reproduce hydra failures
+     "-v"
+     "--pyargs" "sklearn"
+-
+-    # NuSVC memmap tests causes segmentation faults in certain environments
+-    # (e.g. Hydra Darwin machines) related to a long-standing joblib issue
+-    # (https://github.com/joblib/joblib/issues/563). See also:
+-    # https://github.com/scikit-learn/scikit-learn/issues/17582
+-    # Since we are overriding '-k' we need to include the 'disabledTests' from above manually.
+-    "-k" "'not (NuSVC and memmap) ${toString (lib.forEach disabledTests (t: "and not ${t}"))}'"
+   ];
+ 
+   preCheck = ''
