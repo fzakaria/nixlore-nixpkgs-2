@@ -1,40 +1,37 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] guile: default to guile_3_0
-Date: Thu, 03 Aug 2023 18:16:52 +0000
-Message-ID: <247013@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] autogen: pin guile_2_2
+Date: Thu, 03 Aug 2023 18:16:53 +0000
+Message-ID: <247013.patch.d59d36a24b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <247013@nixpkgs.nixlore.dev>
+References: <247013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013/commits/d59d36a24b5eb274fa4e5e4d6cd50640e5b18ff3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR makes `guile_3_0` the default version of `guile`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247013
-base-commit: 4f5308922f99987cabb1821b675da86948af00b4
+ pkgs/development/tools/misc/autogen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
+index 61df38f68ce9..4e776b34ded3 100644
+--- a/pkgs/development/tools/misc/autogen/default.nix
++++ b/pkgs/development/tools/misc/autogen/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPackages, fetchurl, fetchpatch, autoreconfHook, which, pkg-config, perl, guile, libxml2 }:
++{ lib, stdenv, buildPackages, fetchurl, fetchpatch, autoreconfHook, which, pkg-config, perl, guile_2_2, libxml2 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "autogen";
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     buildPackages.buildPackages.autogen buildPackages.texinfo
+   ];
+   buildInputs = [
+-    guile libxml2
++    guile_2_2 libxml2
+   ];
+ 
+   preConfigure = ''
