@@ -1,30 +1,17 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitignore: Add symlinks produced by `:bl` in repl
-Date: Thu, 03 Aug 2023 23:29:26 +0000
-Message-ID: <247046.patch.d44cf611fb7e@nixpkgs.nixlore.dev>
-In-Reply-To: <247046@nixpkgs.nixlore.dev>
-References: <247046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
+Date: Thu, 03 Aug 2023 23:30:39 +0000
+Message-ID: <246897.c1664760332@nixpkgs.nixlore.dev>
+In-Reply-To: <246897@nixpkgs.nixlore.dev>
+References: <246897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247046/commits/d44cf611fb7e67eab2c07edf738e0da0e3834c61
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-1664760332
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .gitignore | 1 +
- 1 file changed, 1 insertion(+)
+> I can really accept this only with a nixosTest, the code looks pretty much good though.
 
-diff --git a/.gitignore b/.gitignore
-index b1018d44b833..b23460ec9198 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -9,6 +9,7 @@
- outputs/
- result-*
- result
-+repl-result-*
- !pkgs/development/python-modules/result
- /doc/NEWS.html
- /doc/NEWS.txt
+i'll try to get to it tonight
