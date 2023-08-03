@@ -1,19 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Thu, 03 Aug 2023 13:16:31 +0000
-Message-ID: <246577.r1561079241@nixpkgs.nixlore.dev>
-In-Reply-To: <246577@nixpkgs.nixlore.dev>
-References: <246577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixpkgs manual, doc Python: render interpreters in a table
+Date: Thu, 03 Aug 2023 13:16:37 +0000
+Message-ID: <246956.rc1283190470@nixpkgs.nixlore.dev>
+In-Reply-To: <246956.rc1283147183@nixpkgs.nixlore.dev>
+References: <246956@nixpkgs.nixlore.dev> <246956.rc1283147183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#pullrequestreview-1561079241
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246956#discussion_r1283190470
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -997,13 +997,18 @@ and in this case the `python3` interpreter is automatically used.
+> [...]
+> +| python27   | python2, python | CPython 2.7 |
+> +| python38   | ` `             | CPython 3.8 |
+> +| python39   | ` `             | CPython 3.9 |
+> +| python310  | python3         | CPython 3.10 |
+> +| python311  | ` `             | CPython 3.11 |
+> +| python312  | ` `             | CPython 3.12 |
+> +| pypy27     | pypy2, pypy     | PyPy2.7 |
+> +| pypy3      | pypy2, pypy     | PyPy2.7 |
 
-Thanks! LGTM, but it’d definitely be good to get a review from one of the LLVM maintainers.
-
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+fixed in new commit
