@@ -1,25 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: add `meta.mainProgram`
-Date: Thu, 03 Aug 2023 12:11:03 +0000
-Message-ID: <246943.rc1283112637@nixpkgs.nixlore.dev>
-In-Reply-To: <246943.rc1283012898@nixpkgs.nixlore.dev>
-References: <246943@nixpkgs.nixlore.dev> <246943.rc1283012898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Thu, 03 Aug 2023 12:12:51 +0000
+Message-ID: <246577.c1663871427@nixpkgs.nixlore.dev>
+In-Reply-To: <246577@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246943#discussion_r1283112637
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#issuecomment-1663871427
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
-> @@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
->  
->    src = fetchFromGitHub {
->      owner = "sharkdp";
-> -    repo = pname;
-> +    repo = "bat";
+> I’d have expected that to have been fixed by #241178 and #242060. I do sometimes test Linux, but I don’t check pkgsLLVM. Fixing things on Darwin is already a fair bit of work. sweat_smile
 
-I'm dedicating my time for free for this project and every time I edit a PR, I'm trying to use what the "seniors" has been telling me for months when I was submitting my first PRs.
+Ah cool. I may take a moment to see if I can understand why those fixes aren't working in my case.
 
-Constantly refining for a greater good the things that I'm "touching", I see that it is not very welcome, point noted, maybe I should avoid dedicating time to this community?
+> I’ve spent the last few months trying to proactively address these before #241692 is merged. 
+
+Phew, sounds like a lot of work-- thanks for your contributions there!
+
+> That does sound like a bug. I guess this has “worked” in the past because no one has actually tried linking against whichever compiler-rt runtime is using assert on a no-libc build.
+
+You mean a compiler-rt bug?
