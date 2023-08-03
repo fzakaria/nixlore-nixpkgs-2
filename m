@@ -1,27 +1,16 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mandoc: manpath and makewhatis fixes
-Date: Thu, 03 Aug 2023 10:45:50 +0000
-Message-ID: <246923.rc1283019504@nixpkgs.nixlore.dev>
-In-Reply-To: <246923.patch.0b97d33041cd@nixpkgs.nixlore.dev>
-References: <246923@nixpkgs.nixlore.dev> <246923.patch.0b97d33041cd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_lemmy-{server,ui}_0.18.2_=E2=86=92_0.18.3?=
+Date: Thu, 03 Aug 2023 10:45:53 +0000
+Message-ID: <246620.c1663758645@nixpkgs.nixlore.dev>
+In-Reply-To: <246620@nixpkgs.nixlore.dev>
+References: <246620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#discussion_r1283019504
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246620#issuecomment-1663758645
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/mandoc.nix b/nixos/modules/misc/mandoc.nix
-> @@ -36,28 +36,39 @@ in {
->            configuration options used for the package.
->          '';
->        };
-> +
-> +      config = lib.mkOption {
-
-Typically the name `extraConfig` is used for configuration of type `lines`:
-
-```suggestion
-      extraConfig = lib.mkOption {
-```
+Thanks!
+Yeah, I know about updating packages, but `nix-update -u lemmy-server` returned an error I didn't understand and I didn't have much time to look into it. Right now it works as expected, so it must have been a glitch in the Matrix...
