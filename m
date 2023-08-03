@@ -1,19 +1,17 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimblast: init at unstable-2023-09-06
-Date: Wed, 02 Aug 2023 20:11:21 +0000
-Message-ID: <241197.r1559769099@nixpkgs.nixlore.dev>
-In-Reply-To: <241197@nixpkgs.nixlore.dev>
-References: <241197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/user-groups: Add to $NIX_PROFILES paths
+Date: Thu, 03 Aug 2023 14:23:45 +0000
+Message-ID: <241518.r1561225211@nixpkgs.nixlore.dev>
+In-Reply-To: <241518@nixpkgs.nixlore.dev>
+References: <241518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241197#pullrequestreview-1559769099
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241518#pullrequestreview-1561225211
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
