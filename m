@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python: update maintainers for some core python packages
-Date: Thu, 03 Aug 2023 11:37:08 +0000
-Message-ID: <246926.r1560896637@nixpkgs.nixlore.dev>
-In-Reply-To: <246926@nixpkgs.nixlore.dev>
-References: <246926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: add `meta.mainProgram`
+Date: Thu, 03 Aug 2023 11:37:25 +0000
+Message-ID: <246943.rc1283072980@nixpkgs.nixlore.dev>
+In-Reply-To: <246943.rc1283012898@nixpkgs.nixlore.dev>
+References: <246943@nixpkgs.nixlore.dev> <246943.rc1283012898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246926#pullrequestreview-1560896637
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246943#discussion_r1283072980
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
+> @@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    src = fetchFromGitHub {
+>      owner = "sharkdp";
+> -    repo = pname;
+> +    repo = "bat";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+AFAIK finalattrs hasn't been implemented for buildRustPackage?
