@@ -1,27 +1,42 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixpkgs manual, doc Python: render interpreters in a table
-Date: Thu, 03 Aug 2023 16:44:01 +0000
-Message-ID: <246956.rc1283463947@nixpkgs.nixlore.dev>
-In-Reply-To: <246956.rc1283146120@nixpkgs.nixlore.dev>
-References: <246956@nixpkgs.nixlore.dev> <246956.rc1283146120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trufflehog: 3.45.3 -> 3.46.3
+Date: Thu, 03 Aug 2023 16:45:53 +0000
+Message-ID: <246997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246956#discussion_r1283463947
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246997
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -997,13 +997,18 @@ and in this case the `python3` interpreter is automatically used.
-> [...]
-> -`python310`. The attribute `python` maps to `python2`. The PyPy interpreters
-> -compatible with Python 2.7 and 3 are available as `pypy27` and `pypy3`, with
-> -aliases `pypy2` mapping to `pypy27` and `pypy` mapping to `pypy2`. The Nix
-> -expressions for the interpreters can be found in
-> +| Packages   | Aliases         | Interpeters |
-> +|------------|-----------------|------------|
-> +| python27   | python2, python | CPython 2.7 |
-> +| python38   | ` `             | CPython 3.8 |
+Diff: https://github.com/trufflesecurity/trufflehog/compare/refs/tags/v3.46.3...v3.46.3
 
-is indeed a bug. https://github.com/NixOS/nixpkgs/pull/246996
+Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.46.3
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/246997
+base-commit: a3f9ce2a8e2520f4f02406b5e0ea170755d27359
