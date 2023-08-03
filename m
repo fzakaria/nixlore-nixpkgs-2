@@ -1,41 +1,50 @@
-From: "StochasticMouse" <StochasticMouse@users.noreply.github.com>
+From: "StochasticMouse" <alessiorondelli0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydrus: 520 -> 537
-Date: Thu, 03 Aug 2023 20:27:19 +0000
-Message-ID: <247026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydrus: 520 -> 537
+Date: Thu, 03 Aug 2023 20:27:20 +0000
+Message-ID: <247026.patch.447fcec6cd3a@nixpkgs.nixlore.dev>
+In-Reply-To: <247026@nixpkgs.nixlore.dev>
+References: <247026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247026/commits/447fcec6cd3ab0155e9d644c7d20534f3d607ab3
 X-GitHub-Login: StochasticMouse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/hydrusnetwork/hydrus/blob/812a82eea6797f06fa8a8c7e1b8fc4698f079692/docs/changelog.md#L4
-Updated the package from 520 to 537
-
-## Things done
-
-- Built on platform(s)
-  - [ *] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [* ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ *] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247026
-base-commit: f53a9adc8f7ef984f4d839b9875b5983049027d6
+ pkgs/applications/graphics/hydrus/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+index ed8f2bef9e35..4d058d60224b 100644
+--- a/pkgs/applications/graphics/hydrus/default.nix
++++ b/pkgs/applications/graphics/hydrus/default.nix
+@@ -12,14 +12,14 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "hydrus";
+-  version = "520";
++  version = "537";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "hydrusnetwork";
+     repo = "hydrus";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-y8KfPe3cBBq/iPCG7hNXrZDkOSNi+qSir6rO/65SHkI=";
++    hash = "sha256-UZLhEvh2cHxg6PYf9ip3wXW9zQELb68WxzQeNQZFees=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -105,8 +105,8 @@ python3Packages.buildPythonPackage rec {
+ 
+     # install the hydrus binaries
+     mkdir -p $out/bin
+-    install -m0755 server.py $out/bin/hydrus-server
+-    install -m0755 client.py $out/bin/hydrus-client
++    install -m0755 hydrus_server.py $out/bin/hydrus-server
++    install -m0755 hydrus_client.py $out/bin/hydrus-client
+   '' + lib.optionalString enableSwftools ''
+     mkdir -p $out/${python3Packages.python.sitePackages}/bin
+     # swfrender seems to have to be called sfwrender_linux
