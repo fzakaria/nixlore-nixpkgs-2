@@ -1,27 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] guile: default to guile_3_0
-Date: Thu, 03 Aug 2023 19:32:41 +0000
-Message-ID: <247013.c1664526498@nixpkgs.nixlore.dev>
-In-Reply-To: <247013@nixpkgs.nixlore.dev>
-References: <247013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waybar: add hyprlandSupport feature flag
+Date: Thu, 03 Aug 2023 19:34:05 +0000
+Message-ID: <247021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013#issuecomment-1664526498
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247021
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-1 package failed to build:
-emacsPackages.ada-mode
+## Description of changes
 
-89 packages built:
-akku alire coreboot-toolchain.aarch64 coreboot-toolchain.arm coreboot-toolchain.i386 coreboot-toolchain.nds32le coreboot-toolchain.ppc64 coreboot-toolchain.riscv coreboot-toolchain.x64 dico fetch-sc
-m ghdl ghdl-llvm gnat gnat-bootstrap gnat-bootstrap11 gnat.info gnat.man gnat11 gnat11.info gnat11.man gnat13 gnat13.info gnat13.man gnatcoll-core gnatcoll-db2ada gnatcoll-gmp gnatcoll-iconv gnatcol
-l-lzma gnatcoll-omp gnatcoll-postgres gnatcoll-python3 gnatcoll-readline gnatcoll-sql gnatcoll-sqlite gnatcoll-syslog gnatcoll-xref gnatcoll-zlib gnatinspect gnome.aisleriot gnu-shepherd gnucash gpr
-build gprbuild-boot guile guile-cairo guile-commonmark guile-config guile-fibers guile-gcrypt guile-git guile-gnutls guile-hall guile-json guile-lib guile-ncurses guile-opengl guile-reader guile-sdl
-2 guile-sqlite3 guile-ssh guile.dev guile.info guile_2_2 guile_2_2.dev guile_2_2.info gwrap haunt kakounePlugins.kakoune-rainbow lepton-eda libchop libctl lsh mcron ocserv pinentry-rofi python310Pac
-kages.meep python310Packages.myhdl python310Packages.myhdl.dist python311Packages.meep python311Packages.myhdl python311Packages.myhdl.dist scheme-bytestructures skribilo spark2014 trackballs xmlada
- yosys-ghdl zrythm
-```
+Adds feature flag `hyprlandSupport` for Waybar, which adds support for Hyprland workspaces in the wlr/workspaces module.
+
+https://github.com/Alexays/Waybar
+
+Patch is described at:
+https://wiki.hyprland.org/Useful-Utilities/Status-Bars/#waybar
+
+I've tested with and without `hyprlandSupport` enabled.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247021
+base-commit: 881d387fee59a360cfd92b34158c66e1430e8a34
