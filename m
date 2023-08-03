@@ -1,26 +1,21 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Thu, 03 Aug 2023 01:23:31 +0000
-Message-ID: <246577.rc1282547201@nixpkgs.nixlore.dev>
-In-Reply-To: <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
-References: <246577@nixpkgs.nixlore.dev> <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.telescope-sg: init at 2023-08-02
+Date: Thu, 03 Aug 2023 01:25:47 +0000
+Message-ID: <246885.c1663165763@nixpkgs.nixlore.dev>
+In-Reply-To: <246885@nixpkgs.nixlore.dev>
+References: <246885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1282547201
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246885#issuecomment-1663165763
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-> @@ -306,6 +322,13 @@ in let
->        bintools = bintools';
->        extraPackages = [ ];
->        extraBuildCommands = mkExtraBuildCommands0 cc;
-> +      nixSupport.cc-cflags = [
+> btw this might run into merge conflicts with #246470
 
-This breaks the Darwin stdenv bootstrap, which needs to use clangNoCompilerRtWithLibc to build Bash, Libsystem, CF, and their dependencies. It can’t use regular clang (with compiler-rt) because compiler-rt depends on CoreFoundation for ASAN. After those have been built, then it builds compiler-rt.
+@figsoda is there an easy way to _only_ add the package i want to init? i dont really care to update all the other packages
 
-```suggestion
-      nixSupport.cc-cflags = lib.optionals (!stdenv.hostPlatform.isDarwin) [
-```
+i know i can just undo the commit that updates everything and pull out the plugin im init-ing, but that process is annoying
+
+maybe ill add a pr to the update script for that workflow if it doesnt exist
