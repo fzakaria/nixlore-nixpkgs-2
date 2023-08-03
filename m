@@ -1,24 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: using new variant of http2 directive
-Date: Thu, 03 Aug 2023 04:09:23 +0000
-Message-ID: <245891.rc1282619528@nixpkgs.nixlore.dev>
-In-Reply-To: <245891.rc1282484112@nixpkgs.nixlore.dev>
-References: <245891@nixpkgs.nixlore.dev> <245891.rc1282484112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-gpib: init at 4.3.6
+Date: Thu, 03 Aug 2023 04:28:31 +0000
+Message-ID: <245677.rc1282628207@nixpkgs.nixlore.dev>
+In-Reply-To: <245677.patch.1d410781774c@nixpkgs.nixlore.dev>
+References: <245677@nixpkgs.nixlore.dev> <245677.patch.1d410781774c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245891#discussion_r1282619528
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245677#discussion_r1282628207
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -395,6 +395,9 @@ let
->          server {
->            ${concatMapStringsSep "\n" listenString hostListen}
->            server_name ${vhost.serverName} ${concatStringsSep " " vhost.serverAliases};
-> +          ${optionalString (hasSSL && vhost.http2 && !oldHTTP2) ''
-> +            http2 ${if vhost.http2 then "on" else "off"};
-> +          ''}
+> diff --git a/pkgs/applications/science/electronics/linux-gpib/kernel.nix b/pkgs/applications/science/electronics/linux-gpib/kernel.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, pahole
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "linux-gpib-kernel";
+> +  version = "4.3.6";
+> +
+> +  src = fetchurl {
 
-Fixed.
+it would be good to reduce duplication, eg version, src. unpackPhase , while current approach is pretty clean, during next update ideally only `version` and `hash` needs to be updated once 
+
+
+
+there are many ways of achieving it, I can suggest some
