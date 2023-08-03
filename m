@@ -1,38 +1,88 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upower: Fix cross
-Date: Thu, 03 Aug 2023 21:13:46 +0000
-Message-ID: <247031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upower: Fix cross
+Date: Thu, 03 Aug 2023 21:13:47 +0000
+Message-ID: <247031.patch.ee197e890881@nixpkgs.nixlore.dev>
+In-Reply-To: <247031@nixpkgs.nixlore.dev>
+References: <247031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247031/commits/ee197e89088112cae9ec8331c903cd2361beeaf8
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Improve optionals
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247031
-base-commit: bf170fec12fadd65070e190c0abbe1cca933b5a7
+ pkgs/os-specific/linux/upower/default.nix | 25 +++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/upower/default.nix b/pkgs/os-specific/linux/upower/default.nix
+index 8772c081e037..a002e1af8899 100644
+--- a/pkgs/os-specific/linux/upower/default.nix
++++ b/pkgs/os-specific/linux/upower/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
+-, fetchpatch
+ , makeWrapper
+ , pkg-config
+ , rsync
+@@ -18,15 +17,20 @@
+ , libgudev
+ , libusb1
+ , glib
+-, gobject-introspection
+ , gettext
+ , systemd
++, nixosTests
+ , useIMobileDevice ? true
+ , libimobiledevice
+-, withDocs ? (stdenv.buildPlatform == stdenv.hostPlatform)
+-, nixosTests
++, withDocs ? withIntrospection
++, mesonEmulatorHook
++, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
++, buildPackages
++, gobject-introspection
+ }:
+ 
++assert withDocs -> withIntrospection;
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "upower";
+   version = "1.90.2";
+@@ -60,14 +64,19 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     python3
+-    gtk-doc
+     docbook-xsl-nons
+     gettext
+-    gobject-introspection
+     libxslt
+     makeWrapper
+     pkg-config
+     rsync
++    glib
++  ] ++ lib.optionals withIntrospection [
++    gobject-introspection
++  ] ++ lib.optionals withDocs [
++    gtk-doc
++  ] ++ lib.optionals (withDocs && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
+   ];
+ 
+   buildInputs = [
+@@ -110,8 +119,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dsystemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
+     "-Dudevrulesdir=${placeholder "out"}/lib/udev/rules.d"
+     "-Dudevhwdbdir=${placeholder "out"}/lib/udev/hwdb.d"
+-    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "auto" else "disabled"}"
+-    "-Dgtk-doc=${lib.boolToString withDocs}"
++    (lib.mesonEnable "introspection" withIntrospection)
++    (lib.mesonBool "gtk-doc" withDocs)
+     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+   ];
+ 
