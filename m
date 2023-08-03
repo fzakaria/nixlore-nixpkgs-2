@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.05] qt6: 6.5.1 -> 6.5.2
-Date: Thu, 03 Aug 2023 11:27:36 +0000
-Message-ID: <246756.c1663812997@nixpkgs.nixlore.dev>
-In-Reply-To: <246756@nixpkgs.nixlore.dev>
-References: <246756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.cx-freeze: switch to pyproject and rename
+Date: Thu, 03 Aug 2023 11:31:53 +0000
+Message-ID: <246900.r1560888904@nixpkgs.nixlore.dev>
+In-Reply-To: <246900@nixpkgs.nixlore.dev>
+References: <246900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246756#issuecomment-1663812997
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246900#pullrequestreview-1560888904
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for testing!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
