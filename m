@@ -1,21 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: add `meta.mainProgram`
-Date: Thu, 03 Aug 2023 10:08:36 +0000
-Message-ID: <246943.c1663707825@nixpkgs.nixlore.dev>
-In-Reply-To: <246943@nixpkgs.nixlore.dev>
-References: <246943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Thu, 03 Aug 2023 10:11:19 +0000
+Message-ID: <246577.c1663711539@nixpkgs.nixlore.dev>
+In-Reply-To: <246577@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246943#issuecomment-1663707825
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#issuecomment-1663711539
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not going to try to argue here, for me `with ...;` should not exists. I might be extreme, but I found it extremelly confusing everytime I see it.
+> I deleted my comments regarding `-Wno-implicit-function-declaration` because I missed that it was for a specific clang. I do wonder whether it’s really necessary considering #234710 will require fixing those issues anyway, and many have been fixed already, but since it doesn’t really affect Darwin, I’m less concerned about it
 
-> _Global_ `with lib;` is bad. _local_ `with lib;` in front of one section that makes a lot of uses of this attrset is fine by all accounts I have heard
+I dug into this a little more. Note that there were two places I added it, one affects the build of compiler-rt, and was `clangUseLLVM`. The latter I had to do to get `pkgsLLVM.db48` building, this failed in the configure step with:
+```
+       > checking for mutexes... UNIX/fcntl
+       > configure: WARNING: NO SHARED LATCH IMPLEMENTATION FOUND FOR THIS PLATFORM.
+       > configure: error: Unable to find a mutex implementation
+```
+Where what is going on internally is that the compiler is failing because of implicit function declaration. I suspect there will be a lot of software out there which now fails (in non-obvious ways like the above) with the implicit function declaration issue, and I didn't want to keep bumping into it so I decided to put it in clangUseLLVM for now. Which I admit is not ideal, but finding and fixing all of the 'broken in nonobvious ways' configure scripts which could be affected by this doesn't seem straightforward either.
 
-Just a remark on this, depending on the contextual scope you're looking at it, a `with lib;` statement can be considered as global.
+The compiler-rt build is broken with undeclared functions because nixpkgs patches out the `#include <assert.h>` so we can do a no-libc build. Previously this just gave a warning of implicit function declaration, but in more recent versions of clang this is an error.
 
-But ok, I don't want to loose too much time on this, I've reverted the changes, please let's move on.
+What I don't understand is why compiler-rt is including this from libc anyway, since I would expect it to build without libc. So it seems possible this is a compiler-rt bug? I don't see how we can provide an assert.h / assert definition without libc, and I expect that the compiler-rt builtins should work without it in principle, no?
