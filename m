@@ -1,28 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-gpib: init at 4.3.6
-Date: Thu, 03 Aug 2023 09:02:02 +0000
-Message-ID: <245677.rc1282882657@nixpkgs.nixlore.dev>
-In-Reply-To: <245677.rc1279729708@nixpkgs.nixlore.dev>
-References: <245677@nixpkgs.nixlore.dev> <245677.rc1279729708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages.autoAddOpenGLRunpathHook: fix to skip unsupported
+Date: Thu, 03 Aug 2023 12:39:18 +0000
+Message-ID: <245789.rc1283144328@nixpkgs.nixlore.dev>
+In-Reply-To: <245789.rc1276840121@nixpkgs.nixlore.dev>
+References: <245789@nixpkgs.nixlore.dev> <245789.rc1276840121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245677#discussion_r1282882657
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245789#discussion_r1283144328
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/linux-gpib/linux-gpib-kernel/default.nix b/pkgs/applications/science/electronics/linux-gpib/linux-gpib-kernel/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh b/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh
+> @@ -1,14 +1,33 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "linux-gpib";
-> +  version = "4.3.6";
+> +    return 1
+> +  }
 > +
-> +  src = fetchurl {
-> +    url = "https://sourceforge.net/projects/linux-gpib/files/linux-gpib%20for%203.x.x%20and%202.6.x%20kernels/${version}/${pname}-${version}.tar.gz";
-> +    hash = "sha256-Gze4xrvkhEgn+J5Jhrycezjp2uhlD1v6aX0WGv4J2Jg=";
-> +  };
+> +  local openGLRunpathLibs=(${openGLRunpathLibs[*]-libcuda.so libnvidia-ml.so})
+> +  local outputPaths=($(for o in $(getAllOutputNames); do echo "${!o}"; done))
+> +  find "${outputPaths[@]}" -type f -executable -print0 | while IFS= read -rd "" f; do
+> +    if isELF "$f"; then
+> +      if containsAny "$(patchelf --print-needed "$f" 2>/dev/null || :)" "${openGLRunpathLibs[@]}"; then
 
-https://github.com/NixOS/nixpkgs/blob/d85f641287e4f632e9ee3708f0af6d8a41380e36/pkgs/top-level/python-packages.nix#L4773-L4775
-This is an example from python3Packages, but you can use `inherit (pkgs) linux-gpib;` in linux-kernels.nix like this.
+I agree with @samuela that we should expect cuda libraries to dlopen() libcuda even without it being listed in the header. Minimizing the number of patching we do sounds nice, but I also agree we need to introduce automated gpu tests before we start with this kind of polishing.
+
+Is my understanding correct that the primary motivation in this PR is to address build failures, and that these failures are caused by the hook attempting to patch executables with empty .interp field=statically linked executables?
