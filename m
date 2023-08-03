@@ -1,40 +1,37 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.ciscoconfparse: fix build dependency metadata
-Date: Thu, 03 Aug 2023 04:39:32 +0000
-Message-ID: <246905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.ciscoconfparse: fix build dependency metadata
+Date: Thu, 03 Aug 2023 04:39:33 +0000
+Message-ID: <246905.patch.2bd6973c4739@nixpkgs.nixlore.dev>
+In-Reply-To: <246905@nixpkgs.nixlore.dev>
+References: <246905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246905/commits/2bd6973c4739cda656fbb2fb3d96f845623e6cd4
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Extracted from https://github.com/NixOS/nixpkgs/pull/245509, this breaks if we use [`build`](https://pypa-build.readthedocs.io/en/latest/) to build packages instead of pip due to stronger pyproject.toml validation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/246905
-base-commit: a6565aafe5d60bdd00f203e08dc1f72295ddafaf
+ .../development/python-modules/ciscoconfparse/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/ciscoconfparse/default.nix b/pkgs/development/python-modules/ciscoconfparse/default.nix
+index edf15661dfec..33bd43c7043b 100644
+--- a/pkgs/development/python-modules/ciscoconfparse/default.nix
++++ b/pkgs/development/python-modules/ciscoconfparse/default.nix
+@@ -31,6 +31,14 @@ buildPythonPackage rec {
+   ];
+ 
+   postPatch = ''
++    # The line below is in the [build-system] section, which is invalid and
++    # rejected by PyPA's build tool. It belongs in [project] but upstream has
++    # had problems with putting that there (see comment in pyproject.toml).
++    sed -i '/requires-python/d' pyproject.toml
++
++    substituteInPlace pyproject.toml \
++      --replace '"poetry>=1.3.2",' ""
++
+     patchShebangs tests
+   '';
+ 
