@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediamtx: 0.23.7 -> 0.23.8
-Date: Thu, 03 Aug 2023 00:47:26 +0000
-Message-ID: <246883.patch.b1f8c101bbb2@nixpkgs.nixlore.dev>
-In-Reply-To: <246883@nixpkgs.nixlore.dev>
-References: <246883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goa: 3.12.1 -> 3.12.3
+Date: Thu, 03 Aug 2023 00:48:24 +0000
+Message-ID: <246874.r1560011464@nixpkgs.nixlore.dev>
+In-Reply-To: <246874@nixpkgs.nixlore.dev>
+References: <246874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246883/commits/b1f8c101bbb2af1f945f85380b1ea882b901cca0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246874#pullrequestreview-1560011464
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mediamtx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/mediamtx/default.nix b/pkgs/servers/mediamtx/default.nix
-index b573de68eac8..c51c2775c55f 100644
---- a/pkgs/servers/mediamtx/default.nix
-+++ b/pkgs/servers/mediamtx/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "mediamtx";
--  version = "0.23.7";
-+  version = "0.23.8";
- 
-   src = fetchFromGitHub {
-     owner = "aler9";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-kkB4OuBBz9kdymUmXSkr3alE62O1T0woK5BNAwRBN4o=";
-+    hash = "sha256-ICH102Z18dbabXVYgxCX4JTQ75v0A9wx2pIsZHIXDFg=";
-   };
- 
--  vendorHash = "sha256-LCdMSyCbndus+VviT4Zp3mZ4ZzpF0F+ONroJsayb5lo=";
-+  vendorHash = "sha256-uqcv05AHwwPxrix+FWSWpV8vKFqKQsMn8qEgD71zgo8=";
- 
-   # Tests need docker
-   doCheck = false;
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
