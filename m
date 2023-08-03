@@ -1,23 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode-extensions.ms-vscode.cpptools: hardcoded path to /bin/kill
-Date: Thu, 03 Aug 2023 04:26:58 +0000
-Message-ID: <246904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: 1.22 -> 1.22.2
+Date: Thu, 03 Aug 2023 04:35:57 +0000
+Message-ID: <246901.c1663277338@nixpkgs.nixlore.dev>
+In-Reply-To: <246901@nixpkgs.nixlore.dev>
+References: <246901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246904
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246901#issuecomment-1663277338
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been fixed upstream for a while now: https://github.com/microsoft/vscode-cpptools/issues/10124
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Updating this package looks a little intimidating!
-
-Maintainers:
-
-- @jraygauthier
-- @StarGate01
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/246904
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2490
