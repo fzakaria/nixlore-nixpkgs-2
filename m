@@ -1,17 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "teburd" <teburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{jax,jaxlib}: update to 0.4.14
-Date: Thu, 03 Aug 2023 00:40:24 +0000
-Message-ID: <246712.c1663137749@nixpkgs.nixlore.dev>
-In-Reply-To: <246712@nixpkgs.nixlore.dev>
-References: <246712@nixpkgs.nixlore.dev>
+Subject: maturinBuildHook assumes target path
+Date: Thu, 03 Aug 2023 00:43:33 +0000
+Message-ID: <246882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246712#issuecomment-1663137749
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246882
+X-GitHub-Login: teburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IIRC aarch64-linux is not a supported platform but i could be mistaken. 
+### Describe the bug
+The maturinBuildHook appears to assume the output path for the wheel will be build/target/wheels/*.whl
 
-It did build on aarch64-linux: https://hydra.nixos.org/build/229355874
+In the case of docleaf the rust code lives under a subdirectory.
+
+docleaf repo https://github.com/docleaf-labs/docleaf/tree/main
+buildPythonPackage expression I wrote https://github.com/teburd/nix-flake-zephyr-dev-shell/blob/main/nix/docleaf.nix
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. clone nix-flake-zephyr-dev-shell repo
+2. nix develop
+
+### Expected behavior
+I think the issue is the script is not taking into account the cargoRoot attribute
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/246882
