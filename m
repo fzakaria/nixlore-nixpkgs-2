@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.43.1 -> 0.44.0
-Date: Thu, 03 Aug 2023 12:13:15 +0000
-Message-ID: <246540.r1560959945@nixpkgs.nixlore.dev>
-In-Reply-To: <246540@nixpkgs.nixlore.dev>
-References: <246540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.getExe: Do not make assumptions about the main program
+Date: Thu, 03 Aug 2023 12:16:09 +0000
+Message-ID: <246386.c1663875792@nixpkgs.nixlore.dev>
+In-Reply-To: <246386@nixpkgs.nixlore.dev>
+References: <246386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246540#pullrequestreview-1560959945
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246386#issuecomment-1663875792
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Are you telling me `mainProgram` is null by default??
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+No, it's unset.
+
+> What about this? https://ryantm.github.io/nixpkgs/stdenv/meta/#var-meta-mainProgram
+
+That's clearly wrong.
