@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "felipelalli" <felipelalli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python310Packages.jupyterlab: 3.6.3 -> 4.0.3
-Date: Thu, 03 Aug 2023 02:21:40 +0000
-Message-ID: <244209.c1663200872@nixpkgs.nixlore.dev>
-In-Reply-To: <244209@nixpkgs.nixlore.dev>
-References: <244209@nixpkgs.nixlore.dev>
+Subject: Re: Docker fails to run containers
+Date: Thu, 03 Aug 2023 03:25:04 +0000
+Message-ID: <244159.c1663237642@nixpkgs.nixlore.dev>
+In-Reply-To: <244159@nixpkgs.nixlore.dev>
+References: <244159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244209#issuecomment-1663200872
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244159#issuecomment-1663237642
+X-GitHub-Login: felipelalli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, I think it should be reported upstream.
+> That is working for me (not using flake) nixos-version: 23.05.2274.6dc93f0daec
+
+My version is still 23.05.2162.6da4bc6cb07 - how can I upgrade? (I'm newbie on NixOS)
