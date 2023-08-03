@@ -1,29 +1,17 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Hinted version of `noto-fonts`
-Date: Thu, 03 Aug 2023 18:48:27 +0000
-Message-ID: <247018@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_postgresqlPackages.postgis:_enable_address=5Fst?= =?utf-8?q?andardizer,_fix_docs_ins=E2=80=A6?=
+Date: Thu, 03 Aug 2023 18:50:51 +0000
+Message-ID: <246657.c1664469968@nixpkgs.nixlore.dev>
+In-Reply-To: <246657@nixpkgs.nixlore.dev>
+References: <246657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247018
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246657#issuecomment-1664469968
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The variable version of Noto fonts does not contain hinting, which makes them look fuzzy and hard to read on lower resolutions. It'd be helpful to include the hinted version as well, maybe as `noto-fonts-hinted`
-
-**Metadata**
-
-* homepage URL: 
-  * https://www.google.com/get/noto/
-  * http://www.google.com/get/noto/help/cjk
-* source URL: 
-  * https://github.com/notofonts/notofonts.github.io
-  * https://github.com/notofonts/noto-cjk
-* license: ofl
-* platforms: all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/247018
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1042
