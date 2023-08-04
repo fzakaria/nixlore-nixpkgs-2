@@ -1,36 +1,30 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] various packages: set mainProgram
-Date: Fri, 04 Aug 2023 12:57:28 +0000
-Message-ID: <247113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] jq: set mainProgram
+Date: Fri, 04 Aug 2023 12:57:29 +0000
+Message-ID: <247113.patch.e60ea01959e2@nixpkgs.nixlore.dev>
+In-Reply-To: <247113@nixpkgs.nixlore.dev>
+References: <247113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247113/commits/e60ea01959e2386723a4784abd04fe9747100377
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247113
-base-commit: 37f8d83e9e45ab94c96742ef9d0960f5039d8807
+ pkgs/development/tools/jq/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+index 9c3d3c09ea5f..3c6d85e8ddcc 100644
+--- a/pkgs/development/tools/jq/default.nix
++++ b/pkgs/development/tools/jq/default.nix
+@@ -76,5 +76,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ raskin globin artturin ];
+     platforms = platforms.unix;
+     downloadPage = "https://stedolan.github.io/jq/download/";
++    mainProgram = "jq";
+   };
+ }
