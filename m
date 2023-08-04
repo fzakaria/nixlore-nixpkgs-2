@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python310Packages.django: migrate to django_4
-Date: Thu, 03 Aug 2023 23:57:59 +0000
-Message-ID: <245436.c1664776061@nixpkgs.nixlore.dev>
-In-Reply-To: <245436@nixpkgs.nixlore.dev>
-References: <245436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flood: repackage using buildNpmPackage; flood: 4.7.0 -> unstable-2023-06-03
+Date: Fri, 04 Aug 2023 04:27:08 +0000
+Message-ID: <245435.r1562154407@nixpkgs.nixlore.dev>
+In-Reply-To: <245435@nixpkgs.nixlore.dev>
+References: <245435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245436#issuecomment-1664776061
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245435#pullrequestreview-1562154407
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/28
+Please fix the merge conflicts.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
