@@ -1,21 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "al42and" <al42and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish shell installed with nix error at startup: "Runtime path not available."
-Date: Fri, 04 Aug 2023 21:45:21 +0000
-Message-ID: <247228.c1666210103@nixpkgs.nixlore.dev>
-In-Reply-To: <247228@nixpkgs.nixlore.dev>
-References: <247228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromacs: update application description
+Date: Fri, 04 Aug 2023 21:48:21 +0000
+Message-ID: <247173.c1666212247@nixpkgs.nixlore.dev>
+In-Reply-To: <247173@nixpkgs.nixlore.dev>
+References: <247173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247228#issuecomment-1666210103
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247173#issuecomment-1666212247
+X-GitHub-Login: al42and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you try removing `/tmp/fish.`?
+> If I package a software whose 1.0 is GPL but the 1.1 is BSD, it makes no sense to change the license of 1.0.
+> 
+> On the other hand, if you are merely fixing up a wrong metainfo, say the 1.1 is BSD but we marked GPL, then the change is most welcome.
 
-Is `XDG_RUNTIME_DIR` set in your environment? If so, to what?
-
-Can you try running `XDG_RUNTIME_DIR=$(mktemp -d) fish`?
-
-Looks like this error happens when it 1) can't get your user's login name from the information returned by `getpwuid(geteuid())`; or 2) it can't `mkdir` the tempdir, `lstat` the tempdir, the tempdir is not a directory, the tempdir is not owned by the user, or the permissions are not what it expects (I'm no C(++) expert, but it looks like they want the directory to not be RWX by group or others).
+I see, thanks for the explanation. I'm just fixing the metainfo here which has been incorrect since 24c79d66261d0d4a71feb14bc57a59e97f071ab8.
