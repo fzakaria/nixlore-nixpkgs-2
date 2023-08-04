@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram
-Date: Fri, 04 Aug 2023 15:24:00 +0000
-Message-ID: <247095.merged.1691162640@nixpkgs.nixlore.dev>
-In-Reply-To: <247095@nixpkgs.nixlore.dev>
-References: <247095@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_keepmenu:_1.2.2_=E2=86=92_1.3.1?=
+Date: Fri, 04 Aug 2023 15:24:18 +0000
+Message-ID: <247123.c1665783506@nixpkgs.nixlore.dev>
+In-Reply-To: <247123@nixpkgs.nixlore.dev>
+References: <247123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247095
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247123#issuecomment-1665783506
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d39659a5e878f95be6115f05ae64b1749da63515.
+Result of `nixpkgs-review pr 247123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- keepmenu
+- keepmenu.dist
