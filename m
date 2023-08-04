@@ -1,24 +1,22 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: update mainProgram docs
-Date: Fri, 04 Aug 2023 15:37:19 +0000
-Message-ID: <247130.rc1284574242@nixpkgs.nixlore.dev>
-In-Reply-To: <247130.patch.61c0ecea5b98@nixpkgs.nixlore.dev>
-References: <247130@nixpkgs.nixlore.dev> <247130.patch.61c0ecea5b98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram
+Date: Fri, 04 Aug 2023 15:37:59 +0000
+Message-ID: <247095.rc1284574808@nixpkgs.nixlore.dev>
+In-Reply-To: <247095.rc1284262028@nixpkgs.nixlore.dev>
+References: <247095@nixpkgs.nixlore.dev> <247095.rc1284262028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247130#discussion_r1284574242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247095#discussion_r1284574808
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/meta.nix b/lib/meta.nix
-> @@ -132,8 +132,7 @@ rec {
->          { shortName = licstr; }
->        );
->  
-> -  /* Get the path to the main program of a derivation with either
-> -     meta.mainProgram or pname or name
-> +  /* Get the path to the main program of a derivation meta.mainProgram
+> diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
+> @@ -47,6 +47,7 @@
+>    firebase-tools = "firebase";
+>    fkill-cli = "fkill";
+>    fleek-cli = "fleek";
+> +  flood = "flood";
 
-I don't think the doc should include deprecated behaviour?
+https://github.com/NixOS/nixpkgs/pull/247130
