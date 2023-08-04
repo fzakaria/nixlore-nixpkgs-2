@@ -1,17 +1,15 @@
-From: "howarddo2208" <howarddo2208@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: darktable LLVM Clang C and C++ compiler version 11.1.0 is too old and is unsupported.
-Date: Fri, 04 Aug 2023 09:06:44 +0000
-Message-ID: <246964.c1665284831@nixpkgs.nixlore.dev>
-In-Reply-To: <246964@nixpkgs.nixlore.dev>
-References: <246964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.80.2 -> 1.81.0
+Date: Fri, 04 Aug 2023 09:06:57 +0000
+Message-ID: <247050.closed.1691140017@nixpkgs.nixlore.dev>
+In-Reply-To: <247050@nixpkgs.nixlore.dev>
+References: <247050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246964#issuecomment-1665284831
-X-GitHub-Login: howarddo2208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247050
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks u, but stay with me here as I'm quite new to this and need a little more help. What is the exact command to build it? Is it `nix build default.nix`?
-btw, I notice in `default.nix` there's already `llvm_13`, doesn't it use clang 13 already?
-https://github.com/NixOS/nixpkgs/blob/12703229626d8622b5343d6ed513e8c18d02a50a/pkgs/applications/graphics/darktable/default.nix#L13C1-L14C1
+Closed without merging.
