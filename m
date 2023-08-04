@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] `lib.path.subpath.components`: init
-Date: Fri, 04 Aug 2023 15:03:25 +0000
-Message-ID: <242695.rc1284537331@nixpkgs.nixlore.dev>
+Date: Fri, 04 Aug 2023 15:05:30 +0000
+Message-ID: <242695.rc1284539563@nixpkgs.nixlore.dev>
 In-Reply-To: <242695.rc1270500431@nixpkgs.nixlore.dev>
 References: <242695@nixpkgs.nixlore.dev> <242695.rc1270500431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242695#discussion_r1284537331
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242695#discussion_r1284539563
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  Type:
 > +    subpath.components :: String -> [ String ]
 
-That just looks like ambiguous notation to me, same as if you wrote `List Attrs String`. Needs parenthesis to make sense
+I guess the b1/b2 distinction was a distraction. a/b2 is the one that's the problem: the list type is not a list, so it shouldn't use the notation of the list literal.
