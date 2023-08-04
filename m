@@ -1,94 +1,76 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] freetalk: 4.1 -> 4.2
-Date: Fri, 04 Aug 2023 16:27:24 +0000
-Message-ID: <247137.patch.37f3ebe49831@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] guile-xcb: 1.3 -> unstable-2017-05-29
+Date: Fri, 04 Aug 2023 16:27:25 +0000
+Message-ID: <247137.patch.37c34fa0ba4b@nixpkgs.nixlore.dev>
 In-Reply-To: <247137@nixpkgs.nixlore.dev>
 References: <247137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247137/commits/37f3ebe498315da84c50cfa6f5e64df46a9d0b87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247137/commits/37c34fa0ba4b0d86d32ee9fc5e93a8f4324276fb
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/freetalk/default.nix   | 36 +++++++------------
- pkgs/top-level/all-packages.nix               |  4 +--
- 2 files changed, 13 insertions(+), 27 deletions(-)
+ pkgs/development/guile-modules/guile-xcb/default.nix | 12 +++++++++---
+ pkgs/top-level/all-packages.nix                      |  2 +-
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/freetalk/default.nix b/pkgs/applications/networking/instant-messengers/freetalk/default.nix
-index ffe82e6708aa..fdfbbc5b275b 100644
---- a/pkgs/applications/networking/instant-messengers/freetalk/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/freetalk/default.nix
-@@ -1,43 +1,31 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch
-+{ lib, stdenv, fetchurl
- , guile, pkg-config, glib, loudmouth, gmp, libidn, readline, libtool
- , libunwind, ncurses, curl, jansson, texinfo
--, automake, autoconf }:
-+, argp-standalone }:
- stdenv.mkDerivation rec {
-   pname = "freetalk";
--  version = "4.1";
-+  version = "4.2";
+diff --git a/pkgs/development/guile-modules/guile-xcb/default.nix b/pkgs/development/guile-modules/guile-xcb/default.nix
+index d009901bbf2e..19a790db77a4 100644
+--- a/pkgs/development/guile-modules/guile-xcb/default.nix
++++ b/pkgs/development/guile-modules/guile-xcb/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, autoreconfHook
+ , guile
+ , pkg-config
+ , texinfo
+@@ -8,16 +9,17 @@
  
--  src = fetchFromGitHub {
--    owner = "GNUFreetalk";
--    repo = "freetalk";
--    rev = "v${version}";
--    sha256 = "09jwk2i8qd8c7wrn9xbqcwm32720dwxis22kf3jpbg8mn6w6i757";
-+  src = fetchurl {
-+    url = "mirror://gnu/freetalk/freetalk-${version}.tar.gz";
-+    hash = "sha256-u1tPKacGry+JGYeAIgDia3N7zs5EM4FyQZdV8e7htYA=";
+ stdenv.mkDerivation rec {
+   pname = "guile-xcb";
+-  version = "1.3";
++  version = "unstable-2017-05-29";
+ 
+   src = fetchFromGitHub {
+     owner = "mwitmer";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-8iaYil2wiqnu9p7Gj93GE5akta1A0zqyApRwHct5RSs=";
++    rev = "db7d5a393cc37a56f66541b3f33938b40c6f35b3";
++    hash = "sha256-zbIsEIPwNJ1YXMZTDw2DfzufC+IZWfcWgZHbuv7bhJs=";
    };
  
--  patches = [
--    # Pull pending patch for -fno-common tuulchain support:
--    #   https://github.com/GNUFreetalk/freetalk/pull/39
--    (fetchpatch {
--      name = "fno-common.patch";
--      url = "https://github.com/GNUFreetalk/freetalk/commit/f04d6bc8422be44cdf51b29c9a4310f20a18775a.patch";
--      sha256 = "1zjm56cdibnqabgcwl2bx79dj6dmqjf40zghqwwb0lfi60v1njqf";
--    })
--  ];
--
--  preConfigure = ''
--    ./autogen.sh
--  '';
--
--  nativeBuildInputs = [ pkg-config texinfo autoconf automake ];
-+  nativeBuildInputs = [ pkg-config texinfo ];
+   nativeBuildInputs = [
++    autoreconfHook
+     pkg-config
+   ];
    buildInputs = [
-     guile glib loudmouth gmp libidn readline libtool
-     libunwind ncurses curl jansson
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    argp-standalone
+@@ -30,6 +32,10 @@ stdenv.mkDerivation rec {
+     "--with-guile-site-ccache-dir=$out/share/guile/site"
    ];
  
-+  env.NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-largp";
++  makeFlags = [
++    "GUILE_AUTO_COMPILE=0"
++  ];
 +
    meta = with lib; {
-     description =  "Console XMPP client";
-     license = licenses.gpl3Plus ;
-     maintainers = with maintainers; [ raskin ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     downloadPage = "https://www.gnu.org/software/freetalk/";
-   };
- }
+     homepage = "https://github.com/mwitmer/guile-xcb";
+     description = "XCB bindings for Guile";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 885b0d85b5a7..373b7c21fcff 100644
+index 373b7c21fcff..e6c37f1715c2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8113,9 +8113,7 @@ with pkgs;
+@@ -18069,7 +18069,7 @@ with pkgs;
+   guile-ssh = callPackage ../development/guile-modules/guile-ssh { };
  
-   freeipmi = callPackage ../tools/system/freeipmi { };
- 
--  freetalk = callPackage ../applications/networking/instant-messengers/freetalk {
+   guile-xcb = callPackage ../development/guile-modules/guile-xcb {
 -    guile = guile_2_0;
--  };
-+  freetalk = callPackage ../applications/networking/instant-messengers/freetalk { };
++    guile = guile_2_2;
+   };
  
-   freetds = callPackage ../development/libraries/freetds { };
- 
+   inav-blackbox-tools = callPackage ../tools/misc/inav-blackbox-tools { };
