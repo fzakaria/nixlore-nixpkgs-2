@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
-Date: Fri, 04 Aug 2023 14:43:56 +0000
-Message-ID: <247042.rc1284516874@nixpkgs.nixlore.dev>
-In-Reply-To: <247042.rc1284339924@nixpkgs.nixlore.dev>
-References: <247042@nixpkgs.nixlore.dev> <247042.rc1284339924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/toplevel: only pass `kernelParams` if `boot.kernel.enable`
+Date: Fri, 04 Aug 2023 14:47:55 +0000
+Message-ID: <246775.r1563038055@nixpkgs.nixlore.dev>
+In-Reply-To: <246775@nixpkgs.nixlore.dev>
+References: <246775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#discussion_r1284516874
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246775#pullrequestreview-1563038055
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +, blackmagicDesktopVideo
-> +, kernel
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "decklink";
-> +  major = "12.5";
-> +  version = "${major}a15";
+Approved.
 
-I'm not saying that this should happen now, nor that it is feasible.
+Reviewed-by: roberth <roberth@users.noreply.github.com>
