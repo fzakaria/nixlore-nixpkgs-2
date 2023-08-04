@@ -1,40 +1,48 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wvkbd: support cross compilation
-Date: Fri, 04 Aug 2023 07:25:41 +0000
-Message-ID: <247083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wvkbd: support cross compilation
+Date: Fri, 04 Aug 2023 07:25:42 +0000
+Message-ID: <247083.patch.65b8c4518a58@nixpkgs.nixlore.dev>
+In-Reply-To: <247083@nixpkgs.nixlore.dev>
+References: <247083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247083/commits/65b8c4518a5896e15bc6fce58b6046661b3038cc
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-moves `wayland-scanner` from `buildInputs` into `nativeBuildInputs` and patches the Makefile to not hardcode `pkg-config`. deployed to a pinephone where i use it daily (wvkbd = wayland virtual keyboard).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247083
-base-commit: 3e36ea62d7302c0da62960534d99069868a6b2f0
+ .../accessibility/wvkbd/default.nix           | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/accessibility/wvkbd/default.nix b/pkgs/applications/accessibility/wvkbd/default.nix
+index ade7971a844a..8c9ad47726e9 100644
+--- a/pkgs/applications/accessibility/wvkbd/default.nix
++++ b/pkgs/applications/accessibility/wvkbd/default.nix
+@@ -22,8 +22,23 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-5m4aeuCqSJNgerQKyP9M6Qf7P4ijCtCY4Efew6E09Bc=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ wayland-scanner wayland pango glib harfbuzz cairo libxkbcommon ];
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace "pkg-config" "$PKG_CONFIG"
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    wayland-scanner
++  ];
++  buildInputs = [
++    cairo
++    glib
++    harfbuzz
++    libxkbcommon
++    pango
++    wayland
++  ];
+   installFlags = [ "PREFIX=$(out)" ];
+ 
+   meta = with lib; {
