@@ -1,17 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "mawis" <mawis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib.getExe: Do not make assumptions about the main program"
-Date: Fri, 04 Aug 2023 14:13:46 +0000
-Message-ID: <247120.c1665677954@nixpkgs.nixlore.dev>
-In-Reply-To: <247120@nixpkgs.nixlore.dev>
-References: <247120@nixpkgs.nixlore.dev>
+Subject: Re: Firefox changed the way the timeZone is returned
+Date: Fri, 04 Aug 2023 14:18:14 +0000
+Message-ID: <247105.c1665686825@nixpkgs.nixlore.dev>
+In-Reply-To: <247105@nixpkgs.nixlore.dev>
+References: <247105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247120#issuecomment-1665677954
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247105#issuecomment-1665686825
+X-GitHub-Login: mawis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PRs to add `meta.mainProgram` to many packages have already been merged, they will hit the unstable channel soon.
+Thanks @bobby285271 
 
-The whole idea of the warning (and maybe at some point error) is to have people add `meta.mainProgram` immediately in the future. So I don't really see the point of this PR.
+I first thought it's different, as I do get a timezone (and not UTC). But setting the TZ environment variable fixed my problem as well, so I guess it's a duplicate. Thanks for pointing out.
