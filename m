@@ -1,49 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.zeep: expose optionals and clean up
-Date: Fri, 04 Aug 2023 17:48:10 +0000
-Message-ID: <247150.c1665975335@nixpkgs.nixlore.dev>
-In-Reply-To: <247150@nixpkgs.nixlore.dev>
-References: <247150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beluga: fix hash
+Date: Fri, 04 Aug 2023 17:49:01 +0000
+Message-ID: <247155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247150#issuecomment-1665975335
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247155
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages marked as broken and skipped:
+https://github.com/NixOS/nixpkgs/pull/246823#issuecomment-1665394528
 
-- python310Packages.sunpy
-- python310Packages.sunpy.dist
-- python311Packages.sunpy
-- python311Packages.sunpy.dist
+## Things done
 
-  24 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- home-assistant-component-tests.onvif
-- home-assistant-component-tests.totalconnect
-- lexicon
-- lexicon.dist
-- python310Packages.onvif-zeep-async
-- python310Packages.onvif-zeep-async.dist
-- python310Packages.simple-salesforce
-- python310Packages.simple-salesforce.dist
-- python310Packages.softlayer
-- python310Packages.softlayer.dist
-- python310Packages.total-connect-client
-- python310Packages.total-connect-client.dist
-- python310Packages.zeep
-- python310Packages.zeep.dist
-- python311Packages.onvif-zeep-async
-- python311Packages.onvif-zeep-async.dist
-- python311Packages.simple-salesforce
-- python311Packages.simple-salesforce.dist
-- python311Packages.softlayer
-- python311Packages.softlayer.dist
-- python311Packages.total-connect-client
-- python311Packages.total-connect-client.dist
-- python311Packages.zeep
-- python311Packages.zeep.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247155
+base-commit: 1e3c974d7803c287f393aebcc7b28008735becf6
