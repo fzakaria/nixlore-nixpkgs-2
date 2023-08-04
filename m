@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2023-08-01 -> 2023-08-03
-Date: Fri, 04 Aug 2023 19:43:23 +0000
-Message-ID: <247181.patch.af87aaabccbd@nixpkgs.nixlore.dev>
-In-Reply-To: <247181@nixpkgs.nixlore.dev>
-References: <247181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram to emulators
+Date: Fri, 04 Aug 2023 19:43:55 +0000
+Message-ID: <247161.merged.1691178235@nixpkgs.nixlore.dev>
+In-Reply-To: <247161@nixpkgs.nixlore.dev>
+References: <247161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247181/commits/af87aaabccbd03943bf4e04cb67348c58b00cbf9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247161
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2023-08-01...2023-08-03
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 00f93f5e9778..251b585d7ac7 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2023-08-01";
-+  version = "2023-08-03";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-s0D7NMgU2cApeZWqAFGtLk8DdkGNVLh2kY/xNK7W7c0=";
-+    hash = "sha256-mS77s3wBVGRxGrPxjOCi5QN82N2N4pIPrxz5JczaIBc=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 2364f8a7fd8d077a840f7f38357527c8e8d30822.
