@@ -1,31 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.mat2: add meta.mainProgram
-Date: Fri, 04 Aug 2023 22:36:13 +0000
-Message-ID: <247237.patch.c908c69127af@nixpkgs.nixlore.dev>
-In-Reply-To: <247237@nixpkgs.nixlore.dev>
-References: <247237@nixpkgs.nixlore.dev>
+Subject: NixOS 23.05 KDE installer reboots after a period of inactivity
+Date: Fri, 04 Aug 2023 22:40:42 +0000
+Message-ID: <247238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247237/commits/c908c69127af186ba373667ce52911e0ef56fdfc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247238
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 161bf188f699612cc1c0d45e250d7cad6cc74105)
----
- pkgs/development/python-modules/mat2/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Describe the bug
+After 20-30 minutes, the installer reboots itself. I think KDE is trying to sleep the system but there are hardware issues that cause it to fail and reboot instead. I'm not sure the installer should try to sleep the system (distinct from sleeping the monitors) if this is a problem that can happen, as it may bork long-running commands in attempt to rescue a system and degrade said system even further.
 
-diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-index 0346ba1074b2..97b9090cc250 100644
---- a/pkgs/development/python-modules/mat2/default.nix
-+++ b/pkgs/development/python-modules/mat2/default.nix
-@@ -97,6 +97,7 @@ buildPythonPackage rec {
-     homepage = "https://0xacab.org/jvoisin/mat2";
-     changelog = "https://0xacab.org/jvoisin/mat2/-/blob/${version}/CHANGELOG.md";
-     license = licenses.lgpl3Plus;
-+    mainProgram = "mat2";
-     maintainers = with maintainers; [ dotlambda ];
-   };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Boot the NixOS 23.05 KDE installer
+2. Wait a while
+3. Kaboom
+
+### Expected behavior
+I expect the installation media to not spontaneously reboot itself
+
+### Additional context
+The particular hardware I was on when I experienced this is a Minisforum UM790 Pro
+
+### Notify maintainers
+
+@tie, @ners, @vlinkz (sorry if any of these pings are inappropriate, these were scraped from git history)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.42, NixOS, 23.05 (Stoat), 23.05.2478.bd836ac5e5a7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05.2478.bd836ac5e5a7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+`nixos-plasma5-23.05.2478.bd836ac5e5a7-x86_64-linux.iso`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/247238
