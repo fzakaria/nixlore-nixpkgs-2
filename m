@@ -1,41 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python311Packages.opower: 0.0.18 -> 0.0.20
+Subject: [PATCH 3/6] nixpkgs manual, doc Python: move Reference/Tools to FAQ
 Date: Fri, 04 Aug 2023 13:10:44 +0000
-Message-ID: <247116.patch.99b8966c8dca@nixpkgs.nixlore.dev>
-In-Reply-To: <247116@nixpkgs.nixlore.dev>
-References: <247116@nixpkgs.nixlore.dev>
+Message-ID: <247117.patch.048204442e6d@nixpkgs.nixlore.dev>
+In-Reply-To: <247117@nixpkgs.nixlore.dev>
+References: <247117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247116/commits/99b8966c8dcaf704dae48747e1edd5812ac4ada0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247117/commits/048204442e6d0f3deb8dbc180a69376f9dc74bf4
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tronikos/opower/compare/refs/tags/v0.0.18...v0.0.20
+See https://github.com/NixOS/nixpkgs/issues/246234.
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/languages-frameworks/python.section.md | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index f0e07dc09bf1..299de618087f 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 186cb64155bf..c80c859e2b22 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1500,14 +1500,6 @@ nix-shell -p pythonPackages.pyramid zlib libjpeg git
  
- buildPythonPackage rec {
-   pname = "opower";
--  version = "0.0.18";
-+  version = "0.0.20";
-   format = "pyproject";
+ Note: There is a boolean value `lib.inNixShell` set to `true` if nix-shell is invoked.
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "tronikos";
-     repo = "opower";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-IlM4BPwZ42Bequs3edzP+iclOsHRf6bsDaaZOg+ynx4=";
-+    hash = "sha256-hb+TVnCAAnsoKPk9N1bDXj463CErp7nn2cteOumKhLs=";
-   };
+-### Tools {#tools}
+-
+-Packages inside nixpkgs must use the `buildPythonPackage` or `buildPythonApplication` function directly,
+-because we can only provide security support for non-vendored dependencies.
+-
+-We recommend [nix-init](https://github.com/nix-community/nix-init) for creating new python packages within nixpkgs,
+-as it already prefetches the source, parses dependencies for common formats and prefills most things in `meta`.
+-
+ ### Deterministic builds {#deterministic-builds}
  
-   pythonRemoveDeps = [
+ The Python interpreters are now built deterministically. Minor modifications had
+@@ -1950,6 +1942,14 @@ Note this method is preferred over adding parameters to builders, as that can
+ result in packages depending on different variants and thereby causing
+ collisions.
+ 
++### How to contribute a Python package to nixpkgs? {#tools}
++
++Packages inside nixpkgs must use the `buildPythonPackage` or `buildPythonApplication` function directly,
++because we can only provide security support for non-vendored dependencies.
++
++We recommend [nix-init](https://github.com/nix-community/nix-init) for creating new python packages within nixpkgs,
++as it already prefetches the source, parses dependencies for common formats and prefills most things in `meta`.
++
+ ## Contributing {#contributing}
+ 
+ ### Contributing guidelines {#contributing-guidelines}
