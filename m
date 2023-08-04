@@ -1,39 +1,42 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lammps: 23Jun2022_update4 -> 2Aug2023
-Date: Fri, 04 Aug 2023 14:49:08 +0000
-Message-ID: <247122.patch.493985051464@nixpkgs.nixlore.dev>
-In-Reply-To: <247122@nixpkgs.nixlore.dev>
-References: <247122@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_keepmenu:_1.2.2_=E2=86=92_1.3.1?=
+Date: Fri, 04 Aug 2023 14:52:31 +0000
+Message-ID: <247123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247122/commits/493985051464da2f37df5d101806ac917093d32c
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247123
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/lammps/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-index 5842efea44e8..580dbb679680 100644
---- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-@@ -45,14 +45,14 @@
- 
- stdenv.mkDerivation rec {
-   # LAMMPS has weird versioning converted to ISO 8601 format
--  version = "23Jun2022_update4";
-+  version = "2Aug2023";
-   pname = "lammps";
- 
-   src = fetchFromGitHub {
-     owner = "lammps";
-     repo = "lammps";
-     rev = "stable_${version}";
--    hash = "sha256-zGztc+iUFNIa0KKtfpAhwitInvMmXeTHp1XsOLibfzM=";
-+    hash = "sha256-6T4YAa4iN3pJpODGPW+faR16xxyYYdkHLavtiPUbZ4o=";
-   };
-   preConfigure = ''
-     cd cmake
+closes #247121
+
+changelog: https://github.com/firecat53/keepmenu/releases/tag/1.3.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247123
+base-commit: 3d36620b0eaf1eaa3f14661e84b0f8c048d937e7
