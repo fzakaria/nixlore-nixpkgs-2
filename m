@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btrfs-assistant: init at 1.8
-Date: Fri, 04 Aug 2023 02:42:39 +0000
-Message-ID: <245930.rc1283916334@nixpkgs.nixlore.dev>
-In-Reply-To: <245930.rc1283905444@nixpkgs.nixlore.dev>
-References: <245930@nixpkgs.nixlore.dev> <245930.rc1283905444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nbqa: init at 1.7.0
+Date: Fri, 04 Aug 2023 02:58:28 +0000
+Message-ID: <245670.rc1283924319@nixpkgs.nixlore.dev>
+In-Reply-To: <245670.rc1282027828@nixpkgs.nixlore.dev>
+References: <245670@nixpkgs.nixlore.dev> <245670.rc1282027828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245930#discussion_r1283916334
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670#discussion_r1283924319
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/btrfs-assistant/default.nix b/pkgs/tools/misc/btrfs-assistant/default.nix
+> diff --git a/pkgs/development/python-modules/nbqa/default.nix b/pkgs/development/python-modules/nbqa/default.nix
 > @@ -0,0 +1,64 @@
 > [...]
-> +      --replace '/usr/bin' "$out/bin"
+> +    jupytext = [ jupytext ];
+> +    mypy = [ mypy ];
+> +    pylint = [ pylint ];
+> +    pyupgrade = [ pyupgrade ];
+> +    ruff = [ ruff ];
+> +  };
 > +
-> +    substituteInPlace src/btrfs-assistant \
-> +      --replace 'btrfs-assistant-bin' "$out/bin/btrfs-assistant-bin"
-> +
-> +    substituteInPlace src/btrfs-assistant-launcher \
-> +      --replace 'btrfs-assistant' "$out/bin/btrfs-assistant"
-> +  '';
+> +  propagatedBuildInputs = [ autopep8 ipython tokenize-rt tomli ] ++ passthru.optional-dependencies.all;
 
-It looks acceptable. `substitute*` functions warn when the pattern does not find a match, quite the opposite of `sed`.
+Most of the tests pass now. Not sure if that's good enough, but I'm not sure why most of them are failing. It seems to be that they can't find test files, which might indicate that the working directory is not the repository.
