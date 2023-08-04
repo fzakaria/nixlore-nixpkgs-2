@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram
-Date: Fri, 04 Aug 2023 21:18:07 +0000
-Message-ID: <247095.rc1284855493@nixpkgs.nixlore.dev>
+Date: Fri, 04 Aug 2023 21:25:37 +0000
+Message-ID: <247095.rc1284859187@nixpkgs.nixlore.dev>
 In-Reply-To: <247095.rc1284262028@nixpkgs.nixlore.dev>
 References: <247095@nixpkgs.nixlore.dev> <247095.rc1284262028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247095#discussion_r1284855493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247095#discussion_r1284859187
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    fleek-cli = "fleek";
 > +  flood = "flood";
 
-Yup, it's the interaction with #245435 :upside_down_face:.
+Fixed in #247224.
