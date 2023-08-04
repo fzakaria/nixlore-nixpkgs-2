@@ -1,85 +1,59 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.aioslimproto: improve the derivation
-Date: Fri, 04 Aug 2023 22:42:30 +0000
-Message-ID: <247239.patch.f4fec5cea5a8@nixpkgs.nixlore.dev>
-In-Reply-To: <247239@nixpkgs.nixlore.dev>
-References: <247239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains: autocommit updates
+Date: Fri, 04 Aug 2023 22:46:56 +0000
+Message-ID: <247240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247239/commits/f4fec5cea5a8c2b2be0e201f507db1b3f1bc3b54
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247240
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Grab patch to unpin setuptools version.
-2. Explicitly add wheel as a build dependency.
-3. Add pytest-asyncio, as the project uses it.
-4. Enable a test that now passes.
-5. Update the supported Python version to 3.10+.
----
- .../python-modules/aioslimproto/default.nix   | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/aioslimproto/default.nix b/pkgs/development/python-modules/aioslimproto/default.nix
-index af681eec8ad4..2294960ce59a 100644
---- a/pkgs/development/python-modules/aioslimproto/default.nix
-+++ b/pkgs/development/python-modules/aioslimproto/default.nix
-@@ -2,10 +2,13 @@
- , async-timeout
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pillow
-+, pytest-asyncio
- , pytestCheckHook
- , pythonOlder
- , setuptools
-+, wheel
- }:
- 
- buildPythonPackage rec {
-@@ -13,7 +16,7 @@ buildPythonPackage rec {
-   version = "2.3.3";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-@@ -22,8 +25,18 @@ buildPythonPackage rec {
-     hash = "sha256-d+PEzCF1Cw/7NmumxIRRlr3hojpNsZM/JMQ0KWdosXk=";
-   };
- 
-+  patches = [
-+    # https://github.com/home-assistant-libs/aioslimproto/pull/189
-+    (fetchpatch {
-+      name = "unpin-setuptools-version.patch";
-+      url = "https://github.com/home-assistant-libs/aioslimproto/commit/06fd56987be8903ff147bad38af84b21bc31bc18.patch";
-+      hash = "sha256-kTu1+IwDrcdqelyK/vfhxw8MQBis5I1jag7YTytKQhs=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     setuptools
-+    wheel
-   ];
- 
-   propagatedBuildInputs = [
-@@ -32,14 +45,10 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    pytest-asyncio
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # AssertionError: assert ['mixer', 'volume', '50'] == ['volume', '50']
--    "test_msg_instantiation"
--  ];
--
-   pythonImportsCheck = [
-     "aioslimproto"
-   ];
+With this PR, when the jetbrains IDEs are being updated, the update script will automatically commit the changes. This has the advantage of consistent commit messages.
+
+If there is just a single Product update, the commit message looks like this:
+```
+jetbrains.phpstorm: 2023.1.4 -> 2023.2
+```
+If there are multiple Product updates, the commit message looks like this:
+```
+jetbrains: 2023.1.4 -> 2023.2
+
+jetbrains.phpstorm: 2023.1.4 -> 2023.2
+jetbrains.rider: 2023.1.4 -> 2023.2
+```
+The `plugins.json` file is committed separatly as
+```
+jetbrains.plugin: update
+```
+This was suggested [here](https://github.com/NixOS/nixpkgs/pull/242493#issuecomment-1630814556).
+
+//cc @Janik-Haag
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247240
+base-commit: 6e4c7e10232106084dc24fadfcf5b5550604b201
