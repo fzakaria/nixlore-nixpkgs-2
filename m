@@ -1,43 +1,76 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromedriver: fix update script
-Date: Fri, 04 Aug 2023 15:22:57 +0000
-Message-ID: <247128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromedriver: fix update script
+Date: Fri, 04 Aug 2023 15:22:58 +0000
+Message-ID: <247128.patch.65e801cb43a4@nixpkgs.nixlore.dev>
+In-Reply-To: <247128@nixpkgs.nixlore.dev>
+References: <247128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247128/commits/65e801cb43a4ec4d9d7445fc42b9c51d3c1cad81
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The apis for getting the lastest chromedriver release have changed with M115.
+The apis for getting the lastest chromedriver release have changed
+with M115.
 
 See https://chromedriver.chromium.org/downloads/version-selection#h.4wiyvw42q63v
 See f61f5a8a40f7722f38a798c08040cbd3d807e8d4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247128
-base-commit: 80a2387e73d8cf4bbe30d4d47d7337e21a5e888f
+ .../networking/browsers/chromium/update.py    | 33 +++++++++++--------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
+index b8af11ee61d0..f8dae9593601 100755
+--- a/pkgs/applications/networking/browsers/chromium/update.py
++++ b/pkgs/applications/networking/browsers/chromium/update.py
+@@ -63,21 +63,26 @@ def get_file_revision(revision, file_path):
+         return base64.b64decode(resp)
+ 
+ 
+-def get_matching_chromedriver(version):
+-    """Gets the matching chromedriver version for the given Chromium version."""
+-    # See https://chromedriver.chromium.org/downloads/version-selection
+-    build = re.sub('.[0-9]+$', '', version)
+-    chromedriver_version_url = f'https://chromedriver.storage.googleapis.com/LATEST_RELEASE_{build}'
+-    with urlopen(chromedriver_version_url) as http_response:
+-        chromedriver_version = http_response.read().decode()
+-        def get_chromedriver_url(system):
+-            return ('https://chromedriver.storage.googleapis.com/' +
+-                    f'{chromedriver_version}/chromedriver_{system}.zip')
++def get_chromedriver(channel):
++    """Get the latest chromedriver builds given a channel"""
++    # See https://chromedriver.chromium.org/downloads/version-selection#h.4wiyvw42q63v
++    chromedriver_versions_url = f'https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json'
++    print(f'GET {chromedriver_versions_url}')
++    with urlopen(chromedriver_versions_url) as http_response:
++        chromedrivers = json.load(http_response)
++        channel = chromedrivers['channels'][channel]
++        downloads = channel['downloads']['chromedriver']
++
++        def get_chromedriver_url(platform):
++            for download in downloads:
++                if download['platform'] == platform:
++                    return download['url']
++
+         return {
+-            'version': chromedriver_version,
++            'version': channel['version'],
+             'sha256_linux': nix_prefetch_url(get_chromedriver_url('linux64')),
+-            'sha256_darwin': nix_prefetch_url(get_chromedriver_url('mac64')),
+-            'sha256_darwin_aarch64': nix_prefetch_url(get_chromedriver_url('mac_arm64'))
++            'sha256_darwin': nix_prefetch_url(get_chromedriver_url('mac-x64')),
++            'sha256_darwin_aarch64': nix_prefetch_url(get_chromedriver_url('mac-arm64'))
+         }
+ 
+ 
+@@ -212,7 +217,7 @@ with urlopen(RELEASES_URL) as resp:
+ 
+         channel['deps'] = get_channel_dependencies(channel['version'])
+         if channel_name == 'stable':
+-            channel['chromedriver'] = get_matching_chromedriver(channel['version'])
++            channel['chromedriver'] = get_chromedriver('Stable')
+         elif channel_name == 'ungoogled-chromium':
+             ungoogled_repo_url = 'https://github.com/ungoogled-software/ungoogled-chromium.git'
+             channel['deps']['ungoogled-patches'] = {
