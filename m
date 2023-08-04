@@ -1,23 +1,37 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mandoc: manpath and makewhatis fixes
-Date: Fri, 04 Aug 2023 12:00:33 +0000
-Message-ID: <246923.rc1284336286@nixpkgs.nixlore.dev>
-In-Reply-To: <246923.rc1284330366@nixpkgs.nixlore.dev>
-References: <246923@nixpkgs.nixlore.dev> <246923.rc1284330366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
+Date: Fri, 04 Aug 2023 12:05:06 +0000
+Message-ID: <247042.rc1284339924@nixpkgs.nixlore.dev>
+In-Reply-To: <247042.patch.9a1b7da56973@nixpkgs.nixlore.dev>
+References: <247042@nixpkgs.nixlore.dev> <247042.patch.9a1b7da56973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#discussion_r1284336286
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#discussion_r1284339924
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/mandoc.nix b/nixos/modules/misc/mandoc.nix
-> @@ -36,28 +37,35 @@ in {
->            configuration options used for the package.
->          '';
->        };
+> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +, blackmagicDesktopVideo
+> +, kernel
+> +}:
 > +
-> +      extraConfig = lib.mkOption {
+> +stdenv.mkDerivation rec {
+> +  pname = "decklink";
+> +  major = "12.5";
+> +  version = "${major}a15";
 
-I'm thinking about implementing something adhere to rfc42. Is that a good idea?
+```suggestion
+  version = "12.5a15";
+```
+
+I would caution against templating the version, as it makes automatic updates much harder.
+
+You can still get just the major and minor version number using this library function:
+
+```
+nix-repl> lib.versions.majorMinor "12.5a15"
+"12.5"
