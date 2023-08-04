@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {libbsd,libmd}: update
-Date: Fri, 04 Aug 2023 10:37:16 +0000
-Message-ID: <247082.c1665397650@nixpkgs.nixlore.dev>
-In-Reply-To: <247082@nixpkgs.nixlore.dev>
-References: <247082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.5.1 -> 12.5.2
+Date: Fri, 04 Aug 2023 10:37:30 +0000
+Message-ID: <247091.r1562619088@nixpkgs.nixlore.dev>
+In-Reply-To: <247091@nixpkgs.nixlore.dev>
+References: <247091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247082#issuecomment-1665397650
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247091#pullrequestreview-1562619088
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-501-1000 rebuilds for Linux is more than I expected. Should this go to `staging` instead? There's no `stdenv` change and I'm guessing that most of the rebuilds are leaf packages, but I can retarget this if desired. (Is there any way to see a list of packages needing rebuild from ofborg?)
+Approved.
+
+Still works on my machine.
+
+Reviewed-by: felschr <felschr@users.noreply.github.com>
