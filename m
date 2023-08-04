@@ -1,52 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.ruamel-yaml: add changelog to meta
-Date: Fri, 04 Aug 2023 20:10:32 +0000
-Message-ID: <247202.patch.486ca274c3b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.ruamel-yaml: add format
+Date: Fri, 04 Aug 2023 20:10:33 +0000
+Message-ID: <247202.patch.c4b20152192c@nixpkgs.nixlore.dev>
 In-Reply-To: <247202@nixpkgs.nixlore.dev>
 References: <247202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247202/commits/486ca274c3b5f179c5f20c26c253c69ddeabfcef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247202/commits/c4b20152192cfca5d46c2016f69be9c6bf3bd416
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- .../python-modules/ruamel-yaml/default.nix     | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/ruamel-yaml/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/ruamel-yaml/default.nix b/pkgs/development/python-modules/ruamel-yaml/default.nix
-index 715a0bfebed7..18fe82981d42 100644
+index 18fe82981d42..ccb4ad79931a 100644
 --- a/pkgs/development/python-modules/ruamel-yaml/default.nix
 +++ b/pkgs/development/python-modules/ruamel-yaml/default.nix
-@@ -16,17 +16,23 @@ buildPythonPackage rec {
-     hash = "sha256-7JOQY3YZFOFFQpcqXLptM8I7CFmrY0L2HPBwz8YA78I=";
-   };
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ , ruamel-base
+ , ruamel-yaml-clib
+ , isPyPy
+@@ -9,6 +10,9 @@
+ buildPythonPackage rec {
+   pname = "ruamel-yaml";
+   version = "0.17.32";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
--  # Tests use relative paths
--  doCheck = false;
-+  propagatedBuildInputs = [
-+    ruamel-base
-+  ] ++ lib.optional (!isPyPy) [
-+    ruamel-yaml-clib
-+  ];
- 
--  propagatedBuildInputs = [ ruamel-base ]
--    ++ lib.optional (!isPyPy) ruamel-yaml-clib;
-+  pythonImportsCheck = [
-+    "ruamel.yaml"
-+  ];
- 
--  pythonImportsCheck = [ "ruamel.yaml" ];
-+  # Tests use relative paths
-+  doCheck = false;
- 
-   meta = with lib; {
-     description = "YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order";
--    homepage = "https://sourceforge.net/projects/ruamel-yaml/";
-+    homepage = "https://yaml.readthedocs.io";
-+    changelog = "https://sourceforge.net/p/ruamel-yaml/code/ci/${version}/tree/CHANGES";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
-   };
+   src = fetchPypi {
+     pname = "ruamel.yaml";
