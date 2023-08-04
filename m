@@ -1,31 +1,29 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "digtail" <digtail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hol_light: use default version of OCaml
-Date: Fri, 04 Aug 2023 16:53:56 +0000
-Message-ID: <247144.patch.85b5645dc69f@nixpkgs.nixlore.dev>
-In-Reply-To: <247144@nixpkgs.nixlore.dev>
-References: <247144@nixpkgs.nixlore.dev>
+Subject: Collecting information on `boot.initrd.secrets` with `generic-extlinux-compatible`
+Date: Fri, 04 Aug 2023 16:59:15 +0000
+Message-ID: <247145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247144/commits/85b5645dc69fa8777daf74df6ca18fccbd80b1a9
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247145
+X-GitHub-Login: digtail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9793b5916790..e5972a545612 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39129,7 +39129,7 @@ with pkgs;
- 
-   hol = callPackage ../applications/science/logic/hol { };
- 
--  inherit (ocaml-ng.ocamlPackages_4_12) hol_light;
-+  inherit (ocamlPackages) hol_light;
- 
-   hologram = callPackage ../tools/security/hologram { };
- 
+https://github.com/NixOS/nixpkgs/pull/240358 adds support for `boot.initrd.secrets` to the uboot rasbperry pi loader and the `generic-extlinux-compatible` loader. `boot.initrd.secrets` works by creating a second cpio archive with all secrets during system activation and then concatenating it to the initramfs cpio archive. This is a feature of cpio, but there may be extlinux boot loaders that don't work with this. For that reason the pull request does not enable `boot.initrd.secrets` for the `generic-extlinux-compatible` loader by default. This can be manually enabled by setting `boot.loader.supportsInitrdSecrets` to true. This issue serves as a place for people to share their findings with this.
+
+## What information to share
+
+You are here because you want to report on your experience with initrd secrets and generic-extlinux-compatible. Please make one comment per hardware/board and update it. Please include this information:
+* name of the hardware/board, ideally a product number and if applicable exact version
+*  run `nix-shell -p nix-info --run "nix-info -m"` and paste the result
+* logs of the boot process (can be obtained with `journalctl -k`)
+* what configuration you are running, possibly a link to a commit in your nixfiles
+* other information you think is useful
+
+Thank you for your help!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/247145
