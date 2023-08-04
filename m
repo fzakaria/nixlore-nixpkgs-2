@@ -1,19 +1,20 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.5.1 -> 12.5.2
-Date: Fri, 04 Aug 2023 09:53:26 +0000
-Message-ID: <247091.c1665345053@nixpkgs.nixlore.dev>
-In-Reply-To: <247091@nixpkgs.nixlore.dev>
-References: <247091@nixpkgs.nixlore.dev>
+Subject: Re: Timeshift can't create an rsync snapshot. Always 0% progress
+Date: Fri, 04 Aug 2023 10:03:30 +0000
+Message-ID: <247092.c1665357285@nixpkgs.nixlore.dev>
+In-Reply-To: <247092@nixpkgs.nixlore.dev>
+References: <247092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247091#issuecomment-1665345053
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247092#issuecomment-1665357285
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Please test the above PR, i.e. run the following
 
-  1 package built:
-
-- tor-browser-bundle-bin
+```
+nix-build -A timeshift https://github.com/NixOS/nixpkgs/archive/43ea14602b3ae363dbe2d9a6b4a0afedbec4eae3.tar.gz
+sudo ./result/bin/timeshift-gtk
+```
