@@ -1,15 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr-beta: init at 3.0.0-beta.7
-Date: Fri, 04 Aug 2023 03:33:05 +0000
-Message-ID: <246562.merged.1691119985@nixpkgs.nixlore.dev>
-In-Reply-To: <246562@nixpkgs.nixlore.dev>
-References: <246562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: add hyprlandSupport feature flag
+Date: Fri, 04 Aug 2023 03:39:02 +0000
+Message-ID: <247021.rc1283943482@nixpkgs.nixlore.dev>
+In-Reply-To: <247021.rc1283913918@nixpkgs.nixlore.dev>
+References: <247021@nixpkgs.nixlore.dev> <247021.rc1283913918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246562
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247021#discussion_r1283943482
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1217b7fdb736daf5c83c86386310f2342f375308.
+> diff --git a/pkgs/applications/misc/waybar/hyprland.diff b/pkgs/applications/misc/waybar/hyprland.diff
+> @@ -0,0 +1,12 @@
+> [...]
+> ++++ b/src/modules/wlr/workspace_manager.cpp
+> +@@ -523,7 +523,8 @@
+> +   if (action.empty())
+> +     return true;
+> +   else if (action == "activate") {
+> +-    zext_workspace_handle_v1_activate(workspace_handle_);
+> ++    const std::string command = "hyprctl dispatch workspace " + name_;
+> ++	system(command.c_str());
+
+Added
