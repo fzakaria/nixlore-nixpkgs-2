@@ -1,31 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Activation script breaks bind mounted files
-Date: Fri, 04 Aug 2023 16:27:48 +0000
-Message-ID: <247065.c1665884240@nixpkgs.nixlore.dev>
-In-Reply-To: <247065@nixpkgs.nixlore.dev>
-References: <247065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] tor-browser-bundle-bin: 12.5.1 -> 12.5.2
+Date: Fri, 04 Aug 2023 16:39:42 +0000
+Message-ID: <247104.r1563232389@nixpkgs.nixlore.dev>
+In-Reply-To: <247104@nixpkgs.nixlore.dev>
+References: <247104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247065#issuecomment-1665884240
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247104#pullrequestreview-1563232389
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hack 2: Disabling atomic writes during activation.
+Approved.
 
-```patch
-diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
-index 54352a517a24..ead0ebbd2893 100644
---- a/nixos/modules/config/update-users-groups.pl
-+++ b/nixos/modules/config/update-users-groups.pl
-@@ -19,7 +19,7 @@ make_path("/var/lib/nixos", { mode => 0755 }) unless $is_dry;
- sub updateFile {
-     my ($path, $contents, $perms) = @_;
-     return if $is_dry;
--    write_file($path, { atomic => 1, binmode => ':utf8', perms => $perms // 0644 }, $contents) or die;
-+    write_file($path, { atomic => 0, binmode => ':utf8', perms => $perms // 0644 }, $contents) or die;
- }
-
- sub nscdInvalidate {
-```
+Reviewed-by: felschr <felschr@users.noreply.github.com>
