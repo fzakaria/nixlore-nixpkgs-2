@@ -1,43 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.mat2: 0.13.3 -> 0.13.4
-Date: Fri, 04 Aug 2023 19:49:02 +0000
-Message-ID: <247189.patch.b8038b47eb8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.mat2: add meta.mainProgram
+Date: Fri, 04 Aug 2023 19:49:03 +0000
+Message-ID: <247189.patch.161bf188f699@nixpkgs.nixlore.dev>
 In-Reply-To: <247189@nixpkgs.nixlore.dev>
 References: <247189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247189/commits/b8038b47eb8ff1977525ff52c770462c7a8a841a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247189/commits/161bf188f699612cc1c0d45e250d7cad6cc74105
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://0xacab.org/jvoisin/mat2/-/compare/0.13.3...0.13.4
-
-Changelog: https://0xacab.org/jvoisin/mat2/-/blob/0.13.4/CHANGELOG.md
 ---
- pkgs/development/python-modules/mat2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mat2/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-index 3737bea08243..0346ba1074b2 100644
+index 0346ba1074b2..97b9090cc250 100644
 --- a/pkgs/development/python-modules/mat2/default.nix
 +++ b/pkgs/development/python-modules/mat2/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "mat2";
--  version = "0.13.3";
-+  version = "0.13.4";
- 
-   disabled = pythonOlder "3.5";
- 
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "jvoisin";
-     repo = "mat2";
-     rev = version;
--    hash = "sha256-x3vGltGuFjI435lEXZU3p4eQcgRm0Oodqd6pTWO7ZX8=";
-+    hash = "sha256-SuN62JjSb5O8gInvBH+elqv/Oe7j+xjCo+dmPBU7jEY=";
+@@ -97,6 +97,7 @@ buildPythonPackage rec {
+     homepage = "https://0xacab.org/jvoisin/mat2";
+     changelog = "https://0xacab.org/jvoisin/mat2/-/blob/${version}/CHANGELOG.md";
+     license = licenses.lgpl3Plus;
++    mainProgram = "mat2";
+     maintainers = with maintainers; [ dotlambda ];
    };
- 
-   patches = [
+ }
