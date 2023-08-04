@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2.pkgs.backports-functools-lru-cache: init at 1.6.6
-Date: Fri, 04 Aug 2023 10:06:06 +0000
-Message-ID: <246976.c1665360781@nixpkgs.nixlore.dev>
-In-Reply-To: <246976@nixpkgs.nixlore.dev>
-References: <246976@nixpkgs.nixlore.dev>
+Subject: Re: whipper: FileNotFoundError when using `whipper cd rip`
+Date: Fri, 04 Aug 2023 10:13:01 +0000
+Message-ID: <246675.closed.1691143981@nixpkgs.nixlore.dev>
+In-Reply-To: <246675@nixpkgs.nixlore.dev>
+References: <246675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246976#issuecomment-1665360781
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246675
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2495
+Closed.
