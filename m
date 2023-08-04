@@ -1,41 +1,42 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgrok: 1.3.3 -> 1.3.4
-Date: Fri, 04 Aug 2023 16:06:50 +0000
-Message-ID: <247135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgrok: 1.3.3 -> 1.3.4
+Date: Fri, 04 Aug 2023 16:06:51 +0000
+Message-ID: <247135.patch.bfcce8245b3f@nixpkgs.nixlore.dev>
+In-Reply-To: <247135@nixpkgs.nixlore.dev>
+References: <247135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247135/commits/bfcce8245b3f18f7b8f3f50a4d4574d34eecb116
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 https://github.com/pgrok/pgrok/releases/tag/v1.3.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247135
-base-commit: a3f9ce2a8e2520f4f02406b5e0ea170755d27359
+ pkgs/tools/networking/pgrok/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/pgrok/default.nix b/pkgs/tools/networking/pgrok/default.nix
+index 8fafcccd0707..6074746e9749 100644
+--- a/pkgs/tools/networking/pgrok/default.nix
++++ b/pkgs/tools/networking/pgrok/default.nix
+@@ -6,15 +6,15 @@
+ 
+ buildGoModule rec {
+   pname = "pgrok";
+-  version = "1.3.3";
++  version = "1.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "pgrok";
+     repo = "pgrok";
+     rev = "v${version}";
+-    hash = "sha256-0b7d3wyhRuTxZmpx9oJnZN88yYn+TsR82KrktPAx9P4=";
++    hash = "sha256-lhcaJVIqZK7GnC/Q/+RDxTVFmgTana3vugDHr/SStFE=";
+   };
+-  vendorHash = "sha256-laSfyHFkJJkv4EPMIVcai7RXaGIpUp+0tOpt5vhcLkA=";
++  vendorHash = "sha256-UzNx361cg4IDSQGlX5N9AxYZ8cYA0zsF5JF4Fe7efqM=";
+ 
+   outputs = [ "out" "server" ];
+ 
