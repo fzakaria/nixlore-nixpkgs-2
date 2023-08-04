@@ -1,40 +1,77 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {cdrdao,whipper}: support Darwin and add patch
-Date: Fri, 04 Aug 2023 02:42:31 +0000
-Message-ID: <247063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cdrdao: use `finalAttrs`
+Date: Fri, 04 Aug 2023 02:42:32 +0000
+Message-ID: <247063.patch.13e2cb64cfc4@nixpkgs.nixlore.dev>
+In-Reply-To: <247063@nixpkgs.nixlore.dev>
+References: <247063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247063/commits/13e2cb64cfc4236c6b0f11076636b471d97ac0b0
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #246675.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247063
-base-commit: 51606bc8c11c96cdbc2cfd1e85031a5b7357dd47
+ pkgs/tools/cd-dvd/cdrdao/default.nix | 35 ++++++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/cd-dvd/cdrdao/default.nix b/pkgs/tools/cd-dvd/cdrdao/default.nix
+index 527d70e7a90d..a58754c0370d 100644
+--- a/pkgs/tools/cd-dvd/cdrdao/default.nix
++++ b/pkgs/tools/cd-dvd/cdrdao/default.nix
+@@ -1,18 +1,33 @@
+-{lib, stdenv, fetchurl, libvorbis, libmad, pkg-config, libao}:
+-
+-stdenv.mkDerivation rec {
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  libvorbis,
++  libmad,
++  libao,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "cdrdao";
+   version = "1.2.5";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/cdrdao/cdrdao-${version}.tar.bz2";
++    url = "mirror://sourceforge/cdrdao/cdrdao-${finalAttrs.version}.tar.bz2";
+     hash = "sha256-0ZtnyFPF26JAavqrbNeI53817r5jTKxGeVKEd8e+AbY=";
+   };
+ 
+   makeFlags = [ "RM=rm" "LN=ln" "MV=mv" ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libvorbis libmad libao ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libvorbis
++    libmad
++    libao
++  ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+@@ -25,10 +40,10 @@ stdenv.mkDerivation rec {
+   # Needed on gcc >= 6.
+   env.NIX_CFLAGS_COMPILE = "-Wno-narrowing";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A tool for recording audio or data CD-Rs in disk-at-once (DAO) mode";
+     homepage = "https://cdrdao.sourceforge.net/";
+-    platforms = platforms.linux;
+-    license = licenses.gpl2;
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl2;
+   };
+-}
++})
