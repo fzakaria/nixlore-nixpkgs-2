@@ -1,17 +1,42 @@
-From: "al42and" <al42and@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: update application description
-Date: Fri, 04 Aug 2023 20:08:15 +0000
-Message-ID: <247173.c1666119565@nixpkgs.nixlore.dev>
-In-Reply-To: <247173@nixpkgs.nixlore.dev>
-References: <247173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.json-schema-for-humans: 0.44.6 -> 0.45.1
+Date: Fri, 04 Aug 2023 20:09:56 +0000
+Message-ID: <247201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247173#issuecomment-1666119565
-X-GitHub-Login: al42and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247201
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a NixOS user; I initially wanted to open an issue, but a PR seemed to be an easier way to describe the requested change :) I can close this and open an issue instead if that's preferred.
+Diff: https://github.com/coveooss/json-schema-for-humans/compare/refs/tags/v0.44.6...v0.45.1
 
-If I understand you correctly, the problem is that updating an already installed package won't change its license metadata. GROMACS switched to LGPL >10 years ago (https://github.com/gromacs/gromacs/commit/e6cd064af2032c3e2c9b05dc95dd4651700d5691#diff-400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22); presumably, few enough people are troubled by the wrong license data, so I see little reason to overcomplicate things.
+Changelog: https://github.com/coveooss/json-schema-for-humans/releases/tag/v0.45.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247201
+base-commit: 051413fb2d7269d503064e9eaf6b165628fcb207
