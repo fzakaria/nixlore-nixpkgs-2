@@ -1,27 +1,17 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/netbird-server: init module
-Date: Fri, 04 Aug 2023 18:35:07 +0000
-Message-ID: <247118.rc1284731806@nixpkgs.nixlore.dev>
-In-Reply-To: <247118.rc1284680203@nixpkgs.nixlore.dev>
-References: <247118@nixpkgs.nixlore.dev> <247118.rc1284680203@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_zig_0.10.1_=E2=86=92_0.11.0?=
+Date: Fri, 04 Aug 2023 18:35:52 +0000
+Message-ID: <247069.c1666027791@nixpkgs.nixlore.dev>
+In-Reply-To: <247069@nixpkgs.nixlore.dev>
+References: <247069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1284731806
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247069#issuecomment-1666027791
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird-server.nix b/nixos/modules/services/networking/netbird-server.nix
-> @@ -0,0 +1,336 @@
-> [...]
-> +        ClientConfig = {
-> +          Issuer = NETBIRD_AUTH_AUTHORITY;
-> +          TokenEndpoint = NETBIRD_AUTH_TOKEN_ENDPOINT;
-> +          ClientID = NETBIRD_IDP_MGMT_CLIENT_ID;
-> +          ClientSecret = NETBIRD_IDP_MGMT_CLIENT_SECRET;
-> +          GrantType = "client_credentials";
-> +        };
-> +        ExtraConfig = cfg.idpManagerExtraConfig;
+I'm not at home now. I'll look at it later.
 
-Are you talking of the grant_type ?
+Reading the release notes, I see that support for macos catalina 10.15 was dropped. It can be a bit problematic for us I suppose.
