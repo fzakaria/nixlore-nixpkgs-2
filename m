@@ -1,76 +1,45 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] guile-xcb: 1.3 -> unstable-2017-05-29
-Date: Fri, 04 Aug 2023 16:27:25 +0000
-Message-ID: <247137.patch.37c34fa0ba4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] gwrap: pin guile_2_2 instead
+Date: Fri, 04 Aug 2023 16:27:26 +0000
+Message-ID: <247137.patch.8419104ce968@nixpkgs.nixlore.dev>
 In-Reply-To: <247137@nixpkgs.nixlore.dev>
 References: <247137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247137/commits/37c34fa0ba4b0d86d32ee9fc5e93a8f4324276fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247137/commits/8419104ce96809c4bce7af58d5b8e0a653286df2
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/guile-modules/guile-xcb/default.nix | 12 +++++++++---
- pkgs/top-level/all-packages.nix                      |  2 +-
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/tools/guile/g-wrap/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/guile-modules/guile-xcb/default.nix b/pkgs/development/guile-modules/guile-xcb/default.nix
-index d009901bbf2e..19a790db77a4 100644
---- a/pkgs/development/guile-modules/guile-xcb/default.nix
-+++ b/pkgs/development/guile-modules/guile-xcb/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, autoreconfHook
- , guile
- , pkg-config
- , texinfo
-@@ -8,16 +9,17 @@
+diff --git a/pkgs/development/tools/guile/g-wrap/default.nix b/pkgs/development/tools/guile/g-wrap/default.nix
+index 6bb80306e68e..516076012423 100644
+--- a/pkgs/development/tools/guile/g-wrap/default.nix
++++ b/pkgs/development/tools/guile/g-wrap/default.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "guile-xcb";
--  version = "1.3";
-+  version = "unstable-2017-05-29";
+   propagatedBuildInputs = [ libffi ];
  
-   src = fetchFromGitHub {
-     owner = "mwitmer";
-     repo = pname;
--    rev = version;
--    hash = "sha256-8iaYil2wiqnu9p7Gj93GE5akta1A0zqyApRwHct5RSs=";
-+    rev = "db7d5a393cc37a56f66541b3f33938b40c6f35b3";
-+    hash = "sha256-zbIsEIPwNJ1YXMZTDw2DfzufC+IZWfcWgZHbuv7bhJs=";
-   };
- 
-   nativeBuildInputs = [
-+    autoreconfHook
-     pkg-config
-   ];
-   buildInputs = [
-@@ -30,6 +32,10 @@ stdenv.mkDerivation rec {
-     "--with-guile-site-ccache-dir=$out/share/guile/site"
-   ];
- 
-+  makeFlags = [
-+    "GUILE_AUTO_COMPILE=0"
-+  ];
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
 +
+   doCheck = true;
+ 
    meta = with lib; {
-     homepage = "https://github.com/mwitmer/guile-xcb";
-     description = "XCB bindings for Guile";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 373b7c21fcff..e6c37f1715c2 100644
+index e6c37f1715c2..61a7bbbc4f4d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18069,7 +18069,7 @@ with pkgs;
-   guile-ssh = callPackage ../development/guile-modules/guile-ssh { };
+@@ -19180,7 +19180,7 @@ with pkgs;
+   };
  
-   guile-xcb = callPackage ../development/guile-modules/guile-xcb {
+   gwrap = callPackage ../development/tools/guile/g-wrap {
 -    guile = guile_2_0;
 +    guile = guile_2_2;
    };
  
-   inav-blackbox-tools = callPackage ../tools/misc/inav-blackbox-tools { };
+   hadolint = haskell.lib.compose.justStaticExecutables haskellPackages.hadolint;
