@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "gelerum" <gelerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmserve: init at 1.0.0
-Date: Thu, 03 Aug 2023 22:26:12 +0000
-Message-ID: <228659.merged.1691101572@nixpkgs.nixlore.dev>
-In-Reply-To: <228659@nixpkgs.nixlore.dev>
-References: <228659@nixpkgs.nixlore.dev>
+Subject: Re: Timeshift can't find the .../script.sh to create a snapshot
+Date: Fri, 04 Aug 2023 09:33:38 +0000
+Message-ID: <228728.c1665319384@nixpkgs.nixlore.dev>
+In-Reply-To: <228728@nixpkgs.nixlore.dev>
+References: <228728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228659
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228728#issuecomment-1665319384
+X-GitHub-Login: gelerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91314f5d20c842fb5c4c992e2507359be09459a5.
+The same problem #247092
