@@ -1,122 +1,44 @@
-From: "figsoda" <figsoda@pm.me>
+From: "ArtixBTW" <ArtixBTW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtz: 0.4.2 -> 0.5.3
-Date: Fri, 04 Aug 2023 21:32:47 +0000
-Message-ID: <247226.patch.27b6d3ade02e@nixpkgs.nixlore.dev>
-In-Reply-To: <247226@nixpkgs.nixlore.dev>
-References: <247226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update sm64ex and sm64ex-coop packages
+Date: Fri, 04 Aug 2023 21:33:17 +0000
+Message-ID: <247227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247226/commits/27b6d3ade02e6da153a79534940c80839ccb4e87
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247227
+X-GitHub-Login: ArtixBTW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/twitchax/rtz/compare/v0.4.2...v0.5.3
+I've played a couple hours with the `sm64ex-coop` package (in multiplayer), but have only done basic testing with regular `sm64ex` (just ran around Bob-omb Battlefield for a couple minutes). Overall they seem both to be working fine.
 
-Changelog: https://github.com/twitchax/rtz/releases/tag/v0.5.3
+One thing I'd like guidance on is as to whether these commits should be squashed, if they should be split up into other pr's, or left in the current format.
+## Description of changes
+* Moving the binary from $out/bin from $out/share
+* sm64ex: unstable-2022-12-19 -> unstable-2023-07-01
+* sm64ex-coop: unstable-2023-02-22 -> unstable-2023-06-25
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/rtz/Cargo.lock  | 26 +++++++++++++++++++++-----
- pkgs/tools/misc/rtz/default.nix |  4 ++--
- 2 files changed, 23 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/tools/misc/rtz/Cargo.lock b/pkgs/tools/misc/rtz/Cargo.lock
-index d754478f9871..80d76ab214d0 100644
---- a/pkgs/tools/misc/rtz/Cargo.lock
-+++ b/pkgs/tools/misc/rtz/Cargo.lock
-@@ -252,9 +252,18 @@ name = "bincode"
- version = "2.0.0-rc.3"
- source = "git+https://github.com/bincode-org/bincode.git#224e41274b089e3833a3533459f5c5758c43ab2c"
- dependencies = [
-+ "bincode_derive",
-  "serde",
- ]
- 
-+[[package]]
-+name = "bincode_derive"
-+version = "2.0.0-rc.3"
-+source = "git+https://github.com/bincode-org/bincode.git#224e41274b089e3833a3533459f5c5758c43ab2c"
-+dependencies = [
-+ "virtue",
-+]
-+
- [[package]]
- name = "bitflags"
- version = "1.3.2"
-@@ -2249,7 +2258,7 @@ dependencies = [
- 
- [[package]]
- name = "rtz"
--version = "0.4.2"
-+version = "0.5.3"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -2281,20 +2290,19 @@ dependencies = [
-  "wasm-bindgen",
-  "wasm-bindgen-futures",
-  "wee_alloc",
-+ "zip",
- ]
- 
- [[package]]
- name = "rtz-build"
--version = "0.2.3"
-+version = "0.2.6"
- dependencies = [
-- "reqwest",
-  "rtz-core",
-- "zip",
- ]
- 
- [[package]]
- name = "rtz-core"
--version = "0.1.1"
-+version = "0.1.4"
- dependencies = [
-  "anyhow",
-  "bincode",
-@@ -2303,8 +2311,10 @@ dependencies = [
-  "geojson",
-  "pretty_assertions",
-  "rayon",
-+ "reqwest",
-  "serde",
-  "serde_json",
-+ "zip",
- ]
- 
- [[package]]
-@@ -3111,6 +3121,12 @@ version = "0.9.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "49874b5167b65d7193b8aba1567f5c7d93d001cafc34600cee003eda787e483f"
- 
-+[[package]]
-+name = "virtue"
-+version = "0.0.14"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b522f715ead3537dc57c9907899a08e461a8f1e87fc8414a4a89bbd9854289ff"
-+
- [[package]]
- name = "want"
- version = "0.3.1"
-diff --git a/pkgs/tools/misc/rtz/default.nix b/pkgs/tools/misc/rtz/default.nix
-index c4802b803422..7ae6525e5b64 100644
---- a/pkgs/tools/misc/rtz/default.nix
-+++ b/pkgs/tools/misc/rtz/default.nix
-@@ -11,13 +11,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rtz";
--  version = "0.4.2";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "twitchax";
-     repo = "rtz";
-     rev = "v${version}";
--    hash = "sha256-hxRZhUSmocHQJqrWVjT6af5zTM6KKCv4GycWlO1T6qM=";
-+    hash = "sha256-cc5yGZ4zHB9V//ywvKv9qgKGDpKotzkJKbfwv1rK2tM=";
-   };
- 
-   cargoLock = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/247227
+base-commit: 1f54fa2ddf2623784a2b4431b35a1b5ce91a14bf
