@@ -1,25 +1,15 @@
-From: "Vogtinator" <Vogtinator@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sddm: enable Wayland support
-Date: Fri, 04 Aug 2023 14:24:33 +0000
-Message-ID: <242009.c1665700333@nixpkgs.nixlore.dev>
-In-Reply-To: <242009@nixpkgs.nixlore.dev>
-References: <242009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: disable documentation on risc-v
+Date: Fri, 04 Aug 2023 17:06:27 +0000
+Message-ID: <242019.c1665931206@nixpkgs.nixlore.dev>
+In-Reply-To: <242019@nixpkgs.nixlore.dev>
+References: <242019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242009#issuecomment-1665700333
-X-GitHub-Login: Vogtinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242019#issuecomment-1665931206
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I definitely hope they won't repeat that particular mistake :)
-> 
-> I'd say it's not a mistake but their established schedule
-> 
-> 0.20.0 - Jun 23 0.19.0 - Nov 3, 2020 0.18.1 - Mar 31, 2019 0.18.0 - Jul 18, 2018
-> 
-> Even a patch release is likely to be in the next year according to that.
-
-There is no schedule, so looking at past releases isn't much better than throwing darts at a calendar...
-
-There are still some fixes pending I'd like to see in the next release. I'll try to poke the (other) devs once it's ready.
+The error message is misleading, the build is failing due to a segmentation fault, I have collected some information and filed a bug report with rustc (https://github.com/rust-lang/rust/issues/114473)
