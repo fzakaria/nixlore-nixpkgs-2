@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.faraday-agent-parameters-types: 1.3.0 -> 1.3.1
-Date: Fri, 04 Aug 2023 18:51:41 +0000
-Message-ID: <247151.merged.1691175101@nixpkgs.nixlore.dev>
-In-Reply-To: <247151@nixpkgs.nixlore.dev>
-References: <247151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zeep: expose optionals and clean up
+Date: Fri, 04 Aug 2023 19:10:40 +0000
+Message-ID: <247150.rc1284758795@nixpkgs.nixlore.dev>
+In-Reply-To: <247150.rc1284716953@nixpkgs.nixlore.dev>
+References: <247150@nixpkgs.nixlore.dev> <247150.rc1284716953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247151
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247150#discussion_r1284758795
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11928fa0627e7c8042c67a9105a79f2b8fa009d7.
+> diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
+> @@ -29,6 +27,7 @@
+>  buildPythonPackage rec {
+>    pname = "zeep";
+>    version = "4.2.1";
+> +  format = "setuptools";
+
+Unfortunately that did not work, because it thought I was doing a user installation for some reason.
