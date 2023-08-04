@@ -1,19 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [next] rustc: 1.71.0 -> 1.71.1
-Date: Fri, 04 Aug 2023 22:52:49 +0000
-Message-ID: <247119.r1563637708@nixpkgs.nixlore.dev>
-In-Reply-To: <247119@nixpkgs.nixlore.dev>
-References: <247119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mbedtls: 3.4.0 -> 3.4.1, mbedtls_2: 2.28.3 -> 2.28.4
+Date: Fri, 04 Aug 2023 23:31:09 +0000
+Message-ID: <247072.c1666272817@nixpkgs.nixlore.dev>
+In-Reply-To: <247072@nixpkgs.nixlore.dev>
+References: <247072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247119#pullrequestreview-1563637708
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247072#issuecomment-1666272817
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ofborg build dolphin-emu
 
--next sounds fine to me, but obviously defer to @vcunat.
-
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Fails for me on macos 10.15, but it's a `unable to execute command: posix_spawn failed: Argument list too long` error so could be system specific.
