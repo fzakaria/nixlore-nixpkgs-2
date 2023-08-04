@@ -1,22 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram
-Date: Fri, 04 Aug 2023 15:29:23 +0000
-Message-ID: <247095.rc1284566907@nixpkgs.nixlore.dev>
-In-Reply-To: <247095.rc1284262028@nixpkgs.nixlore.dev>
-References: <247095@nixpkgs.nixlore.dev> <247095.rc1284262028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caprine-bin: 2.55.5 -> 2.58.0
+Date: Fri, 04 Aug 2023 15:30:59 +0000
+Message-ID: <247110.r1563111557@nixpkgs.nixlore.dev>
+In-Reply-To: <247110@nixpkgs.nixlore.dev>
+References: <247110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247095#discussion_r1284566907
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247110#pullrequestreview-1563111557
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
-> @@ -47,6 +47,7 @@
->    firebase-tools = "firebase";
->    fkill-cli = "fkill";
->    fleek-cli = "fleek";
-> +  flood = "flood";
+Approved.
 
-making a pr
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
