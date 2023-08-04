@@ -1,47 +1,44 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 23.05 KDE installer reboots after a period of inactivity
-Date: Fri, 04 Aug 2023 22:40:42 +0000
-Message-ID: <247238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.aioslimproto: improve the derivation
+Date: Fri, 04 Aug 2023 22:42:29 +0000
+Message-ID: <247239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247238
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247239
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After 20-30 minutes, the installer reboots itself. I think KDE is trying to sleep the system but there are hardware issues that cause it to fail and reboot instead. I'm not sure the installer should try to sleep the system (distinct from sleeping the monitors) if this is a problem that can happen, as it may bork long-running commands in attempt to rescue a system and degrade said system even further.
+1. Grab patch to unpin setuptools version.
+2. Explicitly add wheel as a build dependency.
+3. Add pytest-asyncio, as the project uses it.
+4. Enable a test that now passes.
+5. Update the supported Python version to 3.10+.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Boot the NixOS 23.05 KDE installer
-2. Wait a while
-3. Kaboom
+Extracted from the original version and required by https://github.com/NixOS/nixpkgs/pull/245509.
 
-### Expected behavior
-I expect the installation media to not spontaneously reboot itself
+## Things done
 
-### Additional context
-The particular hardware I was on when I experienced this is a Minisforum UM790 Pro
-
-### Notify maintainers
-
-@tie, @ners, @vlinkz (sorry if any of these pings are inappropriate, these were scraped from git history)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.42, NixOS, 23.05 (Stoat), 23.05.2478.bd836ac5e5a7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-23.05.2478.bd836ac5e5a7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-`nixos-plasma5-23.05.2478.bd836ac5e5a7-x86_64-linux.iso`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247238
+GitHub: https://github.com/NixOS/nixpkgs/pull/247239
+base-commit: 5767e7b931f2e6ee7f582d564b8665095c059f3b
