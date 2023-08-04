@@ -1,25 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: add hyprlandSupport feature flag
-Date: Fri, 04 Aug 2023 02:18:40 +0000
-Message-ID: <247021.rc1283904401@nixpkgs.nixlore.dev>
-In-Reply-To: <247021.rc1283870387@nixpkgs.nixlore.dev>
-References: <247021@nixpkgs.nixlore.dev> <247021.rc1283870387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add `meta.mainProgram`
+Date: Fri, 04 Aug 2023 02:20:21 +0000
+Message-ID: <247049.r1562084173@nixpkgs.nixlore.dev>
+In-Reply-To: <247049@nixpkgs.nixlore.dev>
+References: <247049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247021#discussion_r1283904401
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247049#pullrequestreview-1562084173
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-> @@ -65,6 +66,12 @@ stdenv.mkDerivation rec {
->      )
->    '';
->  
-> +  # Patch for workspaces support in wlr/workspaces
-> +  # See https://wiki.hyprland.org/Useful-Utilities/Status-Bars/#waybar
-> +  postPatch = lib.optionalString hyprlandSupport ''
-> +    sed -i -e 's/zext_workspace_handle_v1_activate(workspace_handle_);/const std::string command = "hyprctl dispatch workspace " + name_;\n\tsystem(command.c_str());/g' src/modules/wlr/workspace_manager.cpp
+Changes requested.
 
-Alright, that makes more sense. Thanks for the clarity. I was thinking about it a bit more since my comment and that was something that popped into my head.
+Add the `Related PR: https://github.com/NixOS/nixpkgs/pull/246386` to the body of PR.
