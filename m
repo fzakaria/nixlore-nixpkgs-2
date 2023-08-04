@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qt: include qttranslations properly
-Date: Fri, 04 Aug 2023 05:30:01 +0000
-Message-ID: <246022.c1665034400@nixpkgs.nixlore.dev>
-In-Reply-To: <246022@nixpkgs.nixlore.dev>
-References: <246022@nixpkgs.nixlore.dev>
+Date: Fri, 04 Aug 2023 05:43:19 +0000
+Message-ID: <246022.rc1284002733@nixpkgs.nixlore.dev>
+In-Reply-To: <246022.patch.0597d865ef4f@nixpkgs.nixlore.dev>
+References: <246022@nixpkgs.nixlore.dev> <246022.patch.0597d865ef4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246022#issuecomment-1665034400
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246022#discussion_r1284002733
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it needs qttools to actually generate the final files.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qttranslations.nix b/pkgs/development/libraries/qt-6/modules/qttranslations.nix
+> @@ -5,4 +5,10 @@
+> [...]
+>    pname = "qttranslations";
+>    qtInputs = [ qttools ];
+> +  outputs = [ "out" ];
+> +
+> +  # FIXME: this should probably be lifted into qtModule
+> +  postFixup = ''
+> +    rm -rf $out/nix-support
+> +  '';
+
+What's this for?
