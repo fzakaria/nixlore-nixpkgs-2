@@ -1,13 +1,13 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
-Date: Fri, 04 Aug 2023 14:42:37 +0000
-Message-ID: <247042.rc1284515504@nixpkgs.nixlore.dev>
+Date: Fri, 04 Aug 2023 14:43:56 +0000
+Message-ID: <247042.rc1284516874@nixpkgs.nixlore.dev>
 In-Reply-To: <247042.rc1284339924@nixpkgs.nixlore.dev>
 References: <247042@nixpkgs.nixlore.dev> <247042.rc1284339924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#discussion_r1284515504
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#discussion_r1284516874
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  major = "12.5";
 > +  version = "${major}a15";
 
-Fair. Updates are released fairly infrequently; but i'll look into it to figure out whether it's possible.
+I'm not saying that this should happen now, nor that it is feasible.
