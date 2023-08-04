@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] linuxPackages.{rtl8812au,rtl88x2bu}: update to latest
-Date: Fri, 04 Aug 2023 09:03:23 +0000
-Message-ID: <246273.merged.1691139803@nixpkgs.nixlore.dev>
-In-Reply-To: <246273@nixpkgs.nixlore.dev>
-References: <246273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden: 1.29.0 -> 1.29.1
+Date: Fri, 04 Aug 2023 09:19:53 +0000
+Message-ID: <246510.r1562502881@nixpkgs.nixlore.dev>
+In-Reply-To: <246510@nixpkgs.nixlore.dev>
+References: <246510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246273
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246510#pullrequestreview-1562502881
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as b5fec0f26cd8bee6918fc697f326a3669e109d46.
+This seems to work fine for me on x86_64 NixOS 23.05, but I did not test on master.
