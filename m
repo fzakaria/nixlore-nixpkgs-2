@@ -1,19 +1,19 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: support for darwin
-Date: Thu, 03 Aug 2023 18:20:41 +0000
-Message-ID: <240092.r1561635183@nixpkgs.nixlore.dev>
-In-Reply-To: <240092@nixpkgs.nixlore.dev>
-References: <240092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add GlamorousToolkit package
+Date: Fri, 04 Aug 2023 20:24:43 +0000
+Message-ID: <240139.rc1284820596@nixpkgs.nixlore.dev>
+In-Reply-To: <240139.patch.f64231965061@nixpkgs.nixlore.dev>
+References: <240139@nixpkgs.nixlore.dev> <240139.patch.f64231965061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240092#pullrequestreview-1561635183
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240139#discussion_r1284820596
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/glamoroustoolkit/default.nix b/pkgs/development/tools/glamoroustoolkit/default.nix
+> @@ -0,0 +1,80 @@
+> +{ stdenv, lib, makeWrapper, fetchzip, pkgs, xorg }:
 
-Lgtm, sorry  for taking so long.
-
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+Never use pkgs or xorg
