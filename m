@@ -1,30 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.mat2: add meta.mainProgram
-Date: Fri, 04 Aug 2023 19:49:03 +0000
-Message-ID: <247189.patch.161bf188f699@nixpkgs.nixlore.dev>
-In-Reply-To: <247189@nixpkgs.nixlore.dev>
-References: <247189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bc-detect-secrets: 1.4.29 -> 1.4.30
+Date: Fri, 04 Aug 2023 19:52:18 +0000
+Message-ID: <247177.c1666103063@nixpkgs.nixlore.dev>
+In-Reply-To: <247177@nixpkgs.nixlore.dev>
+References: <247177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247189/commits/161bf188f699612cc1c0d45e250d7cad6cc74105
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247177#issuecomment-1666103063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mat2/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 247177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-index 0346ba1074b2..97b9090cc250 100644
---- a/pkgs/development/python-modules/mat2/default.nix
-+++ b/pkgs/development/python-modules/mat2/default.nix
-@@ -97,6 +97,7 @@ buildPythonPackage rec {
-     homepage = "https://0xacab.org/jvoisin/mat2";
-     changelog = "https://0xacab.org/jvoisin/mat2/-/blob/${version}/CHANGELOG.md";
-     license = licenses.lgpl3Plus;
-+    mainProgram = "mat2";
-     maintainers = with maintainers; [ dotlambda ];
-   };
- }
+  6 packages built:
+
+- checkov
+- checkov.dist
+- python310Packages.bc-detect-secrets
+- python310Packages.bc-detect-secrets.dist
+- python311Packages.bc-detect-secrets
+- python311Packages.bc-detect-secrets.dist
