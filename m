@@ -1,18 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: Correct versioning flags in build
-Date: Fri, 04 Aug 2023 13:53:17 +0000
-Message-ID: <244077.r1562921087@nixpkgs.nixlore.dev>
-In-Reply-To: <244077@nixpkgs.nixlore.dev>
-References: <244077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miriway: unstable-2023-04-25 -> unstable-2023-07-27
+Date: Fri, 04 Aug 2023 16:10:20 +0000
+Message-ID: <244136.c1665860347@nixpkgs.nixlore.dev>
+In-Reply-To: <244136@nixpkgs.nixlore.dev>
+References: <244136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244077#pullrequestreview-1562921087
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244136#issuecomment-1665860347
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks.
-Small suggestion
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2498
