@@ -1,17 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beluga: 1.0 -> 1.1
-Date: Fri, 04 Aug 2023 14:17:43 +0000
-Message-ID: <246823.c1665685442@nixpkgs.nixlore.dev>
-In-Reply-To: <246823@nixpkgs.nixlore.dev>
-References: <246823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
+Date: Fri, 04 Aug 2023 14:19:10 +0000
+Message-ID: <247042.rc1284484445@nixpkgs.nixlore.dev>
+In-Reply-To: <247042.rc1284339924@nixpkgs.nixlore.dev>
+References: <247042@nixpkgs.nixlore.dev> <247042.rc1284339924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246823#issuecomment-1665685442
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#discussion_r1284484445
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like it - the 1.1 release now shows as having been released only 12 hrs ago.  Looking at the commit  [eb9f3ce2e](https://github.com/Beluga-lang/Beluga/commit/eb9f3ce2ee2569994b423e00083463aeb7ec2586) associated with the new 1.1 tag, it looks like the original tag wasn't satisfactory for an OPAM release?
+> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +, blackmagicDesktopVideo
+> +, kernel
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "decklink";
+> +  major = "12.5";
+> +  version = "${major}a15";
 
-I can complain at them if you like.
+oh, TIL. thanks for the pointer.
