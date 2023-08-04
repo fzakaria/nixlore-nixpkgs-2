@@ -1,40 +1,36 @@
-From: "zestsystem" <zestsystem@users.noreply.github.com>
+From: "zestsystem" <mikeyim@unitetheculture.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] turso-cli: init at 0.79.0
-Date: Fri, 04 Aug 2023 23:12:24 +0000
-Message-ID: <247244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add zestsystem to maintainer list
+Date: Fri, 04 Aug 2023 23:12:25 +0000
+Message-ID: <247244.patch.0f41df557280@nixpkgs.nixlore.dev>
+In-Reply-To: <247244@nixpkgs.nixlore.dev>
+References: <247244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247244/commits/0f41df55728037b98a79e505ce6e0499d93ec0d1
 X-GitHub-Login: zestsystem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-For `turso dev` command to work the following PR for sqld should be merged:
-https://github.com/NixOS/nixpkgs/pull/246426
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+alphabetically sort attributes
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247244
-base-commit: 48377a1934063d63930524b250604103e246d863
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8a468301ea5d..0c08251e9a29 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18714,6 +18714,12 @@
+     github = "zeri42";
+     githubId = 68825133;
+   };
++  zestsystem = {
++    email = "mk337337@gmail.com";
++    github = "zestsystem";
++    githubId = 39456023;
++    name = "Mike Yim";
++  };
+   zfnmxt = {
+     name = "zfnmxt";
+     email = "zfnmxt@zfnmxt.com";
