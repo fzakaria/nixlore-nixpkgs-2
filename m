@@ -1,42 +1,141 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] altserver-linux: cleanup and rename from alt-server / AltServer-Linux
-Date: Fri, 04 Aug 2023 21:44:16 +0000
-Message-ID: <247229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] altserver-linux: rename from alt-server / AltServer-Linux
+Date: Fri, 04 Aug 2023 21:44:17 +0000
+Message-ID: <247229.patch.3f8cf9b158be@nixpkgs.nixlore.dev>
+In-Reply-To: <247229@nixpkgs.nixlore.dev>
+References: <247229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247229/commits/3f8cf9b158bebc00480a660d04810c9516955c86
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+- Make pname all lowercase—do not transform AltServer -> alt-server, but
+  to altserver as the name already has hyphens elsewhere, and many other
+  packages (including the example in nixpkgs manual) do this
+- Change variable and dir names to match pname as deviation seems
+  unnecessary here and only leads to confusion; this project is also a
+  variation on AltServer-Windows, so keeping the “-linux” seems
+  warranted
 
-See individual commits for details. I’m pretty :man_shrugging: on `altserver-linux` vs. `alt-server-linux`.
+From https://nixos.org/manual/nixpkgs/unstable/#sec-package-naming:
 
-## Things done
-
-I have *only* tested that it execs and shows help.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+> The pname and the version attribute must not contain uppercase letters
+> e.g., "mplayer" instead of “MPlayer”`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247229
-base-commit: 771ed6de4e93a7b394103aa2e433641df479442f
+ pkgs/tools/misc/alt-server/default.nix      | 41 ---------------------
+ pkgs/tools/misc/altserver-linux/default.nix | 41 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 3 files changed, 42 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/tools/misc/alt-server/default.nix
+ create mode 100644 pkgs/tools/misc/altserver-linux/default.nix
+
+diff --git a/pkgs/tools/misc/alt-server/default.nix b/pkgs/tools/misc/alt-server/default.nix
+deleted file mode 100644
+index 5a9de8cf3be3..000000000000
+--- a/pkgs/tools/misc/alt-server/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{ stdenv
+-, fetchurl
+-, lib
+-, autoPatchelfHook
+-, avahi-compat
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "AltServer-Linux";
+-  version = "0.0.5";
+-
+-  src = fetchurl {
+-    url = "https://github.com/NyaMisty/AltServer-Linux/releases/download/v${finalAttrs.version}/AltServer-x86_64";
+-    hash = "sha256-C+fDrcaewRd6FQMrO443xdDk/vtHycQ5zWLCOLPqF/s=";
+-  };
+-
+-  buildInputs = [
+-    avahi-compat
+-  ];
+-
+-  dontUnpack = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp $src $out/bin/alt-server
+-    chmod u+rx $out/bin/alt-server
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/NyaMisty/AltServer-Linux";
+-    description = "AltServer for AltStore, but on-device. Requires root privileges as well as running a custom anisette server currently.";
+-    license = licenses.agpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ max-amb ];
+-  };
+-})
+-
+diff --git a/pkgs/tools/misc/altserver-linux/default.nix b/pkgs/tools/misc/altserver-linux/default.nix
+new file mode 100644
+index 000000000000..fb689d745e93
+--- /dev/null
++++ b/pkgs/tools/misc/altserver-linux/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv
++, fetchurl
++, lib
++, autoPatchelfHook
++, avahi-compat
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "altserver-linux";
++  version = "0.0.5";
++
++  src = fetchurl {
++    url = "https://github.com/NyaMisty/AltServer-Linux/releases/download/v${finalAttrs.version}/AltServer-x86_64";
++    hash = "sha256-C+fDrcaewRd6FQMrO443xdDk/vtHycQ5zWLCOLPqF/s=";
++  };
++
++  buildInputs = [
++    avahi-compat
++  ];
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp $src $out/bin/alt-server
++    chmod u+rx $out/bin/alt-server
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/NyaMisty/AltServer-Linux";
++    description = "AltServer for AltStore, but on-device. Requires root privileges as well as running a custom anisette server currently.";
++    license = licenses.agpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ max-amb ];
++  };
++})
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23af6b6182af..1f9875b8d0d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -262,7 +262,7 @@ with pkgs;
+ 
+   alterx = callPackage ../tools/security/alterx { };
+ 
+-  alt-server = callPackage ../tools/misc/alt-server { };
++  altserver-linux = callPackage ../tools/misc/altserver-linux { };
+ 
+   asciicam = callPackage ../applications/video/asciicam { };
+ 
