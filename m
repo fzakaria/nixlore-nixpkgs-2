@@ -1,40 +1,37 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] GNOME updates 2023-08-05
-Date: Fri, 04 Aug 2023 16:06:26 +0000
-Message-ID: <247134@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_gnome.gnome-software:_44.3_=E2=86=92_44.4?=
+Date: Fri, 04 Aug 2023 16:06:27 +0000
+Message-ID: <247134.patch.a323ed3d15a0@nixpkgs.nixlore.dev>
+In-Reply-To: <247134@nixpkgs.nixlore.dev>
+References: <247134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247134/commits/a323ed3d15a0542dfa7e240da3dbb5f38ed83855
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Skipped a gitg update because I ran into https://gitlab.gnome.org/GNOME/gitg/-/issues/391
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/gnome-software/-/compare/44.3...44.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247134
-base-commit: a3f9ce2a8e2520f4f02406b5e0ea170755d27359
+ pkgs/desktops/gnome/core/gnome-software/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-software/default.nix b/pkgs/desktops/gnome/core/gnome-software/default.nix
+index bee1f9e86db5..99ab7e4d5ca2 100644
+--- a/pkgs/desktops/gnome/core/gnome-software/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-software/default.nix
+@@ -45,11 +45,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-software";
+-  version = "44.3";
++  version = "44.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-software/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "Mlq7ciyrILaqZ/FY6i/y6omYMMoKiD4kWU2d74X9FiI=";
++    sha256 = "i1N2fvbMVKLbWI7xxZJoOLDWe42bIRc95ROc0PvSgJU=";
+   };
+ 
+   patches = [
