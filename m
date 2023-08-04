@@ -1,15 +1,27 @@
 From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jenkinsapi: fix failing build
-Date: Fri, 04 Aug 2023 19:55:29 +0000
-Message-ID: <245913.c1666108144@nixpkgs.nixlore.dev>
-In-Reply-To: <245913@nixpkgs.nixlore.dev>
-References: <245913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages.autoAddOpenGLRunpathHook: fix to skip unsupported
+Date: Fri, 04 Aug 2023 19:56:20 +0000
+Message-ID: <245789.rc1284802780@nixpkgs.nixlore.dev>
+In-Reply-To: <245789.rc1276840121@nixpkgs.nixlore.dev>
+References: <245789@nixpkgs.nixlore.dev> <245789.rc1276840121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245913#issuecomment-1666108144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245789#discussion_r1284802780
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium Thank you. I added a `pythonImportsCheck`.
+> diff --git a/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh b/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh
+> @@ -1,14 +1,33 @@
+> [...]
+> +    return 1
+> +  }
+> +
+> +  local openGLRunpathLibs=(${openGLRunpathLibs[*]-libcuda.so libnvidia-ml.so})
+> +  local outputPaths=($(for o in $(getAllOutputNames); do echo "${!o}"; done))
+> +  find "${outputPaths[@]}" -type f -executable -print0 | while IFS= read -rd "" f; do
+> +    if isELF "$f"; then
+> +      if containsAny "$(patchelf --print-needed "$f" 2>/dev/null || :)" "${openGLRunpathLibs[@]}"; then
+
+Ok. I'll change it to only do that.
