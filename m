@@ -1,15 +1,17 @@
-From: "misaka4a92" <misaka4a92@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R Package httpgd not working
-Date: Fri, 04 Aug 2023 06:29:42 +0000
-Message-ID: <246953.c1665081209@nixpkgs.nixlore.dev>
-In-Reply-To: <246953@nixpkgs.nixlore.dev>
-References: <246953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millet: 0.12.8 -> 0.12.9
+Date: Fri, 04 Aug 2023 06:43:53 +0000
+Message-ID: <246914.r1562271071@nixpkgs.nixlore.dev>
+In-Reply-To: <246914@nixpkgs.nixlore.dev>
+References: <246914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246953#issuecomment-1665081209
-X-GitHub-Login: misaka4a92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246914#pullrequestreview-1562271071
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And thank you for your patience!
+Approved.
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
