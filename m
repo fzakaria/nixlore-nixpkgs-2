@@ -1,19 +1,20 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atlauncher: 3.4.28.1 -> 3.4.30.0
-Date: Thu, 03 Aug 2023 11:36:33 +0000
-Message-ID: <244855.r1560895802@nixpkgs.nixlore.dev>
-In-Reply-To: <244855@nixpkgs.nixlore.dev>
-References: <244855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
+Date: Fri, 04 Aug 2023 00:03:15 +0000
+Message-ID: <244941.rc1283830516@nixpkgs.nixlore.dev>
+In-Reply-To: <244941.patch.abe468822f04@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev> <244941.patch.abe468822f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244855#pullrequestreview-1560895802
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1283830516
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+> @@ -1,998 +1,196 @@
+>  { config, lib, pkgs, ... }:
+> -
 
-Unfortunate middle commit to `3.4.29.1` but I think it's fine. Other than that, things look good and seem to be running well on my system along with all the checks passing.
-
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+Nit: this is a needless formatting change.
