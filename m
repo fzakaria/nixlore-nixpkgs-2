@@ -1,19 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtorrent: 0.9.8+date=2021-08-07 -> 0.9.8+date=2022-06-20
-Date: Fri, 04 Aug 2023 08:05:35 +0000
-Message-ID: <247086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtorrent: 0.9.8+date=2021-08-07 -> 0.9.8+date=2022-06-20
+Date: Fri, 04 Aug 2023 08:05:36 +0000
+Message-ID: <247086.patch.0ca93ef0e61a@nixpkgs.nixlore.dev>
+In-Reply-To: <247086@nixpkgs.nixlore.dev>
+References: <247086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247086/commits/0ca93ef0e61a521ba7968b7560dd2ec4412644e3
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change on current `master` `rtorrent` crashes at start as:
-````
+Pull in _FORTIFY_SOURCE=3 stack smashing fix. Without the change on
+current `master` `rtorrent` crashes at start as:
+
 *** buffer overflow detected ***: terminated
-__pthread_kill_implementation (threadid=<optimized out>, signo=signo@entry=6, no_tid=no_tid@entry=0) at pthread_kill.c:44
+                                                                                        __pthread_kill_implementation (threadid=<optimized out>, signo=signo@entry=6, no_tid=no_tid@entry=0) at pthread_kill.c:44
 44      pthread_kill.c: No such file or directory.
 (gdb) bt
     #0  __pthread_kill_implementation (threadid=<optimized out>, signo=signo@entry=6, no_tid=no_tid@entry=0) at pthread_kill.c:44
@@ -28,31 +31,28 @@ __pthread_kill_implementation (threadid=<optimized out>, signo=signo@entry=6, no
     #9  0x000000000044b524 in core::DownloadStore::enable(bool) ()
     #10 0x00000000004b1f7b in Control::initialize() ()
     #11 0x000000000043000b in main ()
-````
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247086
-base-commit: 3a50cf5709775d98b097c12059d31ecc1255bcc3
+ .../networking/p2p/rakshasa-rtorrent/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix b/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
+index a6f59374db88..c454c3ad2053 100644
+--- a/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
++++ b/pkgs/applications/networking/p2p/rakshasa-rtorrent/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rakshasa-rtorrent";
+-  version = "0.9.8+date=2021-08-07";
++  version = "0.9.8+date=2022-06-20";
+ 
+   src = fetchFromGitHub {
+     owner = "rakshasa";
+     repo = "rtorrent";
+-    rev = "a6bc99bb821d86b3b0633552db3fbd0a22497657";
+-    hash = "sha256-HTwAs8dfZVXfLRNiT6QpjKGnuahHfoMfYWqdKkedUL0=";
++    rev = "92bec88d0904bfb31c808085c2fd0f22d0ec8db7";
++    hash = "sha256-er7UdIb+flhq0ye76UmomgfHV2ZSBROpXmfrNDHwTWw=";
+   };
+ 
+   passthru = {
