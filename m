@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] `lib.path.subpath.components`: init
-Date: Fri, 04 Aug 2023 15:05:30 +0000
-Message-ID: <242695.rc1284539563@nixpkgs.nixlore.dev>
+Date: Fri, 04 Aug 2023 15:10:35 +0000
+Message-ID: <242695.rc1284544748@nixpkgs.nixlore.dev>
 In-Reply-To: <242695.rc1270500431@nixpkgs.nixlore.dev>
 References: <242695@nixpkgs.nixlore.dev> <242695.rc1270500431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242695#discussion_r1284539563
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242695#discussion_r1284544748
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  Type:
 > +    subpath.components :: String -> [ String ]
 
-I guess the b1/b2 distinction was a distraction. a/b2 is the one that's the problem: the list type is not a list, so it shouldn't use the notation of the list literal.
+Ah I get it now, if both list values and types use the same syntax it's ambiguous and confusing. `[ x ]` could either be a single-value list with the element `x`, or if `x` is a type the type of a list of `x`'s. In comparison `[ x y ]` can only be one.
+
+So using `List x` for the type and `[ ... ]` for values disambiguates them better
