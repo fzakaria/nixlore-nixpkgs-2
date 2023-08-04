@@ -1,40 +1,36 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.ROracle: add dependency
-Date: Fri, 04 Aug 2023 04:25:46 +0000
-Message-ID: <247068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.ROracle: add dependency
+Date: Fri, 04 Aug 2023 04:25:47 +0000
+Message-ID: <247068.patch.95f039acd789@nixpkgs.nixlore.dev>
+In-Reply-To: <247068@nixpkgs.nixlore.dev>
+References: <247068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247068/commits/95f039acd789a5381ddf403191d835f27f2a7c3f
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add missing dependency on oracle-instantclient. Resolves #246479.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247068
-base-commit: 1217b7fdb736daf5c83c86386310f2342f375308
+ pkgs/development/r-modules/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index ad76b9750410..c32daf4d085d 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1281,6 +1281,13 @@ let
+       '';
+     });
+ 
++    ROracle = old.ROracle.overrideAttrs (attrs: {
++      configureFlags = [
++        "--with-oci-lib=${pkgs.oracle-instantclient.lib}/lib"
++        "--with-oci-inc=${pkgs.oracle-instantclient.dev}/include"
++      ];
++    });
++
+     sparklyr = old.sparklyr.overrideAttrs (attrs: {
+       # Pyspark's spark is full featured and better maintained than pkgs.spark
+       preConfigure = ''
