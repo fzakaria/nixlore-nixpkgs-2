@@ -1,51 +1,59 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "mawis" <mawis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 12.5.1 -> 12.5.2
-Date: Fri, 04 Aug 2023 12:11:01 +0000
-Message-ID: <247104.patch.de8c4c48bcc6@nixpkgs.nixlore.dev>
-In-Reply-To: <247104@nixpkgs.nixlore.dev>
-References: <247104@nixpkgs.nixlore.dev>
+Subject: Firefox changed the way the timeZone is returned
+Date: Fri, 04 Aug 2023 12:18:13 +0000
+Message-ID: <247105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247104/commits/de8c4c48bcc6c21faa096f9024106b5eb2fab184
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247105
+X-GitHub-Login: mawis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-browser-1252/
-(cherry picked from commit 95cd1bb632c498436e713bfa1f021bd9d006e21b)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Since I updated to NixOS 23.05 I noticed, that several Elm programmed sites were broken in Firefox. I finally now had the time to dig deeper in that and I found the underlying problem: The way the timezone is returned by Firefox has changed with NixOS 23.05. When running the command `Intl.DateTimeFormat().resolvedOptions().timeZone` in the Firefox console, up until NixOS 22.11 the returned value on my system was `Europe/Berlin`, but with NixOS 23.05 it's no just `CET`.
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 3ed322797fc2..ee31f79a5752 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -89,7 +89,7 @@ let
-   fteLibPath = lib.makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "12.5.1";
-+  version = "12.5.2";
- 
-   lang = "ALL";
- 
-@@ -101,7 +101,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      hash = "sha256-Kuq7ZNhaDl2nBcokWKm/XTIjJ8h4czEvwvsF2z3DzJ4=";
-+      hash = "sha256-Mm2/ianon+RtOJqmuZCl+2cPliKiJvIOZ+TyzJ8l5es=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -111,7 +111,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      hash = "sha256-WNIlwDNVUJyO5l33QxLwTn1knADXDzPvgG279QeRXl8=";
-+      hash = "sha256-mouxVi/Y5duIQXHYd8WcIzLZEXs5FZAt20dFq4vHzso=";
-     };
-   };
- 
+I checked with Firefox on Ubuntu, MacOS and Windows. All still return `Europe/Berlin` in the current version of Firefox, so I think the problem has been introduced by NixOS and not by Firefox.
+
+This change breaks the (at least) the [`timezone-data`](https://package.elm-lang.org/packages/justinmimbs/timezone-data/latest/) package of the Elm ecosystem, as it is now returning a `TimeZone.error` instead of a `Time.Zone`.
+
+BTW: chromium on NixOS is still returning the expected value of `Europe/Berlin` on my system.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open Firefox
+2. Open the tools for web developers (Ctrl-Shift-I)
+3. Execute the following expression: `Intl.DateTimeFormat().resolvedOptions().timeZone`
+
+### Expected behavior
+Firefox should return the timezone as `Europe/Berlin` as it does on other platforms and as chromium does as well.
+
+### Screenshots
+
+Result on NixOS 23.05/Firefox 115 is:
+
+![grafik](https://github.com/NixOS/nixpkgs/assets/2042030/85f6efb2-0e97-45f4-a3b5-6e7261f4c432)
+
+Result on Windows 10 is:
+
+![grafik](https://github.com/NixOS/nixpkgs/assets/2042030/337969fd-f917-4b20-8395-2060c87508ff)
+
+### Notify maintainers
+@lovesegfault @hexa
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.41, NixOS, 23.05 (Stoat), 23.05.2385.48e82fe1b1c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05, old-22.05, unstable"`
+ - channels(matthias): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/247105
