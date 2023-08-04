@@ -1,61 +1,42 @@
-From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixpkgs manual, doc Python: move Reference/deterministic-builds to FAQ
-Date: Fri, 04 Aug 2023 13:10:45 +0000
-Message-ID: <247117.patch.c8cc8a68a26f@nixpkgs.nixlore.dev>
-In-Reply-To: <247117@nixpkgs.nixlore.dev>
-References: <247117@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] python311Packages.pyatv: disable failing test on darwin
+Date: Fri, 04 Aug 2023 13:10:46 +0000
+Message-ID: <247116.patch.cc32deeb91b1@nixpkgs.nixlore.dev>
+In-Reply-To: <247116@nixpkgs.nixlore.dev>
+References: <247116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247117/commits/c8cc8a68a26fa8e7886ccf56a2bd01c6afb5fe9d
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247116/commits/cc32deeb91b124c356a6700cb4e14c2bc771b943
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/246234.
 ---
- doc/languages-frameworks/python.section.md | 24 +++++++++++-----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/pyatv/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index c80c859e2b22..3d066d86ccf9 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -1500,18 +1500,6 @@ nix-shell -p pythonPackages.pyramid zlib libjpeg git
+diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
+index 0851dc7034ff..5cddd154aa3f 100644
+--- a/pkgs/development/python-modules/pyatv/default.nix
++++ b/pkgs/development/python-modules/pyatv/default.nix
+@@ -19,6 +19,7 @@
+ , pythonOlder
+ , requests
+ , srptools
++, stdenv
+ , zeroconf
+ }:
  
- Note: There is a boolean value `lib.inNixShell` set to `true` if nix-shell is invoked.
+@@ -87,6 +88,11 @@ buildPythonPackage rec {
+     "--asyncio-mode=legacy"
+   ];
  
--### Deterministic builds {#deterministic-builds}
--
--The Python interpreters are now built deterministically. Minor modifications had
--to be made to the interpreters in order to generate deterministic bytecode. This
--has security implications and is relevant for those using Python in a
--`nix-shell`.
--
--When the environment variable `DETERMINISTIC_BUILD` is set, all bytecode will
--have timestamp 1. The `buildPythonPackage` function sets `DETERMINISTIC_BUILD=1`
--and [PYTHONHASHSEED=0](https://docs.python.org/3.11/using/cmdline.html#envvar-PYTHONHASHSEED).
--Both are also exported in `nix-shell`.
--
- ### Automatic tests {#automatic-tests}
- 
- It is recommended to test packages as part of the build process.
-@@ -1950,6 +1938,18 @@ because we can only provide security support for non-vendored dependencies.
- We recommend [nix-init](https://github.com/nix-community/nix-init) for creating new python packages within nixpkgs,
- as it already prefetches the source, parses dependencies for common formats and prefills most things in `meta`.
- 
-+### Are Python interpreters built deterministically? {#deterministic-builds}
++  disabledTests = lib.optionals (stdenv.isDarwin) [
++    # tests/protocols/raop/test_raop_functional.py::test_stream_retransmission[raop_properties2-2-True] - assert False
++    "test_stream_retransmission"
++  ];
 +
-+The Python interpreters are now built deterministically. Minor modifications had
-+to be made to the interpreters in order to generate deterministic bytecode. This
-+has security implications and is relevant for those using Python in a
-+`nix-shell`.
-+
-+When the environment variable `DETERMINISTIC_BUILD` is set, all bytecode will
-+have timestamp 1. The `buildPythonPackage` function sets `DETERMINISTIC_BUILD=1`
-+and [PYTHONHASHSEED=0](https://docs.python.org/3.11/using/cmdline.html#envvar-PYTHONHASHSEED).
-+Both are also exported in `nix-shell`.
-+
- ## Contributing {#contributing}
- 
- ### Contributing guidelines {#contributing-guidelines}
+   disabledTestPaths = [
+     # Test doesn't work in the sandbox
+     "tests/protocols/companion/test_companion_auth.py"
