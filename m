@@ -1,43 +1,89 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python311Packages.pyatv: 0.13.2 -> 0.13.3
+Subject: [PATCH 2/6] nixpkgs manual, doc Python: move Reference/python-optional-dependencies to FAQ
 Date: Fri, 04 Aug 2023 13:10:43 +0000
-Message-ID: <247116.patch.286679f3022e@nixpkgs.nixlore.dev>
-In-Reply-To: <247116@nixpkgs.nixlore.dev>
-References: <247116@nixpkgs.nixlore.dev>
+Message-ID: <247117.patch.ad6c0958d08f@nixpkgs.nixlore.dev>
+In-Reply-To: <247117@nixpkgs.nixlore.dev>
+References: <247117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247116/commits/286679f3022e0585d1b832940796732d640e0f6d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247117/commits/ad6c0958d08f92d98963b846baeb149031a4e5b0
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/postlund/pyatv/compare/refs/tags/v0.13.2...v0.13.3
-
-Changelog: https://github.com/postlund/pyatv/blob/v0.13.3/CHANGES.md
+See https://github.com/NixOS/nixpkgs/issues/246234.
 ---
- pkgs/development/python-modules/pyatv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/languages-frameworks/python.section.md | 52 +++++++++++-----------
+ 1 file changed, 26 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
-index 4c1374373964..0851dc7034ff 100644
---- a/pkgs/development/python-modules/pyatv/default.nix
-+++ b/pkgs/development/python-modules/pyatv/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 7189298c761a..186cb64155bf 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1254,32 +1254,6 @@ This is particularly useful for numpy and scipy users who want to gain speed wit
+ Note that using simply `scipy = super.scipy.override { blas = super.pkgs.mkl; };` will likely result in
+ compilation issues, because scipy dependencies need to use the same blas implementation as well.
  
- buildPythonPackage rec {
-   pname = "pyatv";
--  version = "0.13.2";
-+  version = "0.13.3";
-   format = "setuptools";
+-#### Optional extra dependencies {#python-optional-dependencies}
+-
+-Some packages define optional dependencies for additional features. With
+-`setuptools` this is called `extras_require` and `flit` calls it
+-`extras-require`, while PEP 621 calls these `optional-dependencies`. A
+-method for supporting this is by declaring the extras of a package in its
+-`passthru`, e.g. in case of the package `dask`
+-
+-```nix
+-passthru.optional-dependencies = {
+-  complete = [ distributed ];
+-};
+-```
+-
+-and letting the package requiring the extra add the list to its dependencies
+-
+-```nix
+-propagatedBuildInputs = [
+-  ...
+-] ++ dask.optional-dependencies.complete;
+-```
+-
+-Note this method is preferred over adding parameters to builders, as that can
+-result in packages depending on different variants and thereby causing
+-collisions.
+-
+ #### `buildPythonApplication` function {#buildpythonapplication-function}
  
-   disabled = pythonOlder "3.7";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "postlund";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7jXxnZLruwNzYVOn3c+YlF2olwezwjpwXInDem44/vE=";
-+    hash = "sha256-lg7gsCB8zn+q+ZTkIoGkIls10xS7bp8Svd749a10bWA=";
-   };
+ The `buildPythonApplication` function is practically the same as
+@@ -1950,6 +1924,32 @@ let
+ in mypython
+ ```
  
-   postPatch = ''
++### How to add optional dependencies? {#python-optional-dependencies}
++
++Some packages define optional dependencies for additional features. With
++`setuptools` this is called `extras_require` and `flit` calls it
++`extras-require`, while PEP 621 calls these `optional-dependencies`. A
++method for supporting this is by declaring the extras of a package in its
++`passthru`, e.g. in case of the package `dask`
++
++```nix
++passthru.optional-dependencies = {
++  complete = [ distributed ];
++};
++```
++
++and letting the package requiring the extra add the list to its dependencies
++
++```nix
++propagatedBuildInputs = [
++  ...
++] ++ dask.optional-dependencies.complete;
++```
++
++Note this method is preferred over adding parameters to builders, as that can
++result in packages depending on different variants and thereby causing
++collisions.
++
+ ## Contributing {#contributing}
+ 
+ ### Contributing guidelines {#contributing-guidelines}
