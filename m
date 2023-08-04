@@ -1,40 +1,88 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "Nahum Shalman" <nahamu+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chrysalis: 0.12.0 -> 0.13.2
-Date: Fri, 04 Aug 2023 19:44:39 +0000
-Message-ID: <247183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chrysalis: 0.12.0 -> 0.13.2
+Date: Fri, 04 Aug 2023 19:44:40 +0000
+Message-ID: <247183.patch.c5cdffd40a12@nixpkgs.nixlore.dev>
+In-Reply-To: <247183@nixpkgs.nixlore.dev>
+References: <247183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247183/commits/c5cdffd40a1234440930cea75f580013bf0ee24b
 X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update chrysalis to 0.13.2.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/keyboardio/chrysalis/releases/tag/v0.13.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247183
-base-commit: e57875a2c484c93c97220b4b149e0147411e6f2e
+ pkgs/applications/misc/chrysalis/default.nix | 41 ++++++++++++--------
+ 1 file changed, 24 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
+index d5b35fc04ce4..f5c6da15bd99 100644
+--- a/pkgs/applications/misc/chrysalis/default.nix
++++ b/pkgs/applications/misc/chrysalis/default.nix
+@@ -2,34 +2,40 @@
+ 
+ let
+   pname = "chrysalis";
+-  version = "0.12.0";
+-in appimageTools.wrapAppImage rec {
++  version = "0.13.2";
+   name = "${pname}-${version}-binary";
+-
+-  src = appimageTools.extract {
+-    inherit name;
+-    src = fetchurl {
+-      url = "https://github.com/keyboardio/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
+-      sha256 = "sha256-sQoEO1UII4Gbp7UbHCCyejsd94lkBbi93TH325EamFc=";
+-    };
++  src = fetchurl {
++    url =
++      "https://github.com/keyboardio/${pname}/releases/download/v${version}/${pname}-${version}-x64.AppImage";
++    hash =
++      "sha512-WuItdQ/hDxbZZ3zulHI74NUkuYfesV/31rA1gPakCFgX2hpPrmKzwUez2vqt4N5qrGyphrR0bcelUatGZhOn5A==";
+   };
++  appimageContents = appimageTools.extract { inherit name src; };
++in appimageTools.wrapType2 rec {
++  inherit name pname src;
+ 
+   multiArch = false;
+-  extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [
+-    p.glib
+-  ];
++  extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [ p.glib ];
+ 
+   # Also expose the udev rules here, so it can be used as:
+   #   services.udev.packages = [ pkgs.chrysalis ];
+   # to allow non-root modifications to the keyboards.
+ 
+   extraInstallCommands = ''
+-    mv $out/bin/${name} $out/bin/${pname}
++    mv $out/bin/{${name},${pname}}
++
++    install -m 444 \
++      -D ${appimageContents}/usr/lib/chrysalis/resources/static/udev/60-kaleidoscope.rules \
++      -t $out/lib/udev/rules.d
++
++    install -m 444 \
++        -D ${appimageContents}/Chrysalis.desktop \
++        -t $out/share/applications
++    substituteInPlace \
++        $out/share/applications/Chrysalis.desktop \
++        --replace 'Exec=Chrysalis' 'Exec=${pname}'
+ 
+-    mkdir -p $out/lib/udev/rules.d
+-    ln -s \
+-      --target-directory=$out/lib/udev/rules.d \
+-      ${src}/resources/static/udev/60-kaleidoscope.rules
++    cp -r ${appimageContents}/usr/share/icons $out/share
+   '';
+ 
+   meta = with lib; {
+@@ -38,5 +44,6 @@ in appimageTools.wrapAppImage rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ aw ];
+     platforms = [ "x86_64-linux" ];
++    mainProgram = pname;
+   };
+ }
