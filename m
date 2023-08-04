@@ -1,34 +1,26 @@
-From: "Gytis Ivaskevicius" <me@gytis.io>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "lib.getExe: Do not make assumptions about the main program"
-Date: Fri, 04 Aug 2023 13:48:53 +0000
-Message-ID: <247120.patch.158a41c54871@nixpkgs.nixlore.dev>
-In-Reply-To: <247120@nixpkgs.nixlore.dev>
-References: <247120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add lib.getExe' function
+Date: Fri, 04 Aug 2023 13:59:21 +0000
+Message-ID: <247115.c1665656085@nixpkgs.nixlore.dev>
+In-Reply-To: <247115@nixpkgs.nixlore.dev>
+References: <247115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247120/commits/158a41c548719d26cd42905c5290f8a7abd65662
-X-GitHub-Login: gytis-ivaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247115#issuecomment-1665656085
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e6e16bc11843045aa95dbe1194f9bf0cbb083e0e.
----
- lib/meta.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+> Whenever stringifying derivation it results in bin output if it is available.
 
-diff --git a/lib/meta.nix b/lib/meta.nix
-index d32a37fe61d7..5fd55c4e90d6 100644
---- a/lib/meta.nix
-+++ b/lib/meta.nix
-@@ -144,9 +144,5 @@ rec {
-        => "/nix/store/am9ml4f4ywvivxnkiaqwr0hyxka1xjsf-mustache-go-1.3.0/bin/mustache"
-   */
-   getExe = x:
--    "${lib.getBin x}/bin/${x.meta.mainProgram or (
--      # This could be turned into an error when 23.05 is at end of life
--      lib.warn "getExe: Package ${lib.strings.escapeNixIdentifier x.meta.name or x.pname or x.name} does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, specify the full path to the program, such as \"\${lib.getBin foo}/bin/bar\"."
--      lib.getName x
--    )}";
-+    "${lib.getBin x}/bin/${x.meta.mainProgram or (lib.getName x)}";
- }
+I believe this is because `bin` is the first entry in `outputs`:
+https://github.com/NixOS/nixpkgs/blob/66aedfd010204949cb225cf749be08cb13ce1813/pkgs/desktops/plasma-5/oxygen.nix#L38
+
+```nix
+nix-repl> toString tzdata
+"/nix/store/hwdckdgh3y73qravhmx7dmkv825zbipi-tzdata-2023c"
+
+nix-repl> tzdata ? bin
+true
+```
