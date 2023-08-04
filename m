@@ -1,27 +1,34 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] File set combinators base: `lib.fileset.toSource`
-Date: Fri, 04 Aug 2023 21:34:51 +0000
-Message-ID: <245623.rc1284863843@nixpkgs.nixlore.dev>
-In-Reply-To: <245623.rc1283631084@nixpkgs.nixlore.dev>
-References: <245623@nixpkgs.nixlore.dev> <245623.rc1283631084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: use stdenv libc++ on Darwin
+Date: Fri, 04 Aug 2023 21:59:40 +0000
+Message-ID: <245641.rc1284875717@nixpkgs.nixlore.dev>
+In-Reply-To: <245641.patch.efdf4e9d1f05@nixpkgs.nixlore.dev>
+References: <245641@nixpkgs.nixlore.dev> <245641.patch.efdf4e9d1f05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#discussion_r1284863843
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245641#discussion_r1284875717
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
+> @@ -27,6 +32,15 @@ let
 > [...]
-> +    echo "$result"
-> +}
-> +
-> +expectTree() {
-> +    local fileset=$1
-> +    local expectedTree=$2
-> +    storePath=$(expectSuccess "toSource { root = ./.; fileset = $fileset; }" '.*' | crudeUnquoteJSON)
-> +    actualTree=$(cd "$storePath"; find)
+> +          libcxx = pkgs.llvmPackages.libcxx;
+> +          extraPackages = [
+> +            pkgs.llvmPackages.libcxxabi
+> +            (pkgs.llvmPackages_15.compiler-rt.override {
+> +              inherit (pkgs.llvmPackages) libcxxabi;
+> +            })
+> +          ];
+>          }
 
-Now done in https://github.com/NixOS/nixpkgs/pull/245623/commits/3020c8bfa45b012b253809163d7af003cb509364
+Now that `llvmPackages_15` is repeated twice, can we turn this into a function, something like:
+```
+if pkgs.stdenv.isDarwin then
+  # Comments here
+  let makeSwiftClang = stdenvLLVM: targetLLVM:
+      ...
+  in
+  makeSwiftClang pkgs.llvmPackages llvmPackages_15
