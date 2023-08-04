@@ -1,44 +1,39 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.gssapi: support cross compilation
-Date: Fri, 04 Aug 2023 00:16:53 +0000
-Message-ID: <247048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.gssapi: support cross compilation
+Date: Fri, 04 Aug 2023 00:16:54 +0000
+Message-ID: <247048.patch.540ff38c9cb4@nixpkgs.nixlore.dev>
+In-Reply-To: <247048@nixpkgs.nixlore.dev>
+References: <247048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247048/commits/540ff38c9cb4cd26ea7e6d1c358906caa487cd2a
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+`GSSAPI_SUPPORT_DETECT` defaults to true and instructs setup.py to
+perform a sanity check before enabling each gss extension. that sanity
+check is to `dlopen` the dependency, which fails for cross compilation.
 
-`GSSAPI_SUPPORT_DETECT` defaults to true and instructs setup.py to perform a sanity check before enabling each gss extension. that sanity check is to `dlopen` the dependency, which fails for cross compilation.
-
-setting `GSSAPI_SUPPORT_DETECT=false` enables all extensions, it simply bypasses the `dlopen` check.
-
-ran `nix-path -r` to ensure no lingering build dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+setting `GSSAPI_SUPPORT_DETECT=false` enables all extensions, it simply
+bypasses the `dlopen` check.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247048
-base-commit: 6dd8d1ffc7e24340c02ca89bbddc3b24b192352a
+ pkgs/development/python-modules/gssapi/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
+index 9b41e272b90a..30619532a4a5 100644
+--- a/pkgs/development/python-modules/gssapi/default.nix
++++ b/pkgs/development/python-modules/gssapi/default.nix
+@@ -33,6 +33,10 @@ buildPythonPackage rec {
+       --replace 'get_output(f"{kc} gssapi --prefix")' '"${lib.getDev krb5}"'
+   '';
+ 
++  env = lib.optionalAttrs (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) {
++    GSSAPI_SUPPORT_DETECT = "false";
++  };
++
+   nativeBuildInputs = [
+     cython
+     krb5
