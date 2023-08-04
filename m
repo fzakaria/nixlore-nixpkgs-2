@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] markdownlint-cli: use buildNpmPackage
-Date: Fri, 04 Aug 2023 21:16:29 +0000
-Message-ID: <246155.rc1284854675@nixpkgs.nixlore.dev>
-In-Reply-To: <246155.patch.b26ab04e7f72@nixpkgs.nixlore.dev>
-References: <246155@nixpkgs.nixlore.dev> <246155.patch.b26ab04e7f72@nixpkgs.nixlore.dev>
+Date: Fri, 04 Aug 2023 22:41:45 +0000
+Message-ID: <246155.rc1284891507@nixpkgs.nixlore.dev>
+In-Reply-To: <246155.rc1284854675@nixpkgs.nixlore.dev>
+References: <246155@nixpkgs.nixlore.dev> <246155.rc1284854675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246155#discussion_r1284854675
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246155#discussion_r1284891507
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "markdownlint";
 > +    maintainers = with lib.maintainers; [ ambroisie ];
 
-@dotlambda do you want to add yourself to the maintainers list?
+No thanks. My only motivation for this PR is killing `nodePackages`.
