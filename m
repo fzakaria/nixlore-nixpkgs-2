@@ -1,50 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] guile: default to guile_3_0
-Date: Fri, 04 Aug 2023 11:35:28 +0000
-Message-ID: <247013.c1665465489@nixpkgs.nixlore.dev>
-In-Reply-To: <247013@nixpkgs.nixlore.dev>
-References: <247013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mandoc: manpath and makewhatis fixes
+Date: Fri, 04 Aug 2023 11:49:45 +0000
+Message-ID: <246923.rc1284327777@nixpkgs.nixlore.dev>
+In-Reply-To: <246923.rc1283021677@nixpkgs.nixlore.dev>
+References: <246923@nixpkgs.nixlore.dev> <246923.rc1283021677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247013#issuecomment-1665465489
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#discussion_r1284327777
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247013` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/misc/mandoc.nix b/nixos/modules/misc/mandoc.nix
+> @@ -36,28 +36,39 @@ in {
+> [...]
+>        # TODO(@sternenseemman): fix symlinked directories not getting indexed,
+>        # see: https://inbox.vuxu.org/mandoc-tech/20210906171231.GF83680@athene.usta.de/T/#e85f773c1781e3fef85562b2794f9cad7b2909a3c
+>        extraSetup = lib.mkIf config.documentation.man.generateCaches ''
+> -        ${makewhatis} -T utf8 ${
+> +        for man_path in ${
+>            lib.concatMapStringsSep " " (path:
+>              "$out/" + lib.escapeShellArg path
+>            ) cfg.manPath
 
-  2 packages marked as broken and skipped:
-
-- gnucash
-- pinentry-rofi
-
-  27 packages built:
-
-- akku
-- dico
-- fetch-scm
-- gnu-shepherd
-- guile
-- guile-cairo
-- guile-commonmark
-- guile-config
-- guile-fibers
-- guile-gcrypt
-- guile-git
-- guile-gnutls
-- guile-hall
-- guile-json
-- guile-lib
-- guile-ncurses
-- guile-opengl
-- guile-reader
-- guile-sdl2
-- guile-sqlite3
-- guile-ssh
-- guile.dev
-- guile.info
-- haunt
-- mcron
-- scheme-bytestructures
-- skribilo
+Then the shell substitution of `$out` would cease to work…
