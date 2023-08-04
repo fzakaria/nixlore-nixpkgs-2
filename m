@@ -1,41 +1,71 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python311Packages.zeroconf: 0.72.0 -> 0.74.0
+Subject: [PATCH 1/6] nixpkgs manual, doc Python: move Reference/Optimizations to FAQ
 Date: Fri, 04 Aug 2023 13:10:42 +0000
-Message-ID: <247116.patch.c0b216333a0d@nixpkgs.nixlore.dev>
-In-Reply-To: <247116@nixpkgs.nixlore.dev>
-References: <247116@nixpkgs.nixlore.dev>
+Message-ID: <247117.patch.6e61399ebab0@nixpkgs.nixlore.dev>
+In-Reply-To: <247117@nixpkgs.nixlore.dev>
+References: <247117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247116/commits/c0b216333a0d300e2d6d9dde2e3ef5f28cdc4918
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247117/commits/6e61399ebab0fb9c3ff5dc54688bf2957182e9f7
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.74.0
+See https://github.com/NixOS/nixpkgs/issues/246234.
 ---
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/languages-frameworks/python.section.md | 34 +++++++++++-----------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index 5265b9ae7a39..6cd8253cfc32 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index d171e8419188..7189298c761a 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1031,23 +1031,6 @@ Each interpreter has the following attributes:
+ - `executable`. Name of the interpreter executable, e.g. `python3.10`.
+ - `pkgs`. Set of Python packages for that specific interpreter. The package set can be modified by overriding the interpreter and passing `packageOverrides`.
  
- buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.72.0";
-+  version = "0.74.0";
-   format = "pyproject";
+-### Optimizations {#optimizations}
+-
+-The Python interpreters are by default not built with optimizations enabled, because
+-the builds are in that case not reproducible. To enable optimizations, override the
+-interpreter of interest, e.g using
+-
+-```
+-let
+-  pkgs = import ./. {};
+-  mypython = pkgs.python3.override {
+-    enableOptimizations = true;
+-    reproducibleBuild = false;
+-    self = mypython;
+-  };
+-in mypython
+-```
+-
+ ### Building packages and applications {#building-packages-and-applications}
  
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Km7qZEXp0Srzt7XAq9D/U8WI/7go81Lvgx3Xck24XDc=";
-+    hash = "sha256-0QmAq1+dRfRkomZgh4Q0YF20omQBDUTgGt8cP1L6cx0=";
-   };
+ Python libraries and applications that use `setuptools` or
+@@ -1950,6 +1933,23 @@ In a `setup.py` or `setup.cfg` it is common to declare dependencies:
+ * `install_requires` corresponds to `propagatedBuildInputs`
+ * `tests_require` corresponds to `nativeCheckInputs`
  
-   nativeBuildInputs = [
++### How to enable interpreter optimizations? {#optimizations}
++
++The Python interpreters are by default not built with optimizations enabled, because
++the builds are in that case not reproducible. To enable optimizations, override the
++interpreter of interest, e.g using
++
++```
++let
++  pkgs = import ./. {};
++  mypython = pkgs.python3.override {
++    enableOptimizations = true;
++    reproducibleBuild = false;
++    self = mypython;
++  };
++in mypython
++```
++
+ ## Contributing {#contributing}
+ 
+ ### Contributing guidelines {#contributing-guidelines}
