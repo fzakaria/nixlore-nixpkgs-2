@@ -1,89 +1,41 @@
-From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixpkgs manual, doc Python: move Reference/python-optional-dependencies to FAQ
-Date: Fri, 04 Aug 2023 13:10:43 +0000
-Message-ID: <247117.patch.ad6c0958d08f@nixpkgs.nixlore.dev>
-In-Reply-To: <247117@nixpkgs.nixlore.dev>
-References: <247117@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python311Packages.opower: 0.0.18 -> 0.0.20
+Date: Fri, 04 Aug 2023 13:10:44 +0000
+Message-ID: <247116.patch.99b8966c8dca@nixpkgs.nixlore.dev>
+In-Reply-To: <247116@nixpkgs.nixlore.dev>
+References: <247116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247117/commits/ad6c0958d08f92d98963b846baeb149031a4e5b0
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247116/commits/99b8966c8dcaf704dae48747e1edd5812ac4ada0
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/246234.
+https://github.com/tronikos/opower/compare/refs/tags/v0.0.18...v0.0.20
 ---
- doc/languages-frameworks/python.section.md | 52 +++++++++++-----------
- 1 file changed, 26 insertions(+), 26 deletions(-)
+ pkgs/development/python-modules/opower/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 7189298c761a..186cb64155bf 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -1254,32 +1254,6 @@ This is particularly useful for numpy and scipy users who want to gain speed wit
- Note that using simply `scipy = super.scipy.override { blas = super.pkgs.mkl; };` will likely result in
- compilation issues, because scipy dependencies need to use the same blas implementation as well.
+diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
+index f0e07dc09bf1..299de618087f 100644
+--- a/pkgs/development/python-modules/opower/default.nix
++++ b/pkgs/development/python-modules/opower/default.nix
+@@ -11,7 +11,7 @@
  
--#### Optional extra dependencies {#python-optional-dependencies}
--
--Some packages define optional dependencies for additional features. With
--`setuptools` this is called `extras_require` and `flit` calls it
--`extras-require`, while PEP 621 calls these `optional-dependencies`. A
--method for supporting this is by declaring the extras of a package in its
--`passthru`, e.g. in case of the package `dask`
--
--```nix
--passthru.optional-dependencies = {
--  complete = [ distributed ];
--};
--```
--
--and letting the package requiring the extra add the list to its dependencies
--
--```nix
--propagatedBuildInputs = [
--  ...
--] ++ dask.optional-dependencies.complete;
--```
--
--Note this method is preferred over adding parameters to builders, as that can
--result in packages depending on different variants and thereby causing
--collisions.
--
- #### `buildPythonApplication` function {#buildpythonapplication-function}
+ buildPythonPackage rec {
+   pname = "opower";
+-  version = "0.0.18";
++  version = "0.0.20";
+   format = "pyproject";
  
- The `buildPythonApplication` function is practically the same as
-@@ -1950,6 +1924,32 @@ let
- in mypython
- ```
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "tronikos";
+     repo = "opower";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-IlM4BPwZ42Bequs3edzP+iclOsHRf6bsDaaZOg+ynx4=";
++    hash = "sha256-hb+TVnCAAnsoKPk9N1bDXj463CErp7nn2cteOumKhLs=";
+   };
  
-+### How to add optional dependencies? {#python-optional-dependencies}
-+
-+Some packages define optional dependencies for additional features. With
-+`setuptools` this is called `extras_require` and `flit` calls it
-+`extras-require`, while PEP 621 calls these `optional-dependencies`. A
-+method for supporting this is by declaring the extras of a package in its
-+`passthru`, e.g. in case of the package `dask`
-+
-+```nix
-+passthru.optional-dependencies = {
-+  complete = [ distributed ];
-+};
-+```
-+
-+and letting the package requiring the extra add the list to its dependencies
-+
-+```nix
-+propagatedBuildInputs = [
-+  ...
-+] ++ dask.optional-dependencies.complete;
-+```
-+
-+Note this method is preferred over adding parameters to builders, as that can
-+result in packages depending on different variants and thereby causing
-+collisions.
-+
- ## Contributing {#contributing}
- 
- ### Contributing guidelines {#contributing-guidelines}
+   pythonRemoveDeps = [
