@@ -1,71 +1,43 @@
-From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixpkgs manual, doc Python: move Reference/Optimizations to FAQ
-Date: Fri, 04 Aug 2023 13:10:42 +0000
-Message-ID: <247117.patch.6e61399ebab0@nixpkgs.nixlore.dev>
-In-Reply-To: <247117@nixpkgs.nixlore.dev>
-References: <247117@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python311Packages.pyatv: 0.13.2 -> 0.13.3
+Date: Fri, 04 Aug 2023 13:10:43 +0000
+Message-ID: <247116.patch.286679f3022e@nixpkgs.nixlore.dev>
+In-Reply-To: <247116@nixpkgs.nixlore.dev>
+References: <247116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247117/commits/6e61399ebab0fb9c3ff5dc54688bf2957182e9f7
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247116/commits/286679f3022e0585d1b832940796732d640e0f6d
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/246234.
----
- doc/languages-frameworks/python.section.md | 34 +++++++++++-----------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+Diff: https://github.com/postlund/pyatv/compare/refs/tags/v0.13.2...v0.13.3
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index d171e8419188..7189298c761a 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -1031,23 +1031,6 @@ Each interpreter has the following attributes:
- - `executable`. Name of the interpreter executable, e.g. `python3.10`.
- - `pkgs`. Set of Python packages for that specific interpreter. The package set can be modified by overriding the interpreter and passing `packageOverrides`.
+Changelog: https://github.com/postlund/pyatv/blob/v0.13.3/CHANGES.md
+---
+ pkgs/development/python-modules/pyatv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
+index 4c1374373964..0851dc7034ff 100644
+--- a/pkgs/development/python-modules/pyatv/default.nix
++++ b/pkgs/development/python-modules/pyatv/default.nix
+@@ -24,7 +24,7 @@
  
--### Optimizations {#optimizations}
--
--The Python interpreters are by default not built with optimizations enabled, because
--the builds are in that case not reproducible. To enable optimizations, override the
--interpreter of interest, e.g using
--
--```
--let
--  pkgs = import ./. {};
--  mypython = pkgs.python3.override {
--    enableOptimizations = true;
--    reproducibleBuild = false;
--    self = mypython;
--  };
--in mypython
--```
--
- ### Building packages and applications {#building-packages-and-applications}
+ buildPythonPackage rec {
+   pname = "pyatv";
+-  version = "0.13.2";
++  version = "0.13.3";
+   format = "setuptools";
  
- Python libraries and applications that use `setuptools` or
-@@ -1950,6 +1933,23 @@ In a `setup.py` or `setup.cfg` it is common to declare dependencies:
- * `install_requires` corresponds to `propagatedBuildInputs`
- * `tests_require` corresponds to `nativeCheckInputs`
+   disabled = pythonOlder "3.7";
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     owner = "postlund";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7jXxnZLruwNzYVOn3c+YlF2olwezwjpwXInDem44/vE=";
++    hash = "sha256-lg7gsCB8zn+q+ZTkIoGkIls10xS7bp8Svd749a10bWA=";
+   };
  
-+### How to enable interpreter optimizations? {#optimizations}
-+
-+The Python interpreters are by default not built with optimizations enabled, because
-+the builds are in that case not reproducible. To enable optimizations, override the
-+interpreter of interest, e.g using
-+
-+```
-+let
-+  pkgs = import ./. {};
-+  mypython = pkgs.python3.override {
-+    enableOptimizations = true;
-+    reproducibleBuild = false;
-+    self = mypython;
-+  };
-+in mypython
-+```
-+
- ## Contributing {#contributing}
- 
- ### Contributing guidelines {#contributing-guidelines}
+   postPatch = ''
