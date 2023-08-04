@@ -1,24 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.dvc, dvc, dvc-with-remotes: move to python-modules since dvclive depends on it
-Date: Fri, 04 Aug 2023 02:51:43 +0000
-Message-ID: <247019.c1664899697@nixpkgs.nixlore.dev>
-In-Reply-To: <247019@nixpkgs.nixlore.dev>
-References: <247019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Fri, 04 Aug 2023 02:54:26 +0000
+Message-ID: <246577.rc1283922277@nixpkgs.nixlore.dev>
+In-Reply-To: <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev> <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247019#issuecomment-1664899697
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1283922277
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+> @@ -68,6 +68,12 @@ stdenv.mkDerivation rec {
+>    ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+>      "-DLLVM_ENABLE_LIBCXX=ON"
+>      "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
+> +  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) || stdenv.hostPlatform.isDarwin) [
 
-  6 packages failed to build:
+I opened #247066 to fix pkgsStatic on Darwin with LLVM 16. `enableShared` needs to be added to the condition here, or the static libc++abi will fail to build once this is merged.
 
-- dvc (python310Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python310Packages.dvc.dist)
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
+```suggestion
+  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) || (stdenv.hostPlatform.isDarwin && enableShared)) [
+```
