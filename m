@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsForQt5.qmltermwidget: Adopt, cleanups, make Lomiri-compatible
-Date: Fri, 04 Aug 2023 16:10:22 +0000
-Message-ID: <245778.c1665860397@nixpkgs.nixlore.dev>
-In-Reply-To: <245778@nixpkgs.nixlore.dev>
-References: <245778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {wlcs,mir}: Bump to newer versions
+Date: Fri, 04 Aug 2023 16:10:23 +0000
+Message-ID: <245854.c1665860427@nixpkgs.nixlore.dev>
+In-Reply-To: <245854@nixpkgs.nixlore.dev>
+References: <245854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245778#issuecomment-1665860397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245854#issuecomment-1665860427
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
