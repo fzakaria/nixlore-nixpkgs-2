@@ -1,27 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qt: include qttranslations properly
-Date: Fri, 04 Aug 2023 06:04:06 +0000
-Message-ID: <246022.rc1284018079@nixpkgs.nixlore.dev>
-In-Reply-To: <246022.rc1284002733@nixpkgs.nixlore.dev>
-References: <246022@nixpkgs.nixlore.dev> <246022.rc1284002733@nixpkgs.nixlore.dev>
+Date: Fri, 04 Aug 2023 06:06:04 +0000
+Message-ID: <246022.r1562230931@nixpkgs.nixlore.dev>
+In-Reply-To: <246022@nixpkgs.nixlore.dev>
+References: <246022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246022#discussion_r1284018079
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246022#pullrequestreview-1562230931
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qttranslations.nix b/pkgs/development/libraries/qt-6/modules/qttranslations.nix
-> @@ -5,4 +5,10 @@
-> [...]
->    pname = "qttranslations";
->    qtInputs = [ qttools ];
-> +  outputs = [ "out" ];
-> +
-> +  # FIXME: this should probably be lifted into qtModule
-> +  postFixup = ''
-> +    rm -rf $out/nix-support
-> +  '';
+Approved.
 
-Took a little tweak to qtModule, but it did work!
+I'm happy with the changes. Waiting for others' opinions.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
