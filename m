@@ -1,27 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "betodealmeida" <betodealmeida@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numcpp: init at 2.11.0
-Date: Fri, 04 Aug 2023 18:53:31 +0000
-Message-ID: <246209.rc1284744571@nixpkgs.nixlore.dev>
-In-Reply-To: <246209.rc1279897553@nixpkgs.nixlore.dev>
-References: <246209@nixpkgs.nixlore.dev> <246209.rc1279897553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] argotlunar: init at 2.1.0
+Date: Fri, 04 Aug 2023 18:57:26 +0000
+Message-ID: <246251.c1666047662@nixpkgs.nixlore.dev>
+In-Reply-To: <246251@nixpkgs.nixlore.dev>
+References: <246251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246209#discussion_r1284744571
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246251#issuecomment-1666047662
+X-GitHub-Login: betodealmeida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/numcpp/default.nix b/pkgs/development/libraries/numcpp/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    substituteInPlace $out/share/NumCpp/cmake/NumCppConfig.cmake \
-> +      --replace "\''${PACKAGE_PREFIX_DIR}/" ""
-> +  '';
-> +
-> +  NIX_CFLAGS_COMPILE="-Wno-error";
-> +
+> Sorry, I didn't end up doing another pass on this PR since it was marked as draft - didn't realize you were waiting for my input. The latest version of this PR is imo fine with me. I (weakly) suspect the build/configure/install could still be simplified, but since it's not egregiously complex I don't think it's worth nitpicking about.
 
-I think it also needs to disable tests if `stdenv.hostPlatform.isStatic` - the tests don't appear to be designed to build on a static toolchain.
+No worries, I just got sidetracked. Thanks for the review!
