@@ -1,35 +1,38 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] php81: 8.1.21 -> 8.1.22
-Date: Fri, 04 Aug 2023 06:55:10 +0000
-Message-ID: <247080.patch.0c66bba4554c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] php83: 8.3.0beta2 -> 8.3.0beta3
+Date: Fri, 04 Aug 2023 06:55:11 +0000
+Message-ID: <247080.patch.140b6662aac0@nixpkgs.nixlore.dev>
 In-Reply-To: <247080@nixpkgs.nixlore.dev>
 References: <247080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247080/commits/0c66bba4554ce3e1943716f3943a55fd5ea880a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247080/commits/140b6662aac0fb52c7f71b05d4cee997a292e844
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security release
-Changelog: https://www.php.net/ChangeLog-8.php#8.1.22
 ---
- pkgs/development/interpreters/php/8.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/php/8.3.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index 1be51b03f1f6..c05ac442ced6 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
+index 1b025afd95b7..a12feb9c4e14 100644
+--- a/pkgs/development/interpreters/php/8.3.nix
++++ b/pkgs/development/interpreters/php/8.3.nix
+@@ -2,12 +2,12 @@
  
  let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.1.21";
--    hash = "sha256-bqSegzXWMhd/VrUHFgqhUcewIBhXianBSFn85dSgd20=";
-+    version = "8.1.22";
-+    hash = "sha256-mSNU44LGxhjQHtS+Br7qjewxeLFBU99k08jEi4Xp+8I=";
+   base = (callPackage ./generic.nix (_args // {
+-    version = "8.3.0beta1";
++    version = "8.3.0beta2";
+     hash = null;
+   })).overrideAttrs (oldAttrs: {
+     src = fetchurl {
+-      url = "https://downloads.php.net/~eric/php-8.3.0beta1.tar.xz";
+-      hash = "sha256-eZjhwqkP1RkyzpV5uMUxUWkXiPERBgGtmaX65WhDdl8=";
++      url = "https://downloads.php.net/~jakub/php-8.3.0beta2.tar.xz";
++      hash = "sha256-ND1OlmSMtBxTE/0qfgy3Cz/gF08eIzydU2W/eKg58wQ=";
+     };
    });
- 
  in
