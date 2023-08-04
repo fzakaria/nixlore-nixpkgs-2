@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] terraform-providers.azurerm: 3.67.0 -> 3.68.0
-Date: Fri, 04 Aug 2023 03:34:45 +0000
-Message-ID: <247067.patch.b16c611c1e8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] terraform-providers.checkly: 1.6.7 -> 1.6.8
+Date: Fri, 04 Aug 2023 03:34:46 +0000
+Message-ID: <247067.patch.9b1e89b4ba84@nixpkgs.nixlore.dev>
 In-Reply-To: <247067@nixpkgs.nixlore.dev>
 References: <247067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247067/commits/b16c611c1e8e9e1b0e62da2fc2a2ec5e75b5817e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247067/commits/9b1e89b4ba849357f3a6c92445857722225b42eb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index eb45738d5acf..da0d341a1bd5 100644
+index da0d341a1bd5..3a32ad54a4ac 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -128,11 +128,11 @@
-     "vendorHash": null
+@@ -191,13 +191,13 @@
+     "vendorHash": "sha256-oVXrSI+DU6NgmVIPcS4He4mHVrkA2tMxFUpxMnv0bu4="
    },
-   "azurerm": {
--    "hash": "sha256-Ff+9TpObtwCGn/xkb9YIQeXdKeX9c/jfps/XgvHk/Go=",
-+    "hash": "sha256-7ekMsiMvyJuwp+/fzKJcvp7RirunsGykTH62Z8Znz4Q=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-azurerm",
--    "rev": "v3.67.0",
-+    "rev": "v3.68.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
+   "checkly": {
+-    "hash": "sha256-UXIni594P85sgS8XVLoJ0+UTBeUS0XC+oj98KJUfghg=",
++    "hash": "sha256-69oRZpJNRFJCwAZNcmVfYTNKmtBgFocvEUZpr4jbJQg=",
+     "homepage": "https://registry.terraform.io/providers/checkly/checkly",
+     "owner": "checkly",
+     "repo": "terraform-provider-checkly",
+-    "rev": "v1.6.7",
++    "rev": "v1.6.8",
+     "spdx": null,
+-    "vendorHash": "sha256-ATj1tGTS7FnEQDa6KuDQITGuVimP0A4sdlUNJ6RNIqI="
++    "vendorHash": "sha256-cnvXf0zJrJvpRbQMm2pF7f2cuazxDR4193JCbyGuL2Y="
    },
+   "ciscoasa": {
+     "hash": "sha256-xzc44FEy2MPo51Faq/VFwg411JK9e0kQucpt0vdN8yg=",
