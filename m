@@ -1,30 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.qcs-api-client: 0.21.5 -> 0.21.6
-Date: Fri, 04 Aug 2023 18:06:17 +0000
-Message-ID: <247140.c1665993321@nixpkgs.nixlore.dev>
-In-Reply-To: <247140@nixpkgs.nixlore.dev>
-References: <247140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dataexplorer: 3.7.8 -> 3.7.9
+Date: Fri, 04 Aug 2023 18:10:48 +0000
+Message-ID: <247159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247140#issuecomment-1665993321
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247159
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247140` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  12 packages built:
+Patch release. [Diff of changes](https://git.savannah.nongnu.org/cgit/dataexplorer.git/diff/?h=V0379&id=123d91271c7e7cf1784878664c580d10c4228146&id2=76a4ffea73120fbba775b5d8a2af0f3ecbd493ab&context=3&ignorews=0&dt=0).
 
-- python310Packages.cirq
-- python310Packages.cirq-rigetti
-- python310Packages.cirq-rigetti.dist
-- python310Packages.cirq.dist
-- python310Packages.pyquil
-- python310Packages.pyquil.dist
-- python310Packages.qcs-api-client
-- python310Packages.qcs-api-client.dist
-- python311Packages.pyquil
-- python311Packages.pyquil.dist
-- python311Packages.qcs-api-client
-- python311Packages.qcs-api-client.dist
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247159
+base-commit: 3a50cf5709775d98b097c12059d31ecc1255bcc3
