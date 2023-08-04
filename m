@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {wlcs,mir}: Bump to newer versions
-Date: Fri, 04 Aug 2023 16:10:23 +0000
-Message-ID: <245854.c1665860427@nixpkgs.nixlore.dev>
-In-Reply-To: <245854@nixpkgs.nixlore.dev>
-References: <245854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.{trace,trace-tef}: init at 0.2
+Date: Fri, 04 Aug 2023 16:15:59 +0000
+Message-ID: <245831.merged.1691165759@nixpkgs.nixlore.dev>
+In-Reply-To: <245831@nixpkgs.nixlore.dev>
+References: <245831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245854#issuecomment-1665860427
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245831
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2498
+Merged into master as 491a3d732fa31b3ca38af680a00d2118ffa7a954.
