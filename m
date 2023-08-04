@@ -1,41 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python311Packages.zigpy-znp: 0.11.3 -> 0.11.4
-Date: Fri, 04 Aug 2023 13:10:48 +0000
-Message-ID: <247116.patch.6f82a3d2d6ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] home-assistant: 2023.8.0 -> 2023.8.1
+Date: Fri, 04 Aug 2023 13:10:49 +0000
+Message-ID: <247116.patch.ffbd41175460@nixpkgs.nixlore.dev>
 In-Reply-To: <247116@nixpkgs.nixlore.dev>
 References: <247116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247116/commits/6f82a3d2d6ee0e942c3a636fb236304209a585f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247116/commits/ffbd41175460f5d870fac5cfef58d73f770684c9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zigpy-znp/releases/tag/v0.11.4
+https://github.com/home-assistant/core/releases/tag/2023.8.1
 ---
- pkgs/development/python-modules/zigpy-znp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-index 8faa6bafe2c8..6b5c0fd41a85 100644
---- a/pkgs/development/python-modules/zigpy-znp/default.nix
-+++ b/pkgs/development/python-modules/zigpy-znp/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index aed44fb5808e..521f73dbb72e 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "zigpy-znp";
--  version = "0.11.3";
-+  version = "0.11.4";
-   format = "setuptools";
+ {
+-  version = "2023.8.0";
++  version = "2023.8.1";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 07c4e2adaebf..9c074cf090cc 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -295,7 +295,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3pK6H926awUuQGmwyqirFKPnnz+XCGg2/ChuwvaHoDY=";
-+    hash = "sha256-wt7ZsMXOh+CbhJCUMS7RhzozYlyINRs0xOF7ecwkNCU=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2023.8.0";
++  hassVersion = "2023.8.1";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -311,7 +311,7 @@ in python.pkgs.buildPythonApplication rec {
+   # Primary source is the pypi sdist, because it contains translations
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Nvh52oVovcmicqYuXJcQveTTjTd/ZHjrKTMh2rtQKdU=";
++    hash = "sha256-u20hEdVoxp2MzLo6OonQZnkoxqK+myt4LwqB+mz3ipE=";
    };
  
-   postPatch = ''
+   # Secondary source is git for tests
+@@ -319,7 +319,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-WGM7xo2iOS1q19eVzBIh4t8B8s1kw7E1gsFChR8SPc0=";
++    hash = "sha256-CrfVokUk3KnkavM+/ci70ela7aJ60TSNymoCzZdxaIY=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [
