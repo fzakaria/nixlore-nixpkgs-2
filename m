@@ -1,17 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: cargo: Use rustc and cargo built on Build for cross-compiling
-Date: Fri, 04 Aug 2023 00:54:39 +0000
-Message-ID: <176694.c1664824123@nixpkgs.nixlore.dev>
-In-Reply-To: <176694@nixpkgs.nixlore.dev>
-References: <176694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: init at 1.5.6
+Date: Fri, 04 Aug 2023 02:02:42 +0000
+Message-ID: <176819.c1664868413@nixpkgs.nixlore.dev>
+In-Reply-To: <176819@nixpkgs.nixlore.dev>
+References: <176819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176694#issuecomment-1664824123
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176819#issuecomment-1664868413
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The std lib produced with fastCross is a stage 0 std lib, and thus does not include LLVM bitcode.
-
-https://github.com/rust-lang/rust/blob/master/src/bootstrap/compile.rs#L409
+Another pull request of fastfetch is merged.
