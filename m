@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netease-cloud-music-gtk: 2.0.3 -> 2.2.0
-Date: Fri, 04 Aug 2023 10:14:43 +0000
-Message-ID: <247062.c1665371395@nixpkgs.nixlore.dev>
-In-Reply-To: <247062@nixpkgs.nixlore.dev>
-References: <247062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {libbsd,libmd}: update
+Date: Fri, 04 Aug 2023 10:32:07 +0000
+Message-ID: <247082.rc1284260239@nixpkgs.nixlore.dev>
+In-Reply-To: <247082.patch.935c3fe4062f@nixpkgs.nixlore.dev>
+References: <247082@nixpkgs.nixlore.dev> <247082.patch.935c3fe4062f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247062#issuecomment-1665371395
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247082#discussion_r1284260239
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247062` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
+> @@ -1,28 +1,48 @@
+> [...]
+> +
+>    nativeBuildInputs = [ autoreconfHook ];
+>    propagatedBuildInputs = [ libmd ];
+>  
+> -  patches = [ ./darwin.patch ];
+> +  patches = [
+> +    # Temporary fix to make `src/progname.c` compile on Darwin
+> +    ./darwin-fix-getprogname.patch
 
-  1 package built:
-
-- netease-cloud-music-gtk
+Any specific reason this is not inside the darwin optional?
