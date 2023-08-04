@@ -1,15 +1,22 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettierd: add meta.mainProgram
-Date: Fri, 04 Aug 2023 15:26:18 +0000
-Message-ID: <247098.merged.1691162778@nixpkgs.nixlore.dev>
-In-Reply-To: <247098@nixpkgs.nixlore.dev>
-References: <247098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram
+Date: Fri, 04 Aug 2023 15:29:23 +0000
+Message-ID: <247095.rc1284566907@nixpkgs.nixlore.dev>
+In-Reply-To: <247095.rc1284262028@nixpkgs.nixlore.dev>
+References: <247095@nixpkgs.nixlore.dev> <247095.rc1284262028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247095#discussion_r1284566907
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b3975cc66cefd3c199505c7a5780c5bbba95bce.
+> diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
+> @@ -47,6 +47,7 @@
+>    firebase-tools = "firebase";
+>    fkill-cli = "fkill";
+>    fleek-cli = "fleek";
+> +  flood = "flood";
+
+making a pr
