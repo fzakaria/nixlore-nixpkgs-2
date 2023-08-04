@@ -1,44 +1,82 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.oldest-supported-numpy: init at 2023.8.3
-Date: Fri, 04 Aug 2023 05:41:00 +0000
-Message-ID: <247073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.oldest-supported-numpy: init at 2023.8.3
+Date: Fri, 04 Aug 2023 05:41:01 +0000
+Message-ID: <247073.patch.6adb74f90d05@nixpkgs.nixlore.dev>
+In-Reply-To: <247073@nixpkgs.nixlore.dev>
+References: <247073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247073/commits/6adb74f90d059a18001add7565440b666299dd4d
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The main purpose of this package is to be used as a dependency in projects that depend upon it without having to patch their build dependency requirements.
-
-In my opinion, adding this dependency is easier to follow, review, and understand than patching a pyproject.toml file. Feedback and other opinions welcome for discussion.
-
-Related to https://github.com/NixOS/nixpkgs/pull/245509.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The main purpose of this package is to be used as a dependency in
+projects that depend upon it without having to patch their build
+dependency requirements.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247073
-base-commit: c5b5fad9134ed3b523a0e28d5ee554af8de9d3af
+ .../oldest-supported-numpy/default.nix        | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/oldest-supported-numpy/default.nix
+
+diff --git a/pkgs/development/python-modules/oldest-supported-numpy/default.nix b/pkgs/development/python-modules/oldest-supported-numpy/default.nix
+new file mode 100644
+index 000000000000..a7b99614aef8
+--- /dev/null
++++ b/pkgs/development/python-modules/oldest-supported-numpy/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, numpy
++}:
++
++buildPythonPackage rec {
++  pname = "oldest-supported-numpy";
++  version = "2023.8.3";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-yJp+wzsihagnI3crGPDBo+CqbVO4Xhxulj/o/NitxU0=";
++  };
++
++  # The purpose of oldest-supported-numpy is to build a project against the
++  # oldest version of numpy for a given Python distribution in order to build
++  # a binary that is compatible with the largest possible versons of numpy.
++  # We only build against one version of numpy in nixpkgs, so instead we only
++  # want to make sure that we have a version above the minimum.
++  #
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace 'numpy==' 'numpy>='
++  '';
++
++  nativeBuildInputs = [
++    numpy
++  ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Meta-package providing the oldest supported Numpy for a given Python version and platform";
++    homepage = "https://github.com/scipy/oldest-supported-numpy";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ tjni ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e3fc86e21bb2..7536d2457e11 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7291,6 +7291,8 @@ self: super: with self; {
+ 
+   okta = callPackage ../development/python-modules/okta { };
+ 
++  oldest-supported-numpy = callPackage ../development/python-modules/oldest-supported-numpy { };
++
+   olefile = callPackage ../development/python-modules/olefile { };
+ 
+   oletools = callPackage ../development/python-modules/oletools { };
