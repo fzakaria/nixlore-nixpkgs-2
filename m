@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openssl_3_1: init at 3.1.3
-Date: Fri, 04 Aug 2023 18:18:08 +0000
-Message-ID: <244893.c1666004945@nixpkgs.nixlore.dev>
-In-Reply-To: <244893@nixpkgs.nixlore.dev>
-References: <244893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moderngl-window: 2.4.2 -> 2.4.4
+Date: Fri, 04 Aug 2023 19:29:16 +0000
+Message-ID: <245046.merged.1691177356@nixpkgs.nixlore.dev>
+In-Reply-To: <245046@nixpkgs.nixlore.dev>
+References: <245046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244893#issuecomment-1666004945
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245046
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I don't really care about that bit.  For my direct development it's gnutls everywhere instead.)
+Merged into master as c1a2af4f0fbf95f7d886af8d7f3a75e0cd06c33d.
