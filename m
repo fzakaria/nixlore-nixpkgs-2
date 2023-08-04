@@ -1,59 +1,38 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.confection: 0.1.0 -> 0.1.1
-Date: Fri, 04 Aug 2023 17:09:19 +0000
-Message-ID: <247143.c1665934165@nixpkgs.nixlore.dev>
-In-Reply-To: <247143@nixpkgs.nixlore.dev>
-References: <247143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20230730 -> 0.10.0.20230804
+Date: Fri, 04 Aug 2023 17:09:31 +0000
+Message-ID: <247149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247143#issuecomment-1665934165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247149
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  14 packages marked as broken and skipped:
+## Things done
 
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.langchain
-- python311Packages.langchain.dist
-- python311Packages.spacy
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  24 packages built:
-
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.confection
-- python310Packages.confection.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.spacy
-- python310Packages.spacy-lookups-data
-- python310Packages.spacy-lookups-data.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.thinc
-- python310Packages.thinc.dist
-- python311Packages.confection
-- python311Packages.confection.dist
-- python311Packages.thinc
-- python311Packages.thinc.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247149
+base-commit: ed02e79bbe031a7ce9cf863660f10d3ef70b8636
