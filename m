@@ -1,70 +1,47 @@
-From: "zestsystem" <mikeyim@unitetheculture.org>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] turso-cli: init at 0.79.0
-Date: Fri, 04 Aug 2023 23:12:26 +0000
-Message-ID: <247244.patch.308ee3ada565@nixpkgs.nixlore.dev>
-In-Reply-To: <247244@nixpkgs.nixlore.dev>
-References: <247244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Revert "python3: splice python within python3Packages.callPackage""
+Date: Fri, 04 Aug 2023 23:37:48 +0000
+Message-ID: <247245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247244/commits/308ee3ada565b2dc18877d392f00d188980c77e8
-X-GitHub-Login: zestsystem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247245
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/development/tools/turso-cli/default.nix
+This reverts commit 2ffca30cded859fdbde6f1ae4685e29f92c20424.
 
-Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
+`793cc9d982415b71cdba729cf779bfc49e9d2ae7` `python3: splice python within python3Packages.callPackage` Was reverted because it broke
+`pkgsCross.aarch64-multiplatform.python3Packages.cryptography`
+
+But by reverting the revert `pkgsCross.aarch64-multiplatform.python3Packages.cryptography` still builds.
+
+I tried reverting the 2 cryptography update commits, and it still worked, so I do not know why this would work now.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/turso-cli/default.nix | 28 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/turso-cli/default.nix
-
-diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
-new file mode 100644
-index 000000000000..a109016cffa5
---- /dev/null
-+++ b/pkgs/development/tools/turso-cli/default.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+buildGoModule rec {
-+  pname = "turso-cli";
-+  version = "0.79.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "tursodatabase";
-+    repo = "turso-cli";
-+    rev = "v${version}";
-+    hash = "sha256-5ucStAFe3lZgnGMI0fRw1E4T60+9nglNbZnzrjRmRgk=";
-+  };
-+
-+  vendorHash = "sha256-+F9I6+f7Sm5qhBAoXCMKjV/jFY0fyVIk0NKBQNNI+qM=";
-+
-+  # Test_setDatabasesCache fails due to /homeless-shelter: read-only file system error.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "This is the command line interface (CLI) to Turso.";
-+    homepage = "https://turso.tech";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [zestsystem];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23af6b6182af..a92c5f6483d0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6251,6 +6251,8 @@ with pkgs;
- 
-   tsduck = callPackage ../tools/video/tsduck { };
- 
-+  turso-cli = callPackage ../development/tools/turso-cli {};
-+
-   ripasso-cursive = callPackage ../tools/security/ripasso/cursive.nix {
-     inherit (darwin.apple_sdk.frameworks) AppKit Security;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/247245
+base-commit: 09f5e7d840154e63b710ece7c66a4d4a130b14d3
