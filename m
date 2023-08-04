@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lomiri.lomiri-ui-toolkit: init at 1.3.5011
-Date: Fri, 04 Aug 2023 16:10:19 +0000
-Message-ID: <241717.c1665860335@nixpkgs.nixlore.dev>
-In-Reply-To: <241717@nixpkgs.nixlore.dev>
-References: <241717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: 11 -> 16 on Darwin and Linux
+Date: Fri, 04 Aug 2023 17:34:52 +0000
+Message-ID: <241692.c1665961237@nixpkgs.nixlore.dev>
+In-Reply-To: <241692@nixpkgs.nixlore.dev>
+References: <241692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241717#issuecomment-1665860335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#issuecomment-1665961237
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2498
+https://discourse.nixos.org/t/nix-macos-monthly/12330/41
