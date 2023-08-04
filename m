@@ -1,17 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guix: init at 1.4.0
-Date: Fri, 04 Aug 2023 03:06:14 +0000
-Message-ID: <246975.c1664907816@nixpkgs.nixlore.dev>
-In-Reply-To: <246975@nixpkgs.nixlore.dev>
-References: <246975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.pkgs.ninja-python: replace with a stub implementation
+Date: Fri, 04 Aug 2023 03:09:50 +0000
+Message-ID: <246963.c1664909893@nixpkgs.nixlore.dev>
+In-Reply-To: <246963@nixpkgs.nixlore.dev>
+References: <246963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246975#issuecomment-1664907816
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246963#issuecomment-1664909893
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's just that the Guix package in the overlay is not exactly complete which is why it's not in nixpkgs yet. Usable, but not complete where everything works. Also, testing the package for it to be acceptable in nixpkgs is time-consuming. Basically, I bit off more than I can chew and eventually my time was spent somewhere else. More hands on packaging it is definitely appreciated!
-
-Looking over it, my time would probably be best spent getting some of the guile packages in nixpkgs? Perhaps adding https://github.com/foo-dogsquared/nix-overlay-guix/blob/master/pkgs/guile/build-guile-module.nix?
+I also went ahead and optimistically renamed `ninja-python` to `ninja` so it can be a transparent shim to Python packages. My sense is that is how most Python packages receive ninja and, if this works, it will require less work to get dependency validation passing in the new Python bootstrapping process.
