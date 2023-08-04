@@ -1,45 +1,15 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] shellhub-agent: replace gitUpdater with nix-update-script
-Date: Fri, 04 Aug 2023 00:28:39 +0000
-Message-ID: <247051.patch.27a64fb35e30@nixpkgs.nixlore.dev>
-In-Reply-To: <247051@nixpkgs.nixlore.dev>
-References: <247051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: add hyprlandSupport feature flag
+Date: Fri, 04 Aug 2023 00:28:48 +0000
+Message-ID: <247021.c1664797567@nixpkgs.nixlore.dev>
+In-Reply-To: <247021@nixpkgs.nixlore.dev>
+References: <247021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247051/commits/27a64fb35e304f0ca4b260258c9c9984f9113303
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247021#issuecomment-1664797567
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit 600ea898ecd6c28751dd3f2d65f174123af51398)
----
- pkgs/applications/networking/shellhub-agent/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index d15d2d4b71be..7e0ea7e81562 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
--, gitUpdater
-+, nix-update-script
- , makeWrapper
- , openssh
- , libxcrypt
-@@ -27,10 +27,7 @@ buildGoModule rec {
-   ldflags = [ "-s" "-w" "-X main.AgentVersion=v${version}" ];
- 
-   passthru = {
--    updateScript = gitUpdater {
--      rev-prefix = "v";
--      ignoredVersions = ".(rc|beta).*";
--    };
-+    updateScript = nix-update-script { };
- 
-     tests.version = testers.testVersion {
-       package = shellhub-agent;
+Compiled package locally and worked properly for me.
