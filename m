@@ -1,15 +1,22 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: remove cc dependency on aarch64-darwin
-Date: Fri, 04 Aug 2023 20:34:50 +0000
-Message-ID: <247164.c1666154258@nixpkgs.nixlore.dev>
-In-Reply-To: <247164@nixpkgs.nixlore.dev>
-References: <247164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.yaramod: 3.20.0 -> 3.20.1
+Date: Fri, 04 Aug 2023 20:38:28 +0000
+Message-ID: <247210.c1666157470@nixpkgs.nixlore.dev>
+In-Reply-To: <247210@nixpkgs.nixlore.dev>
+References: <247210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247164#issuecomment-1666154258
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247210#issuecomment-1666157470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Looking good](https://logs.ofborg.org/?key=nixos/nixpkgs.247164&attempt_id=89c6abba-b180-4354-a5cc-2296befc6128)!
+Result of `nixpkgs-review pr 247210` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.yaramod
+- python310Packages.yaramod.dist
+- python311Packages.yaramod
+- python311Packages.yaramod.dist
