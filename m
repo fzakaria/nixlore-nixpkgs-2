@@ -1,23 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome: check for package exclusions by name for default program modules
-Date: Fri, 04 Aug 2023 07:19:21 +0000
-Message-ID: <247036.rc1284072685@nixpkgs.nixlore.dev>
-In-Reply-To: <247036.patch.8e1ad9ba9270@nixpkgs.nixlore.dev>
-References: <247036@nixpkgs.nixlore.dev> <247036.patch.8e1ad9ba9270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
+Date: Fri, 04 Aug 2023 07:44:55 +0000
+Message-ID: <247042.rc1284096230@nixpkgs.nixlore.dev>
+In-Reply-To: <247042.patch.9b37472209d8@nixpkgs.nixlore.dev>
+References: <247042@nixpkgs.nixlore.dev> <247042.patch.9b37472209d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247036#discussion_r1284072685
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#discussion_r1284096230
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-> @@ -59,7 +59,7 @@ let
->      enableGnomePanel = true;
->    } ++ cfg.flashback.customSessions;
->  
-> -  notExcluded = pkg: mkDefault (!(lib.elem pkg config.environment.gnome.excludePackages));
-> +  notExcluded = pkg: mkDefault (!(lib.elem (lib.getName pkg) (map lib.getName config.environment.gnome.excludePackages)));
+> diff --git a/nixos/modules/hardware/decklink.nix b/nixos/modules/hardware/decklink.nix
+> @@ -0,0 +1,18 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
 
-Also please keep it in sync with the other desktop environments.
+```suggestion
+```
+we try to avoid `with lib;` in a global scope
