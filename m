@@ -1,38 +1,40 @@
-From: "x0ba" <x0ba@users.noreply.github.com>
+From: "x0ba" <x0ba@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] T smart tmux session manager
-Date: Fri, 04 Aug 2023 22:48:26 +0000
-Message-ID: <247242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] added t-smart-tmux-session-manager
+Date: Fri, 04 Aug 2023 22:48:27 +0000
+Message-ID: <247242.patch.ba3530472ac1@nixpkgs.nixlore.dev>
+In-Reply-To: <247242@nixpkgs.nixlore.dev>
+References: <247242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247242/commits/ba3530472ac13081fb12da1c96cbba92a481924c
 X-GitHub-Login: x0ba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ x ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247242
-base-commit: 5767e7b931f2e6ee7f582d564b8665095c059f3b
+ pkgs/misc/tmux-plugins/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index f34fbb62cc98..a59ae0784ecc 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -578,6 +578,17 @@ in rec {
+     };
+   };
+ 
++  t-smart-tmux-session-manager = mkTmuxPlugin {
++    pluginName = "t-smart-tmux-session-manager";
++    version = "2023-08-04";
++    src = fetchFromGitHub {
++      owner = "joshmedeski";
++      repo = "t-smart-tmux-session-manager";
++      rev = "8c887534d0f59cdde2aef873052d59efacdb7b2a";
++      sha256 = "sha256-PGemYYjyWbHmNvEflK51PdY8oKI/1DZMU5OBjKH9DLw=";
++    };
++  };
++
+   tilish = mkTmuxPlugin {
+     pluginName = "tilish";
+     version = "2020-08-12";
