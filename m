@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nbqa: init at 1.7.0
-Date: Fri, 04 Aug 2023 03:20:25 +0000
-Message-ID: <245670.r1562117899@nixpkgs.nixlore.dev>
-In-Reply-To: <245670@nixpkgs.nixlore.dev>
-References: <245670@nixpkgs.nixlore.dev>
+Date: Fri, 04 Aug 2023 04:06:45 +0000
+Message-ID: <245670.rc1283955913@nixpkgs.nixlore.dev>
+In-Reply-To: <245670.rc1282512481@nixpkgs.nixlore.dev>
+References: <245670@nixpkgs.nixlore.dev> <245670.rc1282512481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670#pullrequestreview-1562117899
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670#discussion_r1283955913
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/nbqa/default.nix b/pkgs/development/python-modules/nbqa/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    jupytext = [ jupytext ];
+> +    mypy = [ mypy ];
+> +    pylint = [ pylint ];
+> +    pyupgrade = [ pyupgrade ];
+> +    ruff = [ ruff ];
+> +  };
+> +
+> +  propagatedBuildInputs = [ autopep8 ipython tokenize-rt tomli ] ++ passthru.optional-dependencies.all;
+
+Based on our discussion on Matrix I've reintroduced these.
