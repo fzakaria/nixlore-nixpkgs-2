@@ -1,38 +1,54 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.cmp-async-path: init at 2023-01-16
-Date: Fri, 04 Aug 2023 22:09:53 +0000
-Message-ID: <247233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.cmp-async-path: init at 2023-01-16
+Date: Fri, 04 Aug 2023 22:09:54 +0000
+Message-ID: <247233.patch.47253abc9fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <247233@nixpkgs.nixlore.dev>
+References: <247233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247233/commits/47253abc9fb9a004aaa718312cc4552674c3f92b
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247233
-base-commit: 18036c0be90f4e308ae3ebcab0e14aae0336fe42
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 0402a7dacd54..f83b99141c8e 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1373,6 +1373,18 @@ final: prev:
+     meta.homepage = "https://github.com/winston0410/cmd-parser.nvim/";
+   };
+ 
++  cmp-async-path = buildVimPluginFrom2Nix {
++    pname = "cmp-async-path";
++    version = "2023-01-16";
++    src = fetchFromGitHub {
++      owner = "FelipeLema";
++      repo = "cmp-async-path";
++      rev = "d8229a93d7b71f22c66ca35ac9e6c6cd850ec61d";
++      sha256 = "18z548v4ypby32jydq439zdi6gv7zybp8gk957iai22cnxaj403n";
++    };
++    meta.homepage = "https://github.com/FelipeLema/cmp-async-path/";
++  };
++
+   cmp-beancount = buildVimPluginFrom2Nix {
+     pname = "cmp-beancount";
+     version = "2022-11-27";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c44c338e82cd..efe57e2a98a7 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -114,6 +114,7 @@ https://github.com/bbchung/clighter8/,,
+ https://github.com/ekickx/clipboard-image.nvim/,,
+ https://github.com/asheq/close-buffers.vim/,HEAD,
+ https://github.com/winston0410/cmd-parser.nvim/,,
++https://github.com/FelipeLema/cmp-async-path/,HEAD,
+ https://github.com/crispgm/cmp-beancount/,HEAD,
+ https://github.com/hrsh7th/cmp-buffer/,,
+ https://github.com/hrsh7th/cmp-calc/,,
