@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-layer-shell: 0.8.0 -> 0.8.1
-Date: Fri, 04 Aug 2023 17:57:34 +0000
-Message-ID: <246899.merged.1691171854@nixpkgs.nixlore.dev>
-In-Reply-To: <246899@nixpkgs.nixlore.dev>
-References: <246899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add `meta.mainProgram`
+Date: Fri, 04 Aug 2023 18:05:55 +0000
+Message-ID: <247049.c1665992968@nixpkgs.nixlore.dev>
+In-Reply-To: <247049@nixpkgs.nixlore.dev>
+References: <247049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246899
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247049#issuecomment-1665992968
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b122db5e7611d73cdf54d11d9c4d0e301b9ba48b.
+Sometimes github complains about huge PRs. Short PRs with a companion "tracking issue" is better.
