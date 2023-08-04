@@ -1,29 +1,40 @@
-From: "digtail" <digtail@users.noreply.github.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Collecting information on `boot.initrd.secrets` with `generic-extlinux-compatible`
-Date: Fri, 04 Aug 2023 16:59:15 +0000
-Message-ID: <247145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add alejandrosame
+Date: Fri, 04 Aug 2023 17:00:40 +0000
+Message-ID: <247146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247145
-X-GitHub-Login: digtail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247146
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## Description of changes
 
-https://github.com/NixOS/nixpkgs/pull/240358 adds support for `boot.initrd.secrets` to the uboot rasbperry pi loader and the `generic-extlinux-compatible` loader. `boot.initrd.secrets` works by creating a second cpio archive with all secrets during system activation and then concatenating it to the initramfs cpio archive. This is a feature of cpio, but there may be extlinux boot loaders that don't work with this. For that reason the pull request does not enable `boot.initrd.secrets` for the `generic-extlinux-compatible` loader by default. This can be manually enabled by setting `boot.loader.supportsInitrdSecrets` to true. This issue serves as a place for people to share their findings with this.
+Added myself to maintainer-list.nix as requested by @infinisil ([documentation team meeting 69 notes](https://discourse.nixos.org/t/2023-08-03-documentation-team-meeting-notes-69/31263)).
 
-## What information to share
+## Things done
 
-You are here because you want to report on your experience with initrd secrets and generic-extlinux-compatible. Please make one comment per hardware/board and update it. Please include this information:
-* name of the hardware/board, ideally a product number and if applicable exact version
-*  run `nix-shell -p nix-info --run "nix-info -m"` and paste the result
-* logs of the boot process (can be obtained with `journalctl -k`)
-* what configuration you are running, possibly a link to a commit in your nixfiles
-* other information you think is useful
-
-Thank you for your help!
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247145
+GitHub: https://github.com/NixOS/nixpkgs/pull/247146
+base-commit: ed02e79bbe031a7ce9cf863660f10d3ef70b8636
