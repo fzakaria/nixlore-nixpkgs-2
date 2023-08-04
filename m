@@ -1,41 +1,61 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python311Packages.zigpy: 0.56.2 -> 0.56.4
+Subject: [PATCH 4/6] nixpkgs manual, doc Python: move Reference/deterministic-builds to FAQ
 Date: Fri, 04 Aug 2023 13:10:45 +0000
-Message-ID: <247116.patch.0c0249dfeedf@nixpkgs.nixlore.dev>
-In-Reply-To: <247116@nixpkgs.nixlore.dev>
-References: <247116@nixpkgs.nixlore.dev>
+Message-ID: <247117.patch.c8cc8a68a26f@nixpkgs.nixlore.dev>
+In-Reply-To: <247117@nixpkgs.nixlore.dev>
+References: <247117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247116/commits/0c0249dfeedf29449da2e856f509b948a460283a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247117/commits/c8cc8a68a26fa8e7886ccf56a2bd01c6afb5fe9d
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zigpy/releases/tag/0.56.4
+See https://github.com/NixOS/nixpkgs/issues/246234.
 ---
- pkgs/development/python-modules/zigpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/languages-frameworks/python.section.md | 24 +++++++++++-----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index e852746d7b69..fb08f30623e2 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index c80c859e2b22..3d066d86ccf9 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1500,18 +1500,6 @@ nix-shell -p pythonPackages.pyramid zlib libjpeg git
  
- buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.56.2";
-+  version = "0.56.4";
-   format = "pyproject";
+ Note: There is a boolean value `lib.inNixShell` set to `true` if nix-shell is invoked.
  
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zigpy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VUnt2rk1nQZqmoS8ytBCX2q3E4zxSz2A0Hg7AUXmtJo=";
-+    hash = "sha256-PxvTg/z7WmJaH/iwHoJu2bQDLR4G5nkMS5fSP46C3mQ=";
-   };
+-### Deterministic builds {#deterministic-builds}
+-
+-The Python interpreters are now built deterministically. Minor modifications had
+-to be made to the interpreters in order to generate deterministic bytecode. This
+-has security implications and is relevant for those using Python in a
+-`nix-shell`.
+-
+-When the environment variable `DETERMINISTIC_BUILD` is set, all bytecode will
+-have timestamp 1. The `buildPythonPackage` function sets `DETERMINISTIC_BUILD=1`
+-and [PYTHONHASHSEED=0](https://docs.python.org/3.11/using/cmdline.html#envvar-PYTHONHASHSEED).
+-Both are also exported in `nix-shell`.
+-
+ ### Automatic tests {#automatic-tests}
  
-   postPatch = ''
+ It is recommended to test packages as part of the build process.
+@@ -1950,6 +1938,18 @@ because we can only provide security support for non-vendored dependencies.
+ We recommend [nix-init](https://github.com/nix-community/nix-init) for creating new python packages within nixpkgs,
+ as it already prefetches the source, parses dependencies for common formats and prefills most things in `meta`.
+ 
++### Are Python interpreters built deterministically? {#deterministic-builds}
++
++The Python interpreters are now built deterministically. Minor modifications had
++to be made to the interpreters in order to generate deterministic bytecode. This
++has security implications and is relevant for those using Python in a
++`nix-shell`.
++
++When the environment variable `DETERMINISTIC_BUILD` is set, all bytecode will
++have timestamp 1. The `buildPythonPackage` function sets `DETERMINISTIC_BUILD=1`
++and [PYTHONHASHSEED=0](https://docs.python.org/3.11/using/cmdline.html#envvar-PYTHONHASHSEED).
++Both are also exported in `nix-shell`.
++
+ ## Contributing {#contributing}
+ 
+ ### Contributing guidelines {#contributing-guidelines}
