@@ -1,15 +1,17 @@
-From: "cbourjau" <cbourjau@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
-Date: Thu, 03 Aug 2023 09:00:25 +0000
-Message-ID: <226734.c1663575143@nixpkgs.nixlore.dev>
-In-Reply-To: <226734@nixpkgs.nixlore.dev>
-References: <226734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chayang: init at 0.1.0
+Date: Fri, 04 Aug 2023 12:03:58 +0000
+Message-ID: <226625.c1665500940@nixpkgs.nixlore.dev>
+In-Reply-To: <226625@nixpkgs.nixlore.dev>
+References: <226625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#issuecomment-1663575143
-X-GitHub-Login: cbourjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226625#issuecomment-1665500940
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pushing this over the finish line, @mweinelt ! I had some issues with tensorflow related packages on Monday, but am glad to finally see this PR land! I hope things will get a little easier with the next `onnxruntime` release!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2496
