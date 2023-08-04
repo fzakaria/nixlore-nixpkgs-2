@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moderngl-window: 2.4.2 -> 2.4.4
-Date: Fri, 04 Aug 2023 02:35:40 +0000
-Message-ID: <245046.rc1283913093@nixpkgs.nixlore.dev>
-In-Reply-To: <245046.patch.d6a8f303ef33@nixpkgs.nixlore.dev>
-References: <245046@nixpkgs.nixlore.dev> <245046.patch.d6a8f303ef33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl_3_1: init at 3.1.3
+Date: Fri, 04 Aug 2023 16:05:47 +0000
+Message-ID: <244893.c1665854871@nixpkgs.nixlore.dev>
+In-Reply-To: <244893@nixpkgs.nixlore.dev>
+References: <244893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245046#discussion_r1283913093
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244893#issuecomment-1665854871
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/moderngl_window/default.nix b/pkgs/development/python-modules/moderngl_window/default.nix
-> @@ -28,11 +28,14 @@ buildPythonPackage rec {
-> [...]
-> +  pythonImportsCheck = [ "moderngl_window" ];
-> +
->    meta = with lib; {
->      homepage = "https://github.com/moderngl/moderngl_window";
->      description = "Cross platform helper library for ModernGL making window creation and resource loading simple";
->      license = licenses.mit;
-> -    platforms = platforms.linux; # should be mesaPlatforms, darwin build breaks.
-> +    meta.broken = stdenv.isDarwin; # darwin build breaks
+> In my opinion, some OpenSSL changes between release lines are rather subtle and it should be up to the developer, when to upgrade the main release line at his discretion. So openssl_3 should not just be set to have version 3.1.1 in my opinion.
 
-please add `stdenv` to top-level inputs.
+Not sure about this — who's going to go through packages one by one checking whether they'd be best on 3.0 or 3.1?  We'll have to update the default version at some point anyway, so I don't see why we shouldn't just do it now and avoid having two different versions of OpenSSL 3 in Nixpkgs, since they're supposed to be backwards compatible.
