@@ -1,17 +1,23 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/toplevel: only pass `kernelParams` if `boot.kernel.enable`
-Date: Fri, 04 Aug 2023 11:57:43 +0000
-Message-ID: <246775.c1665494156@nixpkgs.nixlore.dev>
-In-Reply-To: <246775@nixpkgs.nixlore.dev>
-References: <246775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mandoc: manpath and makewhatis fixes
+Date: Fri, 04 Aug 2023 12:00:33 +0000
+Message-ID: <246923.rc1284336286@nixpkgs.nixlore.dev>
+In-Reply-To: <246923.rc1284330366@nixpkgs.nixlore.dev>
+References: <246923@nixpkgs.nixlore.dev> <246923.rc1284330366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246775#issuecomment-1665494156
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#discussion_r1284336286
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even better the whole conditional that it's part of would become a `config = mkIf config.boot.kernel.enable {` type of deal if I'm not mistaken.
+> diff --git a/nixos/modules/misc/mandoc.nix b/nixos/modules/misc/mandoc.nix
+> @@ -36,28 +37,35 @@ in {
+>            configuration options used for the package.
+>          '';
+>        };
+> +
+> +      extraConfig = lib.mkOption {
 
-Done. Hopefully this is what you meant :)
+I'm thinking about implementing something adhere to rfc42. Is that a good idea?
