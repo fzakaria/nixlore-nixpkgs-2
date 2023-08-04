@@ -1,42 +1,43 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] requireFile: fix error message with SRI hashes
-Date: Fri, 04 Aug 2023 12:36:21 +0000
-Message-ID: <247111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] requireFile: fix error message with SRI hashes
+Date: Fri, 04 Aug 2023 12:36:22 +0000
+Message-ID: <247111.patch.8bd0cd850b98@nixpkgs.nixlore.dev>
+In-Reply-To: <247111@nixpkgs.nixlore.dev>
+References: <247111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247111/commits/8bd0cd850b9808734589065f4f720ea202e5bddf
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the missing hash algorithm in the error message with SRI hashes.
-
-CC #227634.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247111
-base-commit: 37f8d83e9e45ab94c96742ef9d0960f5039d8807
+ pkgs/build-support/trivial-builders/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index d095974513cb..dcdac09004bb 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -824,9 +824,10 @@ rec {
+         or
+           nix-prefetch-url --type ${hashAlgo} file:///path/to/${name_}
+       '';
+-      hashAlgo = if hash != null then ""
++      hashAlgo = if hash != null then (builtins.head (lib.strings.splitString "-" hash))
+             else if sha256 != null then "sha256"
+             else "sha1";
++      hashAlgo_ = if hash != null then "" else hashAlgo;
+       hash_ = if hash != null then hash
+          else if sha256 != null then sha256
+          else sha1;
+@@ -835,7 +836,7 @@ rec {
+     stdenvNoCC.mkDerivation {
+       name = name_;
+       outputHashMode = hashMode;
+-      outputHashAlgo = hashAlgo;
++      outputHashAlgo = hashAlgo_;
+       outputHash = hash_;
+       preferLocalBuild = true;
+       allowSubstitutes = false;
