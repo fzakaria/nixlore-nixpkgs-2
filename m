@@ -1,20 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "howarddo2208" <howarddo2208@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: 2.40 -> 2.41
-Date: Fri, 04 Aug 2023 08:56:35 +0000
-Message-ID: <246797.c1665271680@nixpkgs.nixlore.dev>
-In-Reply-To: <246797@nixpkgs.nixlore.dev>
-References: <246797@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: darktable LLVM Clang C and C++ compiler version 11.1.0 is too old and is unsupported.
+Date: Fri, 04 Aug 2023 09:06:44 +0000
+Message-ID: <246964.c1665284831@nixpkgs.nixlore.dev>
+In-Reply-To: <246964@nixpkgs.nixlore.dev>
+References: <246964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246797#issuecomment-1665271680
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246964#issuecomment-1665284831
+X-GitHub-Login: howarddo2208
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Understandable but I don't think anyone expects you to do that.
-
-If some critical core package breaks because of this, sure we might want to take a closer look/post-pone the binutils upgrade but for leaf-y packages, I'd say it's up to the maintainers of those individual packages to fix them for binutils 2.41. The most you could be expected to do there IMO is notify the maintainers and mark the package as broken if they don't respond but even that isn't commonly done (if at all).  
-You already went out of your way to fix ffmpeg (I'd classify that as a critical core package), that's already more than I could expect you to do IMO.
-
-I know you build tons of stuff all the time, so you probably have the resources to easily do this: If you can build a basic NixOS closure on x86 with this change, I think that'd be good enough for a start. Perhaps we'd want to get a full hydra eval on this going to make sure we haven't broken some niche in a major way but I don't know how much potential there is for breakage from binutils, so that might not even be necessary.
+Thanks u, but stay with me here as I'm quite new to this and need a little more help. What is the exact command to build it? Is it `nix build default.nix`?
+btw, I notice in `default.nix` there's already `llvm_13`, doesn't it use clang 13 already?
+https://github.com/NixOS/nixpkgs/blob/12703229626d8622b5343d6ed513e8c18d02a50a/pkgs/applications/graphics/darktable/default.nix#L13C1-L14C1
