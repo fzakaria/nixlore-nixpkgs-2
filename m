@@ -1,55 +1,38 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitk broken on darwin (probably tcl/tk issue)
-Date: Fri, 04 Aug 2023 06:27:38 +0000
-Message-ID: <247075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autoconf-archive: 2022.09.03 -> 2023.02.20
+Date: Fri, 04 Aug 2023 06:31:02 +0000
+Message-ID: <247076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247075
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247076
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-gitk WIndow appears with no data.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install gitk from 23.05
-2. Run ``gitk`` from directory with git repo.
+## Things done
 
-### Expected behavior
-Information concerning the git repo should appear.
-
-### Screenshots
-
-https://github.com/NixOS/nixpkgs/assets/112729/1bb39039-efc5-472d-adbd-426df91daed4
-
-### Additional context
-Possibly similar to #13377, not sure.
-
-### Notify maintainers
-
-@primeos @wmertens @globin
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
-
-these 2 paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
-  /nix/store/54kggphb574mqgq5hmii0zk82613qj82-DarwinTools-1
-  /nix/store/4zlpnskr149hbnql0m7gscrgsgvkr1s9-nix-info
-copying path '/nix/store/54kggphb574mqgq5hmii0zk82613qj82-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/4zlpnskr149hbnql0m7gscrgsgvkr1s9-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.15.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247075
+GitHub: https://github.com/NixOS/nixpkgs/pull/247076
+base-commit: 09f5e7d840154e63b710ece7c66a4d4a130b14d3
