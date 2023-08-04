@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/netbird-server: init module
-Date: Fri, 04 Aug 2023 17:24:11 +0000
-Message-ID: <247118.rc1284679447@nixpkgs.nixlore.dev>
+Date: Fri, 04 Aug 2023 17:24:21 +0000
+Message-ID: <247118.rc1284679577@nixpkgs.nixlore.dev>
 In-Reply-To: <247118@nixpkgs.nixlore.dev>
 References: <247118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1284679447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247118#discussion_r1284679577
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/netbird-server.nix b/nixos/modules/services/networking/netbird-server.nix
 > @@ -0,0 +1,336 @@
 > [...]
-> +        locations."/" = {
 > +          root = "${stateDir}/web-ui/";
 > +          tryFiles = "$uri /index.html";
 > +        };
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        locations."/signalexchange.SignalExchange/".extraConfig = ''
 > +          grpc_pass grpc://localhost:${builtins.toString cfg.ports.signal};
 > +          # grpc_ssl_verify off;
+> +          grpc_read_timeout 1d;
 
-remove, not remove?
+upstream settings?
