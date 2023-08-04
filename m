@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_nzbget_21.1_=E2=86=92_21.4-rc2?=
-Date: Fri, 04 Aug 2023 19:50:01 +0000
-Message-ID: <244142.closed.1691178601@nixpkgs.nixlore.dev>
-In-Reply-To: <244142@nixpkgs.nixlore.dev>
-References: <244142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.7.4 -> 4.8.0
+Date: Fri, 04 Aug 2023 21:12:12 +0000
+Message-ID: <244235.closed.1691183532@nixpkgs.nixlore.dev>
+In-Reply-To: <244235@nixpkgs.nixlore.dev>
+References: <244235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244142
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244235
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
