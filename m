@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.qcs-api-client: 0.21.5 -> 0.21.6
-Date: Fri, 04 Aug 2023 21:10:30 +0000
-Message-ID: <247140.merged.1691183430@nixpkgs.nixlore.dev>
-In-Reply-To: <247140@nixpkgs.nixlore.dev>
-References: <247140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram
+Date: Fri, 04 Aug 2023 21:13:23 +0000
+Message-ID: <247095.rc1284853119@nixpkgs.nixlore.dev>
+In-Reply-To: <247095.rc1284262028@nixpkgs.nixlore.dev>
+References: <247095@nixpkgs.nixlore.dev> <247095.rc1284262028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247140
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247095#discussion_r1284853119
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d423a0644a3348320e9a6d61e7af5e8c2c300f2.
+> diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
+> @@ -47,6 +47,7 @@
+>    firebase-tools = "firebase";
+>    fkill-cli = "fkill";
+>    fleek-cli = "fleek";
+> +  flood = "flood";
+
+Ah. I had tested `nix build .#nodePackages.flood` and that seems to work.
