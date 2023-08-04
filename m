@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "hannesg" <hannesg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubo: 0.20.0 -> 0.21.0
-Date: Thu, 03 Aug 2023 15:13:55 +0000
-Message-ID: <241481.c1664172720@nixpkgs.nixlore.dev>
-In-Reply-To: <241481@nixpkgs.nixlore.dev>
-References: <241481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
+Date: Fri, 04 Aug 2023 12:43:10 +0000
+Message-ID: <241534.c1665548352@nixpkgs.nixlore.dev>
+In-Reply-To: <241534@nixpkgs.nixlore.dev>
+References: <241534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241481#issuecomment-1664172720
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534#issuecomment-1665548352
+X-GitHub-Login: hannesg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have commit access
+@samueldr , thank you for the heads up. I left a warning on this page about the deprecation: https://nixos.wiki/wiki/NixOS_on_ARM/Raspberry_Pi
