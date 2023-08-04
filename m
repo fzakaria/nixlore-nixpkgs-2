@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [next] rustc: 1.71.0 -> 1.71.1
-Date: Fri, 04 Aug 2023 13:30:12 +0000
-Message-ID: <247119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: 1.71.0 -> 1.71.1
+Date: Fri, 04 Aug 2023 13:30:13 +0000
+Message-ID: <247119.patch.a3b49440043f@nixpkgs.nixlore.dev>
+In-Reply-To: <247119@nixpkgs.nixlore.dev>
+References: <247119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247119/commits/a3b49440043f0b749aa0d70336369bf377ee6817
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +16,22 @@ https://blog.rust-lang.org/2023/08/03/Rust-1.71.1.html
 https://github.com/rust-lang/rust/compare/1.71.0...1.71.1
 
 fixes CVE-2023-38497: https://blog.rust-lang.org/2023/08/03/cve-2023-38497.html
-
-## Description of changes
-
-targetting staging-next because this is a security fix and a patch version that shouldn't cause any issues, I can rebase onto staging if that would be the better option
-
-## Things done
-
-- Built `fd` on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247119
-base-commit: 534a2a75fbb9b69f28ffc0c9be711009a418be69
+ pkgs/development/compilers/rust/1_71.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/1_71.nix b/pkgs/development/compilers/rust/1_71.nix
+index 679fff8ef228..75780b55af81 100644
+--- a/pkgs/development/compilers/rust/1_71.nix
++++ b/pkgs/development/compilers/rust/1_71.nix
+@@ -19,8 +19,8 @@
+ } @ args:
+ 
+ import ./default.nix {
+-  rustcVersion = "1.71.0";
+-  rustcSha256 = "sha256-pmfkq9xViOv+o1w4HjGdhA/7+NLb+3l3FzBXNkIDTJY=";
++  rustcVersion = "1.71.1";
++  rustcSha256 = "sha256-b6kNUNHVKadfbMNJeE3lfX7AuiQZsJvefTNcJb1ORy4=";
+ 
+   llvmSharedForBuild = pkgsBuildBuild.llvmPackages_16.libllvm.override { enableSharedLibraries = true; };
+   llvmSharedForHost = pkgsBuildHost.llvmPackages_16.libllvm.override { enableSharedLibraries = true; };
