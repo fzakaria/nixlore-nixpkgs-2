@@ -1,17 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.faadelays: 0.0.7 -> 2023.8.0
-Date: Fri, 04 Aug 2023 01:18:59 +0000
-Message-ID: <246991.r1562049660@nixpkgs.nixlore.dev>
-In-Reply-To: <246991@nixpkgs.nixlore.dev>
-References: <246991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: add hyprlandSupport feature flag
+Date: Fri, 04 Aug 2023 01:22:06 +0000
+Message-ID: <247021.rc1283876920@nixpkgs.nixlore.dev>
+In-Reply-To: <247021.rc1283870387@nixpkgs.nixlore.dev>
+References: <247021@nixpkgs.nixlore.dev> <247021.rc1283870387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246991#pullrequestreview-1562049660
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247021#discussion_r1283876920
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+> @@ -65,6 +66,12 @@ stdenv.mkDerivation rec {
+>      )
+>    '';
+>  
+> +  # Patch for workspaces support in wlr/workspaces
+> +  # See https://wiki.hyprland.org/Useful-Utilities/Status-Bars/#waybar
+> +  postPatch = lib.optionalString hyprlandSupport ''
+> +    sed -i -e 's/zext_workspace_handle_v1_activate(workspace_handle_);/const std::string command = "hyprctl dispatch workspace " + name_;\n\tsystem(command.c_str());/g' src/modules/wlr/workspace_manager.cpp
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+patch files work with changing locations of lines of code
