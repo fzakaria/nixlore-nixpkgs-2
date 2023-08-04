@@ -1,19 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upower: Fix cross
-Date: Fri, 04 Aug 2023 07:56:27 +0000
-Message-ID: <247031.r1562371660@nixpkgs.nixlore.dev>
-In-Reply-To: <247031@nixpkgs.nixlore.dev>
-References: <247031@nixpkgs.nixlore.dev>
+Subject: Re: Anki-bin: fatal runtime error when start with `QT_QPA_PLATFORMTHEME=qt5ct`
+Date: Fri, 04 Aug 2023 08:04:36 +0000
+Message-ID: <246960.c1665187978@nixpkgs.nixlore.dev>
+In-Reply-To: <246960@nixpkgs.nixlore.dev>
+References: <246960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247031#pullrequestreview-1562371660
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246960#issuecomment-1665187978
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> anki-bin will likely be marked as deprecated
 
-Diff looks good
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Thanks for the reply. The `anki` package seems fresh enough, so I'll just switch to it.
