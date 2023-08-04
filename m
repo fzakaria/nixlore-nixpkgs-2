@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "70m6" <70m6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_hol=5Flight:_2019-10-06_=E2=86=92_2023-07-21?=
-Date: Fri, 04 Aug 2023 16:15:31 +0000
-Message-ID: <246488.merged.1691165731@nixpkgs.nixlore.dev>
-In-Reply-To: <246488@nixpkgs.nixlore.dev>
-References: <246488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numcpp: init at 2.11.0
+Date: Fri, 04 Aug 2023 17:54:10 +0000
+Message-ID: <246209.rc1284702704@nixpkgs.nixlore.dev>
+In-Reply-To: <246209.rc1278614879@nixpkgs.nixlore.dev>
+References: <246209@nixpkgs.nixlore.dev> <246209.rc1278614879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246488
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246209#discussion_r1284702704
+X-GitHub-Login: 70m6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14651559b58066e572dbdc84fecb4a82dbd213bd.
+> diff --git a/pkgs/development/libraries/numcpp/default.nix b/pkgs/development/libraries/numcpp/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [cmake];
+> +
+> +  buildInputs = [boost];
+> +
+> +  postInstall = ''
+> +    sed -i s/\$\{PACKAGE_PREFIX_DIR}// $out/share/NumCpp/cmake/NumCppConfig.cmake
+
+okay i moved to that method
