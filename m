@@ -1,123 +1,66 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just.setupHook: init
-Date: Fri, 04 Aug 2023 17:03:37 +0000
-Message-ID: <247147.patch.c96d509ecda3@nixpkgs.nixlore.dev>
-In-Reply-To: <247147@nixpkgs.nixlore.dev>
-References: <247147@nixpkgs.nixlore.dev>
+Subject: IntelliJ Bundled Markdown Plugin Broken
+Date: Fri, 04 Aug 2023 17:08:01 +0000
+Message-ID: <247148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247147/commits/c96d509ecda37625a22f73a588dc6c7941439a8a
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247148
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapted from the Ninja setup hook.  This will mean that adding just to
-nativeBuildInputs is enough to have a package be automatically built
-with it, matching make, bmake, ninja, etc.
+### Describe the bug
+A clear and concise description of what the bug is.
 
-Currently, we have two packages in Nixpkgs that use just, dogdns and
-kabeljau.  kabeljau follows the expected conventions, while dogdns
-does not.  I expect there to be more packages using just in future,
-following these conventions, because all of the packages in system76's
-in-progress COSMIC desktop environment use just, and follow the
-conventions.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open a `.md` file in IntelliJ 2023.2
+2. Notice there is no button to preview the markdown
+3. Check the IntelliJ logs and see:
+    ```
+    2023-08-04 10:48:56,483 [ 407490]   WARN - #c.i.i.p.n.PluginLogo - Cannot load plugin icon (file=/nix/store/88idkg7wyqg6marjr053rs9bma4qcgyw-idea-ultimate-2023.2/idea-ultimate/plugins/markdown/lib/markdown.jar/META-INF/pluginIcon.svg)
+    java.nio.file.FileSystemException: /nix/store/88idkg7wyqg6marjr053rs9bma4qcgyw-idea-ultimate-2023.2/idea-ultimate/plugins/markdown/lib/markdown.jar/META-INF/pluginIcon.svg: Not a directory
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:100)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:218)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.Files.readAllBytes(Files.java:3288)
+	at com.intellij.ide.plugins.newui.PluginLogoKt.tryLoadIcon(PluginLogo.kt:346)
+	at com.intellij.ide.plugins.newui.PluginLogoKt.tryLoadDirIcons(PluginLogo.kt:259)
+	at com.intellij.ide.plugins.newui.PluginLogoKt.loadPluginIconsFromFile(PluginLogo.kt:242)
+	at com.intellij.ide.plugins.newui.PluginLogoKt.access$loadPluginIconsFromFile(PluginLogo.kt:1)
+	at com.intellij.ide.plugins.newui.PluginLogoLoader$schedulePluginIconLoading$1$1.invokeSuspend(PluginLogo.kt:392)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:106)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:100)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+    ```
+
+### Expected behavior
+Bundled Markdown plugin should work.
+
+### Notify maintainers
+@edwtjo @gytis-ivaskevicius @steinybot @AnatolyPopov
+
+### Metadata
+```console
+~ $ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.7, NixOS, 23.05 (Stoat), 23.05.2517.e9ca92b55be`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(jw): `""`
+ - channels(root): `"android-nixpkgs, home-manager-23.05.tar.gz, nixos-23.05, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/tools/just/default.nix   |  2 +
- pkgs/development/tools/just/setup-hook.sh | 58 +++++++++++++++++++++++
- pkgs/tools/networking/dogdns/default.nix  |  4 ++
- 3 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/tools/just/setup-hook.sh
-
-diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-index 711f360b48a5..31983d05278b 100644
---- a/pkgs/development/tools/just/default.nix
-+++ b/pkgs/development/tools/just/default.nix
-@@ -72,6 +72,8 @@ rustPlatform.buildRustPackage rec {
-       --zsh completions/just.zsh
-   '';
- 
-+  setupHook = ./setup-hook.sh;
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-diff --git a/pkgs/development/tools/just/setup-hook.sh b/pkgs/development/tools/just/setup-hook.sh
-new file mode 100644
-index 000000000000..0ffcfc187ebf
---- /dev/null
-+++ b/pkgs/development/tools/just/setup-hook.sh
-@@ -0,0 +1,58 @@
-+justBuildPhase() {
-+    runHook preBuild
-+
-+    local flagsArray=($justFlags "${justFlagsArray[@]}")
-+
-+    echoCmd 'build flags' "${flagsArray[@]}"
-+    just "${flagsArray[@]}"
-+
-+    runHook postBuild
-+}
-+
-+justCheckPhase() {
-+    runHook preCheck
-+
-+    if [ -z "${checkTarget:-}" ]; then
-+        if just -n test >/dev/null 2>&1; then
-+            checkTarget=test
-+        fi
-+    fi
-+
-+    if [ -z "${checkTarget:-}" ]; then
-+        echo "no test target found in just, doing nothing"
-+    else
-+        local flagsArray=(
-+            $justFlags "${justFlagsArray[@]}"
-+            $checkTarget
-+        )
-+
-+        echoCmd 'check flags' "${flagsArray[@]}"
-+        just "${flagsArray[@]}"
-+    fi
-+
-+    runHook postCheck
-+}
-+
-+justInstallPhase() {
-+    runHook preInstall
-+
-+    # shellcheck disable=SC2086
-+    local flagsArray=($justFlags "${justFlagsArray[@]}" ${installTargets:-install})
-+
-+    echoCmd 'install flags' "${flagsArray[@]}"
-+    just "${flagsArray[@]}"
-+
-+    runHook postInstall
-+}
-+
-+if [ -z "${dontUseJustBuild-}" -a -z "${buildPhase-}" ]; then
-+    buildPhase=justBuildPhase
-+fi
-+
-+if [ -z "${dontUseJustCheck-}" -a -z "${checkPhase-}" ]; then
-+    checkPhase=justCheckPhase
-+fi
-+
-+if [ -z "${dontUseJustInstall-}" -a -z "${installPhase-}" ]; then
-+    installPhase=justInstallPhase
-+fi
-diff --git a/pkgs/tools/networking/dogdns/default.nix b/pkgs/tools/networking/dogdns/default.nix
-index 1ec27bc22444..0677704b7ad5 100644
---- a/pkgs/tools/networking/dogdns/default.nix
-+++ b/pkgs/tools/networking/dogdns/default.nix
-@@ -41,6 +41,10 @@ rustPlatform.buildRustPackage rec {
-     };
-   };
- 
-+  dontUseJustBuild = true;
-+  dontUseJustCheck = true;
-+  dontUseJustInstall = true;
-+
-   postPatch = ''
-     # update Cargo.lock to work with openssl 3
-     ln -sf ${./Cargo.lock} Cargo.lock
+GitHub: https://github.com/NixOS/nixpkgs/issues/247148
