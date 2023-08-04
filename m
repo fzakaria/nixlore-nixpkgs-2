@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_expressvpn_3.25.0.13_=E2=86=92_3.52.0.2?=
-Date: Fri, 04 Aug 2023 14:08:57 +0000
-Message-ID: <246932.closed.1691158137@nixpkgs.nixlore.dev>
-In-Reply-To: <246932@nixpkgs.nixlore.dev>
-References: <246932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
+Date: Fri, 04 Aug 2023 14:10:08 +0000
+Message-ID: <247042.r1562739969@nixpkgs.nixlore.dev>
+In-Reply-To: <247042@nixpkgs.nixlore.dev>
+References: <247042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246932
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#pullrequestreview-1562739969
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+That whole fetcher is indeed a mess. It's sad we have to jump through those hoops.
