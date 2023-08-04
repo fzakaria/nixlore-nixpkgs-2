@@ -1,19 +1,22 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merge-fmt: init at 0.3
-Date: Fri, 04 Aug 2023 15:21:34 +0000
-Message-ID: <247126.c1665779015@nixpkgs.nixlore.dev>
-In-Reply-To: <247126@nixpkgs.nixlore.dev>
-References: <247126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram
+Date: Fri, 04 Aug 2023 15:22:34 +0000
+Message-ID: <247095.rc1284558284@nixpkgs.nixlore.dev>
+In-Reply-To: <247095.rc1284262028@nixpkgs.nixlore.dev>
+References: <247095@nixpkgs.nixlore.dev> <247095.rc1284262028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247126#issuecomment-1665779015
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247095#discussion_r1284558284
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247126` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
+> @@ -47,6 +47,7 @@
+>    firebase-tools = "firebase";
+>    fkill-cli = "fkill";
+>    fleek-cli = "fleek";
+> +  flood = "flood";
 
-  1 package built:
-
-- ocamlPackages.merge-fmt
+The comment is wrong after https://github.com/NixOS/nixpkgs/pull/246386
