@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.influxdb-client: 1.36.1 -> 1.37.0
-Date: Fri, 04 Aug 2023 19:59:00 +0000
-Message-ID: <247199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.influxdb-client: 1.36.1 -> 1.37.0
+Date: Fri, 04 Aug 2023 19:59:01 +0000
+Message-ID: <247199.patch.615d3b1ecf2f@nixpkgs.nixlore.dev>
+In-Reply-To: <247199@nixpkgs.nixlore.dev>
+References: <247199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247199/commits/615d3b1ecf2fc4e402d8085631c5b272b2e32df2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/influxdata/influxdb-client-python/compare/refs/tags/v1.36.1...v1.37.0
 
 Changelog: https://github.com/influxdata/influxdb-client-python/blob/v1.37.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247199
-base-commit: f9e7c7f7e5deba3339e5cc45ab3e4e17414ee78e
+ pkgs/development/python-modules/influxdb-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
+index 7e858003d02f..699cd2945d73 100644
+--- a/pkgs/development/python-modules/influxdb-client/default.nix
++++ b/pkgs/development/python-modules/influxdb-client/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "influxdb-client";
+-  version = "1.36.1";
++  version = "1.37.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "influxdata";
+     repo = "influxdb-client-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-O10q/ResES3mE26LZQLgGPSLjhUCEOwZpm6vZj6H5mQ=";
++    hash = "sha256-paS+/miraJ9vRL1ZEAWJRSVd1hGvrYJe+0YD/F4sGDs=";
+   };
+ 
+   propagatedBuildInputs = [
