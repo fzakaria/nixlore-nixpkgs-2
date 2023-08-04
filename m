@@ -1,27 +1,19 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: add hyprlandSupport feature flag
-Date: Fri, 04 Aug 2023 03:39:02 +0000
-Message-ID: <247021.rc1283943482@nixpkgs.nixlore.dev>
-In-Reply-To: <247021.rc1283913918@nixpkgs.nixlore.dev>
-References: <247021@nixpkgs.nixlore.dev> <247021.rc1283913918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upower: Fix cross
+Date: Fri, 04 Aug 2023 03:54:15 +0000
+Message-ID: <247031.r1562135894@nixpkgs.nixlore.dev>
+In-Reply-To: <247031@nixpkgs.nixlore.dev>
+References: <247031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247021#discussion_r1283943482
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247031#pullrequestreview-1562135894
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/waybar/hyprland.diff b/pkgs/applications/misc/waybar/hyprland.diff
-> @@ -0,0 +1,12 @@
-> [...]
-> ++++ b/src/modules/wlr/workspace_manager.cpp
-> +@@ -523,7 +523,8 @@
-> +   if (action.empty())
-> +     return true;
-> +   else if (action == "activate") {
-> +-    zext_workspace_handle_v1_activate(workspace_handle_);
-> ++    const std::string command = "hyprctl dispatch workspace " + name_;
-> ++	system(command.c_str());
+Approved.
 
-Added
+runtime closure looks fine. deployed to both my x86_64 and my cross-compiled aarch64 machine with no issue.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
