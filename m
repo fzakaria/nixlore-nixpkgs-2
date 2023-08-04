@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minosoft: init at 7ba4569
-Date: Fri, 04 Aug 2023 19:36:11 +0000
-Message-ID: <244566.r1563460803@nixpkgs.nixlore.dev>
-In-Reply-To: <244566@nixpkgs.nixlore.dev>
-References: <244566@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_qmapshack:_1.16.1_=E2=86=92_1.17.0?=
+Date: Fri, 04 Aug 2023 21:34:04 +0000
+Message-ID: <244704.c1666202191@nixpkgs.nixlore.dev>
+In-Reply-To: <244704@nixpkgs.nixlore.dev>
+References: <244704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244566#pullrequestreview-1563460803
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244704#issuecomment-1666202191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2499
