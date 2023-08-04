@@ -1,29 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nbqa: init at 1.7.0
-Date: Fri, 04 Aug 2023 07:15:17 +0000
-Message-ID: <245670.rc1284069344@nixpkgs.nixlore.dev>
-In-Reply-To: <245670.patch.ba9b639ddd50@nixpkgs.nixlore.dev>
-References: <245670@nixpkgs.nixlore.dev> <245670.patch.ba9b639ddd50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jenkinsapi: fix failing build
+Date: Fri, 04 Aug 2023 08:41:17 +0000
+Message-ID: <245913.c1665241856@nixpkgs.nixlore.dev>
+In-Reply-To: <245913@nixpkgs.nixlore.dev>
+References: <245913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670#discussion_r1284069344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245913#issuecomment-1665241856
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nbqa/default.nix b/pkgs/tools/misc/nbqa/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +    ruff
-> +  ];
-> +
-> +  pytestFlagsArray = [
-> +    "--showlocals"
-> +    "-vv"
-> +  ];
-> +
-
-```suggestion
-```
-ditto
+@ofborg build python310Packages.jenkinsapi
