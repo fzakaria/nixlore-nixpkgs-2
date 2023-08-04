@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-bigquery-datatransfer: 3.11.2 -> 3.12.0
-Date: Fri, 04 Aug 2023 20:00:54 +0000
-Message-ID: <247196.c1666113098@nixpkgs.nixlore.dev>
-In-Reply-To: <247196@nixpkgs.nixlore.dev>
-References: <247196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add meta.mainProgram to misc
+Date: Fri, 04 Aug 2023 20:01:14 +0000
+Message-ID: <247176.r1563493263@nixpkgs.nixlore.dev>
+In-Reply-To: <247176@nixpkgs.nixlore.dev>
+References: <247176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247196#issuecomment-1666113098
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247176#pullrequestreview-1563493263
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247196` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.google-cloud-bigquery-datatransfer
-- python310Packages.google-cloud-bigquery-datatransfer.dist
-- python311Packages.google-cloud-bigquery-datatransfer
-- python311Packages.google-cloud-bigquery-datatransfer.dist
+Reviewed-by: drupol <drupol@users.noreply.github.com>
