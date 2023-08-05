@@ -1,17 +1,34 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-07-28
-Date: Sat, 05 Aug 2023 05:32:08 +0000
-Message-ID: <245935.c1666397781@nixpkgs.nixlore.dev>
-In-Reply-To: <245935@nixpkgs.nixlore.dev>
-References: <245935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cdcs: 0.2.1 -> 0.2.2
+Date: Sat, 05 Aug 2023 05:32:25 +0000
+Message-ID: <245943.c1666397832@nixpkgs.nixlore.dev>
+In-Reply-To: <245943@nixpkgs.nixlore.dev>
+References: <245943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935#issuecomment-1666397781
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245943#issuecomment-1666397832
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Just wanted to give you a heads up that python-acoustic's test fail after the Pandas 2 update.
+Result of `nixpkgs-review pr 245943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It looks related to https://github.com/pandas-dev/pandas/issues/50051, and pandas has made some changes to how they do date parsing. I can't make heads or tails of it, and I noticed that the `cirrus` data files can contain a mixture of date formats (e.g. some dates are like m/dd/yyyy with the month first and not zero-padded, while others could be like dd/mm/yyyy with the month zero padded), so I'm not sure how to fix it.
+  16 packages built:
+
+- python310Packages.atomman
+- python310Packages.atomman.dist
+- python310Packages.cdcs
+- python310Packages.cdcs.dist
+- python310Packages.potentials
+- python310Packages.potentials.dist
+- python310Packages.yabadaba
+- python310Packages.yabadaba.dist
+- python311Packages.atomman
+- python311Packages.atomman.dist
+- python311Packages.cdcs
+- python311Packages.cdcs.dist
+- python311Packages.potentials
+- python311Packages.potentials.dist
+- python311Packages.yabadaba
+- python311Packages.yabadaba.dist
