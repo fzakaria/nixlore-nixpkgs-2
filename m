@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restish: 0.17.0 -> 0.18.0
-Date: Sat, 05 Aug 2023 21:53:38 +0000
-Message-ID: <247405.c1666618336@nixpkgs.nixlore.dev>
-In-Reply-To: <247405@nixpkgs.nixlore.dev>
-References: <247405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrrtest: init at 2.1.0
+Date: Sat, 05 Aug 2023 21:57:26 +0000
+Message-ID: <247396.r1564021891@nixpkgs.nixlore.dev>
+In-Reply-To: <247396@nixpkgs.nixlore.dev>
+References: <247396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247405#issuecomment-1666618336
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247396#pullrequestreview-1564021891
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM :+1:
 
-- restish
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>
