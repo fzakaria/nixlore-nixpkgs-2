@@ -1,57 +1,42 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Problems with tailscale and MagicDNS
-Date: Sat, 05 Aug 2023 19:18:06 +0000
-Message-ID: <247377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-expand: 1.0.62 -> 1.0.64
+Date: Sat, 05 Aug 2023 19:20:34 +0000
+Message-ID: <247378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247377
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247378
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I have a self-hosted instance of headscale and with client nodes, all on NixOS. They work fine, but for some reason I can't get MagicDNS to work at all. I found [this discussion on the tailscale forum](https://forum.tailscale.com/t/magicdns-nixos/412) that mentioned adding the tailscale route to `networking.search`, but that still does nothing.
+Diff: https://github.com/dtolnay/cargo-expand/compare/1.0.62...1.0.64
 
-I've tried:
+Changelog: https://github.com/dtolnay/cargo-expand/releases/tag/1.0.64
 
-```NIX
-networking.search = [ "headscale.elnu.com" ];
-```
+## Description of changes
 
-I'm not sure if this is a bug or not, but a part of the issue may potentially be that my server URL is `headscale.elnu.com` and my DNS base domain is simply `elnu.com`?
+## Things done
 
-Either way, when I run `tailscale status`, it outputs the following at the bottom:
-
-```
-# Health check:
-#     - dns-os: exit status 1
-#     - dns: exit status 1
-```
-
-My configuration for headscale is [here](https://git.elnu.com/ElnuDev/nix-config/src/commit/77ac1db6980902ce57ae5ec80d12337d3eebc5b6/hosts/elnudrop/modules/headscale.nix) and my configuration for the tailcale client is [here](https://git.elnu.com/ElnuDev/nix-config/src/commit/77ac1db6980902ce57ae5ec80d12337d3eebc5b6/hosts/elnudrop/modules/tailscale.nix).
-
-Sorry for making an issue about this, but I'm honestly just not sure where else to ask because of this issue being an intersection between tailscale/headscale and NixOS.
-
-Thanks in advance! 
-
-### Notify maintainers
-
-@danderson @martinbaillie @twitchyliquid64 @06kellyjac
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[elnu@elnu:~/nix-config]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.6, NixOS, 23.11 (Tapir), 23.11.20230801.9e1960b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247377
+GitHub: https://github.com/NixOS/nixpkgs/pull/247378
+base-commit: dcead249ccf7cb008e2242f64a3935c315b3644e
