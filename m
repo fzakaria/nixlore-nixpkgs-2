@@ -1,89 +1,41 @@
-From: "digital" <132694082+digtail@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/syncthing: support syncthing gui and api over unix sockets
-Date: Sat, 05 Aug 2023 15:05:16 +0000
-Message-ID: <247343.patch.8aec4b884652@nixpkgs.nixlore.dev>
-In-Reply-To: <247343@nixpkgs.nixlore.dev>
-References: <247343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixd: 1.2.0 -> 1.2.1
+Date: Sat, 05 Aug 2023 15:10:10 +0000
+Message-ID: <247344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247343/commits/8aec4b8846527996ccec96ec169b3a08bf6b1be4
-X-GitHub-Login: digtail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247344
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/networking/syncthing.nix | 28 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 7 deletions(-)
+Diff: https://github.com/nix-community/nixd/compare/1.2.0...1.2.1
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 346b50700c79..a9a933716ede 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -10,6 +10,21 @@ let
-   settingsFormat = pkgs.formats.json { };
-   cleanedConfig = converge (filterAttrsRecursive (_: v: v != null && v != {})) cfg.settings;
- 
-+  isUnixGui = (builtins.substring 0 1 cfg.guiAddress) == "/";
-+
-+  # Syncthing supports serving the GUI over Unix sockets. If that happens, the
-+  # API is served over the Unix socket as well.  This function returns the correct
-+  # curl arguments for the address portion of the curl command for both network
-+  # and Unix socket addresses.
-+  curlAddressArgs = path: if isUnixGui
-+    # if cfg.guiAddress is a unix socket, tell curl explicitly about it
-+    # note that the dot in front of `${path}` is the hostname, which is
-+    # required.
-+    then "--unix-socket ${cfg.guiAddress} http://.${path}"
-+    # no adjustements are needed if cfg.guiAddress is a network address
-+    else "${cfg.guiAddress}${path}"
-+    ;
-+
-   devices = mapAttrsToList (_: device: device // {
-     deviceID = device.id;
-   }) cfg.settings.devices;
-@@ -64,14 +79,14 @@ let
-       GET_IdAttrName = "deviceID";
-       override = cfg.overrideDevices;
-       conf = devices;
--      baseAddress = "${cfg.guiAddress}/rest/config/devices";
-+      baseAddress = curlAddressArgs "/rest/config/devices";
-     };
-     dirs = {
-       new_conf_IDs = map (v: v.id) folders;
-       GET_IdAttrName = "id";
-       override = cfg.overrideFolders;
-       conf = folders;
--      baseAddress = "${cfg.guiAddress}/rest/config/folders";
-+      baseAddress = curlAddressArgs "/rest/config/folders";
-     };
-   } [
-     # Now for each of these attributes, write the curl commands that are
-@@ -119,15 +134,14 @@ let
-     builtins.attrNames
-     (lib.subtractLists ["folders" "devices"])
-     (map (subOption: ''
--      curl -X PUT -d ${lib.escapeShellArg (builtins.toJSON cleanedConfig.${subOption})} \
--        ${cfg.guiAddress}/rest/config/${subOption}
-+      curl -X PUT -d ${lib.escapeShellArg (builtins.toJSON cleanedConfig.${subOption})} ${curlAddressArgs "/rest/config/${subOption}"}
-     ''))
-     (lib.concatStringsSep "\n")
-   ]) + ''
-     # restart Syncthing if required
--    if curl ${cfg.guiAddress}/rest/config/restart-required |
-+    if curl ${curlAddressArgs "/rest/config/restart-required"} |
-        ${jq} -e .requiresRestart > /dev/null; then
--        curl -X POST ${cfg.guiAddress}/rest/system/restart
-+        curl -X POST ${curlAddressArgs "/rest/system/restart"}
-     fi
-   '');
- in {
-@@ -653,7 +667,7 @@ in {
-           ExecStart = ''
-             ${cfg.package}/bin/syncthing \
-               -no-browser \
--              -gui-address=${cfg.guiAddress} \
-+              -gui-address=${if isUnixGui then "unix://" else ""}${cfg.guiAddress} \
-               -home=${cfg.configDir} ${escapeShellArgs cfg.extraFlags}
-           '';
-           MemoryDenyWriteExecute = true;
+Changelog: https://github.com/nix-community/nixd/releases/tag/1.2.1
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247344
+base-commit: 62f11e9e1d9382bbf75bfd46d3ec0ef1d98c9c0f
