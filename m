@@ -1,40 +1,31 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sam-cli: unpin tomlkit
-Date: Sat, 05 Aug 2023 16:14:36 +0000
-Message-ID: <247352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sam-cli: unpin tomlkit
+Date: Sat, 05 Aug 2023 16:14:37 +0000
+Message-ID: <247352.patch.2465311f2c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <247352@nixpkgs.nixlore.dev>
+References: <247352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247352/commits/2465311f2c1f7be869857020603860c4bf65bcf6
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-To fix package broken on staging-next in https://github.com/NixOS/nixpkgs/pull/245935.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247352
-base-commit: 383d4c0c3ed4a9dbb742cd8f68572b26bb564376
+ pkgs/development/tools/aws-sam-cli/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+index 90bfa83ca8d8..32b7ba5a1784 100644
+--- a/pkgs/development/tools/aws-sam-cli/default.nix
++++ b/pkgs/development/tools/aws-sam-cli/default.nix
+@@ -47,7 +47,7 @@ python3.pkgs.buildPythonApplication rec {
+       --replace 'cfn-lint~=0.77.9' 'cfn-lint~=0.73.2' \
+       --replace 'docker~=6.1.0' 'docker~=6.0.1' \
+       --replace 'ruamel_yaml~=0.17.32' 'ruamel_yaml~=0.17.21' \
+-      --replace 'tomlkit==0.11.8' 'tomlkit~=0.11.6' \
++      --replace 'tomlkit==0.11.8' 'tomlkit>=0.11.8' \
+       --replace 'typing_extensions~=4.4.0' 'typing_extensions~=4.4' \
+       --replace 'tzlocal==3.0' 'tzlocal>=3.0' \
+       --replace 'watchdog==' 'watchdog>=2.1.2 #'
