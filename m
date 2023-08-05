@@ -1,40 +1,41 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [next] libgit2_1_6: init at 1.6.4
-Date: Sat, 05 Aug 2023 22:11:20 +0000
-Message-ID: <247408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libgit2_1_6: init at 1.6.4
+Date: Sat, 05 Aug 2023 22:11:21 +0000
+Message-ID: <247408.patch.765ccf25a9be@nixpkgs.nixlore.dev>
+In-Reply-To: <247408@nixpkgs.nixlore.dev>
+References: <247408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247408/commits/765ccf25a9becf05c96f5236eb0e0193e3ba7d70
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Some packages still depend on libgit2 1.6
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247408
-base-commit: 4ca81ad6201d3b57cd8088f52cadde9715d8b87e
+ pkgs/top-level/all-packages.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee9b23c5b497..1c030cf89893 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21281,6 +21281,17 @@ with pkgs;
+     patches = [];
+   };
+ 
++  libgit2_1_6 = libgit2.overrideAttrs rec {
++    version = "1.6.4";
++    src = fetchFromGitHub {
++      owner = "libgit2";
++      repo = "libgit2";
++      rev = "v${version}";
++      hash = "sha256-lW3mokVKsbknVj2xsxEbeZH4IdKZ0aIgGutzenS0Eh0=";
++    };
++    patches = [ ];
++  };
++
+   libgit2-glib = callPackage ../development/libraries/libgit2-glib { };
+ 
+   libhsts = callPackage ../development/libraries/libhsts { };
