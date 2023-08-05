@@ -1,51 +1,57 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.psycopg: 3.1.9 -> 3.1.10
-Date: Sat, 05 Aug 2023 17:54:43 +0000
-Message-ID: <247362.patch.8eacf1f7d8ef@nixpkgs.nixlore.dev>
-In-Reply-To: <247362@nixpkgs.nixlore.dev>
-References: <247362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] guile: canonicalize site dirs
+Date: Sat, 05 Aug 2023 18:03:29 +0000
+Message-ID: <247363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247362/commits/8eacf1f7d8ef0b6baf4f2724b65d6d4d4abc82c3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247363
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/psycopg/psycopg/blob/3.1.10/docs/news.rst#current-release
----
- pkgs/development/python-modules/psycopg/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
-index 02b2808837c0..e2d775f0b3b3 100644
---- a/pkgs/development/python-modules/psycopg/default.nix
-+++ b/pkgs/development/python-modules/psycopg/default.nix
-@@ -35,13 +35,13 @@
- 
- let
-   pname = "psycopg";
--  version = "3.1.9";
-+  version = "3.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "psycopg";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-yRb6yRpX1vDmXpYu4O50MYMpP2j75aSqhXCWMF1xVH0=";
-+    hash = "sha256-GdgzHmzPCK3wq/8sCc1NaPEVwl4Q5OBZMp86RXkhE0M=";
-   };
- 
-   patches = [
-@@ -50,11 +50,6 @@ let
-       libpq = "${postgresql.lib}/lib/libpq${stdenv.hostPlatform.extensions.sharedLibrary}";
-       libc = "${stdenv.cc.libc}/lib/libc.so.6";
-     })
--    # mark additional tests as timing sensitive
--    (fetchpatch {
--      url = "https://github.com/psycopg/psycopg/commit/762bb2e4c840886acca12a3676296e10a7114fa2.patch";
--      hash = "sha256-1uAcZqLhCAM9oOd7oOZDjyhKpo59fscEJ+L8KSWhnzM=";
--    })
-   ];
- 
-   baseMeta = {
+This PR implements https://discourse.nixos.org/t/guile-module-packaging-guidelines/5909.
+
+Specifically, all existing packages are updated to follow `guile.siteCcacheDir` and `guile.siteDir` instead of random folders. The definitions of the variables are straightforward, see:
+```bash
+$ guile -c '(display (effective-version))'
+3.0
+$ guile -c '(display (%site-ccache-dir))'
+/nix/store/cfv98rrdxr6hljpb6zgy88n6lifbv28j-guile-3.0.9/lib/guile/3.0/site-ccache
+$ guile -c '(display (%site-dir))'
+/nix/store/cfv98rrdxr6hljpb6zgy88n6lifbv28j-guile-3.0.9/share/guile/site/3.0
+```
+```bash
+$ nix eval -f . 'guile.effectiveVersion'
+"3.0"
+$ nix eval -f . 'guile.siteCcacheDir'
+"lib/guile/3.0/site-ccache"
+$ nix eval -f . 'guile.siteDir'
+"share/guile/site/3.0"
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247363
+base-commit: cfff9bb026b066f55a4d1447635ba6e71fbbcc5e
