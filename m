@@ -1,19 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_keepmenu:_1.2.2_=E2=86=92_1.3.1?=
-Date: Sat, 05 Aug 2023 04:38:13 +0000
-Message-ID: <247123.r1563766156@nixpkgs.nixlore.dev>
-In-Reply-To: <247123@nixpkgs.nixlore.dev>
-References: <247123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: 23.07.0 -> 23.08.0
+Date: Sat, 05 Aug 2023 05:33:05 +0000
+Message-ID: <247081.c1666397959@nixpkgs.nixlore.dev>
+In-Reply-To: <247081@nixpkgs.nixlore.dev>
+References: <247081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247123#pullrequestreview-1563766156
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247081#issuecomment-1666397959
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the helpful link to explicit instructions regarding changing the merge base, @risicle. I made that embarrassing mistake on a different PR a while back and have made it a habit to ask about the merge base for PRs that appear to affect many other packages 🤦.
 
-Builds on x86_64-linux
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+Following @jtojnar's reasoning I'll leave this PR's merge base to be `master`.
