@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mya: init at 1.0.0
-Date: Fri, 04 Aug 2023 20:37:11 +0000
-Message-ID: <240405.merged.1691181431@nixpkgs.nixlore.dev>
-In-Reply-To: <240405@nixpkgs.nixlore.dev>
-References: <240405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeShellApplication: use shellcheck only where supported
+Date: Sat, 05 Aug 2023 18:28:47 +0000
+Message-ID: <240348.r1563985684@nixpkgs.nixlore.dev>
+In-Reply-To: <240348@nixpkgs.nixlore.dev>
+References: <240348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240405
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240348#pullrequestreview-1563985684
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 904ac6b6c2975bb3f433b71e33ca237078d98f73.
+Approved.
+
+Note that the current approach will stop working after #243619. Seems like we will need to invent a completely new approach for this sort of thing then (i.e. some way to check if GHC can be bootstrapped in the context of the current package set(s)).
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
