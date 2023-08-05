@@ -1,35 +1,42 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig_0_11: init
-Date: Sat, 05 Aug 2023 14:50:36 +0000
-Message-ID: <247259.rc1285069950@nixpkgs.nixlore.dev>
-In-Reply-To: <247259.rc1285067235@nixpkgs.nixlore.dev>
-References: <247259@nixpkgs.nixlore.dev> <247259.rc1285067235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rare-regex: 0.3.2 -> 0.3.3
+Date: Sat, 05 Aug 2023 14:53:28 +0000
+Message-ID: <247339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#discussion_r1285069950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247339
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  preBuild = ''
-> +    export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
-> +  '';
-> +
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
-> +
-> +    $out/bin/zig test --cache-dir "$(mktemp -d)" -I $src/test $src/test/behavior.zig
+Diff: https://github.com/zix99/rare/compare/0.3.2...0.3.3
 
-`mktemp` seems to be more common in nixpkgs. The impurity shouldn't matter because if the temporary directory gets to the output it should already be a bug in the nix expression.
+Changelog: https://github.com/zix99/rare/releases/tag/0.3.3
 
-```console
-$ rg '\$TMPDIR/' | wc -l
-214
+## Description of changes
 
-$ rg  '\$\(mktemp -d' | wc -l
-517
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247339
+base-commit: 8deb0c651d1f6f431c7867afc6086e5c1a9371c2
