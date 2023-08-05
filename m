@@ -1,42 +1,30 @@
-From: "beepingcities" <beepingcities@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-option crashes when used to list every option in NixOS
-Date: Sat, 05 Aug 2023 01:15:58 +0000
-Message-ID: <247255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
+Date: Sat, 05 Aug 2023 01:37:23 +0000
+Message-ID: <247157.rc1284936852@nixpkgs.nixlore.dev>
+In-Reply-To: <247157.patch.9bf511d4e377@nixpkgs.nixlore.dev>
+References: <247157@nixpkgs.nixlore.dev> <247157.patch.9bf511d4e377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247255
-X-GitHub-Login: beepingcities
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#discussion_r1284936852
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-nixos-option throws errors constantly in the middle of standard output and if you run it recursively across the entire NixOS operating system, it will crash.
+> diff --git a/pkgs/applications/misc/nwg-look/default.nix b/pkgs/applications/misc/nwg-look/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/nwg-piotr/nwg-look";
+> +    description = "Nwg-look is a GTK3 settings editor, designed to work properly in wlroots-based Wayland environment.";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ max-amb ];
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. run `nixos-option -r > file.txt 2> file2.txt
-
-
-Expected behavior:
-There would be no stack traces in the middle of standard output, and the program would not crash.
-
-### Additional context
-I switched from NixOS stable to NixOS unstable, if that matters.
-
-
-@emilazy @tropf @zowoq
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.42, NixOS, 23.11 (Tapir), 23.11pre509987.66aedfd0102`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos-23.05-23.05, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```suggestion
+    maintainers = with maintainers; [ max-amb ];
+    mainProgram = "nwg-look";
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/247255
