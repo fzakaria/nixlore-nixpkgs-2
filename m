@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] markdownlint-cli: use buildNpmPackage
-Date: Fri, 04 Aug 2023 22:41:45 +0000
-Message-ID: <246155.rc1284891507@nixpkgs.nixlore.dev>
-In-Reply-To: <246155.rc1284854675@nixpkgs.nixlore.dev>
-References: <246155@nixpkgs.nixlore.dev> <246155.rc1284854675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.getExe: Do not make assumptions about the main program
+Date: Sat, 05 Aug 2023 00:04:21 +0000
+Message-ID: <246386.c1666291874@nixpkgs.nixlore.dev>
+In-Reply-To: <246386@nixpkgs.nixlore.dev>
+References: <246386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246155#discussion_r1284891507
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246386#issuecomment-1666291874
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/markdownlint-cli/default.nix b/pkgs/tools/text/markdownlint-cli/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  dontNpmBuild = true;
-> +
-> +  meta = {
-> +    description = "Command line interface for MarkdownLint";
-> +    homepage = "https://github.com/igorshubovych/markdownlint-cli";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "markdownlint";
-> +    maintainers = with lib.maintainers; [ ambroisie ];
+Judging by all the above PR, now almost 85% of the packages have a redundant one liner of `meta.mainProgram = pname;`
 
-No thanks. My only motivation for this PR is killing `nodePackages`.
+Making assumption in the case is not a bad choice, and we could always explicitly set mainProgram if defaults don't hold. I don't quiet get the point of this change.
+
+To fix the 'leads to a bad error when the assumption does not hold' issue, I felt like we can have a better solution than this I presume? This just feels like a bad idea.
