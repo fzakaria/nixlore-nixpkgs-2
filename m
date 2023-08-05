@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig_0_11: init
-Date: Sat, 05 Aug 2023 14:10:58 +0000
-Message-ID: <247259.c1666516664@nixpkgs.nixlore.dev>
-In-Reply-To: <247259@nixpkgs.nixlore.dev>
-References: <247259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texdoc: install zsh completion
+Date: Sat, 05 Aug 2023 14:17:22 +0000
+Message-ID: <247323.c1666518249@nixpkgs.nixlore.dev>
+In-Reply-To: <247323@nixpkgs.nixlore.dev>
+References: <247323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#issuecomment-1666516664
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247323#issuecomment-1666518249
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the update of default version since it was breaking too many packages due to the removal of `standardReleaseOptions`, this should be good to review now
+> I would consider using the `installShellCompletion` function supplied by `installShellFiles`.
+
+Thanks, that is much better, I have updated the PR accordingly.
