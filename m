@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sat, 05 Aug 2023 01:46:17 +0000
-Message-ID: <247157.r1563707307@nixpkgs.nixlore.dev>
-In-Reply-To: <247157@nixpkgs.nixlore.dev>
-References: <247157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctranslate2: 3.17.1 -> 3.18.0
+Date: Sat, 05 Aug 2023 01:46:37 +0000
+Message-ID: <247230.merged.1691199997@nixpkgs.nixlore.dev>
+In-Reply-To: <247230@nixpkgs.nixlore.dev>
+References: <247230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#pullrequestreview-1563707307
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247230
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 92fceb3cc29fe818d5d1c4d71de5c095818a9434.
