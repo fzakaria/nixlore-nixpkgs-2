@@ -1,15 +1,15 @@
 From: "max-amb" <max-amb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sat, 05 Aug 2023 05:24:53 +0000
-Message-ID: <247157.reopened.1691213093@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2023 05:27:45 +0000
+Message-ID: <247157.c1666396955@nixpkgs.nixlore.dev>
 In-Reply-To: <247157@nixpkgs.nixlore.dev>
 References: <247157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#issuecomment-1666396955
 X-GitHub-Login: max-amb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Can I add a change to the maintainers list here as well?
