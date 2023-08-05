@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] domination: 1.2.7 -> 1.2.8
-Date: Sat, 05 Aug 2023 15:42:24 +0000
-Message-ID: <246542.c1666537488@nixpkgs.nixlore.dev>
-In-Reply-To: <246542@nixpkgs.nixlore.dev>
-References: <246542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: {28,29.1-rc1} -> 29.1
+Date: Sat, 05 Aug 2023 15:42:27 +0000
+Message-ID: <246203.c1666537509@nixpkgs.nixlore.dev>
+In-Reply-To: <246203@nixpkgs.nixlore.dev>
+References: <246203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246542#issuecomment-1666537488
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246203#issuecomment-1666537509
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #247346
+Emacs Mac port has now been updated to 29.1, so should that be bumped as part of this PR, or in a separate one? (Tag is `emacs-29.1-mac-10.0`).
