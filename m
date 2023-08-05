@@ -1,25 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thunderbird*: 115.0 -> 115.1.0
-Date: Sat, 05 Aug 2023 18:07:22 +0000
-Message-ID: <247223.c1666570832@nixpkgs.nixlore.dev>
-In-Reply-To: <247223@nixpkgs.nixlore.dev>
-References: <247223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs: update to 29.1
+Date: Sat, 05 Aug 2023 18:08:50 +0000
+Message-ID: <247357.c1666571176@nixpkgs.nixlore.dev>
+In-Reply-To: <247357@nixpkgs.nixlore.dev>
+References: <247357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247223#issuecomment-1666570832
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#issuecomment-1666571176
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+Oh, sorry, I tested before the refactoring. With the new version I get this:
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-247223-to-release-23.05 origin/release-23.05
-cd .worktree/backport-247223-to-release-23.05
-git checkout -b backport-247223-to-release-23.05
-ancref=$(git merge-base cd0dae675de9ab2c1118852118fa4580f3afe331 44fbeaed37e6e1e7994fe94b430f6ea92b437110)
-git cherry-pick -x $ancref..44fbeaed37e6e1e7994fe94b430f6ea92b437110
+```
+$ nix-build -A emacs-macport
+error:
+       … while evaluating the attribute 'emacs-macport'
+
+         at /Users/djm/src/personal/nixpkgs/pkgs/applications/editors/emacs/default.nix:57:5:
+
+           56|
+           57|     emacs-macport = callPackage (self.sources.emacs-macport) {
+             |     ^
+           58|       inherit gconf;
+
+       … while evaluating a branch condition
+
+         at /Users/djm/src/personal/nixpkgs/lib/customisation.nix:173:8:
+
+          172|
+          173|     in if missingArgs == [] then makeOverridable f allArgs else abort error;
+             |        ^
+          174|
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: syntax error, unexpected '}', expecting '.' or '='
+
+       at /Users/djm/src/personal/nixpkgs/pkgs/applications/editors/emacs/sources.nix:25:85:
+
+           24|     '';
+           25|     changelog = https://www.gnu.org/savannah-checkouts/gnu/emacs/news/NEWS.${version};
+             |                                                                                     ^
+           26|     license = lib.licenses.gpl3Plus;
 ```
