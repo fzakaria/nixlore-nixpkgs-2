@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just.setupHook: init
-Date: Sat, 05 Aug 2023 08:48:53 +0000
-Message-ID: <247147.c1666444106@nixpkgs.nixlore.dev>
-In-Reply-To: <247147@nixpkgs.nixlore.dev>
-References: <247147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Linux kernel updates 2023-08-03
+Date: Sat, 05 Aug 2023 10:01:55 +0000
+Message-ID: <247154.merged.1691229715@nixpkgs.nixlore.dev>
+In-Reply-To: <247154@nixpkgs.nixlore.dev>
+References: <247154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247147#issuecomment-1666444106
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247154
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you think of also having a general `dontUseJust` to turn off all 3?
-
-I'm not sure.  It would be inconsistent with the other setup hooks.  Since only a single package currently would use it, I think it's probably worth waiting until there are more packages using just, and then seeing how common wanting to turn off all three would be.
+Merged into master as 82a0e0f7d51c5c259201dd11948d17d09d91c798.
