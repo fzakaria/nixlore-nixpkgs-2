@@ -1,15 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.ax: add and move some build dependencies
-Date: Sat, 05 Aug 2023 21:49:09 +0000
-Message-ID: <247260.merged.1691272149@nixpkgs.nixlore.dev>
-In-Reply-To: <247260@nixpkgs.nixlore.dev>
-References: <247260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs: update to 29.1
+Date: Sat, 05 Aug 2023 21:51:45 +0000
+Message-ID: <247357.c1666617993@nixpkgs.nixlore.dev>
+In-Reply-To: <247357@nixpkgs.nixlore.dev>
+References: <247357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247260
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#issuecomment-1666617993
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c72dc94b439f0027bb556d93b22da9040b112dd.
+~works for me:~
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.5.0, macOS 13.4.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(user): `""`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/p2h0d2k7r835bp1dwy3hxzfzd74wywbg-source`
+ ```
+
+--- 
+
+Never mind I copy/pasted the wrong PR. Same error as above.
