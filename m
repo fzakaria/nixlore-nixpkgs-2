@@ -1,32 +1,165 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/netboot: fix eval on non x86_64 systems
-Date: Sat, 05 Aug 2023 05:44:43 +0000
-Message-ID: <247279.patch.831724726ba0@nixpkgs.nixlore.dev>
-In-Reply-To: <247279@nixpkgs.nixlore.dev>
-References: <247279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-kms: 2.18.0 -> 2.19.1
+Date: Sat, 05 Aug 2023 05:55:37 +0000
+Message-ID: <247192.c1666403338@nixpkgs.nixlore.dev>
+In-Reply-To: <247192@nixpkgs.nixlore.dev>
+References: <247192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247279/commits/831724726ba052189092f52ae0774dd406d657bb
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247192#issuecomment-1666403338
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgs is x86_64-linux, which makes the build on aarch64-linux i.e. fail.
----
- nixos/release.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 247192` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index a915c36d1efe..1d95e7ce320a 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -120,7 +120,7 @@ let
-       build = configEvaled.config.system.build;
-       kernelTarget = configEvaled.pkgs.stdenv.hostPlatform.linux-kernel.target;
-     in
--      pkgs.symlinkJoin {
-+      configEvaled.pkgs.symlinkJoin {
-         name = "netboot";
-         paths = [
-           build.netbootRamdisk
+  26 packages marked as broken and skipped:
+
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+
+  42 packages failed to build:
+
+- openai-full
+- openai-full.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.fuzzytm
+- python311Packages.fuzzytm.dist
+- python311Packages.gensim
+- python311Packages.gensim.dist
+- python311Packages.pathy
+- python311Packages.pathy.dist
+- python311Packages.ray
+- python311Packages.ray.dist
+- python311Packages.smart-open
+- python311Packages.smart-open.dist
+- tts
+- tts.dist
+
+  73 packages built:
+
+- barman
+- barman.dist
+- baserow
+- baserow.dist
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- mycli
+- mycli.dist
+- python310Packages.dbt-bigquery
+- python310Packages.dbt-bigquery.dist
+- python310Packages.django-storages
+- python310Packages.django-storages.dist
+- python310Packages.duckdb
+- python310Packages.duckdb-engine
+- python310Packages.duckdb-engine.dist
+- python310Packages.duckdb.dist
+- python310Packages.dvc-gs
+- python310Packages.dvc-gs.dist
+- python310Packages.filedepot
+- python310Packages.filedepot.dist
+- python310Packages.fuzzytm
+- python310Packages.fuzzytm.dist
+- python310Packages.gcsfs
+- python310Packages.gcsfs.dist
+- python310Packages.gensim
+- python310Packages.gensim.dist
+- python310Packages.google-cloud-automl
+- python310Packages.google-cloud-automl.dist
+- python310Packages.google-cloud-bigquery
+- python310Packages.google-cloud-bigquery.dist
+- python310Packages.google-cloud-kms
+- python310Packages.google-cloud-kms.dist
+- python310Packages.google-cloud-storage
+- python310Packages.google-cloud-storage.dist
+- python310Packages.ibis-framework
+- python310Packages.ibis-framework.dist
+- python310Packages.pathy
+- python310Packages.pathy.dist
+- python310Packages.ray
+- python310Packages.ray.dist
+- python310Packages.smart-open
+- python310Packages.smart-open.dist
+- python310Packages.sqlglot
+- python310Packages.sqlglot.dist
+- python311Packages.duckdb
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.duckdb.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.filedepot
+- python311Packages.filedepot.dist
+- python311Packages.gcsfs
+- python311Packages.gcsfs.dist
+- python311Packages.google-cloud-automl
+- python311Packages.google-cloud-automl.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery.dist
+- python311Packages.google-cloud-kms
+- python311Packages.google-cloud-kms.dist
+- python311Packages.google-cloud-storage
+- python311Packages.google-cloud-storage.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python311Packages.sqlglot
+- python311Packages.sqlglot.dist
+- snakemake
+- snakemake.dist
+- tandoor-recipes
+- wal_e
+- wal_e.dist
