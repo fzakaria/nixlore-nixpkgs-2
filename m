@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Sat, 05 Aug 2023 17:09:40 +0000
-Message-ID: <247357.c1666556490@nixpkgs.nixlore.dev>
-In-Reply-To: <247357@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jing-trang: copy resolver.jar to output
+Date: Sat, 05 Aug 2023 17:11:34 +0000
+Message-ID: <247345.r1563962087@nixpkgs.nixlore.dev>
+In-Reply-To: <247345@nixpkgs.nixlore.dev>
+References: <247345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#issuecomment-1666556490
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247345#pullrequestreview-1563962087
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deejayem can you (or any Mac user) test this?
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
