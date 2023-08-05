@@ -1,18 +1,21 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/netbird: Allow running multiple netbird networks in parallel
-Date: Sat, 05 Aug 2023 12:46:53 +0000
-Message-ID: <246055.c1666496768@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2023 12:51:51 +0000
+Message-ID: <246055.c1666497815@nixpkgs.nixlore.dev>
 In-Reply-To: <246055@nixpkgs.nixlore.dev>
 References: <246055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246055#issuecomment-1666496768
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246055#issuecomment-1666497815
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the use-case for these new options? I don't really see the point of changing `NB_LOG_FILE`, `NB_CONFIG` or `interfaceName`, and the important stuff still [can't be declaratively configured](https://github.com/netbirdio/netbird/issues/430). Also the `interfaceName` option won't actually change the network interface used by netbird.
+> but as I would set `NB_ADMIN_URL` for example in settings I thought it was logical to also set them here
 
-Well I was under the impression with https://github.com/netbirdio/netbird/blob/main/client/cmd/root.go#L139 that it was possible to set a custom address for the management server and the admin endpoint. I agree that it isn't usefull to change `NB_CONFIG` and `NB_LOG_FILE`, but as I would set `NB_ADMIN_URL` for example in settings I thought it was logical to also set them here.
-Hmmm, I'll delete the stuff about the interface then.
+The official [documentation](https://docs.netbird.io/how-to/installation#running-net-bird-with-a-setup-key) suggests that it should be passed to the `netbird up` command:
+
+> Alternatively, if you are hosting your own Management Service provide --management-url property pointing to your Management Service
+
+I thing it's better to just do that and provide examples in the documentation of your management module.
