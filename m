@@ -1,41 +1,38 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "chewblacka" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remnote: 1.8.52 -> 1.12.3
-Date: Sat, 05 Aug 2023 15:00:49 +0000
-Message-ID: <247342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remnote 1.8.52 -> 1.12.3
+Date: Sat, 05 Aug 2023 15:00:50 +0000
+Message-ID: <247342.patch.9afc0692184a@nixpkgs.nixlore.dev>
+In-Reply-To: <247342@nixpkgs.nixlore.dev>
+References: <247342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247342/commits/9afc0692184ae595a29da35147e910bc4c05cc43
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Updated remnote from version 1.8.52 to 1.12.3
-
-## Description of changes
-https://feedback.remnote.com/changelog/1-12-3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247342
-base-commit: 49ee0ac5b02b4c006cb9f3ae80d6d06d653bd7e9
+ pkgs/applications/misc/remnote/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
+index 9616790ba7cf..95e2be6f5461 100644
+--- a/pkgs/applications/misc/remnote/default.nix
++++ b/pkgs/applications/misc/remnote/default.nix
+@@ -2,11 +2,11 @@
+ 
+ appimageTools.wrapType2 rec {
+   pname = "remnote";
+-  version = "1.8.52";
++  version = "1.12.3";
+ 
+   src = fetchurl {
+-    url = "https://download.remnote.io/RemNote-${version}.AppImage";
+-    sha256 = "sha256-0t4i/4dlZ1tv4kz8eD5cjIuhx0lT8dQbh+bpjqAfqTE=";
++    url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
++    sha256 = "sha256-qLEEIzTE5h9+9tWL0qSFCqN/MW124NtIacqiKnhlbp8=";
+   };
+ 
+   meta = with lib; {
