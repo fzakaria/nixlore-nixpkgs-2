@@ -1,29 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nbqa: init at 1.7.0
-Date: Sat, 05 Aug 2023 10:30:46 +0000
-Message-ID: <245670.rc1285018100@nixpkgs.nixlore.dev>
-In-Reply-To: <245670.rc1285016714@nixpkgs.nixlore.dev>
-References: <245670@nixpkgs.nixlore.dev> <245670.rc1285016714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scdoc: refactor
+Date: Sat, 05 Aug 2023 11:09:48 +0000
+Message-ID: <245649.merged.1691233788@nixpkgs.nixlore.dev>
+In-Reply-To: <245649@nixpkgs.nixlore.dev>
+References: <245649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670#discussion_r1285018100
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245649
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nbqa/default.nix b/pkgs/tools/misc/nbqa/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    pyupgrade = [ python3.pkgs.pyupgrade ];
-> +    ruff = [ ruff ];
-> +  };
-> +
-> +  propagatedBuildInputs =
-> +    [
-> +      # Based on https://github.com/nbQA-dev/nbQA/blob/1.7.0/setup.cfg#L31-L35
-> +      python3.pkgs.autopep8
-
-greetings ! the link you provided doesn't seem to apply in this case.
-
-there is also just statistically ( for better or worse ) more examples of `with pkgs; [a b]` than `[ pkgs.a pkgs.b ]`
+Merged into master as a63c9818ba93175ab46a9ed6c63e2777e9bd3ea9.
