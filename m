@@ -1,27 +1,39 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zig_0_11: init
-Date: Sat, 05 Aug 2023 14:36:09 +0000
-Message-ID: <247259.rc1285067774@nixpkgs.nixlore.dev>
-In-Reply-To: <247259.rc1285067578@nixpkgs.nixlore.dev>
-References: <247259@nixpkgs.nixlore.dev> <247259.rc1285067578@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2023 14:36:39 +0000
+Message-ID: <247259.c1666522864@nixpkgs.nixlore.dev>
+In-Reply-To: <247259@nixpkgs.nixlore.dev>
+References: <247259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#discussion_r1285067774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#issuecomment-1666522864
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/0.11.nix b/pkgs/development/compilers/zig/0.11.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +, cmake
-> +, llvmPackages
-> +, libxml2
-> +, zlib
-> +, coreutils
-> +}@args:
-> +
-> +import ./generic.nix args "sha256-iuU1fzkbJxI+0N1PiLQM013Pd1bzrgqkbIyTxo5gB2I=" {
+Result of `nixpkgs-review pr 247259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-do you mean as part of `args` or the big attrset? this is so I don't have to use things like `removeAttrs`
+  21 packages built:
+
+- blackshades
+- cargo-lambda
+- cargo-zigbuild
+- clipbuzz
+- colorstorm
+- findup
+- linuxwave
+- mepo
+- ncdu
+- river
+- river.man
+- rivercarro
+- waylock
+- zf
+- zig
+- zig.doc
+- zigHook
+- zig_0_11
+- zig_0_11.doc
+- zig_0_9
+- zls
