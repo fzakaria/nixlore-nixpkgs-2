@@ -1,40 +1,47 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.cvxpy: add build dependencies and fix build constraints
-Date: Sat, 05 Aug 2023 08:34:20 +0000
-Message-ID: <247305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.cvxpy: add build dependencies and fix build constraints
+Date: Sat, 05 Aug 2023 08:34:21 +0000
+Message-ID: <247305.patch.3fe5d9357dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <247305@nixpkgs.nixlore.dev>
+References: <247305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247305/commits/3fe5d9357dd5bb3944e12cabbd33e35803454445
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-We will soon switch to using [`build`](https://pypa-build.readthedocs.io/en/latest/) to build Python packages, and it validates that all dependencies asked for in pyproject.toml are present, so a few changes are needed to this package.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247305
-base-commit: ab364f08b317943177e7c18941e85f276c23dbb9
+ pkgs/development/python-modules/cvxpy/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
+index 393418555305..4690b40bb702 100644
+--- a/pkgs/development/python-modules/cvxpy/default.nix
++++ b/pkgs/development/python-modules/cvxpy/default.nix
+@@ -11,6 +11,7 @@
+ , scipy
+ , scs
+ , setuptools
++, wheel
+ , useOpenmp ? (!stdenv.isDarwin)
+ }:
+ 
+@@ -26,6 +27,16 @@ buildPythonPackage rec {
+     hash = "sha256-8Hv+k2d6dVqFVMT9piLvAeIkes6Zs6eBB6qQcODQo8s=";
+   };
+ 
++  # we need to patch out numpy version caps from upstream
++  postPatch = ''
++    sed -i 's/\(numpy>=[0-9.]*\),<[0-9.]*;/\1;/g' pyproject.toml
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
+   propagatedBuildInputs = [
+     cvxopt
+     ecos
