@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whois: 5.5.17 -> 5.5.18
-Date: Sat, 05 Aug 2023 14:52:31 +0000
-Message-ID: <246857.merged.1691247151@nixpkgs.nixlore.dev>
-In-Reply-To: <246857@nixpkgs.nixlore.dev>
-References: <246857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.janestreet: 0.15 -> 0.16
+Date: Sat, 05 Aug 2023 14:53:25 +0000
+Message-ID: <247022.c1666526353@nixpkgs.nixlore.dev>
+In-Reply-To: <247022@nixpkgs.nixlore.dev>
+References: <247022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246857
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247022#issuecomment-1666526353
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8deb0c651d1f6f431c7867afc6086e5c1a9371c2.
+This seems to break a few things (e.g., `comby`) and a few hashes might be wrong (e.g., `streamable`). Also, what’s the relation with #230267?
