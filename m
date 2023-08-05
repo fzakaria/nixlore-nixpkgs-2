@@ -1,40 +1,58 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: add schemes "with docs"
-Date: Sat, 05 Aug 2023 18:03:43 +0000
-Message-ID: <247364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: add schemes "with docs"
+Date: Sat, 05 Aug 2023 18:03:44 +0000
+Message-ID: <247364.patch.0a130920c357@nixpkgs.nixlore.dev>
+In-Reply-To: <247364@nixpkgs.nixlore.dev>
+References: <247364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247364/commits/0a130920c357dd407d32a4b162d9e9dfff25a04e
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Build additional variants of each texlive scheme with the documentation included.
-
-This is the final test that we can actually include all the documents, without clashes, and it adds the doc containers to the binary cache (implicitly verifying that those fixed hashes are correct too).
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247364
-base-commit: faf33cf203f4dffb6f0fd30a7023af59e2c8160f
+ .../tools/typesetting/tex/texlive/default.nix | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index 8dff1469a90d..d65e7759a1e3 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -648,24 +648,26 @@ in
+             fdl13Only free gfl gpl1Only gpl2 gpl2Plus gpl3 gpl3Plus isc knuth lgpl2 lgpl21 lgpl3 lppl1 lppl12 lppl13a
+             lppl13c mit ofl publicDomain x11];
+         };
+-      in recurseIntoAttrs (
+-      mapAttrs
+-        (pname: attrs:
++      in recurseIntoAttrs (foldl mergeAttrs { } (map
++      (withDocs: mapAttrs'
++        (pname: attrs: nameValuePair (pname + lib.optionalString withDocs "-with-docs") (
+           addMetaAttrs rec {
+-            description = "TeX Live environment for ${pname}";
++            description = "TeX Live environment for ${pname}" + lib.optionalString withDocs " (with documentation)";
+             platforms = lib.platforms.all;
+             maintainers = with lib.maintainers;  [ veprbl ];
+             license = licenses.${pname};
+           }
+-          (combine {
++          (combine ({
+             ${pname} = attrs;
+-            extraName = "combined" + lib.removePrefix "scheme" pname;
++            extraName = "combined" + lib.removePrefix "scheme" pname + lib.optionalString withDocs "-with-docs";
+             extraVersion = with version; if final then "-final" else ".${year}${month}${day}";
+-          })
+-        )
++          } // lib.optionalAttrs withDocs {
++            pkgFilter = pkg: pkg.tlType == "run" || pkg.tlType == "bin" || pkg.tlType == "doc" || pkg.pname == "core";
++          }))
++        ))
+         { inherit (tl)
+             scheme-basic scheme-context scheme-full scheme-gust scheme-infraonly
+             scheme-medium scheme-minimal scheme-small scheme-tetex;
+         }
+-    );
++    ) [ false true ]));
+   }
