@@ -1,15 +1,15 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.keras-tuner : init at 1.0.2
-Date: Thu, 03 Aug 2023 10:16:52 +0000
-Message-ID: <125202.c1663719100@nixpkgs.nixlore.dev>
-In-Reply-To: <125202@nixpkgs.nixlore.dev>
-References: <125202@nixpkgs.nixlore.dev>
+Subject: Re: texlive: ghostscript dependencies missing for at least 5 packages
+Date: Sat, 05 Aug 2023 02:31:34 +0000
+Message-ID: <125068.closed.1691202694@nixpkgs.nixlore.dev>
+In-Reply-To: <125068@nixpkgs.nixlore.dev>
+References: <125068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125202#issuecomment-1663719100
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125068
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would love if this PR could be finished, can I help with anything?
+Closed.
