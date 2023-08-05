@@ -1,46 +1,108 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transcrypt: 1.1.0 -> 2.2.3
-Date: Sat, 05 Aug 2023 09:42:59 +0000
-Message-ID: <247309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transcrypt: 1.1.0 -> 2.2.3
+Date: Sat, 05 Aug 2023 09:43:00 +0000
+Message-ID: <247309.patch.e95ba1eb1a24@nixpkgs.nixlore.dev>
+In-Reply-To: <247309@nixpkgs.nixlore.dev>
+References: <247309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247309/commits/e95ba1eb1a24c3dd6487e24073729fc78e9356ac
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+transcrypt: removed `sha256` from hash
 
-closes https://github.com/NixOS/nixpkgs/issues/228926
-
-change log: https://github.com/elasticdog/transcrypt/releases/tag/v2.2.3
-
-diff: https://github.com/elasticdog/transcrypt/compare/v1.1.0...v2.2.3
-
-added a `passthru` test to derivation and removed an old patch for correcting dependency pathing that doesn't seem necessary after version 2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+transcrypt: `installCheckPhase` -> `passthru`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247309
-base-commit: 48112c1e542fd0a76b83ead9858df806b78ae294
+ .../version-management/transcrypt/default.nix | 14 ++++---
+ .../helper-scripts_depspathprefix.patch       | 37 -------------------
+ 2 files changed, 9 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/transcrypt/helper-scripts_depspathprefix.patch
+
+diff --git a/pkgs/applications/version-management/transcrypt/default.nix b/pkgs/applications/version-management/transcrypt/default.nix
+index 3225744abc57..5000037b0c8a 100644
+--- a/pkgs/applications/version-management/transcrypt/default.nix
++++ b/pkgs/applications/version-management/transcrypt/default.nix
+@@ -1,21 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, git, makeWrapper, openssl, coreutils, util-linux, gnugrep, gnused, gawk }:
++{ lib, stdenv, fetchFromGitHub, git, makeWrapper, openssl, coreutils, util-linux, gnugrep, gnused, gawk, testers, transcrypt }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "transcrypt";
+-  version = "1.1.0";
++  version = "2.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "elasticdog";
+     repo = "transcrypt";
+     rev = "v${version}";
+-    sha256 = "1dkr69plk16wllk5bzlkchrzw63pk239dgbjhrb3mb61i065jdam";
++    sha256 = "+B8CYHDneDd0GwiTwQK6YVScDMKao2JXFpGk9PY6/EE=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ git openssl coreutils util-linux gnugrep gnused gawk ];
+ 
+-  patches = [ ./helper-scripts_depspathprefix.patch ];
+-
+   installPhase = ''
+     install -m 755 -D transcrypt $out/bin/transcrypt
+     install -m 644 -D man/transcrypt.1 $out/share/man/man1/transcrypt.1
+@@ -32,6 +30,12 @@ stdenv.mkDerivation rec {
+     chmod +x $out/bin/transcrypt-depspathprefix
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = transcrypt;
++    command = "transcrypt --version";
++    version = "transcrypt ${version}";
++  };
++
+   meta = with lib; {
+     description = "Transparently encrypt files within a Git repository";
+     longDescription = ''
+diff --git a/pkgs/applications/version-management/transcrypt/helper-scripts_depspathprefix.patch b/pkgs/applications/version-management/transcrypt/helper-scripts_depspathprefix.patch
+deleted file mode 100644
+index 925aadab3dd5..000000000000
+--- a/pkgs/applications/version-management/transcrypt/helper-scripts_depspathprefix.patch
++++ /dev/null
+@@ -1,37 +0,0 @@
+-diff --git a/transcrypt b/transcrypt
+-index a0b562d..7888f5d 100755
+---- a/transcrypt
+-+++ b/transcrypt
+-@@ -278,6 +278,7 @@ save_helper_scripts() {
+- 
+- 	cat <<-'EOF' > "${GIT_DIR}/crypt/clean"
+- 		#!/usr/bin/env bash
+-+		PATH="$(transcrypt-depspathprefix 2>/dev/null)$PATH"
+- 		filename=$1
+- 		# ignore empty files
+- 		if [[ -s $filename ]]; then
+-@@ -300,6 +301,7 @@ save_helper_scripts() {
+- 
+- 	cat <<-'EOF' > "${GIT_DIR}/crypt/smudge"
+- 		#!/usr/bin/env bash
+-+		PATH="$(transcrypt-depspathprefix 2>/dev/null)$PATH"
+- 		tempfile=$(mktemp 2> /dev/null || mktemp -t tmp)
+- 		trap 'rm -f "$tempfile"' EXIT
+- 		cipher=$(git config --get --local transcrypt.cipher)
+-@@ -309,6 +311,7 @@ save_helper_scripts() {
+- 
+- 	cat <<-'EOF' > "${GIT_DIR}/crypt/textconv"
+- 		#!/usr/bin/env bash
+-+		PATH="$(transcrypt-depspathprefix 2>/dev/null)$PATH"
+- 		filename=$1
+- 		# ignore empty files
+- 		if [[ -s $filename ]]; then
+-@@ -351,7 +354,7 @@ save_configuration() {
+- 	git config merge.renormalize 'true'
+- 
+- 	# add a git alias for listing encrypted files
+--	git config alias.ls-crypt "!git ls-files | git check-attr --stdin filter | awk 'BEGIN { FS = \":\" }; /crypt$/{ print \$1 }'"
+-+	git config alias.ls-crypt "!PATH=\"\$(transcrypt-depspathprefix 2>/dev/null)\$PATH\"; git ls-files | git check-attr --stdin filter | awk 'BEGIN { FS = \":\" }; /crypt$/{ print \$1 }'"
+- }
+- 
+- # display the current configuration settings
