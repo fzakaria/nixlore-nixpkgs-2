@@ -1,40 +1,77 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] emacs: update to 29.1
-Date: Sat, 05 Aug 2023 17:08:48 +0000
-Message-ID: <247357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] emacs28-macport: rename from emacs-macport
+Date: Sat, 05 Aug 2023 17:08:49 +0000
+Message-ID: <247357.patch.ae4e2e8676af@nixpkgs.nixlore.dev>
+In-Reply-To: <247357@nixpkgs.nixlore.dev>
+References: <247357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357/commits/ae4e2e8676af606cb5c38f9f51e21f6053e41f10
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Trying to catch https://github.com/NixOS/nixpkgs/pull/246203
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, move emacsMacport to aliases.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247357
-base-commit: 7f65b7ca663050e6ec6612b465547a3fc35c6824
+ pkgs/applications/editors/emacs/default.nix | 2 +-
+ pkgs/applications/editors/emacs/sources.nix | 2 +-
+ pkgs/top-level/aliases.nix                  | 1 +
+ pkgs/top-level/all-packages.nix             | 4 ++--
+ 4 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+index b2edc8597013..8e737279f413 100644
+--- a/pkgs/applications/editors/emacs/default.nix
++++ b/pkgs/applications/editors/emacs/default.nix
+@@ -54,7 +54,7 @@ lib.makeScope pkgs.newScope (self:
+       withPgtk = true;
+     };
+ 
+-    emacs-macport = callPackage (self.sources.emacs-macport) {
++    emacs28-macport = callPackage (self.sources.emacs28-macport) {
+       inherit gconf;
+ 
+       inherit (pkgs.darwin) sigtool;
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index 440184d959e0..756dd804c20e 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -62,7 +62,7 @@ in
+     meta = mainlineMeta;
+   };
+ 
+-  emacs-macport = import ./generic.nix {
++  emacs28-macport = import ./generic.nix {
+     pname = "emacs-mac";
+     version = "28.2";
+     variant = "macport";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 580a578731c5..04273984e81d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -460,6 +460,7 @@ mapAliases ({
+   emacs28NativeComp = emacs28; # Added 2022-06-08
+   emacs28Packages = emacs28.pkgs; # Added 2021-10-04
+   emacs28WithPackages = emacs28.pkgs.withPackages; # Added 2021-10-04
++  emacsMacport = emacs-macport; # Added 2023-08-10
+   emacsNativeComp = emacs28NativeComp; # Added 2022-06-08
+   emacsPackagesGen = throw "'emacsPackagesGen' has been renamed to/replaced by 'emacsPackagesFor'"; # Converted to throw 2022-02-22
+   emacsPackagesNg = emacs.pkgs; # Added 2019-08-07
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 080d6dc5ba03..f7480e9a59ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31121,10 +31121,10 @@ with pkgs;
+     emacs29-gtk3
+     emacs29-nox
+     emacs29-pgtk
+-    emacs-macport
++    emacs28-macport
+   ;
+ 
+-  emacsMacport = emacs-macport;
++  emacs-macport = emacs28-macport;
+   emacs = emacs28;
+   emacs-gtk = emacs28-gtk3;
+   emacs-nox = emacs28-nox;
