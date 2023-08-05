@@ -1,21 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "python3: splice python within python3Packages.callPackage""
-Date: Sat, 05 Aug 2023 05:16:40 +0000
-Message-ID: <247245.c1666394307@nixpkgs.nixlore.dev>
-In-Reply-To: <247245@nixpkgs.nixlore.dev>
-References: <247245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.google-cloud-pubsub: 2.18.0 -> 2.18.1, python311Packages.google-cloud-resource-manager: 1.10.2 -> 1.10.3
+Date: Sat, 05 Aug 2023 05:17:15 +0000
+Message-ID: <247195.c1666394493@nixpkgs.nixlore.dev>
+In-Reply-To: <247195@nixpkgs.nixlore.dev>
+References: <247195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247245#issuecomment-1666394307
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247195#issuecomment-1666394493
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nix-diff $(nix eval --raw ".?ref=staging#pkgsCross.aarch64-multiplatform.python3Packages.cryptography.drvPath") $(nix eval --raw ".#pkgsCross.aarch64-multiplatform.python3Packages.cryptography.drvPath")` looks completely fine
+Result of `nixpkgs-review pr 247195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What do you mean by "completely fine"?  I still see the same diff that I posted here:
+  14 packages built:
 
-https://github.com/NixOS/nixpkgs/pull/245475#issuecomment-1654940877
-
-I'm rebuilding to see if something somewhere else got fixed.  If so I'll bisect to find out exactly what.
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.nest
+- python310Packages.google-cloud-pubsub
+- python310Packages.google-cloud-pubsub.dist
+- python310Packages.google-cloud-resource-manager
+- python310Packages.google-cloud-resource-manager.dist
+- python310Packages.google-nest-sdm
+- python310Packages.google-nest-sdm.dist
+- python311Packages.google-cloud-pubsub
+- python311Packages.google-cloud-pubsub.dist
+- python311Packages.google-cloud-resource-manager
+- python311Packages.google-cloud-resource-manager.dist
+- python311Packages.google-nest-sdm
+- python311Packages.google-nest-sdm.dist
