@@ -1,42 +1,75 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rizin: 0.5.2 -> 0.6.0
-Date: Sat, 05 Aug 2023 14:23:28 +0000
-Message-ID: <247335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rizin: 0.5.2 -> 0.6.0
+Date: Sat, 05 Aug 2023 14:23:29 +0000
+Message-ID: <247335.patch.ac9c12cc5221@nixpkgs.nixlore.dev>
+In-Reply-To: <247335@nixpkgs.nixlore.dev>
+References: <247335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247335/commits/ac9c12cc522149e1e86a0b1496aa0492678e916b
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want, you can also check out my other PR that adds [Rizin/Cutter plugin support to nixpkgs](https://github.com/NixOS/nixpkgs/pull/220885/) (not yet rebased for Rizin 0.6)
-
-## Description of changes
-
-Update Rizin to 0.6.0, update Cutter along with it. Change some build settings that I think are a good idea to change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247335
-base-commit: b367b9cf872c8de59d2379330dfe4f541f3ba5cc
+ pkgs/development/tools/analysis/rizin/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
+index 276057583f4e..df44b8fbbaab 100644
+--- a/pkgs/development/tools/analysis/rizin/default.nix
++++ b/pkgs/development/tools/analysis/rizin/default.nix
+@@ -8,11 +8,12 @@
+ , perl
+ , zlib
+ , openssl
+-, libuv
+ , file
++, libmspack
+ , libzip
+ , lz4
+ , xxHash
++, xz
+ , meson
+ , python3
+ , cmake
+@@ -23,11 +24,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rizin";
+-  version = "0.5.2";
++  version = "0.6.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/rizinorg/rizin/releases/download/v${version}/rizin-src-v${version}.tar.xz";
+-    hash = "sha256-cauA/DyKycgKEAANg4EoryigXTGg7hg5AMLFxuNQ7KM=";
++    hash = "sha256-apJJBu/fVHrFBGJ2f1rdU5AkNuekhi0sDiTKkbd2FQg=";
+   };
+ 
+   mesonFlags = [
+@@ -35,9 +36,11 @@ stdenv.mkDerivation rec {
+     "-Duse_sys_magic=enabled"
+     "-Duse_sys_libzip=enabled"
+     "-Duse_sys_zlib=enabled"
+-    "-Duse_sys_xxhash=enabled"
+     "-Duse_sys_lz4=enabled"
++    "-Duse_sys_lzma=enabled"
++    "-Duse_sys_xxhash=enabled"
+     "-Duse_sys_openssl=enabled"
++    "-Duse_sys_libmspack=enabled"
+     "-Duse_sys_tree_sitter=enabled"
+   ];
+ 
+@@ -77,9 +80,10 @@ stdenv.mkDerivation rec {
+     zlib
+     lz4
+     openssl
+-    libuv
++    libmspack
+     tree-sitter
+     xxHash
++    xz
+   ];
+ 
+   postPatch = ''
