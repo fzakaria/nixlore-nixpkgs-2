@@ -1,17 +1,20 @@
-From: "dlesl" <dlesl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvis-erlang: 1.1.0 -> 3.0.1
-Date: Sat, 05 Aug 2023 14:57:29 +0000
-Message-ID: <247334.r1563932221@nixpkgs.nixlore.dev>
-In-Reply-To: <247334@nixpkgs.nixlore.dev>
-References: <247334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] libfilezilla: fix darwin intel build
+Date: Sat, 05 Aug 2023 14:57:32 +0000
+Message-ID: <247340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247334#pullrequestreview-1563932221
-X-GitHub-Login: dlesl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247340
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #233597.
 
-Reviewed-by: dlesl <dlesl@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247340
+base-commit: b6a2eace7dcde2f397cdef9eaf0d25618b57e8fd
