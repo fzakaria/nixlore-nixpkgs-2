@@ -1,21 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird: Allow running multiple netbird networks in parallel
-Date: Sat, 05 Aug 2023 12:51:51 +0000
-Message-ID: <246055.c1666497815@nixpkgs.nixlore.dev>
-In-Reply-To: <246055@nixpkgs.nixlore.dev>
-References: <246055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jenkinsapi: fix failing build
+Date: Sat, 05 Aug 2023 14:16:53 +0000
+Message-ID: <245913.r1563923031@nixpkgs.nixlore.dev>
+In-Reply-To: <245913@nixpkgs.nixlore.dev>
+References: <245913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246055#issuecomment-1666497815
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245913#pullrequestreview-1563923031
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but as I would set `NB_ADMIN_URL` for example in settings I thought it was logical to also set them here
+Approved.
 
-The official [documentation](https://docs.netbird.io/how-to/installation#running-net-bird-with-a-setup-key) suggests that it should be passed to the `netbird up` command:
+LGTM, thanks!
 
-> Alternatively, if you are hosting your own Management Service provide --management-url property pointing to your Management Service
-
-I thing it's better to just do that and provide examples in the documentation of your management module.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
