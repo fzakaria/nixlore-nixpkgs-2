@@ -1,42 +1,86 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "Joe Neeman" <joeneeman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release 23.05] wasm-bindgen-cli: 0.2.84 -> 0.2.87
-Date: Sat, 05 Aug 2023 04:12:23 +0000
-Message-ID: <247270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasm-bindgen-cli: 0.2.84 -> 0.2.87
+Date: Sat, 05 Aug 2023 04:12:24 +0000
+Message-ID: <247270.patch.d9bea423c4c4@nixpkgs.nixlore.dev>
+In-Reply-To: <247270@nixpkgs.nixlore.dev>
+References: <247270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247270/commits/d9bea423c4c4672903f8eeec6a096caf0415ba80
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Partially adapted from: https://github.com/NixOS/nixpkgs/pull/232070
-`wasm-bindgen-cli` is a particularly problematic package to have as a dependency since there is no backward or forward compatibility. This causes issues such as https://github.com/ipetkov/crane/issues/354.
-This change makes is much more ergonomic to override the version, which should alleviate this problem.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also allow overriding the version
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247270
-base-commit: 9034b46dc4c7596a87ab837bb8a07ef2d887e8c7
+ .../tools/wasm-bindgen-cli/default.nix            | 15 +++++++--------
+ pkgs/servers/ldap/lldap/default.nix               |  8 +++++++-
+ 2 files changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/tools/wasm-bindgen-cli/default.nix b/pkgs/development/tools/wasm-bindgen-cli/default.nix
+index ec336d422ab1..d7b6aba2a2a3 100644
+--- a/pkgs/development/tools/wasm-bindgen-cli/default.nix
++++ b/pkgs/development/tools/wasm-bindgen-cli/default.nix
+@@ -7,28 +7,27 @@
+ , stdenv
+ , curl
+ , Security
+-, runCommand
++, version ? "0.2.87"
++, hash ? "sha256-0u9bl+FkXEK2b54n7/l9JOCtKo+pb42GF9E1EnAUQa0="
++, cargoHash ? "sha256-AsZBtE2qHJqQtuCt/wCAgOoxYMfvDh8IzBPAOkYSYko="
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasm-bindgen-cli";
+-  version = "0.2.84";
++  inherit version hash cargoHash;
+ 
+   src = fetchCrate {
+-    inherit pname version;
+-    sha256 = "sha256-0rK+Yx4/Jy44Fw5VwJ3tG243ZsyOIBBehYU54XP/JGk=";
++    inherit pname version hash;
+   };
+ 
+-  cargoSha256 = "sha256-vcpxcRlW1OKoD64owFF6mkxSqmNrvY+y3Ckn5UwEQ50=";
+-
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ curl Security ];
+ 
+   nativeCheckInputs = [ nodejs ];
+ 
+-  # other tests require it to be ran in the wasm-bindgen monorepo
+-  cargoTestFlags = [ "--test=interface-types" ];
++  # tests require it to be ran in the wasm-bindgen monorepo
++  doCheck = false;
+ 
+   meta = with lib; {
+     homepage = "https://rustwasm.github.io/docs/wasm-bindgen/";
+diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+index 1948ca015dda..93bf09add849 100644
+--- a/pkgs/servers/ldap/lldap/default.nix
++++ b/pkgs/servers/ldap/lldap/default.nix
+@@ -32,6 +32,12 @@ let
+     configureFlags = attrs.configureFlags ++ ["--set=build.docs=false"];
+   });
+ 
++  wasm-bindgen-84 = wasm-bindgen-cli.override {
++    version = "0.2.84";
++    hash = "sha256-0rK+Yx4/Jy44Fw5VwJ3tG243ZsyOIBBehYU54XP/JGk=";
++    cargoHash = "sha256-vcpxcRlW1OKoD64owFF6mkxSqmNrvY+y3Ckn5UwEQ50=";
++  };
++
+   commonDerivationAttrs = rec {
+     pname = "lldap";
+     version = "0.4.3";
+@@ -65,7 +71,7 @@ let
+     pname = commonDerivationAttrs.pname + "-frontend";
+ 
+     nativeBuildInputs = [
+-      wasm-pack wasm-bindgen-cli binaryen which rustc-wasm rustc-wasm.llvmPackages.lld
++      wasm-pack wasm-bindgen-84 binaryen which rustc-wasm rustc-wasm.llvmPackages.lld
+     ];
+ 
+     buildPhase = ''
