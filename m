@@ -1,15 +1,25 @@
-From: "dmizelle" <dmizelle@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker fails to run containers
-Date: Sat, 05 Aug 2023 16:46:51 +0000
-Message-ID: <244159.c1666551743@nixpkgs.nixlore.dev>
-In-Reply-To: <244159@nixpkgs.nixlore.dev>
-References: <244159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dq: init at 20230101
+Date: Sat, 05 Aug 2023 17:46:21 +0000
+Message-ID: <244390.r1563968967@nixpkgs.nixlore.dev>
+In-Reply-To: <244390@nixpkgs.nixlore.dev>
+References: <244390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244159#issuecomment-1666551743
-X-GitHub-Login: dmizelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244390#pullrequestreview-1563968967
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed that this is now resolved for me on `nixos-unstable` branch of `nixpkgs` at commit `18036c0be90f4e308ae3ebcab0e14aae0336fe42`.
+Approved.
+
+Result of `nixpkgs-review pr 244390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dq
+
+Tested some FQDNs, LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
