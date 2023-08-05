@@ -1,32 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "max-amb" <max-amb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.google-cloud-pubsub: 2.18.0 -> 2.18.1, python311Packages.google-cloud-resource-manager: 1.10.2 -> 1.10.3
-Date: Sat, 05 Aug 2023 05:17:15 +0000
-Message-ID: <247195.c1666394493@nixpkgs.nixlore.dev>
-In-Reply-To: <247195@nixpkgs.nixlore.dev>
-References: <247195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
+Date: Sat, 05 Aug 2023 05:18:25 +0000
+Message-ID: <247157.rc1284970259@nixpkgs.nixlore.dev>
+In-Reply-To: <247157.rc1284938506@nixpkgs.nixlore.dev>
+References: <247157@nixpkgs.nixlore.dev> <247157.rc1284938506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247195#issuecomment-1666394493
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#discussion_r1284970259
+X-GitHub-Login: max-amb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/nwg-look/default.nix b/pkgs/applications/misc/nwg-look/default.nix
+> @@ -0,0 +1,69 @@
+> +{ stdenv
 
-  14 packages built:
-
-- home-assistant-component-tests.google_pubsub
-- home-assistant-component-tests.nest
-- python310Packages.google-cloud-pubsub
-- python310Packages.google-cloud-pubsub.dist
-- python310Packages.google-cloud-resource-manager
-- python310Packages.google-cloud-resource-manager.dist
-- python310Packages.google-nest-sdm
-- python310Packages.google-nest-sdm.dist
-- python311Packages.google-cloud-pubsub
-- python311Packages.google-cloud-pubsub.dist
-- python311Packages.google-cloud-resource-manager
-- python311Packages.google-cloud-resource-manager.dist
-- python311Packages.google-nest-sdm
-- python311Packages.google-nest-sdm.dist
+Why, is it just for convention?
