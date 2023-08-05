@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] chromium: cross compilation support
-Date: Fri, 04 Aug 2023 03:04:34 +0000
-Message-ID: <229265.merged.1691118274@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2023 05:33:06 +0000
+Message-ID: <229265.c1666397965@nixpkgs.nixlore.dev>
 In-Reply-To: <229265@nixpkgs.nixlore.dev>
 References: <229265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229265#issuecomment-1666397965
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4055d18cccbc46ed1de2dffb820fdb8e20c6ad66.
+> There's no for build deps in the output
+
+Should I add a `disallowedReferences` to ensure that none leak into the output in the future?
