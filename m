@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 6.0.0 -> 6.0.1
-Date: Sat, 05 Aug 2023 14:32:35 +0000
-Message-ID: <247213.merged.1691245955@nixpkgs.nixlore.dev>
-In-Reply-To: <247213@nixpkgs.nixlore.dev>
-References: <247213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig_0_11: init
+Date: Sat, 05 Aug 2023 14:33:28 +0000
+Message-ID: <247259.rc1285067578@nixpkgs.nixlore.dev>
+In-Reply-To: <247259.patch.89b857aa7f6a@nixpkgs.nixlore.dev>
+References: <247259@nixpkgs.nixlore.dev> <247259.patch.89b857aa7f6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247213
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#discussion_r1285067578
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b18c29c0728e7c95d1adecf70d0d36a1cf48e106.
+> diff --git a/pkgs/development/compilers/zig/0.11.nix b/pkgs/development/compilers/zig/0.11.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, cmake
+> +, llvmPackages
+> +, libxml2
+> +, zlib
+> +, coreutils
+> +}@args:
+> +
+> +import ./generic.nix args "sha256-iuU1fzkbJxI+0N1PiLQM013Pd1bzrgqkbIyTxo5gB2I=" {
+
+Why not to use hash as a named argument instead of a magic constant?
