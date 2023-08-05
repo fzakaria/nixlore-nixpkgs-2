@@ -1,23 +1,17 @@
-From: "janvotava" <janvotava@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timoni: add update script
-Date: Sat, 05 Aug 2023 04:18:10 +0000
-Message-ID: <245835.c1666382245@nixpkgs.nixlore.dev>
-In-Reply-To: <245835@nixpkgs.nixlore.dev>
-References: <245835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-07-28
+Date: Sat, 05 Aug 2023 05:32:08 +0000
+Message-ID: <245935.c1666397781@nixpkgs.nixlore.dev>
+In-Reply-To: <245935@nixpkgs.nixlore.dev>
+References: <245935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245835#issuecomment-1666382245
-X-GitHub-Login: janvotava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245935#issuecomment-1666397781
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force pushed fix: added missing `--unpack` to prefetch.
+@FRidh Just wanted to give you a heads up that python-acoustic's test fail after the Pandas 2 update.
 
-This PR can be tested by running
-
-```bash
-nix-shell maintainers/scripts/update.nix --argstr maintainer votava --argstr commit true
-```
-
-I'm not sure what's the correct idiomatic way - for example if I should skip the version check at https://github.com/NixOS/nixpkgs/pull/245835/commits/3998991149f4983fe25dc5312a8648c3d1e259fe#diff-7549645b39d9f017ac7c25df41279402c040fcec6091f2cf8fb8810efa6e362fR11-R16
+It looks related to https://github.com/pandas-dev/pandas/issues/50051, and pandas has made some changes to how they do date parsing. I can't make heads or tails of it, and I noticed that the `cirrus` data files can contain a mixture of date formats (e.g. some dates are like m/dd/yyyy with the month first and not zero-padded, while others could be like dd/mm/yyyy with the month zero padded), so I'm not sure how to fix it.
