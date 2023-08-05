@@ -1,19 +1,15 @@
 From: "max-amb" <max-amb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sat, 05 Aug 2023 05:18:25 +0000
-Message-ID: <247157.rc1284970259@nixpkgs.nixlore.dev>
-In-Reply-To: <247157.rc1284938506@nixpkgs.nixlore.dev>
-References: <247157@nixpkgs.nixlore.dev> <247157.rc1284938506@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2023 05:21:17 +0000
+Message-ID: <247157.closed.1691212877@nixpkgs.nixlore.dev>
+In-Reply-To: <247157@nixpkgs.nixlore.dev>
+References: <247157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#discussion_r1284970259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157
 X-GitHub-Login: max-amb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nwg-look/default.nix b/pkgs/applications/misc/nwg-look/default.nix
-> @@ -0,0 +1,69 @@
-> +{ stdenv
-
-Why, is it just for convention?
+Closed without merging.
