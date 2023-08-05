@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/xrdp: add audio.enable option
-Date: Sat, 05 Aug 2023 01:58:42 +0000
-Message-ID: <247256.patch.44ae5fe2113c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests: add xrdp-with-audio-pulseaudio
+Date: Sat, 05 Aug 2023 01:58:43 +0000
+Message-ID: <247256.patch.cf26222cc8a0@nixpkgs.nixlore.dev>
 In-Reply-To: <247256@nixpkgs.nixlore.dev>
 References: <247256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256/commits/44ae5fe2113cd0c279e84d6806a03f3f3797a2b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256/commits/cf26222cc8a04db6ee2714271e09d448fea74fdd
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,246 +14,123 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- nixos/modules/services/networking/xrdp.nix | 181 +++++++++++++--------
- 1 file changed, 112 insertions(+), 69 deletions(-)
+ nixos/tests/all-tests.nix                  |  1 +
+ nixos/tests/xrdp-with-audio-pulseaudio.nix | 97 ++++++++++++++++++++++
+ 2 files changed, 98 insertions(+)
+ create mode 100644 nixos/tests/xrdp-with-audio-pulseaudio.nix
 
-diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
-index 3b674840b936..7e6634cd239a 100644
---- a/nixos/modules/services/networking/xrdp.nix
-+++ b/nixos/modules/services/networking/xrdp.nix
-@@ -4,14 +4,17 @@ with lib;
- 
- let
-   cfg = config.services.xrdp;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 462df297e70f..60976e59dff7 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -950,6 +950,7 @@ in {
+   xmonad-xdg-autostart = handleTest ./xmonad-xdg-autostart.nix {};
+   xpadneo = handleTest ./xpadneo.nix {};
+   xrdp = handleTest ./xrdp.nix {};
++  xrdp-with-audio-pulseaudio = handleTest ./xrdp-with-audio-pulseaudio.nix {};
+   xscreensaver = handleTest ./xscreensaver.nix {};
+   xss-lock = handleTest ./xss-lock.nix {};
+   xterm = handleTest ./xterm.nix {};
+diff --git a/nixos/tests/xrdp-with-audio-pulseaudio.nix b/nixos/tests/xrdp-with-audio-pulseaudio.nix
+new file mode 100644
+index 000000000000..27da7c457c49
+--- /dev/null
++++ b/nixos/tests/xrdp-with-audio-pulseaudio.nix
+@@ -0,0 +1,97 @@
++import ./make-test-python.nix ({ pkgs, ...} : {
++  # How to interactively test this module if the audio actually works
 +
-   confDir = pkgs.runCommand "xrdp.conf" { preferLocalBuild = true; } ''
--    mkdir $out
-+    mkdir -p $out
- 
--    cp ${cfg.package}/etc/xrdp/{km-*,xrdp,sesman,xrdp_keyboard}.ini $out
-+    cp -r ${cfg.package}/etc/xrdp/* $out
-+    chmod -R +w $out
- 
-     cat > $out/startwm.sh <<EOF
-     #!/bin/sh
-     . /etc/profile
-+    ${lib.optionalString cfg.audio.enable "${cfg.audio.package}/libexec/pulsaudio-xrdp-module/pulseaudio_xrdp_init"}
-     ${cfg.defaultWindowManager}
-     EOF
-     chmod +x $out/startwm.sh
-@@ -25,13 +28,17 @@ let
- 
-     substituteInPlace $out/sesman.ini \
-       --replace LogFile=xrdp-sesman.log LogFile=/dev/null \
--      --replace EnableSyslog=1 EnableSyslog=0
-+      --replace EnableSyslog=1 EnableSyslog=0 \
-+      --replace startwm.sh $out/startwm.sh \
-+      --replace reconnectwm.sh $out/reconnectwm.sh \
- 
-     # Ensure that clipboard works for non-ASCII characters
-     sed -i -e '/.*SessionVariables.*/ a\
-     LANG=${config.i18n.defaultLocale}\
-     LOCALE_ARCHIVE=${config.i18n.glibcLocales}/lib/locale/locale-archive
-     ' $out/sesman.ini
++  # - nix run .#pulseaudio-module-xrdp.tests.xrdp-with-audio-pulseaudio.driverInteractive
++  # - test_script() # launches the terminal and the tests itself
++  # - server.send_monitor_command("hostfwd_add tcp::3389-:3389") # forward the RDP port to the host
++  # - Connect with the RDP client you like (ex: Remmina)
++  # - Don't forget to enable audio support. In remmina: Advanced -> Audio output mode to Local (default is Off)
++  # - Open a browser or something that plays sound. Ex: chromium
 +
-+    ${cfg.extraConfDirCommands}
-   '';
- in
- {
-@@ -44,7 +51,12 @@ in
- 
-       enable = mkEnableOption (lib.mdDoc "xrdp, the Remote Desktop Protocol server");
- 
--      package = mkPackageOption pkgs "xrdp" { };
-+      package = mkPackageOptionMD pkgs "xrdp" { };
++  name = "xrdp-with-audio-pulseaudio";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ lucasew ];
++  };
 +
-+      audio = {
-+        enable = mkEnableOption (lib.mdDoc "audio support for xrdp sessions. So far it only works with PulseAudio sessions on the server side. No PipeWire support yet");
-+        package = mkPackageOptionMD pkgs "pulseaudio-module-xrdp" {};
++  nodes = {
++    server = { pkgs, ... }: {
++      imports = [ ./common/user-account.nix ];
++
++      environment.etc."xrdp/test.txt".text = "Shouldn't conflict";
++
++      services.xrdp.enable = true;
++      services.xrdp.audio.enable = true;
++      services.xrdp.defaultWindowManager = "${pkgs.xterm}/bin/xterm";
++
++      hardware.pulseaudio = {
++        enable = true;
 +      };
- 
-       port = mkOption {
-         type = types.port;
-@@ -93,86 +105,117 @@ in
-       confDir = mkOption {
-         type = types.path;
-         default = confDir;
--        defaultText = literalMD "generated from configuration";
--        description = lib.mdDoc "The location of the config files for xrdp.";
-+        internal = true;
-+        description = lib.mdDoc ''
-+          Configuration directory of xrdp and sesman.
 +
-+          Changes to this must be made through extraConfDirCommands.
++      systemd.user.services.pactl-list = {
++        script = ''
++          while [ ! -S /tmp/.xrdp/xrdp_chansrv_audio_in_socket_* ]; do
++            sleep 1
++          done
++          sleep 1
++          ${pkgs.pulseaudio}/bin/pactl list
++          echo Source:
++          ${pkgs.pulseaudio}/bin/pactl get-default-source | tee /tmp/pulseaudio-source
++          echo Sink:
++          ${pkgs.pulseaudio}/bin/pactl get-default-sink | tee /tmp/pulseaudio-sink
++
 +        '';
-+        readOnly = true;
++        wantedBy = [ "default.target" ];
 +      };
 +
-+      extraConfDirCommands = mkOption {
-+        type = types.str;
-+        default = "";
-+        description = lib.mdDoc ''
-+          Extra commands to run on the default confDir derivation.
-+        '';
-+        example = ''
-+          substituteInPlace $out/sesman.ini \
-+            --replace LogLevel=INFO LogLevel=DEBUG \
-+            --replace LogFile=/dev/null LogFile=/var/log/xrdp.log
-+        '';
-       };
-     };
-   };
- 
--
-   ###### implementation
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkMerge [
-+    (mkIf cfg.audio.enable {
-+      environment.systemPackages = [ cfg.audio.package ];  # needed for autostart
- 
--    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
-+      hardware.pulseaudio.extraModules = [ cfg.audio.package ];
-+    })
- 
--    # xrdp can run X11 program even if "services.xserver.enable = false"
--    xdg = {
--      autostart.enable = true;
--      menus.enable = true;
--      mime.enable = true;
--      icons.enable = true;
--    };
-+    (mkIf cfg.enable {
- 
--    fonts.enableDefaultPackages = mkDefault true;
--
--    systemd = {
--      services.xrdp = {
--        wantedBy = [ "multi-user.target" ];
--        after = [ "network.target" ];
--        description = "xrdp daemon";
--        requires = [ "xrdp-sesman.service" ];
--        preStart = ''
--          # prepare directory for unix sockets (the sockets will be owned by loggedinuser:xrdp)
--          mkdir -p /tmp/.xrdp || true
--          chown xrdp:xrdp /tmp/.xrdp
--          chmod 3777 /tmp/.xrdp
--
--          # generate a self-signed certificate
--          if [ ! -s ${cfg.sslCert} -o ! -s ${cfg.sslKey} ]; then
--            mkdir -p $(dirname ${cfg.sslCert}) || true
--            mkdir -p $(dirname ${cfg.sslKey}) || true
--            ${pkgs.openssl.bin}/bin/openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 365 \
--              -subj /C=US/ST=CA/L=Sunnyvale/O=xrdp/CN=www.xrdp.org \
--              -config ${cfg.package}/share/xrdp/openssl.conf \
--              -keyout ${cfg.sslKey} -out ${cfg.sslCert}
--            chown root:xrdp ${cfg.sslKey} ${cfg.sslCert}
--            chmod 440 ${cfg.sslKey} ${cfg.sslCert}
--          fi
--          if [ ! -s /run/xrdp/rsakeys.ini ]; then
--            mkdir -p /run/xrdp
--            ${cfg.package}/bin/xrdp-keygen xrdp /run/xrdp/rsakeys.ini
--          fi
--        '';
--        serviceConfig = {
--          User = "xrdp";
--          Group = "xrdp";
--          PermissionsStartOnly = true;
--          ExecStart = "${cfg.package}/bin/xrdp --nodaemon --port ${toString cfg.port} --config ${cfg.confDir}/xrdp.ini";
--        };
-+      networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
++      networking.firewall.allowedTCPPorts = [ 3389 ];
++    };
 +
-+      # xrdp can run X11 program even if "services.xserver.enable = false"
-+      xdg = {
-+        autostart.enable = true;
-+        menus.enable = true;
-+        mime.enable = true;
-+        icons.enable = true;
-       };
- 
--      services.xrdp-sesman = {
--        wantedBy = [ "multi-user.target" ];
--        after = [ "network.target" ];
--        description = "xrdp session manager";
--        restartIfChanged = false; # do not restart on "nixos-rebuild switch". like "display-manager", it can have many interactive programs as children
--        serviceConfig = {
--          ExecStart = "${cfg.package}/bin/xrdp-sesman --nodaemon --config ${cfg.confDir}/sesman.ini";
--          ExecStop  = "${pkgs.coreutils}/bin/kill -INT $MAINPID";
-+      fonts.enableDefaultPackages = mkDefault true;
++    client = { pkgs, ... }: {
++      imports = [ ./common/x11.nix ./common/user-account.nix ];
++      test-support.displayManager.auto.user = "alice";
 +
-+      environment.etc."xrdp".source = "${confDir}/*";
++      environment.systemPackages = [ pkgs.freerdp ];
 +
-+      systemd = {
-+        services.xrdp = {
-+          wantedBy = [ "multi-user.target" ];
-+          after = [ "network.target" ];
-+          description = "xrdp daemon";
-+          requires = [ "xrdp-sesman.service" ];
-+          preStart = ''
-+            # prepare directory for unix sockets (the sockets will be owned by loggedinuser:xrdp)
-+            mkdir -p /tmp/.xrdp || true
-+            chown xrdp:xrdp /tmp/.xrdp
-+            chmod 3777 /tmp/.xrdp
++      services.xrdp.enable = true;
++      services.xrdp.audio.enable = true;
++      services.xrdp.defaultWindowManager = "${pkgs.icewm}/bin/icewm";
 +
-+            # generate a self-signed certificate
-+            if [ ! -s ${cfg.sslCert} -o ! -s ${cfg.sslKey} ]; then
-+              mkdir -p $(dirname ${cfg.sslCert}) || true
-+              mkdir -p $(dirname ${cfg.sslKey}) || true
-+              ${lib.getExe pkgs.openssl} req -x509 -newkey rsa:2048 -sha256 -nodes -days 365 \
-+                -subj /C=US/ST=CA/L=Sunnyvale/O=xrdp/CN=www.xrdp.org \
-+                -config ${cfg.package}/share/xrdp/openssl.conf \
-+                -keyout ${cfg.sslKey} -out ${cfg.sslCert}
-+              chown root:xrdp ${cfg.sslKey} ${cfg.sslCert}
-+              chmod 440 ${cfg.sslKey} ${cfg.sslCert}
-+            fi
-+            if [ ! -s /run/xrdp/rsakeys.ini ]; then
-+              mkdir -p /run/xrdp
-+              ${pkgs.xrdp}/bin/xrdp-keygen xrdp /run/xrdp/rsakeys.ini
-+            fi
-+          '';
-+          serviceConfig = {
-+            User = "xrdp";
-+            Group = "xrdp";
-+            PermissionsStartOnly = true;
-+            ExecStart = "${pkgs.xrdp}/bin/xrdp --nodaemon --port ${toString cfg.port} --config ${confDir}/xrdp.ini";
-+          };
-+        };
-+
-+        services.xrdp-sesman = {
-+          wantedBy = [ "multi-user.target" ];
-+          after = [ "network.target" ];
-+          description = "xrdp session manager";
-+          restartIfChanged = false; # do not restart on "nixos-rebuild switch". like "display-manager", it can have many interactive programs as children
-+          serviceConfig = {
-+            ExecStart = "${pkgs.xrdp}/bin/xrdp-sesman --nodaemon --config ${confDir}/sesman.ini";
-+            ExecStop  = "${pkgs.coreutils}/bin/kill -INT $MAINPID";
-+          };
-         };
-+
-       };
- 
--    };
-+      users.users.xrdp = {
-+        description   = "xrdp daemon user";
-+        isSystemUser  = true;
-+        group         = "xrdp";
++      hardware.pulseaudio = {
++        enable = true;
 +      };
-+      users.groups.xrdp = {};
- 
--    users.users.xrdp = {
--      description   = "xrdp daemon user";
--      isSystemUser  = true;
--      group         = "xrdp";
--    };
--    users.groups.xrdp = {};
-+      security.pam.services.xrdp-sesman = {
-+        allowNullPassword = true;
-+        startSession = true;
-+      };
- 
--    security.pam.services.xrdp-sesman = { allowNullPassword = true; startSession = true; };
--  };
-+    })
-+  ];
- 
- }
++    };
++  };
++
++  testScript = { nodes, ... }: let
++    user = nodes.client.config.users.users.alice;
++  in ''
++    start_all()
++
++    client.wait_for_x()
++    client.wait_for_file("${user.home}/.Xauthority")
++    client.succeed("xauth merge ${user.home}/.Xauthority")
++
++    client.sleep(5)
++
++    client.execute("xterm >&2 &")
++    client.sleep(1)
++
++    client.send_chars("xfreerdp /cert-tofu /w:640 /h:480 /v:127.0.0.1 /u:${user.name} /p:${user.password} /sound\n")
++
++    client.sleep(10)
++
++    client.succeed("[ -S /tmp/.xrdp/xrdp_chansrv_audio_in_socket_* ]") # checks if it's a socket
++    client.sleep(5)
++    client.screenshot("localrdp")
++
++    client.execute("xterm >&2 &")
++    client.sleep(1)
++    client.send_chars("xfreerdp /cert-tofu /w:640 /h:480 /v:server /u:${user.name} /p:${user.password} /sound\n")
++    client.sleep(10)
++
++    server.succeed("[ -S /tmp/.xrdp/xrdp_chansrv_audio_in_socket_* ]") # checks if it's a socket
++    server.succeed('[ "$(cat /tmp/pulseaudio-source)" == "xrdp-source" ]')
++    server.succeed('[ "$(cat /tmp/pulseaudio-sink)" == "xrdp-sink" ]')
++    client.screenshot("remoterdp")
++  '';
++})
