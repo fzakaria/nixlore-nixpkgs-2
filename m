@@ -1,17 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig_0_9: refactor
-Date: Sat, 05 Aug 2023 15:31:44 +0000
-Message-ID: <247337.c1666535137@nixpkgs.nixlore.dev>
-In-Reply-To: <247337@nixpkgs.nixlore.dev>
-References: <247337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xrdp: add support for audio
+Date: Sat, 05 Aug 2023 15:35:04 +0000
+Message-ID: <247256.c1666535843@nixpkgs.nixlore.dev>
+In-Reply-To: <247256@nixpkgs.nixlore.dev>
+References: <247256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247337#issuecomment-1666535137
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#issuecomment-1666535843
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> just a quick note that this is already included in #247259, in case you didn't see [#247259 (comment)](https://github.com/NixOS/nixpkgs/pull/247259#issuecomment-1666520904)
+Result of `nixpkgs-review pr 247256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I would prefer it in a dedicated commit. Sometimes people complain about huge, hidden refactors.
+  1 test built:
+
+- nixosTests.xrdp
