@@ -1,19 +1,19 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "sudosubin" <sudosubin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrrtest: init at 2.1.0
-Date: Sat, 05 Aug 2023 21:57:26 +0000
-Message-ID: <247396.r1564021891@nixpkgs.nixlore.dev>
-In-Reply-To: <247396@nixpkgs.nixlore.dev>
-References: <247396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-jsonschema: 0.21.0 -> 0.23.3
+Date: Sat, 05 Aug 2023 21:59:21 +0000
+Message-ID: <247371.r1564022088@nixpkgs.nixlore.dev>
+In-Reply-To: <247371@nixpkgs.nixlore.dev>
+References: <247371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247396#pullrequestreview-1564021891
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247371#pullrequestreview-1564022088
+X-GitHub-Login: sudosubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM :+1:
+thanks :)
 
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>
