@@ -1,12 +1,12 @@
 From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] protobuf3: 21.12 -> 23.4
-Date: Sat, 05 Aug 2023 09:27:45 +0000
-Message-ID: <244539.rc1285008572@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2023 09:28:37 +0000
+Message-ID: <244539.rc1285008644@nixpkgs.nixlore.dev>
 In-Reply-To: <244539.rc1285003949@nixpkgs.nixlore.dev>
 References: <244539@nixpkgs.nixlore.dev> <244539.rc1285003949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244539#discussion_r1285008572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244539#discussion_r1285008644
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  buildInputs = [ gtest ];
 
-I double checked with `strictDeps` and it cannot be native.
+I updated the PR to set `strictDeps = true`.
