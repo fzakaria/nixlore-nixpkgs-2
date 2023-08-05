@@ -1,38 +1,128 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Red Star Over Earth" <rs0vere@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watt-toolkit: init at 2.8.6
-Date: Sat, 05 Aug 2023 04:46:53 +0000
-Message-ID: <247276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] watt-toolkit: init at 2.8.6
+Date: Sat, 05 Aug 2023 04:46:54 +0000
+Message-ID: <247276.patch.dc8096826abb@nixpkgs.nixlore.dev>
+In-Reply-To: <247276@nixpkgs.nixlore.dev>
+References: <247276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247276/commits/dc8096826abb3a3e5addc633ea74a58cceb1c78d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247276
-base-commit: cc0e47cd36a2d6815eba5abf3317e519abd35571
+ .../misc/watt-toolkit/default.nix             | 89 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/applications/misc/watt-toolkit/default.nix
+
+diff --git a/pkgs/applications/misc/watt-toolkit/default.nix b/pkgs/applications/misc/watt-toolkit/default.nix
+new file mode 100644
+index 000000000000..cc9b04748790
+--- /dev/null
++++ b/pkgs/applications/misc/watt-toolkit/default.nix
+@@ -0,0 +1,89 @@
++{ lib
++, stdenv
++, fetchurl
++, dpkg
++, imagemagick
++, copyDesktopItems
++, makeDesktopItem
++, autoPatchelfHook
++, wrapGAppsHook
++, icu
++, openssl
++, xorg
++}:
++
++let
++  version = "2.8.6";
++  srcs = {
++    x86_64-linux = fetchurl {
++      url = "https://github.com/BeyondDimension/SteamTools/releases/download/${version}/Steam++_linux_x64_v${version}.deb";
++      sha256 = "183393l89s1il6ihyhwn3aai13yvgdi6831c09zmpvlcbaks0l9d";
++    };
++    aarch64-linux = fetchurl {
++      url = "https://github.com/BeyondDimension/SteamTools/releases/download/${version}/Steam++_linux_arm64_v${version}.deb";
++      sha256 = "1k3j9kr6mkrni7cbszb5sx4bj25ajdqsjlcrz4hm9kd3fc054zgf";
++    };
++  };
++  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++in
++stdenv.mkDerivation rec {
++  pname = "watt-toolkit";
++  inherit version src;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    wrapGAppsHook
++    imagemagick
++    copyDesktopItems
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "watt-toolkit";
++      exec = "watt-toolkit";
++      icon = "watt-toolkit";
++      comment = meta.description;
++      desktopName = "Watt Toolkit";
++      categories = [ "Utility" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/opt $out/bin $out/share/icons/hicolor/256x256/apps
++    cp -r usr/share/Steam++ $out/opt/watt-toolkit
++    magick usr/share/Steam++/Steam++.ico watt-toolkit.png
++    install -Dm644 watt-toolkit-0.png $out/share/icons/hicolor/256x256/apps/watt-toolkit.png
++    ln -sf $out/opt/watt-toolkit/Steam++ $out/bin/watt-toolkit
++
++    runHook postInstall
++  '';
++
++  preFixup =
++    let
++      libpath = lib.makeLibraryPath
++        ([
++          icu
++          openssl
++          xorg.libX11
++          xorg.libICE
++          xorg.libSM
++        ]);
++    in
++    ''
++      gappsWrapperArgs+=(
++        --set LD_LIBRARY_PATH ${libpath}
++      )
++    '';
++
++  meta = with lib; {
++    homepage = "https://steampp.net";
++    description = "A cross-platform Steam toolbox";
++    license = licenses.gpl3Only;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ rs0vere ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b2b5ef643f7..f0aed374d1b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35979,6 +35979,8 @@ with pkgs;
+ 
+   watershot = callPackage ../applications/misc/watershot { };
+ 
++  watt-toolkit = callPackage ../applications/misc/watt-toolkit { };
++
+   w3m = callPackage ../applications/networking/browsers/w3m { };
+ 
+   # Should always be the version with the most features
