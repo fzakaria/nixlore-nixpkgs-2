@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: espanso: runtime crash on aarch64-darwin
-Date: Sat, 05 Aug 2023 19:34:33 +0000
-Message-ID: <247162.c1666587983@nixpkgs.nixlore.dev>
-In-Reply-To: <247162@nixpkgs.nixlore.dev>
-References: <247162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] installShellFiles: ensure shell completion has more than 256 bytes
+Date: Sat, 05 Aug 2023 21:02:09 +0000
+Message-ID: <247099.r1564015364@nixpkgs.nixlore.dev>
+In-Reply-To: <247099@nixpkgs.nixlore.dev>
+References: <247099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247162#issuecomment-1666587983
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247099#pullrequestreview-1564015364
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/rust-debug-symbols-not-working-in-rust-lldb/31343/1
+I think you should rename that terraform commit to a treewide one and move the package fixes to that commit. 
+
+nixpkgs-review is doing nix log with all the failed derivations and it will take some time
