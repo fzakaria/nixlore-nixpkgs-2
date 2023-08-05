@@ -1,38 +1,84 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timelens: init at 0.1.1
-Date: Sat, 05 Aug 2023 22:07:44 +0000
-Message-ID: <247407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timelens: init at 0.1.1
+Date: Sat, 05 Aug 2023 22:07:45 +0000
+Message-ID: <247407.patch.36a86c1fcf0e@nixpkgs.nixlore.dev>
+In-Reply-To: <247407@nixpkgs.nixlore.dev>
+References: <247407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247407/commits/36a86c1fcf0e3de4f1d2a64b1c2951ea26dafc64
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247407
-base-commit: 4d0cb68e29ae0137c3d659edaa6baacf9a79f9ae
+ pkgs/applications/video/timelens/default.nix | 45 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/video/timelens/default.nix
+
+diff --git a/pkgs/applications/video/timelens/default.nix b/pkgs/applications/video/timelens/default.nix
+new file mode 100644
+index 000000000000..05455b0f84f7
+--- /dev/null
++++ b/pkgs/applications/video/timelens/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, glib
++, gst_all_1
++, wrapGAppsHook
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "timelens";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "timelens";
++    repo = "timelens";
++    rev = version;
++    hash = "sha256-cGFM1QOuavGwGBccUEttSTp+aD+d31Cqul+AQYvbyhY=";
++  };
++
++  cargoHash = "sha256-rVE2foebSEk3zJQTAkmhoIOFyMArGnt9tLlOS7RjQYM=";
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    glib
++    gst_all_1.gstreamer
++    gst_all_1.gst-libav
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-ugly
++  ];
++
++  meta = {
++    description = "A open source project for creating visual timelines";
++    homepage = "https://timelens.blinry.org";
++    changelog = "https://github.com/timelens/timelens/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ janik ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbe71ef27f43..363db01fea82 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13561,6 +13561,8 @@ with pkgs;
+ 
+   timelapse-deflicker = callPackage ../applications/graphics/timelapse-deflicker { };
+ 
++  timelens = callPackage ../applications/video/timelens { };
++
+   timetrap = callPackage ../applications/office/timetrap { };
+ 
+   timetagger = callPackage ../servers/timetagger { };
