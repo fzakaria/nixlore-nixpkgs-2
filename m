@@ -1,41 +1,68 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libgit2_1_6: init at 1.6.4
-Date: Sat, 05 Aug 2023 22:11:21 +0000
-Message-ID: <247408.patch.765ccf25a9be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.pygit2: use libgit2_1_6
+Date: Sat, 05 Aug 2023 22:11:22 +0000
+Message-ID: <247408.patch.0712c5ffceca@nixpkgs.nixlore.dev>
 In-Reply-To: <247408@nixpkgs.nixlore.dev>
 References: <247408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247408/commits/765ccf25a9becf05c96f5236eb0e0193e3ba7d70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247408/commits/0712c5ffcecae3194b658250de1af0963a50ea27
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages still depend on libgit2 1.6
 ---
- pkgs/top-level/all-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/pygit2/default.nix         | 22 +++----------------
+ 1 file changed, 3 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee9b23c5b497..1c030cf89893 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21281,6 +21281,17 @@ with pkgs;
-     patches = [];
+diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
+index b92e9a1cd6c1..c7e4979d1372 100644
+--- a/pkgs/development/python-modules/pygit2/default.nix
++++ b/pkgs/development/python-modules/pygit2/default.nix
+@@ -4,30 +4,14 @@
+ , cacert
+ , cached-property
+ , cffi
+-, fetchFromGitHub
+ , fetchPypi
+ , isPyPy
+-, libgit2
++, libgit2_1_6
+ , pycparser
+ , pytestCheckHook
+ , pythonOlder
+ }:
+ 
+-let
+-  libgit2' = libgit2.overrideAttrs (_: rec {
+-    version = "1.6.4";
+-
+-    src = fetchFromGitHub {
+-      owner = "libgit2";
+-      repo = "libgit2";
+-      rev = "v${version}";
+-      hash = "sha256-lW3mokVKsbknVj2xsxEbeZH4IdKZ0aIgGutzenS0Eh0=";
+-    };
+-
+-    patches = [];
+-  });
+-in
+-
+ buildPythonPackage rec {
+   pname = "pygit2";
+   version = "1.12.2";
+@@ -41,11 +25,11 @@ buildPythonPackage rec {
    };
  
-+  libgit2_1_6 = libgit2.overrideAttrs rec {
-+    version = "1.6.4";
-+    src = fetchFromGitHub {
-+      owner = "libgit2";
-+      repo = "libgit2";
-+      rev = "v${version}";
-+      hash = "sha256-lW3mokVKsbknVj2xsxEbeZH4IdKZ0aIgGutzenS0Eh0=";
-+    };
-+    patches = [ ];
-+  };
-+
-   libgit2-glib = callPackage ../development/libraries/libgit2-glib { };
+   preConfigure = lib.optionalString stdenv.isDarwin ''
+-    export DYLD_LIBRARY_PATH="${libgit2}/lib"
++    export DYLD_LIBRARY_PATH="${libgit2_1_6}/lib"
+   '';
  
-   libhsts = callPackage ../development/libraries/libhsts { };
+   buildInputs = [
+-    libgit2'
++    libgit2_1_6
+   ];
+ 
+   propagatedBuildInputs = [
