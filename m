@@ -1,42 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atuin: use lib.availableOn instead of lib.meta.available
-Date: Sat, 05 Aug 2023 23:29:15 +0000
-Message-ID: <247415.patch.d0f6f301ebbb@nixpkgs.nixlore.dev>
-In-Reply-To: <247415@nixpkgs.nixlore.dev>
-References: <247415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdrm: use lib.availableOn instead of lib.meta.available
+Date: Sat, 05 Aug 2023 23:30:08 +0000
+Message-ID: <247416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247415/commits/d0f6f301ebbbcc974105f41bc1baf7ebbbed2e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247416
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkg.meta.available is deprecated (see subsequent commit which adds a
-warning) and does not distinguish between the buildPlatform and the
-hostPlatform.
----
- pkgs/tools/misc/atuin/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
-index b0c8f63a8c48..8ed5c63d6c06 100644
---- a/pkgs/tools/misc/atuin/default.nix
-+++ b/pkgs/tools/misc/atuin/default.nix
-@@ -37,6 +37,16 @@ rustPlatform.buildRustPackage rec {
-       --zsh <($out/bin/atuin gen-completions -s zsh)
-   '';
- 
-+  nativeCheckInputs = lib.optionals (lib.meta.availableOn stdenv.buildPlatform xvfb-run) [
-+    xvfb-run
-+  ];
-+
-+  checkPhase = lib.optionalString (lib.meta.availableOn stdenv.buildPlatform xvfb-run) ''
-+    runHook preCheck
-+    xvfb-run cargo test
-+    runHook postCheck
-+  '';
-+
-   passthru.tests = {
-     inherit (nixosTests) atuin;
-   };
+pkg.meta.available does not distinguish between the buildPlatform and the hostPlatform.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247416
+base-commit: 5faab29808a2d72f4ee0c44c8e850e4e6ada972f
