@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig_0_11: init
-Date: Sat, 05 Aug 2023 14:33:28 +0000
-Message-ID: <247259.rc1285067578@nixpkgs.nixlore.dev>
-In-Reply-To: <247259.patch.89b857aa7f6a@nixpkgs.nixlore.dev>
-References: <247259@nixpkgs.nixlore.dev> <247259.patch.89b857aa7f6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-pyyaml: 6.0.12.9 -> 6.0.12.11
+Date: Sat, 05 Aug 2023 14:33:41 +0000
+Message-ID: <247205.merged.1691246021@nixpkgs.nixlore.dev>
+In-Reply-To: <247205@nixpkgs.nixlore.dev>
+References: <247205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#discussion_r1285067578
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247205
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/0.11.nix b/pkgs/development/compilers/zig/0.11.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +, cmake
-> +, llvmPackages
-> +, libxml2
-> +, zlib
-> +, coreutils
-> +}@args:
-> +
-> +import ./generic.nix args "sha256-iuU1fzkbJxI+0N1PiLQM013Pd1bzrgqkbIyTxo5gB2I=" {
-
-Why not to use hash as a named argument instead of a magic constant?
+Merged into master as e4d25e36e8f9f6fa9bf82ae254e2547d1f7632a6.
