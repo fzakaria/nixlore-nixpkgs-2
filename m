@@ -1,188 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: make php settings additive
-Date: Sat, 05 Aug 2023 10:01:05 +0000
-Message-ID: <247314.patch.2ddb1453e6fa@nixpkgs.nixlore.dev>
-In-Reply-To: <247314@nixpkgs.nixlore.dev>
-References: <247314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] todoman: 4.1.0 -> 4.3.1
+Date: Sat, 05 Aug 2023 10:01:41 +0000
+Message-ID: <247315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247314/commits/2ddb1453e6fadb7ac10d3c9996a9f3f7356deb76
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247315
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now, the settings aren't additive which means that when I do
+## Description of changes
+Package changed to `pyproject.toml` in version 4.3.0. I also changed a bit around the tests, but I think more could be done - most of the disabled tests passed on my machine.
 
-    services.nextcloud.phpOptions."opcache.interned_strings_buffer = "23";
+## Things done
 
-all other options are discarded because of how the module system works.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This isn't very nice in this case, though because wanting to override
-a single option doesn't mean I want to discard the rest of the -
-reasonable - defaults. Hence, the settings are showed as default in the
-option's manual section, but are added with normal priority.
-
-That means, to override _all_ options at once, an expression like
-
-    services.nextcloud.phpOptions = mkForce {
-      /* ... */
-    };
-
-is needed. This is also way more intuitive IMHO because the `mkForce`
-explicitly tells that everything will be modified.
-
-Also, APCu enable and the memory & file-size limits are also written
-into `services.nextcloud.phpOptions` rather than adding them
-silently before passing all options to the PHP package. This has the
-benefit that users will realize on evaluation time that they configured
-options that would otherwise be set by the module on its own.
 ---
- .../manual/release-notes/rl-2311.section.md   | 16 ++++
- nixos/modules/services/web-apps/nextcloud.nix | 77 +++++++++++++------
- 2 files changed, 69 insertions(+), 24 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 4e8bd3642813..05ef05567543 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -72,6 +72,22 @@
- 
- - The [services.caddy.acmeCA](#opt-services.caddy.acmeCA) option now defaults to `null` instead of `"https://acme-v02.api.letsencrypt.org/directory"`, to use all of Caddy's default ACME CAs and enable Caddy's automatic issuer fallback feature by default, as recommended by upstream.
- 
-+- The default priorities of [`services.nextcloud.phpOptions`](#opt-services.nextcloud.phpOptions) have changed. This means that e.g.
-+  `services.nextcloud.phpOptions."opcache.interned_strings_buffer" = "23";` doesn't discard all of the other defaults from this option
-+  anymore. The attribute values of `phpOptions` are still defaults, these can be overridden as shown here.
-+
-+  To override all of the options (including including `upload_max_filesize`, `post_max_size`
-+  and `memory_limit` which all point to [`services.nextcloud.maxUploadSize`](#opt-services.nextcloud.maxUploadSize)
-+  by default) can be done like this:
-+
-+  ```nix
-+  {
-+    services.nextcloud.phpOptions = lib.mkForce {
-+      /* ... */
-+    };
-+  }
-+  ```
-+
- - `php80` is no longer supported due to upstream not supporting this version anymore.
- 
- - PHP now defaults to PHP 8.2, updated from 8.1.
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 06af9d933e08..078164866dd6 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -8,6 +8,21 @@ let
- 
-   jsonFormat = pkgs.formats.json {};
- 
-+  defaultPHPSettings = {
-+    short_open_tag = "Off";
-+    expose_php = "Off";
-+    error_reporting = "E_ALL & ~E_DEPRECATED & ~E_STRICT";
-+    display_errors = "stderr";
-+    "opcache.enable_cli" = "1";
-+    "opcache.interned_strings_buffer" = "8";
-+    "opcache.max_accelerated_files" = "10000";
-+    "opcache.memory_consumption" = "128";
-+    "opcache.revalidate_freq" = "1";
-+    "opcache.fast_shutdown" = "1";
-+    "openssl.cafile" = "/etc/ssl/certs/ca-certificates.crt";
-+    catch_workers_output = "yes";
-+  };
-+
-   inherit (cfg) datadir;
- 
-   phpPackage = cfg.phpPackage.buildEnv {
-@@ -26,22 +41,13 @@ let
-         ++ optional cfg.caching.memcached memcached
-       )
-       ++ cfg.phpExtraExtensions all; # Enabled by user
--    extraConfig = toKeyValue phpOptions;
-+    extraConfig = toKeyValue cfg.phpOptions;
-   };
- 
-   toKeyValue = generators.toKeyValue {
-     mkKeyValue = generators.mkKeyValueDefault {} " = ";
-   };
- 
--  phpOptions = {
--    upload_max_filesize = cfg.maxUploadSize;
--    post_max_size = cfg.maxUploadSize;
--    memory_limit = cfg.maxUploadSize;
--  } // cfg.phpOptions
--    // optionalAttrs cfg.caching.apcu {
--      "apc.enable_cli" = "1";
--    };
--
-   occ = pkgs.writeScriptBin "nextcloud-occ" ''
-     #! ${pkgs.runtimeShell}
-     cd ${cfg.package}
-@@ -263,22 +269,33 @@ in {
- 
-     phpOptions = mkOption {
-       type = types.attrsOf types.str;
--      default = {
--        short_open_tag = "Off";
--        expose_php = "Off";
--        error_reporting = "E_ALL & ~E_DEPRECATED & ~E_STRICT";
--        display_errors = "stderr";
--        "opcache.enable_cli" = "1";
--        "opcache.interned_strings_buffer" = "8";
--        "opcache.max_accelerated_files" = "10000";
--        "opcache.memory_consumption" = "128";
--        "opcache.revalidate_freq" = "1";
--        "opcache.fast_shutdown" = "1";
--        "openssl.cafile" = "/etc/ssl/certs/ca-certificates.crt";
--        catch_workers_output = "yes";
--      };
-+      defaultText = literalExpression (generators.toPretty { } defaultPHPSettings);
-       description = lib.mdDoc ''
-         Options for PHP's php.ini file for nextcloud.
-+
-+        Please note that this option is _additive_ on purpose while the
-+        attribute values inside the default are option defaults: that means that
-+
-+        ```nix
-+        {
-+          services.nextcloud.phpOptions."opcache.interned_strings_buffer" = "23";
-+        }
-+        ```
-+
-+        will override the `php.ini` option `opcache.interned_strings_buffer` without
-+        discarding the rest of the defaults.
-+
-+        Overriding all of `phpOptions` (including `upload_max_filesize`, `post_max_size`
-+        and `memory_limit` which all point to [](#opt-services.nextcloud.maxUploadSize)
-+        by default) can be done like this:
-+
-+        ```nix
-+        {
-+          services.nextcloud.phpOptions = lib.mkForce {
-+            /* ... */
-+          };
-+        }
-+        ```
-       '';
-     };
- 
-@@ -750,6 +767,18 @@ in {
-       services.nextcloud.phpPackage =
-         if versionOlder cfg.package.version "26" then pkgs.php81
-         else pkgs.php82;
-+
-+      services.nextcloud.phpOptions = mkMerge [
-+        (mapAttrs (const mkOptionDefault) defaultPHPSettings)
-+        {
-+          upload_max_filesize = cfg.maxUploadSize;
-+          post_max_size = cfg.maxUploadSize;
-+          memory_limit = cfg.maxUploadSize;
-+        }
-+        (mkIf cfg.caching.apcu {
-+          "apc.enable_cli" = "1";
-+        })
-+      ];
-     }
- 
-     { assertions = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/247315
+base-commit: 0295cf36c3da22e6f74722292796249f0b47d02d
