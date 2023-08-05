@@ -1,29 +1,42 @@
-From: "gloopsies" <gloopsies@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: atlasgo
-Date: Sat, 05 Aug 2023 18:25:55 +0000
-Message-ID: <247368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catppuccin-catwalk: unpin pillow dependency
+Date: Sat, 05 Aug 2023 18:26:22 +0000
+Message-ID: <247369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247368
-X-GitHub-Login: gloopsies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247369
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-# Atlas: A modern tool for managing database schemas
+[Upstream](https://github.com/catppuccin/toolbox) has recently rewritten their code in Rust, so I didn't send a patch. Pillow is only used sparingly in this CLI, and I didn't notice any obvious breakages from version 10 after skimming the code.
 
-Atlas is a language-agnostic tool for managing and migrating database schemas using modern DevOps principles. It offers two workflows:
-- Declarative: Similar to Terraform, Atlas compares the current state of the database to the desired state, as defined in an [HCL](https://atlasgo.io/atlas-schema/hcl), [SQL](https://atlasgo.io/atlas-schema/sql), or [ORM](https://atlasgo.io/atlas-schema/external) schema. Based on this comparison, it generates and executes a migration plan to transition the database to its desired state.
-- Versioned: Unlike other tools, Atlas automatically plans schema migrations for you. Users can describe their desired database schema in [HCL](https://atlasgo.io/atlas-schema/hcl), [SQL](https://atlasgo.io/atlas-schema/sql), or their chosen [ORM](https://atlasgo.io/atlas-schema/external), and by utilizing Atlas, they can plan, lint, and apply the necessary migrations to the database.
+This is currently broken on staging-next (https://github.com/NixOS/nixpkgs/pull/245935).
 
-**Metadata**
+## Things done
 
-* homepage URL: https://atlasgo.io/declarative
-* source URL: https://github.com/ariga/atlas
-* license: apache
-* platforms: unix, linux, darwin
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247368
+GitHub: https://github.com/NixOS/nixpkgs/pull/247369
+base-commit: e329dc70eef026bfddd1ab49ddc8349784f79b92
