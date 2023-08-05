@@ -1,40 +1,38 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "Guy Boldon" <gb@guyboldon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dataclass-wizard: init at 0.22.2
-Date: Sat, 05 Aug 2023 23:51:33 +0000
-Message-ID: <247421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add codifryed
+Date: Sat, 05 Aug 2023 23:51:34 +0000
+Message-ID: <247421.patch.b4ddc3e3db76@nixpkgs.nixlore.dev>
+In-Reply-To: <247421@nixpkgs.nixlore.dev>
+References: <247421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247421/commits/b4ddc3e3db7688bfc36ad98e4d87dfcabf399b00
 X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The dataclass-wizard python package & application: https://github.com/rnag/dataclass-wizard
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247421
-base-commit: 3332ba38623280ab7753e876973af4db09dbb96b
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e4cce336eea7..192e9f9f9d05 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3287,6 +3287,15 @@
+     email = "jupiter@m.rdis.dev";
+     name = "Scott Little";
+   };
++  codifryed = {
++    email = "gb@guyboldon.com";
++    name = "Guy Boldon";
++    github = "codifryed";
++    githubId = 27779510;
++    keys = [{
++      fingerprint = "FDF5 EF67 8CC1 FE22 1845  6A22 CF7B BB5B C756 1BD3";
++    }];
++  };
+   codsl = {
+     email = "codsl@riseup.net";
+     github = "codsl";
