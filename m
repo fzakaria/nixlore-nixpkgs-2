@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "simoneruffini" <simoneruffini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-bindgen-cli: 0.2.84 -> 0.2.87
-Date: Fri, 04 Aug 2023 11:53:34 +0000
-Message-ID: <232070.merged.1691150014@nixpkgs.nixlore.dev>
-In-Reply-To: <232070@nixpkgs.nixlore.dev>
-References: <232070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cantools: init at 38.0.2
+Date: Sat, 05 Aug 2023 11:31:09 +0000
+Message-ID: <232392.c1666478981@nixpkgs.nixlore.dev>
+In-Reply-To: <232392@nixpkgs.nixlore.dev>
+References: <232392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232070
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232392#issuecomment-1666478981
+X-GitHub-Login: simoneruffini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f8d4f0d4b228f3ca12a8c7d28cf94e517edb4a6.
+I wasn't able to plot data with matplotlib, does it work on your end?
