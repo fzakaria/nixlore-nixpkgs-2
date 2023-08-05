@@ -1,64 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "beepingcities" <beepingcities@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.captcha: 0.4 -> 0.5.0
-Date: Sat, 05 Aug 2023 01:13:32 +0000
-Message-ID: <247254.patch.00d3c8b3e3cb@nixpkgs.nixlore.dev>
-In-Reply-To: <247254@nixpkgs.nixlore.dev>
-References: <247254@nixpkgs.nixlore.dev>
+Subject: nixos-option crashes when used to list every option in NixOS
+Date: Sat, 05 Aug 2023 01:15:58 +0000
+Message-ID: <247255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247254/commits/00d3c8b3e3cb25790602ec583ec6211ea7d52b08
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247255
+X-GitHub-Login: beepingcities
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lepture/captcha/compare/v0.4...v0.5.0
----
- .../python-modules/captcha/default.nix          | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+### Describe the bug
+nixos-option throws errors constantly in the middle of standard output and if you run it recursively across the entire NixOS operating system, it will crash.
 
-diff --git a/pkgs/development/python-modules/captcha/default.nix b/pkgs/development/python-modules/captcha/default.nix
-index d040c2e7bf76..807272da5b1c 100644
---- a/pkgs/development/python-modules/captcha/default.nix
-+++ b/pkgs/development/python-modules/captcha/default.nix
-@@ -1,32 +1,31 @@
- { lib
- , fetchFromGitHub
-+, pythonOlder
- , buildPythonPackage
--, nose
- , pillow
--, wheezy-captcha
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "captcha";
--  version = "0.4";
-+  version = "0.5.0";
-+
-+  disabled = pythonOlder "3.8";
-+
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "lepture";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-uxUjoACN65Cx5LMKpT+bZhKpf2JRSaEyysnYUgZntp8=";
-+    hash = "sha256-TPPuf0BRZPSHPSF0HuGxhjhoSyZQ7r86kSjkrztgZ5w=";
-   };
- 
-   propagatedBuildInputs = [ pillow ];
- 
-   pythonImportsCheck = [ "captcha" ];
- 
--  nativeCheckInputs = [ nose wheezy-captcha ];
--
--  checkPhase = ''
--    nosetests -s
--  '';
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
-     description = "A captcha library that generates audio and image CAPTCHAs";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run `nixos-option -r > file.txt 2> file2.txt
+
+
+Expected behavior:
+There would be no stack traces in the middle of standard output, and the program would not crash.
+
+### Additional context
+I switched from NixOS stable to NixOS unstable, if that matters.
+
+
+@emilazy @tropf @zowoq
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.42, NixOS, 23.11 (Tapir), 23.11pre509987.66aedfd0102`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos-23.05-23.05, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/247255
