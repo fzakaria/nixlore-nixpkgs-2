@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rc: unstable-2021-08-03 -> unstable-2023-06-14
-Date: Sat, 05 Aug 2023 11:11:24 +0000
-Message-ID: <246890.merged.1691233884@nixpkgs.nixlore.dev>
-In-Reply-To: <246890@nixpkgs.nixlore.dev>
-References: <246890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mautrix-whatsapp: init
+Date: Sat, 05 Aug 2023 12:03:39 +0000
+Message-ID: <246842.c1666486392@nixpkgs.nixlore.dev>
+In-Reply-To: <246842@nixpkgs.nixlore.dev>
+References: <246842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246890
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246842#issuecomment-1666486392
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 763ed867f1817c8604019734e32c6143edc33136.
+@NickCao ping
