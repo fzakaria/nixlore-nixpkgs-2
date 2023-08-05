@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dmizelle" <dmizelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf3: 21.12 -> 23.4
-Date: Sat, 05 Aug 2023 14:48:16 +0000
-Message-ID: <244539.merged.1691246896@nixpkgs.nixlore.dev>
-In-Reply-To: <244539@nixpkgs.nixlore.dev>
-References: <244539@nixpkgs.nixlore.dev>
+Subject: Re: Docker fails to run containers
+Date: Sat, 05 Aug 2023 16:46:51 +0000
+Message-ID: <244159.c1666551743@nixpkgs.nixlore.dev>
+In-Reply-To: <244159@nixpkgs.nixlore.dev>
+References: <244159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244539
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244159#issuecomment-1666551743
+X-GitHub-Login: dmizelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c0f799f9b1e029493daa8c3adb57b52821c4a47f.
+Confirmed that this is now resolved for me on `nixos-unstable` branch of `nixpkgs` at commit `18036c0be90f4e308ae3ebcab0e14aae0336fe42`.
