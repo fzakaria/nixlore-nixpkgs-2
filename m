@@ -1,21 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.jupytext: 1.14.1 -> 1.15.0
-Date: Sat, 05 Aug 2023 14:04:50 +0000
-Message-ID: <246804.c1666515093@nixpkgs.nixlore.dev>
-In-Reply-To: <246804@nixpkgs.nixlore.dev>
-References: <246804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.27.0 -> 0.28.0
+Date: Sat, 05 Aug 2023 14:42:46 +0000
+Message-ID: <246979.merged.1691246566@nixpkgs.nixlore.dev>
+In-Reply-To: <246979@nixpkgs.nixlore.dev>
+References: <246979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246804#issuecomment-1666515093
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246979
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for checking!
-
-The dependent jupyter-server-field seems to fail. I was able to build jupytext itself locally.
-
-> Are you interested in taking over maintenance of the package? I have been neglecting it a bit since I do not use it anymore. If you're interested, please replace me in the maintainers list.
-
-OK, I have recently started a jupyter team, and I'm going to change the maintainer.
+Merged into master as 475b64282152b9700fe2fbde44ba87143aa8d1f9.
