@@ -1,55 +1,38 @@
-From: "stessaris" <stessaris@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Jupyterlab is missing Terminal from Launcher
-Date: Sat, 05 Aug 2023 10:03:23 +0000
-Message-ID: <247317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vsce: 2.19.0 -> 2.20.1
+Date: Sat, 05 Aug 2023 10:18:25 +0000
+Message-ID: <247318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247317
-X-GitHub-Login: stessaris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247318
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-The JupyterLab installed from `pkgs.python3Packages.jupyterlab` (I tried both the stable and unstable versions, on Linux and Darwin) is missing the Terminal from the launcher window.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run JupyterLab with `nix-shell -p python3Packages.jupyterlab --run 'jupyter lab'`
-2. The *Launcher* tab doesn't include the *Terminal* launcher:
-https://github.com/NixOS/nixpkgs/assets/39191293/54af8831-21d2-4ac0-b9ab-bd39bd28cf23
-
-### Expected behavior
-
-Terminal should be available, as it is when installed via `pip` in a *venv*:
-```console
-$ pipenv install jupyterlab
-$ pipenv run jupyter lab
-```
-https://github.com/NixOS/nixpkgs/assets/39191293/fd485da4-b0f1-48cc-9436-143b425416fd
-
-### Notify maintainers
-
-@dotlambda @zimbatm
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-these 2 paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
-  /nix/store/gx4rfmwphfpgs10p4dgksb0i250j2r68-nix-info
-  /nix/store/l234yf3gy544bp9a3xxagyb6gps7flgr-DarwinTools-1
-copying path '/nix/store/l234yf3gy544bp9a3xxagyb6gps7flgr-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/gx4rfmwphfpgs10p4dgksb0i250j2r68-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.5.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
- ```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247317
+GitHub: https://github.com/NixOS/nixpkgs/pull/247318
+base-commit: 82a0e0f7d51c5c259201dd11948d17d09d91c798
