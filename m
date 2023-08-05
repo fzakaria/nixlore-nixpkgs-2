@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.phonenumbers: 8.13.16 -> 8.13.18
-Date: Sat, 05 Aug 2023 06:24:57 +0000
-Message-ID: <247203.merged.1691216697@nixpkgs.nixlore.dev>
-In-Reply-To: <247203@nixpkgs.nixlore.dev>
-References: <247203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] dataexplorer: 3.7.8 -> 3.7.9
+Date: Sat, 05 Aug 2023 06:28:27 +0000
+Message-ID: <247283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247203
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247283
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a20575a46d1d0c142f47c0488d38bf9b63ada140.
+Bot-based backport to `release-23.05`, triggered by a label in #247159.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247283
+base-commit: 84bde0530a581d34a4440cb8f1dd746b6564d60e
