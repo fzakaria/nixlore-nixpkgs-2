@@ -1,59 +1,40 @@
-From: "mcdonc" <mcdonc@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Importing the virtualisation/qemu-vm.nix module should not change the location that GRUB wants to put itself.
-Date: Sat, 05 Aug 2023 23:16:14 +0000
-Message-ID: <247413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceph: use lib.meta.availableOn instead of meta.available
+Date: Sat, 05 Aug 2023 23:28:19 +0000
+Message-ID: <247414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247413
-X-GitHub-Login: mcdonc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247414
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have a UEFI system which uses the GRUB and ``boot.loader.grub.useOSProber = true;`` and ``  boot.loader.grub.devices = [ "nodev" ];`` (/boot partition is the EFI system vfat partition).
-2. Use ``imports = [ (modulesPath + "/virtualisation/qemu-vm.nix")]`` in your configuration somewhere as adapted from https://nixos.wiki/wiki/NixOS:nixos-rebuild_build-vm
-4. run ``nixos-rebuild switch`` on the result.
-5. See this error.
+pkg.meta.available does not distinguish between the buildPlatform and the hostPlatform.
 
-```
-$ sudo --preserve-env=NIXOS_INSTALL_BOOTLOADER -- /nix/store/v5zjv172xy484z0wamjr9mvr8arrvyx4-nixos-system-thinknix512-23.05.20230801.bd836ac/bin/switch-to-configuration switch
-updating GRUB 2 menu...
-Warning: os-prober will be executed to detect other bootable partitions.
-Its output will be used to detect bootable binaries on them and create new boot entries.
-lsblk: /dev/mapper/no*[0-9]: not a block device
-lsblk: /dev/mapper/raid*[0-9]: not a block device
-lsblk: /dev/mapper/disks*[0-9]: not a block device
-Found Windows Boot Manager on /dev/nvme0n1p1@/efi/Microsoft/Boot/bootmgfw.efi
-installing the GRUB 2 boot loader on /dev/vda...
-Installing for i386-pc platform.
-/nix/store/5lkkq55zivzic7wqk3cv5a35303f9x1d-grub-2.06/sbin/grub-install: error: cannot find a GRUB drive for /dev/vda.  Check your device.map.
-/nix/store/b4piv0bdvq3j7vz2k313h702fkps6ir7-install-grub.pl: installation of GRUB on /dev/vda failed: Inappropriate ioctl for device
-warning: error(s) occurred while switching to the new configuration
-```
-Removing the import causes GRUB to install itself properly onto "nodev" (the EFI system partition).
+## Things done
 
-### Expected behavior
-Importing the virtualisation/qemu-vm.nix module should not change the location that GRUB wants to put itself.
-
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.20230801.bd836ac`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos-23.05, unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247413
+GitHub: https://github.com/NixOS/nixpkgs/pull/247414
+base-commit: 5faab29808a2d72f4ee0c44c8e850e4e6ada972f
