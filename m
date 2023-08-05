@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] requireFile: fix error message with SRI hashes
-Date: Sat, 05 Aug 2023 18:42:38 +0000
-Message-ID: <247111.merged.1691260958@nixpkgs.nixlore.dev>
-In-Reply-To: <247111@nixpkgs.nixlore.dev>
-References: <247111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 1.7.7 -> 1.7.8
+Date: Sat, 05 Aug 2023 19:00:17 +0000
+Message-ID: <247100.merged.1691262017@nixpkgs.nixlore.dev>
+In-Reply-To: <247100@nixpkgs.nixlore.dev>
+References: <247100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247111
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247100
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe0f28c09d289e8e266db3c294e2bddd68aa7bbf.
+Merged into master as df73666c338a1486b94bc78686dc0eb51148886a.
