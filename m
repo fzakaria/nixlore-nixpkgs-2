@@ -1,78 +1,89 @@
 From: "Johan Geluk" <johan@geluk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.expandvars: init at 0.11.0
-Date: Sat, 05 Aug 2023 18:24:36 +0000
-Message-ID: <247367.patch.eee877117500@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.ansible-pylibssh: init at 1.1.0
+Date: Sat, 05 Aug 2023 18:24:37 +0000
+Message-ID: <247367.patch.aebb003f2f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <247367@nixpkgs.nixlore.dev>
 References: <247367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247367/commits/eee8771175004efc538c01923a12826233dbc0ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247367/commits/aebb003f2f9b40823ea6da62dea6945f92c9722f
 X-GitHub-Login: geluk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows usage of pylibssh in Ansible instead of paramiko.
 ---
- .../python-modules/expandvars/default.nix     | 39 +++++++++++++++++++
+ .../ansible-pylibssh/default.nix              | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/expandvars/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ansible-pylibssh/default.nix
 
-diff --git a/pkgs/development/python-modules/expandvars/default.nix b/pkgs/development/python-modules/expandvars/default.nix
+diff --git a/pkgs/development/python-modules/ansible-pylibssh/default.nix b/pkgs/development/python-modules/ansible-pylibssh/default.nix
 new file mode 100644
-index 000000000000..60055c6547ba
+index 000000000000..5eb60419fcf7
 --- /dev/null
-+++ b/pkgs/development/python-modules/expandvars/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/ansible-pylibssh/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, pythonOlder
-+, setuptools
++, libssh
++, cython
 +, wheel
++, setuptools
++, setuptools-scm
++, toml
++, expandvars
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "expandvars";
-+  version = "0.11.0";
++  pname = "ansible-pylibssh";
++  version = "1.1.0";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-Q7Qn9dMnqzYAY98mFR+Y0qbwj+GPKJWjKn9fDxF7W1I=";
++    hash = "sha256-spaGux6dYvtUtpOdU6oN7SEn8IgBof2NpQSPvr+Zplg=";
 +  };
 +
 +  nativeBuildInputs = [
-+    setuptools
++    cython
 +    wheel
++    setuptools
++    setuptools-scm
++    toml
++    expandvars
 +  ];
 +
-+  # The PyPi package does not supply any tests
-+  doCheck = false;
++  propagatedBuildInputs = [
++    libssh
++  ];
 +
 +  pythonImportsCheck = [
-+    "expandvars"
++    "pylibsshext"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Expand system variables Unix style";
-+    homepage = "https://github.com/sayanarijit/expandvars";
-+    license = licenses.mit;
++    description = "Python bindings to client functionality of libssh specific to Ansible use case";
++    homepage = "https://github.com/ansible/pylibssh";
++    license = licenses.lgpl21Plus;
 +    maintainers = with maintainers; [ geluk ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 06f6e8ae32ea..96d0ff2a24eb 100644
+index 96d0ff2a24eb..36c7f74c6614 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3532,6 +3532,8 @@ self: super: with self; {
+@@ -522,6 +522,8 @@ self: super: with self; {
  
-   exifread = callPackage ../development/python-modules/exifread { };
+   ansible-kernel = callPackage ../development/python-modules/ansible-kernel { };
  
-+  expandvars = callPackage ../development/python-modules/expandvars { };
++  ansible-pylibssh = callPackage ../development/python-modules/ansible-pylibssh { };
 +
-   expects = callPackage ../development/python-modules/expects { };
+   ansible-runner = callPackage ../development/python-modules/ansible-runner { };
  
-   expecttest = callPackage ../development/python-modules/expecttest { };
+   ansible-vault-rw = callPackage ../development/python-modules/ansible-vault-rw { };
