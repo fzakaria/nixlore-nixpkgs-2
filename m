@@ -1,40 +1,55 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "stessaris" <stessaris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux: 6.4.7 -> 6.4.8
-Date: Sat, 05 Aug 2023 10:02:42 +0000
-Message-ID: <247316.patch.bc915478862d@nixpkgs.nixlore.dev>
-In-Reply-To: <247316@nixpkgs.nixlore.dev>
-References: <247316@nixpkgs.nixlore.dev>
+Subject: Jupyterlab is missing Terminal from Launcher
+Date: Sat, 05 Aug 2023 10:03:23 +0000
+Message-ID: <247317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247316/commits/bc915478862d4b5225e0c37ec6d4a17a3e360ea2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247317
+X-GitHub-Login: stessaris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a86b6060162c47457b055ecaddee9c9c3f510f19)
----
- pkgs/os-specific/linux/kernel/linux-6.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.4.nix b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-index ae38cdfa6607..f7b043939d20 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.4.7";
-+  version = "6.4.8";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "1n57qijg0m27wcrqll8rb1hi1n0n8ca3bzsnbz05d9ya3nv3q56y";
-+    sha256 = "1djqqhw542jphqsicpbn1259sgw9pwd08wwkdch31nw4kvhk97y5";
-   };
- } // (args.argsOverride or { }))
+The JupyterLab installed from `pkgs.python3Packages.jupyterlab` (I tried both the stable and unstable versions, on Linux and Darwin) is missing the Terminal from the launcher window.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run JupyterLab with `nix-shell -p python3Packages.jupyterlab --run 'jupyter lab'`
+2. The *Launcher* tab doesn't include the *Terminal* launcher:
+https://github.com/NixOS/nixpkgs/assets/39191293/54af8831-21d2-4ac0-b9ab-bd39bd28cf23
+
+### Expected behavior
+
+Terminal should be available, as it is when installed via `pip` in a *venv*:
+```console
+$ pipenv install jupyterlab
+$ pipenv run jupyter lab
+```
+https://github.com/NixOS/nixpkgs/assets/39191293/fd485da4-b0f1-48cc-9436-143b425416fd
+
+### Notify maintainers
+
+@dotlambda @zimbatm
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+these 2 paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
+  /nix/store/gx4rfmwphfpgs10p4dgksb0i250j2r68-nix-info
+  /nix/store/l234yf3gy544bp9a3xxagyb6gps7flgr-DarwinTools-1
+copying path '/nix/store/l234yf3gy544bp9a3xxagyb6gps7flgr-DarwinTools-1' from 'https://cache.nixos.org'...
+copying path '/nix/store/gx4rfmwphfpgs10p4dgksb0i250j2r68-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.5.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/247317
