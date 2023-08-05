@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_Package_=E2=80=98libgit2-0.27.10=E2=80=99_is_marked_?= =?utf-8?q?as_insecure,_refusing_to_evaluate?=
-Date: Sun, 30 Jul 2023 05:21:20 +0000
-Message-ID: <125822.closed.1690694480@nixpkgs.nixlore.dev>
-In-Reply-To: <125822@nixpkgs.nixlore.dev>
-References: <125822@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: RyzenAdj
+Date: Sat, 05 Aug 2023 09:27:56 +0000
+Message-ID: <125689.c1666452896@nixpkgs.nixlore.dev>
+In-Reply-To: <125689@nixpkgs.nixlore.dev>
+References: <125689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125822
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125689#issuecomment-1666452896
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/ryzenadj-and-ryzen-smu/31326/1
