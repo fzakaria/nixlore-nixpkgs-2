@@ -1,43 +1,35 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "pokon548" <65808665+pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/dae: init
-Date: Sat, 05 Aug 2023 17:13:29 +0000
-Message-ID: <247358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add pokon548
+Date: Sat, 05 Aug 2023 17:13:30 +0000
+Message-ID: <247358.patch.2e93b24ced0e@nixpkgs.nixlore.dev>
+In-Reply-To: <247358@nixpkgs.nixlore.dev>
+References: <247358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247358/commits/2e93b24ced0e4be0de47362c3d32d2537f8cab56
 X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This pull request introduce ```services.dae``` option for existing package ```dae```. For example:
-```
-services.dae.enable = true;
-```
-As I am actively using ```dae```, I will continue to maintain this module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247358
-base-commit: ea07a9a98ea0041813f50b85b743d6a0c9ff3e85
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8a468301ea5d..7d214c085fae 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13476,6 +13476,12 @@
+     githubId = 38314551;
+     name = "Peter Okelmann";
+   };
++  pokon548 = {
++    email = "nix@bukn.uk";
++    github = "pokon548";
++    githubId = 65808665;
++    name = "Bu Kun";
++  };
+   polarmutex = {
+     email = "brian@brianryall.xyz";
+     github = "polarmutex";
