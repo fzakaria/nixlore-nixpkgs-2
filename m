@@ -1,65 +1,40 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "seryl" <seryl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: split tex output for use with texlive.combine
-Date: Sat, 05 Aug 2023 17:32:27 +0000
-Message-ID: <247359.patch.fb4da9bcad23@nixpkgs.nixlore.dev>
-In-Reply-To: <247359@nixpkgs.nixlore.dev>
-References: <247359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lefthook: add mainProgram name
+Date: Sat, 05 Aug 2023 17:39:39 +0000
+Message-ID: <247360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247359/commits/fb4da9bcad23e065a7dc8836fb573bb323c6590a
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247360
+X-GitHub-Login: seryl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/R/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index 9ff9d693a885..d3ca419c48d3 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, bzip2, gfortran, libX11, libXmu, libXt, libjpeg, libpng
--, libtiff, ncurses, pango, pcre2, perl, readline, tcl, texLive, tk, xz, zlib
-+, libtiff, ncurses, pango, pcre2, perl, readline, tcl, texlive, texLive, tk, xz, zlib
- , less, texinfo, graphviz, icu, pkg-config, bison, imake, which, jdk, blas, lapack
- , curl, Cocoa, Foundation, libobjc, libcxx, tzdata
- , withRecommendedPackages ? true
-@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-jdC/JPECPG9hjDsxc4PSkbSklPQNc7mDrCL/6pnkupk=";
-   };
- 
-+  outputs = [ "out" "tex" ];
-+
-   dontUseImakeConfigure = true;
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -89,6 +91,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   installTargets = [ "install" "install-info" "install-pdf" ];
- 
-+  # move tex files to $tex for use with texlive.combine
-+  # add link in $out since ${R_SHARE_DIR}/texmf is hardcoded in several places
-+  postInstall = ''
-+    mv -T "$out/lib/R/share/texmf" "$tex"
-+    ln -s "$tex" "$out/lib/R/share/texmf"
-+  '';
-+
-   # The store path to "which" is baked into src/library/base/R/unix/system.unix.R,
-   # but Nix cannot detect it as a run-time dependency because the installed file
-   # is compiled and compressed, which hides the store path.
-@@ -103,6 +112,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
- 
-+  # make tex output available to texlive.combine
-+  passthru.pkgs = [ finalAttrs.finalPackage.tex ];
-+  passthru.tlType = "run";
-+  # dependencies (based on \RequirePackage in jss.cls, Rd.sty, Sweave.sty)
-+  passthru.tlDeps = with texlive; [ amsfonts amsmath fancyvrb graphics hyperref iftex jknapltx latex lm tools upquote url ];
-+
-   meta = with lib; {
-     homepage = "http://www.r-project.org/";
-     description = "Free software environment for statistical computing and graphics";
+Only added `mainProgram` name to address deprecation warning
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247360
+base-commit: 2cda04d0c5ccb7bcf636a026b1c81fe55004a126
