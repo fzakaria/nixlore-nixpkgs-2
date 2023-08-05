@@ -1,15 +1,15 @@
-From: "tnichols217" <tnichols217@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: davinci-resolve: > curl: (3) URL rejected: Malformed input to a URL function
-Date: Tue, 01 Aug 2023 21:40:09 +0000
-Message-ID: <242091.c1661137556@nixpkgs.nixlore.dev>
-In-Reply-To: <242091@nixpkgs.nixlore.dev>
-References: <242091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realvnc-vnc-viewer: support darwin
+Date: Sat, 05 Aug 2023 23:01:22 +0000
+Message-ID: <242078.merged.1691276482@nixpkgs.nixlore.dev>
+In-Reply-To: <242078@nixpkgs.nixlore.dev>
+References: <242078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242091#issuecomment-1661137556
-X-GitHub-Login: tnichols217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242078
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR at #246647
+Merged into master as f73cbfb26ba8aa5486b14248f77c85cd0f63dd23.
