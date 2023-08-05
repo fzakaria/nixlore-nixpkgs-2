@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zig_0_11: init
-Date: Sat, 05 Aug 2023 14:48:15 +0000
-Message-ID: <247259.rc1285069451@nixpkgs.nixlore.dev>
-In-Reply-To: <247259.rc1285066194@nixpkgs.nixlore.dev>
-References: <247259@nixpkgs.nixlore.dev> <247259.rc1285066194@nixpkgs.nixlore.dev>
+Date: Sat, 05 Aug 2023 14:50:04 +0000
+Message-ID: <247259.rc1285069777@nixpkgs.nixlore.dev>
+In-Reply-To: <247259.rc1285067578@nixpkgs.nixlore.dev>
+References: <247259@nixpkgs.nixlore.dev> <247259.rc1285067578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#discussion_r1285069451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#discussion_r1285069777
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/0.10.nix b/pkgs/development/compilers/zig/0.10.nix
-> @@ -2,53 +2,23 @@
+> diff --git a/pkgs/development/compilers/zig/0.11.nix b/pkgs/development/compilers/zig/0.11.nix
+> @@ -0,0 +1,34 @@
 > [...]
->  , fetchFromGitHub
->  , cmake
-> -, coreutils
->  , llvmPackages
->  , libxml2
->  , zlib
-> -}:
+> +, cmake
+> +, llvmPackages
+> +, libxml2
+> +, zlib
 > +, coreutils
+> +}@args:
+> +
+> +import ./generic.nix args "sha256-iuU1fzkbJxI+0N1PiLQM013Pd1bzrgqkbIyTxo5gB2I=" {
 
-Ok, I will propose a change on this. ASCIIbetical is easier to  follow than an arbitrary "appearance order".
+It makes the expression less clear. Is there any serious drawback on `removeAttrs`, like a mass rebuild?
