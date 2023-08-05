@@ -1,15 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Timeshift can't find the .../script.sh to create a snapshot
-Date: Fri, 04 Aug 2023 09:37:47 +0000
-Message-ID: <228728.c1665324622@nixpkgs.nixlore.dev>
-In-Reply-To: <228728@nixpkgs.nixlore.dev>
-References: <228728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update dnsmasq.nix
+Date: Sat, 05 Aug 2023 21:06:40 +0000
+Message-ID: <229038.rc1285123227@nixpkgs.nixlore.dev>
+In-Reply-To: <229038.patch.5e8c079ec4b2@nixpkgs.nixlore.dev>
+References: <229038@nixpkgs.nixlore.dev> <229038.patch.5e8c079ec4b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228728#issuecomment-1665324622
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229038#discussion_r1285123227
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, yes, the fix is not backported to stable yet
+> diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
+> @@ -112,7 +112,7 @@ in
+>            touch ${stateDir}/dnsmasq.leases
+>            chown -R dnsmasq ${stateDir}
+>            touch /etc/dnsmasq-{conf,resolv}.conf
+> -          dnsmasq --test
+> +          ${dnsmasq} --test
+
+```suggestion
+          ${lib.getExe dnsmask} --test
+```
