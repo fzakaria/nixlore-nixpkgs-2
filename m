@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-unwrapped: 116.0 -> 116.0.1
-Date: Sat, 05 Aug 2023 00:42:17 +0000
-Message-ID: <247221.merged.1691196137@nixpkgs.nixlore.dev>
-In-Reply-To: <247221@nixpkgs.nixlore.dev>
-References: <247221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] firefox-unwrapped: 116.0 -> 116.0.1
+Date: Sat, 05 Aug 2023 00:43:00 +0000
+Message-ID: <247251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247221
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247251
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4937859a8b52ebe21455a5512242cc926e61e97.
+Bot-based backport to `release-23.05`, triggered by a label in #247221.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247251
+base-commit: 09a68d0a9398c5046a859fbaea6694ad518f9de2
