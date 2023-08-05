@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxGTK31: drop
-Date: Sat, 05 Aug 2023 21:29:42 +0000
-Message-ID: <247399.closed.1691270982@nixpkgs.nixlore.dev>
-In-Reply-To: <247399@nixpkgs.nixlore.dev>
-References: <247399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig_0_11: init
+Date: Sat, 05 Aug 2023 21:29:50 +0000
+Message-ID: <247259.rc1285125077@nixpkgs.nixlore.dev>
+In-Reply-To: <247259.rc1285067235@nixpkgs.nixlore.dev>
+References: <247259@nixpkgs.nixlore.dev> <247259.rc1285067235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247399
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#discussion_r1285125077
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  preBuild = ''
+> +    export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
+> +  '';
+> +
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+> +
+> +    $out/bin/zig test --cache-dir "$(mktemp -d)" -I $src/test $src/test/behavior.zig
+
+opted for a less generic name
