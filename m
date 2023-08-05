@@ -1,44 +1,63 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edgedb: 3.3.0 -> 3.4.0
-Date: Sat, 05 Aug 2023 09:05:14 +0000
-Message-ID: <247307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edgedb: 3.3.0 -> 3.4.0
+Date: Sat, 05 Aug 2023 09:05:15 +0000
+Message-ID: <247307.patch.f597cc8859d0@nixpkgs.nixlore.dev>
+In-Reply-To: <247307@nixpkgs.nixlore.dev>
+References: <247307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247307/commits/f597cc8859d07d303857e9721a068c0ec9690d27
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes https://github.com/NixOS/nixpkgs/issues/238315 (was actually closed by https://github.com/NixOS/nixpkgs/pull/245266)
-
-change log: N/A
-
-diff: https://github.com/edgedb/edgedb-cli/compare/v3.3.0...v3.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247307
-base-commit: b6c51121520fefb7e5696099ad59e5080b3f13d0
+ pkgs/tools/networking/edgedb/Cargo.lock  | 2 +-
+ pkgs/tools/networking/edgedb/default.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/edgedb/Cargo.lock b/pkgs/tools/networking/edgedb/Cargo.lock
+index bc9f1a891c31..556735390f54 100644
+--- a/pkgs/tools/networking/edgedb/Cargo.lock
++++ b/pkgs/tools/networking/edgedb/Cargo.lock
+@@ -884,7 +884,7 @@ checksum = "9ea835d29036a4087793836fa931b08837ad5e957da9e23886b29586fb9b6650"
+ 
+ [[package]]
+ name = "edgedb-cli"
+-version = "3.3.0"
++version = "3.4.0"
+ dependencies = [
+  "anyhow",
+  "arc-swap",
+diff --git a/pkgs/tools/networking/edgedb/default.nix b/pkgs/tools/networking/edgedb/default.nix
+index 14f45976ff5f..5da99ea97f7c 100644
+--- a/pkgs/tools/networking/edgedb/default.nix
++++ b/pkgs/tools/networking/edgedb/default.nix
+@@ -19,13 +19,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "edgedb";
+-  version = "3.3.0";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "edgedb";
+     repo = "edgedb-cli";
+     rev =  "v${version}";
+-    sha256 = "sha256-6uhwuAGZ/XU+eENNo0H7hOdrDDx0fWvPVZAEOm5mdcY=";
++    sha256 = "sha256-w6YpjSmh517yat45l4gGdV6qWD4O3aCx/6LL5wea+RA=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -33,9 +33,9 @@ rustPlatform.buildRustPackage rec {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+       "edgedb-derive-0.5.0" = "sha256-y/mN0XuJtQBtkLmbk2s7hK5joGEH5Ge6sLCD88WyL9o=";
++      "edgeql-parser-0.1.0" = "sha256-Y3gXxPuR7qnTL4fu2nZIa3e20YV1fLvm2jHAng+Ke2Q=";
+       "indexmap-2.0.0-pre" = "sha256-QMOmoUHE1F/sp+NeDpgRGqqacWLHWG02YgZc5vAdXZY=";
+       "rexpect-0.5.0" = "sha256-vstAL/fJWWx7WbmRxNItKpzvgGF3SvJDs5isq9ym/OA=";
+-      "edgeql-parser-0.1.0" = "sha256-Y3gXxPuR7qnTL4fu2nZIa3e20YV1fLvm2jHAng+Ke2Q=";
+       "rustyline-8.0.0" = "sha256-CrICwQbHPzS4QdVIEHxt2euX+g+0pFYe84NfMp1daEc=";
+       "serde_str-1.0.0" = "sha256-CMBh5lxdQb2085y0jc/DrV6B8iiXvVO2aoZH/lFFjak=";
+     };
