@@ -1,42 +1,67 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.bluetooth-data-tools: 1.6.1 -> 1.7.0
-Date: Sat, 05 Aug 2023 04:14:04 +0000
-Message-ID: <247272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.bluetooth-data-tools: 1.6.1 -> 1.7.0
+Date: Sat, 05 Aug 2023 04:14:05 +0000
+Message-ID: <247272.patch.c05e2ea1ade9@nixpkgs.nixlore.dev>
+In-Reply-To: <247272@nixpkgs.nixlore.dev>
+References: <247272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247272/commits/c05e2ea1ade9790c484ae5092c4aa4d7916a6cf9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the same time, switch to using the Cython version for better performance.
-
-With thanks to the project author for merging my changes and answering my questions so quickly in https://github.com/Bluetooth-Devices/bluetooth-data-tools/pull/23. The changes are needed by https://github.com/NixOS/nixpkgs/pull/245509.
-
-https://github.com/Bluetooth-Devices/bluetooth-data-tools/releases/tag/v1.7.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+At the same time, switch to using the Cython version for better
+performance.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247272
-base-commit: 09f5e7d840154e63b710ece7c66a4d4a130b14d3
+ .../python-modules/bluetooth-data-tools/default.nix  | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+index 918cba4f54b1..a68f8c8da430 100644
+--- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
++++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, cython_3
+ , poetry-core
+ , pytestCheckHook
+ , pythonOlder
+@@ -9,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "bluetooth-data-tools";
+-  version = "1.6.1";
++  version = "1.7.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -18,10 +19,15 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-A3zdM2kVmz8cUix9JT8cnIABZK64r6yiZisvb8A1RSQ=";
++    hash = "sha256-EmZPiZKm/80nJpPnJWhI9i4I6MhgQMifLOEUBFLqbSw=";
+   };
+ 
++  # The project can build both an optimized cython version and an unoptimized
++  # python version. This ensures we fail if we build the wrong one.
++  env.REQUIRE_CYTHON = 1;
++
+   nativeBuildInputs = [
++    cython_3
+     poetry-core
+     setuptools
+   ];
+@@ -43,7 +49,7 @@ buildPythonPackage rec {
+     description = "Library for converting bluetooth data and packets";
+     homepage = "https://github.com/Bluetooth-Devices/bluetooth-data-tools";
+     changelog = "https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ asl20 ];
++    license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };
+ }
