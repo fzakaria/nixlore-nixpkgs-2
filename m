@@ -1,46 +1,40 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea-actions-runner: 0.2.3 -> 0.2.5
-Date: Sat, 05 Aug 2023 21:12:55 +0000
-Message-ID: <247397.patch.e2b052731883@nixpkgs.nixlore.dev>
-In-Reply-To: <247397@nixpkgs.nixlore.dev>
-References: <247397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gql: add Security framework dependency on darwin
+Date: Sat, 05 Aug 2023 21:12:58 +0000
+Message-ID: <247398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247397/commits/e2b0527318834b3798be16ec98c1024d21de45e1
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247398
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitea.com/gitea/act_runner/compare/v0.2.3...v0.2.5
+## Description of changes
 
-Changelog: https://gitea.com/gitea/act_runner/releases/tag/v0.2.5
+This is broken in staging-next (https://github.com/NixOS/nixpkgs/pull/245935). Related to libgit2 being updated from 1.6.4 to 1.7.0.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../continuous-integration/gitea-actions-runner/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix b/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
-index 69d23f7f33d3..cd2a9788f406 100644
---- a/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
-@@ -7,17 +7,17 @@
- 
- buildGoModule rec {
-   pname = "gitea-actions-runner";
--  version = "0.2.3";
-+  version = "0.2.5";
- 
-   src = fetchFromGitea {
-     domain = "gitea.com";
-     owner = "gitea";
-     repo = "act_runner";
-     rev = "v${version}";
--    hash = "sha256-RNH/12XV07nWhGnmR4FKJSSK/KnLA76+pKFHTPG8AAk=";
-+    hash = "sha256-HWJrgZJfI5fOeZvQkmpd6wciJWh1JOmZMlyGHSbgHpc=";
-   };
- 
--  vendorHash = "sha256-VS1CIxV0e01h5L1UA4p8R1Z28yLOEZTMxS+gbEaJwKs=";
-+  vendorHash = "sha256-Z61kTbKHSUpt2F6jVUUK4KwMJ0ILT1FI4/62AkNQuZI=";
- 
-   ldflags = [
-     "-s"
+GitHub: https://github.com/NixOS/nixpkgs/pull/247398
+base-commit: 7155c4c8266f1a65d5f625f89160950469ba4816
