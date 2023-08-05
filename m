@@ -1,31 +1,32 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] nixos/rl-2311: mention glibc 2.37 -> 2.38 bump
-Date: Sat, 05 Aug 2023 21:36:13 +0000
-Message-ID: <247401.patch.e86dbb20f7a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] libredwg: fix missing include with glibc-2.38
+Date: Sat, 05 Aug 2023 21:36:14 +0000
+Message-ID: <247401.patch.0668ba303ad0@nixpkgs.nixlore.dev>
 In-Reply-To: <247401@nixpkgs.nixlore.dev>
 References: <247401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247401/commits/e86dbb20f7a2dc7401a5a7a3db6da70ff3d0a951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247401/commits/0668ba303ad04673bf542e134c1a8740551d2c0c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://hydra.nixos.org/build/236161770/nixlog/4/tail
 ---
- nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ pkgs/development/libraries/libredwg/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index efb0f17873ea..135d4d5a6a6f 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -24,6 +24,8 @@
-   - `root` and `wheel` are not given the ability to set (or preserve)
-     arbitrary environment variables.
+diff --git a/pkgs/development/libraries/libredwg/default.nix b/pkgs/development/libraries/libredwg/default.nix
+index 58a701bc15cc..9f530271771a 100644
+--- a/pkgs/development/libraries/libredwg/default.nix
++++ b/pkgs/development/libraries/libredwg/default.nix
+@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
+   in ''
+     # avoid git dependency
+     cp ${printVersion} build-aux/git-version-gen
++    # failing to build otherwise since glibc-2.38
++    sed '1i#include <string.h>' -i programs/dwg2SVG.c
+   '';
  
-+- [glibc](https://www.gnu.org/software/libc/) has been updated from version 2.37 to 2.38, see [the release notes](https://sourceware.org/glibc/wiki/Release/2.38) for what was changed.
-+
- [`sudo-rs`]: https://github.com/memorysafety/sudo-rs/
- 
- ## New Services {#sec-release-23.11-new-services}
+   preConfigure = lib.optionalString (stdenv.isDarwin && enablePython) ''
