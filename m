@@ -1,15 +1,21 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: Document disabling cargo phases in Rust builds
-Date: Sat, 05 Aug 2023 13:52:06 +0000
-Message-ID: <247035.c1666511987@nixpkgs.nixlore.dev>
-In-Reply-To: <247035@nixpkgs.nixlore.dev>
-References: <247035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.jupytext: 1.14.1 -> 1.15.0
+Date: Sat, 05 Aug 2023 14:04:50 +0000
+Message-ID: <246804.c1666515093@nixpkgs.nixlore.dev>
+In-Reply-To: <246804@nixpkgs.nixlore.dev>
+References: <246804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247035#issuecomment-1666511987
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246804#issuecomment-1666515093
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with documenting this, but the usual way to package cargo packages with make files (or meson) is to use `stdenv.mkDerivation` and use the hooks directly
+Thanks for checking!
+
+The dependent jupyter-server-field seems to fail. I was able to build jupytext itself locally.
+
+> Are you interested in taking over maintenance of the package? I have been neglecting it a bit since I do not use it anymore. If you're interested, please replace me in the maintainers list.
+
+OK, I have recently started a jupyter team, and I'm going to change the maintainer.
