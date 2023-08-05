@@ -1,45 +1,42 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "geluk" <geluk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boa: fix compilation with rust 1.71
-Date: Sat, 05 Aug 2023 18:20:19 +0000
-Message-ID: <247366.patch.5452351b11ae@nixpkgs.nixlore.dev>
-In-Reply-To: <247366@nixpkgs.nixlore.dev>
-References: <247366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.ansible-pylibssh: init at 1.1.0
+Date: Sat, 05 Aug 2023 18:24:34 +0000
+Message-ID: <247367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247366/commits/5452351b11ae7fe87f612b397c633b721c763225
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247367
+X-GitHub-Login: geluk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/boa/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/web/boa/default.nix b/pkgs/development/web/boa/default.nix
-index de7b41ad4a28..dffc94934868 100644
---- a/pkgs/development/web/boa/default.nix
-+++ b/pkgs/development/web/boa/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , rustPlatform
- , fetchFromGitHub
-+, fetchpatch
- , pkg-config
- , bzip2
- , openssl
-@@ -21,6 +22,14 @@ rustPlatform.buildRustPackage rec {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-rust-1.71-lints.patch";
-+      url = "https://github.com/boa-dev/boa/commit/93d05bda6864aa6ee67682d84bd4fc2108093ef5.patch";
-+      hash = "sha256-hMp4/UBN5moGBSqf8BJV2nBwgV3cry9uC2fJmdT5hkQ=";
-+    })
-+  ];
-+
-   cargoHash = "sha256-2ZzTvVoA4oxy26rL0tvdvXm2oVWpHP+gooyjB4vIP3M=";
- 
-   cargoBuildFlags = [ "--package" "boa_cli" ];
+This PR adds a new Python package, [pylibssh](https://github.com/ansible/pylibssh). This package provides SSH functionality to Ansible. By default, such functionality is provided by `paramiko`, but using pylibssh is recommended as it provides more functionality, and will eventually be made the default, as explained [here](https://www.ansible.com/blog/new-libssh-connection-plugin-for-ansible-network).
+
+As `pylibssh` depends on [expandvars](https://github.com/sayanarijit/expandvars), which is not yet present in Nixpkgs, this package is also added.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] ~~For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~~
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] ~~Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)~~
+- [x] Tested basic functionality of all binary files (usually in ./result/bin/)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] ~~(Package updates) Added a release notes entry if the change is major or breaking~~
+  - [ ] ~~(Module updates) Added a release notes entry if the change is significant~~
+  - [ ] ~~(Module addition) Added a release notes entry if adding a new NixOS module~~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247367
+base-commit: e47ff088f6488664381573e72690396d4b3b3d61
