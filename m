@@ -1,27 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyabc: pin wxPython
-Date: Sat, 05 Aug 2023 16:44:41 +0000
-Message-ID: <243787.rc1285086525@nixpkgs.nixlore.dev>
-In-Reply-To: <243787.rc1283068262@nixpkgs.nixlore.dev>
-References: <243787@nixpkgs.nixlore.dev> <243787.rc1283068262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 3.12.6 -> 4.0.0
+Date: Sat, 05 Aug 2023 20:59:48 +0000
+Message-ID: <244035.c1666604181@nixpkgs.nixlore.dev>
+In-Reply-To: <244035@nixpkgs.nixlore.dev>
+References: <244035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1285086525
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244035#issuecomment-1666604181
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
-> @@ -16,8 +16,18 @@ python39.pkgs.buildPythonApplication {
-> [...]
-> +    (wxPython_4_2.overrideAttrs (args: rec {
-> +      version = "4.2.0";
-> +      src = fetchPypi {
-> +        inherit version;
-> +        pname = "wxPython";
-> +        hash = "sha256-ZjzrxFCdfl0RNRiGX+J093+VQ0xdV7w4btWNZc7thsc=";
-> +      };
-> +    }))
-
-Applied in https://github.com/NixOS/nixpkgs/pull/243787/commits/d373fd420a1265152258e25e03a36368fef6c7b9
+While here, also enable ZSTD archive format support.
