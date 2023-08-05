@@ -1,74 +1,36 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] emacs29-macport: init at 29.1
-Date: Sat, 05 Aug 2023 17:08:52 +0000
-Message-ID: <247357.patch.2160abc3eddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] rl-2311: mention emacs-29 update
+Date: Sat, 05 Aug 2023 17:08:53 +0000
+Message-ID: <247357.patch.46865e7ab83e@nixpkgs.nixlore.dev>
 In-Reply-To: <247357@nixpkgs.nixlore.dev>
 References: <247357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357/commits/2160abc3eddbe826b08bcffdb3758763b093f254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357/commits/46865e7ab83e93a676dfd52bec3c4c591968ee09
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Atemu <atemu.main@gmail.com>
+Co-authored-by: adisbladis <adisbladis@gmail.com>
+Co-authored-by: asymmetric <lorenzo@mailbox.org>
 ---
- pkgs/applications/editors/emacs/default.nix |  9 +++++++++
- pkgs/applications/editors/emacs/sources.nix | 15 +++++++++++++++
- pkgs/top-level/all-packages.nix             |  1 +
- 3 files changed, 25 insertions(+)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-index 8e737279f413..fe3c5d9ec512 100644
---- a/pkgs/applications/editors/emacs/default.nix
-+++ b/pkgs/applications/editors/emacs/default.nix
-@@ -62,4 +62,13 @@ lib.makeScope pkgs.newScope (self:
-         AppKit Carbon Cocoa GSS ImageCaptureCore ImageIO IOKit OSAKit Quartz
-         QuartzCore WebKit;
-     };
-+
-+    emacs29-macport = callPackage (self.sources.emacs29-macport) {
-+      inherit gconf;
-+
-+      inherit (pkgs.darwin) sigtool;
-+      inherit (pkgs.darwin.apple_sdk.frameworks)
-+        AppKit Carbon Cocoa GSS ImageCaptureCore ImageIO IOKit OSAKit Quartz
-+        QuartzCore WebKit;
-+    };
-   })
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 22ecbe778851..b9b18a98ac88 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -90,4 +90,19 @@ in
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index d87d3b5c92f0..b8b052a44f29 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -136,6 +136,10 @@
  
-     meta = metaFor "macport" "28.2" "emacs-28.2-mac-9.1";
-   };
-+
-+  emacs29-macport = import ./generic.nix {
-+    pname = "emacs-mac";
-+    version = "29.1";
-+    variant = "macport";
-+
-+    src = fetchFromBitbucket {
-+      owner = "mituharu";
-+      repo = "emacs-mac";
-+      rev = "emacs-29.1-mac-10.0";
-+      hash = "sha256-TE829qJdPjeOQ+kD0SfyO8d5YpJjBge/g+nScwj+XVU=";
-+    };
-+
-+    meta = metaFor "macport" "29.1" "emacs-29.1-mac-10.0";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f7480e9a59ca..277db155304a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31122,6 +31122,7 @@ with pkgs;
-     emacs29-nox
-     emacs29-pgtk
-     emacs28-macport
-+    emacs29-macport
-   ;
+ - `pharo` has been updated to latest stable (PharoVM 10.0.5), which is compatible with the latest stable and oldstable images (Pharo 10 and 11). The VM in question is the 64bit Spur. The 32bit version has been dropped due to lack of maintenance. The Cog VM has been deleted because it is severily outdated. Finally, the `pharo-launcher` package has been deleted because it was not compatible with the newer VM, and due to lack of maintenance.
  
-   emacs-macport = emacs28-macport;
++- Emacs mainline version 29 was introduced. This new version includes many major additions, most notably `tree-sitter` support (enabled by default) and the pgtk variant (useful for Wayland users), which is available under the attribute `emacs29-pgtk`.
++
++- Emacs macport version 29 was introduced.
++
+ ## Other Notable Changes {#sec-release-23.11-notable-changes}
+ 
+ - The Cinnamon module now enables XDG desktop integration by default. If you are experiencing collisions related to xdg-desktop-portal-gtk you can safely remove `xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];` from your NixOS configuration.
