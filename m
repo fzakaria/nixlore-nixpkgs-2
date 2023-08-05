@@ -1,40 +1,81 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slibGuile: 3b5 -> 3b7
-Date: Sat, 05 Aug 2023 14:30:44 +0000
-Message-ID: <247338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slibGuile: 3b5 -> 3b7
+Date: Sat, 05 Aug 2023 14:30:45 +0000
+Message-ID: <247338.patch.ae7428291813@nixpkgs.nixlore.dev>
+In-Reply-To: <247338@nixpkgs.nixlore.dev>
+References: <247338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247338/commits/ae7428291813535fca0d5e419190199837ed9ce1
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-http://cvs.savannah.gnu.org/viewvc/*checkout*/slib/slib/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247338
-base-commit: 13e272e9d162232bde270a97b0bd4552cde9009b
+ pkgs/development/libraries/slib/default.nix | 26 ++++++++++++++-------
+ pkgs/top-level/all-packages.nix             |  3 +--
+ 2 files changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/slib/default.nix b/pkgs/development/libraries/slib/default.nix
+index 56c4eccf434c..91c32b5dd3a8 100644
+--- a/pkgs/development/libraries/slib/default.nix
++++ b/pkgs/development/libraries/slib/default.nix
+@@ -1,25 +1,35 @@
+-{ fetchurl, lib, stdenv, unzip, scheme, texinfo }:
++{ lib, stdenv, fetchurl, scheme, texinfo, unzip }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "slib";
+-  version = "3b5";
++  version = "3b7";
+ 
+   src = fetchurl {
+     url = "https://groups.csail.mit.edu/mac/ftpdir/scm/${pname}-${version}.zip";
+-    sha256 = "0q0p2d53p8qw2592yknzgy2y1p5a9k7ppjx0cfrbvk6242c4mdpq";
++    hash = "sha256-9dXNrTNTlaWlqjfv/iiqgHiyFuo5kR9lGSlnjxrCKLY=";
+   };
+ 
+-  patches = [ ./catalog-in-library-vicinity.patch ];
++  patches = [
++    ./catalog-in-library-vicinity.patch
++  ];
+ 
+-  nativeBuildInputs = [ unzip ];
+-  buildInputs = [ scheme texinfo ];
++  # slib:require unsupported feature color-database
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace " clrnamdb.scm" ""
++  '';
++
++  nativeBuildInputs = [ scheme texinfo unzip ];
++  buildInputs = [ scheme ];
+ 
+   postInstall = ''
+     ln -s mklibcat{.scm,}
+     SCHEME_LIBRARY_PATH="$out/lib/slib" make catalogs
+ 
+-    sed -i "$out/bin/slib" \
+-        -e "/^SCHEME_LIBRARY_PATH/i export PATH=\"${scheme}/bin:\$PATH\""
++    sed -i \
++      -e '2i export PATH="${scheme}/bin:$PATH"' \
++      -e '3i export GUILE_AUTO_COMPILE=0' \
++      $out/bin/slib
+   '';
+ 
+   # There's no test suite (?!).
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b07f74822c7..a776769b8d25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24747,8 +24747,7 @@ with pkgs;
+   slang = callPackage ../development/libraries/slang { };
+ 
+   slibGuile = callPackage ../development/libraries/slib {
+-    scheme = guile_1_8;
+-    texinfo = texinfo4; # otherwise erros: must be after `@defun' to use `@defunx'
++    scheme = guile;
+   };
+ 
+   smpeg = callPackage ../development/libraries/smpeg { };
