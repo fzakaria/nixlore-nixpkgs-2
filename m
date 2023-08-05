@@ -1,40 +1,60 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gex: add Security framework dependency on darwin
-Date: Sat, 05 Aug 2023 20:15:59 +0000
-Message-ID: <247387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gex: add Security framework dependency on darwin
+Date: Sat, 05 Aug 2023 20:16:00 +0000
+Message-ID: <247387.patch.76aa255c3a94@nixpkgs.nixlore.dev>
+In-Reply-To: <247387@nixpkgs.nixlore.dev>
+References: <247387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247387/commits/76aa255c3a94c0f7cc76e0ff64976a8300844c1f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is broken in staging-next (https://github.com/NixOS/nixpkgs/pull/245935). Seems related to `libgit2` being updated from 1.6.4 to 1.7.0.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247387
-base-commit: 04f88809c1c6dfbab4fab771822be6fa05bd8a35
+ pkgs/applications/version-management/gex/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix                      | 4 +++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
+index 051b7dfdc924..5cf6172a4211 100644
+--- a/pkgs/applications/version-management/gex/default.nix
++++ b/pkgs/applications/version-management/gex/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , pkg-config
+ , libgit2
++, Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -18,7 +19,12 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libgit2 ];
++
++  buildInputs = [
++    libgit2
++  ] ++ lib.optionals stdenv.isDarwin [
++    Security
++  ];
+ 
+   cargoHash = "sha256-28sMY47LAdaGmPNmxeu/w1Pn6AV3JlWbxFcit5pLkI0";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0b8602a5b0cb..ee9b23c5b497 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2085,7 +2085,9 @@ with pkgs;
+ 
+   diff-so-fancy = callPackage ../applications/version-management/diff-so-fancy { };
+ 
+-  gex = callPackage ../applications/version-management/gex { };
++  gex = callPackage ../applications/version-management/gex {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   gfold = callPackage ../applications/version-management/gfold {
+     inherit (darwin.apple_sdk.frameworks) Security;
