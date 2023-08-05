@@ -1,15 +1,17 @@
-From: "max-amb" <max-amb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sat, 05 Aug 2023 06:11:32 +0000
-Message-ID: <247157.reopened.1691215892@nixpkgs.nixlore.dev>
-In-Reply-To: <247157@nixpkgs.nixlore.dev>
-References: <247157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.18.6 -> 1.18.7
+Date: Sat, 05 Aug 2023 06:11:51 +0000
+Message-ID: <247265.r1563785860@nixpkgs.nixlore.dev>
+In-Reply-To: <247265@nixpkgs.nixlore.dev>
+References: <247265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157
-X-GitHub-Login: max-amb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247265#pullrequestreview-1563785860
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
