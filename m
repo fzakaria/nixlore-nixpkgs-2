@@ -1,39 +1,36 @@
-From: "fernsehmuell" <fernsehmuell@users.noreply.github.com>
+From: "Udo Sauer" <udo.sauer@bevuta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hostmux: init at 1.4.0
-Date: Sat, 05 Aug 2023 12:01:16 +0000
-Message-ID: <247328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add fernsehmuell
+Date: Sat, 05 Aug 2023 12:01:17 +0000
+Message-ID: <247328.patch.21a524d45a55@nixpkgs.nixlore.dev>
+In-Reply-To: <247328@nixpkgs.nixlore.dev>
+References: <247328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247328/commits/21a524d45a55ced3be20a7b96bafcf931dd8527c
 X-GitHub-Login: fernsehmuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Small wrapper script for tmux to easily connect to a series of hosts via ssh and open a split pane for each of the hosts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247328
-base-commit: ea07a9a98ea0041813f50b85b743d6a0c9ff3e85
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8a468301ea5d..a3bef793fd30 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5488,6 +5488,13 @@
+       }
+     ];
+   };
++  fernsehmuell = {
++    email = "fernsehmuel@googlemail.com";
++    matrix = "@fernsehmuell:matrix.org";
++    github = "fernsehmuell";
++    githubId = 5198058;
++    name = "Udo Sauer";
++  };
+   ffinkdevs = {
+     email = "fink@h0st.space";
+     github = "ffinkdevs";
