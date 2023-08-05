@@ -1,57 +1,89 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] guile: canonicalize site dirs
-Date: Sat, 05 Aug 2023 18:03:29 +0000
-Message-ID: <247363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] guile: add effectiveVersion and site{Ccache,}Dir
+Date: Sat, 05 Aug 2023 18:03:30 +0000
+Message-ID: <247363.patch.2cceb70b13f8@nixpkgs.nixlore.dev>
+In-Reply-To: <247363@nixpkgs.nixlore.dev>
+References: <247363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247363/commits/2cceb70b13f898e09e95412e04e757a7b46cae80
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR implements https://discourse.nixos.org/t/guile-module-packaging-guidelines/5909.
-
-Specifically, all existing packages are updated to follow `guile.siteCcacheDir` and `guile.siteDir` instead of random folders. The definitions of the variables are straightforward, see:
-```bash
-$ guile -c '(display (effective-version))'
-3.0
-$ guile -c '(display (%site-ccache-dir))'
-/nix/store/cfv98rrdxr6hljpb6zgy88n6lifbv28j-guile-3.0.9/lib/guile/3.0/site-ccache
-$ guile -c '(display (%site-dir))'
-/nix/store/cfv98rrdxr6hljpb6zgy88n6lifbv28j-guile-3.0.9/share/guile/site/3.0
-```
-```bash
-$ nix eval -f . 'guile.effectiveVersion'
-"3.0"
-$ nix eval -f . 'guile.siteCcacheDir'
-"lib/guile/3.0/site-ccache"
-$ nix eval -f . 'guile.siteDir'
-"share/guile/site/3.0"
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247363
-base-commit: cfff9bb026b066f55a4d1447635ba6e71fbbcc5e
+ pkgs/development/interpreters/guile/1.8.nix | 6 ++++++
+ pkgs/development/interpreters/guile/2.0.nix | 6 ++++++
+ pkgs/development/interpreters/guile/2.2.nix | 6 ++++++
+ pkgs/development/interpreters/guile/3.0.nix | 6 +++++-
+ 4 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/guile/1.8.nix b/pkgs/development/interpreters/guile/1.8.nix
+index f30270fcc83f..51ac9ba3ed58 100644
+--- a/pkgs/development/interpreters/guile/1.8.nix
++++ b/pkgs/development/interpreters/guile/1.8.nix
+@@ -86,6 +86,12 @@ stdenv.mkDerivation rec {
+ 
+   setupHook = ./setup-hook-1.8.sh;
+ 
++  passthru = {
++    effectiveVersion = lib.versions.majorMinor version;
++    siteCcacheDir = "lib/guile/site-ccache";
++    siteDir = "share/guile/site";
++  };
++
+   meta = with lib; {
+     homepage = "https://www.gnu.org/software/guile/";
+     description = "Embeddable Scheme implementation";
+diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
+index 9e2953aa2f9e..18daad800568 100644
+--- a/pkgs/development/interpreters/guile/2.0.nix
++++ b/pkgs/development/interpreters/guile/2.0.nix
+@@ -133,6 +133,12 @@ builder rec {
+ 
+   setupHook = ./setup-hook-2.0.sh;
+ 
++  passthru = rec {
++    effectiveVersion = lib.versions.majorMinor version;
++    siteCcacheDir = "lib/guile/${effectiveVersion}/site-ccache";
++    siteDir = "share/guile/site/${effectiveVersion}";
++  };
++
+   meta = with lib; {
+     homepage = "https://www.gnu.org/software/guile/";
+     description = "Embeddable Scheme implementation";
+diff --git a/pkgs/development/interpreters/guile/2.2.nix b/pkgs/development/interpreters/guile/2.2.nix
+index 91cb993fae06..918735517ea3 100644
+--- a/pkgs/development/interpreters/guile/2.2.nix
++++ b/pkgs/development/interpreters/guile/2.2.nix
+@@ -124,6 +124,12 @@ builder rec {
+ 
+   setupHook = ./setup-hook-2.2.sh;
+ 
++  passthru = rec {
++    effectiveVersion = lib.versions.majorMinor version;
++    siteCcacheDir = "lib/guile/${effectiveVersion}/site-ccache";
++    siteDir = "share/guile/site/${effectiveVersion}";
++  };
++
+   meta = with lib; {
+     homepage = "https://www.gnu.org/software/guile/";
+     description = "Embeddable Scheme implementation";
+diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
+index de0b8479f1ca..0708fb3d2974 100644
+--- a/pkgs/development/interpreters/guile/3.0.nix
++++ b/pkgs/development/interpreters/guile/3.0.nix
+@@ -127,7 +127,11 @@ builder rec {
+ 
+   setupHook = ./setup-hook-3.0.sh;
+ 
+-  passthru = {
++  passthru = rec {
++    effectiveVersion = lib.versions.majorMinor version;
++    siteCcacheDir = "lib/guile/${effectiveVersion}/site-ccache";
++    siteDir = "share/guile/site/${effectiveVersion}";
++
+     updateScript = writeScript "update-guile-3" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p curl pcre common-updater-scripts
