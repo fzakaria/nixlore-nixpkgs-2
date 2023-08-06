@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig_0_11: init
-Date: Sun, 06 Aug 2023 01:51:28 +0000
-Message-ID: <247259.c1666674647@nixpkgs.nixlore.dev>
-In-Reply-To: <247259@nixpkgs.nixlore.dev>
-References: <247259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs: update to 29.1
+Date: Sun, 06 Aug 2023 01:54:43 +0000
+Message-ID: <247357.rc1285142054@nixpkgs.nixlore.dev>
+In-Reply-To: <247357.rc1285130721@nixpkgs.nixlore.dev>
+References: <247357@nixpkgs.nixlore.dev> <247357.rc1285130721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#issuecomment-1666674647
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#discussion_r1285142054
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres This should be ready to go now. I've addressed all the reviews, and ofborg and nixpkgs-review are happy
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -36,52 +37,66 @@ let
+> [...]
+> +      description = (mainlineMeta version).description + " - with macport patches";
+> +      longDescription = (mainlineMeta version).longDescription + ''
+>  
+>          This release is built from Mitsuharu Yamamoto's patched source code
+>          tailoired for MacOS X.
+>        '';
+> -      inherit (mainlineMeta) license maintainers;
+> +      changelog = "https://bitbucket.org/mituharu/emacs-mac/src/${rev}/NEWS-mac"
+
+🤦
