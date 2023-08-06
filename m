@@ -1,38 +1,119 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfive: unstable-2022-05-19 -> unstable-2023-06-07
-Date: Sun, 06 Aug 2023 12:47:07 +0000
-Message-ID: <247503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfive: unstable-2022-05-19 -> unstable-2023-06-07
+Date: Sun, 06 Aug 2023 12:47:08 +0000
+Message-ID: <247503.patch.5925e79d83e0@nixpkgs.nixlore.dev>
+In-Reply-To: <247503@nixpkgs.nixlore.dev>
+References: <247503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247503/commits/5925e79d83e015b30760c2b1085ad1e4eb83d370
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247503
-base-commit: 156a49aa49d0e454b2f71078a26669e26ec44fa1
+ .../development/libraries/libfive/default.nix | 40 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 24 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
+index 2d7f05eada3c..d789aafbcb4e 100644
+--- a/pkgs/development/libraries/libfive/default.nix
++++ b/pkgs/development/libraries/libfive/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, mkDerivation
++, stdenv
+ , wrapQtAppsHook
+ , fetchFromGitHub
+ , cmake
+@@ -10,27 +10,31 @@
+ , libpng
+ , boost
+ , guile
+-, stdenv
++, qtbase
++, darwin
+ }:
+ 
+-mkDerivation {
+-  pname = "libfive-unstable";
+-  version = "2022-05-19";
++stdenv.mkDerivation {
++  pname = "libfive";
++  version = "unstable-2023-06-07";
+ 
+   src = fetchFromGitHub {
+     owner = "libfive";
+     repo = "libfive";
+-    rev = "d83cc22709ff1f7c478be07ff2419e30e024834e";
+-    sha256 = "lNJg2LCpFcTewSA00s7omUtzhVxycAXvo6wEM/JjrN0=";
++    rev = "c85ffe1ba1570c2551434c5bad731884aaf80598";
++    hash = "sha256-OITy3fJx+Z6856V3D/KpSQRJztvOdJdqUv1c65wNgCc=";
+   };
+ 
+   nativeBuildInputs = [ wrapQtAppsHook cmake ninja pkg-config ];
+-  buildInputs = [ eigen zlib libpng boost guile ];
++  buildInputs = [ eigen zlib libpng boost guile qtbase ]
++    ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk_11_0.frameworks.Cocoa ];
+ 
+   preConfigure = ''
+     substituteInPlace studio/src/guile/interpreter.cpp \
+-      --replace "qputenv(\"GUILE_LOAD_COMPILED_PATH\", \"libfive/bind/guile\");" \
+-                "qputenv(\"GUILE_LOAD_COMPILED_PATH\", \"libfive/bind/guile:$out/${guile.siteCcacheDir}\");"
++      --replace '"libfive/bind/guile"' \
++                '"libfive/bind/guile:${placeholder "out"}/${guile.siteCcacheDir}"' \
++      --replace '(app_resource_dir + ":" + finder_build_dir).toLocal8Bit()' \
++                '"libfive/bind/guile:${placeholder "out"}/${guile.siteCcacheDir}"'
+ 
+     substituteInPlace libfive/bind/guile/CMakeLists.txt \
+       --replace "LIBFIVE_FRAMEWORK_DIR=$<TARGET_FILE_DIR:libfive>" \
+@@ -43,18 +47,20 @@ mkDerivation {
+ 
+   cmakeFlags = [
+     "-DGUILE_CCACHE_DIR=${placeholder "out"}/${guile.siteCcacheDir}"
++  ] ++ lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "11") [
++    # warning: 'aligned_alloc' is only available on macOS 10.15 or newer
++    "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.15"
+   ];
+ 
+-  postInstall = if stdenv.isDarwin then ''
++  postInstall = lib.optionalString stdenv.isDarwin ''
+     # No rules to install the mac app, so do it manually.
+     mkdir -p $out/Applications
+     cp -r studio/Studio.app $out/Applications/Studio.app
+ 
+-    install_name_tool \
+-      -change libfive.dylib $out/lib/libfive.dylib \
+-      -change libfive-guile.dylib $out/lib/libfive-guile.dylib \
+-      $out/Applications/Studio.app/Contents/MacOS/Studio
+-  '' else ''
++    install_name_tool -add_rpath $out/lib $out/Applications/Studio.app/Contents/MacOS/Studio
++
++    makeWrapper $out/Applications/Studio.app/Contents/MacOS/Studio $out/bin/Studio
++  '' + ''
+     # Link "Studio" binary to "libfive-studio" to be more obvious:
+     ln -s "$out/bin/Studio" "$out/bin/libfive-studio"
+   '';
+@@ -64,6 +70,6 @@ mkDerivation {
+     homepage = "https://libfive.com/";
+     maintainers = with maintainers; [ hodapp kovirobi ];
+     license = with licenses; [ mpl20 gpl2Plus ];
+-    platforms = with platforms; linux ++ darwin;
++    platforms = with platforms; all;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6a76ab777972..16b3639bc56e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22590,7 +22590,7 @@ with pkgs;
+ 
+   libfabric = callPackage ../development/libraries/libfabric { };
+ 
+-  libfive = libsForQt5.callPackage ../development/libraries/libfive { };
++  libfive = qt6Packages.callPackage ../development/libraries/libfive { };
+ 
+   libfixposix = callPackage ../development/libraries/libfixposix { };
+ 
