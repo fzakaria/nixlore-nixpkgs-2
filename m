@@ -1,19 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tacogips" <tacogips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libadwaita:_1.3.3_=E2=86=92_1.3.4?=
-Date: Sun, 06 Aug 2023 14:05:52 +0000
-Message-ID: <247513.r1564158288@nixpkgs.nixlore.dev>
-In-Reply-To: <247513@nixpkgs.nixlore.dev>
-References: <247513@nixpkgs.nixlore.dev>
+Subject: Package request: Bitwarden Secrets Manager
+Date: Sun, 06 Aug 2023 14:11:38 +0000
+Message-ID: <247522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247513#pullrequestreview-1564158288
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247522
+X-GitHub-Login: tacogips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Changes look okay.
+Secret manager on bitwarden. It is beta version yet.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://bitwarden.com/products/secrets-manager/
+* source URL: https://github.com/bitwarden/sdk
+* license: BITWARDEN SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT(https://github.com/bitwarden/sdk/blob/master/LICENSE) 
+* platforms:  linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/247522
