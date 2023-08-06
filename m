@@ -1,52 +1,34 @@
-From: "Artturi" <Artturin@artturin.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] libsmbios: Fix build (#246264)
-Date: Sun, 06 Aug 2023 19:34:14 +0000
-Message-ID: <247567.patch.f1d5f9766ee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] libsmbios: future proof RPATH fix
+Date: Sun, 06 Aug 2023 19:34:15 +0000
+Message-ID: <247567.patch.91e2f185c032@nixpkgs.nixlore.dev>
 In-Reply-To: <247567@nixpkgs.nixlore.dev>
 References: <247567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/f1d5f9766ee821b812045922816a4a670e0d57fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/91e2f185c03242cd37485b153757b947933e8071
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* libsmbios: Fix build
-
-Since 5093766f79b6d14a6a833de1b91f5557b4160232 TMPDIR is needed in
-fixupPhase
-
-RUNPATH before
-```
-$ , objdump -x ./result/bin/smbios-sys-info-lite | grep RUNPATH
-  RUNPATH              /nix/store/hn044f8g9b2dfynljlm3nsr32g3pwqr1-libsmbios-2.4.3/lib:/nix/store/1x4ijm9r1a88qk7zcmbbfza324gx1aac-glibc-2.37-8/lib
-```
-
-RUNPATH after
-```
-$ , objdump -x ./result/bin/smbios-sys-info-lite | grep RUNPATH
-  RUNPATH              /nix/store/l3ayxdl45xs6fam6b8n0j0fs34hj7gdq-libsmbios-2.4.3/lib:/nix/store/1x4ijm9r1a88qk7zcmbbfza324gx1aac-glibc-2.37-8/lib
-```
-
-* Update pkgs/os-specific/linux/libsmbios/default.nix
 ---
- pkgs/os-specific/linux/libsmbios/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/libsmbios/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/libsmbios/default.nix b/pkgs/os-specific/linux/libsmbios/default.nix
-index 2049b7cf0e70..56f48cdf7558 100644
+index 56f48cdf7558..144533621b75 100644
 --- a/pkgs/os-specific/linux/libsmbios/default.nix
 +++ b/pkgs/os-specific/linux/libsmbios/default.nix
-@@ -35,7 +35,10 @@ stdenv.mkDerivation rec {
+@@ -35,9 +35,9 @@ stdenv.mkDerivation rec {
      cp -a out/public-include/smbios_c $out/include/
    '';
  
--  preFixup = ''rm -rf "$(pwd)" ''; # Hack to avoid TMPDIR in RPATHs
-+  # Avoid TMPDIR in RPATH
-+  preFixup = ''
-+    patchelf --set-rpath $out/lib:${stdenv.cc.libc}/lib "$out/sbin/smbios-sys-info-lite"
-+  '';
+-  # Avoid TMPDIR in RPATH
++  # remove forbidden reference to $TMPDIR
+   preFixup = ''
+-    patchelf --set-rpath $out/lib:${stdenv.cc.libc}/lib "$out/sbin/smbios-sys-info-lite"
++    patchelf --shrink-rpath --allowed-rpath-prefixes "/nix/store" "$out/sbin/smbios-sys-info-lite"
+   '';
  
    meta = with lib; {
-     homepage = "https://github.com/dell/libsmbios";
