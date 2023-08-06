@@ -1,19 +1,31 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging requests] CrossOver
-Date: Sat, 29 Jul 2023 23:28:31 +0000
-Message-ID: <209545.c1656957483@nixpkgs.nixlore.dev>
-In-Reply-To: <209545@nixpkgs.nixlore.dev>
-References: <209545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noseyparker: init at 0.11.0
+Date: Sun, 06 Aug 2023 12:00:13 +0000
+Message-ID: <209415.rc1285208252@nixpkgs.nixlore.dev>
+In-Reply-To: <209415.patch.2d84baa90cb2@nixpkgs.nixlore.dev>
+References: <209415@nixpkgs.nixlore.dev> <209415.patch.2d84baa90cb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209545#issuecomment-1656957483
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209415#discussion_r1285208252
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it might be best to collaborate on a PR. I don't think this issue was intended for code-pasting.
+> diff --git a/pkgs/tools/security/noseyparker/default.nix b/pkgs/tools/security/noseyparker/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "noseyparker";
+> +  version = "0.11.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "praetorian-inc";
+> +    repo = pname;
 
-Looking at your derivation, it seems fairly 'hacky' - with no offence meant, of course. I wouldn't be using `steam-run` for this.
+Please don't use this.
 
-Or perhaps we could collaborate on a Discourse post?
+`repo = pname;` is nice for DRY but creates a binding that goes too far.
+
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21
