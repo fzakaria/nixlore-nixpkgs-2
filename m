@@ -1,49 +1,41 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.pythran: unvendor the xsimd dependency
-Date: Sun, 06 Aug 2023 19:34:43 +0000
-Message-ID: <247567.patch.4fa2f56bb86a@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] Revert "openexr_3: 3.1.7 -> 3.1.9"
+Date: Sun, 06 Aug 2023 19:34:44 +0000
+Message-ID: <247567.patch.9bef3687ff5f@nixpkgs.nixlore.dev>
 In-Reply-To: <247567@nixpkgs.nixlore.dev>
 References: <247567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/4fa2f56bb86a31f805f8ee5be5732288b6773171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/9bef3687ff5f07e342cc3394b4438f35f71522c2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/229711355/nixlog/150/tail
-https://github.com/NixOS/nixpkgs/pull/246200#issuecomment-1658719714
-
-pythran doesn't seem to support building with external xsimd,
-but this source-symlink seems to work fine and it's header-only
-C++ library anyway.
+This reverts commit b09195fb75ff56a2e7c4747a47c9b048749d4397.
+There are unresolved issues with tests; see the PR for discussion:
+https://github.com/NixOS/nixpkgs/pull/239064
 ---
- pkgs/development/python-modules/pythran/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/openexr/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pythran/default.nix b/pkgs/development/python-modules/pythran/default.nix
-index 7a55b2003ab7..25f21b2fa506 100644
---- a/pkgs/development/python-modules/pythran/default.nix
-+++ b/pkgs/development/python-modules/pythran/default.nix
-@@ -10,6 +10,7 @@
- , six
- , numpy
- , beniget
-+, xsimd
- , isPy3k
- , substituteAll
- }:
-@@ -36,6 +37,12 @@ in buildPythonPackage rec {
-     })
-   ];
+diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
+index e027650c473d..243d8830565d 100644
+--- a/pkgs/development/libraries/openexr/3.nix
++++ b/pkgs/development/libraries/openexr/3.nix
+@@ -9,13 +9,13 @@
  
-+  # xsimd: unvendor this header-only C++ lib
-+  postPatch = ''
-+    rm -r third_party/xsimd
-+    ln -s '${lib.getDev xsimd}'/include/xsimd third_party/
-+  '';
-+
-   propagatedBuildInputs = [
-     ply
-     networkx
+ stdenv.mkDerivation rec {
+   pname = "openexr";
+-  version = "3.1.9";
++  version = "3.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "openexr";
+     rev = "v${version}";
+-    sha256 = "sha256-cYf6ehAaz9EUOYyfR7aS3tXALgWtF48m9bqXHcJsAiU=";
++    sha256 = "sha256-Kl+aOA797aZvrvW4ZQNHdSU7YFPieZEzX3aYeaoH6eU=";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "doc" ];
