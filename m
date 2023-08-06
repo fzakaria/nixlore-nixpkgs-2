@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.material-color-utilities: relax Pillow dependency
-Date: Sun, 06 Aug 2023 17:37:20 +0000
-Message-ID: <247471.merged.1691343440@nixpkgs.nixlore.dev>
-In-Reply-To: <247471@nixpkgs.nixlore.dev>
-References: <247471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pydeck: 0.7.1 -> 0.8.0
+Date: Sun, 06 Aug 2023 17:38:55 +0000
+Message-ID: <247508.rc1285244856@nixpkgs.nixlore.dev>
+In-Reply-To: <247508.patch.aed8dcf855e9@nixpkgs.nixlore.dev>
+References: <247508@nixpkgs.nixlore.dev> <247508.patch.aed8dcf855e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247471
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247508#discussion_r1285244856
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as cec5df9fb8700ee5492414d1da35bab1919b9b0d.
+> diff --git a/pkgs/development/python-modules/pydeck/default.nix b/pkgs/development/python-modules/pydeck/default.nix
+> @@ -1,53 +1,59 @@
+> [...]
+> -
+> -  nativeCheckInputs = [ pytestCheckHook pandas ];
+> -
+> -  # tries to start a jupyter server
+> -  disabledTests = [ "test_nbconvert" ];
+> +  nativeBuildInputs = [
+> +    setuptools
+> +  ];
+
+Since you're here, would you mind also adding `wheel`? It's implicitly added by Python setup hooks at the moment, but I'm hoping that will change with some work I'm doing.
