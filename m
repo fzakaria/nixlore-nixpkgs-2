@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.langchain: 0.0.240 -> 0.0.247
-Date: Sun, 06 Aug 2023 16:50:06 +0000
-Message-ID: <246063.merged.1691340606@nixpkgs.nixlore.dev>
-In-Reply-To: <246063@nixpkgs.nixlore.dev>
-References: <246063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: fix source hashes for 16.7.6
+Date: Sun, 06 Aug 2023 20:38:47 +0000
+Message-ID: <246071.r1564199860@nixpkgs.nixlore.dev>
+In-Reply-To: <246071@nixpkgs.nixlore.dev>
+References: <246071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246063
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246071#pullrequestreview-1564199860
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4c9b33c1617558f39a9fc192c787b10032418c9.
+Approved.
+
+Change looks good
+
+Thank you!
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
