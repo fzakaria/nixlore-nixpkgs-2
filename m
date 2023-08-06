@@ -1,23 +1,22 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "hannesbraun" <hannesbraun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
-Date: Sun, 06 Aug 2023 12:09:55 +0000
-Message-ID: <246897.c1666837667@nixpkgs.nixlore.dev>
-In-Reply-To: <246897@nixpkgs.nixlore.dev>
-References: <246897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows-lv2: 20.0 -> 22.0
+Date: Sun, 06 Aug 2023 12:26:07 +0000
+Message-ID: <246985.c1666842225@nixpkgs.nixlore.dev>
+In-Reply-To: <246985@nixpkgs.nixlore.dev>
+References: <246985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-1666837667
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246985#issuecomment-1666842225
+X-GitHub-Login: hannesbraun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- 
-> Also see this comment about the dangers of doing so: https://github.com/NixOS/nixpkgs/issues/152155#issuecomment-1124683974
+> Thanks for the update, and for porting the Airwindows plugins to lv2 in the first place!
 
-That's talking about doing mdadm raid1 on your ESP...
-This is simply installing the boot loader to multiple partitions
+You're welcome :)
 
-> However I'm not sure I love the idea of mirrored boot. It seems like there is a potential for side effects by calling bootctl install multiple times as it would manipulate efivars each time.
+> Are you using nix and/or planning on using it in the future?
+> Would you like to become the maintainer, or co-maintainer of this package?
 
-I mean there's also `boot.loader.grub.mirroredBoots`
+As of now, I'm not really using Nix. Occasionally, I try things out with it. Maybe I'll use it more in the future, but I don't really know. So I think it doesn't make a lot of sense for me to become a maintainer of the package right now. But if there are any problems or questions, you can always reach out and I'll try to help you as good as I can.
