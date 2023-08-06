@@ -1,40 +1,74 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] optimism: init at 1.1.1
-Date: Sun, 06 Aug 2023 04:26:08 +0000
-Message-ID: <247447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] optimism: init at 1.1.1
+Date: Sun, 06 Aug 2023 04:26:09 +0000
+Message-ID: <247447.patch.28e5c456f424@nixpkgs.nixlore.dev>
+In-Reply-To: <247447@nixpkgs.nixlore.dev>
+References: <247447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247447/commits/28e5c456f424bf1c0385aaf2e634385e8d789378
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-initialization the optimism stack
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247447
-base-commit: 52cd8000e503e755e977b6079e4c2a5407cf2f77
+ .../blockchains/optimism/default.nix          | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/optimism/default.nix
+
+diff --git a/pkgs/applications/blockchains/optimism/default.nix b/pkgs/applications/blockchains/optimism/default.nix
+new file mode 100644
+index 000000000000..60520c069bd6
+--- /dev/null
++++ b/pkgs/applications/blockchains/optimism/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, libpcap
++}:
++
++buildGoModule rec {
++  pname = "optimism";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "ethereum-optimism";
++    repo = "optimism";
++    rev = "op-node/v${version}";
++    hash = "sha256-COTpmjDH1u2dJA0nKPBG1Aocpyyo8NdtowwjHDTbEKI=";
++    fetchSubmodules = true;
++  };
++
++  subPackages = [ "op-node/cmd" "op-proposer/cmd" "op-batcher/cmd" ];
++
++  vendorHash = "sha256-yAUeCX05dCVEvIzp0cXB/qYVtu3gQfgFi1CNZZKllOU=";
++
++  buildInputs = [
++    libpcap
++  ];
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = "Optimism is Ethereum, scaled";
++    homepage = "https://github.com/ethereum-optimism/optimism";
++    license = licenses.mit;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b2b5ef643f7..beb631b393b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10980,6 +10980,8 @@ with pkgs;
+ 
+   mtm = callPackage ../tools/misc/mtm { };
+ 
++  optimism = callPackage ../applications/blockchains/optimism { };
++
+   pa_applet = callPackage ../tools/audio/pa-applet { };
+ 
+   pandoc-acro = python3Packages.callPackage ../tools/misc/pandoc-acro { };
