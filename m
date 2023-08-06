@@ -1,42 +1,49 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-doc: 0.5.8 -> 0.5.9
-Date: Sun, 06 Aug 2023 21:06:31 +0000
-Message-ID: <247581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-doc: 0.5.8 -> 0.5.9
+Date: Sun, 06 Aug 2023 21:06:32 +0000
+Message-ID: <247581.patch.46367744dec1@nixpkgs.nixlore.dev>
+In-Reply-To: <247581@nixpkgs.nixlore.dev>
+References: <247581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247581/commits/46367744dec13529ec928f9d30e5b459961a2f68
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes compatibility with Nix 2.17 and dev process wise, improves our assurance that we are still compatible with older Nix by having (in-tree-only) automated tests for older Nix versions.
-
-Thanks for the notification @zowoq in https://github.com/NixOS/nixpkgs/pull/247475
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes compatibility with Nix 2.17 and dev process wise, improves our
+assurance that we are still compatible with older Nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247581
-base-commit: 7a49ac268403ce92086ed7ab8d81209032aa0a5f
+ pkgs/tools/package-management/nix-doc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
+index 7d3f3a21f1b7..ba5da3595657 100644
+--- a/pkgs/tools/package-management/nix-doc/default.nix
++++ b/pkgs/tools/package-management/nix-doc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-doc";
+-  version = "0.5.8";
++  version = "0.5.9";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "lf-";
+     repo = "nix-doc";
+-    sha256 = "sha256-murez5uHLv1YXIaDDaFXCDPPggK1GAXjaSmZJhlqN80=";
++    sha256 = "sha256-uilVJz1MnMF3i/ZXY0bIoSK3uAzfxWuHfhoOSmQgY/I=";
+   };
+ 
+   doCheck = true;
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config nix ];
+ 
+-  cargoSha256 = "sha256-+6I6+LZs84OcyebAIg/9KeAxV1UdK9IgaT7UsPJ5rWQ=";
++  cargoSha256 = "sha256-02noJcbtml4MxRCjaWtjOWLTUNOQnKy3GCsil31J6F8=";
+ 
+   meta = with lib; {
+     description = "An interactive Nix documentation tool";
