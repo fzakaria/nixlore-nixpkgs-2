@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
-Date: Sun, 06 Aug 2023 20:50:07 +0000
-Message-ID: <247474.r1564200660@nixpkgs.nixlore.dev>
-In-Reply-To: <247474@nixpkgs.nixlore.dev>
-References: <247474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpiod: fix Python bindings
+Date: Sun, 06 Aug 2023 20:55:07 +0000
+Message-ID: <247435.c1666965744@nixpkgs.nixlore.dev>
+In-Reply-To: <247435@nixpkgs.nixlore.dev>
+References: <247435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#pullrequestreview-1564200660
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247435#issuecomment-1666965744
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The more important change is that the Python API (and the C API if is https://github.com/NixOS/nixpkgs/issues/246801 is any judge) is entirely different libgpiod 2.
