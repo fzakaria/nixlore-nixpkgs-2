@@ -1,17 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pleroma: 2.5.2 -> 2.5.4
-Date: Sun, 06 Aug 2023 09:06:49 +0000
-Message-ID: <247422.r1564104041@nixpkgs.nixlore.dev>
-In-Reply-To: <247422@nixpkgs.nixlore.dev>
-References: <247422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Treewide: add meta.mainProgram for bupstash, fd, autossh and ssh-to-age
+Date: Sun, 06 Aug 2023 09:10:24 +0000
+Message-ID: <247420.r1564104538@nixpkgs.nixlore.dev>
+In-Reply-To: <247420@nixpkgs.nixlore.dev>
+References: <247420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247422#pullrequestreview-1564104041
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247420#pullrequestreview-1564104538
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Having a look at the test.
+Reviewed-by: roberth <roberth@users.noreply.github.com>
