@@ -1,33 +1,37 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3.pkgs.scipy: set HOME to a writeable directory
-Date: Sun, 06 Aug 2023 19:35:09 +0000
-Message-ID: <247567.patch.d61583bbc8fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] perlPackages.BerkeleyDB: 0.64 -> 0.65
+Date: Sun, 06 Aug 2023 19:35:10 +0000
+Message-ID: <247567.patch.94a86351df7b@nixpkgs.nixlore.dev>
 In-Reply-To: <247567@nixpkgs.nixlore.dev>
 References: <247567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/d61583bbc8fa6cdf4796b0bfd6003292ab8d1be8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/94a86351df7b62a98143157066ae736f6d17addd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be required for aarch64-darwin, but doesn't hurt any other
-platform to have this.
 ---
- pkgs/development/python-modules/scipy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index cbabcbd72f35..d51c049589ee 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -113,7 +113,7 @@ in buildPythonPackage {
-     # library where these files are cached. See also:
-     # https://github.com/scipy/scipy/pull/18518#issuecomment-1562350648 And at:
-     # https://github.com/scipy/scipy/pull/17965#issuecomment-1560759962
--    export XDG_CACHE_HOME=$PWD; mkdir scipy-data
-+    export XDG_CACHE_HOME=$PWD; export HOME=$(mktemp -d); mkdir scipy-data
-   '' + (lib.concatStringsSep "\n" (lib.mapAttrsToList (d: dpath:
-     # Actually copy the datasets
-     "cp ${dpath} scipy-data/${d}.dat"
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 54d25119ac84..9a0d258e2779 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1565,11 +1565,11 @@ with self; {
+ 
+   BerkeleyDB = buildPerlPackage {
+     pname = "BerkeleyDB";
+-    version = "0.64";
++    version = "0.65";
+ 
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/P/PM/PMQS/BerkeleyDB-0.64.tar.gz";
+-      hash = "sha256-U1yF6FScGsQ6IBYP3ALwpABhQVb9dhV//yiqM/2jdEs=";
++      url = "mirror://cpan/authors/id/P/PM/PMQS/BerkeleyDB-0.65.tar.gz";
++      hash = "sha256-QQqonnIylB1JEGyeBI1jN0dVQ+wdIz6nzbcly1uWNQQ=i";
+     };
+ 
+     preConfigure = ''
