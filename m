@@ -1,28 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Default java.library.path not removed for jdk20
-Date: Sun, 06 Aug 2023 17:57:37 +0000
-Message-ID: <247551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_paperless-ngx_1.16.5_=E2=86=92_1.17.0?=
+Date: Sun, 06 Aug 2023 18:00:44 +0000
+Message-ID: <247552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247551
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247552
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+- Package name: paperless-ngx
+- Latest released version: 1.17.0
 
-When I was checking https://github.com/NixOS/nixpkgs/pull/247542, I found that jdk20 outputs `no clang in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib`, and these paths obviously doesn't meet thet NixOS directory structure, are mutable, and can cause havoc on other Linux distributions.
+- Current version on the unstable channel: 1.16.5
+- Current version on the stable/release channel: 1.16.5
 
-There was already an issue #103493 here but it was thought to be fixed, despite just for 8, 11 and 17.
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Related PR: https://github.com/NixOS/nixpkgs/pull/123708 https://github.com/NixOS/nixpkgs/pull/183760
+**Notify maintainers**
 
-Is there a good reason not to patch java.library.path for other jdk versions, or just because no one has hit a bug on those versions?
+-----
 
-### Notify maintainers
-
-@edwtjo @Sohalt
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247551
+GitHub: https://github.com/NixOS/nixpkgs/issues/247552
