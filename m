@@ -1,40 +1,30 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vimPlugins.replacer-nvim: init at 2023-07-29
-Date: Sun, 06 Aug 2023 02:59:33 +0000
-Message-ID: <247439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vimPlugins.replacer-nvim: init at 2023-07-29
+Date: Sun, 06 Aug 2023 02:59:34 +0000
+Message-ID: <247439.patch.701af8d9374c@nixpkgs.nixlore.dev>
+In-Reply-To: <247439@nixpkgs.nixlore.dev>
+References: <247439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247439/commits/701af8d9374c4fc316b5617e8b6907d2b36a678f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/gabrielpoca/replacer.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247439
-base-commit: 4384d0a85de45917dd45c040e48d37ce130852da
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c608b23256d2..710ce3cbee10 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -692,6 +692,7 @@ https://github.com/theprimeagen/refactoring.nvim/,,
+ https://github.com/tversteeg/registers.nvim/,,
+ https://github.com/vladdoster/remember.nvim/,,
+ https://github.com/filipdutescu/renamer.nvim/,,
++https://github.com/gabrielpoca/replacer.nvim/,HEAD,
+ https://github.com/NTBBloodbath/rest.nvim/,,
+ https://github.com/vim-scripts/restore_view.vim/,HEAD,restore-view-vim
+ https://github.com/gu-fan/riv.vim/,,
