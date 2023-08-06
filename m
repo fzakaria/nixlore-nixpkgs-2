@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpiod: fix Python bindings
-Date: Sun, 06 Aug 2023 14:15:00 +0000
-Message-ID: <247435.r1564159470@nixpkgs.nixlore.dev>
-In-Reply-To: <247435@nixpkgs.nixlore.dev>
-References: <247435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pydeck: 0.7.1 -> 0.8.0
+Date: Sun, 06 Aug 2023 14:19:26 +0000
+Message-ID: <247508.c1666876103@nixpkgs.nixlore.dev>
+In-Reply-To: <247508@nixpkgs.nixlore.dev>
+References: <247508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247435#pullrequestreview-1564159470
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247508#issuecomment-1666876103
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks sensible, `nixpkgs-review` reveals no new failures, nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+`streamlit` will be fixed in #242594.
