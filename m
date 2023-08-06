@@ -1,111 +1,50 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetchzip: cleanup and improve metrics a bit
-Date: Sun, 06 Aug 2023 14:37:06 +0000
-Message-ID: <247527.patch.9dcecbdb3198@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fetchurl: cleanup a bit by moving the warning into assert
+Date: Sun, 06 Aug 2023 14:37:07 +0000
+Message-ID: <247527.patch.9437e4da350a@nixpkgs.nixlore.dev>
 In-Reply-To: <247527@nixpkgs.nixlore.dev>
 References: <247527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527/commits/9dcecbdb3198fa8642dcaa56a0f845260bb7cfb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527/commits/9437e4da350a43ff94c3dd06fdf2d20683dd2581
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchzip/default.nix | 55 ++++++++++---------------
- 1 file changed, 21 insertions(+), 34 deletions(-)
+ pkgs/build-support/fetchurl/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-index e980f9d65214..0446851d6409 100644
---- a/pkgs/build-support/fetchzip/default.nix
-+++ b/pkgs/build-support/fetchzip/default.nix
-@@ -7,41 +7,34 @@
- 
- { lib, fetchurl, unzip, glibcLocalesUtf8 }:
- 
--{ # Optionally move the contents of the unpacked tree up one level.
--  stripRoot ? true
-+{ name ? "source"
- , url ? ""
- , urls ? []
--, extraPostFetch ? ""
-+, nativeBuildInputs ? []
- , postFetch ? ""
--, name ? "source"
--, pname ? ""
--, version ? ""
--, nativeBuildInputs ? [ ]
--, # Allows to set the extension for the intermediate downloaded
--  # file. This can be used as a hint for the unpackCmdHooks to select
--  # an appropriate unpacking tool.
--  extension ? null
--, ... } @ args:
-+, extraPostFetch ? ""
- 
-+# Optionally move the contents of the unpacked tree up one level.
-+, stripRoot ? true
-+# Allows to set the extension for the intermediate downloaded
-+# file. This can be used as a hint for the unpackCmdHooks to select
-+# an appropriate unpacking tool.
-+, extension ? null
-+
-+# the rest are given to fetchurl as is
-+, ... } @ args:
- 
--lib.warnIf (extraPostFetch != "") "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub'."
-+assert (extraPostFetch != "") -> lib.warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub'." true;
- 
--(let
-+let
-   tmpFilename =
-     if extension != null
-     then "download.${extension}"
-     else baseNameOf (if url != "" then url else builtins.head urls);
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index bcab54e273dc..d1a886a34a70 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -132,6 +132,13 @@ let
+     else throw "fetchurl requires a hash for fixed-output derivation: ${lib.concatStringsSep ", " urls_}";
  in
  
--fetchurl ((
--  if (pname != "" && version != "") then
--    {
--      name = "${pname}-${version}";
--      inherit pname version;
--    }
--  else
--    { inherit name; }
--) // {
-+fetchurl ({
-+  inherit name;
-   recursiveHash = true;
++assert (lib.isList curlOpts) -> lib.warn ''
++    fetchurl for ${toString (builtins.head urls_)}: curlOpts is a list (${lib.generators.toPretty { multiline = false; } curlOpts}), which is not supported anymore.
++    - If you wish to get the same effect as before, for elements with spaces (even if escaped) to expand to multiple curl arguments, use a string argument instead:
++      curlOpts = ${lib.strings.escapeNixString (toString curlOpts)};
++    - If you wish for each list element to be passed as a separate curl argument, allowing arguments to contain spaces, use curlOptsList instead:
++      curlOptsList = [ ${lib.concatMapStringsSep " " lib.strings.escapeNixString curlOpts} ];'' true;
++
+ stdenvNoCC.mkDerivation ((
+   if (pname != "" && version != "") then
+     { inherit pname version; }
+@@ -161,12 +168,7 @@ stdenvNoCC.mkDerivation ((
  
-   downloadToTemp = true;
-@@ -61,8 +54,7 @@ fetchurl ((
-       mv "$downloadedFile" "$renamed"
-       unpackFile "$renamed"
-       chmod -R +w "$unpackDir"
--    ''
--    + (if stripRoot then ''
-+    '' + (if stripRoot then ''
-       if [ $(ls -A "$unpackDir" | wc -l) != 1 ]; then
-         echo "error: zip file must contain a single file or directory."
-         echo "hint: Pass stripRoot=false; to fetchzip to assume flat list of files."
-@@ -75,16 +67,11 @@ fetchurl ((
-       mv "$unpackDir/$fn" "$out"
-     '' else ''
-       mv "$unpackDir" "$out"
--    '')
--    + ''
-+    '') + ''
-       ${postFetch}
--    '' + ''
-       ${extraPostFetch}
--    ''
--
--    # Remove non-owner write permissions
--    # Fixes https://github.com/NixOS/nixpkgs/issues/38649
--    + ''
-       chmod 755 "$out"
-     '';
--} // removeAttrs args [ "stripRoot" "extraPostFetch" "postFetch" "extension" "nativeBuildInputs" ]))
-+    # ^ Remove non-owner write permissions
-+    # Fixes https://github.com/NixOS/nixpkgs/issues/38649
-+} // removeAttrs args [ "stripRoot" "extraPostFetch" "postFetch" "extension" "nativeBuildInputs" ])
+   outputHashMode = if (recursiveHash || executable) then "recursive" else "flat";
+ 
+-  curlOpts = lib.warnIf (lib.isList curlOpts) ''
+-    fetchurl for ${toString (builtins.head urls_)}: curlOpts is a list (${lib.generators.toPretty { multiline = false; } curlOpts}), which is not supported anymore.
+-    - If you wish to get the same effect as before, for elements with spaces (even if escaped) to expand to multiple curl arguments, use a string argument instead:
+-      curlOpts = ${lib.strings.escapeNixString (toString curlOpts)};
+-    - If you wish for each list element to be passed as a separate curl argument, allowing arguments to contain spaces, use curlOptsList instead:
+-      curlOptsList = [ ${lib.concatMapStringsSep " " lib.strings.escapeNixString curlOpts} ];'' curlOpts;
++  inherit curlOpts;
+   curlOptsList = lib.escapeShellArgs curlOptsList;
+   inherit showURLs mirrorsFile postFetch downloadToTemp executable;
+ 
