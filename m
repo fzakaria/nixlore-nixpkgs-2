@@ -1,30 +1,38 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] termusic: fix builds on Darwin
-Date: Sun, 06 Aug 2023 01:07:40 +0000
-Message-ID: <247425.patch.2f095d6d7880@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] termusic: fix builds on x86_64 Darwin
+Date: Sun, 06 Aug 2023 01:07:41 +0000
+Message-ID: <247425.patch.f137ccf10947@nixpkgs.nixlore.dev>
 In-Reply-To: <247425@nixpkgs.nixlore.dev>
 References: <247425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425/commits/2f095d6d78802ca902a06ddb65b64433ca3c4116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425/commits/f137ccf1094714b6f0f88b775771c6d826fc2736
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/termusic/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/audio/termusic/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/audio/termusic/default.nix b/pkgs/applications/audio/termusic/default.nix
-index 19de3b27d9c0..9f25e87aad1e 100644
+index 9f25e87aad1e..c87beb0dc218 100644
 --- a/pkgs/applications/audio/termusic/default.nix
 +++ b/pkgs/applications/audio/termusic/default.nix
-@@ -45,6 +45,7 @@ rustPlatform.buildRustPackage rec {
-     darwin.apple_sdk.frameworks.CoreGraphics
-     darwin.apple_sdk.frameworks.Foundation
+@@ -12,6 +12,7 @@
+ , rustPlatform
+ , sqlite
+ , stdenv
++, SystemConfiguration
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -47,6 +48,7 @@ rustPlatform.buildRustPackage rec {
      darwin.apple_sdk.frameworks.IOKit
-+    darwin.apple_sdk.frameworks.MediaPlayer
+     darwin.apple_sdk.frameworks.MediaPlayer
      darwin.apple_sdk.frameworks.Security
++    SystemConfiguration
    ] ++ lib.optionals stdenv.isLinux [
      alsa-lib
+   ];
