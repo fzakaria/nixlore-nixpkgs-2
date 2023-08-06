@@ -1,15 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 2.9.3 -> 2.10.0
-Date: Sun, 06 Aug 2023 17:11:18 +0000
-Message-ID: <247534.merged.1691341878@nixpkgs.nixlore.dev>
-In-Reply-To: <247534@nixpkgs.nixlore.dev>
-References: <247534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: install with bundle binaries
+Date: Sun, 06 Aug 2023 17:16:10 +0000
+Message-ID: <247542.c1666925333@nixpkgs.nixlore.dev>
+In-Reply-To: <247542@nixpkgs.nixlore.dev>
+References: <247542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247534
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247542#issuecomment-1666925333
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 441ef1ff27f7246cfa3507c16aaeb590d882c75e.
+Welcome to join NixOS/Nixpkgs contributors!
+
+It's more advised to use the hooks provided by `jdk20` package, like
+
+```Nix
+{
+  #...
+  nativeBuildInputs = [
+    jdk20
+    gradle
+    makeWrapper
+  ];
+
+  buildInputs = [
+    llvmPackages.libclang
+  ];
+  #...
+}
+```
+
+Does this work for you? It gave me the same results as yours with `./result/bin/jextract --help` and doesn't seem to produce errors.
+
+EDIT: Doesn't work, ignore me, and it seems to be accepted as also in https://github.com/erictapen/nixpkgs/commit/6d6fee528373d5388109912c27916df019339fb3#diff-b1f1fb391878721c3eff509b332e6fb2752030c950f72e0ec15e10084f4813f9R24
