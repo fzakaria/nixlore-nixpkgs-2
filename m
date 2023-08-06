@@ -1,24 +1,27 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: Don't symlink bin-directory but binaries instead to avoid breaking pkgs.symlinkJoin without error-message
-Date: Sun, 06 Aug 2023 21:10:41 +0000
-Message-ID: <246933.c1666968640@nixpkgs.nixlore.dev>
-In-Reply-To: <246933@nixpkgs.nixlore.dev>
-References: <246933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] rc-9front: init at 2022-11-01
+Date: Sun, 06 Aug 2023 22:08:43 +0000
+Message-ID: <246811.rc1285267787@nixpkgs.nixlore.dev>
+In-Reply-To: <246811.patch.b8e8938594c0@nixpkgs.nixlore.dev>
+References: <246811@nixpkgs.nixlore.dev> <246811.patch.b8e8938594c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246933#issuecomment-1666968640
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246811#discussion_r1285267787
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-      package = pkgs.symlinkJoin {
-        inherit (pkgs.vscodium) pname version;
+> diff --git a/pkgs/shells/rc-9front/default.nix b/pkgs/shells/rc-9front/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +  nativeBuildInputs = [ byacc installShellFiles ];
+> +  enableParallelBuilding = true;
+> +  patches = [ ./path.patch ];
+> +
+> +  buildPhase = ''
+> +    make PREFIX=$out
 
-        name = "vscodium";
-        paths = [ pkgs.go pkgs.nil pkgs.nixfmt pkgs.vscodium ];
-      };
-```
-
-Try to use this e.g. for vscode.package or as package to install - then you will end up with a folder only containing the two go-executables as the folder is symlinked and not writable. This happens without error-message/failing build.
+Hum, it should be not needed. A simple `makeFlags = [prefix=out]` should suffice.
