@@ -1,83 +1,98 @@
 From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] cmake: make check-pc-files hook also check .cmake files
-Date: Sun, 06 Aug 2023 07:30:41 +0000
-Message-ID: <247474.patch.9d894ec8c7b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] llvm_5: fix improper prefix usage
+Date: Sun, 06 Aug 2023 07:30:42 +0000
+Message-ID: <247474.patch.d0f31e24d0c5@nixpkgs.nixlore.dev>
 In-Reply-To: <247474@nixpkgs.nixlore.dev>
 References: <247474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474/commits/9d894ec8c7b2af849a75e1ad5d7b1a60ef4133b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474/commits/d0f31e24d0c5974d2b437366ef3bad4243080687
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cmake/check-improper-prefix-hook.sh        | 18 ++++++++++++++++++
- .../cmake/check-pc-files-hook.sh               | 18 ------------------
- .../tools/build-managers/cmake/default.nix     |  2 +-
- 3 files changed, 19 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
- delete mode 100644 pkgs/development/tools/build-managers/cmake/check-pc-files-hook.sh
+ .../compilers/llvm/5/llvm/default.nix         |  2 +-
+ .../llvm/5/llvm/gnu-install-dirs-polly.patch  |  4 +--
+ .../llvm/5/llvm/gnu-install-dirs.patch        | 26 +++++++++++++------
+ 3 files changed, 21 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh b/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
-new file mode 100644
-index 000000000000..1216bfbf6e95
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
-@@ -0,0 +1,18 @@
-+cmakeImproperPrefixUsageCheckPhase() {
-+    while IFS= read -rd $'\0' file; do
-+        grepout=$(grep --line-number '}//nix/store' "$file" || true)
-+        if [ -n "$grepout" ]; then
-+            {
-+            echo "cmakeImproperPrefixUsageCheckPhase: Broken paths found in: $file"
-+            echo "The following lines have issues (specifically '//' in paths)."
-+            echo "$grepout"
-+            echo "It is very likely that paths are being joined improperly."
-+            echo 'ex: "${prefix}/@CMAKE_INSTALL_LIBDIR@" should be "@CMAKE_INSTALL_FULL_LIBDIR@"'
-+            echo "Please see https://github.com/NixOS/nixpkgs/issues/144170 for more details."
-+            exit 1
-+            } 1>&2
-+        fi
-+    done < <(find "${!outputDev}" -regextype posix-extended -iregex '.*\.(pc|cmake)' -print0)
-+}
-+
-+postFixupHooks+=(cmakeImproperPrefixUsageCheckPhase)
-diff --git a/pkgs/development/tools/build-managers/cmake/check-pc-files-hook.sh b/pkgs/development/tools/build-managers/cmake/check-pc-files-hook.sh
-deleted file mode 100644
-index 94d1b7b53556..000000000000
---- a/pkgs/development/tools/build-managers/cmake/check-pc-files-hook.sh
-+++ /dev/null
-@@ -1,18 +0,0 @@
--cmakePcfileCheckPhase() {
--    while IFS= read -rd $'\0' file; do
--        grepout=$(grep --line-number '}//nix/store' "$file" || true)
--        if [ -n "$grepout" ]; then
--            {
--            echo "Broken paths found in a .pc file! $file"
--            echo "The following lines have issues (specifically '//' in paths)."
--            echo "$grepout"
--            echo "It is very likely that paths are being joined improperly."
--            echo 'ex: "${prefix}/@CMAKE_INSTALL_LIBDIR@" should be "@CMAKE_INSTALL_FULL_LIBDIR@"'
--            echo "Please see https://github.com/NixOS/nixpkgs/issues/144170 for more details."
--            exit 1
--            } 1>&2
--        fi
--    done < <(find "${!outputDev}" -iname "*.pc" -print0)
--}
--
--postFixupHooks+=(cmakePcfileCheckPhase)
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 00715130a000..8022cee910c8 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   setupHooks = [
-     ./setup-hook.sh
--    ./check-pc-files-hook.sh
-+    ./check-improper-prefix-hook.sh
-   ];
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/development/compilers/llvm/5/llvm/default.nix b/pkgs/development/compilers/llvm/5/llvm/default.nix
+index 219ae190e955..1ded4dc20aa3 100644
+--- a/pkgs/development/compilers/llvm/5/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/5/llvm/default.nix
+@@ -224,7 +224,7 @@ stdenv.mkDerivation (rec {
+       --replace "\''${_IMPORT_PREFIX}/lib/lib" "$lib/lib/lib" \
+       --replace "$out/bin/llvm-config" "$dev/bin/llvm-config"
+     substituteInPlace "$dev/lib/cmake/llvm/LLVMConfig.cmake" \
+-      --replace 'set(LLVM_BINARY_DIR "''${LLVM_INSTALL_PREFIX}")' 'set(LLVM_BINARY_DIR "''${LLVM_INSTALL_PREFIX}'"$lib"'")'
++      --replace 'set(LLVM_BINARY_DIR "''${LLVM_INSTALL_PREFIX}")' 'set(LLVM_BINARY_DIR "'"$lib"'")'
+   ''
+   + optionalString (stdenv.isDarwin && enableSharedLibraries) ''
+     ${lib.concatMapStringsSep "\n" (v: ''
+diff --git a/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs-polly.patch b/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs-polly.patch
+index 40f6fa06036c..97ad5c912f91 100644
+--- a/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs-polly.patch
++++ b/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs-polly.patch
+@@ -50,8 +50,8 @@ index 969292cd6b00..d7aea77bdd20 100644
+    set(POLLY_CONFIG_INCLUDE_DIRS
+ -    "${POLLY_INSTALL_PREFIX}/include"
+ -    "${POLLY_INSTALL_PREFIX}/include/polly"
+-+    "${POLLY_INSTALL_PREFIX}${CMAKE_INSTALL_FULL_LIBDIR}"
+-+    "${POLLY_INSTALL_PREFIX}${CMAKE_INSTALL_FULL_LIBDIR}/polly"
+++    "${POLLY_INSTALL_PREFIX}${CMAKE_INSTALL_FULL_INCLUDEDIR}"
+++    "${POLLY_INSTALL_PREFIX}${CMAKE_INSTALL_FULL_INCLUDEDIR}/polly"
+      )
+  else()
+    set(POLLY_CONFIG_INCLUDE_DIRS
+diff --git a/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs.patch
+index 3f6d6acb83f7..c6bf51621cb1 100644
+--- a/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/5/llvm/gnu-install-dirs.patch
+@@ -182,27 +182,37 @@ index 4540c5c36c8e..4cefb17fbd55 100644
+  
+          # '/.' indicates: copy the contents of the directory directly into
+ diff --git a/cmake/modules/CMakeLists.txt b/cmake/modules/CMakeLists.txt
+-index ac4b0b7c0304..21a6a3da8667 100644
++index ac4b0b7c0304..9a1577660c91 100644
+ --- a/cmake/modules/CMakeLists.txt
+ +++ b/cmake/modules/CMakeLists.txt
+-@@ -1,4 +1,4 @@
++@@ -1,5 +1,6 @@
+ -set(LLVM_INSTALL_PACKAGE_DIR lib${LLVM_LIBDIR_SUFFIX}/cmake/llvm)
++-set(llvm_cmake_builddir "${LLVM_BINARY_DIR}/${LLVM_INSTALL_PACKAGE_DIR}")
+ +set(LLVM_INSTALL_PACKAGE_DIR ${LLVM_INSTALL_CMAKE_DIR} CACHE STRING "Path for CMake subdirectory (defaults to 'cmake/llvm')")
+- set(llvm_cmake_builddir "${LLVM_BINARY_DIR}/${LLVM_INSTALL_PACKAGE_DIR}")
+++set(llvm_install_package_dir_suffix "lib${LLVM_LIBDIR_SUFFIX}/cmake/llvm")
+++set(llvm_cmake_builddir "${LLVM_BINARY_DIR}/${llvm_install_package_dir_suffix}")
+  
+  # First for users who use an installed LLVM, create the LLVMExports.cmake file.
+-@@ -84,11 +84,11 @@ foreach(p ${_count})
++ set(LLVM_EXPORTS_FILE ${llvm_cmake_builddir}/LLVMExports.cmake)
++@@ -79,16 +80,16 @@ set(LLVM_CONFIG_CODE "
++ get_filename_component(LLVM_INSTALL_PREFIX \"\${CMAKE_CURRENT_LIST_FILE}\" PATH)")
++ # Construct the proper number of get_filename_component(... PATH)
++ # calls to compute the installation prefix.
++-string(REGEX REPLACE "/" ";" _count "${LLVM_INSTALL_PACKAGE_DIR}")
+++string(REGEX REPLACE "/" ";" _count "${llvm_install_package_dir_suffix}")
++ foreach(p ${_count})
+    set(LLVM_CONFIG_CODE "${LLVM_CONFIG_CODE}
+  get_filename_component(LLVM_INSTALL_PREFIX \"\${LLVM_INSTALL_PREFIX}\" PATH)")
+  endforeach(p)
+ -set(LLVM_CONFIG_INCLUDE_DIRS "\${LLVM_INSTALL_PREFIX}/include")
+ -set(LLVM_CONFIG_LIBRARY_DIRS "\${LLVM_INSTALL_PREFIX}/lib\${LLVM_LIBDIR_SUFFIX}")
+-+set(LLVM_CONFIG_INCLUDE_DIRS "\${LLVM_INSTALL_PREFIX}/${CMAKE_INSTALL_INCLUDEDIR}")
+-+set(LLVM_CONFIG_LIBRARY_DIRS "\${LLVM_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}\${LLVM_LIBDIR_SUFFIX}")
+- set(LLVM_CONFIG_CMAKE_DIR "\${LLVM_INSTALL_PREFIX}/${LLVM_INSTALL_PACKAGE_DIR}")
++-set(LLVM_CONFIG_CMAKE_DIR "\${LLVM_INSTALL_PREFIX}/${LLVM_INSTALL_PACKAGE_DIR}")
+++set(LLVM_CONFIG_INCLUDE_DIRS "${CMAKE_INSTALL_FULL_INCLUDEDIR}")
+++set(LLVM_CONFIG_LIBRARY_DIRS "${CMAKE_INSTALL_FULL_LIBDIR}\${LLVM_LIBDIR_SUFFIX}")
+++set(LLVM_CONFIG_CMAKE_DIR "\${LLVM_INSTALL_PACKAGE_DIR}")
+  set(LLVM_CONFIG_BINARY_DIR "\${LLVM_INSTALL_PREFIX}")
+ -set(LLVM_CONFIG_TOOLS_BINARY_DIR "\${LLVM_INSTALL_PREFIX}/bin")
+-+set(LLVM_CONFIG_TOOLS_BINARY_DIR "\${LLVM_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}")
+++set(LLVM_CONFIG_TOOLS_BINARY_DIR "${CMAKE_INSTALL_FULL_BINDIR}")
+  set(LLVM_CONFIG_EXPORTS_FILE "\${LLVM_CMAKE_DIR}/LLVMExports.cmake")
+  set(LLVM_CONFIG_EXPORTS "${LLVM_EXPORTS}")
+  configure_file(
