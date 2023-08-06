@@ -1,17 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: Correct versioning flags in build
-Date: Sun, 06 Aug 2023 18:53:10 +0000
-Message-ID: <244077.r1564190173@nixpkgs.nixlore.dev>
-In-Reply-To: <244077@nixpkgs.nixlore.dev>
-References: <244077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/vte: use vte without any GUI dependencies
+Date: Sun, 06 Aug 2023 22:58:44 +0000
+Message-ID: <244335.rc1285272707@nixpkgs.nixlore.dev>
+In-Reply-To: <244335.rc1283565225@nixpkgs.nixlore.dev>
+References: <244335@nixpkgs.nixlore.dev> <244335.rc1283565225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244077#pullrequestreview-1564190173
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244335#discussion_r1285272707
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/vte.nix b/nixos/modules/config/vte.nix
+> @@ -9,7 +7,7 @@ let
+>    vteInitSnippet = ''
+>      # Show current working directory in VTE terminals window title.
+>      # Supports both bash and zsh, requires interactive shell.
+> -    . ${pkgs.vte}/etc/profile.d/vte.sh
+> +    . ${pkgs.vte.override { gtkVersion = null; }}/etc/profile.d/vte.sh
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+[it doesn't work this  way I suppose](https://github.com/NixOS/nixpkgs/blob/5c5bdd7b938b0e055e980faa95f6fab1a2112fab/pkgs/development/libraries/vte/default.nix#L76)
