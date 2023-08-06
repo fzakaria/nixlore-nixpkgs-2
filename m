@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.yeelight: 0.7.12 -> 0.7.13
-Date: Sun, 06 Aug 2023 22:37:48 +0000
-Message-ID: <247594.patch.9d5addf468f2@nixpkgs.nixlore.dev>
-In-Reply-To: <247594@nixpkgs.nixlore.dev>
-References: <247594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pytrafikverket: 0.3.3 -> 0.3.5
+Date: Sun, 06 Aug 2023 22:38:07 +0000
+Message-ID: <247595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247594/commits/9d5addf468f29e0c68f8e8d093b1a84d3ad30952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247595
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/stavros/python-yeelight/-/compare/refs/tags/v0.7.12...v0.7.13
+Changelog: https://github.com/endor-force/pytrafikverket/releases/tag/0.3.5
 
-Changelog: https://gitlab.com/stavros/python-yeelight/-/blob/v0.7.13/CHANGELOG.md
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/yeelight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yeelight/default.nix b/pkgs/development/python-modules/yeelight/default.nix
-index 05ca35fa759e..c70bdb38e375 100644
---- a/pkgs/development/python-modules/yeelight/default.nix
-+++ b/pkgs/development/python-modules/yeelight/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "yeelight";
--  version = "0.7.12";
-+  version = "0.7.13";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "stavros";
-     repo = "python-yeelight";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oTlfrx3YN6mPxu7+xzTmYG2L7KulFDlB3+oOhVOFSA8=";
-+    hash = "sha256-IhEvyWgOTAlfQH1MX7GCpaJUJOGY/ZNbyk5Q6CiTDLA=";
-   };
- 
-   nativeBuildInputs = [ flit-core ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/247595
+base-commit: 5c5bdd7b938b0e055e980faa95f6fab1a2112fab
