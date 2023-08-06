@@ -1,40 +1,110 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "sunder" <evenquantity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conjure: init at 0.1.2
-Date: Sun, 06 Aug 2023 16:00:03 +0000
-Message-ID: <247536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conjure: init at 0.1.2
+Date: Sun, 06 Aug 2023 16:00:04 +0000
+Message-ID: <247536.patch.e099e0185b81@nixpkgs.nixlore.dev>
+In-Reply-To: <247536@nixpkgs.nixlore.dev>
+References: <247536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247536/commits/e099e0185b81e1f2b237d25c4d853e72d5e6255f
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Magically transform your images with Conjure. Resize, crop, rotate, flip images, apply various filters and effects, adjust levels and brightness, and much more. An intuitive tool for designers, artists, or just someone who wants to enhance their images.
-https://github.com/nate-xyz/conjure
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247536
-base-commit: 4e329d592b57c0b44a71aaed725d1086e8aa2f3b
+ .../applications/graphics/conjure/default.nix | 71 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/applications/graphics/conjure/default.nix
+
+diff --git a/pkgs/applications/graphics/conjure/default.nix b/pkgs/applications/graphics/conjure/default.nix
+new file mode 100644
+index 000000000000..b0b00369ffde
+--- /dev/null
++++ b/pkgs/applications/graphics/conjure/default.nix
+@@ -0,0 +1,71 @@
++{ fetchFromGitHub
++, gobject-introspection
++, lib
++, libadwaita
++, python3Packages
++, wrapGAppsHook
++, meson
++, ninja
++, desktop-file-utils
++, pkg-config
++, appstream-glib
++, gtk4
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "conjure";
++  version = "0.1.2";
++
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "nate-xyz";
++    repo = "conjure";
++    rev = "v${version}";
++    hash = "sha256-qWeqUQxTTnmJt40Jm1qDTGGuSQikkurzOux8sZsmDQk=";
++  };
++
++  nativeBuildInputs = [
++    gobject-introspection
++    wrapGAppsHook
++    desktop-file-utils
++    appstream-glib
++    meson
++    ninja
++    pkg-config
++    gtk4
++  ];
++
++  buildInputs = [
++    libadwaita
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pygobject3
++    loguru
++    wand
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytest
++  ];
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = with lib; {
++    description = "Magically transform your images";
++    longDescription = ''
++      Resize, crop, rotate, flip images, apply various filters and effects,
++      adjust levels and brightness, and much more. An intuitive tool for designers,
++      artists, or just someone who wants to enhance their images.
++      Built on top of the popular image processing library, ImageMagick with python
++      bindings from Wand.
++    '';
++    homepage = "https://github.com/nate-xyz/conjure";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ sund3RRR ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 603b7a2aefdd..28d50344ec2f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3504,6 +3504,8 @@ with pkgs;
+ 
+   codux = callPackage ../applications/editors/codux { };
+ 
++  conjure = callPackage ../applications/graphics/conjure { };
++
+   coolreader = libsForQt5.callPackage ../applications/misc/coolreader { };
+ 
+   corsair = with python3Packages; toPythonApplication corsair-scan;
