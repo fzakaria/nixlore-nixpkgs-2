@@ -1,43 +1,54 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texinfo: fix reference to build platform gawk
-Date: Sun, 06 Aug 2023 23:33:49 +0000
-Message-ID: <247604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texinfo: fix reference to build platform gawk
+Date: Sun, 06 Aug 2023 23:33:50 +0000
+Message-ID: <247604.patch.47339732ab64@nixpkgs.nixlore.dev>
+In-Reply-To: <247604@nixpkgs.nixlore.dev>
+References: <247604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247604/commits/47339732ab64925c87835b7e94b55ac3bb9f905e
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+texinfo 6.8 added custom code to search for awk specifically for texindex [1],
+which picks up build platform awk from PATH. Therefore, we need to override
+this check using the TI_AWK variable. This variable is only used since 6.8, but
+should be harmless in older versions.
 
-texinfo 6.8 added [custom code to search for awk specifically for texindex](https://git.savannah.gnu.org/cgit/texinfo.git/commit/?id=5b1bcb8a80c040f66d5788ae7f8dff51f2297a8d), which picks up build platform awk from `PATH`. Therefore, we need to override this check using the `TI_AWK` variable. This variable is only used since 6.8, but should be harmless in older versions.
-
-This should cause no rebuilds for native builds.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] armv7l-linux (cross)
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1] https://git.savannah.gnu.org/cgit/texinfo.git/commit/?id=5b1bcb8a80c040f66d5788ae7f8dff51f2297a8d
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247604
-base-commit: 0d9fe73c144f4a89c8a942b12292f8a030fbd7b9
+ pkgs/development/tools/misc/texinfo/common.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index 364f9b148d8c..e325dfd45a1f 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -1,7 +1,7 @@
+ { version, sha256, patches ? [] }:
+ 
+ { lib, stdenv, buildPackages, fetchurl, perl, xz, libintl, bash
+-, gnulib
++, gnulib, gawk
+ 
+ # we are a dependency of gcc, this simplifies bootstraping
+ , interactive ? false, ncurses, procps
+@@ -55,9 +55,13 @@ stdenv.mkDerivation {
+     ++ optional interactive ncurses;
+ 
+   configureFlags = [ "PERL=${buildPackages.perl}/bin/perl" ]
+-    # Perl XS modules are difficult to cross-compile and texinfo has pure Perl
+-    # fallbacks.
+-    ++ optional crossBuildTools "--enable-perl-xs=no"
++    ++ optionals crossBuildTools [
++      # Prevent texindex from using build platform awk from PATH
++      "TI_AWK=${gawk}/bin/awk"
++      # Perl XS modules are difficult to cross-compile and texinfo has pure Perl
++      # fallbacks.
++      "--enable-perl-xs=no"
++    ]
+     ++ lib.optional stdenv.isSunOS "AWK=${gawk}/bin/awk";
+ 
+   installFlags = [ "TEXMF=$(out)/texmf-dist" ];
