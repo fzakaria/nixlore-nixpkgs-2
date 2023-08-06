@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Sun, 06 Aug 2023 14:57:49 +0000
-Message-ID: <247357.rc1285229700@nixpkgs.nixlore.dev>
-In-Reply-To: <247357.rc1285197427@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev> <247357.rc1285197427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] praat: 6.3.10 -> 6.3.14
+Date: Sun, 06 Aug 2023 15:01:02 +0000
+Message-ID: <247488.merged.1691334062@nixpkgs.nixlore.dev>
+In-Reply-To: <247488@nixpkgs.nixlore.dev>
+References: <247488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#discussion_r1285229700
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247488
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -36,52 +37,66 @@ let
-> [...]
->      variant = "macport";
-> +
->      src = fetchFromBitbucket {
->        owner = "mituharu";
->        repo = "emacs-mac";
-> -      rev = "emacs-28.2-mac-9.1";
-> -      hash = "sha256-Ne2jQ2nVLNiQmnkkOXVc5AkLVkTpm8pFC7VNY2gQjPE=";
-> +      inherit rev hash;
-
-I will reorder this.
+Merged into master as 19bd2461ef562af5ef3fa5cf4ed28ff7f616379c.
