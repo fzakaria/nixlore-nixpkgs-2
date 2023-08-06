@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] questdb: 7.2.1 -> 7.3
-Date: Sun, 06 Aug 2023 18:40:54 +0000
-Message-ID: <247459.merged.1691347254@nixpkgs.nixlore.dev>
-In-Reply-To: <247459@nixpkgs.nixlore.dev>
-References: <247459@nixpkgs.nixlore.dev>
+Subject: Re: python interpreter ignores `.pth` in certain circumstances on current unstable
+Date: Sun, 06 Aug 2023 18:41:28 +0000
+Message-ID: <247555.c1666941648@nixpkgs.nixlore.dev>
+In-Reply-To: <247555@nixpkgs.nixlore.dev>
+References: <247555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247459
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247555#issuecomment-1666941648
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecc99ae51538f9f98a2c2fa3eb6f5e4af1a41b1f.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-shell-buildpythonpackage-pyproject-toml-does-not-seem-to-give-editable-installation-correctly/31180/11
