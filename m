@@ -1,41 +1,77 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edk2: fix x86_64-darwin build
-Date: Sun, 06 Aug 2023 09:31:47 +0000
-Message-ID: <247486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edk2: fix x86_64-darwin build
+Date: Sun, 06 Aug 2023 09:31:48 +0000
+Message-ID: <247486.patch.060c8f587503@nixpkgs.nixlore.dev>
+In-Reply-To: <247486@nixpkgs.nixlore.dev>
+References: <247486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247486/commits/060c8f587503538cd860782ecd7f915def45fae5
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1. The latest update includes https://github.com/tianocore/edk2/pull/4235, which means no more special BUILD_ environment variables should be set to build with clang.
-2. Everything seems to build fine with the normal Darwin stdenv (clang 11), so I removed using LLVM 9.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247486
-base-commit: 90c77d8891cbf39fc37cb7a698c0948d7a69ce6e
+ pkgs/development/compilers/edk2/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index 34b75b05d87f..3a039014db84 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -5,7 +5,6 @@
+ , libuuid
+ , python3
+ , bc
+-, llvmPackages_9
+ , lib
+ , buildPackages
+ }:
+@@ -24,17 +23,12 @@ else if stdenv.isAarch64 then
+ else
+   throw "Unsupported architecture";
+ 
+-buildStdenv = if stdenv.isDarwin then
+-  llvmPackages_9.stdenv
+-else
+-  stdenv;
+-
+ buildType = if stdenv.isDarwin then
+     "CLANGPDB"
+   else
+     "GCC5";
+ 
+-edk2 = buildStdenv.mkDerivation {
++edk2 = stdenv.mkDerivation {
+   pname = "edk2";
+   version = "202305";
+ 
+@@ -42,7 +36,7 @@ edk2 = buildStdenv.mkDerivation {
+     # pass targetPrefix as an env var
+     (fetchpatch {
+       url = "https://src.fedoraproject.org/rpms/edk2/raw/08f2354cd280b4ce5a7888aa85cf520e042955c3/f/0021-Tweak-the-tools_def-to-support-cross-compiling.patch";
+-      sha256 = "sha256-E1/fiFNVx0aB1kOej2DJ2DlBIs9tAAcxoedym2Zhjxw=";
++      hash = "sha256-E1/fiFNVx0aB1kOej2DJ2DlBIs9tAAcxoedym2Zhjxw=";
+     })
+   ];
+ 
+@@ -62,8 +56,7 @@ edk2 = buildStdenv.mkDerivation {
+   # trick taken from https://src.fedoraproject.org/rpms/edk2/blob/08f2354cd280b4ce5a7888aa85cf520e042955c3/f/edk2.spec#_319
+   ${"GCC5_${targetArch}_PREFIX"}=stdenv.cc.targetPrefix;
+ 
+-  makeFlags = [ "-C BaseTools" ]
+-    ++ lib.optionals (stdenv.cc.isClang) [ "CXX=llvm BUILD_AR=ar BUILD_CC=clang BUILD_CXX=clang++ BUILD_AS=clang BUILD_LD=ld" ];
++  makeFlags = [ "-C BaseTools" ];
+ 
+   env.NIX_CFLAGS_COMPILE = "-Wno-return-type" + lib.optionalString (stdenv.cc.isGNU) " -Wno-error=stringop-truncation";
+ 
+@@ -89,7 +82,7 @@ edk2 = buildStdenv.mkDerivation {
+   };
+ 
+   passthru = {
+-    mkDerivation = projectDscPath: attrsOrFun: buildStdenv.mkDerivation (finalAttrs:
++    mkDerivation = projectDscPath: attrsOrFun: stdenv.mkDerivation (finalAttrs:
+     let
+       attrs = lib.toFunction attrsOrFun finalAttrs;
+     in
