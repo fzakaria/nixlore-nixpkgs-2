@@ -1,28 +1,29 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] kns: init @ 86502949c31432bd95895cfb26d1c5893c533d5c
-Date: Fri, 28 Jul 2023 16:56:05 +0000
-Message-ID: <193995.r1552512654@nixpkgs.nixlore.dev>
-In-Reply-To: <193995@nixpkgs.nixlore.dev>
-References: <193995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fm: init at unstable-2022-06-08
+Date: Sun, 06 Aug 2023 11:53:24 +0000
+Message-ID: <193730.rc1285207386@nixpkgs.nixlore.dev>
+In-Reply-To: <193730.patch.768be32da303@nixpkgs.nixlore.dev>
+References: <193730@nixpkgs.nixlore.dev> <193730.patch.768be32da303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995#pullrequestreview-1552512654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193730#discussion_r1285207386
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/file-managers/fm/default.nix b/pkgs/applications/file-managers/fm/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "fm";
+> +  version = "unstable-2022-06-08";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "euclio";
+> +    repo = pname;
 
-Hi !
+`repo = pname;` is nice for DRY but creates a binding that goes too far.
 
-Thanks for your contribution.
-
-I've left some comments, left me know if this is clear enough.
-
-Also, there should only be 2 commits in this PR:
-
-- 1 commit for adding you to maintainers: `maintainers: add crutonjohn`
-- 1 commit for the rest: `kns: init at unstable-2022-04-25`
-
-Thanks!
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21
