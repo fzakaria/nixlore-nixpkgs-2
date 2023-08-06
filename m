@@ -1,46 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] klayout: fix cross
-Date: Sun, 06 Aug 2023 04:19:20 +0000
-Message-ID: <247446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] klayout: fix cross
+Date: Sun, 06 Aug 2023 04:19:21 +0000
+Message-ID: <247446.patch.51124431809d@nixpkgs.nixlore.dev>
+In-Reply-To: <247446@nixpkgs.nixlore.dev>
+References: <247446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247446/commits/51124431809dc829a52c23a67f70ca8ba4dc710e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Requires:
-
-- https://github.com/NixOS/nixpkgs/pull/227900
-- https://github.com/NixOS/nixpkgs/pull/227901
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 This commit fixes cross compilation of klayout by adding the `.dev`
 outputs of its QT dependencies to its `nativeBuildInputs`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247446
-base-commit: 5d30f497a1c095d20495b301a152ff42ea03e3b3
+ pkgs/applications/misc/klayout/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/klayout/default.nix b/pkgs/applications/misc/klayout/default.nix
+index 9a535dfa8b52..7810b11e9789 100644
+--- a/pkgs/applications/misc/klayout/default.nix
++++ b/pkgs/applications/misc/klayout/default.nix
+@@ -1,6 +1,8 @@
+ { lib, mkDerivation, fetchFromGitHub
+ , python3, ruby, qtbase, qtmultimedia, qttools, qtxmlpatterns
++, qmake
+ , which, perl
++, buildPackages
+ }:
+ 
+ mkDerivation rec {
+@@ -24,12 +26,16 @@ mkDerivation rec {
+     perl
+     python3
+     ruby
++    qtbase.dev
++    qtmultimedia.dev
++    qtxmlpatterns.dev
++    qttools.dev
+   ];
+ 
+   buildInputs = [
+     qtbase
+-    qtmultimedia
+     qttools
++    qtmultimedia
+     qtxmlpatterns
+   ];
+ 
