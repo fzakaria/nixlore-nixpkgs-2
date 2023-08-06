@@ -1,20 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2: 2023-02-01 -> 2023-03-01
-Date: Sun, 06 Aug 2023 07:53:52 +0000
-Message-ID: <219133.c1666763124@nixpkgs.nixlore.dev>
-In-Reply-To: <219133@nixpkgs.nixlore.dev>
-References: <219133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: include fortify-headers before libc includes for musl
+Date: Sun, 06 Aug 2023 10:51:31 +0000
+Message-ID: <219421.c1666813416@nixpkgs.nixlore.dev>
+In-Reply-To: <219421@nixpkgs.nixlore.dev>
+References: <219421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219133#issuecomment-1666763124
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219421#issuecomment-1666813416
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I keep getting an error on test 19
-```
-  19 - exhaustive_test (Timeout)
-```
-the timeout being 1500 s.
-Just for reference in case anyone is interested.
+(simple rebase)
+
+@trofi I'm not having a lot of luck switching it to `-idirafter` despite #245550
