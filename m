@@ -1,15 +1,20 @@
-From: "gabevenberg" <gabevenberg@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Janet spork library, janetPkgs
-Date: Sat, 12 Dec 2026 21:48:32 +0000
-Message-ID: <600092.c7660558615@nixpkgs.nixlore.dev>
-In-Reply-To: <600092@nixpkgs.nixlore.dev>
-References: <600092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-23.05] asymptote: make xasy work, enable lsp
+Date: Sun, 06 Aug 2023 18:34:36 +0000
+Message-ID: <247557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600092#issuecomment-7660558615
-X-GitHub-Login: gabevenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247557
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Forgot to ping you in the original.
+Bot-based backport to `release-23.05`, triggered by a label in #240004.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247557
+base-commit: 61676e4dcfeeb058f255294bcb08ea7f3bc3ce56
