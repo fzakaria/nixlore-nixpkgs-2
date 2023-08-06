@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.txtai: init at 5.5.1
-Date: Sun, 06 Aug 2023 04:27:08 +0000
-Message-ID: <246489.merged.1691296028@nixpkgs.nixlore.dev>
-In-Reply-To: <246489@nixpkgs.nixlore.dev>
-References: <246489@nixpkgs.nixlore.dev>
+Subject: Re: AdGuardHome does not start up after updating nixpkgs to e6ab469 (2023-07-29)
+Date: Sun, 06 Aug 2023 06:34:54 +0000
+Message-ID: <246461.c1666741639@nixpkgs.nixlore.dev>
+In-Reply-To: <246461@nixpkgs.nixlore.dev>
+References: <246461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246489
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246461#issuecomment-1666741639
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 541c5d8de0013ba0fa8695e62800cf6ae1d02886.
+I could never get AGH to properly configure thought the Nixos settings, so I've just been using the web interface for configuration. However with every update it breaks configuration again.
