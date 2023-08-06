@@ -1,58 +1,62 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] termusic: sort attributes alphabetically, remove `with lib;`
-Date: Sun, 06 Aug 2023 01:07:38 +0000
-Message-ID: <247425.patch.404ed786527f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] termusic: fix builds on Darwin
+Date: Sun, 06 Aug 2023 01:07:39 +0000
+Message-ID: <247425.patch.82c4c7f9f1eb@nixpkgs.nixlore.dev>
 In-Reply-To: <247425@nixpkgs.nixlore.dev>
 References: <247425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425/commits/404ed786527f9610f827a4f9f498b790a8ba9d70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425/commits/82c4c7f9f1eb75681da3518b9e1b9ed2aaa96f15
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/termusic/default.nix | 21 ++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ pkgs/applications/audio/termusic/default.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/termusic/default.nix b/pkgs/applications/audio/termusic/default.nix
-index 107bb5c83fa8..4c0220b26f3f 100644
+index 4c0220b26f3f..19de3b27d9c0 100644
 --- a/pkgs/applications/audio/termusic/default.nix
 +++ b/pkgs/applications/audio/termusic/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, stdenv
--, rustPlatform
--, fetchFromGitHub
--, protobuf
-+{
-+  alsa-lib
-+, darwin
+@@ -3,11 +3,14 @@
+ , darwin
  , dbus
-+, fetchFromGitHub
-+, lib
+ , fetchFromGitHub
++, glib
++, gst_all_1
+ , lib
  , openssl
  , pkg-config
--, alsa-lib
--, darwin
-+, protobuf
-+, rustPlatform
-+, stdenv
+ , protobuf
+ , rustPlatform
++, sqlite
+ , stdenv
  }:
  
- rustPlatform.buildRustPackage rec {
-@@ -37,10 +38,10 @@ rustPlatform.buildRustPackage rec {
-     darwin.apple_sdk.frameworks.AudioUnit
+@@ -30,12 +33,21 @@ rustPlatform.buildRustPackage rec {
+     rustPlatform.bindgenHook
    ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Terminal Music Player TUI written in Rust";
-     homepage = "https://github.com/tramhao/termusic";
--    license = with licenses; [ gpl3Only ];
--    maintainers = with maintainers; [ devhell ];
-+    license = with lib.licenses; [ gpl3Only ];
-+    maintainers = with lib.maintainers; [ devhell ];
-   };
- }
+-  buildInputs = lib.optionals stdenv.isLinux [
+-    alsa-lib
++  buildInputs = [
+     dbus
++    glib
++    gst_all_1.gstreamer
+     openssl
++    sqlite
+   ] ++ lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.AudioUnit
++    darwin.apple_sdk.frameworks.AppKit
++    darwin.apple_sdk.frameworks.CoreAudio
++    darwin.apple_sdk.frameworks.CoreGraphics
++    darwin.apple_sdk.frameworks.Foundation
++    darwin.apple_sdk.frameworks.IOKit
++    darwin.apple_sdk.frameworks.Security
++  ] ++ lib.optionals stdenv.isLinux [
++    alsa-lib
+   ];
+ 
+   meta = {
