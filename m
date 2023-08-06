@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.9.3 -> 0.9.4
-Date: Sun, 06 Aug 2023 02:36:34 +0000
-Message-ID: <247409.r1564049054@nixpkgs.nixlore.dev>
-In-Reply-To: <247409@nixpkgs.nixlore.dev>
-References: <247409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrrtest: init at 2.1.0
+Date: Sun, 06 Aug 2023 02:36:44 +0000
+Message-ID: <247396.c1666685109@nixpkgs.nixlore.dev>
+In-Reply-To: <247396@nixpkgs.nixlore.dev>
+References: <247396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247409#pullrequestreview-1564049054
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247396#issuecomment-1666685109
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+I don't know if this is necessary or not but I think you should put phase hooks in buildPhase.
