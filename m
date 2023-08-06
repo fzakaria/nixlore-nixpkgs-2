@@ -1,27 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texlive: refactor package builder in separate expression
-Date: Sun, 06 Aug 2023 18:12:06 +0000
-Message-ID: <247550.rc1285247749@nixpkgs.nixlore.dev>
-In-Reply-To: <247550.patch.a69d70d6bc4d@nixpkgs.nixlore.dev>
-References: <247550@nixpkgs.nixlore.dev> <247550.patch.a69d70d6bc4d@nixpkgs.nixlore.dev>
+Date: Sun, 06 Aug 2023 18:13:03 +0000
+Message-ID: <247550.r1564185563@nixpkgs.nixlore.dev>
+In-Reply-To: <247550@nixpkgs.nixlore.dev>
+References: <247550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247550#discussion_r1285247749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247550#pullrequestreview-1564185563
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +, texliveMirrors
-> +}:
-> +
-> +pname:
-> +
-> +{ revision
-> +, version ? toString revision
-> +, sha512
-
-Why not a generic hash?
+Changes requested.
