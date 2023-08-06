@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.airthings-ble: 0.5.5 -> 0.5.6-2
-Date: Sun, 06 Aug 2023 19:06:51 +0000
-Message-ID: <247560.patch.36bc7ecdfb4e@nixpkgs.nixlore.dev>
-In-Reply-To: <247560@nixpkgs.nixlore.dev>
-References: <247560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] chromium: 115.0.5790.110 -> 115.0.5790.170
+Date: Sun, 06 Aug 2023 19:08:06 +0000
+Message-ID: <247561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247560/commits/36bc7ecdfb4ee9f288cefb8faf88711858b10433
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247561
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vincegio/airthings-ble/compare/refs/tags/v0.5.5...v0.5.6-2
+Bot-based backport to `release-23.05`, triggered by a label in #247131.
 
-Changelog: https://github.com/vincegio/airthings-ble/releases/tag/v0.5.6-2
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/python-modules/airthings-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/airthings-ble/default.nix b/pkgs/development/python-modules/airthings-ble/default.nix
-index eda8e77e43b7..c3bf5066385d 100644
---- a/pkgs/development/python-modules/airthings-ble/default.nix
-+++ b/pkgs/development/python-modules/airthings-ble/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "airthings-ble";
--  version = "0.5.5";
-+  version = "0.5.6-2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "vincegio";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-A1YsYOquDUDGeEI4xzQSjEk1H92Jjlhsb5IPRt0lM2c=";
-+    hash = "sha256-xxKZI6yb8h1eqtfTpa8SqL/hnIWhFtuBP7RXQvI/Z/4=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/247561
+base-commit: 61676e4dcfeeb058f255294bcb08ea7f3bc3ce56
