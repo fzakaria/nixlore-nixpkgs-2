@@ -1,17 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 1.2.0 -> 1.2.1
-Date: Sun, 06 Aug 2023 02:12:24 +0000
-Message-ID: <247344.c1666679729@nixpkgs.nixlore.dev>
-In-Reply-To: <247344@nixpkgs.nixlore.dev>
-References: <247344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig_0_11: init
+Date: Sun, 06 Aug 2023 02:14:04 +0000
+Message-ID: <247259.merged.1691288044@nixpkgs.nixlore.dev>
+In-Reply-To: <247259@nixpkgs.nixlore.dev>
+References: <247259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247344#issuecomment-1666679729
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->packaging script here (nixpkgs) is not updated.
-
-Oh, I see. Updated, thanks!
+Merged into master as 3b74f1205cf227872bbe7fd130ab752b1770d8b6.
