@@ -1,24 +1,27 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs29: 29.1-rc1 -> 29.1
-Date: Sun, 06 Aug 2023 11:00:59 +0000
-Message-ID: <247496.c1666816006@nixpkgs.nixlore.dev>
-In-Reply-To: <247496@nixpkgs.nixlore.dev>
-References: <247496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs: update to 29.1
+Date: Sun, 06 Aug 2023 11:10:14 +0000
+Message-ID: <247357.rc1285197427@nixpkgs.nixlore.dev>
+In-Reply-To: <247357.patch.2160abc3eddb@nixpkgs.nixlore.dev>
+References: <247357@nixpkgs.nixlore.dev> <247357.patch.2160abc3eddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247496#issuecomment-1666816006
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#discussion_r1285197427
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247496` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -36,52 +37,66 @@ let
+> [...]
+>      variant = "macport";
+> +
+>      src = fetchFromBitbucket {
+>        owner = "mituharu";
+>        repo = "emacs-mac";
+> -      rev = "emacs-28.2-mac-9.1";
+> -      hash = "sha256-Ne2jQ2nVLNiQmnkkOXVc5AkLVkTpm8pFC7VNY2gQjPE=";
+> +      inherit rev hash;
 
-  4 packages built:
-
-- emacs29
-- emacs29-gtk3
-- emacs29-nox
-- emacs29-pgtk
-
-Runs fine here as there!
+Perhaps we could retain the emacs-28 version of this too.
