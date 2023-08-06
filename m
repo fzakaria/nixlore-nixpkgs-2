@@ -1,40 +1,32 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netlistsvg: init at 1.0.2
-Date: Sun, 06 Aug 2023 02:26:20 +0000
-Message-ID: <247433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netlistsvg: init at 1.0.2
+Date: Sun, 06 Aug 2023 02:26:21 +0000
+Message-ID: <247433.patch.99666692e551@nixpkgs.nixlore.dev>
+In-Reply-To: <247433@nixpkgs.nixlore.dev>
+References: <247433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247433/commits/99666692e551da2ee7779c33f92f5c9adbb97665
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[netlistsvg](https://github.com/nturley/netlistsvg) generates SVG diagrams of electrical circuits processed by yosys.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247433
-base-commit: a88d1947d46f6402ae00417556ec0ca41035ef01
+ .../science/logic/netlistsvg/default.nix      |   54 +
+ .../logic/netlistsvg/package-lock.json        | 9761 +++++++++++++++++
+ .../science/logic/netlistsvg/test.v           |    7 +
+ pkgs/top-level/all-packages.nix               |    2 +
+ 4 files changed, 9824 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/netlistsvg/default.nix
+ create mode 100644 pkgs/applications/science/logic/netlistsvg/package-lock.json
+ create mode 100644 pkgs/applications/science/logic/netlistsvg/test.v
+
+[nixlore: this patch is 378960 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/science/logic/netlistsvg/default.nix b/pkgs/applications/science/logic/netlistsvg/default.nix
+diff --git a/pkgs/applications/science/logic/netlistsvg/package-lock.json b/pkgs/applications/science/logic/netlistsvg/package-lock.json
+diff --git a/pkgs/applications/science/logic/netlistsvg/test.v b/pkgs/applications/science/logic/netlistsvg/test.v
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/99666692e551da2ee7779c33f92f5c9adbb97665.patch
