@@ -1,34 +1,36 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] privatebin: init at 1.5.2; nixos/privatebin: init, nixosTests.privatebin: init, pbincli: init at 0.3.5
-Date: Sun, 06 Aug 2023 10:47:47 +0000
-Message-ID: <234287.rc1285194501@nixpkgs.nixlore.dev>
-In-Reply-To: <234287.rc1278628827@nixpkgs.nixlore.dev>
-References: <234287@nixpkgs.nixlore.dev> <234287.rc1278628827@nixpkgs.nixlore.dev>
+Date: Sun, 06 Aug 2023 13:27:15 +0000
+Message-ID: <234287.rc1285219086@nixpkgs.nixlore.dev>
+In-Reply-To: <234287.patch.39510fd3ef27@nixpkgs.nixlore.dev>
+References: <234287@nixpkgs.nixlore.dev> <234287.patch.39510fd3ef27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234287#discussion_r1285194501
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234287#discussion_r1285219086
+X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/privatebin.nix b/nixos/modules/services/web-apps/privatebin.nix
-> @@ -0,0 +1,274 @@
+> @@ -0,0 +1,278 @@
 > [...]
-> +          };
-> +        }
-> +      '';
-> +      description = lib.mdDoc ''
-> +        Privatebin configuration as outlined in
-> +        <https://github.com/PrivateBin/PrivateBin/wiki/Configuration>.
+> +  config = {
+> +    users.users.${user} = {
+> +      inherit group;
 > +
-> +        Available sections are `[main]`, `[expire]`, `[expire_options]`,
+> +      isSystemUser = true;
+> +      createHome = false;
+> +    };
+> +    users.users.${config.services.nginx.user}.extraGroups = mkIf config.services.nginx.enable [ group ];
 
-Thanks for catching this. Looking at the `toINI` implementation, I am not sure if having ordering by using lists would be possible.
-Even with `lib.mkOrder` we'd basically need to re-implement the toINI function[^1].
+This still doesn't work as it effectively does something like
+```
+users.users.nginx = {};
+```
+when nginx is not enabled...
 
-I think this would at least warrant a discussion in upstream PrivateBin (aka. see if we could leave the ordering to PB). But for the time being we could strip out the `expire_options`, either have it as a list OR manually sort it by expiry time (and move 0 to the end) and then manually perform the INI conversion.
-
-I'd personally prefer the later option (always sorting by the stated time) since the configuration scheme is the same as it's for upstream.
-
-[^1]: The conversion from the attrset into individual lines (aka. the list where we need to look out for ordering) is done in the `toKeyValue` function, which can't be overwritten. See [`generators.nix:129`](https://github.com/NixOS/nixpkgs/blob/b154d4de029bc947300f95f802246b533b6c83a1/lib/generators.nix#L129)
+You probably want something more like this
+```suggestion
+    users.users.${config.services.nginx.user} = mkIf config.services.nginx.enable { extraGroups = [ group ]; };
+```
