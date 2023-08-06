@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlas: init at 0.9.0
-Date: Sun, 06 Aug 2023 11:56:55 +0000
-Message-ID: <201531.r1564139222@nixpkgs.nixlore.dev>
-In-Reply-To: <201531@nixpkgs.nixlore.dev>
-References: <201531@nixpkgs.nixlore.dev>
+Subject: Re: pam_mount: `/run/wrappers/bin` seems not to be in $PATH so `fusermount` fails
+Date: Sun, 06 Aug 2023 12:03:25 +0000
+Message-ID: <201368.c1666835427@nixpkgs.nixlore.dev>
+In-Reply-To: <201368@nixpkgs.nixlore.dev>
+References: <201368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201531#pullrequestreview-1564139222
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201368#issuecomment-1666835427
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/limited-interface-to-system-nix-external-dependencies/25825/7
