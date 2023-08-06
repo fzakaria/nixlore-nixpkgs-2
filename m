@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 115.0.1 -> 115.1.0
-Date: Sun, 06 Aug 2023 19:33:29 +0000
-Message-ID: <247347.closed.1691350409@nixpkgs.nixlore.dev>
-In-Reply-To: <247347@nixpkgs.nixlore.dev>
-References: <247347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quictls: 3.0.9-quic1 -> 3.0.10-quic1
+Date: Sun, 06 Aug 2023 19:40:33 +0000
+Message-ID: <247537.c1666952200@nixpkgs.nixlore.dev>
+In-Reply-To: <247537@nixpkgs.nixlore.dev>
+References: <247537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247347
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247537#issuecomment-1666952200
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe update to 3.1.2 right away?
