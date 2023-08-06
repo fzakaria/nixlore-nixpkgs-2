@@ -1,78 +1,45 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] questdb: use `finalAttrs` pattern
-Date: Sun, 06 Aug 2023 06:32:39 +0000
-Message-ID: <247459.patch.63cef72d95a7@nixpkgs.nixlore.dev>
-In-Reply-To: <247459@nixpkgs.nixlore.dev>
-References: <247459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.bitlist: audit and update dependencies
+Date: Sun, 06 Aug 2023 06:34:47 +0000
+Message-ID: <247460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247459/commits/63cef72d95a7d7f1ed740388db1426dc5aa8eecb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247460
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/questdb/default.nix | 35 +++++++++++++++-----------
- 1 file changed, 20 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/nosql/questdb/default.nix b/pkgs/servers/nosql/questdb/default.nix
-index 6a6f9aa3537e..fc21fedc03d1 100644
---- a/pkgs/servers/nosql/questdb/default.nix
-+++ b/pkgs/servers/nosql/questdb/default.nix
-@@ -1,18 +1,23 @@
--{ fetchurl, jdk17_headless, lib, makeWrapper, stdenv }:
--
--let
--  jre = jdk17_headless;
--in
--stdenv.mkDerivation rec {
-+{
-+  fetchurl,
-+  jdk17_headless,
-+  lib,
-+  makeBinaryWrapper,
-+  stdenv
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "questdb";
-   version = "7.3";
- 
-   src = fetchurl {
--    url = "https://github.com/questdb/questdb/releases/download/${version}/questdb-${version}-no-jre-bin.tar.gz";
--    sha256 = "sha256-teZ9oJ5aUPs0aTUxyK9UmpFRclHZVLEVl0jlWbrbiBs=";
-+    url = "https://github.com/questdb/questdb/releases/download/${finalAttrs.version}/questdb-${finalAttrs.version}-no-jre-bin.tar.gz";
-+    hash = "sha256-teZ9oJ5aUPs0aTUxyK9UmpFRclHZVLEVl0jlWbrbiBs=";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
-@@ -22,16 +27,16 @@ stdenv.mkDerivation rec {
-     cp questdb.jar $out/share/java
- 
-     ln -s $out/share/java/questdb.jar $out/bin
--    wrapProgram $out/bin/questdb.sh --set JAVA_HOME "${jre}"
-+    wrapProgram $out/bin/questdb.sh --set JAVA_HOME "${jdk17_headless}"
- 
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "high-performance, open-source SQL database for applications in financial services, IoT, machine learning, DevOps and observability";
-     homepage = "https://questdb.io/";
--    license = licenses.asl20;
--    maintainers = [ maintainers.jacfal ];
--    platforms = platforms.linux;
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.jacfal ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+This package needed the following changes:
+
+1. Pull a patch to unpin setuptools version in its pyproject.toml.
+2. Add wheel explicitly as a build dependency.
+3. Moved the postPatch phase near to the patches in the code and remove only the coverage flags.
+4. Remove the nose dependency, which is no longer used.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247460
+base-commit: cd6bb7117cb68b9a9f099d49db9a64dd51cc68b2
