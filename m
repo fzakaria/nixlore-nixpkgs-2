@@ -1,27 +1,32 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "sekunho" <sekunho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: 2022.10 -> 2023.01
-Date: Fri, 04 Aug 2023 18:46:25 +0000
-Message-ID: <218816.c1666037453@nixpkgs.nixlore.dev>
-In-Reply-To: <218816@nixpkgs.nixlore.dev>
-References: <218816@nixpkgs.nixlore.dev>
+Subject: Re: Nsncd: 23.05 regression compared to 22.11
+Date: Sun, 06 Aug 2023 13:06:22 +0000
+Message-ID: <218813.c1666854144@nixpkgs.nixlore.dev>
+In-Reply-To: <218813@nixpkgs.nixlore.dev>
+References: <218813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218816#issuecomment-1666037453
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218813#issuecomment-1666854144
+X-GitHub-Login: sekunho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: Allwinner boards may not build as they are right now due to a change in the build tooling. As reported in https://github.com/NixOS/nixpkgs/pull/156034#issuecomment-1665623718.
+Hi, I also got bitten by this. It works for 22.11 but not 23.05, and I can reproduce it consistently:
+
+1. Create a NixOS 23.05 image with `nixos-generators` (flakes), have its input's `nixpkgs` point to `nixos-23.05`, and upload it on GCP.
+2. Create a VM with said image following the steps here https://nixos.wiki/wiki/Install_NixOS_on_GCE under the _Create a VM instance_ section. I also added the `enable-oslogin` `TRUE` metadata part.
+3. SSH into the VM once ready using the gcloud CLI
+4. `sudo -i` produces the same error message as OP did
+
+I ran `dmesg` after that, and it seems to be related with nsncd cause I saw a bunch of its segfaults which seems correlated to the number of times I ran `sudo -i`.
+
+If you were to switch the first step to point to `nixos-22.11`, I can `sudo -i` just fine:
 
 ```
-       > binman: Filename 'scp.bin' not found in input path (.,.,./board/sunxi,arch/arm/dts) (cwd='/build/u-boot-2023.01')
+[user@host:~]$ sudo -i
+
+[root@host:~]# 
 ```
 
-Solution will be to provide either an SCP binary path, or `/dev/null` via SCP
-
-```
-SCP = "/dev/null";
-```
-
-In the future *all* U-Boot builds exposed in Nixpkgs should be built successfully before building, through `pkgsCross.the-right-arch-here`.
+If anyone could advise me what logs to post here, and exactly how to get them, I'd be happy to. :smile:
