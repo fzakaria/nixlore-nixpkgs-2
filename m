@@ -1,40 +1,51 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zigHook: support zig 0.11
-Date: Sun, 06 Aug 2023 02:48:00 +0000
-Message-ID: <247437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zigHook: support zig 0.11
+Date: Sun, 06 Aug 2023 02:48:01 +0000
+Message-ID: <247437.patch.77f4150be65b@nixpkgs.nixlore.dev>
+In-Reply-To: <247437@nixpkgs.nixlore.dev>
+References: <247437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247437/commits/77f4150be65bfd20988f397f2b0ef16265d29751
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-also added a package for testing
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247437
-base-commit: c8565c74bc3066efc3319e83ab63f85b9cab1a4d
+ pkgs/development/compilers/zig/hook.nix      | 8 ++++++++
+ pkgs/development/compilers/zig/setup-hook.sh | 2 +-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/zig/hook.nix b/pkgs/development/compilers/zig/hook.nix
+index df6304a34378..254a64597dd3 100644
+--- a/pkgs/development/compilers/zig/hook.nix
++++ b/pkgs/development/compilers/zig/hook.nix
+@@ -8,6 +8,14 @@ makeSetupHook {
+ 
+   propagatedBuildInputs = [ zig ];
+ 
++  substitutions = {
++    zig_default_flags =
++      if lib.versionAtLeast zig.version "0.11" then
++        "-Doptimize=ReleaseSafe -Dcpu=baseline"
++      else
++        "-Drelease-safe=true -Dcpu=baseline";
++  };
++
+   passthru = { inherit zig; };
+ 
+   meta = {
+diff --git a/pkgs/development/compilers/zig/setup-hook.sh b/pkgs/development/compilers/zig/setup-hook.sh
+index f514180692ea..f84a02a3268c 100644
+--- a/pkgs/development/compilers/zig/setup-hook.sh
++++ b/pkgs/development/compilers/zig/setup-hook.sh
+@@ -20,7 +20,7 @@
+ # https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1624227485
+ # https://github.com/ziglang/zig/issues/14281#issuecomment-1624220653
+ 
+-readonly zigDefaultFlagsArray=("-Drelease-safe=true" "-Dcpu=baseline")
++readonly zigDefaultFlagsArray=(@zig_default_flags@)
+ 
+ function zigSetGlobalCacheDir {
+     ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
