@@ -1,17 +1,19 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.datrie: add build dependencies and improve derivation
-Date: Sun, 06 Aug 2023 07:31:43 +0000
-Message-ID: <247306.r1564087855@nixpkgs.nixlore.dev>
-In-Reply-To: <247306@nixpkgs.nixlore.dev>
-References: <247306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tile38: 1.31.0 -> 1.32.0
+Date: Sun, 06 Aug 2023 07:34:16 +0000
+Message-ID: <247469.c1666758219@nixpkgs.nixlore.dev>
+In-Reply-To: <247469@nixpkgs.nixlore.dev>
+References: <247469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247306#pullrequestreview-1564087855
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247469#issuecomment-1666758219
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 247469` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Some comments, and thanks for contrib!
+  1 package built:
+
+- tile38
