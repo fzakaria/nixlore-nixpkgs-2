@@ -1,75 +1,40 @@
-From: "Lorenz Brun" <lorenz@brun.one>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dsview: 1.2.2 -> 1.3.0
-Date: Sun, 06 Aug 2023 20:36:45 +0000
-Message-ID: <247575.patch.c317e99ee76c@nixpkgs.nixlore.dev>
-In-Reply-To: <247575@nixpkgs.nixlore.dev>
-References: <247575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] (docker|tuigreet): set meta.mainProgram
+Date: Sun, 06 Aug 2023 20:50:54 +0000
+Message-ID: <247576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247575/commits/c317e99ee76c755bc691237c396ba2761c17bbcf
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247576
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new version is also Qt 6 compatible, so use this opportunity to
-switch to Qt 6.
----
- .../science/electronics/dsview/default.nix         | 14 +++++++-------
- pkgs/top-level/all-packages.nix                    |  2 +-
- 2 files changed, 8 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/electronics/dsview/default.nix b/pkgs/applications/science/electronics/dsview/default.nix
-index f016b53d553c..9d643c6eda3c 100644
---- a/pkgs/applications/science/electronics/dsview/default.nix
-+++ b/pkgs/applications/science/electronics/dsview/default.nix
-@@ -1,18 +1,18 @@
--{ lib, mkDerivation, fetchFromGitHub, pkg-config, cmake
--, libzip, boost, fftw, qtbase, libusb1
-+{ stdenv, lib, fetchFromGitHub, pkg-config, cmake, wrapQtAppsHook
-+, libzip, boost, fftw, qtbase, qtwayland, qtsvg, libusb1
- , python3, fetchpatch
- }:
- 
--mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "dsview";
- 
--  version = "1.2.2";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-       owner = "DreamSourceLab";
-       repo = "DSView";
-       rev = "v${version}";
--      sha256 = "sha256-QaCVu/n9PDbAiJgPDVN6SJMILeUO/KRkKcHYAstm86Q=";
-+      sha256 = "sha256-wnBVhZ3Ky9PXs48OVvSbD1aAUSEqAwaNLg7Ntim7yFM=";
-   };
- 
-   patches = [
-@@ -20,10 +20,10 @@ mkDerivation rec {
-     ./install.patch
-   ];
- 
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
- 
-   buildInputs = [
--    boost fftw qtbase libusb1 libzip
-+    boost fftw qtbase qtwayland qtsvg libusb1 libzip
-     python3
-   ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3f322beb3aa6..7f47ac613c08 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7391,7 +7391,7 @@ with pkgs;
- 
-   dropbear = callPackage ../tools/networking/dropbear { };
- 
--  dsview = libsForQt5.callPackage ../applications/science/electronics/dsview { };
-+  dsview = qt6Packages.callPackage ../applications/science/electronics/dsview { };
- 
-   dtach = callPackage ../tools/misc/dtach { };
- 
+Fix missing mainProgram for docker and tuigreet.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247576
+base-commit: 7a49ac268403ce92086ed7ab8d81209032aa0a5f
