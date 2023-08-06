@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-cli: fix source hashes for 16.7.6
-Date: Sun, 06 Aug 2023 20:39:07 +0000
-Message-ID: <246071.merged.1691354347@nixpkgs.nixlore.dev>
-In-Reply-To: <246071@nixpkgs.nixlore.dev>
-References: <246071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraqm: init at 0.10.1
+Date: Sun, 06 Aug 2023 21:45:45 +0000
+Message-ID: <246309.c1666974751@nixpkgs.nixlore.dev>
+In-Reply-To: <246309@nixpkgs.nixlore.dev>
+References: <246309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246071
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246309#issuecomment-1666974751
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a25943e34ae24e99548369dc19bfb5884cb59543.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2504
