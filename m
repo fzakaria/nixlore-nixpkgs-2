@@ -1,43 +1,34 @@
 From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] oatpp: fix improper prefix usage
-Date: Sun, 06 Aug 2023 07:30:54 +0000
-Message-ID: <247474.patch.834e934aaa18@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] nanomsg: fix improper prefix usage
+Date: Sun, 06 Aug 2023 07:30:55 +0000
+Message-ID: <247474.patch.467a7c45f211@nixpkgs.nixlore.dev>
 In-Reply-To: <247474@nixpkgs.nixlore.dev>
 References: <247474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474/commits/834e934aaa1873e09eee4882f0fbbf1062c1d4c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474/commits/467a7c45f211887a113dd39ce8df178d3b6e66c1
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/oatpp/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/libraries/nanomsg/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/oatpp/default.nix b/pkgs/development/libraries/oatpp/default.nix
-index 3f554807d0d3..bbcd5bbab0c5 100644
---- a/pkgs/development/libraries/oatpp/default.nix
-+++ b/pkgs/development/libraries/oatpp/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- }:
- 
-@@ -14,6 +15,13 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-k6RPg53z9iTrrKZXOm5Ga9qxI32mHgB+4d6y+IUvJC0=";
-   };
- 
-+  patches = [
+diff --git a/pkgs/development/libraries/nanomsg/default.nix b/pkgs/development/libraries/nanomsg/default.nix
+index d7b7409dad14..c485cd97f240 100644
+--- a/pkgs/development/libraries/nanomsg/default.nix
++++ b/pkgs/development/libraries/nanomsg/default.nix
+@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/nanomsg/nanomsg/commit/e3323f19579529d272cb1d55bd6b653c4f34c064.patch";
+       sha256 = "URz7TAqqpKxqjgvQqNX4WNSShwiEzAvO2h0hCZ2NhVY=";
+     })
++    # That PR wasn't enough - also apply https://github.com/nanomsg/nanomsg/pull/1092
 +    (fetchpatch {
-+      url = "https://github.com/oatpp/oatpp/pull/813/commits/c59d1ffa9383b4ca054b54a43c230ec52e1aa20c.patch";
-+      hash = "sha256-F87tMLUe0j++SGDBAkaKPh1PNIk+O8VaVHM0VIKKyKQ=";
++      url = "https://github.com/nanomsg/nanomsg/commit/a54ccc7c98d0d36c773df7b666d93852d7e9a297.patch";
++      sha256 = "7TStLpx8WrArijiDlST381dig8N3iOkd3ZUZpMJ7TTg=";
 +    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
+   ];
  
-   # Tests fail on darwin. See https://github.com/NixOS/nixpkgs/pull/105419#issuecomment-735826894
+   nativeBuildInputs = [ cmake ];
