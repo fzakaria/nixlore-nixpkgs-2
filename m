@@ -1,19 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libfive: unstable-2022-05-19 -> unstable-2023-06-07
-Date: Sun, 06 Aug 2023 19:17:11 +0000
-Message-ID: <247503.c1666948066@nixpkgs.nixlore.dev>
+Date: Sun, 06 Aug 2023 19:17:41 +0000
+Message-ID: <247503.merged.1691349461@nixpkgs.nixlore.dev>
 In-Reply-To: <247503@nixpkgs.nixlore.dev>
 References: <247503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247503#issuecomment-1666948066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247503
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247503` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ao (libfive)
+Merged into master as 50071c6186c037ec00b14f9298aea01b274c37d8.
