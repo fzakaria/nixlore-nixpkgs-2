@@ -1,15 +1,27 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "Piturnah" <Piturnah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AdGuardHome does not start up after updating nixpkgs to e6ab469 (2023-07-29)
-Date: Sun, 06 Aug 2023 10:50:06 +0000
-Message-ID: <246461.c1666813076@nixpkgs.nixlore.dev>
-In-Reply-To: <246461@nixpkgs.nixlore.dev>
-References: <246461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heh: init at 0.4.1
+Date: Sun, 06 Aug 2023 11:04:10 +0000
+Message-ID: <246402.rc1285196686@nixpkgs.nixlore.dev>
+In-Reply-To: <246402.rc1285140704@nixpkgs.nixlore.dev>
+References: <246402@nixpkgs.nixlore.dev> <246402.rc1285140704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246461#issuecomment-1666813076
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246402#discussion_r1285196686
+X-GitHub-Login: Piturnah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sjau Can you open a new issue and share the relevant config there? Because that should not happen, at least if you set `services.adguardhome.settings = null;`.
+> diff --git a/pkgs/applications/editors/heh/default.nix b/pkgs/applications/editors/heh/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    hash = "sha256-IIF/bkTLwR8pCs/hJ625T3NsiKf/6Zf1cW2i4lsiK4U=";
+> +  };
+> +
+> +  cargoHash = "sha256-tDvqaNVuzv1BlS/oNI1D/WV1b5uHreT3Ak/6ruqKXQc=";
+> +
+> +  meta = with lib; {
+> +    description = "A cross-platform terminal UI used for modifying file data in hex or ASCII.";
+> +    homepage = "https://github.com/${src.owner}/${src.repo}";
+
+Fixed :+1:
