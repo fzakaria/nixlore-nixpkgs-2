@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next-23.05] gst_all_1.gst-plugins-good: add temporary patch for qt5
-Date: Sun, 06 Aug 2023 01:25:14 +0000
-Message-ID: <247432.c1666667252@nixpkgs.nixlore.dev>
-In-Reply-To: <247432@nixpkgs.nixlore.dev>
-References: <247432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig_0_11: init
+Date: Sun, 06 Aug 2023 01:51:28 +0000
+Message-ID: <247259.c1666674647@nixpkgs.nixlore.dev>
+In-Reply-To: <247259@nixpkgs.nixlore.dev>
+References: <247259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247432#issuecomment-1666667252
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259#issuecomment-1666674647
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qgroundcontrol nheko
+@AndersonTorres This should be ready to go now. I've addressed all the reviews, and ofborg and nixpkgs-review are happy
