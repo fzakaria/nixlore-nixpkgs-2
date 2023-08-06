@@ -1,15 +1,23 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalping-cli: init at 1.1.0
-Date: Sun, 06 Aug 2023 02:48:18 +0000
-Message-ID: <246208.merged.1691290098@nixpkgs.nixlore.dev>
-In-Reply-To: <246208@nixpkgs.nixlore.dev>
-References: <246208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: fix source hashes for 16.7.6
+Date: Sun, 06 Aug 2023 02:52:38 +0000
+Message-ID: <246071.c1666688488@nixpkgs.nixlore.dev>
+In-Reply-To: <246071@nixpkgs.nixlore.dev>
+References: <246071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246071#issuecomment-1666688488
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b29ae46568ef048c99d8dda95b3bbb17b6c4ff5.
+The current commit message is
+
+>balena-cli: 16.7.5 -> 16.7.6
+
+which implies the `version` was updated. Which is not correct technically.
+
+More correct would be something like:
+
+>balena-cli: fix source hashes
