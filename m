@@ -1,22 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] apache-jena-fuseki: 4.8.0 -> 4.9.0, add a test
-Date: Sun, 06 Aug 2023 23:18:19 +0000
-Message-ID: <244709.rc1285274579@nixpkgs.nixlore.dev>
-In-Reply-To: <244709.patch.6fc7596c44c6@nixpkgs.nixlore.dev>
-References: <244709@nixpkgs.nixlore.dev> <244709.patch.6fc7596c44c6@nixpkgs.nixlore.dev>
+Subject: Re: When using systemd in initrd, journald's configuration is not respected
+Date: Sun, 06 Aug 2023 23:25:33 +0000
+Message-ID: <244892.c1667002831@nixpkgs.nixlore.dev>
+In-Reply-To: <244892@nixpkgs.nixlore.dev>
+References: <244892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244709#discussion_r1285274579
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244892#issuecomment-1667002831
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/apache-jena/fuseki-test.nix b/pkgs/servers/nosql/apache-jena/fuseki-test.nix
-> @@ -0,0 +1,18 @@
-> +{ lib, runCommandNoCC, apache-jena-fuseki, curl }:
+@queeup If you prefer to rely on documented behavior, you can try this instead:
 
-```suggestion
-{ lib, runCommand, apache-jena-fuseki, curl }:
+```Nix
+environment.etc = {
+  "systemd/journald.conf.d/99-storage.conf".text = ''
+    [Journal]
+    Storage=volatile
+  '';
+};
 ```
-This is an alias and breaks eval. Please fix asap!
+
+This way you only have to specify the value you want for this specific option, rather than all the values in `journald.conf`.
+
+It takes advantage of the documented behavior of prioritizing the values in the drop-ins for local configuration, i.e. the configuration values added to files in `/etc/systemd/journal.conf.d/*` should override the values in `/etc/systemd/journald.conf`.
+
+I can confirm this works for me.
