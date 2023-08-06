@@ -1,31 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
-Date: Sun, 06 Aug 2023 13:12:23 +0000
-Message-ID: <246897.c1666855819@nixpkgs.nixlore.dev>
-In-Reply-To: <246897@nixpkgs.nixlore.dev>
-References: <246897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] LASzip: fix dylib names for darwin and so on
+Date: Sun, 06 Aug 2023 13:49:23 +0000
+Message-ID: <246974.rc1285221788@nixpkgs.nixlore.dev>
+In-Reply-To: <246974.patch.20a9422c03c7@nixpkgs.nixlore.dev>
+References: <246974@nixpkgs.nixlore.dev> <246974.patch.20a9422c03c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-1666855819
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246974#discussion_r1285221788
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The linked thread is still insightful:
+> diff --git a/pkgs/development/python-modules/laszip/default.nix b/pkgs/development/python-modules/laszip/default.nix
+> @@ -1,48 +1,44 @@
+> [...]
+>      owner = "tmontaigu";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-ujKoUm2Btu25T7ZrSGqjRc3NR1qqsQU8OwHQDSx8grY=";
+> +    hash = "sha256-MiPzL9TDCf1xnCv7apwdfcpkFnBRi4PO/atTQxqL8cw=";
+>    };
+>  
+> +  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isLinux "-std=c++17";
 
-> But just doing mirroring from linux side is not sufficient. The firmware/boot loader can write to the ESP too, and since they don't do RAID things will fall apart badly. And yes, sd-boot writes to the ESP if boot counting/boot assessment is enabled.
-> 
-> On top of that, the ESP is shared between OSes, so as soon as you do multi boot things fall apart even worse.
-
-https://github.com/systemd/systemd/issues/12468#issuecomment-698782077
-
-mirroredBoots would suffer from the same issue even if its not RAID.
-
-This also means that just by virtue of implementing this bespoke feature we will make our lives harder keeping up with systemd updates since they have already signalled that mirroring the ESP is not something they even consider.
-
-Couldn't you implement this more cleanly by writing a systemd service that checks for file changes on the ESP and then copies all files to the configured locations? This would also take care of multi boot, boot counting etc.
-
-> I mean there's also boot.loader.grub.mirroredBoots
-
-I believe `grub.mirroredBoot` came from the MBR era where this somewhat made sense but they just adapted it to UEFI. Anyways, we shouldn't let what we have done with Grub lead our design. This will not lead to a good place.
+This should probably be `stdenv.cc.isGNU` rather than `stdenv.isLinux` - it's about the compiler being gcc rather than what kernel it's running on.
