@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.5.24 -> 0.5.25
-Date: Sun, 06 Aug 2023 16:01:17 +0000
-Message-ID: <247487.merged.1691337677@nixpkgs.nixlore.dev>
-In-Reply-To: <247487@nixpkgs.nixlore.dev>
-References: <247487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frink: 2023-05-22 -> 2023-07-31
+Date: Sun, 06 Aug 2023 16:01:53 +0000
+Message-ID: <247500.merged.1691337713@nixpkgs.nixlore.dev>
+In-Reply-To: <247500@nixpkgs.nixlore.dev>
+References: <247500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247487
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247500
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b18bef918172d2f68ac71a97644254e9d0d88fb8.
+Merged into master as 17282ed03b581e83bb88af23c4131bdf96136f7d.
