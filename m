@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jing-trang: copy resolver.jar to output
-Date: Sun, 06 Aug 2023 18:33:45 +0000
-Message-ID: <247345.c1666940161@nixpkgs.nixlore.dev>
-In-Reply-To: <247345@nixpkgs.nixlore.dev>
-References: <247345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seatd: 0.7.0 -> 0.8.0
+Date: Sun, 06 Aug 2023 18:38:45 +0000
+Message-ID: <247505.merged.1691347125@nixpkgs.nixlore.dev>
+In-Reply-To: <247505@nixpkgs.nixlore.dev>
+References: <247505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247345#issuecomment-1666940161
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247505
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #247556
+Merged into master as 2df6a15536e5e1b0a45869cbbb726866720365b0.
