@@ -1,27 +1,21 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teavpn2: init at unstable-2023-07-25
-Date: Sun, 06 Aug 2023 00:32:27 +0000
-Message-ID: <247271.rc1285137977@nixpkgs.nixlore.dev>
-In-Reply-To: <247271.rc1285132262@nixpkgs.nixlore.dev>
-References: <247271@nixpkgs.nixlore.dev> <247271.rc1285132262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 1.2.0 -> 1.2.1
+Date: Sun, 06 Aug 2023 00:36:56 +0000
+Message-ID: <247344.c1666656182@nixpkgs.nixlore.dev>
+In-Reply-To: <247344@nixpkgs.nixlore.dev>
+References: <247344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247271#discussion_r1285137977
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247344#issuecomment-1666656182
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/teavpn2/nix.patch b/pkgs/tools/networking/teavpn2/nix.patch
-> @@ -0,0 +1,14 @@
-> [...]
-> ++++ b/src/teavpn2/net/linux/iface.c
-> +@@ -327,7 +327,8 @@ static __cold __always_inline const char *find_ip_cmd(void)
-> + 		"/usr/sbin/ip",
-> + 		"/usr/local/bin/ip",
-> + 		"/usr/local/sbin/ip",
-> +-		"/data/data/com.termux/files/usr/bin/ip"
-> ++	    "/data/data/com.termux/files/usr/bin/ip",
-> ++       "/run/current-system/sw/bin/ip"
+> > maybe also cherry-pick that here?
+> 
+> I think nixd 1.2.1 already includes that fix [nix-community/nixd@c4f71ee](https://github.com/nix-community/nixd/commit/c4f71ee237124c41313e9c13a1b2c033ed26f70c)
 
-done
+Yes, but only for meson.build files, the packaging script here (nixpkgs) is not updated.
+
+https://github.com/nix-community/nixd/blob/2be338120c103794d5e62c50b55a0b86f12a1578/default.nix#L48
