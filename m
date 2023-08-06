@@ -1,37 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] plasma5Packages.accounts-qt: fixup a hack that broke
-Date: Sun, 06 Aug 2023 19:34:19 +0000
-Message-ID: <247567.patch.c706309a9ff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] Merge #246272: python3.pkgs.pygit2: drop libgit2 patches
+Date: Sun, 06 Aug 2023 19:34:20 +0000
+Message-ID: <247567.patch.b4432a8b7d2c@nixpkgs.nixlore.dev>
 In-Reply-To: <247567@nixpkgs.nixlore.dev>
 References: <247567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/c706309a9ff4e38d3a7cc7182133f2d44d2a2f52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/b4432a8b7d2cc59d9f0b5d1c96c03b89eaa0cefb
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/229681745/nixlog/2/tail
-For context see commits 91e2f185c0 and f1d5f9766ee8.
----
- pkgs/development/libraries/accounts-qt/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/accounts-qt/default.nix b/pkgs/development/libraries/accounts-qt/default.nix
-index dcfe4a4ef27b..2b5baebf10dc 100644
---- a/pkgs/development/libraries/accounts-qt/default.nix
-+++ b/pkgs/development/libraries/accounts-qt/default.nix
-@@ -14,8 +14,10 @@ mkDerivation rec {
-   propagatedBuildInputs = [ glib libaccounts-glib ];
-   nativeBuildInputs = [ doxygen pkg-config qmake ];
- 
--  # Hack to avoid TMPDIR in RPATHs.
--  preFixup = ''rm -rf "$(pwd)" '';
-+  # remove forbidden reference to $TMPDIR
-+  preFixup = ''
-+    patchelf --shrink-rpath --allowed-rpath-prefixes "/nix/store" "$out"/bin/*
-+  '';
- 
-   meta = with lib; {
-     description = "Qt library for accessing the online accounts database";
+[nixlore: commit b4432a8b7d2cc59d9f0b5d1c96c03b89eaa0cefb is a merge and has no patch of its own.]
