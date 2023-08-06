@@ -1,19 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] installShellFiles: ensure shell completion has more than 256 bytes
-Date: Sun, 06 Aug 2023 16:37:18 +0000
-Message-ID: <247099.c1666914554@nixpkgs.nixlore.dev>
-In-Reply-To: <247099@nixpkgs.nixlore.dev>
-References: <247099@nixpkgs.nixlore.dev>
+Subject: Re: Timeshift can't create an rsync snapshot. Always 0% progress
+Date: Sun, 06 Aug 2023 16:41:37 +0000
+Message-ID: <247092.c1666915710@nixpkgs.nixlore.dev>
+In-Reply-To: <247092@nixpkgs.nixlore.dev>
+References: <247092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247099#issuecomment-1666914554
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247092#issuecomment-1666915710
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/NixOS/nixpkgs/assets/15693688/79c40645-09bd-4b2e-bcfc-0e9f646f793b)
+BTW, when inspecting how a NixOS test for Timeshift should be like, I notice that the PATH is hard-coded to FHS ones in the `/etc/cron.d/timeshift-hourly` crontab.
 
-can't nixpkgs-review it
+```crontab
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=""
 
-it's not going to fit
+0 * * * * root timeshift --check --scripted
+```
+
+This apparently won't work unless the user is on a FHS distro (say Debian) with FHS-installed Timeshift.
+
+I wonder how we should change it so it works before and after updates?
