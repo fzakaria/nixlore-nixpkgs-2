@@ -1,45 +1,38 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libdovi: use rust.envVars for cargo-c
-Date: Sun, 06 Aug 2023 03:28:26 +0000
-Message-ID: <247442.patch.d5355dd3a092@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libimagequant: use rust.envVars for cargo-c
+Date: Sun, 06 Aug 2023 03:28:27 +0000
+Message-ID: <247442.patch.2d7807fbaffa@nixpkgs.nixlore.dev>
 In-Reply-To: <247442@nixpkgs.nixlore.dev>
 References: <247442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247442/commits/d5355dd3a09216de4e270f2ade225aa6b0f2e1bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247442/commits/2d7807fbaffa347ce2d896b1b7c73c041b32574a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdovi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libimagequant/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdovi/default.nix b/pkgs/development/libraries/libdovi/default.nix
-index e8b4bbc88bf3..cf1a9a561f37 100644
---- a/pkgs/development/libraries/libdovi/default.nix
-+++ b/pkgs/development/libraries/libdovi/default.nix
-@@ -28,19 +28,19 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/development/libraries/libimagequant/default.nix b/pkgs/development/libraries/libimagequant/default.nix
+index 9041b373edff..5792170b9f09 100644
+--- a/pkgs/development/libraries/libimagequant/default.nix
++++ b/pkgs/development/libraries/libimagequant/default.nix
+@@ -26,13 +26,13 @@ rustPlatform.buildRustPackage rec {
  
-   buildPhase = ''
-     runHook preBuild
--    cargo cbuild -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-+    ${rust.envVars.setEnv} cargo cbuild -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-     runHook postBuild
+   postBuild = ''
+     pushd imagequant-sys
+-    cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
++    ${rust.envVars.setEnv} cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+     popd
    '';
  
-   installPhase = ''
-     runHook preInstall
--    cargo cinstall -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-+    ${rust.envVars.setEnv} cargo cinstall -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-     runHook postInstall
-   '';
- 
-   checkPhase = ''
-     runHook preCheck
--    cargo ctest -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-+    ${rust.envVars.setEnv} cargo ctest -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-     runHook postCheck
+   postInstall = ''
+     pushd imagequant-sys
+-    cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
++    ${rust.envVars.setEnv} cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+     popd
    '';
  
