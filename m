@@ -1,21 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixVersions.stable: 2.15 -> 2.17
-Date: Sun, 06 Aug 2023 23:29:50 +0000
-Message-ID: <247475.c1667003748@nixpkgs.nixlore.dev>
-In-Reply-To: <247475@nixpkgs.nixlore.dev>
-References: <247475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nixosSystem: Remove deprecated arguments, deprecate pkgs argument, and add errors to specialArgs
+Date: Sun, 06 Aug 2023 23:30:44 +0000
+Message-ID: <247448.c1667003947@nixpkgs.nixlore.dev>
+In-Reply-To: <247448@nixpkgs.nixlore.dev>
+References: <247448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247475#issuecomment-1667003748
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247448#issuecomment-1667003947
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> briefly checked:
-
-Sorry, I was pinging you for `nil` as you're listed as a maintainer.
-
-> nurl - ... nix can be unpinned
-
-Okay.
+TODO: add documentation
