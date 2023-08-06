@@ -1,33 +1,30 @@
-From: "ic4-y" <ic4-y@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vscode/vscodium: Random crashes
-Date: Sun, 06 Aug 2023 14:57:46 +0000
-Message-ID: <237978.c1666887288@nixpkgs.nixlore.dev>
+Date: Sun, 06 Aug 2023 21:25:12 +0000
+Message-ID: <237978.c1666971174@nixpkgs.nixlore.dev>
 In-Reply-To: <237978@nixpkgs.nixlore.dev>
 References: <237978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1666887288
-X-GitHub-Login: ic4-y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1666971174
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone is interested, I decided to pass the flag for disabling the gpu directly to the package and override its attribute set.
+@icodeforyou-dot-net's solution didn't solve my issue but showed me a way to improve one for my case and avoid duplicate desktop-files as well:
 
-This assumes that passing `--disable-gpu`  to `code` solves the issue for you.
-
-```nix
-let
-  vscode-override = with pkgs; (vscode.overrideAttrs
-    (oldAttrs: rec {
-      preFixup = oldAttrs.preFixup + ''
-      
-        gappsWrapperArgs+=(
-          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--disable-gpu}}"
-        )
-      '';
-    }));
-in
+```
+      (self: super: {
+        vscodium = super.vscodium.overrideAttrs (_: {
+          preFixup = ''
+            gappsWrapperArgs+=(
+              # Add gio to PATH so that moving files to the trash works when not using a desktop environment
+              --prefix PATH : ${super.glib.bin}/bin
+            )
+          '';
+        });
+      })
 ```
 
-Not sure this will work for everyone and I hope I didn't break anything in monkeypatching this in this way, but it starts again even when I click on the desktop icon in Gnome now. Which is nice :smile:
+You need to check if something breaks on update if preFixup changed as it is overwritten not appended.
