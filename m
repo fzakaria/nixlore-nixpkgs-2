@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitch-tui: 2.4.0 -> 2.4.1
-Date: Sun, 06 Aug 2023 21:33:23 +0000
-Message-ID: <247584.patch.e25bd6ca099b@nixpkgs.nixlore.dev>
-In-Reply-To: <247584@nixpkgs.nixlore.dev>
-References: <247584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] chromium: 115.0.5790.110 -> 115.0.5790.170
+Date: Sun, 06 Aug 2023 21:35:30 +0000
+Message-ID: <247561.merged.1691357730@nixpkgs.nixlore.dev>
+In-Reply-To: <247561@nixpkgs.nixlore.dev>
+References: <247561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247584/commits/e25bd6ca099b84946d65b973925861ae65061bfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247561
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/twitch-tui/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
-index 87d68ac5aae6..030274f21e51 100644
---- a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "twitch-tui";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "Xithrius";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-giD26vFR+KRcPwNlZD23Km9AYS5iYUlBfhIiMpScIiE=";
-+    hash = "sha256-+dKS9lp5M8vh0V4VGyWAozozdsyCPpCZR4CQK5s51Ds=";
-   };
- 
--  cargoHash = "sha256-wUw11toTHtm/opa8TBIcbPK/pjOZZCUieeIXCdn4oto=";
-+  cargoHash = "sha256-CzrOsLUTfZ2uEIj/AHFmdfZniwlQ6fIkL2pbBHF8YkU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Merged into release-23.05 as 52f2e2b9a5fc5cf112ca8a321c9c70647f7a65eb.
