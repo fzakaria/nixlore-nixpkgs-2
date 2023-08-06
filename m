@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.systems.examples: use four component triples for embedded
-Date: Sun, 06 Aug 2023 15:50:23 +0000
-Message-ID: <247490.c1666902343@nixpkgs.nixlore.dev>
-In-Reply-To: <247490@nixpkgs.nixlore.dev>
-References: <247490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hostmux: init at 1.4.0
+Date: Sun, 06 Aug 2023 15:50:39 +0000
+Message-ID: <247328.rc1285235405@nixpkgs.nixlore.dev>
+In-Reply-To: <247328.rc1285223793@nixpkgs.nixlore.dev>
+References: <247328@nixpkgs.nixlore.dev> <247328.rc1285223793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247490#issuecomment-1666902343
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247328#discussion_r1285235405
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yay! I had no idea whether more changes (e.g. to GCC) would be needed.
+> diff --git a/pkgs/tools/misc/hostmux/default.nix b/pkgs/tools/misc/hostmux/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    substituteInPlace hostmux \
+> +      --replace "SSH_CMD=ssh" "SSH_CMD=${openssh}/bin/ssh" \
+> +      --replace "tmux -2" "${tmux}/bin/tmux -2" \
+> +      --replace "tmux split-window" "${tmux}/bin/tmux split-window" \
+> +      --replace "tmux select-layout" "${tmux}/bin/tmux select-layout" \
+> +      --replace "tmux show-window-option" "${tmux}/bin/tmux show-window-option" \
+> +      --replace "tmux set-window-option" "${tmux}/bin/tmux set-window-option" \
+> +      --replace "tmux send-keys" "${tmux}/bin/tmux send-keys"
+
+Thanks I didn't spot this!
