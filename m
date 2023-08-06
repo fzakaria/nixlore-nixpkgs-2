@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djvulibre: fix build with clang 16
-Date: Sat, 05 Aug 2023 23:08:20 +0000
-Message-ID: <242094.merged.1691276900@nixpkgs.nixlore.dev>
-In-Reply-To: <242094@nixpkgs.nixlore.dev>
-References: <242094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: init at 6.61.0
+Date: Sun, 06 Aug 2023 07:46:31 +0000
+Message-ID: <242065.rc1285169855@nixpkgs.nixlore.dev>
+In-Reply-To: <242065@nixpkgs.nixlore.dev>
+References: <242065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242065#discussion_r1285169855
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8fb2569929130c3513a546a44ed05ebd188af644.
+> diff --git a/pkgs/tools/misc/alttab-macos/default.nix b/pkgs/tools/misc/alttab-macos/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  pname = "alttab-macos";
+> +  version = "6.61.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/lwouis/alt-tab-macos/releases/download/v${finalAttrs.version}/AltTab-${finalAttrs.version}.zip";
+> +    sha256 = "0r871qzkpi6rwk1531r7maxagq8ikg8dv7flpidfx6ljaxhrxfbj";
+> +  };
+> +  dontUnpack = true;
+
+```suggestion
+  sourceRoot = ".";
+```
