@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: fix x86_64-darwin build
-Date: Sun, 06 Aug 2023 14:39:15 +0000
-Message-ID: <247486.merged.1691332755@nixpkgs.nixlore.dev>
-In-Reply-To: <247486@nixpkgs.nixlore.dev>
-References: <247486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: 0.25.3 -> 0.26.0
+Date: Sun, 06 Aug 2023 14:40:19 +0000
+Message-ID: <247423.merged.1691332819@nixpkgs.nixlore.dev>
+In-Reply-To: <247423@nixpkgs.nixlore.dev>
+References: <247423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247486
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247423
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1edd8028491105bce0935f305cb3ddfaa40b1b3.
+Merged into master as 7bd7eb27fcb37fe044c95a2bb524c1b5a7f444c2.
