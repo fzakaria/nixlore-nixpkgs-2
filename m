@@ -1,27 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostmux: init at 1.4.0
-Date: Sun, 06 Aug 2023 15:50:39 +0000
-Message-ID: <247328.rc1285235405@nixpkgs.nixlore.dev>
-In-Reply-To: <247328.rc1285223793@nixpkgs.nixlore.dev>
-References: <247328@nixpkgs.nixlore.dev> <247328.rc1285223793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuba: 0.4.0 -> 0.4.1
+Date: Sun, 06 Aug 2023 15:51:52 +0000
+Message-ID: <247517.r1564171656@nixpkgs.nixlore.dev>
+In-Reply-To: <247517@nixpkgs.nixlore.dev>
+References: <247517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247328#discussion_r1285235405
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247517#pullrequestreview-1564171656
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hostmux/default.nix b/pkgs/tools/misc/hostmux/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    substituteInPlace hostmux \
-> +      --replace "SSH_CMD=ssh" "SSH_CMD=${openssh}/bin/ssh" \
-> +      --replace "tmux -2" "${tmux}/bin/tmux -2" \
-> +      --replace "tmux split-window" "${tmux}/bin/tmux split-window" \
-> +      --replace "tmux select-layout" "${tmux}/bin/tmux select-layout" \
-> +      --replace "tmux show-window-option" "${tmux}/bin/tmux show-window-option" \
-> +      --replace "tmux set-window-option" "${tmux}/bin/tmux set-window-option" \
-> +      --replace "tmux send-keys" "${tmux}/bin/tmux send-keys"
+Approved.
 
-Thanks I didn't spot this!
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
