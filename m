@@ -1,17 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "peterbecich" <peterbecich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-contrib: switch source to new separate repo
-Date: Sun, 06 Aug 2023 21:13:28 +0000
-Message-ID: <247578.r1564209412@nixpkgs.nixlore.dev>
-In-Reply-To: <247578@nixpkgs.nixlore.dev>
-References: <247578@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Haskell package `text-iso8601`
+Date: Sun, 06 Aug 2023 21:14:35 +0000
+Message-ID: <247572.c1666969330@nixpkgs.nixlore.dev>
+In-Reply-To: <247572@nixpkgs.nixlore.dev>
+References: <247572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247578#pullrequestreview-1564209412
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247572#issuecomment-1666969330
+X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SebTM <SebTM@users.noreply.github.com>
+Found on the `haskell-updates` branch
