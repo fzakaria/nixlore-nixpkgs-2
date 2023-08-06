@@ -1,38 +1,56 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.pydeck: 0.7.1 -> 0.8.0
-Date: Sun, 06 Aug 2023 13:12:26 +0000
-Message-ID: <247508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.pydeck: 0.7.1 -> 0.8.0
+Date: Sun, 06 Aug 2023 13:12:27 +0000
+Message-ID: <247508.patch.ef47fc0055f3@nixpkgs.nixlore.dev>
+In-Reply-To: <247508@nixpkgs.nixlore.dev>
+References: <247508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247508/commits/ef47fc0055f3199acabcd0980ee41d3be82a8231
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247508
-base-commit: bcb02bd1a55d589a813013c9f30d5ae33ee4c09e
+ pkgs/development/python-modules/pydeck/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydeck/default.nix b/pkgs/development/python-modules/pydeck/default.nix
+index 1a0e86e5f47a..626158811bf1 100644
+--- a/pkgs/development/python-modules/pydeck/default.nix
++++ b/pkgs/development/python-modules/pydeck/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , ipykernel
+ , ipywidgets
+ , pythonOlder
+@@ -14,23 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pydeck";
+-  version = "0.7.1";
++  version = "0.8.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  patches = [
+-    # fixes build with latest setuptools
+-    (fetchpatch {
+-      url = "https://github.com/visgl/deck.gl/commit/9e68f73b28aa3bf0f2a887a4d8ccd2dc35677039.patch";
+-      hash = "sha256-YVVoVbVdY5nV+17OwYIs9AwKGyzgKZHi655f4BLcdMU=";
+-      stripLen = 2;
+-    })
+-  ];
+-
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "907601c99f7510e16d27d7cb62bfa145216d166a2b5c9c50cfe2b65b032ebd2e";
++    hash = "sha256-B+3egz98/O9nSRJDURlap9zSRmPUkJ/XiY29C2+8Aew=";
+   };
+ 
+   pythonImportsCheck = [ "pydeck" ];
