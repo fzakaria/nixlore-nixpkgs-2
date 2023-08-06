@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig_0_11: init
-Date: Sun, 06 Aug 2023 02:14:04 +0000
-Message-ID: <247259.merged.1691288044@nixpkgs.nixlore.dev>
-In-Reply-To: <247259@nixpkgs.nixlore.dev>
-References: <247259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-catwalk: unpin pillow dependency
+Date: Sun, 06 Aug 2023 02:22:26 +0000
+Message-ID: <247369.r1564047717@nixpkgs.nixlore.dev>
+In-Reply-To: <247369@nixpkgs.nixlore.dev>
+References: <247369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247259
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247369#pullrequestreview-1564047717
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b74f1205cf227872bbe7fd130ab752b1770d8b6.
+Approved.
+
+Reviewed-by: ryanccn <ryanccn@users.noreply.github.com>
