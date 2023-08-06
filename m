@@ -1,70 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pygccxml: add format
-Date: Sun, 06 Aug 2023 01:19:57 +0000
-Message-ID: <247429.patch.124a6ef9b085@nixpkgs.nixlore.dev>
-In-Reply-To: <247429@nixpkgs.nixlore.dev>
-References: <247429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] gst_all_1.gst-plugins-good: add temporary patch for qt5
+Date: Sun, 06 Aug 2023 01:21:03 +0000
+Message-ID: <247430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247429/commits/124a6ef9b085494fc643af3cfe497759ed6ddb54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247430
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
-- add changelog to meta
----
- .../python-modules/pygccxml/default.nix       | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pygccxml/default.nix b/pkgs/development/python-modules/pygccxml/default.nix
-index 304e588b8807..f4f842852b0c 100644
---- a/pkgs/development/python-modules/pygccxml/default.nix
-+++ b/pkgs/development/python-modules/pygccxml/default.nix
-@@ -1,25 +1,38 @@
--{ lib, castxml, fetchFromGitHub, buildPythonPackage,
--llvmPackages }:
-+{ lib
-+, castxml
-+, fetchFromGitHub
-+, buildPythonPackage
-+, llvmPackages
-+, pythonOlder
-+}:
-+
- buildPythonPackage rec {
-   pname = "pygccxml";
-   version = "2.3.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
--    owner  = "gccxml";
--    repo   = "pygccxml";
-+    owner = "gccxml";
-+    repo = "pygccxml";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-+cmp41iWbkUSLNFLvEPHocpTQAX2CpD8HMXLIYcy+8k=";
-+    hash = "sha256-+cmp41iWbkUSLNFLvEPHocpTQAX2CpD8HMXLIYcy+8k=";
-   };
- 
--  buildInputs = [ castxml llvmPackages.libcxxStdenv];
-+  buildInputs = [
-+    castxml
-+    llvmPackages.libcxxStdenv
-+  ];
- 
-   # running the suite is hard, needs to generate xml_generator.cfg
-   # but the format doesn't accept -isystem directives
-   doCheck = false;
- 
-   meta = with lib; {
--    homepage = "https://github.com/gccxml/pygccxml";
-     description = "Python package for easy C++ declarations navigation";
-+    homepage = "https://github.com/gccxml/pygccxml";
-+    changelog = "https://github.com/CastXML/pygccxml/blob/v${version}/CHANGELOG.md";
-     license = licenses.boost;
-     maintainers = with maintainers; [ teto ];
-   };
+Follow-up to #245736
+
+Pulls in upstream MR https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/5083
+
+Should fix https://github.com/NixOS/nixpkgs/pull/245736#issuecomment-1666548020
+
+Staging-next-23.05 change is in #247432
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247430
+base-commit: d1bc24643dd51642b30f7bdf7605990f66174bb8
