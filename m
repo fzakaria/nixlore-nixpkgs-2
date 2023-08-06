@@ -1,28 +1,28 @@
 From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] llvm_6: fix improper prefix usage
-Date: Sun, 06 Aug 2023 07:30:43 +0000
-Message-ID: <247474.patch.95cca05599fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] llvm_7: fix improper prefix usage
+Date: Sun, 06 Aug 2023 07:30:44 +0000
+Message-ID: <247474.patch.56e573053ca7@nixpkgs.nixlore.dev>
 In-Reply-To: <247474@nixpkgs.nixlore.dev>
 References: <247474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474/commits/95cca05599fab876313e09d3d36fb1b59d3c5e2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474/commits/56e573053ca7cf513025eeb9b1b118a5384e9116
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/6/llvm/default.nix         |  2 +-
- .../llvm/6/llvm/gnu-install-dirs-polly.patch  |  4 +--
- .../llvm/6/llvm/gnu-install-dirs.patch        | 26 +++++++++++++------
+ .../compilers/llvm/7/llvm/default.nix         |  2 +-
+ .../llvm/7/llvm/gnu-install-dirs-polly.patch  |  4 +--
+ .../llvm/7/llvm/gnu-install-dirs.patch        | 26 +++++++++++++------
  3 files changed, 21 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/6/llvm/default.nix b/pkgs/development/compilers/llvm/6/llvm/default.nix
-index 1c75660c20f5..01996ac1af46 100644
---- a/pkgs/development/compilers/llvm/6/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/6/llvm/default.nix
-@@ -243,7 +243,7 @@ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/llvm/7/llvm/default.nix b/pkgs/development/compilers/llvm/7/llvm/default.nix
+index 7bfaef7d00b0..0f0a0ca48c28 100644
+--- a/pkgs/development/compilers/llvm/7/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/7/llvm/default.nix
+@@ -261,7 +261,7 @@ in stdenv.mkDerivation (rec {
        --replace "\''${_IMPORT_PREFIX}/lib/lib" "$lib/lib/lib" \
        --replace "$out/bin/llvm-config" "$dev/bin/llvm-config"
      substituteInPlace "$dev/lib/cmake/llvm/LLVMConfig.cmake" \
@@ -31,10 +31,10 @@ index 1c75660c20f5..01996ac1af46 100644
    ''
    + optionalString (stdenv.isDarwin && enableSharedLibraries) ''
      ${lib.concatMapStringsSep "\n" (v: ''
-diff --git a/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs-polly.patch b/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs-polly.patch
-index b4fda24a55f3..5dd3af3a0696 100644
---- a/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs-polly.patch
-+++ b/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs-polly.patch
+diff --git a/pkgs/development/compilers/llvm/7/llvm/gnu-install-dirs-polly.patch b/pkgs/development/compilers/llvm/7/llvm/gnu-install-dirs-polly.patch
+index 0b2d3b79e41f..ae5fa22cf5eb 100644
+--- a/pkgs/development/compilers/llvm/7/llvm/gnu-install-dirs-polly.patch
++++ b/pkgs/development/compilers/llvm/7/llvm/gnu-install-dirs-polly.patch
 @@ -50,8 +50,8 @@ index 969292cd6b00..d7aea77bdd20 100644
     set(POLLY_CONFIG_INCLUDE_DIRS
  -    "${POLLY_INSTALL_PREFIX}/include"
@@ -46,16 +46,16 @@ index b4fda24a55f3..5dd3af3a0696 100644
       )
   else()
     set(POLLY_CONFIG_INCLUDE_DIRS
-diff --git a/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs.patch
-index 987f97210fb8..e4777cd56a1e 100644
---- a/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs.patch
-+++ b/pkgs/development/compilers/llvm/6/llvm/gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/llvm/7/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/7/llvm/gnu-install-dirs.patch
+index 7e7921e49ab0..093890a01457 100644
+--- a/pkgs/development/compilers/llvm/7/llvm/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/7/llvm/gnu-install-dirs.patch
 @@ -182,27 +182,37 @@ index 22e3dcb776aa..ba77b9c195e2 100644
   
           # '/.' indicates: copy the contents of the directory directly into
  diff --git a/cmake/modules/CMakeLists.txt b/cmake/modules/CMakeLists.txt
--index 6074e8358594..9d0be6c2ced5 100644
-+index 6074e8358594..5a89fa74410c 100644
+-index 6c316a2f04fb..129c0995059c 100644
++index 6c316a2f04fb..81e4d306d6c2 100644
  --- a/cmake/modules/CMakeLists.txt
  +++ b/cmake/modules/CMakeLists.txt
 -@@ -1,4 +1,4 @@
@@ -68,9 +68,9 @@ index 987f97210fb8..e4777cd56a1e 100644
 ++set(llvm_cmake_builddir "${LLVM_BINARY_DIR}/${llvm_install_package_dir_suffix}")
   
   # First for users who use an installed LLVM, create the LLVMExports.cmake file.
--@@ -84,11 +84,11 @@ foreach(p ${_count})
+-@@ -90,11 +90,11 @@ foreach(p ${_count})
 + set(LLVM_EXPORTS_FILE ${llvm_cmake_builddir}/LLVMExports.cmake)
-+@@ -79,16 +80,16 @@ set(LLVM_CONFIG_CODE "
++@@ -85,16 +86,16 @@ set(LLVM_CONFIG_CODE "
 + get_filename_component(LLVM_INSTALL_PREFIX \"\${CMAKE_CURRENT_LIST_FILE}\" PATH)")
 + # Construct the proper number of get_filename_component(... PATH)
 + # calls to compute the installation prefix.
