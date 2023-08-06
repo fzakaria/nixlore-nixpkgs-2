@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cohere: 4.9.0 -> 4.16.0
-Date: Sun, 06 Aug 2023 15:04:22 +0000
-Message-ID: <244384.merged.1691334262@nixpkgs.nixlore.dev>
-In-Reply-To: <244384@nixpkgs.nixlore.dev>
-References: <244384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jami: 20230323.0 -> 20230619.1
+Date: Sun, 06 Aug 2023 17:10:28 +0000
+Message-ID: <244490.c1666923811@nixpkgs.nixlore.dev>
+In-Reply-To: <244490@nixpkgs.nixlore.dev>
+References: <244490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244384
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244490#issuecomment-1666923811
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 596754d26571b31ec2312dd1309fd329ce25c803.
+- https://github.com/NixOS/nixpkgs/pull/247549
