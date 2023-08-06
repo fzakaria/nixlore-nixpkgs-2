@@ -1,40 +1,85 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] risor: init at 0.10.0
-Date: Sun, 06 Aug 2023 20:58:11 +0000
-Message-ID: <247577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] risor: init at 0.10.0
+Date: Sun, 06 Aug 2023 20:58:12 +0000
+Message-ID: <247577.patch.d6286a668482@nixpkgs.nixlore.dev>
+In-Reply-To: <247577@nixpkgs.nixlore.dev>
+References: <247577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247577/commits/d6286a6684820830294d862397dbcea22c84e7cf
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/risor-io/risor
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247577
-base-commit: 7a49ac268403ce92086ed7ab8d81209032aa0a5f
+ .../interpreters/risor/default.nix            | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/interpreters/risor/default.nix
+
+diff --git a/pkgs/development/interpreters/risor/default.nix b/pkgs/development/interpreters/risor/default.nix
+new file mode 100644
+index 000000000000..65a2d251a75a
+--- /dev/null
++++ b/pkgs/development/interpreters/risor/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, testers
++, risor
++}:
++
++buildGoModule rec {
++  pname = "risor";
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "risor-io";
++    repo = "risor";
++    rev = "v${version}";
++    hash = "sha256-CnwejQ6e08AaUshfieXbQx05G6ZoF6vDlrtai3qxrxo=";
++  };
++
++  vendorHash = "sha256-diAbQwnlhMm43ZlLKq3llMl9mO3sIkc80aCI5UDn7F4=";
++
++  subPackages = [
++    "cmd/..."
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.version=${version}"
++  ];
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = risor;
++      command = "risor version";
++    };
++  };
++
++  meta = with lib; {
++    description = "Fast and flexible scripting for Go developers and DevOps";
++    homepage = "https://github.com/risor-io/risor";
++    changelog = "https://github.com/risor-io/risor/releases/tag/${src.rev}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f322beb3aa6..5e5a7b8f3eb7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12350,6 +12350,8 @@ with pkgs;
+ 
+   richgo = callPackage ../development/tools/richgo {  };
+ 
++  risor = callPackage ../development/interpreters/risor { };
++
+   rlci = callPackage ../development/interpreters/rlci { };
+ 
+   rs = callPackage ../tools/text/rs { };
