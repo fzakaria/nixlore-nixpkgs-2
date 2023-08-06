@@ -1,26 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] turso-cli: init at 0.79.0
-Date: Sun, 06 Aug 2023 06:48:32 +0000
-Message-ID: <247244.rc1285161345@nixpkgs.nixlore.dev>
-In-Reply-To: <247244.patch.0f41df557280@nixpkgs.nixlore.dev>
-References: <247244@nixpkgs.nixlore.dev> <247244.patch.0f41df557280@nixpkgs.nixlore.dev>
+Date: Sun, 06 Aug 2023 06:48:50 +0000
+Message-ID: <247244.rc1285161387@nixpkgs.nixlore.dev>
+In-Reply-To: <247244.patch.308ee3ada565@nixpkgs.nixlore.dev>
+References: <247244@nixpkgs.nixlore.dev> <247244.patch.308ee3ada565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247244#discussion_r1285161345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247244#discussion_r1285161387
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -18714,6 +18714,12 @@
->      github = "zeri42";
->      githubId = 68825133;
->    };
-> +  zestsystem = {
-> +     name = "Mike Yim";
-> +     email = "mk337337@gmail.com";
-> +     github = "zestsystem";
-> +     githubId = 39456023;
+> diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "turso-cli";
+> +    rev = "v${version}";
+> +    hash = "sha256-5ucStAFe3lZgnGMI0fRw1E4T60+9nglNbZnzrjRmRgk=";
+> +  };
+> +
+> +  vendorHash = "sha256-+F9I6+f7Sm5qhBAoXCMKjV/jFY0fyVIk0NKBQNNI+qM=";
+> +
+> +  doCheck = false;
 
-Keep these attributes sorted alphabetically.
+Why the tests are disabled?
