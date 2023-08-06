@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jupyter-all: init a package to build all Jupyter kernels
-Date: Sun, 06 Aug 2023 01:23:36 +0000
-Message-ID: <247428.c1666666857@nixpkgs.nixlore.dev>
-In-Reply-To: <247428@nixpkgs.nixlore.dev>
-References: <247428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] gst_all_1.gst-plugins-good: add temporary patch for qt5
+Date: Sun, 06 Aug 2023 01:25:03 +0000
+Message-ID: <247430.c1666667218@nixpkgs.nixlore.dev>
+In-Reply-To: <247430@nixpkgs.nixlore.dev>
+References: <247430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247428#issuecomment-1666666857
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247430#issuecomment-1666667218
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2500
+@ofborg build qgroundcontrol nheko
