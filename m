@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llpp fails to build
-Date: Thu, 27 Jul 2023 11:31:19 +0000
-Message-ID: <188525.closed.1690457479@nixpkgs.nixlore.dev>
-In-Reply-To: <188525@nixpkgs.nixlore.dev>
-References: <188525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] guile-fibers: improve build
+Date: Sun, 06 Aug 2023 15:05:46 +0000
+Message-ID: <188250.c1666889765@nixpkgs.nixlore.dev>
+In-Reply-To: <188250@nixpkgs.nixlore.dev>
+References: <188250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188525
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188250#issuecomment-1666889765
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed by #247510.
