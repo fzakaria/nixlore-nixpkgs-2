@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs-review: 2.9.3 -> 2.10.0
-Date: Sun, 06 Aug 2023 15:33:15 +0000
-Message-ID: <247534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-review: 2.9.3 -> 2.10.0
+Date: Sun, 06 Aug 2023 15:33:16 +0000
+Message-ID: <247534.patch.3555054614df@nixpkgs.nixlore.dev>
+In-Reply-To: <247534@nixpkgs.nixlore.dev>
+References: <247534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247534/commits/3555054614dfa8994557d45b495ebc461fccb7ce
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,69 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Mic92/nixpkgs-review/compare/2.9.3...2.10.0
 
 Changelog: https://github.com/Mic92/nixpkgs-review/releases/tag/2.10.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247534
-base-commit: 4ba880f50c0199314d78b1f5ba8c421ad8132118
+ .../nixpkgs-review/default.nix                | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
+index bd5e31ff6b1a..5899c491ef3e 100644
+--- a/pkgs/tools/package-management/nixpkgs-review/default.nix
++++ b/pkgs/tools/package-management/nixpkgs-review/default.nix
+@@ -2,27 +2,39 @@
+ , python3
+ , fetchFromGitHub
+ 
++, installShellFiles
+ , bubblewrap
+ , nix-output-monitor
+ , cacert
+ , git
+ , nix
+ 
++, withAutocomplete ? true
+ , withSandboxSupport ? false
+ , withNom ? false
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nixpkgs-review";
+-  version = "2.9.3";
++  version = "2.10.0";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "nixpkgs-review";
+     rev = version;
+-    sha256 = "sha256-Pcyhrw6oR+tLf/qgLnb7qx3003ldv3KuDVg6QsEhQp0=";
++    hash = "sha256-uMcTwRmELk/vFI7vU4+UUvBDhlF+gVgohIXE0Sm1/d8=";
+   };
+ 
++  nativeBuildInputs = [
++    installShellFiles
++    python3.pkgs.setuptools
++  ] ++ lib.optionals withAutocomplete [
++    python3.pkgs.argcomplete
++  ];
++
++  propagatedBuildInputs = [ python3.pkgs.argcomplete ];
++
+   makeWrapperArgs =
+     let
+       binPath = [ nix git ]
+@@ -38,6 +50,15 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   doCheck = false;
+ 
++  postInstall = lib.optionalString withAutocomplete ''
++    for cmd in nix-review nixpkgs-review; do
++      installShellCompletion --cmd $cmd \
++        --bash <(register-python-argcomplete $out/bin/$cmd) \
++        --fish <(register-python-argcomplete $out/bin/$cmd -s fish) \
++        --zsh <(register-python-argcomplete $out/bin/$cmd -s zsh)
++    done
++  '';
++
+   meta = with lib; {
+     description = "Review pull-requests on https://github.com/NixOS/nixpkgs";
+     homepage = "https://github.com/Mic92/nixpkgs-review";
