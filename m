@@ -1,42 +1,93 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Alexis Praga" <alexis.praga@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spip: init at unstable-2023-04-19
-Date: Sun, 06 Aug 2023 07:44:16 +0000
-Message-ID: <247476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spip: unstable 2023-04-19
+Date: Sun, 06 Aug 2023 07:44:17 +0000
+Message-ID: <247476.patch.829d529c7caf@nixpkgs.nixlore.dev>
+In-Reply-To: <247476@nixpkgs.nixlore.dev>
+References: <247476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247476/commits/829d529c7caf3d6a3bd853e570de6bb71c7547a7
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-A genomic tool to compute splice preductions, used in germline analysis. This tool is quite popular, open-source and with few dependencies.
-
-Website: https://github.com/raphaelleman/SPiP
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A genomic tool to compute splice preductions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247476
-base-commit: 8301203f6f6ac00fdc6d95c161a116956e1f1fc1
+ pkgs/by-name/sp/spip/package.nix | 67 ++++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spip/package.nix
+
+diff --git a/pkgs/by-name/sp/spip/package.nix b/pkgs/by-name/sp/spip/package.nix
+new file mode 100644
+index 000000000000..9f99a9e438e0
+--- /dev/null
++++ b/pkgs/by-name/sp/spip/package.nix
+@@ -0,0 +1,67 @@
++{
++ fetchFromGitHub,
++ fetchurl,
++ lib,
++ makeWrapper,
++ rPackages,
++ rWrapper,
++ stdenv
++}:
++
++let
++  my-r-packages = rWrapper.override{packages = with rPackages; [
++    foreach
++    doParallel
++    randomForest
++  ];};
++  transcriptome-url = "https://kumisystems.dl.sourceforge.net/project/splicing-prediction-pipeline/transcriptome/";
++
++  transcriptome19 = fetchurl {
++    url = transcriptome-url + "/transcriptome_hg19.RData";
++    sha256 = "sha256-E8UmHoNoySSIde+TRE6bxVP0PrccpKDvIHBGCvWnYOw=";
++  };
++
++  transcriptome38 = fetchurl {
++    url = transcriptome-url + "/transcriptome_hg38.RData";
++    sha256 = "sha256-mQMMZVN1byXMYjFoRdezmoZtnhUur2CHOP/j/pmw8as=";
++  };
++
++in
++
++stdenv.mkDerivation {
++  pname = "spip";
++  version = "unstable-2023-04-19";
++
++  src = fetchFromGitHub {
++    owner = "raphaelleman";
++    repo = "SPiP";
++    rev = "cae95fe0ee7a2602630b7a4eacbf7cfa0e1763f0";
++    sha256 = "sha256-/CufUaQYnsdo8Rij/24JmixPgMi7o1CApLxeTneWAVc=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInput = [ my-r-packages ];
++
++  installPhase =''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp SPiPv2.1_main.r $out/
++    cp -r RefFiles $out/
++    ln -s ${transcriptome19} $out/RefFiles/transcriptome_hg19.RData
++    ln -s ${transcriptome38} $out/RefFiles/transcriptome_hg38.RData
++    makeWrapper ${my-r-packages}/bin/Rscript $out/bin/spip \
++      --add-flags "$out/SPiPv2.1_main.r"
++
++    runHook postInstall
++'';
++
++  meta = with lib; {
++    description = "A random forest model for splice prediction in genomics";
++    license     = licenses.mit;
++    homepage    = "https://github.com/raphaelleman/SPiP";
++    maintainers = with maintainers; [ apraga ];
++    platforms = platforms.unix;
++    mainProgram = "spip";
++  };
++}
