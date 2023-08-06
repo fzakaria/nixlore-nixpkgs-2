@@ -1,85 +1,136 @@
-From: "imlonghao" <imlonghao@users.noreply.github.com>
+From: "imlonghao" <git@imlonghao.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] borgmatic: 1.7.15 -> 1.8.1
-Date: Sun, 06 Aug 2023 16:30:57 +0000
-Message-ID: <247540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] borgmatic: 1.7.15 -> 1.8.1
+Date: Sun, 06 Aug 2023 16:30:58 +0000
+Message-ID: <247540.patch.4a519fa14268@nixpkgs.nixlore.dev>
+In-Reply-To: <247540@nixpkgs.nixlore.dev>
+References: <247540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247540/commits/4a519fa14268a3eda444a0c313c0ee6359fb26e3
 X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1. Bump version from 1.7.15 to 1.8.1, change log can be found at
-
-- https://projects.torsion.org/borgmatic-collective/borgmatic/releases/tag/1.8.0
-- https://projects.torsion.org/borgmatic-collective/borgmatic/releases/tag/1.8.1
-
-2. move `source_directories` and `repositories` out of `location` scope, or else there is a warning from borgmatic, see https://projects.torsion.org/borgmatic-collective/borgmatic/issues/721
-```
-/etc/borgmatic.d/a.yaml: Configuration sections (like location: and storage:) are deprecated and support will be removed from a future release. To prepare for this, move your options out of sections to the global scope.
-```
-3. make `repositories` to a list of key/value pairs, or else there is a warning from borgmatic, see https://projects.torsion.org/borgmatic-collective/borgmatic/issues/635
-```
-/etc/borgmatic.d/a.yaml: The repositories option now expects a list of key/value pairs. Lists of strings for this option are deprecated and support will be removed from a future release.
-```
-4. add a warning if users are still using `location` section, old config for example
-```
-services.borgmatic = {
-  enable = true;
-  configurations = {
-    filebrowser = {
-      location = {
-        source_directories = [
-          "/path/to/filebrowser"
-        ];
-        repositories = [
-          "ssh://x@x.repo.borgbase.com/./repo"
-        ];
-      };
-    };
-  };
-}
-```
-should be upgraded to
-```
-services.borgmatic = {
-  enable = true;
-  configurations = {
-    filebrowser = {
-      source_directories = [
-        "/persist/docker/filebrowser"
-      ];
-      repositories = [
-        { path="ssh://x@x.repo.borgbase.com/./repo"; label="borgbase"; }
-      ];
-    };
-  };
-}
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247540
-base-commit: 4d34cbeeced65607945be9af329b826794cb81b3
+ .../manual/release-notes/rl-2311.section.md   |  2 +
+ nixos/modules/services/backup/borgmatic.nix   | 57 +++++++++++++------
+ pkgs/tools/backup/borgmatic/default.nix       |  4 +-
+ 3 files changed, 45 insertions(+), 18 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 3d9ff866242e..771b69d92344 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -264,6 +264,8 @@
+ 
+ - Setting `nixpkgs.config` options while providing an external `pkgs` instance will now raise an error instead of silently ignoring the options. NixOS modules no longer set `nixpkgs.config` to accomodate this. This specifically affects `services.locate`, `services.xserver.displayManager.lightdm.greeters.tiny` and `programs.firefox` NixOS modules. No manual intervention should be required in most cases, however, configurations relying on those modules affecting packages outside the system environment should switch to explicit overlays.
+ 
++- `service.borgmatic.settings.location` and `services.borgmatic.configurations.<name>.location` are deprecated, please move your options out of sections to the global scope.
++
+ ## Other Notable Changes {#sec-release-23.11-notable-changes}
+ 
+ - The Cinnamon module now enables XDG desktop integration by default. If you are experiencing collisions related to xdg-desktop-portal-gtk you can safely remove `xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];` from your NixOS configuration.
+diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
+index 5ee036e68c7b..d3ba7628e85d 100644
+--- a/nixos/modules/services/backup/borgmatic.nix
++++ b/nixos/modules/services/backup/borgmatic.nix
+@@ -6,32 +6,50 @@ let
+   cfg = config.services.borgmatic;
+   settingsFormat = pkgs.formats.yaml { };
+ 
++  repository = with types; submodule {
++    options = {
++      path = mkOption {
++        type = str;
++        description = mdDoc ''
++          Path to the repository
++        '';
++      };
++      label = mkOption {
++        type = str;
++        description = mdDoc ''
++          Label to the repository
++        '';
++      };
++    };
++  };
+   cfgType = with types; submodule {
+     freeformType = settingsFormat.type;
+-    options.location = {
++    options = {
+       source_directories = mkOption {
+-        type = listOf str;
++        type = nullOr (listOf str);
++        default = null;
+         description = mdDoc ''
+-          List of source directories to backup (required). Globs and
+-          tildes are expanded.
++          List of source directories and files to backup. Globs and tildes are
++          expanded. Do not backslash spaces in path names.
+         '';
+-        example = [ "/home" "/etc" "/var/log/syslog*" ];
++        example = [ "/home" "/etc" "/var/log/syslog*" "/home/user/path with spaces" ];
+       };
+       repositories = mkOption {
+-        type = listOf str;
++        type = nullOr (listOf repository);
++        default = null;
+         description = mdDoc ''
+-          Paths to local or remote repositories (required). Tildes are
+-          expanded. Multiple repositories are backed up to in
+-          sequence. Borg placeholders can be used. See the output of
+-          "borg help placeholders" for details. See ssh_command for
+-          SSH options like identity file or port. If systemd service
+-          is used, then add local repository paths in the systemd
+-          service file to the ReadWritePaths list.
++          A required list of local or remote repositories with paths and
++          optional labels (which can be used with the --repository flag to
++          select a repository). Tildes are expanded. Multiple repositories are
++          backed up to in sequence. Borg placeholders can be used. See the
++          output of "borg help placeholders" for details. See ssh_command for
++          SSH options like identity file or port. If systemd service is used,
++          then add local repository paths in the systemd service file to the
++          ReadWritePaths list.
+         '';
+         example = [
+-          "ssh://user@backupserver/./sourcehostname.borg"
+-          "ssh://user@backupserver/./{fqdn}"
+-          "/var/local/backups/local.borg"
++          { path="ssh://user@backupserver/./sourcehostname.borg"; label="backupserver"; }
++          { path="/mnt/backup"; label="local"; }
+         ];
+       };
+     };
+@@ -62,6 +80,13 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
++    warnings = []
++      ++ optional (cfg.settings != null && cfg.settings.location != null)
++        "`services.borgmatic.settings.location` is deprecated, please move your options out of sections to the global scope"
++      ++ optional (catAttrs "location" (attrValues cfg.configurations) != [])
++        "`services.borgmatic.configurations.<name>.location` is deprecated, please move your options out of sections to the global scope"
++    ;
++
+     environment.systemPackages = [ pkgs.borgmatic ];
+ 
+     environment.etc = (optionalAttrs (cfg.settings != null) { "borgmatic/config.yaml".source = cfgfile; }) //
+diff --git a/pkgs/tools/backup/borgmatic/default.nix b/pkgs/tools/backup/borgmatic/default.nix
+index ed647cc98863..24d4e98ed1fa 100644
+--- a/pkgs/tools/backup/borgmatic/default.nix
++++ b/pkgs/tools/backup/borgmatic/default.nix
+@@ -13,11 +13,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "borgmatic";
+-  version = "1.7.15";
++  version = "1.8.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-esTvcybCPTayA9LCSukNc9ba8eGCTyjB883eZYy91II=";
++    sha256 = "sha256-XbihTQJtoiRRfwjMCP+XEPmbt7//zFPx1fIWOvn92Nc=";
+   };
+ 
+   nativeCheckInputs = with python3Packages; [ flexmock pytestCheckHook pytest-cov ];
