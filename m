@@ -1,38 +1,96 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kid3: use `finalAttrs` pattern
-Date: Sun, 06 Aug 2023 10:35:34 +0000
-Message-ID: <247495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kid3: use `finalAttrs` pattern
+Date: Sun, 06 Aug 2023 10:35:35 +0000
+Message-ID: <247495.patch.cb820210e8c0@nixpkgs.nixlore.dev>
+In-Reply-To: <247495@nixpkgs.nixlore.dev>
+References: <247495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247495/commits/cb820210e8c0e70481590a009c96c48cb75969bd
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247495
-base-commit: acb3384672df9420fe544630411d4fad8e21385b
+ pkgs/applications/audio/kid3/default.nix | 28 +++++++++++++-----------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/audio/kid3/default.nix b/pkgs/applications/audio/kid3/default.nix
+index 3b59806592fd..5dacefa2955c 100644
+--- a/pkgs/applications/audio/kid3/default.nix
++++ b/pkgs/applications/audio/kid3/default.nix
+@@ -1,13 +1,13 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, chromaprint
++{
++  chromaprint
+ , cmake
+ , docbook_xml_dtd_45
+ , docbook_xsl
++, fetchurl
+ , ffmpeg
+ , flac
+ , id3lib
++, lib
+ , libogg
+ , libvorbis
+ , libxslt
+@@ -20,18 +20,19 @@
+ , qtquickcontrols
+ , qttools
+ , readline
++, stdenv
+ , taglib
+ , wrapQtAppsHook
+ , zlib
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kid3";
+   version = "3.9.4";
+ 
+   src = fetchurl {
+-    url = "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-xBCWDpYiXeChxIiMPqHG3CyiRau2kUdDJtzcPtvWpSA=";
++    url = "https://download.kde.org/stable/kid3/${finalAttrs.version}/kid3-${finalAttrs.version}.tar.xz";
++    hash = "sha256-xBCWDpYiXeChxIiMPqHG3CyiRau2kUdDJtzcPtvWpSA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,6 +43,7 @@ stdenv.mkDerivation rec {
+     python3
+     wrapQtAppsHook
+   ];
++
+   buildInputs = [
+     chromaprint
+     ffmpeg
+@@ -68,9 +70,10 @@ stdenv.mkDerivation rec {
+     export DOCBOOKDIR="${docbook_xsl}/xml/xsl/docbook/"
+   '';
+ 
+-  meta = with lib; {
+-    homepage = "https://kid3.kde.org/";
++  meta = {
+     description = "A simple and powerful audio tag editor";
++    homepage = "https://kid3.kde.org/";
++    license = lib.licenses.lgpl2Plus;
+     longDescription = ''
+       If you want to easily tag multiple MP3, Ogg/Vorbis, FLAC, MPC, MP4/AAC,
+       MP2, Opus, Speex, TrueAudio, WavPack, WMA, WAV and AIFF files (e.g. full
+@@ -100,8 +103,7 @@ stdenv.mkDerivation rec {
+       - Edit synchronized lyrics and event timing codes, import and export
+         LRC files.
+     '';
+-    license = licenses.lgpl2Plus;
+-    maintainers = [ maintainers.AndersonTorres ];
+-    platforms = platforms.linux;
++    maintainers = [ lib.maintainers.AndersonTorres ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})
