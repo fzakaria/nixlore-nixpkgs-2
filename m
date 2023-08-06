@@ -1,15 +1,15 @@
-From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.looker-sdk: init at 23.2.0
-Date: Sat, 29 Jul 2023 12:54:31 +0000
-Message-ID: <208652.closed.1690635271@nixpkgs.nixlore.dev>
-In-Reply-To: <208652@nixpkgs.nixlore.dev>
-References: <208652@nixpkgs.nixlore.dev>
+Subject: Re: Discord (ordinary) with openasar doesn't work
+Date: Sun, 06 Aug 2023 00:35:29 +0000
+Message-ID: <208749.reopened.1691282129@nixpkgs.nixlore.dev>
+In-Reply-To: <208749@nixpkgs.nixlore.dev>
+References: <208749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208652
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208749
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
