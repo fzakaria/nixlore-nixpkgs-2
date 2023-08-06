@@ -1,19 +1,22 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pydeck: 0.7.1 -> 0.8.0
-Date: Sun, 06 Aug 2023 17:47:53 +0000
-Message-ID: <247508.r1564182559@nixpkgs.nixlore.dev>
-In-Reply-To: <247508@nixpkgs.nixlore.dev>
-References: <247508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs29: 29.1-rc1 -> 29.1
+Date: Sun, 06 Aug 2023 17:50:38 +0000
+Message-ID: <247496.c1666932327@nixpkgs.nixlore.dev>
+In-Reply-To: <247496@nixpkgs.nixlore.dev>
+References: <247496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247508#pullrequestreview-1564182559
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247496#issuecomment-1666932327
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Because many different issues were found on that original PR:
 
-LGTM
+- eval broke
+- unmergeable
+- breaking dependent packages
+- include parameterized changelog
 
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+and I was catching them.
