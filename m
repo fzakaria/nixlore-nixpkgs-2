@@ -1,20 +1,23 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mediaelch: 2.10.2 -> 2.10.4
-Date: Sun, 06 Aug 2023 02:40:21 +0000
-Message-ID: <246222.c1666685902@nixpkgs.nixlore.dev>
+Date: Sun, 06 Aug 2023 02:43:00 +0000
+Message-ID: <246222.r1564050171@nixpkgs.nixlore.dev>
 In-Reply-To: <246222@nixpkgs.nixlore.dev>
 References: <246222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246222#issuecomment-1666685902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246222#pullrequestreview-1564050171
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246222` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good
 
-- mediaelch (mediaelch-qt5)
-- mediaelch-qt6
+Builds, starts
+
+![Screenshot from 2023-08-06 04-41-25](https://github.com/NixOS/nixpkgs/assets/91113/dfa21b87-2cd8-44fd-95db-bdb05cdb0d0f)
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
