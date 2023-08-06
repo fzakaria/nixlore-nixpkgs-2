@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hostmux: init at 1.4.0
-Date: Sun, 06 Aug 2023 02:39:42 +0000
-Message-ID: <247328.rc1285144781@nixpkgs.nixlore.dev>
+Date: Sun, 06 Aug 2023 02:39:52 +0000
+Message-ID: <247328.rc1285144811@nixpkgs.nixlore.dev>
 In-Reply-To: <247328.patch.3e6408a569d3@nixpkgs.nixlore.dev>
 References: <247328@nixpkgs.nixlore.dev> <247328.patch.3e6408a569d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247328#discussion_r1285144781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247328#discussion_r1285144811
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,10 @@ Content-Transfer-Encoding: 8bit
 > +{ lib, stdenv, fetchFromGitHub, installShellFiles, openssh, tmux, ... }:
 > +
 > +stdenv.mkDerivation rec {
+> +  version = "1.4.0";
+> +  pname = "hostmux";
 
 ```suggestion
-stdenv.mkDerivation (finalAttrs: {
+  pname = "hostmux";
+  version = "1.4.0";
 ```
