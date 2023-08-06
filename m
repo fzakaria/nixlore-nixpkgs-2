@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Sun, 06 Aug 2023 12:25:34 +0000
-Message-ID: <247357.rc1285211469@nixpkgs.nixlore.dev>
-In-Reply-To: <247357.patch.2160abc3eddb@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev> <247357.patch.2160abc3eddb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.18.0 -> 2.19.0
+Date: Sun, 06 Aug 2023 12:37:41 +0000
+Message-ID: <247481.merged.1691325461@nixpkgs.nixlore.dev>
+In-Reply-To: <247481@nixpkgs.nixlore.dev>
+References: <247481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#discussion_r1285211469
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247481
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -4,7 +4,7 @@
->  }:
->  
->  let
-> -  mainlineMeta = {
-> +  mainlineMeta = version: {
-
-Nit:
-
-```suggestion
-  mainlineMetaFor = version: {
-```
+Merged into master as 5f12c14b0fc1bd89fcdd8185893195d953a6a5b2.
