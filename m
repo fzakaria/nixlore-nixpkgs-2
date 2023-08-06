@@ -1,30 +1,29 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clusterctl: remove maintainer
-Date: Sun, 06 Aug 2023 10:24:01 +0000
-Message-ID: <247494.patch.4d4e0345f59c@nixpkgs.nixlore.dev>
-In-Reply-To: <247494@nixpkgs.nixlore.dev>
-References: <247494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] termusic: 0.7.10 -> 0.7.11
+Date: Sun, 06 Aug 2023 10:25:20 +0000
+Message-ID: <247425.rc1285191205@nixpkgs.nixlore.dev>
+In-Reply-To: <247425.patch.847b914d2eb4@nixpkgs.nixlore.dev>
+References: <247425@nixpkgs.nixlore.dev> <247425.patch.847b914d2eb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247494/commits/4d4e0345f59ccf887cbf5108818e75ce2ec9cb7b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425#discussion_r1285191205
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/clusterctl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/audio/termusic/default.nix b/pkgs/applications/audio/termusic/default.nix
+> @@ -1,31 +1,38 @@
+> [...]
+> +  version = "v0.7.11";
+>  
+> -  src = fetchCrate {
+> -    inherit pname version;
+> -    hash = "sha256-m0hi5u4BcRcEDEpg1BoWXc25dfhD6+OJtqSZfSdV0HM=";
+> +  src = fetchFromGitHub {
+> +    owner = "tramhao";
+> +    repo = pname;
 
-diff --git a/pkgs/applications/networking/cluster/clusterctl/default.nix b/pkgs/applications/networking/cluster/clusterctl/default.nix
-index 23564707d24d..9e89ebee618a 100644
---- a/pkgs/applications/networking/cluster/clusterctl/default.nix
-+++ b/pkgs/applications/networking/cluster/clusterctl/default.nix
-@@ -43,6 +43,6 @@ buildGoModule rec {
-     description = "Kubernetes cluster API tool";
-     homepage = "https://cluster-api.sigs.k8s.io/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ zowoq qjoly ];
-+    maintainers = with maintainers; [ qjoly ];
-   };
- }
+`repo = pname;` is nice for DRY but creates a binding that goes too far.
+
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21
